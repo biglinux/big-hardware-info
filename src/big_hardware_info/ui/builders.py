@@ -341,8 +341,11 @@ def action_card(
     desc.set_xalign(0)
     card_box.append(desc)
 
-    # Button row
+    # Pinned to the card's bottom: cards in one row share a height, and their
+    # buttons line up even when the descriptions wrap to different lengths.
     btn_row = row()
+    btn_row.set_vexpand(True)
+    btn_row.set_valign(Gtk.Align.END)
     btn_row.set_halign(Gtk.Align.END)
     btn_row.set_margin_top(8)
     btn_row.append(pill_button(button_text, on_click=on_click))
