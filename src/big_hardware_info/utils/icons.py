@@ -14,8 +14,8 @@ from pathlib import Path
 
 import gi
 
-gi.require_version('Gtk', '4.0')
-gi.require_version('Gio', '2.0')
+gi.require_version("Gtk", "4.0")
+gi.require_version("Gio", "2.0")
 from gi.repository import Gio, Gtk
 
 # Possible icon directory paths (checked in order)
@@ -36,7 +36,7 @@ def get_icon_path(icon_name: str) -> Path | None:
         Path object if icon found, None otherwise
     """
     # Ensure .svg extension
-    if not icon_name.endswith('.svg'):
+    if not icon_name.endswith(".svg"):
         icon_name = f"{icon_name}.svg"
 
     # Search in all known icon directories
@@ -72,7 +72,9 @@ def icon_from_file(icon_path: Path, size: int = 16) -> Gtk.Image:
     return image
 
 
-def create_icon_image(icon_name: str, size: int = 16, use_fallback: bool = True) -> Gtk.Image:
+def create_icon_image(
+    icon_name: str, size: int = 16, use_fallback: bool = True
+) -> Gtk.Image:
     """
     Create a Gtk.Image widget for the specified icon.
 
@@ -93,7 +95,7 @@ def create_icon_image(icon_name: str, size: int = 16, use_fallback: bool = True)
         >>> icon = create_icon_image("custom-icon", use_fallback=False)
     """
     # Remove .svg extension if present (for consistency)
-    icon_name_clean = icon_name.replace('.svg', '')
+    icon_name_clean = icon_name.replace(".svg", "")
 
     # Try to find bundled icon
     icon_path = get_icon_path(icon_name_clean)
@@ -113,5 +115,3 @@ def create_icon_image(icon_name: str, size: int = 16, use_fallback: bool = True)
     image = Gtk.Image.new_from_icon_name("image-missing")
     image.set_pixel_size(size)
     return image
-
-

@@ -27,6 +27,7 @@ def test_render_all_isolates_a_raising_section() -> None:
     def good(cat_id: str):
         def _fn(_window):
             rendered.append(cat_id)
+
         return _fn
 
     def bad(_window):

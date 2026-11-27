@@ -72,13 +72,23 @@ _DISK_ID_RE = re.compile(
 _PARTUUID_RE = re.compile(r"(PARTUUID=)[0-9a-f]{8}-[0-9a-f]{2}\b", re.IGNORECASE)
 # The host column of journal lines: "Nov 27 14:16:00 <host> unit[pid]: ...".
 _JOURNAL_HOST_RE = re.compile(
-    r"^([A-Z][a-z]{2}\s+\d{1,2}\s+\d{2}:\d{2}:\d{2}\s+)\S+", re.MULTILINE,
+    r"^([A-Z][a-z]{2}\s+\d{1,2}\s+\d{2}:\d{2}:\d{2}\s+)\S+",
+    re.MULTILINE,
 )
 # Parsed fields hold bare values ("S4EWNX0R123456") no label pattern can
 # recognize; inxi -z writes the same marker for what it filters.
-_IDENTIFIER_KEYS = frozenset({
-    "serial", "mobo_serial", "uuid", "mac", "ip", "ipv6", "hostname", "host",
-})
+_IDENTIFIER_KEYS = frozenset(
+    {
+        "serial",
+        "mobo_serial",
+        "uuid",
+        "mac",
+        "ip",
+        "ipv6",
+        "hostname",
+        "host",
+    }
+)
 _FILTERED = "<filter>"
 _HOMEDIR_RE = re.compile(r"/home/[^/\s]+")
 _HEX_ADDR_RE = re.compile(r"\b0x[0-9a-f]{4,}\b", re.IGNORECASE)
@@ -173,7 +183,11 @@ def _hardware_block(lines: list[str], data: dict[str, Any]) -> None:
     mem_total = _str(memory.get("total"))
     mem_used_pct = memory.get("used_percent")
     if mem_total:
-        usage = f" ({mem_used_pct:.0f}% used)" if isinstance(mem_used_pct, (int, float)) else ""
+        usage = (
+            f" ({mem_used_pct:.0f}% used)"
+            if isinstance(mem_used_pct, (int, float))
+            else ""
+        )
         lines.append(f"{_('RAM:')} {mem_total}{usage}")
 
     gpu_devices = list(_iter_devices(gpu, "devices"))
@@ -280,11 +294,7 @@ def _network_bt_block(lines: list[str], data: dict[str, Any]) -> None:
 
 
 def _network_kind(device: dict[str, Any]) -> str:
-    name = (
-        _str(device.get("name")).lower()
-        + " "
-        + _str(device.get("IF")).lower()
-    )
+    name = _str(device.get("name")).lower() + " " + _str(device.get("IF")).lower()
     if any(k in name for k in ("wireless", "wi-fi", "wifi", "wlan", "wlp", "wlx")):
         return _("Wi-Fi")
     if any(k in name for k in ("ethernet", "gigabit", "lan ", "enp", "enx", "eth")):
@@ -355,7 +365,9 @@ def _bus_block(lines: list[str], data: dict[str, Any]) -> None:
 
 
 def _errors_block(
-    lines: list[str], data: dict[str, Any], kind: str,
+    lines: list[str],
+    data: dict[str, Any],
+    kind: str,
 ) -> None:
     logs = data.get("logs") or {}
     if kind == "dmesg":
@@ -436,7 +448,8 @@ def redact_identifiers(value: Any) -> Any:
         return _SERIAL_RE.sub(r"\1<serial>", text)
     if isinstance(value, dict):
         return {
-            key: _FILTERED if key in _IDENTIFIER_KEYS and item and isinstance(item, str)
+            key: _FILTERED
+            if key in _IDENTIFIER_KEYS and item and isinstance(item, str)
             else redact_identifiers(item)
             for key, item in value.items()
         }

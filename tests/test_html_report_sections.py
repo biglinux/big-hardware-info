@@ -10,22 +10,45 @@ from big_hardware_info.models.hardware_info import HardwareInfo
 
 def _report(data: dict) -> str:
     """Return the report's text with the highlighting markup removed."""
-    return re.sub(r"<[^>]+>", "", HtmlGenerator(HardwareInfo.from_dict(data)).generate())
+    return re.sub(
+        r"<[^>]+>", "", HtmlGenerator(HardwareInfo.from_dict(data)).generate()
+    )
 
 
 def test_sdio_devices_listed() -> None:
     # Shape of SystemCollector.collect_sdio.
-    report = _report({"sdio": {"available": True, "devices": [
-        {"name": "mmc1:0001:1", "vendor": "02d0", "device": "a9a6", "uevent": ""},
-    ]}})
+    report = _report(
+        {
+            "sdio": {
+                "available": True,
+                "devices": [
+                    {
+                        "name": "mmc1:0001:1",
+                        "vendor": "02d0",
+                        "device": "a9a6",
+                        "uevent": "",
+                    },
+                ],
+            }
+        }
+    )
     assert "mmc1:0001:1" in report
 
 
 def test_acpi_interrupt_values_listed() -> None:
     # Shape of SystemCollector.collect_acpi: the sysfs file's text as value.
-    report = _report({"acpi": {"interrupts": [
-        {"name": "gpe6F", "value": "      12  EN     enabled      unmasked"},
-    ]}})
+    report = _report(
+        {
+            "acpi": {
+                "interrupts": [
+                    {
+                        "name": "gpe6F",
+                        "value": "      12  EN     enabled      unmasked",
+                    },
+                ]
+            }
+        }
+    )
     assert "gpe6F:       12  EN     enabled      unmasked" in report
 
 
@@ -40,12 +63,17 @@ def test_report_loads_nothing_remote() -> None:
 
 
 def test_page_landmarks_for_assistive_tech() -> None:
-    page = HtmlGenerator(HardwareInfo.from_dict({"pci": {"detailed": "00:00.0 Host bridge"}})).generate()
+    page = HtmlGenerator(
+        HardwareInfo.from_dict({"pci": {"detailed": "00:00.0 Host bridge"}})
+    ).generate()
     assert re.search(r'<a class="skip-link" href="#contentScroll">', page)
     assert "<h1" in page
     assert 'role="menuitem"' not in page
     # Scrollable command output is reachable from the keyboard.
-    assert re.search(r'class="terminal-text" tabindex="0" role="region" aria-label="lspci -nvv"', page)
+    assert re.search(
+        r'class="terminal-text" tabindex="0" role="region" aria-label="lspci -nvv"',
+        page,
+    )
 
 
 def test_repeated_log_messages_collapse() -> None:

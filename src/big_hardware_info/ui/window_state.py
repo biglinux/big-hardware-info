@@ -72,7 +72,8 @@ class WindowStatePersister:
         if self._save_timeout_id is not None:
             GLib.source_remove(self._save_timeout_id)
         self._save_timeout_id = GLib.timeout_add(
-            SAVE_DEBOUNCE_MS, self._flush_size,
+            SAVE_DEBOUNCE_MS,
+            self._flush_size,
         )
 
     def _on_maximize_change(self, _window: Gtk.Window, _param) -> None:
@@ -89,8 +90,10 @@ class WindowStatePersister:
         self._save_timeout_id = None
         if self._config is None:
             return False
-        self._config.update({
-            "window_width": self._window.get_width(),
-            "window_height": self._window.get_height(),
-        })
+        self._config.update(
+            {
+                "window_width": self._window.get_width(),
+                "window_height": self._window.get_height(),
+            }
+        )
         return False

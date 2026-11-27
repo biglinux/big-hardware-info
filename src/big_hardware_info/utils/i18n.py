@@ -12,11 +12,15 @@ if "APPIMAGE" in os.environ or "APPDIR" in os.environ:
     # Running from AppImage
     # i18n.py is in: src/big_hardware_info/utils/i18n.py
     # We need to get to: usr/share/locale
-    script_dir = os.path.dirname(os.path.abspath(__file__))  # src/big_hardware_info/utils
+    script_dir = os.path.dirname(
+        os.path.abspath(__file__)
+    )  # src/big_hardware_info/utils
     big_hardware_info_dir = os.path.dirname(script_dir)  # src/big_hardware_info
     src_dir = os.path.dirname(big_hardware_info_dir)  # src
     appdir_root = os.path.dirname(src_dir)  # AppDir root (squashfs-root)
-    appimage_locale = os.path.join(appdir_root, "usr", "share", "locale")  # usr/share/locale
+    appimage_locale = os.path.join(
+        appdir_root, "usr", "share", "locale"
+    )  # usr/share/locale
 
     if os.path.isdir(appimage_locale):
         locale_dir = appimage_locale

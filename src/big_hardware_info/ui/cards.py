@@ -1,6 +1,5 @@
 """Card factory widgets used by hardware section views."""
 
-
 import gi
 
 gi.require_version("Gtk", "4.0")

@@ -39,7 +39,9 @@ logger = logging.getLogger(__name__)
 # terminal prompt.
 PKEXEC = "/usr/bin/pkexec"
 INXI_ROOT_COMMAND = [
-    PKEXEC, "--disable-internal-agent", "/usr/bin/inxi",
+    PKEXEC,
+    "--disable-internal-agent",
+    "/usr/bin/inxi",
     *_build_inxi_command(["-Fxxx", "-v8"])[1:],
 ]
 
@@ -70,7 +72,9 @@ def collect_root_data() -> tuple[RootCollection, dict[str, Any] | None]:
         logger.warning("%s not available", PKEXEC)
         return RootCollection.FAILED, None
 
-    returncode, stdout, stderr = InxiCollector().run_command_status(INXI_ROOT_COMMAND, timeout=None)
+    returncode, stdout, stderr = InxiCollector().run_command_status(
+        INXI_ROOT_COMMAND, timeout=None
+    )
     if returncode == _PKEXEC_DISMISSED:
         return RootCollection.CANCELLED, None
     if returncode != 0:
@@ -89,7 +93,9 @@ def collect_root_data() -> tuple[RootCollection, dict[str, Any] | None]:
 
 
 # What unprivileged inxi prints for a field only root can read.
-_ROOT_MARKERS = frozenset({"<superuser required>", "<superuser/root required>", "<requires root>"})
+_ROOT_MARKERS = frozenset(
+    {"<superuser required>", "<superuser/root required>", "<requires root>"}
+)
 _UNKNOWN_VALUES = frozenset({"", "n/a"}) | _ROOT_MARKERS
 
 
@@ -126,18 +132,27 @@ def merge_root_data(base_data: Any, root_data: Any) -> Any:
     if isinstance(base_data, dict) and isinstance(root_data, dict):
         merged = dict(base_data)
         for key, root_value in root_data.items():
-            merged[key] = merge_root_data(base_data[key], root_value) if key in base_data else root_value
+            merged[key] = (
+                merge_root_data(base_data[key], root_value)
+                if key in base_data
+                else root_value
+            )
         return merged
     if isinstance(base_data, list) and isinstance(root_data, list):
         root_items = {_item_key(item): item for item in root_data}
         return [
             merge_root_data(item, root_items[_item_key(item)])
-            if _item_key(item) is not None and _item_key(item) in root_items else item
+            if _item_key(item) is not None and _item_key(item) in root_items
+            else item
             for item in base_data
         ]
     # Root's answer to a field marked root-only is final, "N/A" included: the
     # firmware left it empty, and the field no longer waits for root.
-    if _marker(base_data) in _ROOT_MARKERS and root_data is not None and _marker(root_data) not in _ROOT_MARKERS:
+    if (
+        _marker(base_data) in _ROOT_MARKERS
+        and root_data is not None
+        and _marker(root_data) not in _ROOT_MARKERS
+    ):
         return root_data
     if _unknown(base_data) and not _unknown(root_data):
         return root_data
@@ -196,8 +211,12 @@ class AdminDataController:
         threading.Thread(target=worker, daemon=True).start()
 
     def _finalize(
-        self, button, progress: Adw.AlertDialog, hidden: threading.Event,
-        outcome: RootCollection, root_data: dict[str, Any] | None,
+        self,
+        button,
+        progress: Adw.AlertDialog,
+        hidden: threading.Event,
+        outcome: RootCollection,
+        root_data: dict[str, Any] | None,
     ) -> bool:
         if not hidden.is_set():
             progress.force_close()

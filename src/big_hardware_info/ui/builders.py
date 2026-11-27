@@ -17,14 +17,18 @@ from gi.repository import Adw, Gtk
 from big_hardware_info.utils.i18n import _
 
 
-def card(vertical: bool = True, spacing: int = 12, css_classes: list[str] | None = None) -> Gtk.Box:
+def card(
+    vertical: bool = True, spacing: int = 12, css_classes: list[str] | None = None
+) -> Gtk.Box:
     """Create a styled card container."""
     box = Gtk.Box(
-        orientation=Gtk.Orientation.VERTICAL if vertical else Gtk.Orientation.HORIZONTAL,
-        spacing=spacing
+        orientation=Gtk.Orientation.VERTICAL
+        if vertical
+        else Gtk.Orientation.HORIZONTAL,
+        spacing=spacing,
     )
     box.add_css_class("card")
-    for cls in (css_classes or []):
+    for cls in css_classes or []:
         box.add_css_class(cls)
     return box
 
@@ -44,11 +48,11 @@ def label(
     wrap: bool = False,
     selectable: bool = False,
     xalign: float | None = None,
-    hexpand: bool = False
+    hexpand: bool = False,
 ) -> Gtk.Label:
     """Create a styled label."""
     lbl = Gtk.Label(label=text)
-    for cls in (css_classes or []):
+    for cls in css_classes or []:
         lbl.add_css_class(cls)
     if halign is not None:
         lbl.set_halign(halign)
@@ -78,19 +82,23 @@ def dim_label(text: str, caption: bool = False) -> Gtk.Label:
 
 def heading(text: str, selectable: bool = True) -> Gtk.Label:
     """Create a heading label for values."""
-    return label(text, css_classes=["heading"], halign=Gtk.Align.START, selectable=selectable)
+    return label(
+        text, css_classes=["heading"], halign=Gtk.Align.START, selectable=selectable
+    )
 
 
 def box(
     vertical: bool = True,
     spacing: int = 8,
     homogeneous: bool = False,
-    margin_bottom: int = 0
+    margin_bottom: int = 0,
 ) -> Gtk.Box:
     """Create a generic box container."""
     b = Gtk.Box(
-        orientation=Gtk.Orientation.VERTICAL if vertical else Gtk.Orientation.HORIZONTAL,
-        spacing=spacing
+        orientation=Gtk.Orientation.VERTICAL
+        if vertical
+        else Gtk.Orientation.HORIZONTAL,
+        spacing=spacing,
     )
     b.set_homogeneous(homogeneous)
     if margin_bottom:
@@ -106,6 +114,7 @@ def row(spacing: int = 12) -> Gtk.Box:
 def icon(name: str, size: int = 24, css_class: str | None = None) -> Gtk.Image:
     """Create an icon image using bundled icons."""
     from big_hardware_info.utils.icons import create_icon_image
+
     img = create_icon_image(name, size)
     if css_class:
         img.add_css_class(css_class)
@@ -117,26 +126,26 @@ def button(
     icon_name: str | None = None,
     css_classes: list[str] | None = None,
     tooltip: str | None = None,
-    on_click: Callable | None = None
+    on_click: Callable | None = None,
 ) -> Gtk.Button:
     """Create a styled button."""
     if label_text:
         btn = Gtk.Button(label=label_text)
     else:
         btn = Gtk.Button()
-    
+
     if icon_name:
         btn.set_icon_name(icon_name)
-    
-    for cls in (css_classes or []):
+
+    for cls in css_classes or []:
         btn.add_css_class(cls)
-    
+
     if tooltip:
         btn.set_tooltip_text(tooltip)
-    
+
     if on_click:
         btn.connect("clicked", on_click)
-    
+
     return btn
 
 
@@ -144,22 +153,26 @@ def flat_button(
     label_text: str | None = None,
     icon_name: str | None = None,
     tooltip: str | None = None,
-    on_click: Callable | None = None
+    on_click: Callable | None = None,
 ) -> Gtk.Button:
     """Create a flat button."""
     return button(label_text, icon_name, ["flat"], tooltip, on_click)
 
 
-def copy_button(tooltip: str | None = None, on_click: Callable | None = None) -> Gtk.Button:
+def copy_button(
+    tooltip: str | None = None, on_click: Callable | None = None
+) -> Gtk.Button:
     """Create a copy button with clipboard icon."""
     return flat_button(
         icon_name="edit-copy-symbolic",
         tooltip=tooltip or _("Copy to clipboard"),
-        on_click=on_click
+        on_click=on_click,
     )
 
 
-def pill_button(label_text: str, suggested: bool = True, on_click: Callable | None = None) -> Gtk.Button:
+def pill_button(
+    label_text: str, suggested: bool = True, on_click: Callable | None = None
+) -> Gtk.Button:
     """Create a pill-shaped action button."""
     classes = ["pill"]
     if suggested:
@@ -167,7 +180,9 @@ def pill_button(label_text: str, suggested: bool = True, on_click: Callable | No
     return button(label_text, css_classes=classes, on_click=on_click)
 
 
-def separator(vertical: bool = False, margins: tuple[int, int] | None = None) -> Gtk.Separator:
+def separator(
+    vertical: bool = False, margins: tuple[int, int] | None = None
+) -> Gtk.Separator:
     """Create a separator."""
     sep = Gtk.Separator(
         orientation=Gtk.Orientation.VERTICAL if vertical else Gtk.Orientation.HORIZONTAL
@@ -179,18 +194,16 @@ def separator(vertical: bool = False, margins: tuple[int, int] | None = None) ->
 
 
 def progress_bar(
-    fraction: float,
-    hexpand: bool = True,
-    show_percentage: bool = True
+    fraction: float, hexpand: bool = True, show_percentage: bool = True
 ) -> Gtk.Box:
     """Create a progress bar with optional percentage label."""
     container = row(spacing=10)
-    
+
     bar = Gtk.ProgressBar()
     bar.set_fraction(min(1.0, max(0.0, fraction)))
     bar.add_css_class("usage-bar")
     bar.set_hexpand(hexpand)
-    
+
     # Auto color based on value
     percent = fraction * 100
     if percent > 90:
@@ -199,15 +212,15 @@ def progress_bar(
         bar.add_css_class("warning")
     else:
         bar.add_css_class("success")
-    
+
     container.append(bar)
-    
+
     if show_percentage:
         pct = Gtk.Label(label=f"{percent:.1f}%")
         pct.add_css_class("caption")
         pct.set_width_chars(6)
         container.append(pct)
-    
+
     return container
 
 
@@ -231,13 +244,13 @@ def two_column_card(
     title_text: str,
     left_items: list[tuple[str, Any]],
     right_items: list[tuple[str, Any]],
-    title_row_widgets: list[Gtk.Widget] | None = None
+    title_row_widgets: list[Gtk.Widget] | None = None,
 ) -> Gtk.Box:
     """
     Create a card with title and two-column layout.
-    
+
     This is the standard hardware device card pattern.
-    
+
     Args:
         title_text: Card title.
         left_items: List of (label, value) for left column.
@@ -245,50 +258,62 @@ def two_column_card(
         title_row_widgets: Optional widgets to add to title row (e.g., copy button).
     """
     card_box = hero_card()
-    
+
     # Title row
     title_row = row(spacing=12)
-    
-    title_lbl = label(title_text, css_classes=["hero-title"], halign=Gtk.Align.START, wrap=True, hexpand=True)
+
+    title_lbl = label(
+        title_text,
+        css_classes=["hero-title"],
+        halign=Gtk.Align.START,
+        wrap=True,
+        hexpand=True,
+    )
     title_lbl.set_xalign(0)
     title_row.append(title_lbl)
-    
-    for w in (title_row_widgets or []):
+
+    for w in title_row_widgets or []:
         w.set_valign(Gtk.Align.CENTER)
         title_row.append(w)
-    
+
     card_box.append(title_row)
-    
+
     # Filter empty values
-    left_items = [(l, v) for l, v in left_items if v and str(v) not in ("N/A", "Unknown", "?", "")]
-    right_items = [(l, v) for l, v in right_items if v and str(v) not in ("N/A", "Unknown", "?", "")]
-    
+    left_items = [
+        (l, v) for l, v in left_items if v and str(v) not in ("N/A", "Unknown", "?", "")
+    ]
+    right_items = [
+        (l, v)
+        for l, v in right_items
+        if v and str(v) not in ("N/A", "Unknown", "?", "")
+    ]
+
     if left_items or right_items:
         columns = row(spacing=0)
-        
+
         # Left column
         left_col = box(vertical=True, spacing=8)
         left_col.set_hexpand(True)
         for lbl, val in left_items:
             left_col.append(spec_item(lbl, val))
         columns.append(left_col)
-        
+
         if right_items:
             # Separator
             sep = separator(vertical=True)
             sep.set_margin_start(24)
             sep.set_margin_end(24)
             columns.append(sep)
-            
+
             # Right column
             right_col = box(vertical=True, spacing=8)
             right_col.set_hexpand(True)
             for lbl, val in right_items:
                 right_col.append(spec_item(lbl, val))
             columns.append(right_col)
-        
+
         card_box.append(columns)
-    
+
     return card_box
 
 
@@ -297,30 +322,32 @@ def action_card(
     title_text: str,
     description: str,
     button_text: str,
-    on_click: Callable
+    on_click: Callable,
 ) -> Gtk.Box:
     """Create an action card with icon, title, description and button."""
     card_box = hero_card()
-    
+
     # Header
     header = row(spacing=12)
     header.append(icon(icon_name, size=32, css_class="accent"))
     header.append(title(title_text))
     header.get_last_child().set_hexpand(True)
     card_box.append(header)
-    
+
     # Description
-    desc = label(description, css_classes=["dim-label"], halign=Gtk.Align.START, wrap=True)
+    desc = label(
+        description, css_classes=["dim-label"], halign=Gtk.Align.START, wrap=True
+    )
     desc.set_xalign(0)
     card_box.append(desc)
-    
+
     # Button row
     btn_row = row()
     btn_row.set_halign(Gtk.Align.END)
     btn_row.set_margin_top(8)
     btn_row.append(pill_button(button_text, on_click=on_click))
     card_box.append(btn_row)
-    
+
     return card_box
 
 
@@ -337,7 +364,7 @@ def flow_box(
     max_per_line: int = 4,
     min_per_line: int = 2,
     row_spacing: int = 12,
-    col_spacing: int = 12
+    col_spacing: int = 12,
 ) -> Gtk.FlowBox:
     """Create a responsive flow box grid."""
     fb = Gtk.FlowBox()

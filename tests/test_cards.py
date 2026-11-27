@@ -14,6 +14,7 @@ pytestmark = pytest.mark.gtk
 
 def test_create_info_card_handles_empty_value() -> None:
     from big_hardware_info.ui.cards import create_info_card
+
     card = create_info_card(
         title="Title",
         subtitle="sub",

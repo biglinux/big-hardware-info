@@ -1,7 +1,9 @@
 import os
 import sys
 
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "src")))
+sys.path.insert(
+    0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "src"))
+)
 
 from big_hardware_info.ui.renderers.summary import SummaryRenderer
 
@@ -16,7 +18,13 @@ def test_summary_copy_has_no_placeholders():
     renderer = SummaryRenderer(win)
 
     memory = {"total": "8 GB", "used": "4 GB (50%)", "used_percent": 50}
-    disk = {"device": "/dev/sda1", "size": "100 GB", "used": "20 GB", "available": "80 GB", "use_percent": "20%"}
+    disk = {
+        "device": "/dev/sda1",
+        "size": "100 GB",
+        "used": "20 GB",
+        "available": "80 GB",
+        "use_percent": "20%",
+    }
 
     txt = renderer._format_usage_copy(memory, disk)
     assert "{" not in txt and "}" not in txt

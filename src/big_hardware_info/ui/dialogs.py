@@ -26,22 +26,25 @@ logger = logging.getLogger(__name__)
 
 
 def show_privacy_export_dialog(
-    window: Adw.ApplicationWindow, is_upload: bool = False,
+    window: Adw.ApplicationWindow,
+    is_upload: bool = False,
 ) -> None:
     """Ask whether to include sensitive data, then dispatch export or upload."""
     dialog = Adw.AlertDialog()
-    
+
     if is_upload:
         dialog.set_heading(_("Share Report Online"))
-        dialog.set_body(_(
-            "Your hardware report will be uploaded to filebin.net, "
-            "a public file hosting service.\n\n"
-            "The generated link will be publicly accessible for 7 days."
-        ))
+        dialog.set_body(
+            _(
+                "Your hardware report will be uploaded to filebin.net, "
+                "a public file hosting service.\n\n"
+                "The generated link will be publicly accessible for 7 days."
+            )
+        )
     else:
         dialog.set_heading(_("Export Hardware Report"))
         dialog.set_body(_("Your hardware report will be saved as an HTML file."))
-    
+
     content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
     content.set_margin_top(12)
 
@@ -49,20 +52,22 @@ def show_privacy_export_dialog(
     privacy_box.add_css_class("card")
     privacy_box.set_margin_start(0)
     privacy_box.set_margin_end(0)
-    
+
     warning_icon = ui.icon("dialog-warning-symbolic", 24)
     warning_icon.add_css_class("warning")
     privacy_box.append(warning_icon)
-    
+
     privacy_label = Gtk.Label(
-        label=_("Sensitive data (serial numbers, MAC addresses) can be included. "
-              "For privacy, it's recommended to exclude them when sharing.")
+        label=_(
+            "Sensitive data (serial numbers, MAC addresses) can be included. "
+            "For privacy, it's recommended to exclude them when sharing."
+        )
     )
     privacy_label.set_wrap(True)
     privacy_label.set_xalign(0)
     privacy_label.add_css_class("caption")
     privacy_box.append(privacy_label)
-    
+
     content.append(privacy_box)
 
     switch_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
@@ -75,15 +80,16 @@ def show_privacy_export_dialog(
 
     sensitive_switch = Gtk.Switch()
     sensitive_switch.update_property(
-        [Gtk.AccessibleProperty.LABEL], [switch_label.get_label()],
+        [Gtk.AccessibleProperty.LABEL],
+        [switch_label.get_label()],
     )
     sensitive_switch.set_active(False)
     sensitive_switch.set_valign(Gtk.Align.CENTER)
     switch_box.append(sensitive_switch)
-    
+
     content.append(switch_box)
     dialog.set_extra_child(content)
-    
+
     if is_upload:
         dialog.add_response("cancel", _("Cancel"))
         dialog.add_response("share", _("Share"))
@@ -94,22 +100,23 @@ def show_privacy_export_dialog(
         dialog.add_response("export", _("Export"))
         dialog.set_response_appearance("export", Adw.ResponseAppearance.SUGGESTED)
         dialog.set_default_response("export")
-    
+
     dialog.set_close_response("cancel")
-    
+
     def on_response(dlg, response):
         include_sensitive = sensitive_switch.get_active()
         if is_upload and response == "share":
             start_share_upload(window, filter_sensitive=not include_sensitive)
         elif not is_upload and response == "export":
             show_export_file_dialog(window, filter_sensitive=not include_sensitive)
-    
+
     dialog.connect("response", on_response)
     dialog.present(window)
 
 
 def show_export_file_dialog(
-    window: Adw.ApplicationWindow, filter_sensitive: bool = True,
+    window: Adw.ApplicationWindow,
+    filter_sensitive: bool = True,
 ) -> None:
     """Show the HTML save dialog, then export to the chosen file."""
 
@@ -143,7 +150,8 @@ def show_export_file_dialog(
 
 
 def start_share_upload(
-    window: Adw.ApplicationWindow, filter_sensitive: bool = True,
+    window: Adw.ApplicationWindow,
+    filter_sensitive: bool = True,
 ) -> None:
     """Generate, upload, and notify the report via filebin in a worker thread."""
 
@@ -161,7 +169,7 @@ def start_share_upload(
         if response == "close":
             cancelled.set()
             dialog.close()
-    
+
     progress_dialog.connect("response", on_progress_response)
     progress_dialog.present(window)
 
@@ -179,7 +187,9 @@ def start_share_upload(
                 GLib.idle_add(_close_progress, progress_dialog, cancelled)
                 return
             with tempfile.TemporaryDirectory() as temp_dir:
-                temp_file = os.path.join(temp_dir, f"big_hardware_info_{timestamp}.html")
+                temp_file = os.path.join(
+                    temp_dir, f"big_hardware_info_{timestamp}.html"
+                )
                 write_html_report(export_data, temp_file)
 
                 if cancelled.is_set():
@@ -191,27 +201,34 @@ def start_share_upload(
             # after Cancel, so the person can find and delete it.
             if success or not cancelled.is_set():
                 GLib.idle_add(
-                    lambda s=success, r=result: _on_share_complete(window, progress_dialog, cancelled, s, r),
+                    lambda s=success, r=result: _on_share_complete(
+                        window, progress_dialog, cancelled, s, r
+                    ),
                 )
 
         except RootCollectionFailed as err:
             if not cancelled.is_set():
                 GLib.idle_add(
-                    lambda msg=str(err): _show_root_failure(window, progress_dialog, cancelled, msg),
+                    lambda msg=str(err): _show_root_failure(
+                        window, progress_dialog, cancelled, msg
+                    ),
                 )
         except Exception as err:
             logger.exception("Share upload failed")
             if not cancelled.is_set():
                 error_msg = str(err)
                 GLib.idle_add(
-                    lambda msg=error_msg: _on_share_complete(window, progress_dialog, cancelled, False, msg),
+                    lambda msg=error_msg: _on_share_complete(
+                        window, progress_dialog, cancelled, False, msg
+                    ),
                 )
 
     threading.Thread(target=share_in_thread, daemon=True).start()
 
 
 def _resolve_export_data(
-    window: Adw.ApplicationWindow, filter_sensitive: bool,
+    window: Adw.ApplicationWindow,
+    filter_sensitive: bool,
 ) -> dict[str, Any] | None:
     """Return the data to export: a filtered re-collection, or the root merge.
 
@@ -230,7 +247,9 @@ def _resolve_export_data(
             raise RuntimeError(filtered_inxi["error"])
 
         parser = InxiParser()
-        parsed_filtered = parser.parse_full(filtered_inxi["data"], filter_sensitive=True)
+        parsed_filtered = parser.parse_full(
+            filtered_inxi["data"], filter_sensitive=True
+        )
         export_data = dict(window.hardware_data)
         export_data.update(parsed_filtered)
         return redact_identifiers(export_data)
@@ -239,7 +258,9 @@ def _resolve_export_data(
     if outcome is RootCollection.CANCELLED:
         return None
     if outcome is RootCollection.FAILED:
-        raise RootCollectionFailed(_("Could not collect the data that needs administrator access."))
+        raise RootCollectionFailed(
+            _("Could not collect the data that needs administrator access.")
+        )
     return merge_root_data(window.hardware_data, root_data)
 
 
@@ -251,7 +272,9 @@ def _close_progress(progress_dialog: Adw.AlertDialog, closed: threading.Event) -
 
 
 def _show_root_failure(
-    window: Adw.ApplicationWindow, progress_dialog: Adw.AlertDialog, closed: threading.Event,
+    window: Adw.ApplicationWindow,
+    progress_dialog: Adw.AlertDialog,
+    closed: threading.Event,
     message: str,
 ) -> None:
     _close_progress(progress_dialog, closed)
@@ -263,8 +286,11 @@ def _show_root_failure(
 
 
 def _on_share_complete(
-    window: Adw.ApplicationWindow, progress_dialog: Adw.AlertDialog, closed: threading.Event,
-    success: bool, result: str,
+    window: Adw.ApplicationWindow,
+    progress_dialog: Adw.AlertDialog,
+    closed: threading.Event,
+    success: bool,
+    result: str,
 ) -> None:
     _close_progress(progress_dialog, closed)
 
@@ -280,7 +306,9 @@ def _show_share_success_dialog(window: Adw.ApplicationWindow, url: str) -> None:
 
     dialog = Adw.AlertDialog()
     dialog.set_heading(_("Report Uploaded Successfully"))
-    dialog.set_body(_("Your report has been uploaded. The link is available for 7 days."))
+    dialog.set_body(
+        _("Your report has been uploaded. The link is available for 7 days.")
+    )
 
     content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
     content.set_margin_top(12)
@@ -303,14 +331,22 @@ def _show_share_success_dialog(window: Adw.ApplicationWindow, url: str) -> None:
         Gdk.Display.get_default().get_clipboard().set(url)
         btn.set_icon_name("emblem-ok-symbolic")
         btn.add_css_class("success")
-        GLib.timeout_add(1500, lambda: (btn.set_icon_name("edit-copy-symbolic"), btn.remove_css_class("success")))
+        GLib.timeout_add(
+            1500,
+            lambda: (
+                btn.set_icon_name("edit-copy-symbolic"),
+                btn.remove_css_class("success"),
+            ),
+        )
 
     copy_btn.connect("clicked", on_copy_clicked)
     url_box.append(copy_btn)
 
     content.append(url_box)
 
-    info_label = Gtk.Label(label=_("Tip: Click the copy button or select the URL to copy it."))
+    info_label = Gtk.Label(
+        label=_("Tip: Click the copy button or select the URL to copy it.")
+    )
     info_label.add_css_class("dim-label")
     info_label.add_css_class("caption")
     content.append(info_label)
@@ -411,6 +447,7 @@ def _on_export_complete(
         if response != "open":
             return
         import subprocess
+
         try:
             subprocess.Popen(["xdg-open", file_path])
         except OSError as exc:

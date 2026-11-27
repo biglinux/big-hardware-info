@@ -11,11 +11,22 @@ logger = logging.getLogger(__name__)
 
 # -v8 implies -i, whose WAN IP line asks an outside server (dig to Akamai,
 # then curl to whatismyip.akamai.com) on every run; nothing shows that line.
-INXI_BASE_COMMAND = ["inxi", "--tty", "-y", "80", "-c", "0", "--no-dig", "--no-html-wan"]
+INXI_BASE_COMMAND = [
+    "inxi",
+    "--tty",
+    "-y",
+    "80",
+    "-c",
+    "0",
+    "--no-dig",
+    "--no-html-wan",
+]
 INXI_JSON_OUTPUT_ARGS = ["--output", "json", "--output-file", "print"]
 
 
-def _build_inxi_command(report_args: list[str], filter_sensitive: bool = False) -> list[str]:
+def _build_inxi_command(
+    report_args: list[str], filter_sensitive: bool = False
+) -> list[str]:
     command = [*INXI_BASE_COMMAND, *report_args]
     if filter_sensitive:
         command.append("-z")
@@ -84,16 +95,20 @@ class InxiCollector(BaseCollector):
         if not self.command_exists("inxi"):
             logger.error("inxi command not found in PATH")
             return {"error": "inxi command not found. Please install inxi."}
-        
+
         command = INXI_COMMAND_FILTERED if filter_sensitive else INXI_COMMAND
 
         last_error = None
         for attempt in range(self.max_retries + 1):
             if attempt > 0:
-                logger.info(f"Retrying inxi command (attempt {attempt + 1}/{self.max_retries + 1})")
+                logger.info(
+                    f"Retrying inxi command (attempt {attempt + 1}/{self.max_retries + 1})"
+                )
                 time.sleep(self.retry_delay)
-            
-            success, stdout, stderr = self.run_command(command, timeout=self.attempt_timeout)
+
+            success, stdout, stderr = self.run_command(
+                command, timeout=self.attempt_timeout
+            )
 
             if success and stdout and not _looks_like_inxi_failure(stdout):
                 try:
@@ -105,24 +120,32 @@ class InxiCollector(BaseCollector):
                     last_error = f"Failed to parse inxi output: {e}"
                     logger.warning(
                         "JSON parse error on attempt %d: %s. stdout head: %r",
-                        attempt + 1, e, stdout[:200],
+                        attempt + 1,
+                        e,
+                        stdout[:200],
                     )
             elif success and _looks_like_inxi_failure(stdout):
-                last_error = f"inxi returned diagnostic text instead of JSON: {stdout[:200]}"
+                last_error = (
+                    f"inxi returned diagnostic text instead of JSON: {stdout[:200]}"
+                )
                 logger.warning(
                     "inxi diagnostic output on attempt %d: %s",
-                    attempt + 1, stdout[:200],
+                    attempt + 1,
+                    stdout[:200],
                 )
             else:
                 last_error = stderr or "inxi command failed without output"
                 logger.warning(
                     "inxi failed on attempt %d: stderr=%r stdout_head=%r",
-                    attempt + 1, stderr[:200], stdout[:200],
+                    attempt + 1,
+                    stderr[:200],
+                    stdout[:200],
                 )
 
         logger.info("Trying fallback inxi command with simpler options")
         success, stdout, stderr = self.run_command(
-            _build_inxi_command(["-Fxxx"], filter_sensitive), timeout=30,
+            _build_inxi_command(["-Fxxx"], filter_sensitive),
+            timeout=30,
         )
 
         if success and stdout and not _looks_like_inxi_failure(stdout):
@@ -136,7 +159,8 @@ class InxiCollector(BaseCollector):
         else:
             logger.error(
                 "Fallback inxi failed: stderr=%r stdout_head=%r",
-                stderr[:200], stdout[:200],
+                stderr[:200],
+                stdout[:200],
             )
 
         section_result = self._collect_sections_individually(filter_sensitive)
@@ -152,7 +176,9 @@ class InxiCollector(BaseCollector):
         failed_sections = []
 
         for name, report_args in INXI_SECTION_FALLBACKS:
-            command = _build_inxi_command(report_args, filter_sensitive=filter_sensitive)
+            command = _build_inxi_command(
+                report_args, filter_sensitive=filter_sensitive
+            )
             success, stdout, stderr = self.run_command(command, timeout=10)
 
             if success and stdout and not _looks_like_inxi_failure(stdout):
@@ -162,7 +188,9 @@ class InxiCollector(BaseCollector):
                     failed_sections.append(name)
                     logger.warning(
                         "Section fallback %s JSON parse error: %s. stdout head: %r",
-                        name, e, stdout[:200],
+                        name,
+                        e,
+                        stdout[:200],
                     )
                     continue
 
@@ -175,7 +203,9 @@ class InxiCollector(BaseCollector):
             failed_sections.append(name)
             logger.warning(
                 "Section fallback %s failed: stderr=%r stdout_head=%r",
-                name, stderr[:200], stdout[:200],
+                name,
+                stderr[:200],
+                stdout[:200],
             )
 
         if not data:

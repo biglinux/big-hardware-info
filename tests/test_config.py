@@ -33,7 +33,10 @@ def test_save_keeps_unknown_keys(config_home: Path) -> None:
     config_home.parent.mkdir(parents=True)
     config_home.write_text(json.dumps({"theme": "dark"}), encoding="utf-8")
     AppConfig().update({"window_maximized": True})
-    assert json.loads(config_home.read_text(encoding="utf-8")) == {"theme": "dark", "window_maximized": True}
+    assert json.loads(config_home.read_text(encoding="utf-8")) == {
+        "theme": "dark",
+        "window_maximized": True,
+    }
 
 
 def test_failed_save_keeps_file(config_home: Path) -> None:

@@ -31,11 +31,11 @@ logger = logging.getLogger(__name__)
 class HardwareCollector:
     """
     Unified hardware information collector.
-    
-    Uses InxiCollector for a SINGLE inxi call, then InxiParser to 
+
+    Uses InxiCollector for a SINGLE inxi call, then InxiParser to
     parse the JSON into structured data.
     """
-    
+
     def __init__(self):
         """Initialize all collectors."""
         self.inxi = InxiCollector()
@@ -46,23 +46,25 @@ class HardwareCollector:
         self.logs = LogsCollector()
         self.webcam = WebcamCollector()
         self.ai_diag = AiDiagnosticsCollector()
-    
-    def collect_all(self, progress_callback=None, filter_sensitive: bool = False) -> dict:
+
+    def collect_all(
+        self, progress_callback=None, filter_sensitive: bool = False
+    ) -> dict:
         """
         Collect all hardware information efficiently.
-        
+
         Uses a SINGLE inxi command call for best performance.
-        
+
         Args:
             progress_callback: Optional callback(category, progress) for progress updates.
             filter_sensitive: Leave out serial numbers, MAC and IP addresses:
                 inxi runs with ``-z`` and the other collectors' text is redacted.
-            
+
         Returns:
             Dictionary containing all collected hardware information.
         """
         data = {}
-        
+
         if progress_callback:
             progress_callback("inxi", 0.1)
 
@@ -91,14 +93,16 @@ class HardwareCollector:
 
         if progress_callback:
             progress_callback("inxi", 0.55)
-        
+
         # Step 2: Parse the JSON data via InxiParser
         if inxi_result.get("data"):
-            parsed_data = self.inxi_parser.parse_full(inxi_result["data"], filter_sensitive)
+            parsed_data = self.inxi_parser.parse_full(
+                inxi_result["data"], filter_sensitive
+            )
             data.update(parsed_data)
         elif "error" in inxi_result:
             data["inxi_error"] = inxi_result["error"]
-        
+
         if progress_callback:
             progress_callback("inxi", 0.6)
 
@@ -111,13 +115,13 @@ class HardwareCollector:
             "webcam": self.webcam.collect,
             "ai_diag": self.ai_diag.collect,
         }
-        
+
         completed = 0
         total = len(tasks)
-        
+
         with ThreadPoolExecutor(max_workers=4) as executor:
             futures = {executor.submit(fn): name for name, fn in tasks.items()}
-            
+
             for future in as_completed(futures):
                 name = futures[future]
                 try:
@@ -133,11 +137,11 @@ class HardwareCollector:
                     # One failing collector leaves the others' sections intact.
                     logger.exception("Collector %s failed", name)
                     data[name] = {"error": str(e)}
-                
+
                 completed += 1
                 if progress_callback:
                     progress_callback(name, 0.6 + (0.4 * completed / total))
-        
+
         if progress_callback:
             progress_callback("complete", 1.0)
 

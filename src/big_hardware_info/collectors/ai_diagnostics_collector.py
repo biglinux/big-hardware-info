@@ -26,10 +26,16 @@ COMMAND_TIMEOUT_S = 8
 
 _ADAPTER_NAME_RE = re.compile(r"^(\s*(?:Name|Alias):\s*).+$", re.MULTILINE)
 
-_LARGE_OUTPUT_KEYS = frozenset({
-    "lspci", "lsusb", "cups_config", "nm_config", "bt_config",
-    "top_snapshot",
-})
+_LARGE_OUTPUT_KEYS = frozenset(
+    {
+        "lspci",
+        "lsusb",
+        "cups_config",
+        "nm_config",
+        "bt_config",
+        "top_snapshot",
+    }
+)
 
 
 class AiDiagnosticsCollector(BaseCollector):
@@ -64,7 +70,8 @@ class AiDiagnosticsCollector(BaseCollector):
             "mem_sleep": lambda: self._read_text("/sys/power/mem_sleep"),
             "acpi_wakeup": lambda: self._read_text("/proc/acpi/wakeup"),
             "analyze_blame": lambda: self._run_head(
-                ["systemd-analyze", "blame"], 20,
+                ["systemd-analyze", "blame"],
+                20,
             ),
             "analyze_critical": lambda: self._run(
                 ["systemd-analyze", "critical-chain"],
@@ -73,10 +80,12 @@ class AiDiagnosticsCollector(BaseCollector):
                 ["systemctl", "--failed", "--no-legend", "--no-pager"],
             ),
             "dmesg_err": lambda: self._run_tail(
-                ["dmesg", "-t", "--level=alert,crit,err,warn"], 30,
+                ["dmesg", "-t", "--level=alert,crit,err,warn"],
+                30,
             ),
             "journal_err": lambda: self._run_tail(
-                ["journalctl", "-b", "-p", "err", "--no-pager"], 30,
+                ["journalctl", "-b", "-p", "err", "--no-pager"],
+                30,
             ),
             "df_root": lambda: self._run(["df", "-h", "/"]),
             "swapon": lambda: self._run(["swapon", "--show"]),
@@ -166,21 +175,29 @@ class AiDiagnosticsCollector(BaseCollector):
         if not sid or not shutil.which("loginctl"):
             return False, ""
         return self._run(
-            ["loginctl", "show-session", sid,
-             "--property=Type", "--property=Class",
-             "--property=Active", "--property=State"],
+            [
+                "loginctl",
+                "show-session",
+                sid,
+                "--property=Type",
+                "--property=Class",
+                "--property=Active",
+                "--property=State",
+            ],
         )
 
     def _upower_battery(self) -> tuple[bool, str]:
         if not shutil.which("upower"):
             return False, ""
         ok, listing, _err = self.run_command(
-            ["upower", "-e"], timeout=COMMAND_TIMEOUT_S,
+            ["upower", "-e"],
+            timeout=COMMAND_TIMEOUT_S,
         )
         if not ok:
             return False, ""
         battery_line = next(
-            (line for line in listing.splitlines() if "BAT" in line), "",
+            (line for line in listing.splitlines() if "BAT" in line),
+            "",
         )
         if not battery_line:
             return False, ""
@@ -192,10 +209,12 @@ class AiDiagnosticsCollector(BaseCollector):
             if not entry.startswith("BAT"):
                 continue
             base = f"/sys/class/power_supply/{entry}"
-            for fname in ("charge_control_start_threshold",
-                          "charge_control_end_threshold",
-                          "charge_start_threshold",
-                          "charge_end_threshold"):
+            for fname in (
+                "charge_control_start_threshold",
+                "charge_control_end_threshold",
+                "charge_start_threshold",
+                "charge_end_threshold",
+            ):
                 content = self.read_file(f"{base}/{fname}")
                 if content is not None:
                     bits.append(f"{entry}/{fname}: {content.strip()}")
@@ -238,7 +257,8 @@ class AiDiagnosticsCollector(BaseCollector):
         if not shutil.which("top"):
             return False, ""
         ok, out, _err = self.run_command(
-            ["top", "-bn1", "-w", "200"], timeout=COMMAND_TIMEOUT_S,
+            ["top", "-bn1", "-w", "200"],
+            timeout=COMMAND_TIMEOUT_S,
         )
         if not ok:
             return False, ""

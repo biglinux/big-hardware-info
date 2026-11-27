@@ -20,8 +20,7 @@ from big_hardware_info.utils.constants import AppInfo
 from big_hardware_info.utils.i18n import _
 
 logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+    level=logging.INFO, format="%(asctime)s - %(name)s - %(levelname)s - %(message)s"
 )
 logger = logging.getLogger(__name__)
 
@@ -32,7 +31,7 @@ class BigHardwareInfoApplication(Adw.Application):
     def __init__(self) -> None:
         super().__init__(
             application_id="br.com.biglinux.bighardwareinfo",
-            flags=Gio.ApplicationFlags.FLAGS_NONE
+            flags=Gio.ApplicationFlags.FLAGS_NONE,
         )
 
         self.window: MainWindow | None = None
@@ -40,15 +39,25 @@ class BigHardwareInfoApplication(Adw.Application):
         GLib.set_application_name(AppInfo.NAME)
 
         self.add_main_option(
-            "upload-report", 0, GLib.OptionFlags.NONE, GLib.OptionArg.NONE,
-            _("Upload the hardware report, without serial numbers, MAC or IP "
-              "addresses, to filebin.net and print its link"),
+            "upload-report",
+            0,
+            GLib.OptionFlags.NONE,
+            GLib.OptionArg.NONE,
+            _(
+                "Upload the hardware report, without serial numbers, MAC or IP "
+                "addresses, to filebin.net and print its link"
+            ),
             None,
         )
         self.add_main_option(
-            "save-report", 0, GLib.OptionFlags.NONE, GLib.OptionArg.FILENAME,
-            _("Save the hardware report, without serial numbers, MAC or IP "
-              "addresses, to FILE"),
+            "save-report",
+            0,
+            GLib.OptionFlags.NONE,
+            GLib.OptionArg.FILENAME,
+            _(
+                "Save the hardware report, without serial numbers, MAC or IP "
+                "addresses, to FILE"
+            ),
             _("FILE"),
         )
 
@@ -58,7 +67,8 @@ class BigHardwareInfoApplication(Adw.Application):
         if save_path is None and not upload:
             return -1
         return run_report_command(
-            os.fsdecode(save_path.get_bytestring()) if save_path else None, upload,
+            os.fsdecode(save_path.get_bytestring()) if save_path else None,
+            upload,
         )
 
     def do_startup(self) -> None:
@@ -85,11 +95,15 @@ class BigHardwareInfoApplication(Adw.Application):
             if accel:
                 self.set_accels_for_action(f"app.{name}", accel)
 
-    def _on_refresh(self, _action: Gio.SimpleAction, _param: GLib.Variant | None) -> None:
+    def _on_refresh(
+        self, _action: Gio.SimpleAction, _param: GLib.Variant | None
+    ) -> None:
         if self.window:
             self.window._refresh_data()
 
-    def _on_export(self, _action: Gio.SimpleAction, _param: GLib.Variant | None) -> None:
+    def _on_export(
+        self, _action: Gio.SimpleAction, _param: GLib.Variant | None
+    ) -> None:
         if self.window:
             self.window._on_export_clicked(None)
 
@@ -104,9 +118,11 @@ class BigHardwareInfoApplication(Adw.Application):
         dialog.set_developer_name(AppInfo.DEVELOPER)
         dialog.set_license_type(Gtk.License.GPL_3_0)
         dialog.set_comments(
-            _("View detailed hardware information and share diagnostic reports.\n\n"
-              "Collect comprehensive system data including CPU, GPU, memory, "
-              "storage, network, and more. Export reports to HTML or share online.")
+            _(
+                "View detailed hardware information and share diagnostic reports.\n\n"
+                "Collect comprehensive system data including CPU, GPU, memory, "
+                "storage, network, and more. Export reports to HTML or share online."
+            )
         )
         dialog.set_website(AppInfo.DEVELOPER_URL)
         dialog.set_issue_url("https://github.com/biglinux/big-hardware-info/issues")
@@ -115,24 +131,29 @@ class BigHardwareInfoApplication(Adw.Application):
         dialog.set_developers([f"{AppInfo.DEVELOPER} {AppInfo.DEVELOPER_URL}"])
         dialog.set_designers([AppInfo.DEVELOPER])
 
-        dialog.add_credit_section(_("Special Thanks"), [
-            "inxi developers",
-            "GTK/libadwaita team",
-        ])
+        dialog.add_credit_section(
+            _("Special Thanks"),
+            [
+                "inxi developers",
+                "GTK/libadwaita team",
+            ],
+        )
 
         dialog.set_translator_credits(_("translator-credits"))
         dialog.set_copyright("© 2024-2025 BigLinux")
 
-        dialog.set_release_notes(_(
-            "<p>Big Hardware Info {version} - Complete Rewrite:</p>"
-            "<ul>"
-            "<li>Comprehensive hardware detection</li>"
-            "<li>Export to HTML with modern design</li>"
-            "<li>Online sharing via filebin.net</li>"
-            "<li>Syntax highlighting for system files</li>"
-            "<li>USB/PCIe device distinction</li>"
-            "</ul>"
-        ).format(version=AppInfo.VERSION))
+        dialog.set_release_notes(
+            _(
+                "<p>Big Hardware Info {version} - Complete Rewrite:</p>"
+                "<ul>"
+                "<li>Comprehensive hardware detection</li>"
+                "<li>Export to HTML with modern design</li>"
+                "<li>Online sharing via filebin.net</li>"
+                "<li>Syntax highlighting for system files</li>"
+                "<li>USB/PCIe device distinction</li>"
+                "</ul>"
+            ).format(version=AppInfo.VERSION)
+        )
 
         dialog.present(self.window)
 

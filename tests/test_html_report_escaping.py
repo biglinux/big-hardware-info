@@ -11,7 +11,16 @@ MARKUP = '<img src=x onerror="alert(1)">'
 
 def _report() -> str:
     data = {
-        "usb_inxi": {"devices": [{"name": MARKUP, "info": MARKUP, "driver": MARKUP, "chip_id": "1234:5678"}]},
+        "usb_inxi": {
+            "devices": [
+                {
+                    "name": MARKUP,
+                    "info": MARKUP,
+                    "driver": MARKUP,
+                    "chip_id": "1234:5678",
+                }
+            ]
+        },
         "printer": {"printers": f"printer office is idle. {MARKUP}"},
         "system": {"distro": MARKUP, "hostname": MARKUP},
         "logs": {"journal_errors": {"raw": f"Nov 27 14:16:00 host app[1]: {MARKUP}"}},

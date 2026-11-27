@@ -52,9 +52,15 @@ def create_terminal_block(
     card.append(scroll)
 
     if total_lines > max_lines:
-        card.append(_build_expander_row(
-            text_view, text, visible_text, total_lines, max_lines,
-        ))
+        card.append(
+            _build_expander_row(
+                text_view,
+                text,
+                visible_text,
+                total_lines,
+                max_lines,
+            )
+        )
 
     return card
 
@@ -118,7 +124,11 @@ def _build_expander_row(
     row.set_margin_bottom(8)
 
     more_label = Gtk.Label(
-        label=ngettext("... %d more line hidden", "... %d more lines hidden", total_lines - max_lines)
+        label=ngettext(
+            "... %d more line hidden",
+            "... %d more lines hidden",
+            total_lines - max_lines,
+        )
         % (total_lines - max_lines)
     )
     more_label.add_css_class("dim-label")
@@ -157,11 +167,18 @@ def _on_toggle(
     if button.get_active():
         highlighting.apply_highlighting(buffer, full_text)
         button.set_label(_("Show less"))
-        label.set_text(ngettext("Showing all %d line", "Showing all %d lines", total_lines) % total_lines)
+        label.set_text(
+            ngettext("Showing all %d line", "Showing all %d lines", total_lines)
+            % total_lines
+        )
     else:
         highlighting.apply_highlighting(buffer, short_text)
         button.set_label(_("Show all"))
         label.set_text(
-            ngettext("... %d more line hidden", "... %d more lines hidden", total_lines - max_lines)
+            ngettext(
+                "... %d more line hidden",
+                "... %d more lines hidden",
+                total_lines - max_lines,
+            )
             % (total_lines - max_lines)
         )

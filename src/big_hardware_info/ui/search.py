@@ -28,33 +28,35 @@ def _driver_text(device: dict) -> str:
 
 class SearchHandler:
     """Handles search functionality for the main window."""
-    
+
     def __init__(self, window):
         """Initialize with a reference to the main window.
-        
+
         Args:
             window: MainWindow instance
         """
         self.window = window
         self._search_timeout_id = None
-    
+
     @property
     def hardware_data(self):
         return self.window.hardware_data
-    
+
     @property
     def content_container(self):
         return self.window.content_container
-    
+
     def on_search_changed(self, entry):
         """Handle search entry changes with debouncing."""
         if self._search_timeout_id:
             GLib.source_remove(self._search_timeout_id)
             self._search_timeout_id = None
-        
+
         # Schedule debounced search (200ms delay)
-        self._search_timeout_id = GLib.timeout_add(200, lambda: self._perform_search(entry))
-    
+        self._search_timeout_id = GLib.timeout_add(
+            200, lambda: self._perform_search(entry)
+        )
+
     def _perform_search(self, entry):
         """Perform the actual search after debounce delay."""
         self._search_timeout_id = None
@@ -66,7 +68,7 @@ class SearchHandler:
             self.window._update_content()
 
         return False
-    
+
     def show_global_results(self, search_text: str):
         """Search across all hardware data and show unified results."""
         if not self.hardware_data:
@@ -145,15 +147,23 @@ class SearchHandler:
         if not _matches(search_text, model):
             return []
         subtitle = _("%(cores)s cores, %(threads)s threads") % {
-            "cores": cpu.get("cores", "?"), "threads": cpu.get("threads", "?"),
+            "cores": cpu.get("cores", "?"),
+            "threads": cpu.get("threads", "?"),
         }
         return [create_info_card(model, subtitle, "cpu-symbolic")]
 
     def _gpu_cards(self, search_text: str) -> list:
         return [
-            create_info_card(device.get("name", ""), _driver_text(device), "video-display-symbolic")
+            create_info_card(
+                device.get("name", ""), _driver_text(device), "video-display-symbolic"
+            )
             for device in self._section("gpu").get("devices", [])
-            if _matches(search_text, device.get("name"), device.get("vendor"), device.get("driver"))
+            if _matches(
+                search_text,
+                device.get("name"),
+                device.get("vendor"),
+                device.get("driver"),
+            )
         ]
 
     def _memory_cards(self, search_text: str) -> list:
@@ -161,29 +171,42 @@ class SearchHandler:
         cards = []
         total = memory.get("total", "")
         if _matches(search_text, total):
-            cards.append(create_info_card(
-                f"{_('System Memory')}: {total}",
-                f"{_('Used')}: {memory.get('used', '')}",
-                "memory-symbolic",
-            ))
+            cards.append(
+                create_info_card(
+                    f"{_('System Memory')}: {total}",
+                    f"{_('Used')}: {memory.get('used', '')}",
+                    "memory-symbolic",
+                )
+            )
         for module in memory.get("modules", []):
             size, speed = module.get("size", ""), module.get("speed", "")
-            manufacturer, part_no = module.get("manufacturer", ""), module.get("part_no", "")
+            manufacturer, part_no = (
+                module.get("manufacturer", ""),
+                module.get("part_no", ""),
+            )
             module_type, slot = module.get("type", ""), module.get("slot", "")
-            if not _matches(search_text, size, speed, manufacturer, part_no, module_type, slot):
+            if not _matches(
+                search_text, size, speed, manufacturer, part_no, module_type, slot
+            ):
                 continue
             props = [
-                (label, value) for label, value in (
-                    (_("Slot"), slot), (_("Type"), module_type),
-                    (_("Manufacturer"), manufacturer), (_("Part Number"), part_no),
-                ) if value
+                (label, value)
+                for label, value in (
+                    (_("Slot"), slot),
+                    (_("Type"), module_type),
+                    (_("Manufacturer"), manufacturer),
+                    (_("Part Number"), part_no),
+                )
+                if value
             ]
-            cards.append(create_info_card(
-                f"{manufacturer} {part_no}".strip() or f"{size} {module_type}",
-                f"{size} @ {speed}" if speed else size,
-                "memory-symbolic",
-                props,
-            ))
+            cards.append(
+                create_info_card(
+                    f"{manufacturer} {part_no}".strip() or f"{size} {module_type}",
+                    f"{size} @ {speed}" if speed else size,
+                    "memory-symbolic",
+                    props,
+                )
+            )
         return cards
 
     def _machine_cards(self, search_text: str) -> list:
@@ -191,7 +214,9 @@ class SearchHandler:
         cards = []
         system = f"{machine.get('system', '')} {machine.get('product', '')}".strip()
         if _matches(search_text, system):
-            cards.append(create_info_card(system, _("System Information"), "computer-symbolic"))
+            cards.append(
+                create_info_card(system, _("System Information"), "computer-symbolic")
+            )
         board = f"{machine.get('mobo', '')} {machine.get('mobo_model', '')}".strip()
         if _matches(search_text, board):
             cards.append(create_info_card(board, _("Motherboard"), "computer-symbolic"))
@@ -199,42 +224,73 @@ class SearchHandler:
 
     def _audio_cards(self, search_text: str) -> list:
         return [
-            create_info_card(device.get("name", ""), _driver_text(device), "audio-card-symbolic")
+            create_info_card(
+                device.get("name", ""), _driver_text(device), "audio-card-symbolic"
+            )
             for device in self._section("audio").get("devices", [])
-            if _matches(search_text, device.get("name"), device.get("vendor"), device.get("driver"))
+            if _matches(
+                search_text,
+                device.get("name"),
+                device.get("vendor"),
+                device.get("driver"),
+            )
         ]
 
     def _network_cards(self, search_text: str) -> list:
         cards = []
         for device in self._section("network").get("devices", []):
             interface = device.get("IF", "")
-            if _matches(search_text, device.get("name"), device.get("driver"), interface):
-                subtitle = _("Interface: %s") % interface if interface else _driver_text(device)
-                cards.append(create_info_card(
-                    device.get("name") or interface, subtitle, "network-wired-symbolic",
-                ))
+            if _matches(
+                search_text, device.get("name"), device.get("driver"), interface
+            ):
+                subtitle = (
+                    _("Interface: %s") % interface
+                    if interface
+                    else _driver_text(device)
+                )
+                cards.append(
+                    create_info_card(
+                        device.get("name") or interface,
+                        subtitle,
+                        "network-wired-symbolic",
+                    )
+                )
         return cards
 
     def _disk_cards(self, search_text: str) -> list:
         return [
-            create_info_card(drive.get("model", ""), _("Size: %s") % drive.get("size", ""),
-                             "drive-harddisk-symbolic")
+            create_info_card(
+                drive.get("model", ""),
+                _("Size: %s") % drive.get("size", ""),
+                "drive-harddisk-symbolic",
+            )
             for drive in self._section("disk").get("drives", [])
             if _matches(search_text, drive.get("model"), drive.get("vendor"))
         ]
 
     def _pci_cards(self, search_text: str) -> list:
         return [
-            create_info_card(device.get("name", ""), device.get("category", ""),
-                             CATEGORIES["pci"]["icon"])
+            create_info_card(
+                device.get("name", ""),
+                device.get("category", ""),
+                CATEGORIES["pci"]["icon"],
+            )
             for device in self._section("pci").get("devices", [])
-            if _matches(search_text, device.get("name"), device.get("category"), device.get("full_id"))
+            if _matches(
+                search_text,
+                device.get("name"),
+                device.get("category"),
+                device.get("full_id"),
+            )
         ]
 
     def _usb_cards(self, search_text: str) -> list:
         return [
-            create_info_card(device.get("name", ""), device.get("full_id", ""),
-                             CATEGORIES["usb"]["icon"])
+            create_info_card(
+                device.get("name", ""),
+                device.get("full_id", ""),
+                CATEGORIES["usb"]["icon"],
+            )
             for device in self._section("usb").get("devices", [])
             if _matches(search_text, device.get("name"), device.get("full_id"))
         ]
@@ -245,11 +301,19 @@ class SearchHandler:
         kernel = self._section("kernel").get("version", "") or system.get("kernel", "")
         if not _matches(search_text, distro, kernel):
             return []
-        props = [(label, value) for label, value in
-                 ((_("Distribution"), distro), (_("Kernel"), kernel)) if value]
-        return [create_info_card(
-            distro or _("System Information"), _("Kernel: %s") % kernel, "computer-symbolic", props,
-        )]
+        props = [
+            (label, value)
+            for label, value in ((_("Distribution"), distro), (_("Kernel"), kernel))
+            if value
+        ]
+        return [
+            create_info_card(
+                distro or _("System Information"),
+                _("Kernel: %s") % kernel,
+                "computer-symbolic",
+                props,
+            )
+        ]
 
     def _show_no_results(self):
         """Show a message when no search results are found."""

@@ -13,14 +13,28 @@ from big_hardware_info.ui.admin_data import (
     merge_root_data,
 )
 
-ROOT_JSON = json.dumps([{"000#1#0#Battery": [
-    {"001#1#2#ID": "BAT0", "002#0#2#charge": "38.2 Wh (93.1%)", "003#0#2#serial": "B12345"},
-]}])
+ROOT_JSON = json.dumps(
+    [
+        {
+            "000#1#0#Battery": [
+                {
+                    "001#1#2#ID": "BAT0",
+                    "002#0#2#charge": "38.2 Wh (93.1%)",
+                    "003#0#2#serial": "B12345",
+                },
+            ]
+        }
+    ]
+)
 
 
 def _collect(returncode: int | None, stdout: str = "", pkexec: bool = True) -> tuple:
-    with patch("big_hardware_info.ui.admin_data.os.access", return_value=pkexec), \
-         patch.object(BaseCollector, "run_command_status", return_value=(returncode, stdout, "")) as run:
+    with (
+        patch("big_hardware_info.ui.admin_data.os.access", return_value=pkexec),
+        patch.object(
+            BaseCollector, "run_command_status", return_value=(returncode, stdout, "")
+        ) as run,
+    ):
         outcome = collect_root_data()
     return outcome, run
 
@@ -29,7 +43,11 @@ def test_root_command_names_programs_by_path() -> None:
     # A bare name resolves through the caller's PATH, which the same user
     # can write to: a planted pkexec could fake the password dialog, a
     # planted inxi would run as root.
-    assert INXI_ROOT_COMMAND[:3] == ["/usr/bin/pkexec", "--disable-internal-agent", "/usr/bin/inxi"]
+    assert INXI_ROOT_COMMAND[:3] == [
+        "/usr/bin/pkexec",
+        "--disable-internal-agent",
+        "/usr/bin/inxi",
+    ]
     assert "-z" not in INXI_ROOT_COMMAND
 
 
@@ -41,14 +59,19 @@ def test_root_data_parsed() -> None:
     assert run.call_args.kwargs["timeout"] is None
 
 
-@pytest.mark.parametrize(("returncode", "stdout", "expected"), [
-    (126, "", RootCollection.CANCELLED),
-    (127, "", RootCollection.FAILED),
-    (None, "", RootCollection.FAILED),
-    (0, "Error 1: You can't run option in an IRC client!", RootCollection.FAILED),
-    (0, "[{", RootCollection.FAILED),
-])
-def test_root_run_refusals(returncode: int | None, stdout: str, expected: RootCollection) -> None:
+@pytest.mark.parametrize(
+    ("returncode", "stdout", "expected"),
+    [
+        (126, "", RootCollection.CANCELLED),
+        (127, "", RootCollection.FAILED),
+        (None, "", RootCollection.FAILED),
+        (0, "Error 1: You can't run option in an IRC client!", RootCollection.FAILED),
+        (0, "[{", RootCollection.FAILED),
+    ],
+)
+def test_root_run_refusals(
+    returncode: int | None, stdout: str, expected: RootCollection
+) -> None:
     (outcome, data), _run = _collect(returncode, stdout)
     assert (outcome, data) == (expected, None)
 
@@ -63,20 +86,38 @@ def test_merge_fills_only_unknown_fields() -> None:
     # pkexec clears the desktop environment, so the root run reports a console.
     base = {
         "system": {"desktop": "KDE Plasma", "wm": "kwin_wayland"},
-        "machine": {"serial": "<superuser required>", "uuid": "<superuser required>", "type": "Desktop"},
-        "memory": {"modules": [{"slot": "DIMM0", "serial": "N/A"}, {"slot": "DIMM1", "serial": "N/A"}]},
+        "machine": {
+            "serial": "<superuser required>",
+            "uuid": "<superuser required>",
+            "type": "Desktop",
+        },
+        "memory": {
+            "modules": [
+                {"slot": "DIMM0", "serial": "N/A"},
+                {"slot": "DIMM1", "serial": "N/A"},
+            ]
+        },
         "gpu": {"devices": [{"name": "TU116"}]},
         "processes": {"cpu_top": [{"command": "kwin", "mem": ""}]},
     }
     root = {
         "system": {"desktop": "", "wm": "", "dm": "SDDM"},
         "machine": {"serial": "M80-ABC", "uuid": "N/A", "type": "Desktop"},
-        "memory": {"modules": [{"slot": "DIMM1", "serial": "3C4D"}, {"slot": "DIMM0", "serial": "1A2B"}]},
+        "memory": {
+            "modules": [
+                {"slot": "DIMM1", "serial": "3C4D"},
+                {"slot": "DIMM0", "serial": "1A2B"},
+            ]
+        },
         "gpu": {"devices": [{"name": "TU116"}, {"name": "llvmpipe"}]},
         "processes": {"cpu_top": [{"command": "inxi", "mem": "2.1"}]},
     }
     merged = merge_root_data(base, root)
-    assert merged["system"] == {"desktop": "KDE Plasma", "wm": "kwin_wayland", "dm": "SDDM"}
+    assert merged["system"] == {
+        "desktop": "KDE Plasma",
+        "wm": "kwin_wayland",
+        "dm": "SDDM",
+    }
     assert merged["machine"]["serial"] == "M80-ABC"
     assert merged["machine"]["uuid"] == "N/A"
     assert [m["serial"] for m in merged["memory"]["modules"]] == ["1A2B", "3C4D"]
@@ -89,10 +130,16 @@ def test_export_stops_when_prompt_dismissed() -> None:
     from big_hardware_info.ui import dialogs
 
     window = type("Window", (), {"hardware_data": {"cpu": {"model": "x"}}})()
-    with patch.object(dialogs, "collect_root_data", return_value=(RootCollection.CANCELLED, None)):
+    with patch.object(
+        dialogs, "collect_root_data", return_value=(RootCollection.CANCELLED, None)
+    ):
         assert dialogs._resolve_export_data(window, filter_sensitive=False) is None
-    with patch.object(dialogs, "collect_root_data", return_value=(RootCollection.FAILED, None)), \
-         pytest.raises(dialogs.RootCollectionFailed):
+    with (
+        patch.object(
+            dialogs, "collect_root_data", return_value=(RootCollection.FAILED, None)
+        ),
+        pytest.raises(dialogs.RootCollectionFailed),
+    ):
         dialogs._resolve_export_data(window, filter_sensitive=False)
 
 

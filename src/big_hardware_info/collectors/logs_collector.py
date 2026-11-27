@@ -18,14 +18,14 @@ JOURNAL_MAX_LINES = 1000
 class LogsCollector(BaseCollector):
     """
     Collector for system error and warning logs.
-    
+
     Gathers information from dmesg and journalctl.
     """
-    
+
     def collect(self) -> dict:
         """
         Collect all log information.
-        
+
         Returns:
             Dictionary containing log data.
         """
@@ -33,37 +33,36 @@ class LogsCollector(BaseCollector):
             "dmesg_errors": self.collect_dmesg_errors(),
             "journal_errors": self.collect_journal_errors(),
         }
-    
+
     def collect_dmesg_errors(self) -> dict:
         """
         Collect error and warning messages from dmesg.
-        
+
         Returns:
             Dictionary with dmesg error data.
         """
         if not self.command_exists("dmesg"):
             return {"error": "dmesg command not found"}
-        
+
         # Get errors and warnings without timestamps for cleaner output
         success, stdout, stderr = self.run_command(
-            ["dmesg", "-t", "--level=alert,crit,err,warn"],
-            timeout=30
+            ["dmesg", "-t", "--level=alert,crit,err,warn"], timeout=30
         )
-        
+
         if not success:
             # Try without level filtering (older dmesg versions)
             success, stdout, stderr = self.run_command(["dmesg"])
             if not success:
                 return {"error": stderr or "dmesg command failed"}
-        
+
         # Parse into structured data
         errors = []
         warnings = []
-        
+
         for line in map(str.strip, stdout.split("\n")):
             if not line:
                 continue
-            
+
             # Try to categorize
             lower_line = line.lower()
             if "error" in lower_line or "fail" in lower_line or "crit" in lower_line:
@@ -73,7 +72,7 @@ class LogsCollector(BaseCollector):
             else:
                 # Default to warning if we used --level filter
                 warnings.append(line)
-        
+
         return {
             "errors": errors,
             "warnings": warnings,
@@ -81,23 +80,29 @@ class LogsCollector(BaseCollector):
             "warning_count": len(warnings),
             "raw": stdout,
         }
-    
+
     def collect_journal_errors(self) -> dict:
         """
         Collect error messages from systemd journal.
-        
+
         Returns:
             Dictionary with journald error data.
         """
         if not self.command_exists("journalctl"):
             return {"error": "journalctl command not found"}
-        
+
         success, stdout, stderr = self.run_command(
             [
-                "journalctl", "-p", "err", "-b", "-n", str(JOURNAL_MAX_LINES),
-                "--truncate-newline", "--no-pager",
+                "journalctl",
+                "-p",
+                "err",
+                "-b",
+                "-n",
+                str(JOURNAL_MAX_LINES),
+                "--truncate-newline",
+                "--no-pager",
             ],
-            timeout=60
+            timeout=60,
         )
 
         if not success:

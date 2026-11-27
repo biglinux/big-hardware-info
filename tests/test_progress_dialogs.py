@@ -11,12 +11,16 @@ pytestmark = pytest.mark.gtk
 
 def _run_app(activate) -> None:
     import gi
+
     gi.require_version("Adw", "1")
     from gi.repository import Adw, Gio
 
     class _App(Adw.Application):
         def __init__(self) -> None:
-            super().__init__(application_id="test.biglinux.bhi.progress", flags=Gio.ApplicationFlags.FLAGS_NONE)
+            super().__init__(
+                application_id="test.biglinux.bhi.progress",
+                flags=Gio.ApplicationFlags.FLAGS_NONE,
+            )
 
         def do_activate(self) -> None:
             window = Adw.ApplicationWindow(application=self)
@@ -40,7 +44,9 @@ def test_admin_collection_shows_progress(monkeypatch: pytest.MonkeyPatch) -> Non
     seen: dict[str, object] = {}
 
     def activate(app, window) -> None:
-        controller = admin_data.AdminDataController(window, on_complete=lambda data: seen.setdefault("data", data))
+        controller = admin_data.AdminDataController(
+            window, on_complete=lambda data: seen.setdefault("data", data)
+        )
         controller.collect(Gtk.Button())
 
         def during() -> bool:

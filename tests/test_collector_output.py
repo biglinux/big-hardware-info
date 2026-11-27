@@ -37,8 +37,14 @@ def test_mhwd_kernels_without_drivers() -> None:
         ("mhwd", "-li"): (False, "", "error"),
         ("mhwd-kernel", "-li"): (True, "\x1b[1m* linux612\x1b[0m", ""),
     }
-    with patch.object(collector, "command_exists", side_effect=lambda name: name != "big-drivers"), \
-         patch.object(collector, "run_command", side_effect=lambda cmd, **_: replies[tuple(cmd)]):
+    with (
+        patch.object(
+            collector, "command_exists", side_effect=lambda name: name != "big-drivers"
+        ),
+        patch.object(
+            collector, "run_command", side_effect=lambda cmd, **_: replies[tuple(cmd)]
+        ),
+    ):
         mhwd = collector.collect_mhwd()
 
     assert mhwd["installed_kernels"] == "* linux612"
@@ -46,10 +52,15 @@ def test_mhwd_kernels_without_drivers() -> None:
 
 def test_journal_read_is_bounded() -> None:
     # A coredump entry spans its whole stack trace: -n alone counts entries.
-    output = "\n".join(f"Nov 27 14:16:{n % 60:02} host app[1]: frame #{n}" for n in range(3 * JOURNAL_MAX_LINES))
+    output = "\n".join(
+        f"Nov 27 14:16:{n % 60:02} host app[1]: frame #{n}"
+        for n in range(3 * JOURNAL_MAX_LINES)
+    )
     collector = LogsCollector()
-    with patch.object(collector, "command_exists", return_value=True), \
-         patch.object(collector, "run_command", return_value=(True, output, "")) as run:
+    with (
+        patch.object(collector, "command_exists", return_value=True),
+        patch.object(collector, "run_command", return_value=(True, output, "")) as run,
+    ):
         journal = collector.collect_journal_errors()
 
     argv = run.call_args.args[0]
@@ -71,9 +82,18 @@ LPSTAT_S = "system default destination: Office\ndevice for Office: ipp://printer
 
 def test_printer_queues_parsed() -> None:
     collector = SystemCollector()
-    replies = {("lpstat", "-p"): (True, LPSTAT_P, ""), ("lpstat", "-s"): (True, LPSTAT_S, "")}
-    with patch.object(collector, "command_exists", side_effect=lambda name: name == "lpstat"), \
-         patch.object(collector, "run_command", side_effect=lambda cmd, **_: replies[tuple(cmd)]):
+    replies = {
+        ("lpstat", "-p"): (True, LPSTAT_P, ""),
+        ("lpstat", "-s"): (True, LPSTAT_S, ""),
+    }
+    with (
+        patch.object(
+            collector, "command_exists", side_effect=lambda name: name == "lpstat"
+        ),
+        patch.object(
+            collector, "run_command", side_effect=lambda cmd, **_: replies[tuple(cmd)]
+        ),
+    ):
         printer = collector.collect_printer()
 
     assert printer["queues"] == [

@@ -15,7 +15,9 @@ from big_hardware_info.utils.i18n import _
 class HardwareSectionView(Gtk.Box):
     """Base class for hardware section views (subclasses override ``render``)."""
 
-    def __init__(self, copy_text_callback: Callable[[str, str], None], **kwargs: Any) -> None:
+    def __init__(
+        self, copy_text_callback: Callable[[str, str], None], **kwargs: Any
+    ) -> None:
         """copy_text_callback(text, title) copies and confirms, as MainWindow does."""
         super().__init__(orientation=Gtk.Orientation.VERTICAL, spacing=8, **kwargs)
         self._copy_text_callback = copy_text_callback
@@ -45,14 +47,14 @@ class HardwareSectionView(Gtk.Box):
     def create_info_row(self, label: str, value: str) -> Gtk.Box:
         row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
         row.add_css_class("info-row")
-        
+
         label_widget = Gtk.Label(label=label)
         label_widget.add_css_class("dim-label")
         label_widget.set_halign(Gtk.Align.START)
         label_widget.set_width_chars(15)
         label_widget.set_xalign(0)
         row.append(label_widget)
-        
+
         value_widget = Gtk.Label(label=value)
         value_widget.set_halign(Gtk.Align.END)
         value_widget.set_hexpand(True)
@@ -60,9 +62,9 @@ class HardwareSectionView(Gtk.Box):
         value_widget.set_xalign(1)
         value_widget.set_selectable(True)
         row.append(value_widget)
-        
+
         return row
-    
+
     def create_info_grid(
         self,
         items: list[tuple[str, Any]],
@@ -150,5 +152,5 @@ class HardwareSectionView(Gtk.Box):
 
     def clean_percentage_string(self, value: str) -> str:
         if isinstance(value, str) and "(" in value:
-            return re.sub(r'\s*\([0-9.]+%\)', '', value).strip()
+            return re.sub(r"\s*\([0-9.]+%\)", "", value).strip()
         return value

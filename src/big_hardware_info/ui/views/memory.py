@@ -19,7 +19,7 @@ from big_hardware_info.utils.i18n import _
 class MemorySectionView(HardwareSectionView):
     """
     View component for displaying memory information.
-    
+
     Displays:
     - Usage hero card with total memory and usage bar
     - Memory modules (RAM sticks) details
@@ -30,51 +30,51 @@ class MemorySectionView(HardwareSectionView):
     def __init__(self, **kwargs) -> None:
         super().__init__(**kwargs)
         self._disk_data: dict[str, Any] = {}
-    
+
     def set_disk_data(self, disk_data: dict[str, Any]) -> None:
         """
         Set disk data for swap information.
-        
+
         Args:
             disk_data: Disk hardware data containing swap entries.
         """
         self._disk_data = disk_data or {}
-    
+
     def render(self, data: dict[str, Any]) -> None:
         """
         Render memory information.
-        
+
         Args:
             data: Memory hardware data dictionary.
         """
         self.clear()
-        
+
         if not data:
             self.show_no_data(_("No memory information available"))
             return
-        
+
         # Render sections
         self._render_hero_card(data)
         self._render_modules(data)
         self._render_swap_section()
-    
+
     def _render_hero_card(self, data: dict[str, Any]) -> None:
         """Render the main memory usage hero card."""
         hero_card = self.create_hero_card()
-        
+
         # Header with icon
         header = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
         icon = ui.icon("memory-symbolic", 32)
         icon.add_css_class("accent")
         header.append(icon)
-        
+
         total = data.get("total", "Unknown")
         title = Gtk.Label(label=_("Total Memory:") + " " + str(total))
         title.add_css_class("hero-title")
         title.set_hexpand(True)
         title.set_halign(Gtk.Align.START)
         header.append(title)
-        
+
         # Copy button for memory info
         copy_btn = Gtk.Button()
         copy_btn.set_icon_name("edit-copy-symbolic")
@@ -83,18 +83,18 @@ class MemorySectionView(HardwareSectionView):
         copy_btn.set_valign(Gtk.Align.CENTER)
         copy_btn.connect("clicked", lambda b, d=data: self._copy_memory_data(d))
         header.append(copy_btn)
-        
+
         hero_card.append(header)
-        
+
         # Usage bar
         used_percent = data.get("used_percent", 0)
         if isinstance(used_percent, (int, float)) and used_percent > 0:
             bar_container = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
-            
+
             # Labels row
             usage_labels = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL)
             usage_labels.set_hexpand(True)
-            
+
             used = data.get("used", "")
             used_clean = self.clean_percentage_string(used)
 
@@ -135,10 +135,12 @@ class MemorySectionView(HardwareSectionView):
             array_items.append((_("Slots"), data.get("slots")))
         if data.get("max_module_size"):
             note = f" ({data.get('note')})" if data.get("note") else ""
-            array_items.append((
-                _("Max Module Size"),
-                f"{data.get('max_module_size')}{note}",
-            ))
+            array_items.append(
+                (
+                    _("Max Module Size"),
+                    f"{data.get('max_module_size')}{note}",
+                )
+            )
         if data.get("ec"):
             array_items.append((_("ECC"), data.get("ec")))
 
@@ -314,42 +316,48 @@ class MemorySectionView(HardwareSectionView):
         settings_header.add_css_class("device-title")
         settings_header.set_halign(Gtk.Align.START)
         settings_card.append(settings_header)
-        
+
         settings_items = [
             (_("Swappiness"), swap_kernel.get("swappiness", "")),
             (_("Cache Pressure"), swap_kernel.get("cache_pressure", "")),
             (_("ZSwap"), swap_kernel.get("zswap", "")),
             (_("Compressor"), swap_kernel.get("compressor", "")),
         ]
-        
-        settings_grid = self.create_info_grid(settings_items, columns=2, column_spacing=32)
+
+        settings_grid = self.create_info_grid(
+            settings_items, columns=2, column_spacing=32
+        )
         settings_card.append(settings_grid)
-        
+
         self.append(settings_card)
-    
+
     def _render_swap_entry(self, swap: dict[str, Any]) -> None:
         """Render a single swap entry card."""
         swap_card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
         swap_card.add_css_class("card")
-        
+
         # Header
         swap_header = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
-        
+
         # Icon based on type
         swap_type = swap.get("type", "").lower()
-        icon_name = "drive-harddisk-solidstate-symbolic" if "zram" in swap_type else "drive-harddisk-symbolic"
-        
+        icon_name = (
+            "drive-harddisk-solidstate-symbolic"
+            if "zram" in swap_type
+            else "drive-harddisk-symbolic"
+        )
+
         swap_icon = ui.icon(icon_name, 24)
         swap_icon.add_css_class("accent")
         swap_header.append(swap_icon)
-        
+
         # Title
         swap_id = swap.get("id", "Swap")
         swap_type_display = swap.get("type", "").upper()
         swap_title = Gtk.Label(label=f"{swap_id} ({swap_type_display})")
         swap_title.add_css_class("device-title")
         swap_header.append(swap_title)
-        
+
         # Size badge
         swap_size = swap.get("size", "")
         if swap_size:
@@ -358,14 +366,14 @@ class MemorySectionView(HardwareSectionView):
             size_badge.set_halign(Gtk.Align.END)
             size_badge.set_hexpand(True)
             swap_header.append(size_badge)
-        
+
         swap_card.append(swap_header)
-        
+
         # Usage bar
         used_percent = swap.get("used_percent", 0)
         if isinstance(used_percent, (int, float)):
             bar_container = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
-            
+
             bar = Gtk.ProgressBar()
             bar.set_fraction(used_percent / 100.0 if used_percent > 0 else 0)
             bar.add_css_class("usage-bar")
@@ -376,9 +384,9 @@ class MemorySectionView(HardwareSectionView):
             else:
                 bar.add_css_class("success")
             bar_container.append(bar)
-            
+
             # Usage info - clean percentage
-            used_str = swap.get('used', '')
+            used_str = swap.get("used", "")
             used_clean = self.clean_percentage_string(used_str)
             usage_label = Gtk.Label(
                 label=_("Used:") + " " + used_clean + f" ({used_percent:.1f}%)"
@@ -386,9 +394,9 @@ class MemorySectionView(HardwareSectionView):
             usage_label.add_css_class("info-label")
             usage_label.set_halign(Gtk.Align.END)
             bar_container.append(usage_label)
-            
+
             swap_card.append(bar_container)
-        
+
         # Details
         details = []
         if swap.get("priority"):
@@ -397,15 +405,15 @@ class MemorySectionView(HardwareSectionView):
             details.append(_("Compression:") + " " + str(swap["comp"]))
         if swap.get("dev"):
             details.append(_("Device:") + " " + str(swap["dev"]))
-        
+
         if details:
             detail_label = Gtk.Label(label=" | ".join(details))
             detail_label.add_css_class("device-subtitle")
             detail_label.set_halign(Gtk.Align.START)
             swap_card.append(detail_label)
-        
+
         self.append(swap_card)
-    
+
     def _copy_memory_data(self, data: dict[str, Any]) -> None:
         """Copy memory data to clipboard as readable text."""
         lines = [
@@ -421,13 +429,13 @@ class MemorySectionView(HardwareSectionView):
                 else str(data.get("used_percent", "N/A"))
             ),
         ]
-        
+
         if data.get("capacity"):
             lines.append(_("Capacity:") + " " + str(data.get("capacity")))
         if data.get("modules_count"):
             lines.append(_("Modules:") + " " + str(data.get("modules_count")))
         if data.get("slots"):
             lines.append(_("Slots:") + " " + str(data.get("slots")))
-        
+
         text = "\n".join(lines)
         self._copy_text_callback(text, "")

@@ -15,10 +15,12 @@ pytestmark = pytest.mark.gtk
 
 
 def test_window_survives_broken_data(
-    tmp_path, monkeypatch: pytest.MonkeyPatch,
+    tmp_path,
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """With memory=None and a bare inxi_error, 17 sections still appear."""
     import gi
+
     gi.require_version("Gtk", "4.0")
     gi.require_version("Adw", "1")
     from gi.repository import Adw, Gio, GLib
@@ -34,7 +36,7 @@ def test_window_survives_broken_data(
     def fake_collect(self, progress_callback=None):
         return {
             "inxi_error": "simulated",
-            "memory": None,          # known crash path for SummaryRenderer
+            "memory": None,  # known crash path for SummaryRenderer
             "gpu": {},
             "cpu": {},
             "system": {},

@@ -57,7 +57,9 @@ class AiHelpRenderer(SectionRenderer):
         search_entry.connect(
             "search-changed",
             lambda entry: self._on_search_changed(
-                groups, expander, entry.get_text(),
+                groups,
+                expander,
+                entry.get_text(),
             ),
         )
 
@@ -86,7 +88,8 @@ class AiHelpRenderer(SectionRenderer):
                 "(Wi-Fi, suspend, GPU, audio, updates…). Click a row to "
                 "review and copy. Replies in %(lang)s; sensitive data "
                 "(MAC, IP, serial) is removed before sharing."
-            ) % {"n": count, "lang": lang},
+            )
+            % {"n": count, "lang": lang},
             css_classes=["dim-label"],
             selectable=True,
             wrap=True,
@@ -108,7 +111,8 @@ class AiHelpRenderer(SectionRenderer):
     # ---------------- groups ------------------------------------------------
 
     def _build_groups(
-        self, prompts: list[Prompt],
+        self,
+        prompts: list[Prompt],
     ) -> dict[str, Adw.PreferencesGroup]:
         groups: dict[str, Adw.PreferencesGroup] = {}
         rows_per_group: dict[str, list[Adw.ActionRow]] = {}
@@ -174,7 +178,9 @@ class AiHelpRenderer(SectionRenderer):
         ).lower()
 
     def _apply_filter(
-        self, groups: dict[str, Adw.PreferencesGroup], query: str,
+        self,
+        groups: dict[str, Adw.PreferencesGroup],
+        query: str,
     ) -> None:
         needle = query.strip().lower()
         for group in groups.values():
@@ -195,7 +201,9 @@ class AiHelpRenderer(SectionRenderer):
             if isinstance(widget, Adw.ActionRow):
                 yield widget
                 continue
-            child = widget.get_first_child() if hasattr(widget, "get_first_child") else None
+            child = (
+                widget.get_first_child() if hasattr(widget, "get_first_child") else None
+            )
             while child is not None:
                 stack.append(child)
                 child = child.get_next_sibling()
@@ -220,10 +228,8 @@ class AiHelpRenderer(SectionRenderer):
         body_box.set_margin_end(12)
 
         hint = ui.label(
-            _(
-                "Edit the <fill in> placeholders, then press Copy. "
-                "Reply in %(lang)s."
-            ) % {"lang": detect_reply_language()},
+            _("Edit the <fill in> placeholders, then press Copy. Reply in %(lang)s.")
+            % {"lang": detect_reply_language()},
             css_classes=["dim-label"],
             wrap=True,
         )
@@ -282,4 +288,3 @@ class AiHelpRenderer(SectionRenderer):
         start, end = buffer.get_bounds()
         text = buffer.get_text(start, end, True)
         self.copy_to_clipboard(text, title)
-

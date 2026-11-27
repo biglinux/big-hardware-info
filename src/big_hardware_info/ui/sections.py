@@ -176,6 +176,7 @@ def render_all(
     inside a renderer does not propagate to the caller.
     """
     for cat_id, renderer in sections:
+
         def content_func(_cat_id=cat_id, _renderer=renderer) -> None:
             try:
                 _renderer(window)
@@ -184,9 +185,11 @@ def render_all(
                     "Renderer for section %s raised — section left empty",
                     _cat_id,
                 )
+
         try:
             add_section(cat_id, content_func)
         except Exception:
             logger.exception(
-                "add_section failed for %s — skipping", cat_id,
+                "add_section failed for %s — skipping",
+                cat_id,
             )

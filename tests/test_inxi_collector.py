@@ -41,7 +41,7 @@ class TestLooksLikeInxiFailure:
         assert _looks_like_inxi_failure(None)  # type: ignore[arg-type]
 
     def test_json_with_leading_whitespace_is_not_failure(self) -> None:
-        assert not _looks_like_inxi_failure("\n  [{\"x\": 1}]")
+        assert not _looks_like_inxi_failure('\n  [{"x": 1}]')
 
 
 class TestInxiCollectorFailurePaths:
@@ -51,21 +51,27 @@ class TestInxiCollectorFailurePaths:
         collector = InxiCollector()
         diag = "Error 1: You can't run option help in an IRC client!"
 
-        with patch.object(collector, "command_exists", return_value=True), \
-             patch.object(collector, "run_command", return_value=(True, diag, "")):
+        with (
+            patch.object(collector, "command_exists", return_value=True),
+            patch.object(collector, "run_command", return_value=(True, diag, "")),
+        ):
             result = collector.collect()
 
         assert "data" not in result
         assert "error" in result
-        assert "inxi returned diagnostic text" in result["error"] or \
-               "failed" in result["error"]
+        assert (
+            "inxi returned diagnostic text" in result["error"]
+            or "failed" in result["error"]
+        )
 
     def test_valid_json_returns_data(self) -> None:
         collector = InxiCollector()
         payload = '[{"000#1#0#System": []}]'
 
-        with patch.object(collector, "command_exists", return_value=True), \
-             patch.object(collector, "run_command", return_value=(True, payload, "")):
+        with (
+            patch.object(collector, "command_exists", return_value=True),
+            patch.object(collector, "run_command", return_value=(True, payload, "")),
+        ):
             result = collector.collect()
 
         assert "data" in result
@@ -82,8 +88,10 @@ class TestInxiCollectorFailurePaths:
         collector = InxiCollector()
         section_payload = '[{"000#1#0#System": []}]'
 
-        with patch.object(collector, "command_exists", return_value=True), \
-             patch.object(collector, "run_command") as mock_run:
+        with (
+            patch.object(collector, "command_exists", return_value=True),
+            patch.object(collector, "run_command") as mock_run,
+        ):
             mock_run.side_effect = [
                 (False, "", "Command timed out"),
                 (False, "", "Command timed out"),
@@ -119,11 +127,19 @@ class TestSubprocessEnvironment:
                 return {}
 
         collector = _TestCollector()
-        fake_result = type("R", (), {
-            "returncode": 0, "stdout": "ok\n", "stderr": "",
-        })()
-        with patch("big_hardware_info.collectors.base_collector.subprocess.run",
-                   return_value=fake_result) as mock_run:
+        fake_result = type(
+            "R",
+            (),
+            {
+                "returncode": 0,
+                "stdout": "ok\n",
+                "stderr": "",
+            },
+        )()
+        with patch(
+            "big_hardware_info.collectors.base_collector.subprocess.run",
+            return_value=fake_result,
+        ) as mock_run:
             collector.run_command(["echo", "ok"])
 
         _, kwargs = mock_run.call_args
@@ -140,8 +156,12 @@ class TestSubprocessEnvironment:
 
 def test_inxi_skips_wan_lookup() -> None:
     collector = InxiCollector()
-    with patch.object(collector, "command_exists", return_value=True), \
-         patch.object(collector, "run_command", return_value=(False, "", "timed out")) as run:
+    with (
+        patch.object(collector, "command_exists", return_value=True),
+        patch.object(
+            collector, "run_command", return_value=(False, "", "timed out")
+        ) as run,
+    ):
         collector.collect()
 
     for call in run.call_args_list:

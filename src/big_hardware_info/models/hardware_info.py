@@ -12,10 +12,10 @@ from typing import Any
 class HardwareInfo:
     """
     Main container for all hardware information.
-    
+
     Stores data from all collectors in a unified structure.
     """
-    
+
     # Inxi data (main hardware info)
     cpu: dict[str, Any] = field(default_factory=dict)
     gpu: dict[str, Any] = field(default_factory=dict)
@@ -27,25 +27,25 @@ class HardwareInfo:
     sensors: dict[str, Any] = field(default_factory=dict)
     bluetooth: dict[str, Any] = field(default_factory=dict)
     webcam: dict[str, Any] = field(default_factory=dict)
-    
+
     # Bus/Port Headers (Inxi data)
     usb: dict[str, Any] = field(default_factory=dict)
     pci: dict[str, Any] = field(default_factory=dict)
-    
+
     # USB and PCI Inxi data (with driver info)
     usb_inxi: dict[str, Any] = field(default_factory=dict)
     pci_inxi: dict[str, Any] = field(default_factory=dict)
-    
+
     # Storage
     disk: dict[str, Any] = field(default_factory=dict)
-    
+
     # System
     system: dict[str, Any] = field(default_factory=dict)
     repos: dict[str, Any] = field(default_factory=dict)
-    
+
     # Devices
     sdio: dict[str, Any] = field(default_factory=dict)
-    
+
     # Configuration
     kernel: dict[str, Any] = field(default_factory=dict)
     fstab: dict[str, Any] = field(default_factory=dict)
@@ -55,18 +55,18 @@ class HardwareInfo:
     efi: dict[str, Any] = field(default_factory=dict)
     acpi: dict[str, Any] = field(default_factory=dict)
     rfkill: dict[str, Any] = field(default_factory=dict)
-    
+
     # Other
     printer: dict[str, Any] = field(default_factory=dict)
     disk_usage: dict[str, Any] = field(default_factory=dict)
     install_date: dict[str, Any] = field(default_factory=dict)
-    
+
     # Logs
     logs: dict[str, Any] = field(default_factory=dict)
 
     # AI diagnostic command outputs (collected by AiDiagnosticsCollector)
     ai_diag: dict[str, Any] = field(default_factory=dict)
-    
+
     def to_dict(self) -> dict:
         """Convert to dictionary."""
         return asdict(self)

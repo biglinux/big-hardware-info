@@ -15,5 +15,6 @@ def test_pci_renderer_imports_keywords_from_constants() -> None:
 
 def test_main_window_does_not_redefine_keywords() -> None:
     from big_hardware_info.ui import main_window
+
     # Module must not redefine the list — we want one source of truth.
     assert not hasattr(main_window, "PCI_INFRASTRUCTURE_KEYWORDS")

@@ -7,14 +7,38 @@ import pytest
 pytestmark = pytest.mark.gtk
 
 DATA = {
-    "cpu": {"model": "13th Gen Intel Core i5-13400", "cores": 10, "threads": 16,
-            "scaling_governor": "schedutil", "flags": "avx avx2"},
-    "disk": {"drives": [
-        {"model": "SNV2S2000G", "vendor": "Kingston", "size": "1.82 TiB", "type": "NVMe"},
-        {"model": "DataTraveler 3.0", "vendor": "Kingston", "size": "28.88 GiB", "type": "USB"},
-    ]},
-    "pci": {"devices": [{"name": "TU116 [GeForce GTX 1660 Ti]", "category": "VGA compatible controller",
-                         "full_id": "10de:2182"}]},
+    "cpu": {
+        "model": "13th Gen Intel Core i5-13400",
+        "cores": 10,
+        "threads": 16,
+        "scaling_governor": "schedutil",
+        "flags": "avx avx2",
+    },
+    "disk": {
+        "drives": [
+            {
+                "model": "SNV2S2000G",
+                "vendor": "Kingston",
+                "size": "1.82 TiB",
+                "type": "NVMe",
+            },
+            {
+                "model": "DataTraveler 3.0",
+                "vendor": "Kingston",
+                "size": "28.88 GiB",
+                "type": "USB",
+            },
+        ]
+    },
+    "pci": {
+        "devices": [
+            {
+                "name": "TU116 [GeForce GTX 1660 Ti]",
+                "category": "VGA compatible controller",
+                "full_id": "10de:2182",
+            }
+        ]
+    },
 }
 
 

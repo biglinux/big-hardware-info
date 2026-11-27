@@ -34,11 +34,14 @@ def upload_to_filebin(file_path: str) -> tuple[bool, str]:
             [
                 "curl",
                 "--silent",
-                "--data-binary", f"@{file_path}",
-                "-H", f"filename: {filename}",
+                "--data-binary",
+                f"@{file_path}",
+                "-H",
+                f"filename: {filename}",
                 # The HTTP status follows the body on a line of its own.
-                "--write-out", "\n%{http_code}",
-                "https://filebin.net"
+                "--write-out",
+                "\n%{http_code}",
+                "https://filebin.net",
             ],
             capture_output=True,
             text=True,
@@ -48,18 +51,17 @@ def upload_to_filebin(file_path: str) -> tuple[bool, str]:
     except subprocess.TimeoutExpired:
         return False, _create_friendly_error(
             "timeout",
-            _("Upload timed out. Please check your internet connection and try again.")
+            _("Upload timed out. Please check your internet connection and try again."),
         )
     except FileNotFoundError:
         return False, _create_friendly_error(
-            "curl_not_found",
-            _("The curl command was not found. Please install curl.")
+            "curl_not_found", _("The curl command was not found. Please install curl.")
         )
 
     if result.returncode != 0:
         return False, _create_friendly_error(
             "upload_failed",
-            _("Failed to upload the file. Please check your internet connection.")
+            _("Failed to upload the file. Please check your internet connection."),
         )
 
     body, _newline, status = result.stdout.rpartition("\n")
@@ -72,28 +74,33 @@ def upload_to_filebin(file_path: str) -> tuple[bool, str]:
         if bin_id:
             return True, f"https://filebin.net/{bin_id}"
         return False, _create_friendly_error(
-            "no_url",
-            _("The server did not return a valid URL. Please try again.")
+            "no_url", _("The server did not return a valid URL. Please try again.")
         )
 
     if "maintenance" in body.lower() or "down for" in body.lower():
         return False, _create_friendly_error(
             "maintenance",
-            _("The filebin.net service is temporarily under maintenance. "
-              "Please try again in a few minutes or use the HTML export option.")
+            _(
+                "The filebin.net service is temporarily under maintenance. "
+                "Please try again in a few minutes or use the HTML export option."
+            ),
         )
 
     if status in ("502", "503", "504"):
         return False, _create_friendly_error(
             "server_error",
-            _("The filebin.net server is temporarily unavailable. "
-              "Please try again later or use the HTML export option.")
+            _(
+                "The filebin.net server is temporarily unavailable. "
+                "Please try again later or use the HTML export option."
+            ),
         )
 
     return False, _create_friendly_error(
         "server_error",
-        _("The filebin.net server returned an unexpected response. "
-          "Please try again later or use the HTML export option.")
+        _(
+            "The filebin.net server returned an unexpected response. "
+            "Please try again later or use the HTML export option."
+        ),
     )
 
 

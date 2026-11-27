@@ -4,7 +4,9 @@ import sys
 import pytest
 
 # Ensure local src is first in sys.path so tests import the local package, not an installed one
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "src")))
+sys.path.insert(
+    0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "src"))
+)
 
 
 def _display_available() -> bool:
@@ -23,7 +25,9 @@ def pytest_configure(config: pytest.Config) -> None:
     config.addinivalue_line("markers", "gtk: builds GTK widgets and needs a display")
 
 
-def pytest_collection_modifyitems(config: pytest.Config, items: list[pytest.Item]) -> None:
+def pytest_collection_modifyitems(
+    config: pytest.Config, items: list[pytest.Item]
+) -> None:
     gtk_items = [item for item in items if item.get_closest_marker("gtk")]
     if not gtk_items or _display_available():
         return

@@ -33,7 +33,9 @@ class AppConfig:
             logger.error(f"Ignoring unreadable configuration {self.config_file}: {e}")
             return {}
         if not isinstance(config, dict):
-            logger.error(f"Ignoring configuration {self.config_file}: not a JSON object")
+            logger.error(
+                f"Ignoring configuration {self.config_file}: not a JSON object"
+            )
             return {}
         return config
 
@@ -41,7 +43,9 @@ class AppConfig:
         """Replace the configuration file atomically; on failure the values stay in memory."""
         try:
             os.makedirs(self.config_dir, exist_ok=True)
-            fd, temp_path = tempfile.mkstemp(dir=self.config_dir, prefix=".config.json.")
+            fd, temp_path = tempfile.mkstemp(
+                dir=self.config_dir, prefix=".config.json."
+            )
             try:
                 with os.fdopen(fd, "w", encoding="utf-8") as f:
                     json.dump(self.config, f, indent=2)

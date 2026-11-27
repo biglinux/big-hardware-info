@@ -22,6 +22,7 @@ def test_translation_names_known_placeholders(catalog: Path) -> None:
         for entry in polib.pofile(str(catalog))
         if entry.msgstr
         for pattern in PLACEHOLDER_RES
-        for name in set(pattern.findall(entry.msgstr)) - set(pattern.findall(entry.msgid))
+        for name in set(pattern.findall(entry.msgstr))
+        - set(pattern.findall(entry.msgid))
     ]
     assert not unknown

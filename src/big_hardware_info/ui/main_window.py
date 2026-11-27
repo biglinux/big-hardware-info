@@ -67,7 +67,8 @@ class MainWindow(Adw.ApplicationWindow):
         # The last root collection, merged again into every refreshed collection.
         self._root_data: dict[str, Any] = {}
         self._admin_controller = AdminDataController(
-            self, on_complete=self._merge_admin_data,
+            self,
+            on_complete=self._merge_admin_data,
         )
 
         if not StyleManager.get_default().load_styles():
@@ -142,7 +143,8 @@ class MainWindow(Adw.ApplicationWindow):
 
         self.content_scroll = Gtk.ScrolledWindow()
         self.content_scroll.set_policy(
-            Gtk.PolicyType.AUTOMATIC, Gtk.PolicyType.AUTOMATIC,
+            Gtk.PolicyType.AUTOMATIC,
+            Gtk.PolicyType.AUTOMATIC,
         )
         self.content_scroll.set_vexpand(True)
 
@@ -176,7 +178,8 @@ class MainWindow(Adw.ApplicationWindow):
         self.search_entry.set_hexpand(False)
         self.search_entry.set_width_chars(25)
         self.search_entry.connect(
-            "search-changed", self.search_handler.on_search_changed,
+            "search-changed",
+            self.search_handler.on_search_changed,
         )
         header.set_title_widget(self.search_entry)
 
@@ -459,7 +462,10 @@ class MainWindow(Adw.ApplicationWindow):
     def _add_terminal_block(self, title: str, text: str, max_lines: int = 15) -> None:
         """Append a monospace terminal block widget to the container."""
         widget = create_terminal_block(
-            title, text, max_lines, on_copy=self._copy_text_to_clipboard,
+            title,
+            text,
+            max_lines,
+            on_copy=self._copy_text_to_clipboard,
         )
         self.content_container.append(widget)
 
@@ -504,7 +510,8 @@ class MainWindow(Adw.ApplicationWindow):
         dialog.add_response("cancel", _("Cancel"))
         dialog.add_response("reload", _("Reload as Admin"))
         dialog.set_response_appearance(
-            "reload", Adw.ResponseAppearance.SUGGESTED,
+            "reload",
+            Adw.ResponseAppearance.SUGGESTED,
         )
         dialog.set_default_response("reload")
         dialog.set_close_response("cancel")
