@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-hardware-info\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 19:18-0300\n"
+"POT-Creation-Date: 2026-11-27 19:24-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -559,7 +559,8 @@ msgstr ""
 msgid "Requires Administrator"
 msgstr ""
 
-msgid "Click to run as administrator and show"
+#, python-brace-format
+msgid "Click to run as administrator and show {field}"
 msgstr ""
 
 msgid "Administrator Access Required"

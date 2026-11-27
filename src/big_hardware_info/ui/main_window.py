@@ -492,7 +492,9 @@ class MainWindow(Adw.ApplicationWindow):
 
         button.set_child(box)
         button.set_tooltip_text(
-            _("Click to run as administrator and show") + " " + field_name,
+            _("Click to run as administrator and show {field}").format(
+                field=field_name
+            ),
         )
         button.connect("clicked", self._on_superuser_required_clicked)
         return button
