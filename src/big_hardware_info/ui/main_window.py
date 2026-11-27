@@ -60,6 +60,7 @@ class MainWindow(Adw.ApplicationWindow):
         self.section_widgets: Dict[str, Gtk.Widget] = {}
         self.search_handler = SearchHandler(self)
         self._saved_scroll_position: Optional[float] = None
+        self._collecting = False
         self._admin_controller = AdminDataController(
             self, on_complete=self._merge_admin_data,
         )
@@ -126,7 +127,7 @@ class MainWindow(Adw.ApplicationWindow):
         scroll.set_child(self.category_list)
         toolbar.set_content(scroll)
 
-        return Adw.NavigationPage.new(toolbar, "Categories")
+        return Adw.NavigationPage.new(toolbar, _("Categories"))
 
     def _build_content_page(self) -> Adw.NavigationPage:
         toolbar = Adw.ToolbarView()
@@ -177,6 +178,7 @@ class MainWindow(Adw.ApplicationWindow):
         menu.append(_("Share Online"), "app.share")
         menu.append(_("About"), "app.about")
         menu_btn = Gtk.MenuButton(icon_name="open-menu-symbolic", menu_model=menu)
+        menu_btn.set_tooltip_text(_("Main Menu"))
         header.pack_end(menu_btn)
 
         return header
@@ -197,13 +199,15 @@ class MainWindow(Adw.ApplicationWindow):
         icon_widget.add_css_class("category-icon")
         box.append(icon_widget)
 
-        label = Gtk.Label(label=_(cat_info["name"]))
+        name = _(cat_info["name"])
+        label = Gtk.Label(label=name)
         label.set_halign(Gtk.Align.START)
         label.set_hexpand(True)
         label.add_css_class("category-label")
         box.append(label)
 
         row.set_child(box)
+        row.update_property([Gtk.AccessibleProperty.LABEL], [name])
         return row
 
     # ------------------------------------------------------------------
@@ -243,6 +247,7 @@ class MainWindow(Adw.ApplicationWindow):
 
     def _start_data_collection(self) -> bool:
         """Kick off background hardware collection and show the spinner."""
+        self._collecting = True
         self._show_loading()
 
         def worker() -> None:
@@ -257,12 +262,11 @@ class MainWindow(Adw.ApplicationWindow):
 
     def _update_progress(self, category: str, progress: float) -> bool:
         if getattr(self, "progress_label", None) is not None:
-            self.progress_label.set_text(
-                f"{_('Loading')} {category}... ({int(progress * 100)}%)",
-            )
+            self.progress_label.set_text(f"{int(progress * 100)}%")
         return False
 
     def _on_data_collected(self, data: Dict[str, object]) -> bool:
+        self._collecting = False
         self.hardware_data = data
         logger.info("Hardware data collection complete")
         self._update_content()
@@ -270,6 +274,8 @@ class MainWindow(Adw.ApplicationWindow):
 
     def _refresh_data(self) -> None:
         """Refresh hardware data, preserving the current scroll position."""
+        if self._collecting:
+            return
         if getattr(self, "content_scroll", None) is not None:
             vadj = self.content_scroll.get_vadjustment()
             self._saved_scroll_position = vadj.get_value() if vadj else None
