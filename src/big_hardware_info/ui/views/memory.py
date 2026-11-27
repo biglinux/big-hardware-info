@@ -420,13 +420,13 @@ class MemorySectionView(HardwareSectionView):
             _("=== Memory ==="),
             "",
             _("Total:") + " " + str(data.get("total", "Unknown")),
-            _("Used:") + " " + str(data.get("used", "N/A")),
+            _("Used:") + " " + str(data.get("used", _("N/A"))),
             _("Usage:")
             + " "
             + (
-                str(data.get("used_percent", "N/A")) + "%"
+                str(data.get("used_percent", _("N/A"))) + "%"
                 if isinstance(data.get("used_percent", None), (int, float))
-                else str(data.get("used_percent", "N/A"))
+                else str(data.get("used_percent", _("N/A")))
             ),
         ]
 

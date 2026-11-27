@@ -61,10 +61,10 @@ class BluetoothRenderer(SectionRenderer):
         copy_text = self.format_copy_text(
             name,
             [
-                ("Vendor", vendor),
-                ("Chip ID", chip_id),
-                ("Bus ID", bus_id),
-                ("Driver", driver),
+                (_("Vendor"), vendor),
+                (_("Chip ID"), chip_id),
+                (_("Bus ID"), bus_id),
+                (_("Driver"), driver),
             ],
         )
         title_widgets.append(

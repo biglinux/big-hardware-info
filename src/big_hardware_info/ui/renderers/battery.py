@@ -42,7 +42,7 @@ class BatteryRenderer(SectionRenderer):
         if not batteries and battery_data.get("charge"):
             batteries = [
                 {
-                    "id": battery_data.get("model", "Battery"),
+                    "id": battery_data.get("model", _("Battery")),
                     "charge": battery_data.get("charge", 0),
                     "condition": battery_data.get("condition", ""),
                     "volts": battery_data.get("volts", ""),

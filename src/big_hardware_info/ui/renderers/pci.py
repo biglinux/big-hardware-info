@@ -115,10 +115,10 @@ class PciRenderer(SectionRenderer):
         copy_text = self.format_copy_text(
             name,
             [
-                ("Category", category),
-                ("Bus ID", slot),
-                ("Chip ID", full_id),
-                ("Driver", driver),
+                (_("Category"), category),
+                (_("Bus ID"), slot),
+                (_("Chip ID"), full_id),
+                (_("Driver"), driver),
             ],
         )
         title_row.append(
@@ -234,10 +234,10 @@ class PciRenderer(SectionRenderer):
         copy_text = self.format_copy_text(
             name,
             [
-                ("Category", category),
-                ("Bus ID", slot),
-                ("Class ID", class_id),
-                ("Chip ID", full_id),
+                (_("Category"), category),
+                (_("Bus ID"), slot),
+                (_("Class ID"), class_id),
+                (_("Chip ID"), full_id),
             ],
         )
         row.append(

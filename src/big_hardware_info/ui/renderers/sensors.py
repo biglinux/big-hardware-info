@@ -94,7 +94,7 @@ class SensorsRenderer(SectionRenderer):
         # Icon with temperature-based color
         icon = ui.icon("sensors-temperature-symbolic", 24)
 
-        temp_value = temp.get("temp", temp.get("value", "N/A"))
+        temp_value = temp.get("temp", temp.get("value", _("N/A")))
         temp_str = ""
 
         if isinstance(temp_value, (int, float)):
@@ -117,7 +117,9 @@ class SensorsRenderer(SectionRenderer):
         card.append(value_lbl)
 
         # Name
-        name = temp.get("name", temp.get("device", "Sensor"))
+        # The parser names its own readings (CPU, Motherboard, GPU) with catalog
+        # words; a sensor chip's name is not in the catalog and passes through.
+        name = _(temp.get("name", temp.get("device", "Sensor")))
         name_lbl = Gtk.Label(label=name)
         name_lbl.add_css_class("stat-label")
         name_lbl.set_wrap(True)
@@ -145,7 +147,7 @@ class SensorsRenderer(SectionRenderer):
         card.append(icon)
 
         # Speed
-        speed = fan.get("speed", fan.get("value", "N/A"))
+        speed = fan.get("speed", fan.get("value", _("N/A")))
         speed_str = f"{speed} RPM" if isinstance(speed, (int, float)) else str(speed)
         speed_lbl = Gtk.Label(label=speed_str)
         speed_lbl.add_css_class("stat-value")

@@ -509,10 +509,10 @@ class HtmlGenerator:
             <!-- System Info Card -->
             <div class="card" style="flex: 1;">
                 <div class="title-4" style="margin-bottom: 12px;">{_("System Info")}</div>
-                {self._create_spec_item("Distro", system.get("distro", ""))}
-                {self._create_spec_item("Video", gpu_name) if gpu_name else ""}
-                {self._create_spec_item("Install Date", install_date) if install_date else ""}
-                {self._create_spec_item("Kernel", kernel_version)}
+                {self._create_spec_item(_("Distro"), system.get("distro", ""))}
+                {self._create_spec_item(_("Video"), gpu_name) if gpu_name else ""}
+                {self._create_spec_item(_("Install Date"), install_date) if install_date else ""}
+                {self._create_spec_item(_("Kernel"), kernel_version)}
             </div>
         </div>
         """)
@@ -566,17 +566,17 @@ class HtmlGenerator:
             
             <div class="box-horizontal" style="margin-top: 12px;">
                 <div class="box-vertical" style="flex: 1;">
-                    {self._create_spec_item("Cores", f"{cores} Cores / {threads} Threads")}
-                    {self._create_spec_item("Architecture", data.get("arch", ""))}
-                    {self._create_spec_item("Bits", bits_display) if bits_display else ""}
-                    {self._create_spec_item("Speed", speed_display) if speed_display else ""}
+                    {self._create_spec_item(_("Cores"), _("%(cores)s cores, %(threads)s threads") % {"cores": cores, "threads": threads})}
+                    {self._create_spec_item(_("Architecture"), data.get("arch", ""))}
+                    {self._create_spec_item(_("Bits"), bits_display) if bits_display else ""}
+                    {self._create_spec_item(_("Speed"), speed_display) if speed_display else ""}
                 </div>
                 <div class="separator"></div>
                 <div class="box-vertical" style="flex: 1;">
-                    {self._create_spec_item("Generation", data.get("gen", "")) if data.get("gen") else ""}
-                    {self._create_spec_item("Process", data.get("process", "")) if data.get("process") else ""}
-                    {self._create_spec_item("Built", data.get("built", "")) if data.get("built") else ""}
-                    {self._create_spec_item("Scaling", scaling_display) if scaling_display else ""}
+                    {self._create_spec_item(_("Generation"), data.get("gen", "")) if data.get("gen") else ""}
+                    {self._create_spec_item(_("Process"), data.get("process", "")) if data.get("process") else ""}
+                    {self._create_spec_item(_("Built"), data.get("built", "")) if data.get("built") else ""}
+                    {self._create_spec_item(_("Scaling"), scaling_display) if scaling_display else ""}
                 </div>
             </div>
         </div>
@@ -611,11 +611,11 @@ class HtmlGenerator:
         vulnerabilities = data.get("vulnerabilities", [])
 
         tech_items = [
-            ("Type", data.get("type", "")),
-            ("Family", data.get("family", "")),
-            ("Model ID", data.get("model_id", "")),
-            ("Stepping", data.get("stepping", "")),
-            ("Microcode", data.get("microcode", "")),
+            (_("Type"), data.get("type", "")),
+            (_("Family"), data.get("family", "")),
+            (_("Model ID"), data.get("model_id", "")),
+            (_("Stepping"), data.get("stepping", "")),
+            (_("Microcode"), data.get("microcode", "")),
             ("Bogomips", str(data.get("bogomips", "")) if data.get("bogomips") else ""),
         ]
         tech_items = [(k, v) for k, v in tech_items if v]
@@ -631,7 +631,7 @@ class HtmlGenerator:
                     [
                         f"""
                     <div class="box-vertical" style="margin-bottom: 8px;">
-                        <div class="caption dim-label">{_(k)}</div>
+                        <div class="caption dim-label">{k}</div>
                         <div>{v}</div>
                     </div>
                 """
@@ -782,19 +782,19 @@ class HtmlGenerator:
 
             # Build left/right items
             left_items = [
-                ("Vendor", device.get("vendor", "")),
-                ("Driver", device.get("driver", "")),
-                ("Driver Version", device.get("driver_version", "")),
-                ("Video Memory", video_mem),
-                ("Architecture", device.get("arch", "")),
+                (_("Vendor"), device.get("vendor", "")),
+                (_("Driver"), device.get("driver", "")),
+                (_("Driver Version"), device.get("driver_version", "")),
+                (_("Video Memory"), video_mem),
+                (_("Architecture"), device.get("arch", "")),
             ]
 
             right_items = [
-                ("Bus ID", device.get("bus_id", "")),
-                ("Chip ID", chip_id),
+                (_("Bus ID"), device.get("bus_id", "")),
+                (_("Chip ID"), chip_id),
                 ("PCIe", pcie_info),
-                ("Active Ports", device.get("ports_active", "")),
-                ("Empty Ports", device.get("ports_empty", "")),
+                (_("Active Ports"), device.get("ports_active", "")),
+                (_("Empty Ports"), device.get("ports_empty", "")),
             ]
 
             # Filter empty values
@@ -817,7 +817,7 @@ class HtmlGenerator:
             html.append(f"""
             <div class="card hero-card" style="margin-bottom: 16px;">
                 <div class="box-horizontal" style="justify-content: space-between; margin-bottom: 12px;">
-                    <div class="hero-title">{device.get("name", "Unknown GPU")}</div>
+                    <div class="hero-title">{device.get("name", _("Unknown GPU"))}</div>
                     <div style="display: flex; gap: 8px; align-items: center;">
                         {info_link}
                         <div class="device-badge accent-badge">{device.get("vendor", "")}</div>
@@ -843,40 +843,40 @@ class HtmlGenerator:
             )
 
             for monitor in monitors:
-                mon_name = monitor.get("name", monitor.get("model", "Monitor"))
+                mon_name = monitor.get("name", monitor.get("model", _("Monitor")))
                 model = monitor.get("model", "")
 
                 # Build monitor items
                 mon_items = [
-                    ("Model", model if model != mon_name else ""),
-                    ("Resolution", monitor.get("resolution", "")),
+                    (_("Model"), model if model != mon_name else ""),
+                    (_("Resolution"), monitor.get("resolution", "")),
                     (
-                        "Refresh Rate",
+                        _("Refresh Rate"),
                         f"{monitor.get('hz', '')} Hz" if monitor.get("hz") else "",
                     ),
-                    ("Size", monitor.get("size", "")),
-                    ("Diagonal", monitor.get("diagonal", "")),
-                    ("Aspect Ratio", monitor.get("ratio", "")),
+                    (_("Size"), monitor.get("size", "")),
+                    (_("Diagonal"), monitor.get("diagonal", "")),
+                    (_("Aspect Ratio"), monitor.get("ratio", "")),
                     ("DPI", str(monitor.get("dpi", "")) if monitor.get("dpi") else ""),
                     (
-                        "Gamma",
+                        _("Gamma"),
                         str(monitor.get("gamma", "")) if monitor.get("gamma") else "",
                     ),
                     (
-                        "Built Year",
+                        _("Built Year"),
                         str(monitor.get("built", "")) if monitor.get("built") else "",
                     ),
-                    ("Max Resolution", monitor.get("modes_max", "")),
-                    ("Min Resolution", monitor.get("modes_min", "")),
+                    (_("Max Resolution"), monitor.get("modes_max", "")),
+                    (_("Min Resolution"), monitor.get("modes_min", "")),
                     (
-                        "Serial",
+                        _("Serial"),
                         monitor.get("serial", "")
                         if monitor.get("serial")
                         and monitor.get("serial") != "0000000000000"
                         else "",
                     ),
-                    ("Driver", monitor.get("driver", "")),
-                    ("Mapped", monitor.get("mapped", "")),
+                    (_("Driver"), monitor.get("driver", "")),
+                    (_("Mapped"), monitor.get("mapped", "")),
                 ]
                 mon_items = [(l, v) for l, v in mon_items if v and v not in ("", "Hz")]
 
@@ -913,10 +913,10 @@ class HtmlGenerator:
             # Display Server
             if display_info and any(display_info.values()):
                 display_items = [
-                    ("Display", display_info.get("display", "")),
-                    ("With", display_info.get("with", "")),
-                    ("Compositor", display_info.get("compositor", "")),
-                    ("Driver Loaded", display_info.get("driver_loaded", "")),
+                    (_("Display"), display_info.get("display", "")),
+                    (_("With"), display_info.get("with", "")),
+                    (_("Compositor"), display_info.get("compositor", "")),
+                    (_("Driver Loaded"), display_info.get("driver_loaded", "")),
                     ("GPU", display_info.get("gpu", "")),
                 ]
                 display_items = [(l, v) for l, v in display_items if v]
@@ -925,7 +925,7 @@ class HtmlGenerator:
                         [
                             f"""
                         <div class="box-horizontal" style="margin-bottom: 4px;">
-                            <div class="dim-label" style="width: 120px;">{_(l)}</div>
+                            <div class="dim-label" style="width: 120px;">{l}</div>
                             <div>{v}</div>
                         </div>
                     """
@@ -942,13 +942,13 @@ class HtmlGenerator:
             # OpenGL
             if opengl and any(opengl.values()):
                 gl_items = [
-                    ("Version", opengl.get("version", "")),
-                    ("Compatibility", opengl.get("compat_version", "")),
-                    ("Vendor", opengl.get("vendor", "")),
-                    ("GLX Version", opengl.get("glx_version", "")),
-                    ("Direct Render", opengl.get("direct_render", "")),
-                    ("Renderer", opengl.get("renderer", "")),
-                    ("Video Memory", opengl.get("memory", "")),
+                    (_("Version"), opengl.get("version", "")),
+                    (_("Compatibility"), opengl.get("compat_version", "")),
+                    (_("Vendor"), opengl.get("vendor", "")),
+                    (_("GLX Version"), opengl.get("glx_version", "")),
+                    (_("Direct Render"), opengl.get("direct_render", "")),
+                    (_("Renderer"), opengl.get("renderer", "")),
+                    (_("Video Memory"), opengl.get("memory", "")),
                 ]
                 gl_items = [(l, v) for l, v in gl_items if v]
                 if gl_items:
@@ -956,7 +956,7 @@ class HtmlGenerator:
                         [
                             f"""
                         <div class="box-horizontal" style="margin-bottom: 4px;">
-                            <div class="dim-label" style="width: 120px;">{_(l)}</div>
+                            <div class="dim-label" style="width: 120px;">{l}</div>
                             <div>{v}</div>
                         </div>
                     """
@@ -973,7 +973,7 @@ class HtmlGenerator:
             # Vulkan
             if vulkan and vulkan.get("version"):
                 vk_items = [
-                    ("Version", vulkan.get("version", "")),
+                    (_("Version"), vulkan.get("version", "")),
                     ("Layers", vulkan.get("layers", "")),
                 ]
                 vk_items = [(l, v) for l, v in vk_items if v]
@@ -983,7 +983,7 @@ class HtmlGenerator:
                     [
                         f"""
                     <div class="box-horizontal" style="margin-bottom: 4px;">
-                        <div class="dim-label" style="width: 120px;">{_(l)}</div>
+                        <div class="dim-label" style="width: 120px;">{l}</div>
                         <div>{v}</div>
                     </div>
                 """
@@ -1010,7 +1010,7 @@ class HtmlGenerator:
             # EGL
             if egl and egl.get("version"):
                 egl_items = [
-                    ("Version", str(egl.get("version", ""))),
+                    (_("Version"), str(egl.get("version", ""))),
                     ("Hardware", egl.get("hw", "")),
                     ("Platforms", egl.get("platforms", "")),
                 ]
@@ -1020,7 +1020,7 @@ class HtmlGenerator:
                         [
                             f"""
                         <div class="box-horizontal" style="margin-bottom: 4px;">
-                            <div class="dim-label" style="width: 120px;">{_(l)}</div>
+                            <div class="dim-label" style="width: 120px;">{l}</div>
                             <div>{v}</div>
                         </div>
                     """
@@ -1048,8 +1048,8 @@ class HtmlGenerator:
         html = []
 
         # Data extraction
-        total = data.get("total", "N/A")
-        used = data.get("used", "N/A")
+        total = data.get("total", _("N/A"))
+        used = data.get("used", _("N/A"))
         percent = data.get("used_percent", 0)
 
         capacity = data.get("capacity", "")
@@ -1092,14 +1092,14 @@ class HtmlGenerator:
             <div class="title-4" style="margin-bottom: 16px;">{_("General Information")}</div>
             <div class="box-horizontal" style="gap: 24px;">
                 <div class="box-vertical" style="flex: 1;">
-                    {self._create_spec_item("Capacity", capacity)}
-                    {self._create_spec_item("Modules", modules_summary)}
+                    {self._create_spec_item(_("Capacity"), capacity)}
+                    {self._create_spec_item(_("Modules"), modules_summary)}
                     {self._create_spec_item("ECC", ec)}
                 </div>
                 <div class="separator"></div>
                 <div class="box-vertical" style="flex: 1;">
-                    {self._create_spec_item("Max Module Size", max_size)}
-                    {self._create_spec_item("Slots", slots)}
+                    {self._create_spec_item(_("Max Module Size"), max_size)}
+                    {self._create_spec_item(_("Slots"), slots)}
                 </div>
             </div>
         </div>
@@ -1130,24 +1130,24 @@ class HtmlGenerator:
                     info_rows = []
                     if mod.get("slot"):
                         info_rows.append(
-                            f'<div class="box-horizontal" style="margin-bottom: 2px;"><span class="dim-label" style="width: 80px;">Slot</span><span>{mod.get("slot")}</span></div>'
+                            f'<div class="box-horizontal" style="margin-bottom: 2px;"><span class="dim-label" style="width: 80px;">{_("Slot")}</span><span>{mod.get("slot")}</span></div>'
                         )
                     if speed_display:
                         info_rows.append(
-                            f'<div class="box-horizontal" style="margin-bottom: 2px;"><span class="dim-label" style="width: 80px;">Speed</span><span>{speed_display}</span></div>'
+                            f'<div class="box-horizontal" style="margin-bottom: 2px;"><span class="dim-label" style="width: 80px;">{_("Speed")}</span><span>{speed_display}</span></div>'
                         )
                     if mod.get("volts"):
                         info_rows.append(
-                            f'<div class="box-horizontal" style="margin-bottom: 2px;"><span class="dim-label" style="width: 80px;">Volts</span><span>{mod.get("volts")}</span></div>'
+                            f'<div class="box-horizontal" style="margin-bottom: 2px;"><span class="dim-label" style="width: 80px;">{_("Volts")}</span><span>{mod.get("volts")}</span></div>'
                         )
                     if manufacturer:
                         info_rows.append(
-                            f'<div class="box-horizontal" style="margin-bottom: 2px;"><span class="dim-label" style="width: 80px;">Manufacturer</span><span>{manufacturer}</span></div>'
+                            f'<div class="box-horizontal" style="margin-bottom: 2px;"><span class="dim-label" style="width: 80px;">{_("Manufacturer")}</span><span>{manufacturer}</span></div>'
                         )
                     # Part Number intentionally not shown
                     if mod.get("serial"):
                         info_rows.append(
-                            f'<div class="box-horizontal" style="margin-bottom: 2px;"><span class="dim-label" style="width: 80px;">Serial</span><span>{mod.get("serial")}</span></div>'
+                            f'<div class="box-horizontal" style="margin-bottom: 2px;"><span class="dim-label" style="width: 80px;">{_("Serial")}</span><span>{mod.get("serial")}</span></div>'
                         )
 
                     modules_html.append(f"""
@@ -1212,7 +1212,7 @@ class HtmlGenerator:
         )
 
         for drive in drives:
-            model = drive.get("model", "Unknown Drive")
+            model = drive.get("model", _("Unknown Drive"))
             drive_type = drive.get("type", "")
 
             # Build type badge
@@ -1224,17 +1224,17 @@ class HtmlGenerator:
 
             # Build left/right items matching GTK
             left_items = [
-                ("Size", drive.get("size", "")),
-                ("Vendor", drive.get("vendor", "")),
-                ("Speed", drive.get("speed", "")),
-                ("Device", drive.get("id", "")),
+                (_("Size"), drive.get("size", "")),
+                (_("Vendor"), drive.get("vendor", "")),
+                (_("Speed"), drive.get("speed", "")),
+                (_("Device"), drive.get("id", "")),
             ]
 
             right_items = [
-                ("Lanes", str(drive.get("lanes", "")) if drive.get("lanes") else ""),
-                ("Temp", drive.get("temp", "")),
-                ("Firmware", drive.get("firmware", "")),
-                ("Serial", str(drive.get("serial", ""))),
+                (_("Lanes"), str(drive.get("lanes", "")) if drive.get("lanes") else ""),
+                (_("Temp"), drive.get("temp", "")),
+                (_("Firmware"), drive.get("firmware", "")),
+                (_("Serial"), str(drive.get("serial", ""))),
             ]
 
             # Filter empty values
@@ -1457,29 +1457,29 @@ class HtmlGenerator:
 
         # Build left/right items matching GTK
         left_items = [
-            ("Hostname", data.get("hostname", "")),
-            ("Kernel", kernel_display),
+            (_("Hostname"), data.get("hostname", "")),
+            (_("Kernel"), kernel_display),
             (
-                "Desktop",
+                _("Desktop"),
                 f"{data.get('desktop', '')} {data.get('desktop_version', '')}".strip(),
             ),
-            ("Window Manager", data.get("wm", "")),
-            ("Shell", shell_display),
-            ("Terminal", data.get("terminal", "")),
+            (_("Window Manager"), data.get("wm", "")),
+            (_("Shell"), shell_display),
+            (_("Terminal"), data.get("terminal", "")),
         ]
 
         right_items = [
-            ("Init System", data.get("init", "")),
-            ("Session Type", data.get("session_type", "")),
-            ("Display Manager", data.get("dm", "")),
-            ("Compositor", data.get("compositor", "")),
-            ("Uptime", data.get("uptime", "")),
+            (_("Init System"), data.get("init", "")),
+            (_("Session Type"), data.get("session_type", "")),
+            (_("Display Manager"), data.get("dm", "")),
+            (_("Compositor"), data.get("compositor", "")),
+            (_("Uptime"), data.get("uptime", "")),
             (
-                "Processes",
+                _("Processes"),
                 str(data.get("processes", "")) if data.get("processes") else "",
             ),
-            ("Packages", data.get("packages", "")),
-            ("Locale", data.get("locale", "")),
+            (_("Packages"), data.get("packages", "")),
+            (_("Locale"), data.get("locale", "")),
         ]
 
         # Filter empty values
@@ -1524,17 +1524,17 @@ class HtmlGenerator:
             
             <div class="box-horizontal">
                 <div class="box-vertical" style="flex: 1;">
-                    {self._create_spec_item("Motherboard", data.get("mobo", "N/A"))}
-                    {self._create_spec_item("Model", data.get("mobo_model", "N/A"))}
-                    {self._create_spec_item("Version", data.get("mobo_version", "N/A"))}
+                    {self._create_spec_item(_("Motherboard"), data.get("mobo", _("N/A")))}
+                    {self._create_spec_item(_("Model"), data.get("mobo_model", _("N/A")))}
+                    {self._create_spec_item(_("Version"), data.get("mobo_version", _("N/A")))}
                 </div>
                 <div class="separator"></div>
                 <div class="box-vertical" style="flex: 1;">
-                    {self._create_spec_item("Firmware Vendor", data.get("firmware_vendor", "N/A"))}
-                    {self._create_spec_item("Firmware Version", data.get("firmware_version", "N/A"))}
-                    {self._create_spec_item("Date", data.get("firmware_date", "N/A"))}
-                    {self._create_spec_item("Serial", data.get("serial", ""))}
-                    {self._create_spec_item("Board Serial", data.get("mobo_serial", ""))}
+                    {self._create_spec_item(_("Firmware Vendor"), data.get("firmware_vendor", _("N/A")))}
+                    {self._create_spec_item(_("Firmware Version"), data.get("firmware_version", _("N/A")))}
+                    {self._create_spec_item(_("Date"), data.get("firmware_date", _("N/A")))}
+                    {self._create_spec_item(_("Serial"), data.get("serial", ""))}
+                    {self._create_spec_item(_("Board Serial"), data.get("mobo_serial", ""))}
                     {self._create_spec_item("UUID", data.get("uuid", ""))}
                 </div>
             </div>
@@ -1580,7 +1580,7 @@ class HtmlGenerator:
             html.append(f"""
             <div class="card" style="margin-bottom: 12px;">
                 <div class="box-horizontal" style="justify-content: space-between; margin-bottom: 8px;">
-                    <div class="heading">{device.get("name", "Unknown Audio Device")}</div>
+                    <div class="heading">{device.get("name", _("Unknown Audio Device"))}</div>
                     {info_link}
                 </div>
                 
@@ -1591,11 +1591,11 @@ class HtmlGenerator:
                     </div>
                     <div class="box-vertical">
                         <div class="caption dim-label">Driver</div>
-                        <div>{device.get("driver", "N/A")}</div>
+                        <div>{device.get("driver", _("N/A"))}</div>
                     </div>
-                    {self._create_spec_item("Bus ID", device.get("bus_id", ""))}
-                    {self._create_spec_item("Chip ID", chip_id)}
-                    {self._create_spec_item("Connection", connection_info) if connection_info else ""}
+                    {self._create_spec_item(_("Bus ID"), device.get("bus_id", ""))}
+                    {self._create_spec_item(_("Chip ID"), chip_id)}
+                    {self._create_spec_item(_("Connection"), connection_info) if connection_info else ""}
                 </div>
             </div>
             """)
@@ -1689,18 +1689,18 @@ class HtmlGenerator:
 
         # Build left/right items matching GTK
         left_items = [
-            ("Vendor", device.get("vendor", "")),
-            ("Driver", device.get("driver", "")),
-            ("Interface", device.get("IF", "")),
-            ("Speed", device.get("speed", "")),
+            (_("Vendor"), device.get("vendor", "")),
+            (_("Driver"), device.get("driver", "")),
+            (_("Interface"), device.get("IF", "")),
+            (_("Speed"), device.get("speed", "")),
             ("IPv4", device.get("ip", "")),
             ("IPv6", device.get("ipv6", "")),
         ]
 
         connection_label = "USB" if is_usb else "PCIe"
         right_items = [
-            ("Bus ID", device.get("bus_id", "")),
-            ("Chip ID", chip_id),
+            (_("Bus ID"), device.get("bus_id", "")),
+            (_("Chip ID"), chip_id),
             ("MAC", device.get("mac", "")),
             (connection_label, connection_info),
         ]
@@ -1748,7 +1748,7 @@ class HtmlGenerator:
         if not batteries and data.get("charge"):
             batteries = [
                 {
-                    "id": data.get("model", "Battery"),
+                    "id": data.get("model", _("Battery")),
                     "charge": data.get("charge", 0),
                     "condition": data.get("condition", ""),
                     "volts": data.get("volts", ""),
@@ -1775,7 +1775,7 @@ class HtmlGenerator:
                     charge = 0
 
             status = battery.get("status", "").lower()
-            model = battery.get("model", "") or battery.get("id", "Battery")
+            model = battery.get("model", "") or battery.get("id", _("Battery"))
 
             # Color based on charge
             bar_color = "success-color"
@@ -1792,18 +1792,18 @@ class HtmlGenerator:
 
             # Build left/right items matching GTK layout
             left_items = [
-                ("Condition", battery.get("condition", "")),
-                ("Type", battery.get("type", "")),
+                (_("Condition"), battery.get("condition", "")),
+                (_("Type"), battery.get("type", "")),
                 (
-                    "Cycles",
+                    _("Cycles"),
                     str(battery.get("cycles", "")) if battery.get("cycles") else "",
                 ),
             ]
 
             right_items = [
-                ("Voltage", battery.get("volts", "")),
-                ("Min Voltage", battery.get("volts_min", "")),
-                ("Serial", battery.get("serial", "")),
+                (_("Voltage"), battery.get("volts", "")),
+                (_("Min Voltage"), battery.get("volts_min", "")),
+                (_("Serial"), battery.get("serial", "")),
             ]
 
             # Filter empty values
@@ -1881,16 +1881,16 @@ class HtmlGenerator:
             html.append(f"""
             <div class="card" style="margin-bottom: 12px;">
                 <div class="box-horizontal" style="justify-content: space-between; margin-bottom: 8px; align-items: center;">
-                    <div class="heading">{device.get("name", "Unknown Device")}</div>
+                    <div class="heading">{device.get("name", _("Unknown Device"))}</div>
                     <div style="display: flex; gap: 8px; align-items: center;">
                         {status_badge}
                         {info_link}
                     </div>
                 </div>
                 <div class="box-horizontal" style="gap: 16px;">
-                    {self._create_spec_item("Driver", device.get("driver", "N/A"))}
-                    {self._create_spec_item("Bus ID", device.get("bus_id", "N/A"))}
-                    {self._create_spec_item("Chip ID", chip_id)}
+                    {self._create_spec_item(_("Driver"), device.get("driver", _("N/A")))}
+                    {self._create_spec_item(_("Bus ID"), device.get("bus_id", _("N/A")))}
+                    {self._create_spec_item(_("Chip ID"), chip_id)}
                 </div>
             </div>
             """)
@@ -1984,14 +1984,14 @@ class HtmlGenerator:
 
         # Split info into two columns like GTK
         left_items = [
-            ("Driver", device.get("driver", "")),
-            ("Speed", device.get("speed", "")),
+            (_("Driver"), device.get("driver", "")),
+            (_("Speed"), device.get("speed", "")),
             ("Power", device.get("power", "")),
         ]
 
         right_items = [
-            ("Chip ID", chip_id),
-            ("Mode", device.get("mode", "")),
+            (_("Chip ID"), chip_id),
+            (_("Mode"), device.get("mode", "")),
         ]
 
         # Filter out empty values
@@ -2104,7 +2104,7 @@ class HtmlGenerator:
         inxi_device = inxi_lookup.get(slot, {})
 
         # Build name - prefer lspci name
-        name = device.get("name", "") or inxi_device.get("name", "Unknown Device")
+        name = device.get("name", "") or inxi_device.get("name", _("Unknown Device"))
 
         # Build IDs
         vendor_id = device.get("vendor_id", "")
@@ -2135,14 +2135,14 @@ class HtmlGenerator:
 
         # Build left/right items like GTK
         left_items = [
-            ("Category", category),
-            ("Driver", driver),
-            ("Class ID", class_id),
+            (_("Category"), category),
+            (_("Driver"), driver),
+            (_("Class ID"), class_id),
         ]
 
         right_items = [
-            ("Bus ID", slot),
-            ("Chip ID", chip_id),
+            (_("Bus ID"), slot),
+            (_("Chip ID"), chip_id),
             ("PCIe", pcie_info),
         ]
 
@@ -2192,17 +2192,17 @@ class HtmlGenerator:
 
             # Build left/right items matching GTK
             left_items = [
-                ("Resolution", device.get("resolution", "")),
-                ("Format", device.get("pixel_format", "")),
-                ("Chip ID", chip_id),
-                ("Driver", device.get("driver", "")),
+                (_("Resolution"), device.get("resolution", "")),
+                (_("Format"), device.get("pixel_format", "")),
+                (_("Chip ID"), chip_id),
+                (_("Driver"), device.get("driver", "")),
             ]
 
             right_items = [
-                ("Colorspace", device.get("colorspace", "")),
-                ("Max FPS", device.get("max_fps", "")),
-                ("Driver Version", device.get("driver_version", "")),
-                ("Device", device.get("device_path", "")),
+                (_("Colorspace"), device.get("colorspace", "")),
+                (_("Max FPS"), device.get("max_fps", "")),
+                (_("Driver Version"), device.get("driver_version", "")),
+                (_("Device"), device.get("device_path", "")),
             ]
 
             # Filter empty values
@@ -2304,7 +2304,9 @@ class HtmlGenerator:
                 elif val > 60:
                     color = "warning-color"
 
-                name = temp.get("name", temp.get("device", "Sensor"))
+                # The parser names its own readings (CPU, Motherboard, GPU) with catalog
+                # words; a sensor chip's name is not in the catalog and passes through.
+                name = _(temp.get("name", temp.get("device", "Sensor")))
 
                 html.append(f"""
                 <div class="card stat-card">
@@ -2322,7 +2324,7 @@ class HtmlGenerator:
                 '<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; margin-bottom: 24px;">'
             )
             for fan in fans:
-                speed = fan.get("speed", fan.get("value", "N/A"))
+                speed = fan.get("speed", fan.get("value", _("N/A")))
                 speed_str = (
                     f"{speed} RPM" if isinstance(speed, (int, float)) else str(speed)
                 )
@@ -3384,11 +3386,9 @@ class HtmlGenerator:
     def _create_spec_item(self, label: str, value: str) -> str:
         if not value:
             return ""
-        # Auto-translate the label for i18n
-        translated_label = _(label)
         return f"""
         <div class="box-vertical" style="margin-bottom: 8px;">
-            <div class="caption dim-label">{translated_label}</div>
+            <div class="caption dim-label">{label}</div>
             <div class="heading">{value}</div>
         </div>
         """

@@ -76,13 +76,15 @@ class CpuSectionView(HardwareSectionView):
         # Build info items
         cores = data.get("cores", 0)
         threads = data.get("threads", 0)
-        cores_threads = (
-            f"{cores} Cores / {threads} Threads"
-            if cores and threads
-            else str(cores)
-            if cores
-            else "?"
-        )
+        if cores and threads:
+            cores_threads = _("%(cores)s cores, %(threads)s threads") % {
+                "cores": cores,
+                "threads": threads,
+            }
+        elif cores:
+            cores_threads = str(cores)
+        else:
+            cores_threads = "?"
 
         # Build speed display
         speed_display = self._build_speed_display(data)
@@ -349,7 +351,10 @@ class CpuSectionView(HardwareSectionView):
         cores = data.get("cores", 0)
         threads = data.get("threads", 0)
         cores_threads = (
-            f"{cores} Cores / {threads} Threads" if cores and threads else ""
+            _("%(cores)s cores, %(threads)s threads")
+            % {"cores": cores, "threads": threads}
+            if cores and threads
+            else ""
         )
 
         lines = [

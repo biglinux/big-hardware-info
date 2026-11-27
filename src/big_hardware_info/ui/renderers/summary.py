@@ -105,7 +105,11 @@ class SummaryRenderer(SectionRenderer):
         details = ui.grid()
         details.attach(ui.dim_label(_("Used"), caption=True), 0, 0, 1, 1)
         details.attach(
-            ui.label(str(ram_used_clean) or "N/A", halign=Gtk.Align.START), 1, 0, 1, 1
+            ui.label(str(ram_used_clean) or _("N/A"), halign=Gtk.Align.START),
+            1,
+            0,
+            1,
+            1,
         )
         card.append(details)
 
@@ -220,13 +224,13 @@ class SummaryRenderer(SectionRenderer):
                 _("=== Usage Overview ==="),
                 "",
                 _("Memory RAM:") + " " + str(memory.get("total", "Unknown")),
-                _("  Used:") + " " + str(memory.get("used", "N/A")),
+                _("  Used:") + " " + str(memory.get("used", _("N/A"))),
                 _("  Usage:")
                 + " "
                 + (
-                    str(memory.get("used_percent", "N/A")) + "%"
+                    str(memory.get("used_percent", _("N/A"))) + "%"
                     if isinstance(memory.get("used_percent", None), (int, float))
-                    else str(memory.get("used_percent", "N/A"))
+                    else str(memory.get("used_percent", _("N/A")))
                 ),
                 "",
                 _("Root Partition:")
@@ -235,7 +239,7 @@ class SummaryRenderer(SectionRenderer):
                 _("  Size:") + " " + str(disk.get("size", "Unknown")),
                 _("  Used:") + " " + str(disk.get("used", "Unknown")),
                 _("  Free:") + " " + str(disk.get("available", "Unknown")),
-                _("  Usage:") + " " + str(disk.get("use_percent", "N/A")),
+                _("  Usage:") + " " + str(disk.get("use_percent", _("N/A"))),
             ]
         )
 

@@ -396,7 +396,7 @@ def progress_dialog(heading: str, body: str, close_label: str) -> Adw.AlertDialo
     return dialog
 
 
-def no_data_label(message: str = "No data available") -> Gtk.Label:
+def no_data_label(message: str) -> Gtk.Label:
     """Create a centered 'no data' message."""
     lbl = dim_label(message)
     lbl.set_margin_top(32)

@@ -118,12 +118,12 @@ class UsbRenderer(SectionRenderer):
 
         # Copy button
         copy_data = {
-            "Name": info or name,
-            "Chip ID": chip_id,
-            "Bus ID": device.get("bus_id", ""),
-            "Driver": device.get("driver", ""),
-            "Type": device.get("type", ""),
-            "Speed": device.get("speed", ""),
+            _("Name"): info or name,
+            _("Chip ID"): chip_id,
+            _("Bus ID"): device.get("bus_id", ""),
+            _("Driver"): device.get("driver", ""),
+            _("Type"): device.get("type", ""),
+            _("Speed"): device.get("speed", ""),
         }
         copy_text = self.format_copy_text(
             info or name, [(k, v) for k, v in copy_data.items() if v]
@@ -167,7 +167,7 @@ class UsbRenderer(SectionRenderer):
         """Render a USB device card using lsusb data."""
         target = container or self.container
 
-        name = device.get("name", "Unknown Device")
+        name = device.get("name", _("Unknown Device"))
         chip_id = device.get("id", device.get("chip_id", ""))
 
         # Build URL
@@ -196,7 +196,8 @@ class UsbRenderer(SectionRenderer):
             )
 
         copy_text = self.format_copy_text(
-            name, [(k, v) for k, v in [("ID", chip_id), ("Bus", device.get("bus", ""))]]
+            name,
+            [(k, v) for k, v in [("ID", chip_id), (_("Bus"), device.get("bus", ""))]],
         )
         title_widgets.append(
             ui.copy_button(on_click=lambda b: self.copy_to_clipboard(copy_text, name))
@@ -276,12 +277,12 @@ class UsbRenderer(SectionRenderer):
 
         # Copy button
         copy_data = {
-            "Name": hub_name,
-            "Ports": hub.get("ports", ""),
-            "Speed": hub.get("speed", ""),
-            "Mode": hub.get("mode", ""),
-            "Class ID": class_id,
-            "Chip ID": chip_id,
+            _("Name"): hub_name,
+            _("Ports"): hub.get("ports", ""),
+            _("Speed"): hub.get("speed", ""),
+            _("Mode"): hub.get("mode", ""),
+            _("Class ID"): class_id,
+            _("Chip ID"): chip_id,
         }
         copy_text = self.format_copy_text(
             hub_name, [(k, v) for k, v in copy_data.items() if v]
