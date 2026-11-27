@@ -13,6 +13,19 @@ from big_hardware_info.ui.renderers.base import SectionRenderer
 from big_hardware_info.utils.i18n import _
 
 
+def _status_badge(status: str) -> tuple[str, str | None]:
+    """Return the badge text and style for an inxi battery status (lowercase)."""
+    if status == "charging":
+        return _("Charging"), "success"
+    if status == "discharging":
+        return _("Discharging"), "warning"
+    if status == "full":
+        return _("Full"), "success"
+    if status == "not charging":
+        return _("Not charging"), None
+    return status, None
+
+
 class BatteryRenderer(SectionRenderer):
     """Renderer for battery section."""
     
@@ -71,12 +84,7 @@ class BatteryRenderer(SectionRenderer):
         
         # Status badge
         if status:
-            badge_style = None
-            if "charging" in status:
-                badge_style = "success"
-            elif "discharging" in status:
-                badge_style = "warning"
-            badge = ui.badge(status, badge_style)
+            badge = ui.badge(*_status_badge(status))
             badge.set_valign(Gtk.Align.CENTER)
             title_row.append(badge)
         
