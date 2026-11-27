@@ -1,8 +1,21 @@
 """Tests for the identifier redaction shared by exports and the AI context."""
 
+from collections.abc import Iterator
+from unittest.mock import patch
+
 import pytest
 
-from big_hardware_info.utils.ai_context import redact_identifiers
+from big_hardware_info.utils import ai_context
+from big_hardware_info.utils.ai_context import build_ai_support_context_text, redact_identifiers
+from big_hardware_info.utils.ai_prompts import build_prompts
+
+
+@pytest.fixture(autouse=True)
+def _hostname() -> Iterator[None]:
+    ai_context._login_re.cache_clear()
+    with patch("socket.gethostname", return_value="desk-7"):
+        yield
+    ai_context._login_re.cache_clear()
 
 
 @pytest.mark.parametrize(("text", "expected"), [
@@ -19,6 +32,9 @@ from big_hardware_info.utils.ai_context import redact_identifiers
     ("inet6 2804:7f74:be8:5200:436c:35b9:c74d:b023/64", "inet6 <ipv6>/64"),
     ("inet6 fe80::539:40f2:324c:26ca/64", "inet6 <ipv6>/64"),
     ("tailscale fd7a:115c:a1e0::6 up", "tailscale <ipv6> up"),
+    ("r8152 enx00e04c680123: renamed from eth0", "r8152 enx<mac>: renamed from eth0"),
+    ("Nov 27 14:16:00 desk-7 systemd[1]: Failed", "Nov 27 14:16:00 <hostname> systemd[1]: Failed"),
+    ("client.name = bruno@desk-7", "client.name = <user>@<hostname>"),
 ])
 def test_redact_identifiers_replaces_value(text: str, expected: str) -> None:
     assert redact_identifiers(text) == expected
@@ -30,6 +46,8 @@ def test_redact_identifiers_replaces_value(text: str, expected: str) -> None:
     "pcieport 0000:00:1c.0: AER: Corrected error received: 0000:00:1c.0",
     "#7 std::thread::local::LocalKey<T>::with",
     "Started at 12:34:56, kernel 6.12.4",
+    "Started user@1000.service",
+    "13th Gen Intel Core desk-7 edition",
 ])
 def test_redact_identifiers_keeps_diagnostic_text(text: str) -> None:
     assert redact_identifiers(text) == text
@@ -41,3 +59,19 @@ def test_redact_identifiers_walks_nested_data() -> None:
         "usb": {"raw": "iSerial 3 <serial>", "count": 2},
         "logs": ["at <ipv4>"],
     }
+
+
+def test_hostname_field_filtered() -> None:
+    assert redact_identifiers({"system": {"hostname": "desk-7"}}) == {"system": {"hostname": "<filter>"}}
+
+
+def test_prompts_hold_no_hostname() -> None:
+    journal = "Nov 27 14:16:00 desk-7 pipewire[9]: client bruno@desk-7 failed"
+    data = {"ai_diag": {"journal_err": ai_context.redact_sensitive(journal)}}
+    assert not any("desk-7" in prompt.body for prompt in build_prompts(data))
+
+
+def test_cut_error_lines_keep_no_partial_mac() -> None:
+    line = "r8169 eth0: link down " + "x" * 362 + " peer 9c:6b:00:3b:a0:ca"
+    data = {"logs": {"dmesg_errors": {"errors": [line]}}}
+    assert "9c:6b" not in build_ai_support_context_text(data)

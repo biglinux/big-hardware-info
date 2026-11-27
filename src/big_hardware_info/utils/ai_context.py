@@ -7,9 +7,11 @@ their problem description plus this report.
 
 from __future__ import annotations
 
+import functools
 import os
 import re
 import shutil
+import socket
 from datetime import datetime
 from typing import Any, Iterable
 
@@ -53,9 +55,15 @@ _UUID_RE = re.compile(
     r"\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b",
     re.IGNORECASE,
 )
+# USB network adapters are named after their MAC: enx00e04c680123.
+_MAC_IFNAME_RE = re.compile(r"\b(en|wl)x[0-9a-f]{12}\b", re.IGNORECASE)
+# The host column of journal lines: "Nov 27 14:16:00 <host> unit[pid]: ...".
+_JOURNAL_HOST_RE = re.compile(
+    r"^([A-Z][a-z]{2}\s+\d{1,2}\s+\d{2}:\d{2}:\d{2}\s+)\S+", re.MULTILINE,
+)
 # Parsed fields hold bare values ("S4EWNX0R123456") no label pattern can
 # recognize; inxi -z writes the same marker for what it filters.
-_IDENTIFIER_KEYS = frozenset({"serial", "mac", "ip", "ipv6"})
+_IDENTIFIER_KEYS = frozenset({"serial", "mac", "ip", "ipv6", "hostname"})
 _FILTERED = "<filter>"
 _HOMEDIR_RE = re.compile(r"/home/[^/\s]+")
 _HEX_ADDR_RE = re.compile(r"\b0x[0-9a-f]{4,}\b", re.IGNORECASE)
@@ -261,9 +269,9 @@ def _network_kind(device: dict[str, Any]) -> str:
         + " "
         + _str(device.get("IF")).lower()
     )
-    if any(k in name for k in ("wireless", "wi-fi", "wifi", "wlan", "wlp")):
+    if any(k in name for k in ("wireless", "wi-fi", "wifi", "wlan", "wlp", "wlx")):
         return _("Wi-Fi")
-    if any(k in name for k in ("ethernet", "gigabit", "lan ", "enp", "eth")):
+    if any(k in name for k in ("ethernet", "gigabit", "lan ", "enp", "enx", "eth")):
         return _("Ethernet")
     return _("Network")
 
@@ -364,11 +372,15 @@ def _dedupe_errors(raw_lines: Iterable[str], limit: int) -> list[str]:
         line = line.strip()
         if not line or line.startswith("--"):
             continue
+        # Redacted before the cut, which could leave half an address behind.
+        line = redact_sensitive(line)
         if len(line) > MAX_LINE_LEN:
             line = line[:MAX_LINE_LEN] + "…"
         key = _normalize_for_dedup(line)
         if not key:
             continue
+        # A repeated error moves to the end, so the newest stay in the window.
+        keep.pop(key, None)
         keep[key] = line
     return list(keep.values())[-limit:]
 
@@ -380,10 +392,28 @@ def _normalize_for_dedup(line: str) -> str:
     return text.lower().strip()
 
 
+@functools.cache
+def _login_re() -> re.Pattern[str] | None:
+    """Match user@host for this machine's hostname (PipeWire clients, prompts).
+
+    Only the "@host" form is safe: a bare hostname such as "i5" or "linux"
+    also occurs in CPU models and package names.
+    """
+    hostname = socket.gethostname()
+    if not hostname or hostname == "localhost":
+        return None
+    return re.compile(rf"[\w.-]+@{re.escape(hostname)}\b")
+
+
 def redact_identifiers(value: Any) -> Any:
-    """Replace MAC addresses, IP addresses and serial numbers in every string of value."""
+    """Replace MAC addresses, IP addresses, serial numbers and the hostname in every string of value."""
     if isinstance(value, str):
         text = _MAC_RE.sub("<mac>", value)
+        text = _MAC_IFNAME_RE.sub(r"\1x<mac>", text)
+        text = _JOURNAL_HOST_RE.sub(r"\1<hostname>", text)
+        login = _login_re()
+        if login is not None:
+            text = login.sub("<user>@<hostname>", text)
         text = _IPV4_RE.sub("<ipv4>", text)
         text = _IPV6_RE.sub("<ipv6>", text)
         return _SERIAL_RE.sub(r"\1<serial>", text)
