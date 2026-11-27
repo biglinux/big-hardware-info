@@ -2,2096 +2,1646 @@
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the big-hardware-info package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-# 
 msgid ""
 msgstr ""
 "Project-Id-Version: big-hardware-info\n"
 "Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-27 19:27-0300\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
+"Language: sv\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=utf-8\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: attranslate\n"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/cards.py, line: 79
-msgid "N/A"
-msgstr "N/A"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 1022
-msgid "Copy content to clipboard"
-msgstr "Kopiera innehåll till urklipp"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1097
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1135
-msgid "more lines hidden"
-msgstr "fler rader dolda"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1110
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1137
-msgid "Show all"
-msgstr "Visa allt"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1133
-msgid "Show less"
-msgstr "Visa mindre"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1130
-msgid "Showing all"
-msgstr "Visar allt"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1130
-msgid "lines"
-msgstr "linjer"
-# 
-# File: big-hardware-info/src/app/ui/builders.py, line: 154
+
+msgid "Skip to content"
+msgstr "Hoppa till innehållet"
+
+msgid "Hardware Report"
+msgstr "Hårdvarurapport"
+
+msgid "Search sections..."
+msgstr "Sök avsnitt..."
+
+msgid "Generated:"
+msgstr "Genererad:"
+
+msgid "Visit BigLinux website"
+msgstr "Besök BigLinux-webbplatsen"
+
+msgid "Main Navigation"
+msgstr "Huvudnavigering"
+
+msgid "Usage Overview"
+msgstr "Användningsöversikt"
+
+msgid "Memory RAM:"
+msgstr "RAM-minne:"
+
+msgid "Used:"
+msgstr "Använt:"
+
+msgid "Root Partition:"
+msgstr "Rotpartition:"
+
+msgid "Size:"
+msgstr "Storlek:"
+
+msgid "Free:"
+msgstr "Ledigt:"
+
+msgid "System Info"
+msgstr "Systeminformation"
+
+msgid "Cache"
+msgstr "Cache"
+
+msgid "Technical Details"
+msgstr "Tekniska detaljer"
+
+msgid "Thread"
+msgstr "Tråd"
+
+msgid "Thread Speeds"
+msgstr "Trådhastigheter"
+
+msgid "CPU Flags"
+msgstr "CPU-flaggor"
+
+msgid "CPU Vulnerabilities"
+msgstr "CPU-sårbarheter"
+
+msgid "Advanced Information"
+msgstr "Avancerad information"
+
+msgid "No graphics devices found"
+msgstr "Inga grafikenheter hittades"
+
+msgid "Shared"
+msgstr "Delat"
+
+msgid "Monitors"
+msgstr "Skärmar"
+
+msgid "Display Server"
+msgstr "Displayserver"
+
+msgid "OpenGL"
+msgstr "OpenGL"
+
+msgid "Device"
+msgstr "Enhet"
+
+msgid "Vulkan"
+msgstr "Vulkan"
+
+msgid "EGL"
+msgstr "EGL"
+
+msgid "Memory Usage"
+msgstr "Minnesanvändning"
+
+msgid "Total:"
+msgstr "Totalt:"
+
+msgid "General Information"
+msgstr "Allmän information"
+
+msgid "Memory Modules"
+msgstr "Minnesmoduler"
+
+msgid "No storage drives found"
+msgstr "Inga lagringsenheter hittades"
+
+msgid "Total Storage:"
+msgstr "Totalt lagringsutrymme:"
+
+msgid "Storage Devices"
+msgstr "Lagringsenheter"
+
+msgid "Disk Partitions"
+msgstr "Diskpartitioner"
+
+msgid "Mounted on:"
+msgstr "Monterad på:"
+
+msgid "No audio devices found"
+msgstr "Inga ljudenheter hittades"
+
+msgid "No network interfaces found"
+msgstr "Inga nätverksgränssnitt hittades"
+
+msgid "Virtual Networks"
+msgstr "Virtuella nätverk"
+
+msgid "No battery detected (Desktop system)"
+msgstr "Inget batteri hittades (stationär dator)"
+
+msgid "No Bluetooth devices found"
+msgstr "Inga Bluetooth-enheter hittades"
+
+msgid "Connected Devices"
+msgstr "Anslutna enheter"
+
+msgid "USB Hubs & Controllers"
+msgstr "USB-hubbar och styrenheter"
+
+msgid "No USB devices found"
+msgstr "Inga USB-enheter hittades"
+
+msgid "USB Hubs"
+msgstr "USB-hubbar"
+
+msgid "No PCI devices found"
+msgstr "Inga PCI-enheter hittades"
+
+#, python-brace-format
+msgid "System Controllers & Bridges ({count} device)"
+msgid_plural "System Controllers & Bridges ({count} devices)"
+msgstr[0] "Systemstyrenheter och bryggor ({count} enhet)"
+msgstr[1] "Systemstyrenheter och bryggor ({count} enheter)"
+
+msgid "No webcams found"
+msgstr "Inga webbkameror hittades"
+
+msgid "No printers configured"
+msgstr "Inga skrivare konfigurerade"
+
+msgid "Printing"
+msgstr "Utskrift"
+
+msgid "Disabled"
+msgstr "Inaktiverad"
+
+msgid "Idle"
+msgstr "Ledig"
+
+msgid "Default"
+msgstr "Standard"
+
+msgid "Printer Details"
+msgstr "Skrivaruppgifter"
+
+msgid "No sensors detected"
+msgstr "Inga sensorer upptäckta"
+
+msgid "System Temperatures"
+msgstr "Systemtemperaturer"
+
+msgid "Fan Speeds"
+msgstr "Fläktvarvtal"
+
+msgid "Detailed Sensor Data (sensors)"
+msgstr "Detaljerad sensorinformation (sensors)"
+
+msgid "No SDIO devices detected"
+msgstr "Inga SDIO-enheter upptäcktes"
+
+msgid "SDIO"
+msgstr "SDIO"
+
+msgid "Mhwd driver"
+msgstr "Mhwd-drivrutiner"
+
+msgid "Mhwd kernel"
+msgstr "Mhwd-kärna"
+
+msgid "Cmdline"
+msgstr "Kommandorad"
+
+msgid "ACPI Interrupts"
+msgstr "ACPI-avbrott"
+
+msgid "dmesg (errors)"
+msgstr "dmesg (fel)"
+
+msgid "journalctl (errors)"
+msgstr "journalctl (fel)"
+
+msgid "No additional information available"
+msgstr "Ingen ytterligare information tillgänglig"
+
+msgid "Upload timed out. Please check your internet connection and try again."
+msgstr ""
+"Uppladdningen tog för lång tid. Kontrollera din internetanslutning och "
+"försök igen."
+
+msgid "The curl command was not found. Please install curl."
+msgstr "Kommandot curl hittades inte. Installera curl."
+
+msgid "Failed to upload the file. Please check your internet connection."
+msgstr "Det gick inte att ladda upp filen. Kontrollera din internetanslutning."
+
+msgid "The server did not return a valid URL. Please try again."
+msgstr "Servern returnerade ingen giltig URL. Försök igen."
+
+msgid ""
+"The filebin.net service is temporarily under maintenance. Please try again "
+"in a few minutes or use the HTML export option."
+msgstr ""
+"Tjänsten filebin.net genomgår tillfälligt underhåll. Försök igen om några "
+"minuter eller använd HTML-exporten."
+
+msgid ""
+"The filebin.net server is temporarily unavailable. Please try again later or "
+"use the HTML export option."
+msgstr ""
+"Servern filebin.net är tillfälligt otillgänglig. Försök igen senare eller "
+"använd HTML-exporten."
+
+msgid ""
+"The filebin.net server returned an unexpected response. Please try again "
+"later or use the HTML export option."
+msgstr ""
+"Servern filebin.net returnerade ett oväntat svar. Försök igen senare eller "
+"använd HTML-exporten."
+
+msgid ""
+"Upload the hardware report, without serial numbers, MAC or IP addresses, to "
+"filebin.net and print its link"
+msgstr ""
+"Ladda upp hårdvarurapporten, utan serienummer, MAC- eller IP-adresser, till "
+"filebin.net och skriv ut länken"
+
+msgid ""
+"Save the hardware report, without serial numbers, MAC or IP addresses, to "
+"FILE"
+msgstr ""
+"Spara hårdvarurapporten, utan serienummer, MAC- eller IP-adresser, i FIL"
+
+msgid "FILE"
+msgstr "FIL"
+
+msgid ""
+"View detailed hardware information and share diagnostic reports.\n"
+"\n"
+"Collect comprehensive system data including CPU, GPU, memory, storage, "
+"network, and more. Export reports to HTML or share online."
+msgstr ""
+"Visa detaljerad hårdvaruinformation och dela diagnostikrapporter.\n"
+"\n"
+"Samla in omfattande systemdata om bland annat CPU, GPU, minne, lagring och "
+"nätverk. Exportera rapporter till HTML eller dela dem online."
+
+msgid "Special Thanks"
+msgstr "Särskilt tack"
+
+#, python-brace-format
+msgid ""
+"<p>Big Hardware Info {version} - Complete Rewrite:</p><ul><li>Comprehensive "
+"hardware detection</li><li>Export to HTML with modern design</li><li>Online "
+"sharing via filebin.net</li><li>Syntax highlighting for system files</"
+"li><li>USB/PCIe device distinction</li></ul>"
+msgstr ""
+"<p>Big Hardware Info {version} – helt omskriven:</p><ul><li>Omfattande "
+"hårdvarudetektering</li><li>Export till HTML med modern design</"
+"li><li>Delning online via filebin.net</li><li>Syntaxmarkering för "
+"systemfiler</li><li>Skiljer mellan USB- och PCIe-enheter</li></ul>"
+
+msgid "Summary"
+msgstr "Sammanfattning"
+
+msgid "Overview of main hardware"
+msgstr "Översikt över den viktigaste hårdvaran"
+
+msgid "AI Help"
+msgstr "AI-hjälp"
+
+msgid "Pre-built prompts to ask an AI chatbot for help"
+msgstr "Färdiga promptar för att be en AI-chattbot om hjälp"
+
+msgid "Processor"
+msgstr "Processor"
+
+msgid "CPU information"
+msgstr "CPU-information"
+
+msgid "Graphics"
+msgstr "Grafik"
+
+msgid "Video card information"
+msgstr "Information om grafikkort"
+
+msgid "Webcams"
+msgstr "Webbkameror"
+
+msgid "Camera devices"
+msgstr "Kameraenheter"
+
+msgid "Motherboard"
+msgstr "Moderkort"
+
+msgid "Motherboard and BIOS information"
+msgstr "Information om moderkort och BIOS"
+
+msgid "Memory"
+msgstr "Minne"
+
+msgid "RAM information"
+msgstr "RAM-information"
+
+msgid "Audio"
+msgstr "Ljud"
+
+msgid "Sound devices"
+msgstr "Ljudenheter"
+
+msgid "Network"
+msgstr "Nätverk"
+
+msgid "Network devices and connections"
+msgstr "Nätverksenheter och anslutningar"
+
+msgid "Storage"
+msgstr "Lagring"
+
+msgid "Storage devices"
+msgstr "Lagringsenheter"
+
+msgid "Battery"
+msgstr "Batteri"
+
+msgid "Battery status"
+msgstr "Batteristatus"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Bluetooth devices"
+msgstr "Bluetooth-enheter"
+
+msgid "USB Components"
+msgstr "USB-komponenter"
+
+msgid "USB devices"
+msgstr "USB-enheter"
+
+msgid "PCI Devices"
+msgstr "PCI-enheter"
+
+msgid "PCI devices"
+msgstr "PCI-enheter"
+
+msgid "System"
+msgstr "System"
+
+msgid "System information"
+msgstr "Systeminformation"
+
+msgid "Printers"
+msgstr "Skrivare"
+
+msgid "Printer devices"
+msgstr "Skrivarenheter"
+
+msgid "Sensors"
+msgstr "Sensorer"
+
+msgid "Temperature and fan sensors"
+msgstr "Temperatur- och fläktsensorer"
+
+msgid "More Info"
+msgstr "Mer information"
+
+msgid "Raw system data and logs"
+msgstr "Rå systemdata och loggar"
+
+msgid "Collecting Administrator Data"
+msgstr "Samlar in administratörsdata"
+
+msgid "Reading the hardware details only the administrator can see..."
+msgstr "Läser hårdvaruuppgifter som bara administratören kan se..."
+
+msgid "Hide"
+msgstr "Dölj"
+
+msgid "Admin data collected successfully"
+msgstr "Administratörsdata har samlats in"
+
+msgid "Failed to collect admin data"
+msgstr "Det gick inte att samla in administratörsdata"
+
+msgid "Admin Access Unavailable"
+msgstr "Administratörsåtkomst är inte tillgänglig"
+
+msgid "The pkexec command is not available on this system."
+msgstr "pkexec-kommandot är inte tillgängligt på detta system."
+
+msgid "OK"
+msgstr "OK"
+
 msgid "Copy to clipboard"
 msgstr "Kopiera till urklipp"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 34
+
+msgid "N/A"
+msgstr "N/A"
+
 msgid "Share Report Online"
 msgstr "Dela rapport online"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 36
+
 msgid ""
-"Your hardware report will be uploaded to filebin.net, a public file hosting service.\n"
+"Your hardware report will be uploaded to filebin.net, a public file hosting "
+"service.\n"
 "\n"
 "The generated link will be publicly accessible for 7 days."
 msgstr ""
-"Din hårdvarurapport kommer att laddas upp till filebin.net, en offentlig filhostingstjänst.\n"
+"Din hårdvarurapport laddas upp till filebin.net, en offentlig "
+"fildelningstjänst.\n"
 "\n"
-"Den genererade länken kommer att vara offentligt tillgänglig i 7 dagar."
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 41
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 119
+"Den skapade länken är offentligt tillgänglig i 7 dagar."
+
 msgid "Export Hardware Report"
 msgstr "Exportera hårdvarurapport"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 42
+
 msgid "Your hardware report will be saved as an HTML file."
 msgstr "Din hårdvarurapport kommer att sparas som en HTML-fil."
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 60
+
 msgid ""
-"Sensitive data (serial numbers, MAC addresses) can be included. For privacy, it's recommended to "
-"exclude them when sharing."
+"Sensitive data (serial numbers, MAC addresses) can be included. For privacy, "
+"it's recommended to exclude them when sharing."
 msgstr ""
-"Känslig data (serienummer, MAC-adresser) kan inkluderas. För integritet rekommenderas det att "
-"utesluta dem vid delning."
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 74
+"Känsliga uppgifter (serienummer, MAC-adresser) kan tas med. Av "
+"integritetsskäl rekommenderas att du utesluter dem när du delar."
+
 msgid "Include sensitive information"
 msgstr "Inkludera känslig information"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 88
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 93
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 172
+
 msgid "Cancel"
 msgstr "Avbryt"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 89
+
 msgid "Share"
 msgstr "Dela"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 94
+
 msgid "Export"
 msgstr "Exportera"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 128
+
 msgid "HTML files"
 msgstr "HTML-filer"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 159
+
 msgid "Uploading Report"
 msgstr "Laddar upp rapport"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 160
+
 msgid "Generating and uploading your hardware report..."
-msgstr "Genererar och laddar upp din hårdvaru rapport..."
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 267
-msgid "Report Uploaded Successfully"
-msgstr "Rapportet har laddats upp framgångsrikt"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 268
-msgid "Your report has been uploaded. The link is available for 7 days."
-msgstr "Din rapport har laddats upp. Länken är tillgänglig i 7 dagar."
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 288
-msgid "Copy URL to clipboard"
-msgstr "Kopiera URL till urklipp"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 305
-msgid "Tip: Click the copy button or select the URL to copy it."
-msgstr "Tips: Klicka på kopiera-knappen eller välj URL:en för att kopiera den."
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 313
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 335
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 410
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 418
+msgstr "Skapar och laddar upp din hårdvarurapport..."
+
+msgid "Could not collect the data that needs administrator access."
+msgstr "Det gick inte att samla in data som kräver administratörsbehörighet."
+
+msgid "Nothing Was Shared"
+msgstr "Inget delades"
+
 msgid "Close"
 msgstr "Stäng"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 314
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 419
+
+msgid "Report Uploaded Successfully"
+msgstr "Rapporten har laddats upp"
+
+msgid "Your report has been uploaded. The link is available for 7 days."
+msgstr "Din rapport har laddats upp. Länken är tillgänglig i 7 dagar."
+
+msgid "Copy URL to clipboard"
+msgstr "Kopiera URL till urklipp"
+
+msgid "Tip: Click the copy button or select the URL to copy it."
+msgstr ""
+"Tips: Klicka på kopieringsknappen eller markera URL:en för att kopiera den."
+
 msgid "Open in Browser"
 msgstr "Öppna i webbläsare"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 333
+
 msgid "Upload Failed"
-msgstr "Uppladdning misslyckades"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/dialogs.py, line: 334
+msgstr "Uppladdningen misslyckades"
+
 msgid ""
 "Could not upload the report:\n"
 "\n"
-msgstr "Kunde inte ladda upp rapporten:\n\n"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 408
+msgstr ""
+"Kunde inte ladda upp rapporten:\n"
+"\n"
+
+msgid "Exporting Report"
+msgstr "Exporterar rapport"
+
+msgid "Collecting the hardware data and writing the report..."
+msgstr "Samlar in hårdvarudata och skriver rapporten..."
+
 msgid "Export Failed"
 msgstr "Exporten misslyckades"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/dialogs.py, line: 409
+
 msgid ""
 "Could not export the report:\n"
 "\n"
-msgstr "Kunde inte exportera rapporten:\n\n"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 415
+msgstr ""
+"Kunde inte exportera rapporten:\n"
+"\n"
+
 msgid "Report Exported"
-msgstr "Rapport exporterad"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/dialogs.py, line: 417
+msgstr "Rapporten har exporterats"
+
 msgid ""
 "Report saved successfully to:\n"
 "\n"
-msgstr "Rapportet har sparats framgångsrikt till:\n\n"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 432
+msgstr ""
+"Rapporten har sparats i:\n"
+"\n"
+
 msgid "Failed to open browser"
-msgstr "Misslyckades med att öppna webbläsaren"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 1972
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 26
-msgid "No battery detected (Desktop system)"
-msgstr "Ingen batteri upptäcktes (Skrivbordssystem)"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 84
-# File: big-hardware-info/src/app/ui/renderers/sensors.py, line: 47
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 48
-# File: big-hardware-info/src/app/ui/main_window.py, line: 757
-# File: big-hardware-info/src/app/ui/main_window.py, line: 778
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 67
-msgid "Full Output"
-msgstr "Fullständig utdata"
-# 
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 61
-msgid "Battery"
-msgstr "Batteri"
-# 
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 111
-msgid "Condition"
-msgstr "Villkor"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 38
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 112
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 132
-# File: big-hardware-info/src/app/ui/search.py, line: 193
-msgid "Type"
-msgstr "Typ"
-# 
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 113
-msgid "Cycles"
-msgstr "Cykler"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 260
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 117
-msgid "Voltage"
-msgstr "Spänning"
-# 
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 118
-msgid "Min Voltage"
-msgstr "Min spänning"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 119
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 139
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 163
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 241
-msgid "Serial"
-msgstr "Serienummer"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 47
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 1450
+msgstr "Det gick inte att öppna webbläsaren"
+
+msgid "About"
+msgstr "Om"
+
+msgid "Categories"
+msgstr "Kategorier"
+
+msgid "Refresh hardware information (Ctrl+R)"
+msgstr "Uppdatera hårdvaruinformation (Ctrl+R)"
+
+msgid "Collect restricted data (requires admin)"
+msgstr "Samla in skyddade uppgifter (kräver administratörsbehörighet)"
+
+msgid "Search..."
+msgstr "Sök..."
+
+msgid "Export Report"
+msgstr "Exportera rapport"
+
+msgid "Share Online"
+msgstr "Dela online"
+
+msgid "Main Menu"
+msgstr "Huvudmeny"
+
+msgid "Collecting hardware information..."
+msgstr "Samlar in hårdvaruinformation..."
+
+msgid "Opening in browser..."
+msgstr "Öppnar i webbläsare..."
+
+msgid "Copied:"
+msgstr "Kopierat:"
+
+msgid "Copied to clipboard"
+msgstr "Kopierat till urklipp"
+
+msgid "Requires Administrator"
+msgstr "Kräver administratörsrättigheter"
+
+#, python-brace-format
+msgid "Click to run as administrator and show {field}"
+msgstr "Klicka för att köra som administratör och visa {field}"
+
+msgid "Administrator Access Required"
+msgstr "Administratörsbehörighet krävs"
+
+msgid ""
+"Some hardware information requires administrator privileges to access. Do "
+"you want to reload with elevated access?"
+msgstr ""
+"Viss hårdvaruinformation kan bara läsas med administratörsbehörighet. Vill "
+"du läsa in igen med utökad behörighet?"
+
+msgid "Reload as Admin"
+msgstr "Ladda om som administratör"
+
+msgid "Copy category data to clipboard"
+msgstr "Kopiera kategoridata till urklipp"
+
+msgid "No data to copy"
+msgstr "Inga data att kopiera"
+
+msgid "Data copied to clipboard"
+msgstr "Data har kopierats till urklipp"
+
 #, python-format
 msgid "Show prompt list (%d available)"
 msgstr "Visa promptlista (%d tillgängliga)"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 77
+
 msgid "AI Help — Ready Prompts"
-msgstr "AI Hjälp — Klara Uppmaningar"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 82
+msgstr "AI-hjälp – färdiga promptar"
+
 #, python-format
 msgid ""
-"%(n)d ready prompts for common Linux desktop issues (Wi-Fi, suspend, GPU, audio, updates…). Click a "
-"row to review and copy. Replies in %(lang)s; sensitive data (MAC, IP, serial) is removed before "
-"sharing."
+"%(n)d ready prompts for common Linux desktop issues (Wi-Fi, suspend, GPU, "
+"audio, updates…). Click a row to review and copy. Replies in %(lang)s; "
+"sensitive data (MAC, IP, serial) is removed before sharing."
 msgstr ""
-"%(n)d redo för vanliga Linux-skrivbordsproblem (Wi-Fi, viloläge, GPU, ljud, uppdateringar…). Klicka "
-"på en rad för att granska och kopiera. Svar på %(lang)s; känslig data (MAC, IP, serienummer) tas "
-"bort innan delning."
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 104
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 1447
+"%(n)d färdiga promptar för vanliga problem på Linux-skrivbordet (Wi-Fi, "
+"viloläge, GPU, ljud, uppdateringar…). Klicka på en rad för att granska och "
+"kopiera. Svaren ges på %(lang)s; känsliga uppgifter (MAC, IP, serienummer) "
+"tas bort innan de delas."
+
 msgid "Filter prompts (e.g. wifi, suspend, nvidia, pacman)…"
-msgstr "Filtrera uppmaningar (t.ex. wifi, paus, nvidia, pacman)…"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 150
+msgstr "Filtrera promptar (t.ex. wifi, viloläge, nvidia, pacman)…"
+
 msgid "Copy prompt to clipboard"
-msgstr "Kopiera prompt till urklipp."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 160
+msgstr "Kopiera prompten till urklipp"
+
 msgid "Open editor / preview"
 msgstr "Öppna redigerare / förhandsgranskning"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 229
+
 #, python-format
 msgid "Edit the <fill in> placeholders, then press Copy. Reply in %(lang)s."
-msgstr "Redigera <fill in> platshållarna, tryck sedan på Kopiera. Svara i %(lang)s."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 260
+msgstr ""
+"Redigera platshållarna <fill in> och tryck sedan på Kopiera. Svaret ges på "
+"%(lang)s."
+
 msgid "Reset"
 msgstr "Återställ"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 261
+
 msgid "Restore the original template"
 msgstr "Återställ den ursprungliga mallen"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/network.py, line: 227
+
 msgid "Copy"
 msgstr "Kopiera"
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 20
-msgid "No motherboard information available"
-msgstr "Ingen moderkortsinformation tillgänglig"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 29
-# File: big-hardware-info/src/app/ui/search.py, line: 73
-# File: big-hardware-info/src/app/ui/search.py, line: 221
-# File: big-hardware-info/src/app/ui/search.py, line: 222
-msgid "Motherboard"
-msgstr "Moderkort"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 37
-# File: big-hardware-info/src/app/ui/search.py, line: 195
-msgid "Manufacturer"
-msgstr "Tillverkare"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 39
-# File: big-hardware-info/src/app/ui/search.py, line: 92
-# File: big-hardware-info/src/app/ui/search.py, line: 213
-msgid "System"
-msgstr "System"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 40
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 162
-msgid "Firmware"
-msgstr "Fastvara"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 44
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 295
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 311
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 324
-msgid "Version"
-msgstr "Version"
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 45
-msgid "BIOS Vendor"
-msgstr "BIOS-leverantör"
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 46
-msgid "BIOS Version"
-msgstr "BIOS-version"
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 47
-msgid "BIOS Date"
-msgstr "BIOS-datum"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/printers.py, line: 55
-msgid "Printer Details"
-msgstr "Skrivaruppgifter"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2395
-msgid "No printers configured"
-msgstr "Inga skrivare konfigurerade"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/printers.py, line: 75
-msgid "Configure printers in System Settings"
-msgstr "Konfigurera skrivare i Systeminställningar"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/printers.py, line: 93
-msgid "Unknown"
-msgstr "Okänd"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/printers.py, line: 95
-msgid "Idle"
-msgstr "Inaktiv"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/printers.py, line: 97
-msgid "Printing"
-msgstr "Utskrift"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/printers.py, line: 99
-msgid "Disabled"
-msgstr "Inaktiverad"
-# 
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 44
-msgid "No PCI devices detected"
-msgstr "Inga PCI-enheter upptäcktes"
-# 
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 64
-msgid "Hardware Devices"
-msgstr "Hårdvaruenheter"
-# 
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 86
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 174
-msgid "Unknown Device"
-msgstr "Okänd enhet"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 336
-# File: big-hardware-info/src/app/ui/sections.py, line: 542
-# File: big-hardware-info/src/app/ui/renderers/bluetooth.py, line: 58
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 110
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 230
-# File: big-hardware-info/src/app/ui/renderers/webcams.py, line: 80
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 106
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 180
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 267
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 119
-# File: big-hardware-info/src/app/ui/views/network.py, line: 153
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 135
-msgid "info"
-msgstr "information"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 337
-# File: big-hardware-info/src/app/ui/sections.py, line: 543
-# File: big-hardware-info/src/app/ui/renderers/bluetooth.py, line: 59
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 111
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 231
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 107
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 181
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 268
-msgid "View device info on Linux Hardware Database"
-msgstr "Visa enhetsinformation på Linux-hårdvarudatabas"
-# 
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 130
-msgid "Category"
-msgstr "Kategori"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 329
-# File: big-hardware-info/src/app/ui/renderers/bluetooth.py, line: 51
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 131
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 130
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 149
-# File: big-hardware-info/src/app/ui/views/network.py, line: 117
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 109
-msgid "Bus ID"
-msgstr "Buss-ID"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 325
-# File: big-hardware-info/src/app/ui/sections.py, line: 528
-# File: big-hardware-info/src/app/ui/renderers/bluetooth.py, line: 47
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 132
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 129
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 150
-# File: big-hardware-info/src/app/ui/views/network.py, line: 118
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 110
+
+msgid "Charging"
+msgstr "Laddar"
+
+msgid "Discharging"
+msgstr "Laddar ur"
+
+msgid "Full"
+msgstr "Fulladdat"
+
+msgid "Not charging"
+msgstr "Laddar inte"
+
+msgid "Condition"
+msgstr "Skick"
+
+msgid "Type"
+msgstr "Typ"
+
+msgid "Cycles"
+msgstr "Laddningscykler"
+
+msgid "Voltage"
+msgstr "Spänning"
+
+msgid "Min Voltage"
+msgstr "Minsta spänning"
+
+msgid "Serial"
+msgstr "Serienummer"
+
+msgid "No Bluetooth devices detected"
+msgstr "Inga Bluetooth-enheter upptäcktes"
+
+msgid "Unknown Bluetooth Device"
+msgstr "Okänd Bluetooth-enhet"
+
+msgid "Vendor"
+msgstr "Leverantör"
+
 msgid "Chip ID"
 msgstr "Chip-ID"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 330
-# File: big-hardware-info/src/app/ui/sections.py, line: 529
-# File: big-hardware-info/src/app/ui/renderers/bluetooth.py, line: 52
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 136
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 136
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 142
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 242
-# File: big-hardware-info/src/app/ui/views/network.py, line: 111
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 104
+
+msgid "Bus ID"
+msgstr "Buss-ID"
+
 msgid "Driver"
 msgstr "Drivrutin"
-# 
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 137
+
+msgid "info"
+msgstr "information"
+
+msgid "View device info on Linux Hardware Database"
+msgstr "Visa enhetsinformation i Linux-hårdvarudatabasen"
+
+msgid "No motherboard information available"
+msgstr "Ingen moderkortsinformation tillgänglig"
+
+msgid "Manufacturer"
+msgstr "Tillverkare"
+
+msgid "Firmware"
+msgstr "Fastvara"
+
+msgid "Version"
+msgstr "Version"
+
+msgid "BIOS Vendor"
+msgstr "BIOS-leverantör"
+
+msgid "BIOS Version"
+msgstr "BIOS-version"
+
+msgid "BIOS Date"
+msgstr "BIOS-datum"
+
+msgid "Board Serial"
+msgstr "Moderkortets serienummer"
+
+msgid "UUID"
+msgstr "UUID"
+
+msgid "No PCI devices detected"
+msgstr "Inga PCI-enheter upptäcktes"
+
+msgid "Hardware Devices"
+msgstr "Hårdvaruenheter"
+
+msgid "Unknown Device"
+msgstr "Okänd enhet"
+
+msgid "Category"
+msgstr "Kategori"
+
 msgid "Rev"
 msgstr "Rev"
-# 
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 138
+
 msgid "Kernel Module"
 msgstr "Kärnmodul"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/pci.py, line: 154
+
+#, python-format
+msgid "Bus: %s"
+msgstr "Buss: %s"
+
+#, python-format
+msgid "Class: %s"
+msgstr "Klass: %s"
+
+msgid "Configure printers in System Settings"
+msgstr "Konfigurera skrivare i Systeminställningar"
+
+msgid "No sensor data available"
+msgstr "Ingen sensordata tillgänglig"
+
+msgid ""
+"Save a complete HTML report of your hardware to share with support or keep "
+"for reference."
+msgstr ""
+"Spara en komplett HTML-rapport om din hårdvara för att dela med support "
+"eller för att ha som referens."
+
+msgid ""
+"Upload your hardware report to get a shareable link for forums or support "
+"tickets."
+msgstr ""
+"Ladda upp din hårdvarurapport för att få en delbar länk till forum eller "
+"supportärenden."
+
+msgid "Used"
+msgstr "Använt"
+
+msgid "Size"
+msgstr "Storlek"
+
+msgid "Free"
+msgstr "Ledigt"
+
+msgid "Distro"
+msgstr "Distribution"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "Install Date"
+msgstr "Installationsdatum"
+
+msgid "Kernel"
+msgstr "Kärna"
+
+msgid "=== Usage Overview ==="
+msgstr "=== Användningsöversikt ==="
+
+msgid "  Used:"
+msgstr "  Använt:"
+
+msgid "  Usage:"
+msgstr "  Användning:"
+
+msgid "  Size:"
+msgstr "  Storlek:"
+
+msgid "  Free:"
+msgstr "  Ledigt:"
+
+msgid "=== System Info ==="
+msgstr "=== Systeminformation ==="
+
+msgid "Distro:"
+msgstr "Distribution:"
+
+msgid "Video:"
+msgstr "Video:"
+
+msgid "Install Date:"
+msgstr "Installationsdatum:"
+
+msgid "Kernel:"
+msgstr "Kärna:"
+
+msgid "No system information available"
+msgstr "Ingen systeminformation tillgänglig"
+
+msgid "Compilers"
+msgstr "Kompilatorer"
+
+msgid "Flatpak Packages"
+msgstr "Flatpak-paket"
+
+msgid "Linux"
+msgstr "Linux"
+
+msgid "Hostname"
+msgstr "Värdnamn"
+
+msgid "Desktop"
+msgstr "Skrivbord"
+
+msgid "Shell"
+msgstr "Skal"
+
+msgid "Init System"
+msgstr "Init-system"
+
+msgid "Session Type"
+msgstr "Sessionstyp"
+
+msgid "Uptime"
+msgstr "Driftstid"
+
+msgid "Window Manager"
+msgstr "Fönsterhanterare"
+
+msgid "Terminal"
+msgstr "Terminal"
+
+msgid "Display Manager"
+msgstr "Displayhanterare"
+
+msgid "Compositor"
+msgstr "Kompositör"
+
+msgid "Processes"
+msgstr "Processer"
+
+msgid "Packages"
+msgstr "Paket"
+
+msgid "Locale"
+msgstr "Språkregion"
+
+msgid "Top Processes"
+msgstr "Mest krävande processer"
+
+msgid "CPU Usage"
+msgstr "CPU-användning"
+
+msgid "Packages & Repositories"
+msgstr "Paket och förråd"
+
+msgid "Active Repositories"
+msgstr "Aktiva förråd"
+
+msgid "Class"
+msgstr "Klass"
+
+msgid "Speed"
+msgstr "Hastighet"
+
+msgid "Ports"
+msgstr "Portar"
+
+msgid "Device ID"
+msgstr "Enhets-ID"
+
+msgid "Bus"
+msgstr "Buss"
+
+msgid "Hub"
+msgstr "Hubb"
+
 #, python-brace-format
-msgid "System Controllers & Bridges ({count} devices)"
-msgstr "Systemkontroller och broar ({count} enheter)"
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 513
+msgid "{count} port"
+msgid_plural "{count} ports"
+msgstr[0] "{count} port"
+msgstr[1] "{count} portar"
+
+msgid "Mode"
+msgstr "Läge"
+
+#, python-brace-format
+msgid "System USB Controllers ({count} device)"
+msgid_plural "System USB Controllers ({count} devices)"
+msgstr[0] "USB-styrenheter i systemet ({count} enhet)"
+msgstr[1] "USB-styrenheter i systemet ({count} enheter)"
+
 msgid "No webcams detected"
 msgstr "Inga webbkameror upptäcktes"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/webcams.py, line: 81
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 122
-# File: big-hardware-info/src/app/ui/views/network.py, line: 156
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 138
+
 msgid ""
 "View device info on Linux Hardware Database\n"
 "See driver compatibility and troubleshooting tips"
 msgstr ""
-"Visa enhetsinformation på Linux-hårdvarudatabas  \n"
+"Visa enhetsinformation i Linux-hårdvarudatabasen\n"
 "Se drivrutinskompatibilitet och felsökningstips"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 526
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 231
+
 msgid "Resolution"
 msgstr "Upplösning"
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 527
+
 msgid "Format"
 msgstr "Format"
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 533
+
 msgid "Colorspace"
 msgstr "Färgrymd"
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 534
+
 msgid "Max FPS"
 msgstr "Max FPS"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 536
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 171
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 156
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 313
-msgid "Device"
-msgstr "Enhet"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 535
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 143
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 312
+
 msgid "Driver Version"
 msgstr "Drivrutinsversion"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 220
-msgid "Export Report"
-msgstr "Exportera rapport"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 36
-msgid "Save a complete HTML report of your hardware to share with support or keep for reference."
-msgstr ""
-"Spara en komplett HTML-rapport om din hårdvara för att dela med support eller för att ha som "
-"referens."
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 221
-msgid "Share Online"
-msgstr "Dela online"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 48
-msgid "Upload your hardware report to get a shareable link for forums or support tickets."
-msgstr "Ladda upp din hårdvaru rapport för att få en delbar länk för forum eller supportärenden."
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 89
-# File: big-hardware-info/src/app/ui/sections.py, line: 109
-# File: big-hardware-info/src/app/ui/renderers/summary.py, line: 72
-# File: big-hardware-info/src/app/ui/renderers/summary.py, line: 77
-msgid "Usage Overview"
-msgstr "Användningsöversikt"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 97
-msgid "Memory RAM:"
-msgstr "Minne RAM:"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 299
-msgid "Used"
-msgstr "Används"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 128
-msgid "Root Partition:"
-msgstr "Rotpartition:"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 153
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 295
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 233
-msgid "Size"
-msgstr "Storlek"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 138
-msgid "Free"
-msgstr "Gratis"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 183
-# File: big-hardware-info/src/app/ui/sections.py, line: 203
-# File: big-hardware-info/src/app/ui/renderers/summary.py, line: 145
-# File: big-hardware-info/src/app/ui/renderers/summary.py, line: 156
-msgid "System Info"
-msgstr "Systeminformation"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 173
-msgid "Distro"
-msgstr "Distribution"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 174
-msgid "Video"
-msgstr "Video"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 175
-msgid "Install Date"
-msgstr "Installationsdatum"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 114
-# File: big-hardware-info/src/app/ui/search.py, line: 291
-msgid "Kernel"
-msgstr "Kärna"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 206
-msgid "=== Usage Overview ==="
-msgstr "=== Användningsöversikt ==="
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 209
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 222
-msgid "  Used:"
-msgstr "Används:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 210
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 224
-msgid "  Usage:"
-msgstr "Användning:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 221
-msgid "  Size:"
-msgstr "Storlek:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 223
-msgid "  Free:"
-msgstr "Gratis:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 223
-msgid "=== System Info ==="
-msgstr "=== Systeminformation ==="
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 231
-msgid "Distro:"
-msgstr "Distribution:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 233
-msgid "Video:"
-msgstr "Video:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 235
-msgid "Install Date:"
-msgstr "Installationsdatum:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 236
-msgid "Kernel:"
-msgstr "Kärna:"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 24
-msgid "No system information available"
-msgstr "Ingen systeminformation tillgänglig"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 37
-msgid "Compilers"
-msgstr "Kompilatorer"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 44
-msgid "Flatpak Packages"
-msgstr "Flatpak-paket"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 90
-msgid "Linux"
-msgstr "Linux"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 113
-msgid "Hostname"
-msgstr "Värdnamn"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 115
-msgid "Desktop"
-msgstr "Skrivbord"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 117
-msgid "Shell"
-msgstr "Skal"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 122
-msgid "Init System"
-msgstr "Init-system"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 123
-msgid "Session Type"
-msgstr "Sessions typ"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 126
-msgid "Uptime"
-msgstr "Driftstid"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 116
-msgid "Window Manager"
-msgstr "Fönsterhanterare"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 118
-msgid "Terminal"
-msgstr "Terminal"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 124
-msgid "Display Manager"
-msgstr "Visningshanterare"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 125
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 283
-msgid "Compositor"
-msgstr "Kompositör"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 127
-msgid "Processes"
-msgstr "Processer"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 128
-msgid "Packages"
-msgstr "Paket"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 129
-msgid "Locale"
-msgstr "Språkregion"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 173
-msgid "Top Processes"
-msgstr "Toppprocesser"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 182
-msgid "CPU Usage"
-msgstr "CPU-användning"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 189
-msgid "Memory Usage"
-msgstr "Minnesanvändning"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 220
-msgid "Packages & Repositories"
-msgstr "Paket och Repositories"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/system.py, line: 258
-msgid "Active Repositories"
-msgstr "Aktiva Repositories"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 307
-# File: big-hardware-info/src/app/ui/renderers/bluetooth.py, line: 25
-msgid "No Bluetooth devices detected"
-msgstr "Inga Bluetooth-enheter upptäcktes"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 255
-# File: big-hardware-info/src/app/ui/sections.py, line: 324
-# File: big-hardware-info/src/app/ui/renderers/bluetooth.py, line: 46
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 154
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 141
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 297
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 325
-# File: big-hardware-info/src/app/ui/views/network.py, line: 110
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 103
-msgid "Vendor"
-msgstr "Leverantör"
-# 
-# File: big-hardware-info/src/app/ui/renderers/sensors.py, line: 24
-msgid "No sensor data available"
-msgstr "Ingen sensordata tillgänglig"
-# 
-# File: big-hardware-info/src/app/ui/renderers/sensors.py, line: 30
-msgid "System Temperatures"
-msgstr "Systemtemperaturer"
-# 
-# File: big-hardware-info/src/app/ui/renderers/sensors.py, line: 36
-msgid "Fan Speeds"
-msgstr "Fläktvarvtal"
-# 
-# File: big-hardware-info/src/app/ui/renderers/sensors.py, line: 42
-msgid "Detailed Sensor Data (sensors)"
-msgstr "Detaljerad sensorinformation (sensorer)"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2110
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2116
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 35
-msgid "No USB devices found"
-msgstr "Inga USB-enheter hittades"
-# 
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 43
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 66
-msgid "Connected Devices"
-msgstr "Anslutna enheter"
-# 
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 131
-msgid "Class"
-msgstr "Klass"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 137
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 155
-# File: big-hardware-info/src/app/ui/views/network.py, line: 113
-msgid "Speed"
-msgstr "Hastighet"
-# 
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 138
-msgid "Ports"
-msgstr "Portar"
-# 
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 166
-msgid "Device ID"
-msgstr "Enhets-ID"
-# 
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 167
-msgid "Bus"
-msgstr "Buss"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/usb.py, line: 194
-msgid "USB Hubs & Controllers"
-msgstr "USB-hubbar och kontrollerar"
-# 
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 221
-msgid "Hub"
-msgstr "Navpunkt"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/usb.py, line: 233
-msgid "ports"
-msgstr "portar"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/usb.py, line: 237
-msgid "Mode"
-msgstr "Läge"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/usb.py, line: 280
-#, python-brace-format
-msgid "System USB Controllers ({count} devices)"
-msgstr "System USB-kontroller ({count} enheter)"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 70
-msgid "Processor"
-msgstr "Processor"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 71
-msgid "Graphics"
-msgstr "Grafik"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 72
-msgid "Memory"
-msgstr "Minne"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 74
-msgid "Audio"
-msgstr "Ljud"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 75
-msgid "Network"
-msgstr "Nätverk"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 76
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 68
-msgid "Storage"
-msgstr "Lagring"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 77
-msgid "PCI Devices"
-msgstr "PCI-enheter"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 78
-msgid "USB Devices"
-msgstr "USB-enheter"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 191
+
+#, python-format
+msgid "Driver: %s"
+msgstr "Drivrutin: %s"
+
+#, python-format
+msgid "Search Results for \"%s\""
+msgstr "Sökresultat för ”%s”"
+
+#, python-format
+msgid "%(cores)s cores, %(threads)s threads"
+msgstr "%(cores)s kärnor, %(threads)s trådar"
+
+msgid "System Memory"
+msgstr "Systemminne"
+
 msgid "Slot"
-msgstr "Slot"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 197
+msgstr "Kortplats"
+
 msgid "Part Number"
-msgstr "Delnummer"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 214
-# File: big-hardware-info/src/app/ui/search.py, line: 294
+msgstr "Artikelnummer"
+
 msgid "System Information"
 msgstr "Systeminformation"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 289
+
+#, python-format
+msgid "Interface: %s"
+msgstr "Gränssnitt: %s"
+
+#, python-format
+msgid "Size: %s"
+msgstr "Storlek: %s"
+
 msgid "Distribution"
 msgstr "Distribution"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 321
+
+#, python-format
+msgid "Kernel: %s"
+msgstr "Kärna: %s"
+
 msgid "No results found"
 msgstr "Inga resultat hittades"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 325
+
 msgid "Try a different search term"
 msgstr "Försök med en annan sökterm"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/base.py, line: 388
-msgid "No data available"
-msgstr "Ingen data tillgänglig"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 56
-msgid "No network information available"
-msgstr "Ingen nätverksinformation tillgänglig"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 63
-msgid "No network devices found"
-msgstr "Inga nätverksenheter hittades"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 75
-msgid "Unknown Network Device"
-msgstr "Okänd nätverksenhet"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 88
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 85
+
+msgid "Copy content to clipboard"
+msgstr "Kopiera innehåll till urklipp"
+
+#, python-format
+msgid "... %d more line hidden"
+msgid_plural "... %d more lines hidden"
+msgstr[0] "... %d rad till är dold"
+msgstr[1] "... %d rader till är dolda"
+
+msgid "Show all"
+msgstr "Visa allt"
+
+msgid "Show less"
+msgstr "Visa mindre"
+
+#, python-format
+msgid "Showing all %d line"
+msgid_plural "Showing all %d lines"
+msgstr[0] "Visar %d rad"
+msgstr[1] "Visar alla %d rader"
+
+msgid "No audio information available"
+msgstr "Ingen ljudinformation tillgänglig"
+
+msgid "Unknown Audio Device"
+msgstr "Okänd ljudenhet"
+
 msgid "USB"
 msgstr "USB"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 151
-# File: big-hardware-info/src/app/ui/views/network.py, line: 98
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 95
+
 msgid "PCIe"
 msgstr "PCIe"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 112
+
+msgid "Class ID"
+msgstr "Klass-ID"
+
+msgid "Copy device info"
+msgstr "Kopiera enhetsinformation"
+
+msgid "No data available"
+msgstr "Ingen data tillgänglig"
+
+msgid "No CPU information available"
+msgstr "Ingen CPU-information tillgänglig"
+
+msgid "Copy CPU info"
+msgstr "Kopiera CPU-information"
+
+msgid "Cores"
+msgstr "Kärnor"
+
+msgid "Architecture"
+msgstr "Arkitektur"
+
+msgid "Bits"
+msgstr "Bitar"
+
+msgid "Generation"
+msgstr "Generation"
+
+msgid "Process"
+msgstr "Tillverkningsprocess"
+
+msgid "Built"
+msgstr "Tillverkad"
+
+msgid "Scaling"
+msgstr "Frekvensskalning"
+
+msgid "Family"
+msgstr "Familj"
+
+msgid "Model ID"
+msgstr "Modell-ID"
+
+msgid "Stepping"
+msgstr "Stepping"
+
+msgid "Microcode"
+msgstr "Mikrokod"
+
+msgid "Bogomips"
+msgstr "Bogomips"
+
+msgid "=== Processor ==="
+msgstr "=== Processor ==="
+
+msgid "Model:"
+msgstr "Modell:"
+
+msgid "Cores/Threads:"
+msgstr "Kärnor/Trådar:"
+
+msgid "Architecture:"
+msgstr "Arkitektur:"
+
+msgid "Bits:"
+msgstr "Bitar:"
+
+msgid "Max Speed:"
+msgstr "Maxhastighet:"
+
+msgid "L3 Cache:"
+msgstr "L3-cache:"
+
+msgid "No disk information available"
+msgstr "Ingen diskinformation tillgänglig"
+
+msgid "Unknown Drive"
+msgstr "Okänd disk"
+
+msgid "Lanes"
+msgstr "Banor"
+
+msgid "Temp"
+msgstr "Temp"
+
+msgid "Mounted Partitions"
+msgstr "Monterade partitioner"
+
+msgid "Mounted at"
+msgstr "Monterad på"
+
+msgid "No GPU information available"
+msgstr "Ingen GPU-information tillgänglig"
+
+msgid "No GPU devices found"
+msgstr "Inga GPU-enheter hittades"
+
+msgid "Unknown GPU"
+msgstr "Okänd GPU"
+
+msgid "Video Memory"
+msgstr "Videominne"
+
+msgid "Active Ports"
+msgstr "Aktiva portar"
+
+msgid "Empty Ports"
+msgstr "Tomma portar"
+
+msgid "Monitor"
+msgstr "Skärm"
+
+msgid "Model"
+msgstr "Modell"
+
+msgid "Refresh Rate"
+msgstr "Uppdateringsfrekvens"
+
+msgid "Diagonal"
+msgstr "Diagonal"
+
+msgid "Aspect Ratio"
+msgstr "Bildförhållande"
+
+msgid "DPI"
+msgstr "DPI"
+
+msgid "Gamma"
+msgstr "Gamma"
+
+msgid "Built Year"
+msgstr "Tillverkningsår"
+
+msgid "Max Resolution"
+msgstr "Maxupplösning"
+
+msgid "Min Resolution"
+msgstr "Lägsta upplösning"
+
+msgid "Mapped"
+msgstr "Kopplad"
+
+msgid "Display"
+msgstr "Display"
+
+msgid "With"
+msgstr "Med"
+
+msgid "Driver Loaded"
+msgstr "Inläst drivrutin"
+
+msgid "GPU"
+msgstr "GPU"
+
+msgid "Compatibility"
+msgstr "Kompatibilitet"
+
+msgid "GLX Version"
+msgstr "GLX-version"
+
+msgid "Direct Render"
+msgstr "Direkt rendering"
+
+msgid "Renderer"
+msgstr "Renderare"
+
+msgid "Device Type"
+msgstr "Enhetstyp"
+
+msgid "No memory information available"
+msgstr "Ingen minnesinformation tillgänglig"
+
+msgid "Total Memory:"
+msgstr "Totalt minne:"
+
+msgid "Copy memory info"
+msgstr "Kopiera minnesinformation"
+
+msgid "used"
+msgstr "används"
+
+msgid "Capacity"
+msgstr "Kapacitet"
+
+msgid "Modules"
+msgstr "Moduler"
+
+msgid "Slots"
+msgstr "Kortplatser"
+
+msgid "Max Module Size"
+msgstr "Maximal modulstorlek"
+
+msgid "ECC"
+msgstr "ECC"
+
+msgid "Volts"
+msgstr "Volt"
+
+msgid "Swap / ZRAM"
+msgstr "Swap / ZRAM"
+
+msgid "Kernel Settings"
+msgstr "Kärninställningar"
+
+msgid "Swappiness"
+msgstr "Swappiness"
+
+msgid "Cache Pressure"
+msgstr "Cachetryck"
+
+msgid "ZSwap"
+msgstr "ZSwap"
+
+msgid "Compressor"
+msgstr "Komprimeringsalgoritm"
+
+msgid "Priority:"
+msgstr "Prioritet:"
+
+msgid "Compression:"
+msgstr "Komprimering:"
+
+msgid "Device:"
+msgstr "Enhet:"
+
+msgid "=== Memory ==="
+msgstr "=== Minne ==="
+
+msgid "Usage:"
+msgstr "Användning:"
+
+msgid "Capacity:"
+msgstr "Kapacitet:"
+
+msgid "Modules:"
+msgstr "Moduler:"
+
+msgid "Slots:"
+msgstr "Kortplatser:"
+
+msgid "No network information available"
+msgstr "Ingen nätverksinformation tillgänglig"
+
+msgid "No network devices found"
+msgstr "Inga nätverksenheter hittades"
+
+msgid "Unknown Network Device"
+msgstr "Okänd nätverksenhet"
+
 msgid "Interface"
 msgstr "Gränssnitt"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 119
+
 msgid "MAC"
 msgstr "MAC"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 205
+
 msgid "IPv4"
 msgstr "IPv4"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 209
+
 msgid "IPv6"
 msgstr "IPv6"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/network.py, line: 241
+
 #, python-brace-format
 msgid "Virtual Networks ({count})"
 msgstr "Virtuella nätverk ({count})"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 272
+
 msgid "Virtual"
 msgstr "Virtuell"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 305
+
 msgid "Type:"
 msgstr "Typ:"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 318
+
 msgid "Driver:"
 msgstr "Drivrutin:"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 331
+
 msgid "MAC:"
 msgstr "MAC:"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 344
+
 msgid "IPv4:"
 msgstr "IPv4:"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 357
+
 msgid "IPv6:"
 msgstr "IPv6:"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 372
+
 msgid "Speed:"
 msgstr "Hastighet:"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 385
+
 msgid "Bus ID:"
 msgstr "Buss-ID:"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 318
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 354
-# File: big-hardware-info/src/app/ui/views/network.py, line: 408
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 185
-msgid "Copy device info"
-msgstr "Kopiera enhetsinformation"
-# 
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 52
-msgid "No audio information available"
-msgstr "Ingen ljudinformation tillgänglig"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 1782
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 58
-msgid "No audio devices found"
-msgstr "Inga ljudenheter hittades"
-# 
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 72
-msgid "Unknown Audio Device"
-msgstr "Okänd ljudenhet"
-# 
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 105
-msgid "Class ID"
-msgstr "Klass-ID"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 67
-msgid "No memory information available"
-msgstr "Ingen minnesinformation tillgänglig"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 88
-msgid "Total Memory:"
-msgstr "Total minne:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 98
-msgid "Copy memory info"
-msgstr "Kopiera minnesinformation"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/disk.py, line: 103
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 120
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 423
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 462
-msgid "Used:"
-msgstr "Används:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 140
-msgid "used"
-msgstr "används"
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 262
-msgid "Capacity"
-msgstr "Kapacitet"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 152
-msgid "Modules"
-msgstr "Moduler"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 154
-msgid "Slots"
-msgstr "Spelautomater"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 158
-msgid "Max Module Size"
-msgstr "Maximalt modulstorlek"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 162
-msgid "ECC"
-msgstr "ECC"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 232
-msgid "Memory Modules"
-msgstr "Minnesmoduler"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 296
-msgid "Volts"
-msgstr "Volt"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 337
-msgid "Swap / ZRAM"
-msgstr "Byt / ZRAM"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 353
-msgid "Kernel Settings"
-msgstr "Kärninställningar"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 359
-msgid "Swappiness"
-msgstr "Swappiness"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 360
-msgid "Cache Pressure"
-msgstr "Cachetryck"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 361
-msgid "ZSwap"
-msgstr "ZSwap"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 362
-msgid "Compressor"
-msgstr "Kompressor"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 434
-msgid "Priority:"
-msgstr "Prioritet:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 436
-msgid "Compression:"
-msgstr "Komprimering:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 438
-msgid "Device:"
-msgstr "Enhet:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 469
-msgid "=== Memory ==="
-msgstr "=== Minne ==="
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 461
-msgid "Total:"
-msgstr "Totalt:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 463
-msgid "Usage:"
-msgstr "Användning:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 473
-msgid "Capacity:"
-msgstr "Kapacitet:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 475
-msgid "Modules:"
-msgstr "Moduler:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 477
-msgid "Slots:"
-msgstr "Spelautomater:"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 49
-msgid "No GPU information available"
-msgstr "Ingen GPU-information tillgänglig"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 61
-msgid "No GPU devices found"
-msgstr "Inga GPU-enheter hittades"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 104
-msgid "Unknown GPU"
-msgstr "Okänd GPU"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/gpu.py, line: 161
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 1596
-msgid "Shared"
-msgstr "Delad"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 144
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 301
-msgid "Video Memory"
-msgstr "Videominne"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 145
-msgid "Architecture"
-msgstr "Arkitektur"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 152
-msgid "Active Ports"
-msgstr "Aktiva portar"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 153
-msgid "Empty Ports"
-msgstr "Tomma portar"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 203
-msgid "Monitors"
-msgstr "Skärmar"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 211
-msgid "Monitor"
-msgstr "Övervaka"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 252
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 230
-msgid "Model"
-msgstr "Modell"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 232
-msgid "Refresh Rate"
-msgstr "Uppdateringsfrekvens"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 234
-msgid "Diagonal"
-msgstr "Diagonal"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 235
-msgid "Aspect Ratio"
-msgstr "Bildförhållande"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 236
-msgid "DPI"
-msgstr "DPI"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 237
-msgid "Gamma"
-msgstr "Gamma"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 238
-msgid "Built Year"
-msgstr "Byggår"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 239
-msgid "Max Resolution"
-msgstr "Maxupplösning"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 240
-msgid "Min Resolution"
-msgstr "Min upplösning"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 243
-msgid "Mapped"
-msgstr "Kopplad"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 270
-msgid "Advanced Information"
-msgstr "Avancerad information"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 279
-msgid "Display Server"
-msgstr "Visningsserver"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 281
-msgid "Display"
-msgstr "Visa"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 282
-msgid "With"
-msgstr "Med"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 284
-msgid "Driver Loaded"
-msgstr "Drivrutin Laddad"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 285
-msgid "GPU"
-msgstr "GPU"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 296
-msgid "Compatibility"
-msgstr "Kompatibilitet"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 298
-msgid "GLX Version"
-msgstr "GLX-version"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 299
-msgid "Direct Render"
-msgstr "Direkt rendering"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 300
-msgid "Renderer"
-msgstr "Renderer"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 314
-msgid "Device Type"
-msgstr "Enhetstyp"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 39
-msgid "No disk information available"
-msgstr "Ingen diskinformation tillgänglig"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/disk.py, line: 69
-msgid "Total Storage:"
-msgstr "Total lagring:"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 110
-msgid "Storage Devices"
-msgstr "Lagringsenheter"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 119
-msgid "Unknown Drive"
-msgstr "Okänd enhet"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 160
-msgid "Lanes"
-msgstr "Fält"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 161
-msgid "Temp"
-msgstr "Temp"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 202
-msgid "Mounted Partitions"
-msgstr "Monterade partitioner"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 308
-msgid "Mounted at"
-msgstr "Monterad vid"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 43
-msgid "No CPU information available"
-msgstr "Ingen CPU-information tillgänglig"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 71
-msgid "Copy CPU info"
-msgstr "Kopiera CPU-information"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 88
-msgid "Cores"
-msgstr "Kärnor"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 90
-msgid "Bits"
-msgstr "Bitar"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 95
-msgid "Generation"
-msgstr "Generation"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 96
-msgid "Process"
-msgstr "Processa"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 97
-msgid "Built"
-msgstr "Byggd"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 99
-msgid "Scaling"
-msgstr "Skalning"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 184
-msgid "Cache"
-msgstr "Cache"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 220
-msgid "Family"
-msgstr "Familj"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 221
-msgid "Model ID"
-msgstr "Modell-ID"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 222
-msgid "Stepping"
-msgstr "Stegande"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 223
-msgid "Microcode"
-msgstr "Mikrokod"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 225
-msgid "Bogomips"
-msgstr "Bogomips"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 246
-msgid "Technical Details"
-msgstr "Tekniska detaljer"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 260
-msgid "Thread Speeds"
-msgstr "Tråd hastigheter"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 272
-msgid "Thread"
-msgstr "Tråd"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 291
-msgid "CPU Flags"
-msgstr "CPU-flaggor"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 312
-msgid "CPU Vulnerabilities"
-msgstr "CPU-sårbarheter"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 373
-msgid "=== Processor ==="
-msgstr "=== Processor ==="
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 369
-msgid "Model:"
-msgstr "Modell:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 373
-msgid "Cores/Threads:"
-msgstr "Kärnor/Trådar:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 375
-msgid "Architecture:"
-msgstr "Arkitektur:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 377
-msgid "Bits:"
-msgstr "Bitar:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 379
-msgid "Max Speed:"
-msgstr "Maxhastighet:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 381
-msgid "L3 Cache:"
-msgstr "L3-cache:"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 222
-msgid "About"
-msgstr "Om"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 200
-msgid "Refresh hardware information (Ctrl+R)"
-msgstr "Uppdatera hårdvaruinformation (Ctrl+R)"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 206
-msgid "Collect restricted data (requires admin)"
-msgstr "Samla in begränsade uppgifter (kräver administratör)"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 212
-msgid "Search..."
-msgstr "Sök..."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 327
-msgid "Collecting hardware information..."
-msgstr "Samlar hårdvaruinformation..."
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 868
-msgid "Opening in browser..."
-msgstr "Öppnar i webbläsare..."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 985
-msgid "Copied:"
-msgstr "Kopierad:"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 956
-msgid "Copied to clipboard"
-msgstr "Kopierad till urklipp"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1171
-msgid "Requires Administrator"
-msgstr "Kräver administratörsrättigheter"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1178
-msgid "Click to run as administrator and show"
-msgstr "Klicka för att köra som administratör och visa"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1204
-msgid "Administrator Access Required"
-msgstr "Administratörsbehörighet krävs"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1207
-msgid ""
-"Some hardware information requires administrator privileges to access. Do you want to reload with "
-"elevated access?"
-msgstr ""
-"Viss hårdvaruinformation kräver administratörsbehörighet för att få åtkomst. Vill du ladda om med "
-"förhöjd åtkomst?"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1211
-msgid "Reload as Admin"
-msgstr "Ladda om som administratör"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 877
-msgid "Copy category data to clipboard"
-msgstr "Kopiera kategoridata till urklipp"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 889
-msgid "No data to copy"
-msgstr "Inga data att kopiera"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 903
-msgid "Data copied to clipboard"
-msgstr "Data kopierad till urklipp."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 496
-msgid "Admin data collected successfully"
-msgstr "Administratörsdata har samlats in framgångsrikt."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 501
-msgid "Failed to collect admin data"
-msgstr "Misslyckades med att samla in administratörsdata"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 392
-msgid "Admin Access Unavailable"
-msgstr "Administratörsåtkomst otillgänglig"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 393
-msgid "The pkexec command is not available on this system."
-msgstr "pkexec-kommandot är inte tillgängligt på detta system."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-msgid "OK"
-msgstr "Okej"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 59
+
 msgid "=== AI Support Context ==="
-msgstr "=== AI Support Sammanhang ==="
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 63
+msgstr "=== Kontext för AI-support ==="
+
 msgid "Paste this below your problem description."
-msgstr "Klistra in detta nedan din problembeskrivning."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 91
+msgstr "Klistra in detta under din problembeskrivning."
+
 msgid "[System]"
 msgstr "[System]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 118
+
+msgid "Desktop:"
+msgstr "Skrivbordsmiljö:"
+
+msgid "Package Manager:"
+msgstr "Pakethanterare:"
+
+msgid "Uptime:"
+msgstr "Driftstid:"
+
 msgid "[Hardware]"
-msgstr "[Maskinvara]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 143
+msgstr "[Hårdvara]"
+
+msgid "CPU:"
+msgstr "CPU:"
+
+msgid "RAM:"
+msgstr "RAM:"
+
 msgid "GPU:"
 msgstr "GPU:"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 143
+
 #, python-format
 msgid "GPU#%d:"
 msgstr "GPU#%d:"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 217
+
+msgid "Display:"
+msgstr "Displayserver:"
+
+msgid "OpenGL:"
+msgstr "OpenGL:"
+
+msgid "Disk:"
+msgstr "Disk:"
+
+msgid "Root:"
+msgstr "Rotpartition:"
+
+msgid "Audio Server:"
+msgstr "Ljudserver:"
+
+msgid "Battery:"
+msgstr "Batteri:"
+
+msgid "Machine:"
+msgstr "Dator:"
+
 msgid "[Network & Bluetooth]"
 msgstr "[Nätverk och Bluetooth]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 248
+
+msgid "Bluetooth:"
+msgstr "Bluetooth:"
+
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 250
+
 msgid "Ethernet"
 msgstr "Ethernet"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 291
+
 msgid "[Drivers]"
 msgstr "[Drivrutiner]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 307
+
+msgid "mhwd:"
+msgstr "mhwd:"
+
+msgid "Kernels:"
+msgstr "Linuxkärnor:"
+
 msgid "[PCI Bus — lspci]"
 msgstr "[PCI-buss — lspci]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 311
+
 msgid "[USB Bus — lsusb]"
 msgstr "[USB-buss — lsusb]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 325
+
 msgid "[Recent Errors — dmesg]"
 msgstr "[Senaste fel — dmesg]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 330
+
 msgid "[Recent Errors — journal]"
 msgstr "[Senaste fel — journal]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 42
+
 msgid "Network & Bluetooth"
-msgstr "Nätverk & Bluetooth"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 43
+msgstr "Nätverk och Bluetooth"
+
 msgid "Wi-Fi, Ethernet, Bluetooth pairing/audio."
-msgstr "Wi-Fi, Ethernet, Bluetooth-parning/ljud."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 47
+msgstr "Wi-Fi, Ethernet, Bluetooth-parkoppling/ljud."
+
 msgid "Graphics & Display"
-msgstr "Grafik och visning"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 48
+msgstr "Grafik och skärm"
+
 msgid "GPU drivers, hybrid graphics, scaling, multi-monitor."
-msgstr "GPU-drivrutiner, hybridgrafik, skalning, flermonitor."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 53
+msgstr "GPU-drivrutiner, hybridgrafik, skalning, flera skärmar."
+
 msgid "Sound, microphone, PipeWire/PulseAudio."
 msgstr "Ljud, mikrofon, PipeWire/PulseAudio."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 57
+
 msgid "Power & Thermals"
-msgstr "Ström & Termik"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 58
+msgstr "Ström och värme"
+
 msgid "Suspend/hibernate, battery, fan, overheating."
-msgstr "Sätt på paus/hibernation, batteri, fläkt, överhettning."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 62
+msgstr "Viloläge/dvala, batteri, fläkt, överhettning."
+
 msgid "System & Packages"
 msgstr "System och paket"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 63
+
 msgid "Boot, package manager, broken updates, rollback, disk space."
-msgstr "Starta, paketförvaltare, trasiga uppdateringar, återställning, diskutrymme."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 67
+msgstr ""
+"Uppstart, pakethanterare, trasiga uppdateringar, återställning, diskutrymme."
+
 msgid "Peripherals"
-msgstr "Perifera"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 68
+msgstr "Kringutrustning"
+
 msgid "Webcam, touchpad, printer, scanner, USB."
 msgstr "Webbkamera, pekplatta, skrivare, skanner, USB."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 72
+
 msgid "Performance"
 msgstr "Prestanda"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 73
+
 msgid "Lag, high load, slow boot, wake-up sources."
 msgstr "Fördröjning, hög belastning, långsam uppstart, väckningskällor."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 77
+
 msgid "Other"
 msgstr "Annat"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 78
+
 msgid "Apps, Flatpak, generic problem with full snapshot."
-msgstr "Appar, Flatpak, generellt problem med fullständig ögonblicksbild."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 281
+msgstr "Appar, Flatpak, allmänt problem med fullständig ögonblicksbild."
+
+msgid "Full system check"
+msgstr "Fullständig systemkontroll"
+
+msgid "Everything this app collected, in one prompt, for a complete review"
+msgstr ""
+"Allt som appen har samlat in, i en enda prompt, för en fullständig granskning"
+
 msgid "Wi-Fi unstable / drops"
-msgstr "Wi-Fi instabil / kopplar bort"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 282
+msgstr "Instabilt Wi-Fi / tappar anslutningen"
+
 msgid "Disconnects, slow, missing networks, 5 GHz absent"
 msgstr "Frånkopplingar, långsam, saknade nätverk, 5 GHz saknas"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 298
+
 msgid "Wi-Fi gone after suspend"
 msgstr "Wi-Fi borta efter viloläge"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 299
+
 msgid "NIC disappears until reboot after sleep/resume"
-msgstr "NIC försvinner tills omstart efter sömn/återupptagning"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 315
+msgstr "Nätverkskortet försvinner efter viloläge tills datorn startas om"
+
 msgid "Ethernet no link / slow"
-msgstr "Ethernet ingen länk / långsam"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 316
+msgstr "Ethernet: ingen länk / långsamt"
+
 msgid "Cable connected but no IP, wrong speed, or down on boot"
 msgstr "Kabel ansluten men ingen IP, fel hastighet eller nere vid uppstart"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 337
+
 msgid "Bluetooth audio cuts / mic missing"
 msgstr "Bluetooth-ljudet hackar / mikrofon saknas"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 338
+
 msgid "Headphone stutters, no A2DP, mic profile absent"
-msgstr "Hörlursstörningar, ingen A2DP, mikrofonprofil saknas"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 355
+msgstr "Hörlurarna hackar, ingen A2DP, mikrofonprofil saknas"
+
 msgid "Bluetooth pairing / detection"
-msgstr "Bluetooth-parning / upptäckte"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 356
+msgstr "Bluetooth-parkoppling / identifiering"
+
 msgid "Adapter missing, won't pair, won't reconnect"
-msgstr "Adapter saknas, kommer inte att para ihop, kommer inte att återansluta"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 383
+msgstr "Adaptern saknas, parkopplas inte, återansluter inte"
+
 msgid "Hybrid GPU / wrong renderer"
-msgstr "Hybrid GPU / fel renderer"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 384
+msgstr "Hybrid-GPU / fel renderare"
+
 msgid "App uses iGPU, dGPU stays on, external monitor blank"
-msgstr "App använder iGPU, dGPU är på, extern skärm är tom"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 400
+msgstr "Appen använder iGPU, dGPU förblir på, extern skärm förblir svart"
+
 msgid "Tearing / flicker (Wayland or X11)"
 msgstr "Tearing / flimmer (Wayland eller X11)"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 401
+
 msgid "Visible tearing, black flashes, scroll judder"
-msgstr "Synlig rivning, svarta blixtar, scrollstamning"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 417
+msgstr "Synlig tearing, svarta blinkningar, ryckig rullning"
+
 msgid "Fractional scaling / HiDPI"
 msgstr "Fraktionell skalning / HiDPI"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 418
+
 msgid "Blurry apps, 60Hz cap, cursor flicker, XWayland tiny"
-msgstr "Otydliga appar, 60Hz gräns, muspekare flimrar, XWayland liten"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 437
+msgstr "Suddiga appar, 60 Hz-gräns, pekaren flimrar, XWayland för litet"
+
 msgid "External monitor / refresh rate"
 msgstr "Extern bildskärm / uppdateringsfrekvens"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 438
+
 msgid "Not detected, stuck 60 Hz, no HDR, DP MST"
-msgstr "Inte upptäckt, fast 60 Hz, ingen HDR, DP MST"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 453
+msgstr "Identifieras inte, fast på 60 Hz, ingen HDR, DP MST"
+
 msgid "Blurry / bad fonts"
-msgstr "Otydliga / dåliga teckensnitt"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 454
+msgstr "Suddiga / dåliga teckensnitt"
+
 msgid "Soft Wayland fonts, wrong subpixel, Electron blurry"
-msgstr "Mjuka Wayland-tecken, fel subpixel, suddig Electron"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 469
+msgstr ""
+"Mjuka teckensnitt i Wayland, fel subpixelordning, suddiga Electron-appar"
+
 msgid "VRR / FreeSync / G-Sync"
 msgstr "VRR / FreeSync / G-Sync"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 470
+
 msgid "Adaptive sync not engaging or flickering"
 msgstr "Adaptiv synkronisering aktiveras inte eller flimrar"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 492
+
 msgid "No sound / wrong output"
-msgstr "Ingen ljud / felaktig utdata"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 493
+msgstr "Inget ljud / fel utgång"
+
 msgid "Silent speakers, HDMI silent, profile won't switch"
-msgstr "Tysta högtalare, HDMI tyst, profil växlar inte."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 509
+msgstr "Tysta högtalare, inget ljud via HDMI, profilen byts inte"
+
 msgid "Microphone not working"
 msgstr "Mikrofonen fungerar inte"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 510
+
 msgid "No detection, low gain, app-specific mute"
-msgstr "Ingen detektering, låg förstärkning, app-specifik tystnad"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 525
+msgstr "Identifieras inte, låg förstärkning, tystad i vissa appar"
+
 msgid "Crackling / underrun"
-msgstr "Knäppande / underrun"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 526
+msgstr "Knaster / buffertunderskridning"
+
 msgid "Pops under load, USB DAC stutters, BT coexistence"
-msgstr "Pops under belastning, USB DAC hackar, BT samexistens"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 544
+msgstr "Knäppar under belastning, USB-DAC hackar, BT-samexistens"
+
 msgid "Suspend wakes alone / black screen"
-msgstr "Suspend väcker ensam / svart skärm"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 545
+msgstr "Vaknar själv ur viloläge / svart skärm"
+
 msgid "Instant wake, won't sleep, blank on resume"
-msgstr "Omedelbar väckning, går inte i viloläge, tom vid återupptagning"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 561
+msgstr "Vaknar direkt, går inte i viloläge, svart skärm vid återställning"
+
 msgid "Hibernate fails / no resume"
-msgstr "Hibernate misslyckas / ingen återupptagning"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 562
+msgstr "Dvala misslyckas / återställs inte"
+
 msgid "Won't enter, IO error, or session lost on boot"
-msgstr "Kommer inte in, IO-fel eller session förlorad vid uppstart"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 583
+msgstr "Går inte i dvala, I/O-fel eller sessionen förloras vid uppstart"
+
 msgid "Battery drain / charging"
 msgstr "Batteriurladdning / laddning"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 584
+
 msgid "Fast drain, charge limit ignored, ppd vs TLP"
 msgstr "Snabb urladdning, laddningsgräns ignorerad, ppd vs TLP"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 602
+
 msgid "Overheating / fan / throttle"
-msgstr "Överhettning / fläkt / dämpa"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 603
+msgstr "Överhettning / fläkt / strypning"
+
 msgid "High temps, loud fan, shutdown under load"
 msgstr "Höga temperaturer, högljudd fläkt, avstängning under belastning"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 626
+
 msgid "pacman keyring / signature error"
 msgstr "pacman nyckelring / signaturfel"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 627
+
 msgid "Invalid sig, unknown key, after long no-update"
 msgstr "Ogiltig signatur, okänd nyckel, efter lång tid utan uppdatering"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 647
+
 msgid "Dependency conflict / broken update"
-msgstr "Beroende konflikt / trasig uppdatering"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 648
+msgstr "Beroendekonflikt / trasig uppdatering"
+
 msgid "Refuses upgrade, partial state, held packages"
-msgstr "Avvisar uppgradering, delvis tillstånd, hållna paket"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 664
+msgstr "Uppgradering vägras, delvis uppdaterat, tillbakahållna paket"
+
 msgid "Boot fails / emergency shell / GRUB"
-msgstr "Boot misslyckas / nödskal / GRUB"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 665
+msgstr "Uppstarten misslyckas / nödskal / GRUB"
+
 msgid "Won't boot, drops to shell, GRUB rescue, panic"
-msgstr "Startar inte, går till skal, GRUB räddning, panik"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 685
+msgstr "Startar inte, hamnar i skal, GRUB-räddningsläge, kärnpanik"
+
 msgid "Broken after update / rollback"
 msgstr "Trasig efter uppdatering / återställning"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 686
+
 msgid "Find regressing package, downgrade, snapper rollback"
-msgstr "Hitta regressionspaket, nedgradera, snapper återställning"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 707
+msgstr ""
+"Hitta paketet som orsakar regressionen, nedgradera, återställ med snapper"
+
 msgid "Disk full / root partition"
 msgstr "Disk full / rotpartition"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 708
+
 msgid "No space, package cache huge, snapshots eat space"
-msgstr "Ingen plats, paketcache stor, snapshots tar plats"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 730
+msgstr "Inget utrymme, stor paketcache, ögonblicksbilder tar plats"
+
 msgid "Webcam not detected / black"
-msgstr "Webbkameran upptäcktes inte / svart"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 731
+msgstr "Webbkameran identifieras inte / svart bild"
+
 msgid "No /dev/video, IPU6 stack needed, dark image"
 msgstr "Ingen /dev/video, IPU6-stack behövs, mörk bild"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 746
+
 msgid "Touchpad / gestures"
-msgstr "Pekskärm / gester"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 747
+msgstr "Pekplatta / gester"
+
 msgid "No gestures, wrong driver, palm rejection bad"
-msgstr "Inga gester, fel drivrutin, palmavvisning dålig"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 762
+msgstr "Inga gester, fel drivrutin, dålig handflateavvisning"
+
 msgid "Printer / scanner"
 msgstr "Skrivare / skanner"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 763
+
 msgid "Not detected, queue stuck, IPP-everywhere fails"
-msgstr "Inte upptäckt, kö fast, IPP-överallt misslyckas"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 781
+msgstr "Identifieras inte, kön har fastnat, IPP Everywhere misslyckas"
+
 msgid "System lag / high load"
 msgstr "Systemfördröjning / hög belastning"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 782
+
 msgid "UI stutter, CPU peg, swap thrash, OOM"
-msgstr "UI hack, CPU spik, swap thrash, OOM"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 797
+msgstr "Hackigt gränssnitt, CPU på max, swap-thrashing, OOM"
+
 msgid "Slow boot"
 msgstr "Långsam uppstart"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 798
+
 msgid "Long boot, service stalls, fsck every time"
 msgstr "Lång uppstart, tjänst står stilla, fsck varje gång"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 818
+
 msgid "Flatpak / Snap app issue"
 msgstr "Flatpak / Snap-appproblem"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 819
+
 msgid "Won't launch, no perms, wrong theme, no GPU"
 msgstr "Startar inte, inga behörigheter, fel tema, ingen GPU"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 836
+
 msgid "Generic issue (full snapshot)"
-msgstr "Generiskt problem (fullständig ögonblicksbild)"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 837
+msgstr "Allmänt problem (fullständig ögonblicksbild)"
+
 msgid "Anything not covered — includes full report"
 msgstr "Allt som inte täcks — inkluderar fullständig rapport"
-# 
-# File: big-hardware-info/src/app/__init__.py, line: 123
-msgid ""
-"View detailed hardware information and share diagnostic reports.\n"
-"\n"
-"Collect comprehensive system data including CPU, GPU, memory, storage, network, and more. Export "
-"reports to HTML or share online."
-msgstr ""
-"Visa detaljerad hårdvaruinformation och dela diagnostikrapporter.\n"
-"\n"
-"Samla omfattande systemdata inklusive CPU, GPU, minne, lagring, nätverk och mer. Exportera "
-"rapporter till HTML eller dela online."
-# 
-# File: big-hardware-info/src/app/__init__.py, line: 140
-msgid "Special Thanks"
-msgstr "Speciella Tack"
-# 
-# File: big-hardware-info/src/app/__init__.py, line: 145
-msgid "translator-credits"
-msgstr "översättar-erkännanden"
-# 
-# File: big-hardware-info/src/big_hardware_info/__init__.py, line: 102
-#, python-brace-format
-msgid ""
-"<p>Big Hardware Info {version} - Complete Rewrite:</p><ul><li>Comprehensive hardware "
-"detection</li><li>Export to HTML with modern design</li><li>Online sharing via "
-"filebin.net</li><li>Syntax highlighting for system files</li><li>USB/PCIe device "
-"distinction</li></ul>"
-msgstr ""
-"<p>Stora hårdvaruinformationer {version} - Fullständig omskrivning:</p><ul><li>Omfattande "
-"hårdvarudetektering</li><li>Exportera till HTML med modern design</li><li>Online delning via "
-"filebin.net</li><li>Syntaxmarkering för systemfiler</li><li>USB/PCIe enskildhet</li></ul>"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 54
-msgid "Hardware Report"
-msgstr "Hårdvarurapport"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 57
-msgid "Search sections..."
-msgstr "Sök avsnitt..."
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 58
-msgid "Generated:"
-msgstr "Genererad:"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 59
-msgid "Visit BigLinux website"
-msgstr "Besök BigLinux-webbplatsen"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 1439
-#, python-format
-msgid ""
-"%(n)d ready prompts for common Linux desktop issues. Open the list, copy one, paste into your "
-"chatbot. Replies in %(lang)s; MAC, IP, UUID, serial and hostname are removed before sharing."
-msgstr ""
-"%(n)d redo för vanliga Linux-skrivbordsproblem. Öppna listan, kopiera en, klistra in i din "
-"chattbot. Svar på %(lang)s; MAC, IP, UUID, serienummer och värdnamn tas bort innan delning."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 1449
-msgid "Copied"
-msgstr "Kopierad"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 1105
-msgid "No graphics devices found"
-msgstr "Inga grafikenheter hittades"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 1459
-msgid "No storage drives found"
-msgstr "Inga lagringsenheter hittades"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 1615
-msgid "Disk Partitions"
-msgstr "Diskpartitioner"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 1840
-msgid "No network interfaces found"
-msgstr "Inga nätverksgränssnitt hittades"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2054
-msgid "No Bluetooth devices found"
-msgstr "Inga Bluetooth-enheter hittades"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2215
-msgid "No PCI devices found"
-msgstr "Inga PCI-enheter hittades"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2334
-msgid "No webcams found"
-msgstr "Inga webbkameror hittades"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2479
-# File: big-hardware-info/src/app/ui/sections.py, line: 359
-msgid "No sensors detected"
-msgstr "Inga sensorer upptäckta"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2599
-msgid "Package Repositories"
-msgstr "Paketförråd"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2607
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2609
-msgid "No SDIO devices detected"
-msgstr "Inga SDIO-enheter upptäcktes"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2635
-msgid "SDIO"
-msgstr "SDIO"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2665
-msgid "Mhwd driver"
-msgstr "Mhwd-drivrutiner"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2667
-msgid "Mhwd kernel"
-msgstr "Mhwd-kärna"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2672
-msgid "Cmdline"
-msgstr "Kommandorad"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2687
-msgid "ACPI Interrupts"
-msgstr "ACPI-avbrott"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2693
-msgid "dmesg (errors)"
-msgstr "dmesg (fel)"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2697
-msgid "journalctl (errors)"
-msgstr "journalctl (fel)"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2675
-msgid "No additional information available"
-msgstr "Ingen ytterligare information tillgänglig"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 54
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 116
-msgid ""
-"The filebin.net service is temporarily under maintenance. Please try again in a few minutes or use "
-"the HTML export option."
-msgstr ""
-"Tjänsten filebin.net är tillfälligt under underhåll. Vänligen försök igen om några minuter eller "
-"använd alternativet för HTML-export."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 61
-msgid ""
-"The filebin.net server is temporarily unavailable. Please try again later or use the HTML export "
-"option."
-msgstr ""
-"filebin.net-servern är tillfälligt otillgänglig. Vänligen försök igen senare eller använd "
-"HTML-exportalternativet."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 68
-msgid "Failed to upload the file. Please check your internet connection."
-msgstr "Misslyckades med att ladda upp filen. Kontrollera din internetanslutning."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 106
-msgid "The server did not return a valid URL. Please try again."
-msgstr "Servern returnerade inte en giltig URL. Vänligen försök igen."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 121
-msgid ""
-"The filebin.net server returned an unexpected response. Please try again later or use the HTML "
-"export option."
-msgstr ""
-"Servern för filebin.net returnerade ett oväntat svar. Vänligen försök igen senare eller använd "
-"alternativet för HTML-export."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 137
-msgid "Invalid response from server. Please try again."
-msgstr "Ogiltigt svar från servern. Vänligen försök igen."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 143
-msgid "Upload timed out. Please check your internet connection and try again."
-msgstr "Uppladdningen tog för lång tid. Kontrollera din internetanslutning och försök igen."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 148
-msgid "The curl command was not found. Please install curl."
-msgstr "Curl-kommandot hittades inte. Vänligen installera curl."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 154
-msgid "Upload error: {}"
-msgstr "Uppladdningsfel: {}"

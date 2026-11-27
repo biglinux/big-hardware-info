@@ -2,2168 +2,1670 @@
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the big-hardware-info package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-# 
 msgid ""
 msgstr ""
 "Project-Id-Version: big-hardware-info\n"
 "Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-27 19:27-0300\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
+"Language: el\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=utf-8\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: attranslate\n"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/cards.py, line: 79
-msgid "N/A"
-msgstr "N/A"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 1022
-msgid "Copy content to clipboard"
-msgstr "Αντιγραφή περιεχομένου στο πρόχειρο"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1097
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1135
-msgid "more lines hidden"
-msgstr "περισσότερες γραμμές κρυφές"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1106
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1133
-msgid "Show all"
-msgstr "Δείξε όλα"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1106
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1133
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1106
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1133
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1106
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1133
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/pkgbuild/pkg/big-hardware-info/usr/lib/python3.13/site-packages/big_hardware_info/ui/main_window.py, line: 1110
-# File: big-hardware-info/pkgbuild/pkg/big-hardware-info/usr/lib/python3.13/site-packages/big_hardware_info/ui/main_window.py, line: 1137
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1106
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1133
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/pkgbuild/pkg/big-hardware-info/usr/lib/python3.13/site-packages/big_hardware_info/ui/main_window.py, line: 1110
-# File: big-hardware-info/pkgbuild/pkg/big-hardware-info/usr/lib/python3.13/site-packages/big_hardware_info/ui/main_window.py, line: 1137
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1106
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1133
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1110
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1137
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1110
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1137
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1133
-msgid "Show less"
-msgstr "Δείξε λιγότερα"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1130
-msgid "Showing all"
-msgstr "Εμφάνιση όλων"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1130
-msgid "lines"
-msgstr "γραμμές"
-# 
-# File: big-hardware-info/src/app/ui/builders.py, line: 154
+
+msgid "Skip to content"
+msgstr "Μετάβαση στο περιεχόμενο"
+
+msgid "Hardware Report"
+msgstr "Αναφορά υλικού"
+
+msgid "Search sections..."
+msgstr "Αναζήτηση τμημάτων..."
+
+msgid "Generated:"
+msgstr "Δημιουργήθηκε:"
+
+msgid "Visit BigLinux website"
+msgstr "Επισκεφθείτε την ιστοσελίδα του BigLinux"
+
+msgid "Main Navigation"
+msgstr "Κύρια πλοήγηση"
+
+msgid "Usage Overview"
+msgstr "Επισκόπηση χρήσης"
+
+msgid "Memory RAM:"
+msgstr "Μνήμη RAM:"
+
+msgid "Used:"
+msgstr "Σε χρήση:"
+
+msgid "Root Partition:"
+msgstr "Ριζικό διαμέρισμα:"
+
+msgid "Size:"
+msgstr "Μέγεθος:"
+
+msgid "Free:"
+msgstr "Ελεύθερο:"
+
+msgid "System Info"
+msgstr "Πληροφορίες συστήματος"
+
+msgid "Cache"
+msgstr "Κρυφή μνήμη"
+
+msgid "Technical Details"
+msgstr "Τεχνικές λεπτομέρειες"
+
+msgid "Thread"
+msgstr "Νήμα"
+
+msgid "Thread Speeds"
+msgstr "Ταχύτητες νημάτων"
+
+msgid "CPU Flags"
+msgstr "Σημαίες CPU"
+
+msgid "CPU Vulnerabilities"
+msgstr "Ευπάθειες CPU"
+
+msgid "Advanced Information"
+msgstr "Προηγμένες πληροφορίες"
+
+msgid "No graphics devices found"
+msgstr "Δεν βρέθηκαν συσκευές γραφικών"
+
+msgid "Shared"
+msgstr "Κοινόχρηστη"
+
+msgid "Monitors"
+msgstr "Οθόνες"
+
+msgid "Display Server"
+msgstr "Διακομιστής απεικόνισης"
+
+msgid "OpenGL"
+msgstr "OpenGL"
+
+msgid "Device"
+msgstr "Συσκευή"
+
+msgid "Vulkan"
+msgstr "Vulkan"
+
+msgid "EGL"
+msgstr "EGL"
+
+msgid "Memory Usage"
+msgstr "Χρήση μνήμης"
+
+msgid "Total:"
+msgstr "Σύνολο:"
+
+msgid "General Information"
+msgstr "Γενικές πληροφορίες"
+
+msgid "Memory Modules"
+msgstr "Μονάδες μνήμης"
+
+msgid "No storage drives found"
+msgstr "Δεν βρέθηκαν δίσκοι αποθήκευσης"
+
+msgid "Total Storage:"
+msgstr "Συνολικός αποθηκευτικός χώρος:"
+
+msgid "Storage Devices"
+msgstr "Συσκευές αποθήκευσης"
+
+msgid "Disk Partitions"
+msgstr "Διαμερίσματα δίσκου"
+
+msgid "Mounted on:"
+msgstr "Προσαρτημένο σε:"
+
+msgid "No audio devices found"
+msgstr "Δεν βρέθηκαν ηχητικές συσκευές"
+
+msgid "No network interfaces found"
+msgstr "Δεν βρέθηκαν διεπαφές δικτύου"
+
+msgid "Virtual Networks"
+msgstr "Εικονικά δίκτυα"
+
+msgid "No battery detected (Desktop system)"
+msgstr "Δεν ανιχνεύθηκε μπαταρία (επιτραπέζιο σύστημα)"
+
+msgid "No Bluetooth devices found"
+msgstr "Δεν βρέθηκαν συσκευές Bluetooth"
+
+msgid "Connected Devices"
+msgstr "Συνδεδεμένες συσκευές"
+
+msgid "USB Hubs & Controllers"
+msgstr "Διανομείς και ελεγκτές USB"
+
+msgid "No USB devices found"
+msgstr "Δεν βρέθηκαν συσκευές USB"
+
+msgid "USB Hubs"
+msgstr "Διανομείς USB"
+
+msgid "No PCI devices found"
+msgstr "Δεν βρέθηκαν συσκευές PCI"
+
+#, python-brace-format
+msgid "System Controllers & Bridges ({count} device)"
+msgid_plural "System Controllers & Bridges ({count} devices)"
+msgstr[0] "Ελεγκτές συστήματος και γέφυρες ({count} συσκευή)"
+msgstr[1] "Ελεγκτές συστήματος και γέφυρες ({count} συσκευές)"
+
+msgid "No webcams found"
+msgstr "Δεν βρέθηκαν κάμερες web"
+
+msgid "No printers configured"
+msgstr "Δεν έχουν ρυθμιστεί εκτυπωτές"
+
+msgid "Printing"
+msgstr "Εκτύπωση"
+
+msgid "Disabled"
+msgstr "Απενεργοποιημένο"
+
+msgid "Idle"
+msgstr "Αδρανής"
+
+msgid "Default"
+msgstr "Προεπιλογή"
+
+msgid "Printer Details"
+msgstr "Λεπτομέρειες εκτυπωτή"
+
+msgid "No sensors detected"
+msgstr "Δεν ανιχνεύθηκαν αισθητήρες"
+
+msgid "System Temperatures"
+msgstr "Θερμοκρασίες συστήματος"
+
+msgid "Fan Speeds"
+msgstr "Ταχύτητες ανεμιστήρα"
+
+msgid "Detailed Sensor Data (sensors)"
+msgstr "Αναλυτικά δεδομένα αισθητήρων (sensors)"
+
+msgid "No SDIO devices detected"
+msgstr "Δεν ανιχνεύθηκαν συσκευές SDIO"
+
+msgid "SDIO"
+msgstr "SDIO"
+
+msgid "Mhwd driver"
+msgstr "Πρόγραμμα οδήγησης Mhwd"
+
+msgid "Mhwd kernel"
+msgstr "Πυρήνας Mhwd"
+
+msgid "Cmdline"
+msgstr "Γραμμή εντολών"
+
+msgid "ACPI Interrupts"
+msgstr "Διακοπές ACPI"
+
+msgid "dmesg (errors)"
+msgstr "dmesg (σφάλματα)"
+
+msgid "journalctl (errors)"
+msgstr "journalctl (σφάλματα)"
+
+msgid "No additional information available"
+msgstr "Δεν είναι διαθέσιμες επιπλέον πληροφορίες"
+
+msgid "Upload timed out. Please check your internet connection and try again."
+msgstr ""
+"Λήξη χρονικού ορίου μεταφόρτωσης. Παρακαλώ ελέγξτε τη σύνδεσή σας στο "
+"διαδίκτυο και δοκιμάστε ξανά."
+
+msgid "The curl command was not found. Please install curl."
+msgstr "Η εντολή curl δεν βρέθηκε. Παρακαλώ εγκαταστήστε το curl."
+
+msgid "Failed to upload the file. Please check your internet connection."
+msgstr ""
+"Αποτυχία μεταφόρτωσης του αρχείου. Ελέγξτε τη σύνδεσή σας στο διαδίκτυο."
+
+msgid "The server did not return a valid URL. Please try again."
+msgstr ""
+"Ο διακομιστής δεν επέστρεψε έγκυρη διεύθυνση URL. Παρακαλώ δοκιμάστε ξανά."
+
+msgid ""
+"The filebin.net service is temporarily under maintenance. Please try again "
+"in a few minutes or use the HTML export option."
+msgstr ""
+"Η υπηρεσία filebin.net βρίσκεται προσωρινά σε συντήρηση. Παρακαλώ δοκιμάστε "
+"ξανά σε λίγα λεπτά ή χρησιμοποιήστε την επιλογή εξαγωγής HTML."
+
+msgid ""
+"The filebin.net server is temporarily unavailable. Please try again later or "
+"use the HTML export option."
+msgstr ""
+"Ο διακομιστής filebin.net είναι προσωρινά μη διαθέσιμος. Παρακαλώ δοκιμάστε "
+"ξανά αργότερα ή χρησιμοποιήστε την επιλογή εξαγωγής HTML."
+
+msgid ""
+"The filebin.net server returned an unexpected response. Please try again "
+"later or use the HTML export option."
+msgstr ""
+"Ο διακομιστής filebin.net επέστρεψε μια απροσδόκητη απάντηση. Παρακαλώ "
+"δοκιμάστε ξανά αργότερα ή χρησιμοποιήστε την επιλογή εξαγωγής HTML."
+
+msgid ""
+"Upload the hardware report, without serial numbers, MAC or IP addresses, to "
+"filebin.net and print its link"
+msgstr ""
+"Μεταφόρτωση της αναφοράς υλικού, χωρίς σειριακούς αριθμούς και διευθύνσεις "
+"MAC ή IP, στο filebin.net και εμφάνιση του συνδέσμου της"
+
+msgid ""
+"Save the hardware report, without serial numbers, MAC or IP addresses, to "
+"FILE"
+msgstr ""
+"Αποθήκευση της αναφοράς υλικού, χωρίς σειριακούς αριθμούς και διευθύνσεις "
+"MAC ή IP, στο ΑΡΧΕΙΟ"
+
+msgid "FILE"
+msgstr "ΑΡΧΕΙΟ"
+
+msgid ""
+"View detailed hardware information and share diagnostic reports.\n"
+"\n"
+"Collect comprehensive system data including CPU, GPU, memory, storage, "
+"network, and more. Export reports to HTML or share online."
+msgstr ""
+"Δείτε λεπτομερείς πληροφορίες υλικού και μοιραστείτε αναφορές διαγνωστικών.\n"
+"\n"
+"Συλλέξτε ολοκληρωμένα δεδομένα συστήματος, συμπεριλαμβανομένων CPU, GPU, "
+"μνήμης, αποθήκευσης, δικτύου και άλλων. Εξαγάγετε αναφορές σε HTML ή "
+"μοιραστείτε online."
+
+msgid "Special Thanks"
+msgstr "Ειδικές ευχαριστίες"
+
+#, python-brace-format
+msgid ""
+"<p>Big Hardware Info {version} - Complete Rewrite:</p><ul><li>Comprehensive "
+"hardware detection</li><li>Export to HTML with modern design</li><li>Online "
+"sharing via filebin.net</li><li>Syntax highlighting for system files</"
+"li><li>USB/PCIe device distinction</li></ul>"
+msgstr ""
+"<p>Big Hardware Info {version} - Πλήρης επανεγγραφή:</p><ul><li>Ολοκληρωμένη "
+"ανίχνευση υλικού</li><li>Εξαγωγή σε HTML με σύγχρονο σχεδιασμό</"
+"li><li>Κοινοποίηση στο διαδίκτυο μέσω του filebin.net</li><li>Επισήμανση "
+"σύνταξης για αρχεία συστήματος</li><li>Διάκριση συσκευών USB/PCIe</li></ul>"
+
+msgid "Summary"
+msgstr "Σύνοψη"
+
+msgid "Overview of main hardware"
+msgstr "Επισκόπηση του κύριου υλικού"
+
+msgid "AI Help"
+msgstr "Βοήθεια AI"
+
+msgid "Pre-built prompts to ask an AI chatbot for help"
+msgstr "Έτοιμες προτροπές για να ζητήσετε βοήθεια από ένα chatbot AI"
+
+msgid "Processor"
+msgstr "Επεξεργαστής"
+
+msgid "CPU information"
+msgstr "Πληροφορίες CPU"
+
+msgid "Graphics"
+msgstr "Γραφικά"
+
+msgid "Video card information"
+msgstr "Πληροφορίες κάρτας γραφικών"
+
+msgid "Webcams"
+msgstr "Κάμερες web"
+
+msgid "Camera devices"
+msgstr "Συσκευές κάμερας"
+
+msgid "Motherboard"
+msgstr "Μητρική πλακέτα"
+
+msgid "Motherboard and BIOS information"
+msgstr "Πληροφορίες μητρικής πλακέτας και BIOS"
+
+msgid "Memory"
+msgstr "Μνήμη"
+
+msgid "RAM information"
+msgstr "Πληροφορίες RAM"
+
+msgid "Audio"
+msgstr "Ήχος"
+
+msgid "Sound devices"
+msgstr "Συσκευές ήχου"
+
+msgid "Network"
+msgstr "Δίκτυο"
+
+msgid "Network devices and connections"
+msgstr "Συσκευές και συνδέσεις δικτύου"
+
+msgid "Storage"
+msgstr "Αποθήκευση"
+
+msgid "Storage devices"
+msgstr "Συσκευές αποθήκευσης"
+
+msgid "Battery"
+msgstr "Μπαταρία"
+
+msgid "Battery status"
+msgstr "Κατάσταση μπαταρίας"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Bluetooth devices"
+msgstr "Συσκευές Bluetooth"
+
+msgid "USB Components"
+msgstr "Εξαρτήματα USB"
+
+msgid "USB devices"
+msgstr "Συσκευές USB"
+
+msgid "PCI Devices"
+msgstr "Συσκευές PCI"
+
+msgid "PCI devices"
+msgstr "Συσκευές PCI"
+
+msgid "System"
+msgstr "Σύστημα"
+
+msgid "System information"
+msgstr "Πληροφορίες συστήματος"
+
+msgid "Printers"
+msgstr "Εκτυπωτές"
+
+msgid "Printer devices"
+msgstr "Συσκευές εκτύπωσης"
+
+msgid "Sensors"
+msgstr "Αισθητήρες"
+
+msgid "Temperature and fan sensors"
+msgstr "Αισθητήρες θερμοκρασίας και ανεμιστήρων"
+
+msgid "More Info"
+msgstr "Περισσότερες πληροφορίες"
+
+msgid "Raw system data and logs"
+msgstr "Ανεπεξέργαστα δεδομένα συστήματος και αρχεία καταγραφής"
+
+msgid "Collecting Administrator Data"
+msgstr "Συλλογή δεδομένων διαχειριστή"
+
+msgid "Reading the hardware details only the administrator can see..."
+msgstr "Ανάγνωση των στοιχείων υλικού που βλέπει μόνο ο διαχειριστής..."
+
+msgid "Hide"
+msgstr "Απόκρυψη"
+
+msgid "Admin data collected successfully"
+msgstr "Τα δεδομένα διαχειριστή συλλέχθηκαν με επιτυχία"
+
+msgid "Failed to collect admin data"
+msgstr "Αποτυχία συλλογής δεδομένων διαχειριστή"
+
+msgid "Admin Access Unavailable"
+msgstr "Μη διαθέσιμη πρόσβαση διαχειριστή"
+
+msgid "The pkexec command is not available on this system."
+msgstr "Η εντολή pkexec δεν είναι διαθέσιμη σε αυτό το σύστημα."
+
+msgid "OK"
+msgstr "Εντάξει"
+
 msgid "Copy to clipboard"
 msgstr "Αντιγραφή στο πρόχειρο"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 34
+
+msgid "N/A"
+msgstr "N/A"
+
 msgid "Share Report Online"
-msgstr "Μοιραστείτε την Αναφορά Online"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 36
+msgstr "Κοινοποίηση αναφοράς στο διαδίκτυο"
+
 msgid ""
-"Your hardware report will be uploaded to filebin.net, a public file hosting service.\n"
+"Your hardware report will be uploaded to filebin.net, a public file hosting "
+"service.\n"
 "\n"
 "The generated link will be publicly accessible for 7 days."
 msgstr ""
-"Η αναφορά υλικού σας θα μεταφορτωθεί στο filebin.net, μια δημόσια υπηρεσία φιλοξενίας αρχείων.\n"
+"Η αναφορά υλικού σας θα μεταφορτωθεί στο filebin.net, μια δημόσια υπηρεσία "
+"φιλοξενίας αρχείων.\n"
 "\n"
 "Ο παραγόμενος σύνδεσμος θα είναι δημόσια προσβάσιμος για 7 ημέρες."
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 41
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 119
+
 msgid "Export Hardware Report"
-msgstr "Εξαγωγή Αναφοράς Υλικού"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 42
+msgstr "Εξαγωγή αναφοράς υλικού"
+
 msgid "Your hardware report will be saved as an HTML file."
 msgstr "Η αναφορά υλικού σας θα αποθηκευτεί ως αρχείο HTML."
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 60
+
 msgid ""
-"Sensitive data (serial numbers, MAC addresses) can be included. For privacy, it's recommended to "
-"exclude them when sharing."
+"Sensitive data (serial numbers, MAC addresses) can be included. For privacy, "
+"it's recommended to exclude them when sharing."
 msgstr ""
-"Ευαίσθητα δεδομένα (σειριακοί αριθμοί, διευθύνσεις MAC) μπορεί να περιλαμβάνονται. Για λόγους "
-"ιδιωτικότητας, συνιστάται να τα αποκλείσετε κατά την κοινοποίηση."
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 74
+"Ευαίσθητα δεδομένα (σειριακοί αριθμοί, διευθύνσεις MAC) μπορεί να "
+"περιλαμβάνονται. Για λόγους ιδιωτικότητας, συνιστάται να τα αποκλείσετε κατά "
+"την κοινοποίηση."
+
 msgid "Include sensitive information"
-msgstr "Συμπεριλάβετε ευαίσθητες πληροφορίες"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 88
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 93
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 172
+msgstr "Συμπερίληψη ευαίσθητων πληροφοριών"
+
 msgid "Cancel"
 msgstr "Ακύρωση"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 89
+
 msgid "Share"
-msgstr "Μοιραστείτε"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 94
+msgstr "Κοινοποίηση"
+
 msgid "Export"
 msgstr "Εξαγωγή"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 128
+
 msgid "HTML files"
 msgstr "Αρχεία HTML"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 159
+
 msgid "Uploading Report"
-msgstr "Ανέβασμα Αναφοράς"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 160
+msgstr "Μεταφόρτωση αναφοράς"
+
 msgid "Generating and uploading your hardware report..."
-msgstr "Δημιουργία και αποστολή της αναφοράς υλικού σας..."
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 267
-msgid "Report Uploaded Successfully"
-msgstr "Η αναφορά φορτώθηκε με επιτυχία"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 268
-msgid "Your report has been uploaded. The link is available for 7 days."
-msgstr "Η αναφορά σας έχει ανέβει. Ο σύνδεσμος είναι διαθέσιμος για 7 ημέρες."
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 288
-msgid "Copy URL to clipboard"
-msgstr "Αντιγραφή URL στο πρόχειρο"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 305
-msgid "Tip: Click the copy button or select the URL to copy it."
-msgstr "Συμβουλή: Κάντε κλικ στο κουμπί αντιγραφής ή επιλέξτε το URL για να το αντιγράψετε."
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 313
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 335
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 410
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 418
+msgstr "Δημιουργία και μεταφόρτωση της αναφοράς υλικού σας..."
+
+msgid "Could not collect the data that needs administrator access."
+msgstr ""
+"Δεν ήταν δυνατή η συλλογή των δεδομένων που απαιτούν πρόσβαση διαχειριστή."
+
+msgid "Nothing Was Shared"
+msgstr "Δεν κοινοποιήθηκε τίποτα"
+
 msgid "Close"
 msgstr "Κλείσιμο"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 314
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 419
+
+msgid "Report Uploaded Successfully"
+msgstr "Η αναφορά μεταφορτώθηκε με επιτυχία"
+
+msgid "Your report has been uploaded. The link is available for 7 days."
+msgstr ""
+"Η αναφορά σας μεταφορτώθηκε. Ο σύνδεσμος είναι διαθέσιμος για 7 ημέρες."
+
+msgid "Copy URL to clipboard"
+msgstr "Αντιγραφή URL στο πρόχειρο"
+
+msgid "Tip: Click the copy button or select the URL to copy it."
+msgstr ""
+"Συμβουλή: Κάντε κλικ στο κουμπί αντιγραφής ή επιλέξτε το URL για να το "
+"αντιγράψετε."
+
 msgid "Open in Browser"
-msgstr "Άνοιγμα στον Περιηγητή"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 333
+msgstr "Άνοιγμα στον περιηγητή"
+
 msgid "Upload Failed"
 msgstr "Η μεταφόρτωση απέτυχε"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/dialogs.py, line: 334
+
 msgid ""
 "Could not upload the report:\n"
 "\n"
-msgstr "Δεν ήταν δυνατή η μεταφόρτωση της αναφοράς:\n\n"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 408
+msgstr ""
+"Δεν ήταν δυνατή η μεταφόρτωση της αναφοράς:\n"
+"\n"
+
+msgid "Exporting Report"
+msgstr "Εξαγωγή αναφοράς"
+
+msgid "Collecting the hardware data and writing the report..."
+msgstr "Συλλογή των δεδομένων υλικού και σύνταξη της αναφοράς..."
+
 msgid "Export Failed"
 msgstr "Η εξαγωγή απέτυχε"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/dialogs.py, line: 409
+
 msgid ""
 "Could not export the report:\n"
 "\n"
-msgstr "Δεν ήταν δυνατή η εξαγωγή της αναφοράς:\n\n"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 415
+msgstr ""
+"Δεν ήταν δυνατή η εξαγωγή της αναφοράς:\n"
+"\n"
+
 msgid "Report Exported"
-msgstr "Αναφορά Εξαγωγής"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/dialogs.py, line: 417
+msgstr "Η αναφορά εξήχθη"
+
 msgid ""
 "Report saved successfully to:\n"
 "\n"
-msgstr "Η αναφορά αποθηκεύτηκε επιτυχώς στο:\n\n"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 432
+msgstr ""
+"Η αναφορά αποθηκεύτηκε επιτυχώς στο:\n"
+"\n"
+
 msgid "Failed to open browser"
 msgstr "Αποτυχία ανοίγματος του προγράμματος περιήγησης"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 1972
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 26
-msgid "No battery detected (Desktop system)"
-msgstr "Δεν ανιχνεύθηκε μπαταρία (Επιτραπέζιο σύστημα)"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 84
-# File: big-hardware-info/src/app/ui/renderers/sensors.py, line: 47
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 48
-# File: big-hardware-info/src/app/ui/main_window.py, line: 757
-# File: big-hardware-info/src/app/ui/main_window.py, line: 778
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 67
-msgid "Full Output"
-msgstr "Πλήρης Έξοδος"
-# 
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 61
-msgid "Battery"
-msgstr "Μπαταρία"
-# 
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 111
-msgid "Condition"
-msgstr "Κατάσταση"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 38
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 112
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 132
-# File: big-hardware-info/src/app/ui/search.py, line: 193
-msgid "Type"
-msgstr "Τύπος"
-# 
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 113
-msgid "Cycles"
-msgstr "Κύκλοι"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 260
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 117
-msgid "Voltage"
-msgstr "Τάση"
-# 
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 118
-msgid "Min Voltage"
-msgstr "Ελάχιστη Τάση"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 119
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 139
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 163
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 241
-msgid "Serial"
-msgstr "Σειριακός"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 47
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 1450
+
+msgid "About"
+msgstr "Σχετικά"
+
+msgid "Categories"
+msgstr "Κατηγορίες"
+
+msgid "Refresh hardware information (Ctrl+R)"
+msgstr "Ανανέωση πληροφοριών υλικού (Ctrl+R)"
+
+msgid "Collect restricted data (requires admin)"
+msgstr "Συλλογή περιορισμένων δεδομένων (απαιτεί διαχειριστικά δικαιώματα)"
+
+msgid "Search..."
+msgstr "Αναζήτηση..."
+
+msgid "Export Report"
+msgstr "Εξαγωγή αναφοράς"
+
+msgid "Share Online"
+msgstr "Κοινοποίηση στο διαδίκτυο"
+
+msgid "Main Menu"
+msgstr "Κύριο μενού"
+
+msgid "Collecting hardware information..."
+msgstr "Συλλογή πληροφοριών υλικού..."
+
+msgid "Opening in browser..."
+msgstr "Άνοιγμα στον περιηγητή..."
+
+msgid "Copied:"
+msgstr "Αντιγράφηκε:"
+
+msgid "Copied to clipboard"
+msgstr "Αντιγράφηκε στο πρόχειρο"
+
+msgid "Requires Administrator"
+msgstr "Απαιτούνται δικαιώματα διαχειριστή"
+
+#, python-brace-format
+msgid "Click to run as administrator and show {field}"
+msgstr "Κάντε κλικ για εκτέλεση ως διαχειριστής και εμφάνιση {field}"
+
+msgid "Administrator Access Required"
+msgstr "Απαιτείται πρόσβαση διαχειριστή"
+
+msgid ""
+"Some hardware information requires administrator privileges to access. Do "
+"you want to reload with elevated access?"
+msgstr ""
+"Ορισμένες πληροφορίες υλικού απαιτούν δικαιώματα διαχειριστή. Θέλετε να "
+"γίνει επαναφόρτωση με αυξημένα δικαιώματα;"
+
+msgid "Reload as Admin"
+msgstr "Επαναφόρτωση ως διαχειριστής"
+
+msgid "Copy category data to clipboard"
+msgstr "Αντιγραφή δεδομένων κατηγορίας στο πρόχειρο"
+
+msgid "No data to copy"
+msgstr "Δεν υπάρχουν δεδομένα για αντιγραφή"
+
+msgid "Data copied to clipboard"
+msgstr "Τα δεδομένα αντιγράφηκαν στο πρόχειρο"
+
 #, python-format
 msgid "Show prompt list (%d available)"
 msgstr "Εμφάνιση λίστας προτροπών (%d διαθέσιμες)"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 77
+
 msgid "AI Help — Ready Prompts"
-msgstr "Βοήθεια AI — Έτοιμες Προτροπές"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 82
+msgstr "Βοήθεια AI — Έτοιμες προτροπές"
+
 #, python-format
 msgid ""
-"%(n)d ready prompts for common Linux desktop issues (Wi-Fi, suspend, GPU, audio, updates…). Click a "
-"row to review and copy. Replies in %(lang)s; sensitive data (MAC, IP, serial) is removed before "
-"sharing."
+"%(n)d ready prompts for common Linux desktop issues (Wi-Fi, suspend, GPU, "
+"audio, updates…). Click a row to review and copy. Replies in %(lang)s; "
+"sensitive data (MAC, IP, serial) is removed before sharing."
 msgstr ""
-"%(n)d έτοιμες προτροπές για κοινά ζητήματα επιφάνειας εργασίας Linux (Wi-Fi, αναστολή, GPU, ήχος, "
-"ενημερώσεις…). Κάντε κλικ σε μια γραμμή για να αναθεωρήσετε και να αντιγράψετε. Απαντήσεις σε "
-"%(lang)s; ευαίσθητα δεδομένα (MAC, IP, σειριακός αριθμός) αφαιρούνται πριν από την κοινοποίηση."
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 104
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 1447
+"%(n)d έτοιμες προτροπές για συνηθισμένα προβλήματα του Linux σε "
+"επιτραπέζιους υπολογιστές (Wi-Fi, αναστολή, GPU, ήχος, ενημερώσεις…). Κάντε "
+"κλικ σε μια γραμμή για να την ελέγξετε και να την αντιγράψετε. Γλώσσα "
+"απαντήσεων: %(lang)s· τα ευαίσθητα δεδομένα (MAC, IP, σειριακός αριθμός) "
+"αφαιρούνται πριν από την κοινοποίηση."
+
 msgid "Filter prompts (e.g. wifi, suspend, nvidia, pacman)…"
 msgstr "Φίλτρο προτροπών (π.χ. wifi, αναστολή, nvidia, pacman)…"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 150
+
 msgid "Copy prompt to clipboard"
-msgstr "Αντιγράψτε την προτροπή στο πρόχειρο"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 160
+msgstr "Αντιγραφή προτροπής στο πρόχειρο"
+
 msgid "Open editor / preview"
 msgstr "Άνοιγμα επεξεργαστή / προεπισκόπηση"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 229
+
 #, python-format
 msgid "Edit the <fill in> placeholders, then press Copy. Reply in %(lang)s."
-msgstr "Επεξεργαστείτε τις θέσεις <fill in>, στη συνέχεια πατήστε Αντιγραφή."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 260
+msgstr ""
+"Συμπληρώστε τα πεδία <fill in> και πατήστε «Αντιγραφή». Γλώσσα απάντησης: "
+"%(lang)s."
+
 msgid "Reset"
 msgstr "Επαναφορά"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 261
+
 msgid "Restore the original template"
-msgstr "Επαναφέρετε το αρχικό πρότυπο"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/network.py, line: 227
+msgstr "Επαναφορά του αρχικού προτύπου"
+
 msgid "Copy"
 msgstr "Αντιγραφή"
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 20
-msgid "No motherboard information available"
-msgstr "Δεν είναι διαθέσιμες πληροφορίες για την μητρική πλακέτα."
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 29
-# File: big-hardware-info/src/app/ui/search.py, line: 73
-# File: big-hardware-info/src/app/ui/search.py, line: 221
-# File: big-hardware-info/src/app/ui/search.py, line: 222
-msgid "Motherboard"
-msgstr "Μητρική πλακέτα"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 37
-# File: big-hardware-info/src/app/ui/search.py, line: 195
-msgid "Manufacturer"
-msgstr "Κατασκευαστής"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 39
-# File: big-hardware-info/src/app/ui/search.py, line: 92
-# File: big-hardware-info/src/app/ui/search.py, line: 213
-msgid "System"
-msgstr "Σύστημα"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 40
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 162
-msgid "Firmware"
-msgstr "Λογισμικό συστήματος"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 44
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 295
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 311
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 324
-msgid "Version"
-msgstr "Έκδοση"
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 45
-msgid "BIOS Vendor"
-msgstr "Προμηθευτής BIOS"
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 46
-msgid "BIOS Version"
-msgstr "Έκδοση BIOS"
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 47
-msgid "BIOS Date"
-msgstr "Ημερομηνία BIOS"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/printers.py, line: 55
-msgid "Printer Details"
-msgstr "Λεπτομέρειες Εκτυπωτή"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2395
-msgid "No printers configured"
-msgstr "Δεν έχουν ρυθμιστεί εκτυπωτές"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/printers.py, line: 75
-msgid "Configure printers in System Settings"
-msgstr "Ρυθμίστε εκτυπωτές στις Ρυθμίσεις Συστήματος"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: src/big_hardware_info/ui/sections.py, line: 97
-# File: src/big_hardware_info/ui/sections.py, line: 102
-# File: src/big_hardware_info/ui/sections.py, line: 103
-# File: src/big_hardware_info/ui/sections.py, line: 104
-# File: src/big_hardware_info/ui/sections.py, line: 285
-# File: src/big_hardware_info/ui/renderers/printers.py, line: 93
-msgid "Unknown"
-msgstr "Άγνωστο"
-# 
-# File: src/big_hardware_info/ui/renderers/printers.py, line: 95
-msgid "Idle"
-msgstr "Αδρανής"
-# 
-# File: src/big_hardware_info/ui/renderers/printers.py, line: 97
-msgid "Printing"
-msgstr "Εκτύπωση"
-# 
-# File: src/big_hardware_info/ui/renderers/printers.py, line: 99
-msgid "Disabled"
-msgstr "Απενεργοποιημένο"
-# 
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 44
-msgid "No PCI devices detected"
-msgstr "Δεν ανιχνεύθηκαν συσκευές PCI"
-# 
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 64
-msgid "Hardware Devices"
-msgstr "Συσκευές Υλικού"
-# 
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 86
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 174
-msgid "Unknown Device"
-msgstr "Άγνωστη Συσκευή"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 336
-# File: big-hardware-info/src/app/ui/sections.py, line: 542
-# File: big-hardware-info/src/app/ui/renderers/bluetooth.py, line: 58
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 110
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 230
-# File: big-hardware-info/src/app/ui/renderers/webcams.py, line: 80
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 106
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 180
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 267
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 119
-# File: big-hardware-info/src/app/ui/views/network.py, line: 153
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 135
+
+msgid "Charging"
+msgstr "Φορτίζει"
+
+msgid "Discharging"
+msgstr "Αποφορτίζεται"
+
+msgid "Full"
+msgstr "Πλήρως φορτισμένη"
+
+msgid "Not charging"
+msgstr "Δεν φορτίζει"
+
+msgid "Condition"
+msgstr "Κατάσταση"
+
+msgid "Type"
+msgstr "Τύπος"
+
+msgid "Cycles"
+msgstr "Κύκλοι"
+
+msgid "Voltage"
+msgstr "Τάση"
+
+msgid "Min Voltage"
+msgstr "Ελάχιστη τάση"
+
+msgid "Serial"
+msgstr "Σειριακός αριθμός"
+
+msgid "No Bluetooth devices detected"
+msgstr "Δεν ανιχνεύθηκαν συσκευές Bluetooth"
+
+msgid "Unknown Bluetooth Device"
+msgstr "Άγνωστη συσκευή Bluetooth"
+
+msgid "Vendor"
+msgstr "Προμηθευτής"
+
+msgid "Chip ID"
+msgstr "Αναγνωριστικό chip"
+
+msgid "Bus ID"
+msgstr "Αναγνωριστικό διαύλου"
+
+msgid "Driver"
+msgstr "Πρόγραμμα οδήγησης"
+
 msgid "info"
 msgstr "πληροφορίες"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 337
-# File: big-hardware-info/src/app/ui/sections.py, line: 543
-# File: big-hardware-info/src/app/ui/renderers/bluetooth.py, line: 59
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 111
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 231
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 107
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 181
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 268
+
 msgid "View device info on Linux Hardware Database"
 msgstr "Δείτε πληροφορίες συσκευής στη Βάση Δεδομένων Υλικού Linux"
-# 
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 130
+
+msgid "No motherboard information available"
+msgstr "Δεν είναι διαθέσιμες πληροφορίες για τη μητρική πλακέτα"
+
+msgid "Manufacturer"
+msgstr "Κατασκευαστής"
+
+msgid "Firmware"
+msgstr "Υλικολογισμικό"
+
+msgid "Version"
+msgstr "Έκδοση"
+
+msgid "BIOS Vendor"
+msgstr "Προμηθευτής BIOS"
+
+msgid "BIOS Version"
+msgstr "Έκδοση BIOS"
+
+msgid "BIOS Date"
+msgstr "Ημερομηνία BIOS"
+
+msgid "Board Serial"
+msgstr "Σειριακός αριθμός μητρικής"
+
+msgid "UUID"
+msgstr "UUID"
+
+msgid "No PCI devices detected"
+msgstr "Δεν ανιχνεύθηκαν συσκευές PCI"
+
+msgid "Hardware Devices"
+msgstr "Συσκευές υλικού"
+
+msgid "Unknown Device"
+msgstr "Άγνωστη συσκευή"
+
 msgid "Category"
 msgstr "Κατηγορία"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 329
-# File: big-hardware-info/src/app/ui/renderers/bluetooth.py, line: 51
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 131
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 130
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 149
-# File: big-hardware-info/src/app/ui/views/network.py, line: 117
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 109
-msgid "Bus ID"
-msgstr "Αναγνωριστικό λεωφορείου"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 325
-# File: big-hardware-info/src/app/ui/sections.py, line: 528
-# File: big-hardware-info/src/app/ui/renderers/bluetooth.py, line: 47
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 132
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 129
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 150
-# File: big-hardware-info/src/app/ui/views/network.py, line: 118
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 110
-msgid "Chip ID"
-msgstr "Ταυτότητα Chip"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 330
-# File: big-hardware-info/src/app/ui/sections.py, line: 529
-# File: big-hardware-info/src/app/ui/renderers/bluetooth.py, line: 52
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 136
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 136
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 142
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 242
-# File: big-hardware-info/src/app/ui/views/network.py, line: 111
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 104
-msgid "Driver"
-msgstr "Οδηγός"
-# 
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 137
+
 msgid "Rev"
 msgstr "Rev"
-# 
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 138
+
 msgid "Kernel Module"
-msgstr "Μονάδα Πυρήνα"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/pci.py, line: 154
+msgstr "Μονάδα πυρήνα"
+
+#, python-format
+msgid "Bus: %s"
+msgstr "Δίαυλος: %s"
+
+#, python-format
+msgid "Class: %s"
+msgstr "Κλάση: %s"
+
+msgid "Configure printers in System Settings"
+msgstr "Ρυθμίστε εκτυπωτές στις Ρυθμίσεις Συστήματος"
+
+msgid "No sensor data available"
+msgstr "Δεν είναι διαθέσιμα δεδομένα αισθητήρα"
+
+msgid ""
+"Save a complete HTML report of your hardware to share with support or keep "
+"for reference."
+msgstr ""
+"Αποθηκεύστε μια πλήρη αναφορά HTML του υλικού σας για να τη μοιραστείτε με "
+"την υποστήριξη ή να την κρατήσετε για αναφορά."
+
+msgid ""
+"Upload your hardware report to get a shareable link for forums or support "
+"tickets."
+msgstr ""
+"Μεταφορτώστε την αναφορά υλικού σας για να λάβετε σύνδεσμο κοινοποίησης για "
+"φόρουμ ή αιτήματα υποστήριξης."
+
+msgid "Used"
+msgstr "Σε χρήση"
+
+msgid "Size"
+msgstr "Μέγεθος"
+
+msgid "Free"
+msgstr "Ελεύθερο"
+
+msgid "Distro"
+msgstr "Διανομή"
+
+msgid "Video"
+msgstr "Βίντεο"
+
+msgid "Install Date"
+msgstr "Ημερομηνία εγκατάστασης"
+
+msgid "Kernel"
+msgstr "Πυρήνας"
+
+msgid "=== Usage Overview ==="
+msgstr "=== Επισκόπηση χρήσης ==="
+
+msgid "  Used:"
+msgstr "  Σε χρήση:"
+
+msgid "  Usage:"
+msgstr "  Χρήση:"
+
+msgid "  Size:"
+msgstr "  Μέγεθος:"
+
+msgid "  Free:"
+msgstr "  Ελεύθερο:"
+
+msgid "=== System Info ==="
+msgstr "=== Πληροφορίες συστήματος ==="
+
+msgid "Distro:"
+msgstr "Διανομή:"
+
+msgid "Video:"
+msgstr "Βίντεο:"
+
+msgid "Install Date:"
+msgstr "Ημερομηνία εγκατάστασης:"
+
+msgid "Kernel:"
+msgstr "Πυρήνας:"
+
+msgid "No system information available"
+msgstr "Δεν είναι διαθέσιμες πληροφορίες συστήματος"
+
+msgid "Compilers"
+msgstr "Μεταγλωττιστές"
+
+msgid "Flatpak Packages"
+msgstr "Πακέτα Flatpak"
+
+msgid "Linux"
+msgstr "Linux"
+
+msgid "Hostname"
+msgstr "Όνομα υπολογιστή"
+
+msgid "Desktop"
+msgstr "Περιβάλλον εργασίας"
+
+msgid "Shell"
+msgstr "Κέλυφος"
+
+msgid "Init System"
+msgstr "Σύστημα αρχικοποίησης"
+
+msgid "Session Type"
+msgstr "Τύπος συνεδρίας"
+
+msgid "Uptime"
+msgstr "Χρόνος λειτουργίας"
+
+msgid "Window Manager"
+msgstr "Διαχειριστής παραθύρων"
+
+msgid "Terminal"
+msgstr "Τερματικό"
+
+msgid "Display Manager"
+msgstr "Διαχειριστής οθόνης"
+
+msgid "Compositor"
+msgstr "Συνθέτης"
+
+msgid "Processes"
+msgstr "Διεργασίες"
+
+msgid "Packages"
+msgstr "Πακέτα"
+
+msgid "Locale"
+msgstr "Τοπικές ρυθμίσεις"
+
+msgid "Top Processes"
+msgstr "Κορυφαίες διεργασίες"
+
+msgid "CPU Usage"
+msgstr "Χρήση CPU"
+
+msgid "Packages & Repositories"
+msgstr "Πακέτα και αποθετήρια"
+
+msgid "Active Repositories"
+msgstr "Ενεργά αποθετήρια"
+
+msgid "Class"
+msgstr "Κλάση"
+
+msgid "Speed"
+msgstr "Ταχύτητα"
+
+msgid "Ports"
+msgstr "Θύρες"
+
+msgid "Device ID"
+msgstr "Αναγνωριστικό συσκευής"
+
+msgid "Bus"
+msgstr "Δίαυλος"
+
+msgid "Hub"
+msgstr "Διανομέας"
+
 #, python-brace-format
-msgid "System Controllers & Bridges ({count} devices)"
-msgstr "Συστήματα Ελέγχου & Γέφυρες ({count} συσκευές)"
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 513
+msgid "{count} port"
+msgid_plural "{count} ports"
+msgstr[0] "{count} θύρα"
+msgstr[1] "{count} θύρες"
+
+msgid "Mode"
+msgstr "Λειτουργία"
+
+#, python-brace-format
+msgid "System USB Controllers ({count} device)"
+msgid_plural "System USB Controllers ({count} devices)"
+msgstr[0] "Ελεγκτές USB συστήματος ({count} συσκευή)"
+msgstr[1] "Ελεγκτές USB συστήματος ({count} συσκευές)"
+
 msgid "No webcams detected"
-msgstr "Δεν ανιχνεύονται κάμερες."
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/webcams.py, line: 81
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 122
-# File: big-hardware-info/src/app/ui/views/network.py, line: 156
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 138
+msgstr "Δεν ανιχνεύθηκαν κάμερες web"
+
 msgid ""
 "View device info on Linux Hardware Database\n"
 "See driver compatibility and troubleshooting tips"
 msgstr ""
-"Δείτε πληροφορίες συσκευής στη Βάση Δεδομένων Υλικού Linux  \n"
-"Δείτε τη συμβατότητα προγραμμάτων οδήγησης και συμβουλές για την επίλυση προβλημάτων"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 526
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 231
+"Δείτε πληροφορίες συσκευής στη Βάση Δεδομένων Υλικού Linux\n"
+"Δείτε τη συμβατότητα προγραμμάτων οδήγησης και συμβουλές για την επίλυση "
+"προβλημάτων"
+
 msgid "Resolution"
 msgstr "Ανάλυση"
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 527
+
 msgid "Format"
 msgstr "Μορφή"
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 533
+
 msgid "Colorspace"
 msgstr "Χώρος χρωμάτων"
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 534
+
 msgid "Max FPS"
 msgstr "Μέγιστο FPS"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 536
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 171
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 156
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 313
-msgid "Device"
-msgstr "Συσκευή"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 535
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 143
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 312
+
 msgid "Driver Version"
-msgstr "Έκδοση οδηγού"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 220
-msgid "Export Report"
-msgstr "Εξαγωγή Αναφοράς"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 36
-msgid "Save a complete HTML report of your hardware to share with support or keep for reference."
-msgstr ""
-"Αποθηκεύστε μια πλήρη αναφορά HTML του υλικού σας για να τη μοιραστείτε με την υποστήριξη ή να την "
-"κρατήσετε για αναφορά."
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 221
-msgid "Share Online"
-msgstr "Μοιραστείτε διαδικτυακά"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 48
-msgid "Upload your hardware report to get a shareable link for forums or support tickets."
-msgstr ""
-"Ανεβάστε την αναφορά υλικού σας για να αποκτήσετε έναν μοιραστό σύνδεσμο για φόρουμ ή εισιτήρια "
-"υποστήριξης."
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 89
-# File: big-hardware-info/src/app/ui/sections.py, line: 109
-# File: big-hardware-info/src/app/ui/renderers/summary.py, line: 72
-# File: big-hardware-info/src/app/ui/renderers/summary.py, line: 77
-msgid "Usage Overview"
-msgstr "Επισκόπηση Χρήσης"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 97
-msgid "Memory RAM:"
-msgstr "Μνήμη RAM:"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 299
-msgid "Used"
-msgstr "Χρησιμοποιήθηκε"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 128
-msgid "Root Partition:"
-msgstr "Κύρια Κατανομή:"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 153
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 295
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 233
-msgid "Size"
-msgstr "Μέγεθος"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 138
-msgid "Free"
-msgstr "Δωρεάν"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 183
-# File: big-hardware-info/src/app/ui/sections.py, line: 203
-# File: big-hardware-info/src/app/ui/renderers/summary.py, line: 145
-# File: big-hardware-info/src/app/ui/renderers/summary.py, line: 156
-msgid "System Info"
-msgstr "Πληροφορίες Συστήματος"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 173
-msgid "Distro"
-msgstr "Διανομή"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 174
-msgid "Video"
-msgstr "Βίντεο"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 175
-msgid "Install Date"
-msgstr "Ημερομηνία εγκατάστασης"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 114
-# File: big-hardware-info/src/app/ui/search.py, line: 291
-msgid "Kernel"
-msgstr "Πυρήνας"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 206
-msgid "=== Usage Overview ==="
-msgstr "=== Επισκόπηση Χρήσης ==="
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 209
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 222
-msgid "  Used:"
-msgstr "Χρησιμοποιήθηκε:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 210
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 224
-msgid "  Usage:"
-msgstr "Χρήση:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 221
-msgid "  Size:"
-msgstr "Μέγεθος:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 223
-msgid "  Free:"
-msgstr "Δωρεάν:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 223
-msgid "=== System Info ==="
-msgstr "=== Πληροφορίες Συστήματος ==="
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 231
-msgid "Distro:"
-msgstr "Διανομή:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 233
-msgid "Video:"
-msgstr "Βίντεο:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 235
-msgid "Install Date:"
-msgstr "Ημερομηνία εγκατάστασης:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 236
-msgid "Kernel:"
-msgstr "Πυρήνας:"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 24
-msgid "No system information available"
-msgstr "Δεν είναι διαθέσιμες πληροφορίες συστήματος"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 37
-msgid "Compilers"
-msgstr "Μεταγλωττιστές"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 44
-msgid "Flatpak Packages"
-msgstr "Πακέτα Flatpak"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 90
-msgid "Linux"
-msgstr "Λίνουξ"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 113
-msgid "Hostname"
-msgstr "Όνομα υπολογιστή"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 115
-msgid "Desktop"
-msgstr "Επιφάνεια εργασίας"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 117
-msgid "Shell"
-msgstr "Κέλυφος"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 122
-msgid "Init System"
-msgstr "Σύστημα Εκκίνησης"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 123
-msgid "Session Type"
-msgstr "Τύπος Συνεδρίας"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 126
-msgid "Uptime"
-msgstr "Διαθεσιμότητα"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 116
-msgid "Window Manager"
-msgstr "Διαχειριστής Παραθύρων"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 118
-msgid "Terminal"
-msgstr "Τερματικός"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 124
-msgid "Display Manager"
-msgstr "Διαχειριστής Εμφάνισης"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 125
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 283
-msgid "Compositor"
-msgstr "Συνθέτης"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 127
-msgid "Processes"
-msgstr "Διεργασίες"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 128
-msgid "Packages"
-msgstr "Πακέτα"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 129
-msgid "Locale"
-msgstr "Τοποθεσία"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 173
-msgid "Top Processes"
-msgstr "Κορυφαίες Διαδικασίες"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 182
-msgid "CPU Usage"
-msgstr "Χρήση CPU"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 189
-msgid "Memory Usage"
-msgstr "Χρήση Μνήμης"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 220
-msgid "Packages & Repositories"
-msgstr "Πακέτα & Αποθετήρια"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/system.py, line: 258
-msgid "Active Repositories"
-msgstr "Ενεργά Αποθετήρια"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 307
-# File: big-hardware-info/src/app/ui/renderers/bluetooth.py, line: 25
-msgid "No Bluetooth devices detected"
-msgstr "Δεν ανιχνεύθηκαν συσκευές Bluetooth."
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 255
-# File: big-hardware-info/src/app/ui/sections.py, line: 324
-# File: big-hardware-info/src/app/ui/renderers/bluetooth.py, line: 46
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 154
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 141
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 297
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 325
-# File: big-hardware-info/src/app/ui/views/network.py, line: 110
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 103
-msgid "Vendor"
-msgstr "Προμηθευτής"
-# 
-# File: big-hardware-info/src/app/ui/renderers/sensors.py, line: 24
-msgid "No sensor data available"
-msgstr "Δεν είναι διαθέσιμα δεδομένα αισθητήρα."
-# 
-# File: big-hardware-info/src/app/ui/renderers/sensors.py, line: 30
-msgid "System Temperatures"
-msgstr "Θερμοκρασίες Συστήματος"
-# 
-# File: big-hardware-info/src/app/ui/renderers/sensors.py, line: 36
-msgid "Fan Speeds"
-msgstr "Ταχύτητες ανεμιστήρα"
-# 
-# File: big-hardware-info/src/app/ui/renderers/sensors.py, line: 42
-msgid "Detailed Sensor Data (sensors)"
-msgstr "Λεπτομερή Δεδομένα Αισθητήρων (αισθητήρες)"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2110
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2116
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 35
-msgid "No USB devices found"
-msgstr "Δεν βρέθηκαν συσκευές USB"
-# 
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 43
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 66
-msgid "Connected Devices"
-msgstr "Συνδεδεμένες Συσκευές"
-# 
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 131
-msgid "Class"
-msgstr "Κλάση"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 137
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 155
-# File: big-hardware-info/src/app/ui/views/network.py, line: 113
-msgid "Speed"
-msgstr "Ταχύτητα"
-# 
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 138
-msgid "Ports"
-msgstr "Θύρες"
-# 
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 166
-msgid "Device ID"
-msgstr "Αναγνωριστικό συσκευής"
-# 
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 167
-msgid "Bus"
-msgstr "Λεωφορείο"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/usb.py, line: 194
-msgid "USB Hubs & Controllers"
-msgstr "USB Κόμβοι & Ελεγκτές"
-# 
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 221
-msgid "Hub"
-msgstr "Κόμβος"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/usb.py, line: 233
-msgid "ports"
-msgstr "θύρες"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/usb.py, line: 237
-msgid "Mode"
-msgstr "Λειτουργία"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/usb.py, line: 280
-#, python-brace-format
-msgid "System USB Controllers ({count} devices)"
-msgstr "Ελεγκτές USB συστήματος ({count} συσκευές)"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 70
-msgid "Processor"
-msgstr "Επεξεργαστής"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 71
-msgid "Graphics"
-msgstr "Γραφικά"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 72
-msgid "Memory"
-msgstr "Μνήμη"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 74
-msgid "Audio"
-msgstr "Ήχος"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 75
-msgid "Network"
-msgstr "Δίκτυο"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 76
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 68
-msgid "Storage"
-msgstr "Αποθήκευση"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 77
-msgid "PCI Devices"
-msgstr "Συσκευές PCI"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 78
-msgid "USB Devices"
-msgstr "Συσκευές USB"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 191
+msgstr "Έκδοση προγράμματος οδήγησης"
+
+#, python-format
+msgid "Driver: %s"
+msgstr "Πρόγραμμα οδήγησης: %s"
+
+#, python-format
+msgid "Search Results for \"%s\""
+msgstr "Αποτελέσματα αναζήτησης για «%s»"
+
+#, python-format
+msgid "%(cores)s cores, %(threads)s threads"
+msgstr "%(cores)s πυρήνες, %(threads)s νήματα"
+
+msgid "System Memory"
+msgstr "Μνήμη συστήματος"
+
 msgid "Slot"
 msgstr "Θέση"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 197
+
 msgid "Part Number"
 msgstr "Αριθμός μέρους"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 214
-# File: big-hardware-info/src/app/ui/search.py, line: 294
+
 msgid "System Information"
-msgstr "Πληροφορίες Συστήματος"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 289
+msgstr "Πληροφορίες συστήματος"
+
+#, python-format
+msgid "Interface: %s"
+msgstr "Διεπαφή: %s"
+
+#, python-format
+msgid "Size: %s"
+msgstr "Μέγεθος: %s"
+
 msgid "Distribution"
 msgstr "Διανομή"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 321
+
+#, python-format
+msgid "Kernel: %s"
+msgstr "Πυρήνας: %s"
+
 msgid "No results found"
 msgstr "Δεν βρέθηκαν αποτελέσματα"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 325
+
 msgid "Try a different search term"
 msgstr "Δοκιμάστε έναν διαφορετικό όρο αναζήτησης"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/base.py, line: 388
-msgid "No data available"
-msgstr "Δεν είναι διαθέσιμα δεδομένα."
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 56
-msgid "No network information available"
-msgstr "Δεν είναι διαθέσιμες πληροφορίες δικτύου"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 63
-msgid "No network devices found"
-msgstr "Δεν βρέθηκαν συσκευές δικτύου"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 75
-msgid "Unknown Network Device"
-msgstr "Άγνωστη Συσκευή Δικτύου"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 88
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 85
-msgid "USB"
-msgstr "USB"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 151
-# File: big-hardware-info/src/app/ui/views/network.py, line: 98
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 95
-msgid "PCIe"
-msgstr "PCIe"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 112
-msgid "Interface"
-msgstr "Διεπαφή"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 119
-msgid "MAC"
-msgstr "ΜΑC"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 205
-msgid "IPv4"
-msgstr "IPv4"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 209
-msgid "IPv6"
-msgstr "IPv6"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/network.py, line: 241
-#, python-brace-format
-msgid "Virtual Networks ({count})"
-msgstr "Εικονικά Δίκτυα ({count})"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 272
-msgid "Virtual"
-msgstr "Εικονικός"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 305
-msgid "Type:"
-msgstr "Τύπος:"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 318
-msgid "Driver:"
-msgstr "Οδηγός:"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 331
-msgid "MAC:"
-msgstr "ΜΑΚ:"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 344
-msgid "IPv4:"
-msgstr "IPv4:"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 357
-msgid "IPv6:"
-msgstr "IPv6:"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 372
-msgid "Speed:"
-msgstr "Ταχύτητα:"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 385
-msgid "Bus ID:"
-msgstr "Αναγνωριστικό λεωφορείου:"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 318
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 354
-# File: big-hardware-info/src/app/ui/views/network.py, line: 408
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 185
-msgid "Copy device info"
-msgstr "Αντιγραφή πληροφοριών συσκευής"
-# 
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 52
+
+msgid "Copy content to clipboard"
+msgstr "Αντιγραφή περιεχομένου στο πρόχειρο"
+
+#, python-format
+msgid "... %d more line hidden"
+msgid_plural "... %d more lines hidden"
+msgstr[0] "... ακόμη %d κρυφή γραμμή"
+msgstr[1] "... ακόμη %d κρυφές γραμμές"
+
+msgid "Show all"
+msgstr "Εμφάνιση όλων"
+
+msgid "Show less"
+msgstr "Εμφάνιση λιγότερων"
+
+#, python-format
+msgid "Showing all %d line"
+msgid_plural "Showing all %d lines"
+msgstr[0] "Εμφανίζεται %d γραμμή"
+msgstr[1] "Εμφανίζονται και οι %d γραμμές"
+
 msgid "No audio information available"
 msgstr "Δεν είναι διαθέσιμες πληροφορίες ήχου"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 1782
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 58
-msgid "No audio devices found"
-msgstr "Δεν βρέθηκαν ηχητικές συσκευές."
-# 
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 72
+
 msgid "Unknown Audio Device"
-msgstr "Άγνωστη Συσκευή Ήχου"
-# 
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 105
+msgstr "Άγνωστη συσκευή ήχου"
+
+msgid "USB"
+msgstr "USB"
+
+msgid "PCIe"
+msgstr "PCIe"
+
 msgid "Class ID"
-msgstr "Ταυτότητα τάξης"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 67
-msgid "No memory information available"
-msgstr "Δεν είναι διαθέσιμες πληροφορίες μνήμης"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 88
-msgid "Total Memory:"
-msgstr "Συνολική Μνήμη:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 98
-msgid "Copy memory info"
-msgstr "Αντιγραφή πληροφοριών μνήμης"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/disk.py, line: 103
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 120
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 423
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 462
-msgid "Used:"
-msgstr "Χρησιμοποιήθηκε:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 140
-msgid "used"
-msgstr "χρησιμοποιήθηκε"
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 262
-msgid "Capacity"
-msgstr "Χωρητικότητα"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 152
-msgid "Modules"
-msgstr "Μονάδες"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 154
-msgid "Slots"
-msgstr "Κουλοχέρηδες"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 158
-msgid "Max Module Size"
-msgstr "Μέγιστο Μέγεθος Μονάδας"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 162
-msgid "ECC"
-msgstr "ΕCC"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 232
-msgid "Memory Modules"
-msgstr "Μνήμες"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 296
-msgid "Volts"
-msgstr "Βολτ"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 337
-msgid "Swap / ZRAM"
-msgstr "Ανταλλαγή / ZRAM"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 353
-msgid "Kernel Settings"
-msgstr "Ρυθμίσεις Πυρήνα"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 359
-msgid "Swappiness"
-msgstr "Ανταλλαγή"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 360
-msgid "Cache Pressure"
-msgstr "Πίεση Cache"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 361
-msgid "ZSwap"
-msgstr "ZSwap"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 362
-msgid "Compressor"
-msgstr "Συμπιεστής"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 434
-msgid "Priority:"
-msgstr "Προτεραιότητα:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 436
-msgid "Compression:"
-msgstr "Συμπίεση:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 438
-msgid "Device:"
-msgstr "Συσκευή:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 469
-msgid "=== Memory ==="
-msgstr "=== Μνήμη ==="
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 461
-msgid "Total:"
-msgstr "Σύνολο:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 463
-msgid "Usage:"
-msgstr "Χρήση:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 473
-msgid "Capacity:"
-msgstr "Χωρητικότητα:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 475
-msgid "Modules:"
-msgstr "Μονάδες:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 477
-msgid "Slots:"
-msgstr "Κουλοχέρηδες:"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 49
-msgid "No GPU information available"
-msgstr "Δεν είναι διαθέσιμες πληροφορίες GPU"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 61
-msgid "No GPU devices found"
-msgstr "Δεν βρέθηκαν συσκευές GPU."
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 104
-msgid "Unknown GPU"
-msgstr "Άγνωστη GPU"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/gpu.py, line: 161
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 1596
-msgid "Shared"
-msgstr "Κοινόχρηστο"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 144
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 301
-msgid "Video Memory"
-msgstr "Μνήμη Βίντεο"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 145
-msgid "Architecture"
-msgstr "Αρχιτεκτονική"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 152
-msgid "Active Ports"
-msgstr "Ενεργές Θύρες"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 153
-msgid "Empty Ports"
-msgstr "Κενές Θύρες"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 203
-msgid "Monitors"
-msgstr "Οθόνες"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 211
-msgid "Monitor"
-msgstr "Οθόνη"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 252
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 230
-msgid "Model"
-msgstr "Μοντέλο"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 232
-msgid "Refresh Rate"
-msgstr "Ρυθμός Ανανέωσης"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 234
-msgid "Diagonal"
-msgstr "Διαγώνιος"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 235
-msgid "Aspect Ratio"
-msgstr "Αναλογία Διαστάσεων"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 236
-msgid "DPI"
-msgstr "DPI"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 237
-msgid "Gamma"
-msgstr "Γάμμα"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 238
-msgid "Built Year"
-msgstr "Έτος Κατασκευής"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 239
-msgid "Max Resolution"
-msgstr "Μέγιστη Ανάλυση"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 240
-msgid "Min Resolution"
-msgstr "Ελάχιστη Ανάλυση"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 243
-msgid "Mapped"
-msgstr "Χαρτογραφημένο"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 270
-msgid "Advanced Information"
-msgstr "Προηγμένες Πληροφορίες"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 279
-msgid "Display Server"
-msgstr "Διακομιστής Εμφάνισης"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 281
-msgid "Display"
-msgstr "Εμφάνιση"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 282
-msgid "With"
-msgstr "Με"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 284
-msgid "Driver Loaded"
-msgstr "Ο οδηγός φορτώθηκε"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 285
-msgid "GPU"
-msgstr "GPU"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 296
-msgid "Compatibility"
-msgstr "Συμβατότητα"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 298
-msgid "GLX Version"
-msgstr "Έκδοση GLX"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 299
-msgid "Direct Render"
-msgstr "Άμεση Απόδοση"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 300
-msgid "Renderer"
-msgstr "Αναπαραγωγέας"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 314
-msgid "Device Type"
-msgstr "Τύπος Συσκευής"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 39
-msgid "No disk information available"
-msgstr "Δεν είναι διαθέσιμες πληροφορίες δίσκου"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/disk.py, line: 69
-msgid "Total Storage:"
-msgstr "Συνολική Αποθήκευση:"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 110
-msgid "Storage Devices"
-msgstr "Συσκευές Αποθήκευσης"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 119
-msgid "Unknown Drive"
-msgstr "Άγνωστος Δίσκος"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 160
-msgid "Lanes"
-msgstr "Λωρίδες"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 161
-msgid "Temp"
-msgstr "Θερμοκρασία"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 202
-msgid "Mounted Partitions"
-msgstr "Τοποθετημένα Διαμερίσματα"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 308
-msgid "Mounted at"
-msgstr "Τοποθετημένο σε"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 43
+msgstr "Αναγνωριστικό κλάσης"
+
+msgid "Copy device info"
+msgstr "Αντιγραφή πληροφοριών συσκευής"
+
+msgid "No data available"
+msgstr "Δεν είναι διαθέσιμα δεδομένα"
+
 msgid "No CPU information available"
 msgstr "Δεν είναι διαθέσιμες πληροφορίες CPU"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 71
+
 msgid "Copy CPU info"
 msgstr "Αντιγραφή πληροφοριών CPU"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 88
+
 msgid "Cores"
 msgstr "Πυρήνες"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 90
+
+msgid "Architecture"
+msgstr "Αρχιτεκτονική"
+
 msgid "Bits"
-msgstr "Μπίτς"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 95
+msgstr "Bit"
+
 msgid "Generation"
 msgstr "Γενιά"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 96
+
 msgid "Process"
-msgstr "Διαδικασία"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 97
+msgstr "Τεχνολογία κατασκευής"
+
 msgid "Built"
-msgstr "Κατασκευασμένο"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 99
+msgstr "Κατασκευή"
+
 msgid "Scaling"
 msgstr "Κλιμάκωση"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 184
-msgid "Cache"
-msgstr "Κρυφή μνήμη"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 220
+
 msgid "Family"
 msgstr "Οικογένεια"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 221
+
 msgid "Model ID"
-msgstr "Ταυτότητα Μοντέλου"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 222
+msgstr "Αναγνωριστικό μοντέλου"
+
 msgid "Stepping"
-msgstr "Βήματισμα"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 223
+msgstr "Stepping"
+
 msgid "Microcode"
 msgstr "Μικροκώδικας"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 225
+
 msgid "Bogomips"
-msgstr "Μπογκομίπς"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 246
-msgid "Technical Details"
-msgstr "Τεχνικές Λεπτομέρειες"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 260
-msgid "Thread Speeds"
-msgstr "Ταχύτητες Νημάτων"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 272
-msgid "Thread"
-msgstr "Νήμα"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 291
-msgid "CPU Flags"
-msgstr "Σημαίες CPU"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 312
-msgid "CPU Vulnerabilities"
-msgstr "Ευπάθειες CPU"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 373
+msgstr "Bogomips"
+
 msgid "=== Processor ==="
 msgstr "=== Επεξεργαστής ==="
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 369
+
 msgid "Model:"
 msgstr "Μοντέλο:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 373
+
 msgid "Cores/Threads:"
 msgstr "Πυρήνες/Νήματα:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 375
+
 msgid "Architecture:"
 msgstr "Αρχιτεκτονική:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 377
+
 msgid "Bits:"
-msgstr "Μπίτς:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 379
+msgstr "Bit:"
+
 msgid "Max Speed:"
-msgstr "Μέγιστη Ταχύτητα:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 381
+msgstr "Μέγιστη ταχύτητα:"
+
 msgid "L3 Cache:"
-msgstr "L3 Cache:"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 222
-msgid "About"
-msgstr "Σχετικά"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 200
-msgid "Refresh hardware information (Ctrl+R)"
-msgstr "Ανανεώστε τις πληροφορίες υλικού (Ctrl+R)"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 206
-msgid "Collect restricted data (requires admin)"
-msgstr "Συλλογή περιορισμένων δεδομένων (απαιτεί διαχειριστικά δικαιώματα)"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 212
-msgid "Search..."
-msgstr "Αναζήτηση..."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 327
-msgid "Collecting hardware information..."
-msgstr "Συλλογή πληροφοριών υλικού..."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 868
-msgid "Opening in browser..."
-msgstr "Άνοιγμα στον περιηγητή..."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 985
-msgid "Copied:"
-msgstr "Αντιγράφηκε:"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 956
-msgid "Copied to clipboard"
-msgstr "Αντιγράφηκε στο πρόχειρο"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1171
-msgid "Requires Administrator"
-msgstr "Απαιτείται Διαχειριστής"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1178
-msgid "Click to run as administrator and show"
-msgstr "Κάντε κλικ για εκτέλεση ως διαχειριστής και εμφάνιση"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1204
-msgid "Administrator Access Required"
-msgstr "Απαιτείται Πρόσβαση Διαχειριστή"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1207
-msgid ""
-"Some hardware information requires administrator privileges to access. Do you want to reload with "
-"elevated access?"
-msgstr ""
-"Ορισμένες πληροφορίες υλικού απαιτούν δικαιώματα διαχειριστή για πρόσβαση. Θέλετε να επαναφορτώσετε "
-"με ανυψωμένη πρόσβαση;"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1211
-msgid "Reload as Admin"
-msgstr "Επαναφόρτωση ως Διαχειριστής"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 877
-msgid "Copy category data to clipboard"
-msgstr "Αντιγραφή δεδομένων κατηγορίας στο πρόχειρο"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 889
-msgid "No data to copy"
-msgstr "Δεν υπάρχουν δεδομένα για αντιγραφή."
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 903
-msgid "Data copied to clipboard"
-msgstr "Δεδομένα αντιγράφηκαν στο πρόχειρο"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 496
-msgid "Admin data collected successfully"
-msgstr "Τα δεδομένα διαχειριστή συλλέχθηκαν με επιτυχία."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 501
-msgid "Failed to collect admin data"
-msgstr "Αποτυχία συλλογής δεδομένων διαχειριστή"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 392
-msgid "Admin Access Unavailable"
-msgstr "Μη διαθέσιμη πρόσβαση διαχειριστή"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 393
-msgid "The pkexec command is not available on this system."
-msgstr "Η εντολή pkexec δεν είναι διαθέσιμη σε αυτό το σύστημα."
-# 
-# File: src/big_hardware_info/ui/main_window.py, line: 395
-msgid "OK"
-msgstr "Εντάξει"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 59
+msgstr "Κρυφή μνήμη L3:"
+
+msgid "No disk information available"
+msgstr "Δεν είναι διαθέσιμες πληροφορίες δίσκου"
+
+msgid "Unknown Drive"
+msgstr "Άγνωστος δίσκος"
+
+msgid "Lanes"
+msgstr "Λωρίδες"
+
+msgid "Temp"
+msgstr "Θερμοκρασία"
+
+msgid "Mounted Partitions"
+msgstr "Προσαρτημένα διαμερίσματα"
+
+msgid "Mounted at"
+msgstr "Προσαρτημένο σε"
+
+msgid "No GPU information available"
+msgstr "Δεν είναι διαθέσιμες πληροφορίες GPU"
+
+msgid "No GPU devices found"
+msgstr "Δεν βρέθηκαν συσκευές GPU"
+
+msgid "Unknown GPU"
+msgstr "Άγνωστη GPU"
+
+msgid "Video Memory"
+msgstr "Μνήμη βίντεο"
+
+msgid "Active Ports"
+msgstr "Ενεργές θύρες"
+
+msgid "Empty Ports"
+msgstr "Κενές θύρες"
+
+msgid "Monitor"
+msgstr "Οθόνη"
+
+msgid "Model"
+msgstr "Μοντέλο"
+
+msgid "Refresh Rate"
+msgstr "Ρυθμός ανανέωσης"
+
+msgid "Diagonal"
+msgstr "Διαγώνιος"
+
+msgid "Aspect Ratio"
+msgstr "Αναλογία διαστάσεων"
+
+msgid "DPI"
+msgstr "DPI"
+
+msgid "Gamma"
+msgstr "Γάμμα"
+
+msgid "Built Year"
+msgstr "Έτος κατασκευής"
+
+msgid "Max Resolution"
+msgstr "Μέγιστη ανάλυση"
+
+msgid "Min Resolution"
+msgstr "Ελάχιστη ανάλυση"
+
+msgid "Mapped"
+msgstr "Αντιστοιχισμένο"
+
+msgid "Display"
+msgstr "Απεικόνιση"
+
+msgid "With"
+msgstr "Με"
+
+msgid "Driver Loaded"
+msgstr "Φορτωμένο πρόγραμμα οδήγησης"
+
+msgid "GPU"
+msgstr "GPU"
+
+msgid "Compatibility"
+msgstr "Συμβατότητα"
+
+msgid "GLX Version"
+msgstr "Έκδοση GLX"
+
+msgid "Direct Render"
+msgstr "Άμεση απόδοση"
+
+msgid "Renderer"
+msgstr "Μηχανή απόδοσης"
+
+msgid "Device Type"
+msgstr "Τύπος συσκευής"
+
+msgid "No memory information available"
+msgstr "Δεν είναι διαθέσιμες πληροφορίες μνήμης"
+
+msgid "Total Memory:"
+msgstr "Συνολική μνήμη:"
+
+msgid "Copy memory info"
+msgstr "Αντιγραφή πληροφοριών μνήμης"
+
+msgid "used"
+msgstr "σε χρήση"
+
+msgid "Capacity"
+msgstr "Χωρητικότητα"
+
+msgid "Modules"
+msgstr "Μονάδες"
+
+msgid "Slots"
+msgstr "Θέσεις"
+
+msgid "Max Module Size"
+msgstr "Μέγιστο μέγεθος μονάδας"
+
+msgid "ECC"
+msgstr "ECC"
+
+msgid "Volts"
+msgstr "Βολτ"
+
+msgid "Swap / ZRAM"
+msgstr "Swap / ZRAM"
+
+msgid "Kernel Settings"
+msgstr "Ρυθμίσεις πυρήνα"
+
+msgid "Swappiness"
+msgstr "Swappiness"
+
+msgid "Cache Pressure"
+msgstr "Πίεση κρυφής μνήμης"
+
+msgid "ZSwap"
+msgstr "ZSwap"
+
+msgid "Compressor"
+msgstr "Συμπιεστής"
+
+msgid "Priority:"
+msgstr "Προτεραιότητα:"
+
+msgid "Compression:"
+msgstr "Συμπίεση:"
+
+msgid "Device:"
+msgstr "Συσκευή:"
+
+msgid "=== Memory ==="
+msgstr "=== Μνήμη ==="
+
+msgid "Usage:"
+msgstr "Χρήση:"
+
+msgid "Capacity:"
+msgstr "Χωρητικότητα:"
+
+msgid "Modules:"
+msgstr "Μονάδες:"
+
+msgid "Slots:"
+msgstr "Θέσεις:"
+
+msgid "No network information available"
+msgstr "Δεν είναι διαθέσιμες πληροφορίες δικτύου"
+
+msgid "No network devices found"
+msgstr "Δεν βρέθηκαν συσκευές δικτύου"
+
+msgid "Unknown Network Device"
+msgstr "Άγνωστη συσκευή δικτύου"
+
+msgid "Interface"
+msgstr "Διεπαφή"
+
+msgid "MAC"
+msgstr "MAC"
+
+msgid "IPv4"
+msgstr "IPv4"
+
+msgid "IPv6"
+msgstr "IPv6"
+
+#, python-brace-format
+msgid "Virtual Networks ({count})"
+msgstr "Εικονικά δίκτυα ({count})"
+
+msgid "Virtual"
+msgstr "Εικονικός"
+
+msgid "Type:"
+msgstr "Τύπος:"
+
+msgid "Driver:"
+msgstr "Πρόγραμμα οδήγησης:"
+
+msgid "MAC:"
+msgstr "MAC:"
+
+msgid "IPv4:"
+msgstr "IPv4:"
+
+msgid "IPv6:"
+msgstr "IPv6:"
+
+msgid "Speed:"
+msgstr "Ταχύτητα:"
+
+msgid "Bus ID:"
+msgstr "Αναγνωριστικό διαύλου:"
+
 msgid "=== AI Support Context ==="
-msgstr "=== Σύνταξη Υποστήριξης AI ==="
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 63
+msgstr "=== Πλαίσιο υποστήριξης AI ==="
+
 msgid "Paste this below your problem description."
 msgstr "Επικολλήστε αυτό κάτω από την περιγραφή του προβλήματός σας."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 91
+
 msgid "[System]"
 msgstr "[Σύστημα]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 118
+
+msgid "Desktop:"
+msgstr "Περιβάλλον εργασίας:"
+
+msgid "Package Manager:"
+msgstr "Διαχειριστής πακέτων:"
+
+msgid "Uptime:"
+msgstr "Χρόνος λειτουργίας:"
+
 msgid "[Hardware]"
 msgstr "[Υλικό]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 143
+
+msgid "CPU:"
+msgstr "CPU:"
+
+msgid "RAM:"
+msgstr "RAM:"
+
 msgid "GPU:"
 msgstr "GPU:"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 143
+
 #, python-format
 msgid "GPU#%d:"
 msgstr "GPU#%d:"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 217
+
+msgid "Display:"
+msgstr "Οθόνη:"
+
+msgid "OpenGL:"
+msgstr "OpenGL:"
+
+msgid "Disk:"
+msgstr "Δίσκος:"
+
+msgid "Root:"
+msgstr "Ριζικό διαμέρισμα:"
+
+msgid "Audio Server:"
+msgstr "Διακομιστής ήχου:"
+
+msgid "Battery:"
+msgstr "Μπαταρία:"
+
+msgid "Machine:"
+msgstr "Υπολογιστής:"
+
 msgid "[Network & Bluetooth]"
 msgstr "[Δίκτυο & Bluetooth]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 248
+
+msgid "Bluetooth:"
+msgstr "Bluetooth:"
+
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 250
+
 msgid "Ethernet"
 msgstr "Ethernet"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 291
+
 msgid "[Drivers]"
-msgstr "[Οδηγοί]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 307
+msgstr "[Προγράμματα οδήγησης]"
+
+msgid "mhwd:"
+msgstr "mhwd:"
+
+msgid "Kernels:"
+msgstr "Πυρήνες:"
+
 msgid "[PCI Bus — lspci]"
 msgstr "[Δίαυλος PCI — lspci]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 311
+
 msgid "[USB Bus — lsusb]"
-msgstr "[Διαύλος USB — lsusb]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 325
+msgstr "[Δίαυλος USB — lsusb]"
+
 msgid "[Recent Errors — dmesg]"
-msgstr "[Πρόσφατα Σφάλματα — dmesg]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 330
+msgstr "[Πρόσφατα σφάλματα — dmesg]"
+
 msgid "[Recent Errors — journal]"
-msgstr "[Πρόσφατα Σφάλματα — ημερολόγιο]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 42
+msgstr "[Πρόσφατα σφάλματα — ημερολόγιο]"
+
 msgid "Network & Bluetooth"
 msgstr "Δίκτυο & Bluetooth"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 43
+
 msgid "Wi-Fi, Ethernet, Bluetooth pairing/audio."
-msgstr "Wi-Fi, Ethernet, Bluetooth ζεύγος/ήχος."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 47
+msgstr "Wi-Fi, Ethernet, σύζευξη/ήχος Bluetooth."
+
 msgid "Graphics & Display"
-msgstr "Γραφικά & Οθόνη"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 48
+msgstr "Γραφικά και οθόνη"
+
 msgid "GPU drivers, hybrid graphics, scaling, multi-monitor."
-msgstr "Οδηγοί GPU, υβριδικά γραφικά, κλιμάκωση, πολλαπλές οθόνες."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 53
+msgstr ""
+"Προγράμματα οδήγησης GPU, υβριδικά γραφικά, κλιμάκωση, πολλαπλές οθόνες."
+
 msgid "Sound, microphone, PipeWire/PulseAudio."
 msgstr "Ήχος, μικρόφωνο, PipeWire/PulseAudio."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 57
+
 msgid "Power & Thermals"
-msgstr "Ικανότητες & Θερμικά"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 58
+msgstr "Ενέργεια και θερμοκρασίες"
+
 msgid "Suspend/hibernate, battery, fan, overheating."
-msgstr "Αναστολή/υβριδική κατάσταση, μπαταρία, ανεμιστήρας, υπερθέρμανση."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 62
+msgstr "Αναστολή/αδρανοποίηση, μπαταρία, ανεμιστήρας, υπερθέρμανση."
+
 msgid "System & Packages"
-msgstr "Σύστημα & Πακέτα"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 63
+msgstr "Σύστημα και πακέτα"
+
 msgid "Boot, package manager, broken updates, rollback, disk space."
-msgstr "Εκκίνηση, διαχειριστής πακέτων, κατεστραμμένες ενημερώσεις, επαναφορά, χώρος δίσκου."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 67
+msgstr ""
+"Εκκίνηση, διαχειριστής πακέτων, κατεστραμμένες ενημερώσεις, επαναφορά, χώρος "
+"δίσκου."
+
 msgid "Peripherals"
 msgstr "Περιφερειακά"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 68
+
 msgid "Webcam, touchpad, printer, scanner, USB."
-msgstr "Webcam, επιφάνεια αφής, εκτυπωτής, σαρωτής, USB."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 72
+msgstr "Κάμερα web, επιφάνεια αφής, εκτυπωτής, σαρωτής, USB."
+
 msgid "Performance"
 msgstr "Απόδοση"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 73
+
 msgid "Lag, high load, slow boot, wake-up sources."
 msgstr "Καθυστέρηση, υψηλό φορτίο, αργή εκκίνηση, πηγές αφύπνισης."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 77
+
 msgid "Other"
 msgstr "Άλλο"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 78
+
 msgid "Apps, Flatpak, generic problem with full snapshot."
-msgstr "Εφαρμογές, Flatpak, γενικό πρόβλημα με πλήρη στιγμιότυπο."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 281
+msgstr "Εφαρμογές, Flatpak, γενικό πρόβλημα με πλήρες στιγμιότυπο."
+
+msgid "Full system check"
+msgstr "Πλήρης έλεγχος συστήματος"
+
+msgid "Everything this app collected, in one prompt, for a complete review"
+msgstr "Όλα όσα συνέλεξε αυτή η εφαρμογή, σε μία προτροπή, για πλήρη έλεγχο"
+
 msgid "Wi-Fi unstable / drops"
 msgstr "Ασταθές Wi-Fi / αποσυνδέσεις"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 282
+
 msgid "Disconnects, slow, missing networks, 5 GHz absent"
-msgstr "Αποσυνδέσεις, αργές, λείπουν δίκτυα, απουσία 5 GHz"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 298
+msgstr "Αποσυνδέσεις, αργή σύνδεση, λείπουν δίκτυα, απουσία 5 GHz"
+
 msgid "Wi-Fi gone after suspend"
-msgstr "Το Wi-Fi εξαφανίζεται μετά την αναστολή."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 299
+msgstr "Το Wi-Fi χάνεται μετά την αναστολή"
+
 msgid "NIC disappears until reboot after sleep/resume"
-msgstr "Η κάρτα δικτύου εξαφανίζεται μέχρι την επανεκκίνηση μετά από ύπνο/επανέναρξη."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 315
+msgstr ""
+"Η κάρτα δικτύου εξαφανίζεται μετά από αναστολή/συνέχιση μέχρι την "
+"επανεκκίνηση"
+
 msgid "Ethernet no link / slow"
 msgstr "Ethernet χωρίς σύνδεση / αργό"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 316
+
 msgid "Cable connected but no IP, wrong speed, or down on boot"
-msgstr "Καλώδιο συνδεδεμένο αλλά χωρίς IP, λάθος ταχύτητα ή εκτός λειτουργίας κατά την εκκίνηση."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 337
+msgstr ""
+"Καλώδιο συνδεδεμένο αλλά χωρίς IP, λάθος ταχύτητα ή ανενεργό κατά την "
+"εκκίνηση"
+
 msgid "Bluetooth audio cuts / mic missing"
-msgstr "Η ήχος Bluetooth διακόπτεται / λείπει το μικρόφωνο"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 338
+msgstr "Ο ήχος Bluetooth διακόπτεται / λείπει το μικρόφωνο"
+
 msgid "Headphone stutters, no A2DP, mic profile absent"
-msgstr "Ο ήχος των ακουστικών κολλάει, δεν υπάρχει A2DP, απουσιάζει το προφίλ μικροφώνου."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 355
+msgstr ""
+"Ο ήχος των ακουστικών κολλάει, χωρίς A2DP, απουσιάζει το προφίλ μικροφώνου"
+
 msgid "Bluetooth pairing / detection"
 msgstr "Σύζευξη / ανίχνευση Bluetooth"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 356
+
 msgid "Adapter missing, won't pair, won't reconnect"
-msgstr "Λείπει ο προσαρμογέας, δεν θα ζευγαρώσει, δεν θα επανασυνδεθεί"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 383
+msgstr "Λείπει ο προσαρμογέας, δεν γίνεται σύζευξη, δεν επανασυνδέεται"
+
 msgid "Hybrid GPU / wrong renderer"
 msgstr "Υβριδική GPU / λάθος renderer"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 384
+
 msgid "App uses iGPU, dGPU stays on, external monitor blank"
-msgstr "Η εφαρμογή χρησιμοποιεί iGPU, το dGPU παραμένει ενεργό, η εξωτερική οθόνη είναι κενή."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 400
+msgstr ""
+"Η εφαρμογή χρησιμοποιεί την iGPU, η dGPU μένει ενεργή, η εξωτερική οθόνη "
+"μένει μαύρη"
+
 msgid "Tearing / flicker (Wayland or X11)"
-msgstr "Τεμαχισμός / αναλαμπή (Wayland ή X11)"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 401
+msgstr "Σκίσιμο εικόνας / τρεμόπαιγμα (Wayland ή X11)"
+
 msgid "Visible tearing, black flashes, scroll judder"
 msgstr "Ορατό σκίσιμο, μαύρες αναλαμπές, τρεμούλιασμα κύλισης"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 417
+
 msgid "Fractional scaling / HiDPI"
 msgstr "Κλασματική κλίμακα / HiDPI"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 418
+
 msgid "Blurry apps, 60Hz cap, cursor flicker, XWayland tiny"
-msgstr "Θολές εφαρμογές, όριο 60Hz, αναλαμπή κέρσορα, XWayland μικρό"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 437
+msgstr ""
+"Θολές εφαρμογές, όριο 60Hz, τρεμόπαιγμα δρομέα, πολύ μικρές εφαρμογές "
+"XWayland"
+
 msgid "External monitor / refresh rate"
 msgstr "Εξωτερική οθόνη / ρυθμός ανανέωσης"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 438
+
 msgid "Not detected, stuck 60 Hz, no HDR, DP MST"
 msgstr "Δεν ανιχνεύθηκε, κολλημένο στα 60 Hz, χωρίς HDR, DP MST"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 453
+
 msgid "Blurry / bad fonts"
 msgstr "Θολές / κακές γραμματοσειρές"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 454
+
 msgid "Soft Wayland fonts, wrong subpixel, Electron blurry"
 msgstr "Μαλακές γραμματοσειρές Wayland, λάθος υποπίξελ, θολό Electron"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 469
+
 msgid "VRR / FreeSync / G-Sync"
 msgstr "VRR / FreeSync / G-Sync"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 470
+
 msgid "Adaptive sync not engaging or flickering"
-msgstr "Η προσαρμοστική συγχρονία δεν ενεργοποιείται ή αναβοσβήνει."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 492
+msgstr "Ο προσαρμοστικός συγχρονισμός δεν ενεργοποιείται ή τρεμοπαίζει"
+
 msgid "No sound / wrong output"
 msgstr "Χωρίς ήχο / λάθος έξοδος"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 493
+
 msgid "Silent speakers, HDMI silent, profile won't switch"
-msgstr "Σιωπηλοί ηχείο, HDMI σιωπηλό, το προφίλ δεν θα αλλάξει"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 509
+msgstr "Τα ηχεία δεν παίζουν, χωρίς ήχο στο HDMI, το προφίλ δεν αλλάζει"
+
 msgid "Microphone not working"
-msgstr "Το μικρόφωνο δεν λειτουργεί."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 510
+msgstr "Το μικρόφωνο δεν λειτουργεί"
+
 msgid "No detection, low gain, app-specific mute"
 msgstr "Καμία ανίχνευση, χαμηλή ενίσχυση, σίγαση συγκεκριμένης εφαρμογής"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 525
+
 msgid "Crackling / underrun"
-msgstr "Κρακ και υπολειμματική ροή"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 526
+msgstr "Τριξίματα / υποχείλιση buffer"
+
 msgid "Pops under load, USB DAC stutters, BT coexistence"
-msgstr "Προβλήματα κατά την φόρτωση, σφάλματα USB DAC, συνύπαρξη BT"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 544
+msgstr "Κλικ υπό φορτίο, διακοπές στο USB DAC, συνύπαρξη BT"
+
 msgid "Suspend wakes alone / black screen"
-msgstr "Αναστολή ξυπνά μόνος / μαύρη οθόνη"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 545
+msgstr "Αφύπνιση από αναστολή χωρίς λόγο / μαύρη οθόνη"
+
 msgid "Instant wake, won't sleep, blank on resume"
-msgstr "Άμεσο ξύπνημα, δεν θα κοιμηθεί, κενό κατά την επαναφορά."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 561
+msgstr "Άμεση αφύπνιση, δεν μπαίνει σε αναστολή, μαύρη οθόνη κατά τη συνέχιση"
+
 msgid "Hibernate fails / no resume"
-msgstr "Η αναστολή απέτυχε / δεν υπάρχει επαναφορά"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 562
+msgstr "Η αδρανοποίηση αποτυγχάνει / δεν γίνεται συνέχιση"
+
 msgid "Won't enter, IO error, or session lost on boot"
-msgstr "Δεν θα εισέλθει, σφάλμα IO ή απώλεια συνεδρίας κατά την εκκίνηση"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 583
+msgstr ""
+"Δεν μπαίνει σε αδρανοποίηση, σφάλμα IO ή χάνεται η συνεδρία κατά την εκκίνηση"
+
 msgid "Battery drain / charging"
 msgstr "Εκφόρτιση μπαταρίας / φόρτιση"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 584
+
 msgid "Fast drain, charge limit ignored, ppd vs TLP"
 msgstr "Γρήγορη εκφόρτιση, όριο φόρτισης αγνοήθηκε, ppd εναντίον TLP"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 602
+
 msgid "Overheating / fan / throttle"
 msgstr "Υπερθέρμανση / ανεμιστήρας / περιορισμός"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 603
+
 msgid "High temps, loud fan, shutdown under load"
 msgstr "Υψηλές θερμοκρασίες, δυνατός ανεμιστήρας, απενεργοποίηση υπό φορτίο"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 626
+
 msgid "pacman keyring / signature error"
-msgstr "σφάλμα κλειδιού pacman / υπογραφής"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 627
+msgstr "Κλειδοθήκη pacman / σφάλμα υπογραφής"
+
 msgid "Invalid sig, unknown key, after long no-update"
-msgstr "Μη έγκυρη υπογραφή, άγνωστο κλειδί, μετά από μεγάλη περίοδο χωρίς ενημέρωση."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 647
+msgstr ""
+"Μη έγκυρη υπογραφή, άγνωστο κλειδί, μετά από μεγάλη περίοδο χωρίς ενημέρωση"
+
 msgid "Dependency conflict / broken update"
-msgstr "Σύγκρουση εξάρτησης / σπασμένη ενημέρωση"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 648
+msgstr "Σύγκρουση εξαρτήσεων / χαλασμένη ενημέρωση"
+
 msgid "Refuses upgrade, partial state, held packages"
 msgstr "Αρνείται αναβάθμιση, μερική κατάσταση, κρατημένα πακέτα"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 664
+
 msgid "Boot fails / emergency shell / GRUB"
-msgstr "Η εκκίνηση απέτυχε / επείγουσα θήκη / GRUB"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 665
+msgstr "Αποτυχία εκκίνησης / κέλυφος έκτακτης ανάγκης / GRUB"
+
 msgid "Won't boot, drops to shell, GRUB rescue, panic"
 msgstr "Δεν εκκινεί, πέφτει σε κέλυφος, GRUB διάσωση, πανικός"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 685
+
 msgid "Broken after update / rollback"
 msgstr "Σπασμένο μετά την ενημέρωση / επαναφορά"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 686
+
 msgid "Find regressing package, downgrade, snapper rollback"
-msgstr "Βρείτε πακέτο υποβάθμισης, υποβάθμιση, επαναφορά snapper"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 707
+msgstr ""
+"Εύρεση του πακέτου που προκάλεσε την παλινδρόμηση, υποβάθμιση, επαναφορά με "
+"snapper"
+
 msgid "Disk full / root partition"
-msgstr "Ο δίσκος είναι γεμάτος / διαμέρισμα ρίζας"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 708
+msgstr "Ο δίσκος είναι γεμάτος / ριζικό διαμέρισμα"
+
 msgid "No space, package cache huge, snapshots eat space"
-msgstr "Χωρίς χώρο, η μνήμη πακέτων είναι τεράστια, οι στιγμιότυπα καταναλώνουν χώρο."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 730
+msgstr ""
+"Χωρίς ελεύθερο χώρο, τεράστια κρυφή μνήμη πακέτων, τα στιγμιότυπα "
+"καταλαμβάνουν χώρο"
+
 msgid "Webcam not detected / black"
 msgstr "Η κάμερα δεν ανιχνεύεται / μαύρη"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 731
+
 msgid "No /dev/video, IPU6 stack needed, dark image"
 msgstr "Όχι /dev/video, απαιτείται στοίβα IPU6, σκοτεινή εικόνα"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 746
+
 msgid "Touchpad / gestures"
-msgstr "Επαφή / χειρονομίες"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 747
+msgstr "Επιφάνεια αφής / χειρονομίες"
+
 msgid "No gestures, wrong driver, palm rejection bad"
-msgstr "Χωρίς χειρονομίες, λάθος οδηγός, κακή απόρριψη παλάμης"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 762
+msgstr "Χωρίς χειρονομίες, λάθος πρόγραμμα οδήγησης, κακή απόρριψη παλάμης"
+
 msgid "Printer / scanner"
 msgstr "Εκτυπωτής / σαρωτής"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 763
+
 msgid "Not detected, queue stuck, IPP-everywhere fails"
-msgstr "Δεν ανιχνεύθηκε, η ουρά είναι κολλημένη, αποτυχία IPP παντού"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 781
+msgstr "Δεν ανιχνεύεται, η ουρά έχει κολλήσει, αποτυχία IPP Everywhere"
+
 msgid "System lag / high load"
 msgstr "Καθυστέρηση συστήματος / υψηλό φορτίο"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 782
+
 msgid "UI stutter, CPU peg, swap thrash, OOM"
-msgstr "UI τρεμούλα, CPU πλήρης φόρτωση, εναλλαγή μνήμης, OOM"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 797
+msgstr "Κολλήματα στο UI, CPU στο 100%, υπερβολική χρήση swap, OOM"
+
 msgid "Slow boot"
 msgstr "Αργή εκκίνηση"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 798
+
 msgid "Long boot, service stalls, fsck every time"
-msgstr "Μακρύς εκκίνηση, υπηρεσία σταματά, fsck κάθε φορά"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 818
+msgstr "Αργή εκκίνηση, κολλήματα υπηρεσιών, fsck κάθε φορά"
+
 msgid "Flatpak / Snap app issue"
 msgstr "Πρόβλημα εφαρμογής Flatpak / Snap"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 819
+
 msgid "Won't launch, no perms, wrong theme, no GPU"
 msgstr "Δεν εκκινεί, χωρίς άδειες, λάθος θέμα, χωρίς GPU"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 836
+
 msgid "Generic issue (full snapshot)"
-msgstr "Γενικό ζήτημα (πλήρης στιγμιότυπο)"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 837
+msgstr "Γενικό ζήτημα (πλήρες στιγμιότυπο)"
+
 msgid "Anything not covered — includes full report"
 msgstr "Οτιδήποτε δεν καλύπτεται — περιλαμβάνει πλήρη αναφορά"
-# 
-# File: big-hardware-info/src/app/__init__.py, line: 123
-msgid ""
-"View detailed hardware information and share diagnostic reports.\n"
-"\n"
-"Collect comprehensive system data including CPU, GPU, memory, storage, network, and more. Export "
-"reports to HTML or share online."
-msgstr ""
-"Δείτε λεπτομερείς πληροφορίες υλικού και μοιραστείτε αναφορές διαγνωστικών.\n"
-"\n"
-"Συλλέξτε ολοκληρωμένα δεδομένα συστήματος, συμπεριλαμβανομένων CPU, GPU, μνήμης, αποθήκευσης, "
-"δικτύου και άλλων. Εξαγάγετε αναφορές σε HTML ή μοιραστείτε online."
-# 
-# File: big-hardware-info/src/app/__init__.py, line: 140
-msgid "Special Thanks"
-msgstr "Ειδικές Ευχαριστίες"
-# 
-# File: big-hardware-info/src/app/__init__.py, line: 145
-msgid "translator-credits"
-msgstr "πιστώσεις-μεταφραστή"
-# 
-# File: big-hardware-info/src/big_hardware_info/__init__.py, line: 102
-#, python-brace-format
-msgid ""
-"<p>Big Hardware Info {version} - Complete Rewrite:</p><ul><li>Comprehensive hardware "
-"detection</li><li>Export to HTML with modern design</li><li>Online sharing via "
-"filebin.net</li><li>Syntax highlighting for system files</li><li>USB/PCIe device "
-"distinction</li></ul>"
-msgstr ""
-"<p>Μεγάλες Πληροφορίες Υλικού {version} - Πλήρης Επαναγραφή:</p><ul><li>Συνολική ανίχνευση "
-"υλικού</li><li>Εξαγωγή σε HTML με σύγχρονο σχεδιασμό</li><li>Διαδικτυακή κοινοποίηση μέσω του "
-"filebin.net</li><li>Επισήμανση σύνταξης για αρχεία συστήματος</li><li>Διάκριση συσκευών "
-"USB/PCIe</li></ul>"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 54
-msgid "Hardware Report"
-msgstr "Αναφορά Υλικού"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 57
-msgid "Search sections..."
-msgstr "Αναζήτηση τμημάτων..."
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 58
-msgid "Generated:"
-msgstr "Δημιουργήθηκε:"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 59
-msgid "Visit BigLinux website"
-msgstr "Επισκεφθείτε την ιστοσελίδα του BigLinux"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 1439
-#, python-format
-msgid ""
-"%(n)d ready prompts for common Linux desktop issues. Open the list, copy one, paste into your "
-"chatbot. Replies in %(lang)s; MAC, IP, UUID, serial and hostname are removed before sharing."
-msgstr ""
-"%(n)d έτοιμες προτροπές για κοινά ζητήματα επιφάνειας εργασίας Linux. Ανοίξτε τη λίστα, αντιγράψτε "
-"μία, επικολλήστε την στο chatbot σας. Απαντήσεις σε %(lang)s; MAC, IP, UUID, σειριακός αριθμός και "
-"όνομα υπολογιστή έχουν αφαιρεθεί πριν από την κοινοποίηση."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 1449
-msgid "Copied"
-msgstr "Αντιγράφηκε"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 1105
-msgid "No graphics devices found"
-msgstr "Δεν βρέθηκαν συσκευές γραφικών"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 1459
-msgid "No storage drives found"
-msgstr "Δεν βρέθηκαν δίσκοι αποθήκευσης"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 1615
-msgid "Disk Partitions"
-msgstr "Διαμερίσματα Δίσκου"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 1840
-msgid "No network interfaces found"
-msgstr "Δεν βρέθηκαν διεπαφές δικτύου"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2054
-msgid "No Bluetooth devices found"
-msgstr "Δεν βρέθηκαν συσκευές Bluetooth"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2215
-msgid "No PCI devices found"
-msgstr "Δεν βρέθηκαν συσκευές PCI"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2334
-msgid "No webcams found"
-msgstr "Δεν βρέθηκαν κάμερες."
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2479
-# File: big-hardware-info/src/app/ui/sections.py, line: 359
-msgid "No sensors detected"
-msgstr "Δεν ανιχνεύθηκαν αισθητήρες"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2599
-msgid "Package Repositories"
-msgstr "Πακέτα Αποθετήρια"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2607
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2609
-msgid "No SDIO devices detected"
-msgstr "Δεν ανιχνεύθηκαν συσκευές SDIO."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2635
-msgid "SDIO"
-msgstr "SDIO"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2665
-msgid "Mhwd driver"
-msgstr "Οδηγός Mhwd"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2667
-msgid "Mhwd kernel"
-msgstr "Mhwd πυρήνας"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2672
-msgid "Cmdline"
-msgstr "Γραμμή εντολών"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2687
-msgid "ACPI Interrupts"
-msgstr "Διακοπές ACPI"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2693
-msgid "dmesg (errors)"
-msgstr "dmesg (σφάλματα)"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2697
-msgid "journalctl (errors)"
-msgstr "journalctl (σφάλματα)"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2675
-msgid "No additional information available"
-msgstr "Δεν είναι διαθέσιμες επιπλέον πληροφορίες."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 54
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 116
-msgid ""
-"The filebin.net service is temporarily under maintenance. Please try again in a few minutes or use "
-"the HTML export option."
-msgstr ""
-"Η υπηρεσία filebin.net είναι προσωρινά εκτός λειτουργίας. Παρακαλώ δοκιμάστε ξανά σε λίγα λεπτά ή "
-"χρησιμοποιήστε την επιλογή εξαγωγής HTML."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 61
-msgid ""
-"The filebin.net server is temporarily unavailable. Please try again later or use the HTML export "
-"option."
-msgstr ""
-"Ο διακομιστής filebin.net είναι προσωρινά μη διαθέσιμος. Παρακαλώ δοκιμάστε ξανά αργότερα ή "
-"χρησιμοποιήστε την επιλογή εξαγωγής HTML."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 68
-msgid "Failed to upload the file. Please check your internet connection."
-msgstr "Αποτυχία φόρτωσης του αρχείου. Ελέγξτε τη σύνδεση στο διαδίκτυο."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 106
-msgid "The server did not return a valid URL. Please try again."
-msgstr "Ο διακομιστής δεν επέστρεψε έγκυρη διεύθυνση URL. Παρακαλώ δοκιμάστε ξανά."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 121
-msgid ""
-"The filebin.net server returned an unexpected response. Please try again later or use the HTML "
-"export option."
-msgstr ""
-"Ο διακομιστής filebin.net επέστρεψε μια απροσδόκητη απάντηση. Παρακαλώ δοκιμάστε ξανά αργότερα ή "
-"χρησιμοποιήστε την επιλογή εξαγωγής HTML."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 137
-msgid "Invalid response from server. Please try again."
-msgstr "Μη έγκυρη απάντηση από τον διακομιστή. Παρακαλώ δοκιμάστε ξανά."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 143
-msgid "Upload timed out. Please check your internet connection and try again."
-msgstr "Η μεταφόρτωση απέτυχε λόγω χρόνου. Παρακαλώ ελέγξτε τη σύνδεση στο διαδίκτυο και δοκιμάστε ξανά."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 148
-msgid "The curl command was not found. Please install curl."
-msgstr "Η εντολή curl δεν βρέθηκε. Παρακαλώ εγκαταστήστε το curl."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 154
-msgid "Upload error: {}"
-msgstr "Σφάλμα μεταφόρτωσης: {}"

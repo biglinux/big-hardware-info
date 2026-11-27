@@ -2,2162 +2,1654 @@
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the big-hardware-info package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-# 
 msgid ""
 msgstr ""
 "Project-Id-Version: big-hardware-info\n"
 "Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-27 19:27-0300\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
+"Language: sk\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=utf-8\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 1 : (n>=2 && n<=4) ? 2 : 0;\n"
 "X-Generator: attranslate\n"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/cards.py, line: 79
-msgid "N/A"
-msgstr "N/A"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 1022
-msgid "Copy content to clipboard"
-msgstr "Kopírovať obsah do schránky"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1097
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1135
-msgid "more lines hidden"
-msgstr "viac riadkov skrytých"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1106
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1133
-msgid "Show all"
-msgstr "Stej všetko"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1106
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1133
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1106
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1133
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1106
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1133
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1106
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1133
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/pkgbuild/pkg/big-hardware-info/usr/lib/python3.13/site-packages/big_hardware_info/ui/main_window.py, line: 1110
-# File: big-hardware-info/pkgbuild/pkg/big-hardware-info/usr/lib/python3.13/site-packages/big_hardware_info/ui/main_window.py, line: 1137
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1106
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1133
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/pkgbuild/pkg/big-hardware-info/usr/lib/python3.13/site-packages/big_hardware_info/ui/main_window.py, line: 1110
-# File: big-hardware-info/pkgbuild/pkg/big-hardware-info/usr/lib/python3.13/site-packages/big_hardware_info/ui/main_window.py, line: 1137
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1106
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1133
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1110
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1137
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1110
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1137
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1133
-msgid "Show less"
-msgstr "Zobraziť menej"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1130
-msgid "Showing all"
-msgstr "Zobraziť všetko"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1130
-msgid "lines"
-msgstr "riadky"
-# 
-# File: big-hardware-info/src/app/ui/builders.py, line: 154
+
+msgid "Skip to content"
+msgstr "Preskočiť na obsah"
+
+msgid "Hardware Report"
+msgstr "Správa o hardvéri"
+
+msgid "Search sections..."
+msgstr "Hľadať sekcie..."
+
+msgid "Generated:"
+msgstr "Vygenerované:"
+
+msgid "Visit BigLinux website"
+msgstr "Navštívte webovú stránku BigLinux"
+
+msgid "Main Navigation"
+msgstr "Hlavná navigácia"
+
+msgid "Usage Overview"
+msgstr "Prehľad využitia"
+
+msgid "Memory RAM:"
+msgstr "Pamäť RAM:"
+
+msgid "Used:"
+msgstr "Použité:"
+
+msgid "Root Partition:"
+msgstr "Koreňový oddiel:"
+
+msgid "Size:"
+msgstr "Veľkosť:"
+
+msgid "Free:"
+msgstr "Voľné:"
+
+msgid "System Info"
+msgstr "Informácie o systéme"
+
+msgid "Cache"
+msgstr "Vyrovnávacia pamäť"
+
+msgid "Technical Details"
+msgstr "Technické podrobnosti"
+
+msgid "Thread"
+msgstr "Vlákno"
+
+msgid "Thread Speeds"
+msgstr "Rýchlosti vlákien"
+
+msgid "CPU Flags"
+msgstr "Príznaky CPU"
+
+msgid "CPU Vulnerabilities"
+msgstr "Zraniteľnosti CPU"
+
+msgid "Advanced Information"
+msgstr "Pokročilé informácie"
+
+msgid "No graphics devices found"
+msgstr "Neboli nájdené žiadne grafické zariadenia"
+
+msgid "Shared"
+msgstr "Zdieľaná"
+
+msgid "Monitors"
+msgstr "Monitory"
+
+msgid "Display Server"
+msgstr "Zobrazovací server"
+
+msgid "OpenGL"
+msgstr "OpenGL"
+
+msgid "Device"
+msgstr "Zariadenie"
+
+msgid "Vulkan"
+msgstr "Vulkan"
+
+msgid "EGL"
+msgstr "EGL"
+
+msgid "Memory Usage"
+msgstr "Využitie pamäte"
+
+msgid "Total:"
+msgstr "Celkom:"
+
+msgid "General Information"
+msgstr "Všeobecné informácie"
+
+msgid "Memory Modules"
+msgstr "Pamäťové moduly"
+
+msgid "No storage drives found"
+msgstr "Neboli nájdené žiadne úložné disky"
+
+msgid "Total Storage:"
+msgstr "Celková kapacita úložiska:"
+
+msgid "Storage Devices"
+msgstr "Úložné zariadenia"
+
+msgid "Disk Partitions"
+msgstr "Diskové oddiely"
+
+msgid "Mounted on:"
+msgstr "Pripojené do:"
+
+msgid "No audio devices found"
+msgstr "Neboli nájdené žiadne zvukové zariadenia"
+
+msgid "No network interfaces found"
+msgstr "Neboli nájdené žiadne sieťové rozhrania"
+
+msgid "Virtual Networks"
+msgstr "Virtuálne siete"
+
+msgid "No battery detected (Desktop system)"
+msgstr "Žiadna batéria nebola zistená (desktopový systém)"
+
+msgid "No Bluetooth devices found"
+msgstr "Neboli nájdené žiadne zariadenia Bluetooth"
+
+msgid "Connected Devices"
+msgstr "Pripojené zariadenia"
+
+msgid "USB Hubs & Controllers"
+msgstr "USB rozbočovače a radiče"
+
+msgid "No USB devices found"
+msgstr "Neboli nájdené žiadne zariadenia USB"
+
+msgid "USB Hubs"
+msgstr "USB rozbočovače"
+
+msgid "No PCI devices found"
+msgstr "Neboli nájdené žiadne zariadenia PCI"
+
+#, python-brace-format
+msgid "System Controllers & Bridges ({count} device)"
+msgid_plural "System Controllers & Bridges ({count} devices)"
+msgstr[0] "Systémové radiče a mosty ({count} zariadení)"
+msgstr[1] "Systémové radiče a mosty ({count} zariadenie)"
+msgstr[2] "Systémové radiče a mosty ({count} zariadenia)"
+
+msgid "No webcams found"
+msgstr "Neboli nájdené žiadne webkamery"
+
+msgid "No printers configured"
+msgstr "Nie sú nakonfigurované žiadne tlačiarne"
+
+msgid "Printing"
+msgstr "Tlačí"
+
+msgid "Disabled"
+msgstr "Zakázaná"
+
+msgid "Idle"
+msgstr "Nečinná"
+
+msgid "Default"
+msgstr "Predvolená"
+
+msgid "Printer Details"
+msgstr "Podrobnosti o tlačiarni"
+
+msgid "No sensors detected"
+msgstr "Neboli zistené žiadne senzory"
+
+msgid "System Temperatures"
+msgstr "Teploty systému"
+
+msgid "Fan Speeds"
+msgstr "Rýchlosti ventilátorov"
+
+msgid "Detailed Sensor Data (sensors)"
+msgstr "Podrobné údaje senzorov (sensors)"
+
+msgid "No SDIO devices detected"
+msgstr "Neboli zistené žiadne zariadenia SDIO"
+
+msgid "SDIO"
+msgstr "SDIO"
+
+msgid "Mhwd driver"
+msgstr "Ovládač Mhwd"
+
+msgid "Mhwd kernel"
+msgstr "Jadro Mhwd"
+
+msgid "Cmdline"
+msgstr "Príkazový riadok jadra"
+
+msgid "ACPI Interrupts"
+msgstr "ACPI prerušenia"
+
+msgid "dmesg (errors)"
+msgstr "dmesg (chyby)"
+
+msgid "journalctl (errors)"
+msgstr "journalctl (chyby)"
+
+msgid "No additional information available"
+msgstr "Nie sú k dispozícii žiadne ďalšie informácie"
+
+msgid "Upload timed out. Please check your internet connection and try again."
+msgstr ""
+"Čas nahrávania vypršal. Skontrolujte svoje internetové pripojenie a skúste "
+"to znova."
+
+msgid "The curl command was not found. Please install curl."
+msgstr "Príkaz curl nebol nájdený. Prosím, nainštalujte curl."
+
+msgid "Failed to upload the file. Please check your internet connection."
+msgstr "Nahrávanie súboru zlyhalo. Skontrolujte svoje internetové pripojenie."
+
+msgid "The server did not return a valid URL. Please try again."
+msgstr "Server nevrátil platnú URL adresu. Skúste to prosím znova."
+
+msgid ""
+"The filebin.net service is temporarily under maintenance. Please try again "
+"in a few minutes or use the HTML export option."
+msgstr ""
+"Služba filebin.net je dočasne mimo prevádzky. Skúste to znova o niekoľko "
+"minút alebo použite možnosť exportu do HTML."
+
+msgid ""
+"The filebin.net server is temporarily unavailable. Please try again later or "
+"use the HTML export option."
+msgstr ""
+"Server filebin.net je dočasne nedostupný. Skúste to znova neskôr alebo "
+"použite možnosť exportu do HTML."
+
+msgid ""
+"The filebin.net server returned an unexpected response. Please try again "
+"later or use the HTML export option."
+msgstr ""
+"Server filebin.net vrátil neočakávanú odpoveď. Skúste to znova neskôr alebo "
+"použite možnosť exportu do HTML."
+
+msgid ""
+"Upload the hardware report, without serial numbers, MAC or IP addresses, to "
+"filebin.net and print its link"
+msgstr ""
+"Nahrať správu o hardvéri bez sériových čísel a adries MAC či IP na "
+"filebin.net a vypísať jej odkaz"
+
+msgid ""
+"Save the hardware report, without serial numbers, MAC or IP addresses, to "
+"FILE"
+msgstr ""
+"Uložiť správu o hardvéri bez sériových čísel a adries MAC či IP do súboru "
+"SÚBOR"
+
+msgid "FILE"
+msgstr "SÚBOR"
+
+msgid ""
+"View detailed hardware information and share diagnostic reports.\n"
+"\n"
+"Collect comprehensive system data including CPU, GPU, memory, storage, "
+"network, and more. Export reports to HTML or share online."
+msgstr ""
+"Zobrazte podrobné informácie o hardvéri a zdieľajte diagnostické správy.\n"
+"\n"
+"Zbierajte komplexné systémové údaje vrátane CPU, GPU, pamäte, úložiska, "
+"siete a ďalších. Exportujte správy do formátu HTML alebo zdieľajte online."
+
+msgid "Special Thanks"
+msgstr "Špeciálne poďakovanie"
+
+#, python-brace-format
+msgid ""
+"<p>Big Hardware Info {version} - Complete Rewrite:</p><ul><li>Comprehensive "
+"hardware detection</li><li>Export to HTML with modern design</li><li>Online "
+"sharing via filebin.net</li><li>Syntax highlighting for system files</"
+"li><li>USB/PCIe device distinction</li></ul>"
+msgstr ""
+"<p>Big Hardware Info {version} – kompletné prepracovanie:</"
+"p><ul><li>Komplexná detekcia hardvéru</li><li>Export do HTML s moderným "
+"dizajnom</li><li>Online zdieľanie cez filebin.net</li><li>Zvýrazňovanie "
+"syntaxe systémových súborov</li><li>Rozlíšenie zariadení USB a PCIe</li></ul>"
+
+msgid "Summary"
+msgstr "Súhrn"
+
+msgid "Overview of main hardware"
+msgstr "Prehľad hlavných hardvérových komponentov"
+
+msgid "AI Help"
+msgstr "Pomoc AI"
+
+msgid "Pre-built prompts to ask an AI chatbot for help"
+msgstr "Pripravené výzvy, ktorými požiadate AI chatbota o pomoc"
+
+msgid "Processor"
+msgstr "Procesor"
+
+msgid "CPU information"
+msgstr "Informácie o CPU"
+
+msgid "Graphics"
+msgstr "Grafika"
+
+msgid "Video card information"
+msgstr "Informácie o grafickej karte"
+
+msgid "Webcams"
+msgstr "Webkamery"
+
+msgid "Camera devices"
+msgstr "Kamerové zariadenia"
+
+msgid "Motherboard"
+msgstr "Základná doska"
+
+msgid "Motherboard and BIOS information"
+msgstr "Informácie o základnej doske a BIOSe"
+
+msgid "Memory"
+msgstr "Pamäť"
+
+msgid "RAM information"
+msgstr "Informácie o pamäti RAM"
+
+msgid "Audio"
+msgstr "Zvuk"
+
+msgid "Sound devices"
+msgstr "Zvukové zariadenia"
+
+msgid "Network"
+msgstr "Sieť"
+
+msgid "Network devices and connections"
+msgstr "Sieťové zariadenia a pripojenia"
+
+msgid "Storage"
+msgstr "Úložisko"
+
+msgid "Storage devices"
+msgstr "Úložné zariadenia"
+
+msgid "Battery"
+msgstr "Batéria"
+
+msgid "Battery status"
+msgstr "Stav batérie"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Bluetooth devices"
+msgstr "Zariadenia Bluetooth"
+
+msgid "USB Components"
+msgstr "Komponenty USB"
+
+msgid "USB devices"
+msgstr "Zariadenia USB"
+
+msgid "PCI Devices"
+msgstr "PCI zariadenia"
+
+msgid "PCI devices"
+msgstr "Zariadenia PCI"
+
+msgid "System"
+msgstr "Systém"
+
+msgid "System information"
+msgstr "Informácie o systéme"
+
+msgid "Printers"
+msgstr "Tlačiarne"
+
+msgid "Printer devices"
+msgstr "Tlačové zariadenia"
+
+msgid "Sensors"
+msgstr "Senzory"
+
+msgid "Temperature and fan sensors"
+msgstr "Senzory teploty a ventilátorov"
+
+msgid "More Info"
+msgstr "Ďalšie informácie"
+
+msgid "Raw system data and logs"
+msgstr "Nespracované systémové údaje a záznamy"
+
+msgid "Collecting Administrator Data"
+msgstr "Zber údajov s oprávneniami správcu"
+
+msgid "Reading the hardware details only the administrator can see..."
+msgstr "Načítavajú sa podrobnosti o hardvéri, ktoré môže vidieť iba správca..."
+
+msgid "Hide"
+msgstr "Skryť"
+
+msgid "Admin data collected successfully"
+msgstr "Údaje s oprávneniami správcu boli úspešne zozbierané"
+
+msgid "Failed to collect admin data"
+msgstr "Nepodarilo sa zozbierať údaje s oprávneniami správcu"
+
+msgid "Admin Access Unavailable"
+msgstr "Prístup správcu nie je k dispozícii"
+
+msgid "The pkexec command is not available on this system."
+msgstr "Príkaz pkexec nie je na tomto systéme k dispozícii."
+
+msgid "OK"
+msgstr "OK"
+
 msgid "Copy to clipboard"
 msgstr "Kopírovať do schránky"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 34
+
+msgid "N/A"
+msgstr "N/A"
+
 msgid "Share Report Online"
 msgstr "Zdieľať správu online"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 36
+
 msgid ""
-"Your hardware report will be uploaded to filebin.net, a public file hosting service.\n"
+"Your hardware report will be uploaded to filebin.net, a public file hosting "
+"service.\n"
 "\n"
 "The generated link will be publicly accessible for 7 days."
 msgstr ""
-"Váš hardvérový report bude nahraný na filebin.net, verejnej službe na hosting súborov.\n"
+"Vaša správa o hardvéri bude nahraná na filebin.net, verejnú službu na "
+"hosťovanie súborov.\n"
 "\n"
-"Vygenerovaný odkaz bude verejne prístupný po dobu 7 dní."
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 41
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 119
+"Vygenerovaný odkaz bude verejne prístupný 7 dní."
+
 msgid "Export Hardware Report"
 msgstr "Exportovať správu o hardvéri"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 42
+
 msgid "Your hardware report will be saved as an HTML file."
-msgstr "Váš hardvérový report bude uložený ako súbor HTML."
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 60
+msgstr "Vaša správa o hardvéri bude uložená ako súbor HTML."
+
 msgid ""
-"Sensitive data (serial numbers, MAC addresses) can be included. For privacy, it's recommended to "
-"exclude them when sharing."
+"Sensitive data (serial numbers, MAC addresses) can be included. For privacy, "
+"it's recommended to exclude them when sharing."
 msgstr ""
-"Citlivé údaje (sériové čísla, MAC adresy) môžu byť zahrnuté. Pre ochranu súkromia sa odporúča "
-"vylúčiť ich pri zdieľaní."
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 74
+"Citlivé údaje (sériové čísla, MAC adresy) môžu byť zahrnuté. Pre ochranu "
+"súkromia sa odporúča vylúčiť ich pri zdieľaní."
+
 msgid "Include sensitive information"
-msgstr "Zahŕňa citlivé informácie"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 88
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 93
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 172
+msgstr "Zahrnúť citlivé informácie"
+
 msgid "Cancel"
 msgstr "Zrušiť"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 89
+
 msgid "Share"
 msgstr "Zdieľať"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 94
+
 msgid "Export"
 msgstr "Exportovať"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 128
+
 msgid "HTML files"
 msgstr "HTML súbory"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 159
+
 msgid "Uploading Report"
 msgstr "Nahrávanie správy"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 160
+
 msgid "Generating and uploading your hardware report..."
 msgstr "Generovanie a nahrávanie vašej správy o hardvéri..."
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 267
-msgid "Report Uploaded Successfully"
-msgstr "Správa bola úspešne nahraná."
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 268
-msgid "Your report has been uploaded. The link is available for 7 days."
-msgstr "Váš report bol nahraný. Odkaz je k dispozícii na 7 dní."
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 288
-msgid "Copy URL to clipboard"
-msgstr "Kopírovať URL do schránky"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 305
-msgid "Tip: Click the copy button or select the URL to copy it."
-msgstr "Tip: Kliknite na tlačidlo kopírovať alebo vyberte URL na jeho skopírovanie."
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 313
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 335
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 410
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 418
+
+msgid "Could not collect the data that needs administrator access."
+msgstr "Nepodarilo sa zozbierať údaje, ktoré vyžadujú prístup správcu."
+
+msgid "Nothing Was Shared"
+msgstr "Nič sa nezdieľalo"
+
 msgid "Close"
 msgstr "Zavrieť"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 314
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 419
+
+msgid "Report Uploaded Successfully"
+msgstr "Správa bola úspešne nahraná"
+
+msgid "Your report has been uploaded. The link is available for 7 days."
+msgstr "Vaša správa bola nahraná. Odkaz je k dispozícii 7 dní."
+
+msgid "Copy URL to clipboard"
+msgstr "Kopírovať URL do schránky"
+
+msgid "Tip: Click the copy button or select the URL to copy it."
+msgstr "Tip: URL skopírujete tlačidlom kopírovania alebo jej označením."
+
 msgid "Open in Browser"
 msgstr "Otvoriť v prehliadači"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 333
+
 msgid "Upload Failed"
 msgstr "Nahrávanie zlyhalo"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/dialogs.py, line: 334
+
 msgid ""
 "Could not upload the report:\n"
 "\n"
-msgstr "Nemožno nahrať správu:\n\n"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 408
+msgstr ""
+"Nemožno nahrať správu:\n"
+"\n"
+
+msgid "Exporting Report"
+msgstr "Exportuje sa správa"
+
+msgid "Collecting the hardware data and writing the report..."
+msgstr "Zbierajú sa údaje o hardvéri a zapisuje sa správa..."
+
 msgid "Export Failed"
 msgstr "Export zlyhal"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/dialogs.py, line: 409
+
 msgid ""
 "Could not export the report:\n"
 "\n"
-msgstr "Nemožno exportovať správu:\n\n"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 415
+msgstr ""
+"Nemožno exportovať správu:\n"
+"\n"
+
 msgid "Report Exported"
 msgstr "Správa exportovaná"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/dialogs.py, line: 417
+
 msgid ""
 "Report saved successfully to:\n"
 "\n"
-msgstr "Správa bola úspešne uložená do:\n\n"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 432
+msgstr ""
+"Správa bola úspešne uložená do:\n"
+"\n"
+
 msgid "Failed to open browser"
-msgstr "Nepodarilo sa otvoriť prehliadač."
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 1972
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 26
-msgid "No battery detected (Desktop system)"
-msgstr "Žiadna batéria nebola zistená (desktopový systém)"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 84
-# File: big-hardware-info/src/app/ui/renderers/sensors.py, line: 47
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 48
-# File: big-hardware-info/src/app/ui/main_window.py, line: 757
-# File: big-hardware-info/src/app/ui/main_window.py, line: 778
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 67
-msgid "Full Output"
-msgstr "Plný výstup"
-# 
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 61
-msgid "Battery"
-msgstr "Batéria"
-# 
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 111
-msgid "Condition"
-msgstr "Podmienka"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 38
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 112
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 132
-# File: big-hardware-info/src/app/ui/search.py, line: 193
-msgid "Type"
-msgstr "Typovať"
-# 
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 113
-msgid "Cycles"
-msgstr "Cyklusy"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 260
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 117
-msgid "Voltage"
-msgstr "Napätie"
-# 
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 118
-msgid "Min Voltage"
-msgstr "Minimálne napätie"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 119
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 139
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 163
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 241
-msgid "Serial"
-msgstr "Sériové číslo"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 47
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 1450
+msgstr "Nepodarilo sa otvoriť prehliadač"
+
+msgid "About"
+msgstr "O aplikácii"
+
+msgid "Categories"
+msgstr "Kategórie"
+
+msgid "Refresh hardware information (Ctrl+R)"
+msgstr "Obnoviť informácie o hardvéri (Ctrl+R)"
+
+msgid "Collect restricted data (requires admin)"
+msgstr "Zozbierať údaje s obmedzeným prístupom (vyžaduje oprávnenia správcu)"
+
+msgid "Search..."
+msgstr "Hľadať..."
+
+msgid "Export Report"
+msgstr "Exportovať správu"
+
+msgid "Share Online"
+msgstr "Zdieľať online"
+
+msgid "Main Menu"
+msgstr "Hlavná ponuka"
+
+msgid "Collecting hardware information..."
+msgstr "Zbieranie informácií o hardvéri..."
+
+msgid "Opening in browser..."
+msgstr "Otvára sa v prehliadači..."
+
+msgid "Copied:"
+msgstr "Skopírované:"
+
+msgid "Copied to clipboard"
+msgstr "Skopírované do schránky"
+
+msgid "Requires Administrator"
+msgstr "Vyžaduje oprávnenia správcu"
+
+#, python-brace-format
+msgid "Click to run as administrator and show {field}"
+msgstr "Kliknutím spustíte s oprávneniami správcu a zobrazíte: {field}"
+
+msgid "Administrator Access Required"
+msgstr "Vyžaduje sa prístup správcu"
+
+msgid ""
+"Some hardware information requires administrator privileges to access. Do "
+"you want to reload with elevated access?"
+msgstr ""
+"Niektoré informácie o hardvéri sú prístupné iba s oprávneniami správcu. "
+"Chcete ich znova načítať so zvýšenými oprávneniami?"
+
+msgid "Reload as Admin"
+msgstr "Znova načítať ako správca"
+
+msgid "Copy category data to clipboard"
+msgstr "Kopírovať údaje kategórie do schránky"
+
+msgid "No data to copy"
+msgstr "Žiadne údaje na kopírovanie"
+
+msgid "Data copied to clipboard"
+msgstr "Údaje skopírované do schránky"
+
 #, python-format
 msgid "Show prompt list (%d available)"
-msgstr "Zobraziť zoznam výziev (%d dostupných)"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 77
+msgstr "Zobraziť zoznam výziev (dostupné: %d)"
+
 msgid "AI Help — Ready Prompts"
-msgstr "AI Pomoc — Pripravené výzvy"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 82
+msgstr "Pomoc AI — pripravené výzvy"
+
 #, python-format
 msgid ""
-"%(n)d ready prompts for common Linux desktop issues (Wi-Fi, suspend, GPU, audio, updates…). Click a "
-"row to review and copy. Replies in %(lang)s; sensitive data (MAC, IP, serial) is removed before "
-"sharing."
+"%(n)d ready prompts for common Linux desktop issues (Wi-Fi, suspend, GPU, "
+"audio, updates…). Click a row to review and copy. Replies in %(lang)s; "
+"sensitive data (MAC, IP, serial) is removed before sharing."
 msgstr ""
-"%(n)d pripravených výziev pre bežné problémy s Linux desktopom (Wi-Fi, pozastavenie, GPU, zvuk, "
-"aktualizácie…). Kliknite na riadok, aby ste si ho prečítali a skopírovali. Odpovede sú v %(lang)s; "
-"citlivé údaje (MAC, IP, sériové číslo) sú pred zdieľaním odstránené."
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 104
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 1447
+"Pripravené výzvy na bežné problémy Linuxu na počítači (Wi-Fi, uspanie, GPU, "
+"zvuk, aktualizácie…): %(n)d. Kliknutím na riadok si výzvu prezriete a "
+"skopírujete. Odpovede v jazyku %(lang)s; citlivé údaje (MAC, IP, sériové "
+"číslo) sa pred zdieľaním odstránia."
+
 msgid "Filter prompts (e.g. wifi, suspend, nvidia, pacman)…"
-msgstr "Filtrovať výzvy (napr. wifi, pozastaviť, nvidia, pacman)…"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 150
+msgstr "Filtrovať výzvy (napr. wifi, uspanie, nvidia, pacman)…"
+
 msgid "Copy prompt to clipboard"
 msgstr "Kopírovať výzvu do schránky"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 160
+
 msgid "Open editor / preview"
-msgstr "Otvor editor / náhľad"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 229
+msgstr "Otvoriť editor / náhľad"
+
 #, python-format
 msgid "Edit the <fill in> placeholders, then press Copy. Reply in %(lang)s."
-msgstr "Upravte zástupné symboly <fill in>, potom stlačte Kopírovať. Odpovedzte v %(lang)s."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 260
+msgstr ""
+"Upravte zástupné značky <fill in> a potom stlačte Kopírovať. Odpoveď v "
+"jazyku %(lang)s."
+
 msgid "Reset"
-msgstr "Obnoviť"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 261
+msgstr "Resetovať"
+
 msgid "Restore the original template"
 msgstr "Obnoviť pôvodnú šablónu"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/network.py, line: 227
+
 msgid "Copy"
 msgstr "Kopírovať"
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 20
-msgid "No motherboard information available"
-msgstr "Žiadne informácie o základnej doske nie sú k dispozícii."
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 29
-# File: big-hardware-info/src/app/ui/search.py, line: 73
-# File: big-hardware-info/src/app/ui/search.py, line: 221
-# File: big-hardware-info/src/app/ui/search.py, line: 222
-msgid "Motherboard"
-msgstr "Základná doska"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 37
-# File: big-hardware-info/src/app/ui/search.py, line: 195
-msgid "Manufacturer"
-msgstr "Výrobca"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 39
-# File: big-hardware-info/src/app/ui/search.py, line: 92
-# File: big-hardware-info/src/app/ui/search.py, line: 213
-msgid "System"
-msgstr "Systém"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 40
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 162
-msgid "Firmware"
-msgstr "Firmvér"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 44
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 295
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 311
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 324
-msgid "Version"
-msgstr "Verzia"
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 45
-msgid "BIOS Vendor"
-msgstr "Dodávateľ BIOSu"
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 46
-msgid "BIOS Version"
-msgstr "Verzia BIOSu"
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 47
-msgid "BIOS Date"
-msgstr "Dátum BIOSu"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/printers.py, line: 55
-msgid "Printer Details"
-msgstr "Podrobnosti o tlačiarni"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2395
-msgid "No printers configured"
-msgstr "Žiadne tlačiarne nie sú nakonfigurované."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/printers.py, line: 75
-msgid "Configure printers in System Settings"
-msgstr "Nastavte tlačiarne v systémových nastaveniach"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/printers.py, line: 93
-msgid "Unknown"
-msgstr "Neznáme"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/printers.py, line: 95
-msgid "Idle"
-msgstr "Nečinný"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/printers.py, line: 97
-msgid "Printing"
-msgstr "Tlačenie"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/printers.py, line: 99
-msgid "Disabled"
-msgstr "Zakázané"
-# 
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 44
-msgid "No PCI devices detected"
-msgstr "Neboli zistené žiadne zariadenia PCI."
-# 
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 64
-msgid "Hardware Devices"
-msgstr "Hardvérové zariadenia"
-# 
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 86
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 174
-msgid "Unknown Device"
-msgstr "Neznáme zariadenie"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 336
-# File: big-hardware-info/src/app/ui/sections.py, line: 542
-# File: big-hardware-info/src/app/ui/renderers/bluetooth.py, line: 58
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 110
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 230
-# File: big-hardware-info/src/app/ui/renderers/webcams.py, line: 80
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 106
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 180
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 267
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 119
-# File: big-hardware-info/src/app/ui/views/network.py, line: 153
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 135
-msgid "info"
-msgstr "informácie"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 337
-# File: big-hardware-info/src/app/ui/sections.py, line: 543
-# File: big-hardware-info/src/app/ui/renderers/bluetooth.py, line: 59
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 111
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 231
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 107
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 181
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 268
-msgid "View device info on Linux Hardware Database"
-msgstr "Zobraziť informácie o zariadení v databáze hardvéru Linuxu"
-# 
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 130
-msgid "Category"
-msgstr "Kategória"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 329
-# File: big-hardware-info/src/app/ui/renderers/bluetooth.py, line: 51
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 131
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 130
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 149
-# File: big-hardware-info/src/app/ui/views/network.py, line: 117
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 109
-msgid "Bus ID"
-msgstr "ID autobusu"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 325
-# File: big-hardware-info/src/app/ui/sections.py, line: 528
-# File: big-hardware-info/src/app/ui/renderers/bluetooth.py, line: 47
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 132
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 129
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 150
-# File: big-hardware-info/src/app/ui/views/network.py, line: 118
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 110
+
+msgid "Charging"
+msgstr "Nabíja sa"
+
+msgid "Discharging"
+msgstr "Vybíja sa"
+
+msgid "Full"
+msgstr "Nabitá"
+
+msgid "Not charging"
+msgstr "Nenabíja sa"
+
+msgid "Condition"
+msgstr "Kondícia"
+
+msgid "Type"
+msgstr "Typ"
+
+msgid "Cycles"
+msgstr "Cykly"
+
+msgid "Voltage"
+msgstr "Napätie"
+
+msgid "Min Voltage"
+msgstr "Minimálne napätie"
+
+msgid "Serial"
+msgstr "Sériové číslo"
+
+msgid "No Bluetooth devices detected"
+msgstr "Neboli zistené žiadne zariadenia Bluetooth"
+
+msgid "Unknown Bluetooth Device"
+msgstr "Neznáme zariadenie Bluetooth"
+
+msgid "Vendor"
+msgstr "Dodávateľ"
+
 msgid "Chip ID"
 msgstr "ID čipu"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 330
-# File: big-hardware-info/src/app/ui/sections.py, line: 529
-# File: big-hardware-info/src/app/ui/renderers/bluetooth.py, line: 52
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 136
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 136
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 142
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 242
-# File: big-hardware-info/src/app/ui/views/network.py, line: 111
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 104
+
+msgid "Bus ID"
+msgstr "ID zbernice"
+
 msgid "Driver"
 msgstr "Ovládač"
-# 
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 137
+
+msgid "info"
+msgstr "informácie"
+
+msgid "View device info on Linux Hardware Database"
+msgstr "Zobraziť informácie o zariadení v databáze hardvéru Linuxu"
+
+msgid "No motherboard information available"
+msgstr "Nie sú k dispozícii žiadne informácie o základnej doske"
+
+msgid "Manufacturer"
+msgstr "Výrobca"
+
+msgid "Firmware"
+msgstr "Firmvér"
+
+msgid "Version"
+msgstr "Verzia"
+
+msgid "BIOS Vendor"
+msgstr "Dodávateľ BIOSu"
+
+msgid "BIOS Version"
+msgstr "Verzia BIOSu"
+
+msgid "BIOS Date"
+msgstr "Dátum BIOSu"
+
+msgid "Board Serial"
+msgstr "Sériové číslo dosky"
+
+msgid "UUID"
+msgstr "UUID"
+
+msgid "No PCI devices detected"
+msgstr "Neboli zistené žiadne zariadenia PCI"
+
+msgid "Hardware Devices"
+msgstr "Hardvérové zariadenia"
+
+msgid "Unknown Device"
+msgstr "Neznáme zariadenie"
+
+msgid "Category"
+msgstr "Kategória"
+
 msgid "Rev"
 msgstr "Rev"
-# 
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 138
+
 msgid "Kernel Module"
-msgstr "Jadrový modul"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/pci.py, line: 154
+msgstr "Modul jadra"
+
+#, python-format
+msgid "Bus: %s"
+msgstr "Zbernica: %s"
+
+#, python-format
+msgid "Class: %s"
+msgstr "Trieda: %s"
+
+msgid "Configure printers in System Settings"
+msgstr "Nastavte tlačiarne v systémových nastaveniach"
+
+msgid "No sensor data available"
+msgstr "Nie sú k dispozícii žiadne údaje senzorov"
+
+msgid ""
+"Save a complete HTML report of your hardware to share with support or keep "
+"for reference."
+msgstr ""
+"Uložte kompletnú správu o hardvéri vo formáte HTML, ktorú môžete zdieľať s "
+"podporou alebo si ju ponechať na neskoršie použitie."
+
+msgid ""
+"Upload your hardware report to get a shareable link for forums or support "
+"tickets."
+msgstr ""
+"Nahrajte správu o hardvéri a získate odkaz na zdieľanie vo fórach alebo v "
+"žiadostiach o podporu."
+
+msgid "Used"
+msgstr "Použité"
+
+msgid "Size"
+msgstr "Veľkosť"
+
+msgid "Free"
+msgstr "Voľné"
+
+msgid "Distro"
+msgstr "Distro"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "Install Date"
+msgstr "Dátum inštalácie"
+
+msgid "Kernel"
+msgstr "Jadro"
+
+msgid "=== Usage Overview ==="
+msgstr "=== Prehľad využitia ==="
+
+msgid "  Used:"
+msgstr "  Použité:"
+
+msgid "  Usage:"
+msgstr "  Využitie:"
+
+msgid "  Size:"
+msgstr "  Veľkosť:"
+
+msgid "  Free:"
+msgstr "  Voľné:"
+
+msgid "=== System Info ==="
+msgstr "=== Informácie o systéme ==="
+
+msgid "Distro:"
+msgstr "Distro:"
+
+msgid "Video:"
+msgstr "Video:"
+
+msgid "Install Date:"
+msgstr "Dátum inštalácie:"
+
+msgid "Kernel:"
+msgstr "Jadro:"
+
+msgid "No system information available"
+msgstr "Nie sú k dispozícii žiadne informácie o systéme"
+
+msgid "Compilers"
+msgstr "Kompilátory"
+
+msgid "Flatpak Packages"
+msgstr "Flatpak balíky"
+
+msgid "Linux"
+msgstr "Linux"
+
+msgid "Hostname"
+msgstr "Názov hostiteľa"
+
+msgid "Desktop"
+msgstr "Pracovné prostredie"
+
+msgid "Shell"
+msgstr "Shell"
+
+msgid "Init System"
+msgstr "Systém init"
+
+msgid "Session Type"
+msgstr "Typ relácie"
+
+msgid "Uptime"
+msgstr "Doba prevádzky"
+
+msgid "Window Manager"
+msgstr "Správca okien"
+
+msgid "Terminal"
+msgstr "Terminál"
+
+msgid "Display Manager"
+msgstr "Správca displeja"
+
+msgid "Compositor"
+msgstr "Kompozitor"
+
+msgid "Processes"
+msgstr "Procesy"
+
+msgid "Packages"
+msgstr "Balíky"
+
+msgid "Locale"
+msgstr "Lokalizácia"
+
+msgid "Top Processes"
+msgstr "Najnáročnejšie procesy"
+
+msgid "CPU Usage"
+msgstr "Využitie CPU"
+
+msgid "Packages & Repositories"
+msgstr "Balíky a repozitáre"
+
+msgid "Active Repositories"
+msgstr "Aktívne repozitáre"
+
+msgid "Class"
+msgstr "Trieda"
+
+msgid "Speed"
+msgstr "Rýchlosť"
+
+msgid "Ports"
+msgstr "Porty"
+
+msgid "Device ID"
+msgstr "ID zariadenia"
+
+msgid "Bus"
+msgstr "Zbernica"
+
+msgid "Hub"
+msgstr "Rozbočovač"
+
 #, python-brace-format
-msgid "System Controllers & Bridges ({count} devices)"
-msgstr "Systémové ovládače a mosty ({count} zariadení)"
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 513
+msgid "{count} port"
+msgid_plural "{count} ports"
+msgstr[0] "{count} portov"
+msgstr[1] "{count} port"
+msgstr[2] "{count} porty"
+
+msgid "Mode"
+msgstr "Režim"
+
+#, python-brace-format
+msgid "System USB Controllers ({count} device)"
+msgid_plural "System USB Controllers ({count} devices)"
+msgstr[0] "Systémové radiče USB ({count} zariadení)"
+msgstr[1] "Systémové radiče USB ({count} zariadenie)"
+msgstr[2] "Systémové radiče USB ({count} zariadenia)"
+
 msgid "No webcams detected"
 msgstr "Neboli zistené žiadne webkamery"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/webcams.py, line: 81
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 122
-# File: big-hardware-info/src/app/ui/views/network.py, line: 156
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 138
+
 msgid ""
 "View device info on Linux Hardware Database\n"
 "See driver compatibility and troubleshooting tips"
 msgstr ""
-"Zobraziť informácie o zariadení v databáze hardvéru Linuxu  \n"
-"Zobraziť kompatibilitu ovládača a tipy na riešenie problémov"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 526
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 231
+"Zobraziť informácie o zariadení v databáze hardvéru Linuxu\n"
+"Pozrite si kompatibilitu ovládača a tipy na riešenie problémov"
+
 msgid "Resolution"
 msgstr "Rozlíšenie"
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 527
+
 msgid "Format"
 msgstr "Formát"
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 533
+
 msgid "Colorspace"
 msgstr "Farebný priestor"
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 534
+
 msgid "Max FPS"
 msgstr "Max FPS"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 536
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 171
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 156
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 313
-msgid "Device"
-msgstr "Zariadenie"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 535
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 143
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 312
+
 msgid "Driver Version"
 msgstr "Verzia ovládača"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 220
-msgid "Export Report"
-msgstr "Exportovať správu"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 36
-msgid "Save a complete HTML report of your hardware to share with support or keep for reference."
-msgstr ""
-"Uložte kompletnú HTML správu o vašom hardvéri, aby ste ju mohli zdieľať s podporou alebo si ju "
-"uchovať na referenciu."
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 221
-msgid "Share Online"
-msgstr "Zdieľať online"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 48
-msgid "Upload your hardware report to get a shareable link for forums or support tickets."
-msgstr "Nahrajte svoju správu o hardvéri, aby ste získali zdieľateľný odkaz pre fóra alebo podporné tikety."
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 89
-# File: big-hardware-info/src/app/ui/sections.py, line: 109
-# File: big-hardware-info/src/app/ui/renderers/summary.py, line: 72
-# File: big-hardware-info/src/app/ui/renderers/summary.py, line: 77
-msgid "Usage Overview"
-msgstr "Prehľad používania"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 97
-msgid "Memory RAM:"
-msgstr "Pamäť RAM:"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 299
-msgid "Used"
-msgstr "Použité"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 128
-msgid "Root Partition:"
-msgstr "Hlavná partícia:"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 153
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 295
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 233
-msgid "Size"
-msgstr "Veľkosť"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 138
-msgid "Free"
-msgstr "Bezplatný"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 183
-# File: big-hardware-info/src/app/ui/sections.py, line: 203
-# File: big-hardware-info/src/app/ui/renderers/summary.py, line: 145
-# File: big-hardware-info/src/app/ui/renderers/summary.py, line: 156
-msgid "System Info"
-msgstr "Informácie o systéme"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 173
-msgid "Distro"
-msgstr "Distro"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 174
-msgid "Video"
-msgstr "Video"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 175
-msgid "Install Date"
-msgstr "Dátum inštalácie"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 114
-# File: big-hardware-info/src/app/ui/search.py, line: 291
-msgid "Kernel"
-msgstr "Jadro"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 206
-msgid "=== Usage Overview ==="
-msgstr "=== Prehľad použitia ==="
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 209
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 222
-msgid "  Used:"
-msgstr "Použité:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 210
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 224
-msgid "  Usage:"
-msgstr "Použitie:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 221
-msgid "  Size:"
-msgstr "Veľkosť:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 223
-msgid "  Free:"
-msgstr "Bezplatné:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 223
-msgid "=== System Info ==="
-msgstr "=== Informácie o systéme ==="
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 231
-msgid "Distro:"
-msgstr "Distro:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 233
-msgid "Video:"
-msgstr "Video:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 235
-msgid "Install Date:"
-msgstr "Dátum inštalácie:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 236
-msgid "Kernel:"
-msgstr "Jadro:"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 24
-msgid "No system information available"
-msgstr "Žiadne systémové informácie nie sú k dispozícii."
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 37
-msgid "Compilers"
-msgstr "Kompilátory"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 44
-msgid "Flatpak Packages"
-msgstr "Flatpak balíky"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 90
-msgid "Linux"
-msgstr "Linux"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 113
-msgid "Hostname"
-msgstr "Názov hostiteľa"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 115
-msgid "Desktop"
-msgstr "Desktop"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 117
-msgid "Shell"
-msgstr "Shell"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 122
-msgid "Init System"
-msgstr "Iniciačný systém"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 123
-msgid "Session Type"
-msgstr "Typ relácie"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 126
-msgid "Uptime"
-msgstr "Prevádzková doba"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 116
-msgid "Window Manager"
-msgstr "Správca okien"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 118
-msgid "Terminal"
-msgstr "Terminál"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 124
-msgid "Display Manager"
-msgstr "Správca zobrazenia"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 125
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 283
-msgid "Compositor"
-msgstr "Kompozitor"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 127
-msgid "Processes"
-msgstr "Procesy"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 128
-msgid "Packages"
-msgstr "Balíky"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 129
-msgid "Locale"
-msgstr "Lokalita"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 173
-msgid "Top Processes"
-msgstr "Hlavné procesy"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 182
-msgid "CPU Usage"
-msgstr "Využitie CPU"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 189
-msgid "Memory Usage"
-msgstr "Využitie pamäte"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 220
-msgid "Packages & Repositories"
-msgstr "Balíky a repozitáre"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/system.py, line: 258
-msgid "Active Repositories"
-msgstr "Aktívne repozitáre"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 307
-# File: big-hardware-info/src/app/ui/renderers/bluetooth.py, line: 25
-msgid "No Bluetooth devices detected"
-msgstr "Neboli zistené žiadne zariadenia Bluetooth."
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 255
-# File: big-hardware-info/src/app/ui/sections.py, line: 324
-# File: big-hardware-info/src/app/ui/renderers/bluetooth.py, line: 46
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 154
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 141
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 297
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 325
-# File: big-hardware-info/src/app/ui/views/network.py, line: 110
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 103
-msgid "Vendor"
-msgstr "Predajca"
-# 
-# File: big-hardware-info/src/app/ui/renderers/sensors.py, line: 24
-msgid "No sensor data available"
-msgstr "Žiadne údaje zo senzora nie sú k dispozícii."
-# 
-# File: big-hardware-info/src/app/ui/renderers/sensors.py, line: 30
-msgid "System Temperatures"
-msgstr "Teploty systému"
-# 
-# File: big-hardware-info/src/app/ui/renderers/sensors.py, line: 36
-msgid "Fan Speeds"
-msgstr "Rýchlosti ventilátorov"
-# 
-# File: big-hardware-info/src/app/ui/renderers/sensors.py, line: 42
-msgid "Detailed Sensor Data (sensors)"
-msgstr "Podrobné údaje o senzore (senzory)"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2110
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2116
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 35
-msgid "No USB devices found"
-msgstr "Žiadne USB zariadenia neboli nájdené."
-# 
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 43
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 66
-msgid "Connected Devices"
-msgstr "Pripojené zariadenia"
-# 
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 131
-msgid "Class"
-msgstr "Trieda"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 137
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 155
-# File: big-hardware-info/src/app/ui/views/network.py, line: 113
-msgid "Speed"
-msgstr "Rýchlosť"
-# 
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 138
-msgid "Ports"
-msgstr "Porty"
-# 
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 166
-msgid "Device ID"
-msgstr "ID zariadenia"
-# 
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 167
-msgid "Bus"
-msgstr "Autobus"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/usb.py, line: 194
-msgid "USB Hubs & Controllers"
-msgstr "USB huby a ovládače"
-# 
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 221
-msgid "Hub"
-msgstr "Uzol"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/usb.py, line: 233
-msgid "ports"
-msgstr "porty"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/usb.py, line: 237
-msgid "Mode"
-msgstr "Režim"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/usb.py, line: 280
-#, python-brace-format
-msgid "System USB Controllers ({count} devices)"
-msgstr "Ovládače USB systému ({count} zariadení)"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 70
-msgid "Processor"
-msgstr "Procesor"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 71
-msgid "Graphics"
-msgstr "Grafika"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 72
-msgid "Memory"
-msgstr "Pamäť"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 74
-msgid "Audio"
-msgstr "Zvuk"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 75
-msgid "Network"
-msgstr "Sieť"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 76
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 68
-msgid "Storage"
-msgstr "Úložisko"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 77
-msgid "PCI Devices"
-msgstr "PCI zariadenia"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 78
-msgid "USB Devices"
-msgstr "USB zariadenia"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 191
+
+#, python-format
+msgid "Driver: %s"
+msgstr "Ovládač: %s"
+
+#, python-format
+msgid "Search Results for \"%s\""
+msgstr "Výsledky hľadania pre „%s“"
+
+#, python-format
+msgid "%(cores)s cores, %(threads)s threads"
+msgstr "Jadrá: %(cores)s, vlákna: %(threads)s"
+
+msgid "System Memory"
+msgstr "Systémová pamäť"
+
 msgid "Slot"
 msgstr "Slot"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 197
+
 msgid "Part Number"
 msgstr "Číslo dielu"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 214
-# File: big-hardware-info/src/app/ui/search.py, line: 294
+
 msgid "System Information"
 msgstr "Informácie o systéme"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 289
+
+#, python-format
+msgid "Interface: %s"
+msgstr "Rozhranie: %s"
+
+#, python-format
+msgid "Size: %s"
+msgstr "Veľkosť: %s"
+
 msgid "Distribution"
 msgstr "Distribúcia"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 321
+
+#, python-format
+msgid "Kernel: %s"
+msgstr "Jadro: %s"
+
 msgid "No results found"
 msgstr "Nenašli sa žiadne výsledky"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 325
+
 msgid "Try a different search term"
-msgstr "Skúste iný vyhľadávací výraz."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/base.py, line: 388
-msgid "No data available"
-msgstr "Žiadne údaje nie sú k dispozícii."
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 56
-msgid "No network information available"
-msgstr "Žiadne informácie o sieti nie sú k dispozícii."
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 63
-msgid "No network devices found"
-msgstr "Neboli nájdené žiadne sieťové zariadenia."
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 75
-msgid "Unknown Network Device"
-msgstr "Neznáme sieťové zariadenie"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 88
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 85
+msgstr "Skúste iný vyhľadávací výraz"
+
+msgid "Copy content to clipboard"
+msgstr "Kopírovať obsah do schránky"
+
+#, python-format
+msgid "... %d more line hidden"
+msgid_plural "... %d more lines hidden"
+msgstr[0] "... ďalších %d riadkov je skrytých"
+msgstr[1] "... ďalší %d riadok je skrytý"
+msgstr[2] "... ďalšie %d riadky sú skryté"
+
+msgid "Show all"
+msgstr "Zobraziť všetko"
+
+msgid "Show less"
+msgstr "Zobraziť menej"
+
+#, python-format
+msgid "Showing all %d line"
+msgid_plural "Showing all %d lines"
+msgstr[0] "Zobrazuje sa všetkých %d riadkov"
+msgstr[1] "Zobrazuje sa %d riadok"
+msgstr[2] "Zobrazujú sa všetky %d riadky"
+
+msgid "No audio information available"
+msgstr "Nie sú k dispozícii žiadne informácie o zvuku"
+
+msgid "Unknown Audio Device"
+msgstr "Neznáme zvukové zariadenie"
+
 msgid "USB"
 msgstr "USB"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 151
-# File: big-hardware-info/src/app/ui/views/network.py, line: 98
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 95
+
 msgid "PCIe"
 msgstr "PCIe"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 112
+
+msgid "Class ID"
+msgstr "ID triedy"
+
+msgid "Copy device info"
+msgstr "Kopírovať informácie o zariadení"
+
+msgid "No data available"
+msgstr "Nie sú k dispozícii žiadne údaje"
+
+msgid "No CPU information available"
+msgstr "Nie sú k dispozícii žiadne informácie o CPU"
+
+msgid "Copy CPU info"
+msgstr "Kopírovať informácie o CPU"
+
+msgid "Cores"
+msgstr "Jadrá"
+
+msgid "Architecture"
+msgstr "Architektúra"
+
+msgid "Bits"
+msgstr "Bity"
+
+msgid "Generation"
+msgstr "Generácia"
+
+msgid "Process"
+msgstr "Výrobný proces"
+
+msgid "Built"
+msgstr "Vyrobené"
+
+msgid "Scaling"
+msgstr "Škálovanie"
+
+msgid "Family"
+msgstr "Rodina"
+
+msgid "Model ID"
+msgstr "ID modelu"
+
+msgid "Stepping"
+msgstr "Stepping"
+
+msgid "Microcode"
+msgstr "Mikrokód"
+
+msgid "Bogomips"
+msgstr "Bogomips"
+
+msgid "=== Processor ==="
+msgstr "=== Procesor ==="
+
+msgid "Model:"
+msgstr "Model:"
+
+msgid "Cores/Threads:"
+msgstr "Jadrá/vlákna:"
+
+msgid "Architecture:"
+msgstr "Architektúra:"
+
+msgid "Bits:"
+msgstr "Bity:"
+
+msgid "Max Speed:"
+msgstr "Maximálna rýchlosť:"
+
+msgid "L3 Cache:"
+msgstr "Vyrovnávacia pamäť L3:"
+
+msgid "No disk information available"
+msgstr "Nie sú k dispozícii žiadne informácie o diskoch"
+
+msgid "Unknown Drive"
+msgstr "Neznámy disk"
+
+msgid "Lanes"
+msgstr "Linky"
+
+msgid "Temp"
+msgstr "Teplota"
+
+msgid "Mounted Partitions"
+msgstr "Pripojené oddiely"
+
+msgid "Mounted at"
+msgstr "Pripojené na"
+
+msgid "No GPU information available"
+msgstr "Nie sú k dispozícii žiadne informácie o GPU"
+
+msgid "No GPU devices found"
+msgstr "Neboli nájdené žiadne zariadenia GPU"
+
+msgid "Unknown GPU"
+msgstr "Neznáma GPU"
+
+msgid "Video Memory"
+msgstr "Video pamäť"
+
+msgid "Active Ports"
+msgstr "Aktívne porty"
+
+msgid "Empty Ports"
+msgstr "Prázdne porty"
+
+msgid "Monitor"
+msgstr "Monitor"
+
+msgid "Model"
+msgstr "Model"
+
+msgid "Refresh Rate"
+msgstr "Obnovovacia frekvencia"
+
+msgid "Diagonal"
+msgstr "Diagonála"
+
+msgid "Aspect Ratio"
+msgstr "Pomer strán"
+
+msgid "DPI"
+msgstr "DPI"
+
+msgid "Gamma"
+msgstr "Gamma"
+
+msgid "Built Year"
+msgstr "Rok výroby"
+
+msgid "Max Resolution"
+msgstr "Maximálne rozlíšenie"
+
+msgid "Min Resolution"
+msgstr "Minimálne rozlíšenie"
+
+msgid "Mapped"
+msgstr "Výstup"
+
+msgid "Display"
+msgstr "Zobrazovací server"
+
+msgid "With"
+msgstr "S použitím"
+
+msgid "Driver Loaded"
+msgstr "Načítaný ovládač"
+
+msgid "GPU"
+msgstr "GPU"
+
+msgid "Compatibility"
+msgstr "Kompatibilita"
+
+msgid "GLX Version"
+msgstr "Verzia GLX"
+
+msgid "Direct Render"
+msgstr "Priame vykreslenie"
+
+msgid "Renderer"
+msgstr "Renderer"
+
+msgid "Device Type"
+msgstr "Typ zariadenia"
+
+msgid "No memory information available"
+msgstr "Nie sú k dispozícii žiadne informácie o pamäti"
+
+msgid "Total Memory:"
+msgstr "Celková pamäť:"
+
+msgid "Copy memory info"
+msgstr "Kopírovať informácie o pamäti"
+
+msgid "used"
+msgstr "využité"
+
+msgid "Capacity"
+msgstr "Kapacita"
+
+msgid "Modules"
+msgstr "Moduly"
+
+msgid "Slots"
+msgstr "Sloty"
+
+msgid "Max Module Size"
+msgstr "Maximálna veľkosť modulu"
+
+msgid "ECC"
+msgstr "ECC"
+
+msgid "Volts"
+msgstr "Volty"
+
+msgid "Swap / ZRAM"
+msgstr "Výmenný priestor / ZRAM"
+
+msgid "Kernel Settings"
+msgstr "Nastavenia jadra"
+
+msgid "Swappiness"
+msgstr "Swappiness"
+
+msgid "Cache Pressure"
+msgstr "Tlak na vyrovnávaciu pamäť"
+
+msgid "ZSwap"
+msgstr "ZSwap"
+
+msgid "Compressor"
+msgstr "Kompresor"
+
+msgid "Priority:"
+msgstr "Priorita:"
+
+msgid "Compression:"
+msgstr "Komprimácia:"
+
+msgid "Device:"
+msgstr "Zariadenie:"
+
+msgid "=== Memory ==="
+msgstr "=== Pamäť ==="
+
+msgid "Usage:"
+msgstr "Použitie:"
+
+msgid "Capacity:"
+msgstr "Kapacita:"
+
+msgid "Modules:"
+msgstr "Moduly:"
+
+msgid "Slots:"
+msgstr "Sloty:"
+
+msgid "No network information available"
+msgstr "Nie sú k dispozícii žiadne informácie o sieti"
+
+msgid "No network devices found"
+msgstr "Neboli nájdené žiadne sieťové zariadenia"
+
+msgid "Unknown Network Device"
+msgstr "Neznáme sieťové zariadenie"
+
 msgid "Interface"
 msgstr "Rozhranie"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 119
+
 msgid "MAC"
 msgstr "MAC"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 205
+
 msgid "IPv4"
 msgstr "IPv4"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 209
+
 msgid "IPv6"
 msgstr "IPv6"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/network.py, line: 241
+
 #, python-brace-format
 msgid "Virtual Networks ({count})"
 msgstr "Virtuálne siete ({count})"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 272
+
 msgid "Virtual"
-msgstr "Virtuálny"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 305
+msgstr "Virtuálna"
+
 msgid "Type:"
 msgstr "Typ:"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 318
+
 msgid "Driver:"
 msgstr "Ovládač:"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 331
+
 msgid "MAC:"
 msgstr "MAC:"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 344
+
 msgid "IPv4:"
 msgstr "IPv4:"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 357
+
 msgid "IPv6:"
 msgstr "IPv6:"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 372
+
 msgid "Speed:"
 msgstr "Rýchlosť:"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 385
+
 msgid "Bus ID:"
-msgstr "ID autobusu:"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 318
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 354
-# File: big-hardware-info/src/app/ui/views/network.py, line: 408
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 185
-msgid "Copy device info"
-msgstr "Kopírovať informácie o zariadení"
-# 
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 52
-msgid "No audio information available"
-msgstr "Žiadne zvukové informácie nie sú k dispozícii."
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 1782
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 58
-msgid "No audio devices found"
-msgstr "Neboli nájdené žiadne zvukové zariadenia."
-# 
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 72
-msgid "Unknown Audio Device"
-msgstr "Neznáme audio zariadenie"
-# 
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 105
-msgid "Class ID"
-msgstr "ID triedy"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 67
-msgid "No memory information available"
-msgstr "Žiadne informácie o pamäti nie sú k dispozícii."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 88
-msgid "Total Memory:"
-msgstr "Celková pamäť:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 98
-msgid "Copy memory info"
-msgstr "Kopírovať informácie o pamäti"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/disk.py, line: 103
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 120
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 423
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 462
-msgid "Used:"
-msgstr "Použité:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 140
-msgid "used"
-msgstr "používané"
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 262
-msgid "Capacity"
-msgstr "Kapacita"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 152
-msgid "Modules"
-msgstr "Moduly"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 154
-msgid "Slots"
-msgstr "Automaty"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 158
-msgid "Max Module Size"
-msgstr "Maximálna veľkosť modulu"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 162
-msgid "ECC"
-msgstr "ECC"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 232
-msgid "Memory Modules"
-msgstr "Pamäťové moduly"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 296
-msgid "Volts"
-msgstr "Volty"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 337
-msgid "Swap / ZRAM"
-msgstr "Výmenný priestor / ZRAM"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 353
-msgid "Kernel Settings"
-msgstr "Nastavenia jadra"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 359
-msgid "Swappiness"
-msgstr "Swappiness"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 360
-msgid "Cache Pressure"
-msgstr "Tlak na vyrovnávaciu pamäť"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 361
-msgid "ZSwap"
-msgstr "ZSwap"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 362
-msgid "Compressor"
-msgstr "Kompresor"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 434
-msgid "Priority:"
-msgstr "Priorita:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 436
-msgid "Compression:"
-msgstr "Komprimácia:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 438
-msgid "Device:"
-msgstr "Zariadenie:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 469
-msgid "=== Memory ==="
-msgstr "=== Pamäť ==="
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 461
-msgid "Total:"
-msgstr "Celkom:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 463
-msgid "Usage:"
-msgstr "Použitie:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 473
-msgid "Capacity:"
-msgstr "Kapacita:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 475
-msgid "Modules:"
-msgstr "Moduly:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 477
-msgid "Slots:"
-msgstr "Sloty:"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 49
-msgid "No GPU information available"
-msgstr "Žiadne informácie o GPU nie sú k dispozícii."
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 61
-msgid "No GPU devices found"
-msgstr "Neboli nájdené žiadne GPU zariadenia."
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 104
-msgid "Unknown GPU"
-msgstr "Neznáma GPU"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/gpu.py, line: 161
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 1596
-msgid "Shared"
-msgstr "Zdieľané"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 144
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 301
-msgid "Video Memory"
-msgstr "Video pamäť"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 145
-msgid "Architecture"
-msgstr "Architektúra"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 152
-msgid "Active Ports"
-msgstr "Aktívne porty"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 153
-msgid "Empty Ports"
-msgstr "Prázdne porty"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 203
-msgid "Monitors"
-msgstr "Monitory"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 211
-msgid "Monitor"
-msgstr "Monitor"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 252
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 230
-msgid "Model"
-msgstr "Model"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 232
-msgid "Refresh Rate"
-msgstr "Obnovovacia frekvencia"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 234
-msgid "Diagonal"
-msgstr "Diagonála"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 235
-msgid "Aspect Ratio"
-msgstr "Pomerančový pomer"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 236
-msgid "DPI"
-msgstr "DPI"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 237
-msgid "Gamma"
-msgstr "Gamma"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 238
-msgid "Built Year"
-msgstr "Rok výroby"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 239
-msgid "Max Resolution"
-msgstr "Maximálne rozlíšenie"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 240
-msgid "Min Resolution"
-msgstr "Min rozlíšenie"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 243
-msgid "Mapped"
-msgstr "Zmapované"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 270
-msgid "Advanced Information"
-msgstr "Pokročilé informácie"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 279
-msgid "Display Server"
-msgstr "Zobrazovací server"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 281
-msgid "Display"
-msgstr "Zobraziť"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 282
-msgid "With"
-msgstr "S použitím"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 284
-msgid "Driver Loaded"
-msgstr "Ovládač načítaný"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 285
-msgid "GPU"
-msgstr "GPU"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 296
-msgid "Compatibility"
-msgstr "Kompatibilita"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 298
-msgid "GLX Version"
-msgstr "Verzia GLX"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 299
-msgid "Direct Render"
-msgstr "Priame vykreslenie"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 300
-msgid "Renderer"
-msgstr "Renderer"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 314
-msgid "Device Type"
-msgstr "Typ zariadenia"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 39
-msgid "No disk information available"
-msgstr "Žiadne informácie o disku nie sú k dispozícii."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/disk.py, line: 69
-msgid "Total Storage:"
-msgstr "Celková kapacita úložiska:"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 110
-msgid "Storage Devices"
-msgstr "Úložné zariadenia"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 119
-msgid "Unknown Drive"
-msgstr "Neznámy disk"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 160
-msgid "Lanes"
-msgstr "Pruhy"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 161
-msgid "Temp"
-msgstr "Teplota"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 202
-msgid "Mounted Partitions"
-msgstr "Pripojené oddiely"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 308
-msgid "Mounted at"
-msgstr "Pripojené na"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 43
-msgid "No CPU information available"
-msgstr "Žiadne informácie o CPU nie sú k dispozícii."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 71
-msgid "Copy CPU info"
-msgstr "Kopírovať informácie o CPU"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 88
-msgid "Cores"
-msgstr "Jadrá"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 90
-msgid "Bits"
-msgstr "Bity"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 95
-msgid "Generation"
-msgstr "Generácia"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 96
-msgid "Process"
-msgstr "Proces"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 97
-msgid "Built"
-msgstr "Postavené"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 99
-msgid "Scaling"
-msgstr "Škálovanie"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 184
-msgid "Cache"
-msgstr "Vyrovnávacia pamäť"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 220
-msgid "Family"
-msgstr "Rodina"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 221
-msgid "Model ID"
-msgstr "ID modelu"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 222
-msgid "Stepping"
-msgstr "Kroky"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 223
-msgid "Microcode"
-msgstr "Mikrokód"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 225
-msgid "Bogomips"
-msgstr "Bogomips"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 246
-msgid "Technical Details"
-msgstr "Technické podrobnosti"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 260
-msgid "Thread Speeds"
-msgstr "Rýchlosti vlákien"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 272
-msgid "Thread"
-msgstr "Vlákno"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 291
-msgid "CPU Flags"
-msgstr "CPU prapory"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 312
-msgid "CPU Vulnerabilities"
-msgstr "Zraniteľnosti CPU"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 373
-msgid "=== Processor ==="
-msgstr "=== Procesor ==="
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 369
-msgid "Model:"
-msgstr "Model:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 373
-msgid "Cores/Threads:"
-msgstr "Jadrá/Thrady:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 375
-msgid "Architecture:"
-msgstr "Architektúra:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 377
-msgid "Bits:"
-msgstr "Bity:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 379
-msgid "Max Speed:"
-msgstr "Maximálna rýchlosť:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 381
-msgid "L3 Cache:"
-msgstr "L3 Cache:"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 222
-msgid "About"
-msgstr "O aplikácii"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 200
-msgid "Refresh hardware information (Ctrl+R)"
-msgstr "Obnoviť informácie o hardvéri (Ctrl+R)"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 206
-msgid "Collect restricted data (requires admin)"
-msgstr "Zbierajte obmedzené údaje (vyžaduje administrátora)"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 212
-msgid "Search..."
-msgstr "Hľadať..."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 327
-msgid "Collecting hardware information..."
-msgstr "Zbieranie informácií o hardvéri..."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 868
-msgid "Opening in browser..."
-msgstr "Otvorenie v prehliadači..."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 985
-msgid "Copied:"
-msgstr "Skopírované:"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 956
-msgid "Copied to clipboard"
-msgstr "Skopírované do schránky"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1171
-msgid "Requires Administrator"
-msgstr "Vyžaduje administrátora"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1178
-msgid "Click to run as administrator and show"
-msgstr "Kliknite na spustenie ako správca a zobrazenie"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1204
-msgid "Administrator Access Required"
-msgstr "Vyžaduje sa prístup správcu"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1207
-msgid ""
-"Some hardware information requires administrator privileges to access. Do you want to reload with "
-"elevated access?"
-msgstr ""
-"Niektoré hardvérové informácie vyžadujú administrátorské oprávnenia na prístup. Chcete znovu "
-"načítať s zvýšeným prístupom?"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1211
-msgid "Reload as Admin"
-msgstr "Načítať ako správca"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 877
-msgid "Copy category data to clipboard"
-msgstr "Kopírovať údaje kategórie do schránky"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 889
-msgid "No data to copy"
-msgstr "Žiadne údaje na kopírovanie"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 903
-msgid "Data copied to clipboard"
-msgstr "Údaje skopírované do schránky"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 496
-msgid "Admin data collected successfully"
-msgstr "Údaje administrátora boli úspešne zhromaždené."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 501
-msgid "Failed to collect admin data"
-msgstr "Nepodarilo sa zhromaždiť údaje správcu"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 392
-msgid "Admin Access Unavailable"
-msgstr "Prístup správcu nie je k dispozícii"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 393
-msgid "The pkexec command is not available on this system."
-msgstr "Príkaz pkexec nie je na tomto systéme k dispozícii."
-# 
-# File: src/big_hardware_info/ui/main_window.py, line: 395
-msgid "OK"
-msgstr "OK"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 59
+msgstr "ID zbernice:"
+
 msgid "=== AI Support Context ==="
 msgstr "=== Kontext podpory AI ==="
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 63
+
 msgid "Paste this below your problem description."
 msgstr "Vložte to pod popis vášho problému."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 91
+
 msgid "[System]"
-msgstr "[System]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 118
+msgstr "[Systém]"
+
+msgid "Desktop:"
+msgstr "Pracovné prostredie:"
+
+msgid "Package Manager:"
+msgstr "Správca balíkov:"
+
+msgid "Uptime:"
+msgstr "Doba prevádzky:"
+
 msgid "[Hardware]"
 msgstr "[Hardvér]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 143
+
+msgid "CPU:"
+msgstr "CPU:"
+
+msgid "RAM:"
+msgstr "RAM:"
+
 msgid "GPU:"
 msgstr "GPU:"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 143
+
 #, python-format
 msgid "GPU#%d:"
 msgstr "GPU#%d:"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 217
+
+msgid "Display:"
+msgstr "Zobrazovací server:"
+
+msgid "OpenGL:"
+msgstr "OpenGL:"
+
+msgid "Disk:"
+msgstr "Disk:"
+
+msgid "Root:"
+msgstr "Koreňový oddiel:"
+
+msgid "Audio Server:"
+msgstr "Zvukový server:"
+
+msgid "Battery:"
+msgstr "Batéria:"
+
+msgid "Machine:"
+msgstr "Počítač:"
+
 msgid "[Network & Bluetooth]"
 msgstr "[Sieť a Bluetooth]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 248
+
+msgid "Bluetooth:"
+msgstr "Bluetooth:"
+
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 250
+
 msgid "Ethernet"
 msgstr "Ethernet"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 291
+
 msgid "[Drivers]"
 msgstr "[Ovládače]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 307
+
+msgid "mhwd:"
+msgstr "mhwd:"
+
+msgid "Kernels:"
+msgstr "Jadrá:"
+
 msgid "[PCI Bus — lspci]"
 msgstr "[PCI zbernica — lspci]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 311
+
 msgid "[USB Bus — lsusb]"
 msgstr "[USB zbernica — lsusb]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 325
+
 msgid "[Recent Errors — dmesg]"
 msgstr "[Posledné chyby — dmesg]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 330
+
 msgid "[Recent Errors — journal]"
 msgstr "[Posledné chyby — denník]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 42
+
 msgid "Network & Bluetooth"
 msgstr "Sieť a Bluetooth"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 43
+
 msgid "Wi-Fi, Ethernet, Bluetooth pairing/audio."
 msgstr "Wi-Fi, Ethernet, párovanie Bluetooth/zvuk."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 47
+
 msgid "Graphics & Display"
 msgstr "Grafika a zobrazenie"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 48
+
 msgid "GPU drivers, hybrid graphics, scaling, multi-monitor."
-msgstr "Ovládače GPU, hybridná grafika, škálovanie, viacmonitorový."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 53
+msgstr "Ovládače GPU, hybridná grafika, škálovanie, viac monitorov."
+
 msgid "Sound, microphone, PipeWire/PulseAudio."
 msgstr "Zvuk, mikrofón, PipeWire/PulseAudio."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 57
+
 msgid "Power & Thermals"
-msgstr "Napájanie a teplo"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 58
+msgstr "Napájanie a teploty"
+
 msgid "Suspend/hibernate, battery, fan, overheating."
-msgstr "Pozastavi/spánok, batéria, ventilátor, prehriatie."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 62
+msgstr "Uspanie/hibernácia, batéria, ventilátor, prehrievanie."
+
 msgid "System & Packages"
 msgstr "Systém a balíky"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 63
+
 msgid "Boot, package manager, broken updates, rollback, disk space."
-msgstr "Boot, správca balíkov, poškodené aktualizácie, návrat späť, diskový priestor."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 67
+msgstr ""
+"Štart systému, správca balíkov, poškodené aktualizácie, návrat zmien, miesto "
+"na disku."
+
 msgid "Peripherals"
 msgstr "Periférie"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 68
+
 msgid "Webcam, touchpad, printer, scanner, USB."
 msgstr "Webová kamera, touchpad, tlačiareň, skener, USB."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 72
+
 msgid "Performance"
 msgstr "Výkon"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 73
+
 msgid "Lag, high load, slow boot, wake-up sources."
-msgstr "Zaseknutie, vysoké zaťaženie, pomalé spúšťanie, zdroje prebudenia."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 77
+msgstr "Spomalenie, vysoké zaťaženie, pomalý štart, zdroje prebudenia."
+
 msgid "Other"
 msgstr "Iné"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 78
+
 msgid "Apps, Flatpak, generic problem with full snapshot."
-msgstr "Aplikácie, Flatpak, všeobecný problém s úplným snímkom."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 281
+msgstr "Aplikácie, Flatpak, všeobecný problém s úplným prehľadom systému."
+
+msgid "Full system check"
+msgstr "Úplná kontrola systému"
+
+msgid "Everything this app collected, in one prompt, for a complete review"
+msgstr "Všetko, čo aplikácia zozbierala, v jednej výzve na úplnú kontrolu"
+
 msgid "Wi-Fi unstable / drops"
-msgstr "Wi-Fi nestabilný / vypadáva"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 282
+msgstr "Wi-Fi je nestabilné / vypadáva"
+
 msgid "Disconnects, slow, missing networks, 5 GHz absent"
 msgstr "Odpojenia, pomalé, chýbajúce siete, 5 GHz chýba"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 298
+
 msgid "Wi-Fi gone after suspend"
-msgstr "Wi-Fi zmizlo po pozastavení"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 299
+msgstr "Wi-Fi zmizne po uspaní"
+
 msgid "NIC disappears until reboot after sleep/resume"
-msgstr "NIC zmizne až po reštarte po spánku/obnovení"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 315
+msgstr "Sieťová karta po uspaní a prebudení zmizne až do reštartu"
+
 msgid "Ethernet no link / slow"
 msgstr "Ethernet bez spojenia / pomalé"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 316
+
 msgid "Cable connected but no IP, wrong speed, or down on boot"
-msgstr "Kábel pripojený, ale žiadna IP, nesprávna rýchlosť alebo vypnuté pri spustení"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 337
+msgstr ""
+"Kábel pripojený, ale žiadna IP, nesprávna rýchlosť alebo vypnuté pri spustení"
+
 msgid "Bluetooth audio cuts / mic missing"
-msgstr "Bluetooth audio prerušený / chýbajúci mikrofón"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 338
+msgstr "Zvuk cez Bluetooth sa prerušuje / chýba mikrofón"
+
 msgid "Headphone stutters, no A2DP, mic profile absent"
-msgstr "Slúchadlá trhajú, chýba A2DP, profil mikrofónu absentný"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 355
+msgstr "Slúchadlá sa sekajú, chýba A2DP, chýba profil mikrofónu"
+
 msgid "Bluetooth pairing / detection"
 msgstr "Bluetooth párovanie / detekcia"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 356
+
 msgid "Adapter missing, won't pair, won't reconnect"
-msgstr "Adaptér chýba, nebude sa párovať, nebude sa znovu pripojiť."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 383
+msgstr "Adaptér chýba, nespáruje sa, znova sa nepripojí"
+
 msgid "Hybrid GPU / wrong renderer"
 msgstr "Hybridné GPU / nesprávny renderer"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 384
+
 msgid "App uses iGPU, dGPU stays on, external monitor blank"
-msgstr "Aplikácia používa iGPU, dGPU zostáva zapnuté, externý monitor je prázdny."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 400
+msgstr ""
+"Aplikácia používa iGPU, dGPU zostáva zapnutá, externý monitor je prázdny"
+
 msgid "Tearing / flicker (Wayland or X11)"
-msgstr "Trhanie / blikajúci (Wayland alebo X11)"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 401
+msgstr "Trhanie obrazu / blikanie (Wayland alebo X11)"
+
 msgid "Visible tearing, black flashes, scroll judder"
 msgstr "Viditeľné trhanie, čierne záblesky, trhanie pri posúvaní"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 417
+
 msgid "Fractional scaling / HiDPI"
 msgstr "Zlomkové škálovanie / HiDPI"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 418
+
 msgid "Blurry apps, 60Hz cap, cursor flicker, XWayland tiny"
-msgstr "Rozmazané aplikácie, obmedzenie na 60Hz, blikanie kurzora, XWayland malé"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 437
+msgstr ""
+"Rozmazané aplikácie, obmedzenie na 60 Hz, blikanie kurzora, malé okná "
+"XWayland"
+
 msgid "External monitor / refresh rate"
 msgstr "Externý monitor / obnovovacia frekvencia"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 438
+
 msgid "Not detected, stuck 60 Hz, no HDR, DP MST"
-msgstr "Nenašiel sa, zaseknuté na 60 Hz, žiadne HDR, DP MST"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 453
+msgstr "Nerozpoznaný, zaseknutý na 60 Hz, chýba HDR, DP MST"
+
 msgid "Blurry / bad fonts"
 msgstr "Rozmazané / zlé písma"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 454
+
 msgid "Soft Wayland fonts, wrong subpixel, Electron blurry"
 msgstr "Mäkké písmo Wayland, nesprávny subpixel, rozmazaný Electron"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 469
+
 msgid "VRR / FreeSync / G-Sync"
 msgstr "VRR / FreeSync / G-Sync"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 470
+
 msgid "Adaptive sync not engaging or flickering"
-msgstr "Adaptívna synchronizácia sa nezapína alebo bliká."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 492
+msgstr "Adaptívna synchronizácia sa nezapína alebo bliká"
+
 msgid "No sound / wrong output"
 msgstr "Žiadny zvuk / nesprávny výstup"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 493
+
 msgid "Silent speakers, HDMI silent, profile won't switch"
-msgstr "Tiché reproduktory, HDMI ticho, profil sa nezmení"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 509
+msgstr "Reproduktory nehrajú, HDMI bez zvuku, profil sa neprepne"
+
 msgid "Microphone not working"
 msgstr "Mikrofón nefunguje"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 510
+
 msgid "No detection, low gain, app-specific mute"
-msgstr "Žiadne zistenie, nízka zisk, aplikáciou špecifické stlmenie"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 525
+msgstr "Nerozpoznaný, nízke zosilnenie, stlmenie v konkrétnej aplikácii"
+
 msgid "Crackling / underrun"
-msgstr "Praskanie / nedostatok"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 526
+msgstr "Praskanie / podtečenie vyrovnávacej pamäte"
+
 msgid "Pops under load, USB DAC stutters, BT coexistence"
 msgstr "Praskanie pod zaťažením, USB DAC trhanie, BT koexistencia"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 544
+
 msgid "Suspend wakes alone / black screen"
-msgstr "Pozastavi sa samostatným prebudením / čierna obrazovka"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 545
+msgstr "Samovoľné prebúdzanie z uspania / čierna obrazovka"
+
 msgid "Instant wake, won't sleep, blank on resume"
-msgstr "Okamžité prebudenie, nebude spať, prázdne po obnovení"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 561
+msgstr "Okamžité prebudenie, neuspí sa, čierna obrazovka po prebudení"
+
 msgid "Hibernate fails / no resume"
-msgstr "Hibernate zlyhá / žiadne obnovenie"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 562
+msgstr "Hibernácia zlyháva / neobnoví sa"
+
 msgid "Won't enter, IO error, or session lost on boot"
-msgstr "Nedá sa vstúpiť, chyba IO alebo relácia sa stratila pri spustení"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 583
+msgstr "Neprejde do hibernácie, chyba V/V alebo strata relácie pri štarte"
+
 msgid "Battery drain / charging"
 msgstr "Vybitie batérie / nabíjanie"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 584
+
 msgid "Fast drain, charge limit ignored, ppd vs TLP"
 msgstr "Rýchle vybíjanie, limit nabíjania ignorovaný, ppd vs TLP"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 602
+
 msgid "Overheating / fan / throttle"
 msgstr "Prehrievanie / ventilátor / obmedzenie výkonu"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 603
+
 msgid "High temps, loud fan, shutdown under load"
 msgstr "Vysoké teploty, hlasný ventilátor, vypnutie pod záťažou"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 626
+
 msgid "pacman keyring / signature error"
-msgstr "chyba kľúčenky pacman / podpisu"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 627
+msgstr "Chyba kľúčenky pacmana / podpisu"
+
 msgid "Invalid sig, unknown key, after long no-update"
 msgstr "Neplatný podpis, neznámy kľúč, po dlhom období bez aktualizácie"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 647
+
 msgid "Dependency conflict / broken update"
 msgstr "Konflikt závislostí / poškodená aktualizácia"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 648
+
 msgid "Refuses upgrade, partial state, held packages"
-msgstr "Odmietnuté aktualizácie, čiastočný stav, zadržiavané balíky"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 664
+msgstr "Odmieta aktualizovať, čiastočný stav, zadržané balíky"
+
 msgid "Boot fails / emergency shell / GRUB"
-msgstr "Boot zlyhá / núdzový shell / GRUB"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 665
+msgstr "Štart zlyhá / núdzový shell / GRUB"
+
 msgid "Won't boot, drops to shell, GRUB rescue, panic"
-msgstr "Nenaštartuje, prejde na shell, GRUB záchrana, panika"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 685
+msgstr "Nenaštartuje, prejde do shellu, záchranný režim GRUB, panika jadra"
+
 msgid "Broken after update / rollback"
 msgstr "Pokazené po aktualizácii / vrátení späť"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 686
+
 msgid "Find regressing package, downgrade, snapper rollback"
-msgstr "Nájdite balík na regresiu, znížte verziu, obnovenie pomocou Snapperu"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 707
+msgstr "Nájsť balík spôsobujúci regresiu, downgrade, návrat cez snapper"
+
 msgid "Disk full / root partition"
-msgstr "Disk je plný / koreňová partícia"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 708
+msgstr "Disk je plný / koreňový oddiel"
+
 msgid "No space, package cache huge, snapshots eat space"
-msgstr "Žiadny priestor, obrovská vyrovnávacia pamäť balíkov, snímky zaberajú miesto"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 730
+msgstr ""
+"Žiadny priestor, obrovská vyrovnávacia pamäť balíkov, snímky zaberajú miesto"
+
 msgid "Webcam not detected / black"
 msgstr "Webkamera nie je detekovaná / čierna"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 731
+
 msgid "No /dev/video, IPU6 stack needed, dark image"
 msgstr "Žiadne /dev/video, potrebný zásobník IPU6, tmavý obraz"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 746
+
 msgid "Touchpad / gestures"
-msgstr "Touchpad / gestá."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 747
+msgstr "Touchpad / gestá"
+
 msgid "No gestures, wrong driver, palm rejection bad"
-msgstr "Žiadne gestá, nesprávny ovládač, zlá odmietanie dlane"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 762
+msgstr "Žiadne gestá, nesprávny ovládač, nefunkčné odmietanie dlane"
+
 msgid "Printer / scanner"
 msgstr "Tlačiareň / skener"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 763
+
 msgid "Not detected, queue stuck, IPP-everywhere fails"
-msgstr "Nenašlo sa, fronta zablokovaná, IPP-všade zlyháva"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 781
+msgstr "Nerozpoznaná, zaseknutý front, IPP Everywhere zlyháva"
+
 msgid "System lag / high load"
-msgstr "Zlyhanie systému / vysoké zaťaženie"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 782
+msgstr "Spomalenie systému / vysoké zaťaženie"
+
 msgid "UI stutter, CPU peg, swap thrash, OOM"
 msgstr "UI trhanie, CPU na maxime, swapovanie, OOM"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 797
+
 msgid "Slow boot"
 msgstr "Pomalé spúšťanie"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 798
+
 msgid "Long boot, service stalls, fsck every time"
 msgstr "Dlhé spúšťanie, zastavenie služby, fsck zakaždým"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 818
+
 msgid "Flatpak / Snap app issue"
 msgstr "Problém s aplikáciou Flatpak / Snap"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 819
+
 msgid "Won't launch, no perms, wrong theme, no GPU"
 msgstr "Nespustí sa, žiadne oprávnenia, nesprávna téma, žiadna GPU"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 836
+
 msgid "Generic issue (full snapshot)"
-msgstr "Všeobecný problém (úplný snímok)"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 837
+msgstr "Všeobecný problém (úplný prehľad systému)"
+
 msgid "Anything not covered — includes full report"
 msgstr "Čokoľvek, čo nie je pokryté — obsahuje úplnú správu"
-# 
-# File: big-hardware-info/src/app/__init__.py, line: 123
-msgid ""
-"View detailed hardware information and share diagnostic reports.\n"
-"\n"
-"Collect comprehensive system data including CPU, GPU, memory, storage, network, and more. Export "
-"reports to HTML or share online."
-msgstr ""
-"Zobrazte podrobné informácie o hardvéri a zdieľajte diagnostické správy.\n"
-"\n"
-"Zbierajte komplexné systémové údaje vrátane CPU, GPU, pamäte, úložiska, siete a ďalších. Exportujte "
-"správy do formátu HTML alebo zdieľajte online."
-# 
-# File: big-hardware-info/src/app/__init__.py, line: 140
-msgid "Special Thanks"
-msgstr "Špeciálne poďakovanie"
-# 
-# File: big-hardware-info/src/app/__init__.py, line: 145
-msgid "translator-credits"
-msgstr "preklady-uznania"
-# 
-# File: big-hardware-info/src/big_hardware_info/__init__.py, line: 102
-#, python-brace-format
-msgid ""
-"<p>Big Hardware Info {version} - Complete Rewrite:</p><ul><li>Comprehensive hardware "
-"detection</li><li>Export to HTML with modern design</li><li>Online sharing via "
-"filebin.net</li><li>Syntax highlighting for system files</li><li>USB/PCIe device "
-"distinction</li></ul>"
-msgstr ""
-"<p>Veľké informácie o hardvéri {version} - Kompletné prepracovanie:</p><ul><li>Komplexné zistenie "
-"hardvéru</li><li>Export do HTML s moderným dizajnom</li><li>Online zdieľanie cez "
-"filebin.net</li><li>Zvýraznenie syntaxe pre systémové súbory</li><li>Rozlíšenie zariadení "
-"USB/PCIe</li></ul>"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 54
-msgid "Hardware Report"
-msgstr "Správa hardvéru"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 57
-msgid "Search sections..."
-msgstr "Hľadať sekcie..."
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 58
-msgid "Generated:"
-msgstr "Vygenerované:"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 59
-msgid "Visit BigLinux website"
-msgstr "Navštívte webovú stránku BigLinux."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 1439
-#, python-format
-msgid ""
-"%(n)d ready prompts for common Linux desktop issues. Open the list, copy one, paste into your "
-"chatbot. Replies in %(lang)s; MAC, IP, UUID, serial and hostname are removed before sharing."
-msgstr ""
-"%(n)d pripravených výziev pre bežné problémy s Linux desktopom. Otvorte zoznam, skopírujte jednu, "
-"vložte do svojho chatbotu. Odpovede v %(lang)s; MAC, IP, UUID, sériové číslo a názov hostiteľa sú "
-"odstránené pred zdieľaním."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 1449
-msgid "Copied"
-msgstr "Skopírované"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 1105
-msgid "No graphics devices found"
-msgstr "Neboli nájdené grafické zariadenia"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 1459
-msgid "No storage drives found"
-msgstr "Neboli nájdené žiadne úložné disky."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 1615
-msgid "Disk Partitions"
-msgstr "Diskové oddiely"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 1840
-msgid "No network interfaces found"
-msgstr "Neboli nájdené žiadne sieťové rozhrania."
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2054
-msgid "No Bluetooth devices found"
-msgstr "Neboli nájdené žiadne zariadenia Bluetooth."
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2215
-msgid "No PCI devices found"
-msgstr "Neboli nájdené žiadne zariadenia PCI."
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2334
-msgid "No webcams found"
-msgstr "Neboli nájdené žiadne webkamery."
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2479
-# File: big-hardware-info/src/app/ui/sections.py, line: 359
-msgid "No sensors detected"
-msgstr "Žiadne senzory neboli zistené."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2599
-msgid "Package Repositories"
-msgstr "Balíkové repozitáre"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2607
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2609
-msgid "No SDIO devices detected"
-msgstr "Neboli zistené žiadne zariadenia SDIO."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2635
-msgid "SDIO"
-msgstr "SDIO"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2665
-msgid "Mhwd driver"
-msgstr "Ovládač Mhwd"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2667
-msgid "Mhwd kernel"
-msgstr "Jadro Mhwd"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2672
-msgid "Cmdline"
-msgstr "Príkazový riadok"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2687
-msgid "ACPI Interrupts"
-msgstr "ACPI prerušenia"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2693
-msgid "dmesg (errors)"
-msgstr "dmesg (chyby)"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2697
-msgid "journalctl (errors)"
-msgstr "journalctl (chyby)"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2675
-msgid "No additional information available"
-msgstr "Žiadne ďalšie informácie nie sú k dispozícii."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 54
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 116
-msgid ""
-"The filebin.net service is temporarily under maintenance. Please try again in a few minutes or use "
-"the HTML export option."
-msgstr ""
-"Služba filebin.net je dočasne mimo prevádzky. Skúste to znova o niekoľko minút alebo použite "
-"možnosť exportu do HTML."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 61
-msgid ""
-"The filebin.net server is temporarily unavailable. Please try again later or use the HTML export "
-"option."
-msgstr ""
-"Server filebin.net je dočasne nedostupný. Skúste to znova neskôr alebo použite možnosť exportu do "
-"HTML."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 68
-msgid "Failed to upload the file. Please check your internet connection."
-msgstr "Nahrávanie súboru zlyhalo. Skontrolujte svoje internetové pripojenie."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 106
-msgid "The server did not return a valid URL. Please try again."
-msgstr "Server nevrátil platnú URL adresu. Skúste to prosím znova."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 121
-msgid ""
-"The filebin.net server returned an unexpected response. Please try again later or use the HTML "
-"export option."
-msgstr ""
-"Server filebin.net vrátil neočakávanú odpoveď. Skúste to znova neskôr alebo použite možnosť exportu "
-"do HTML."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 137
-msgid "Invalid response from server. Please try again."
-msgstr "Neplatná odpoveď zo servera. Skúste to znova."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 143
-msgid "Upload timed out. Please check your internet connection and try again."
-msgstr "Čas nahrávania vypršal. Skontrolujte svoje internetové pripojenie a skúste to znova."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 148
-msgid "The curl command was not found. Please install curl."
-msgstr "Príkaz curl nebol nájdený. Prosím, nainštalujte curl."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 154
-msgid "Upload error: {}"
-msgstr "Chyba pri nahrávaní: {}"

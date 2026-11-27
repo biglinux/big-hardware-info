@@ -2,2137 +2,1658 @@
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the big-hardware-info package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-# 
 msgid ""
 msgstr ""
 "Project-Id-Version: big-hardware-info\n"
 "Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-27 19:27-0300\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
+"Language: bg\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=utf-8\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: attranslate\n"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/cards.py, line: 79
-msgid "N/A"
-msgstr "N/A"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 1022
-msgid "Copy content to clipboard"
-msgstr "Копирай съдържание в клипборда"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1097
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1135
-msgid "more lines hidden"
-msgstr "повече редове скрити"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1110
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1137
-msgid "Show all"
-msgstr "Показване на всичко"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1133
-msgid "Show less"
-msgstr "Покажи по-малко"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1130
-msgid "Showing all"
-msgstr "Показване на всичко"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1130
-msgid "lines"
-msgstr "линии"
-# 
-# File: big-hardware-info/src/app/ui/builders.py, line: 154
-msgid "Copy to clipboard"
-msgstr "Копирай в клипборда"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 34
-msgid "Share Report Online"
-msgstr "Споделете доклада онлайн"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 36
+
+msgid "Skip to content"
+msgstr "Към съдържанието"
+
+msgid "Hardware Report"
+msgstr "Отчет за хардуера"
+
+msgid "Search sections..."
+msgstr "Търсене на секции..."
+
+msgid "Generated:"
+msgstr "Генерирано:"
+
+msgid "Visit BigLinux website"
+msgstr "Посетете уебсайта на BigLinux"
+
+msgid "Main Navigation"
+msgstr "Основна навигация"
+
+msgid "Usage Overview"
+msgstr "Общ преглед на използването"
+
+msgid "Memory RAM:"
+msgstr "Памет RAM:"
+
+msgid "Used:"
+msgstr "Използвано:"
+
+msgid "Root Partition:"
+msgstr "Коренов дял:"
+
+msgid "Size:"
+msgstr "Размер:"
+
+msgid "Free:"
+msgstr "Свободно:"
+
+msgid "System Info"
+msgstr "Информация за системата"
+
+msgid "Cache"
+msgstr "Кеш"
+
+msgid "Technical Details"
+msgstr "Технически детайли"
+
+msgid "Thread"
+msgstr "Нишка"
+
+msgid "Thread Speeds"
+msgstr "Скорости на нишките"
+
+msgid "CPU Flags"
+msgstr "CPU флагове"
+
+msgid "CPU Vulnerabilities"
+msgstr "Уязвимости на процесора"
+
+msgid "Advanced Information"
+msgstr "Разширена информация"
+
+msgid "No graphics devices found"
+msgstr "Не са намерени графични устройства"
+
+msgid "Shared"
+msgstr "Споделена"
+
+msgid "Monitors"
+msgstr "Монитори"
+
+msgid "Display Server"
+msgstr "Дисплеен сървър"
+
+msgid "OpenGL"
+msgstr "OpenGL"
+
+msgid "Device"
+msgstr "Устройство"
+
+msgid "Vulkan"
+msgstr "Vulkan"
+
+msgid "EGL"
+msgstr "EGL"
+
+msgid "Memory Usage"
+msgstr "Използване на паметта"
+
+msgid "Total:"
+msgstr "Общо:"
+
+msgid "General Information"
+msgstr "Обща информация"
+
+msgid "Memory Modules"
+msgstr "Модули памет"
+
+msgid "No storage drives found"
+msgstr "Не са намерени устройства за съхранение"
+
+msgid "Total Storage:"
+msgstr "Общ капацитет за съхранение:"
+
+msgid "Storage Devices"
+msgstr "Устройства за съхранение"
+
+msgid "Disk Partitions"
+msgstr "Дискови дялове"
+
+msgid "Mounted on:"
+msgstr "Монтирано в:"
+
+msgid "No audio devices found"
+msgstr "Не са намерени аудио устройства"
+
+msgid "No network interfaces found"
+msgstr "Не са намерени мрежови интерфейси"
+
+msgid "Virtual Networks"
+msgstr "Виртуални мрежи"
+
+msgid "No battery detected (Desktop system)"
+msgstr "Не е открита батерия (десктоп система)"
+
+msgid "No Bluetooth devices found"
+msgstr "Не са намерени Bluetooth устройства"
+
+msgid "Connected Devices"
+msgstr "Свързани устройства"
+
+msgid "USB Hubs & Controllers"
+msgstr "USB хъбове и контролери"
+
+msgid "No USB devices found"
+msgstr "Не са намерени USB устройства"
+
+msgid "USB Hubs"
+msgstr "USB хъбове"
+
+msgid "No PCI devices found"
+msgstr "Не са намерени PCI устройства"
+
+#, python-brace-format
+msgid "System Controllers & Bridges ({count} device)"
+msgid_plural "System Controllers & Bridges ({count} devices)"
+msgstr[0] "Системни контролери и мостове ({count} устройство)"
+msgstr[1] "Системни контролери и мостове ({count} устройства)"
+
+msgid "No webcams found"
+msgstr "Не са намерени уебкамери"
+
+msgid "No printers configured"
+msgstr "Няма конфигурирани принтери"
+
+msgid "Printing"
+msgstr "Печата"
+
+msgid "Disabled"
+msgstr "Деактивиран"
+
+msgid "Idle"
+msgstr "Неактивен"
+
+msgid "Default"
+msgstr "По подразбиране"
+
+msgid "Printer Details"
+msgstr "Детайли на принтера"
+
+msgid "No sensors detected"
+msgstr "Не са открити сензори"
+
+msgid "System Temperatures"
+msgstr "Температури на системата"
+
+msgid "Fan Speeds"
+msgstr "Скорости на вентилатора"
+
+msgid "Detailed Sensor Data (sensors)"
+msgstr "Подробни данни от сензорите (sensors)"
+
+msgid "No SDIO devices detected"
+msgstr "Не са открити SDIO устройства"
+
+msgid "SDIO"
+msgstr "SDIO"
+
+msgid "Mhwd driver"
+msgstr "Драйвер Mhwd"
+
+msgid "Mhwd kernel"
+msgstr "Ядро Mhwd"
+
+msgid "Cmdline"
+msgstr "Команден ред"
+
+msgid "ACPI Interrupts"
+msgstr "ACPI прекъсвания"
+
+msgid "dmesg (errors)"
+msgstr "dmesg (грешки)"
+
+msgid "journalctl (errors)"
+msgstr "journalctl (грешки)"
+
+msgid "No additional information available"
+msgstr "Няма налична допълнителна информация"
+
+msgid "Upload timed out. Please check your internet connection and try again."
+msgstr ""
+"Времето за качване изтече. Моля, проверете интернет връзката си и опитайте "
+"отново."
+
+msgid "The curl command was not found. Please install curl."
+msgstr "Командата curl не беше намерена. Моля, инсталирайте curl."
+
+msgid "Failed to upload the file. Please check your internet connection."
+msgstr "Неуспешно качване на файла. Моля, проверете интернет връзката си."
+
+msgid "The server did not return a valid URL. Please try again."
+msgstr "Сървърът не върна валиден URL. Моля, опитайте отново."
+
 msgid ""
-"Your hardware report will be uploaded to filebin.net, a public file hosting service.\n"
+"The filebin.net service is temporarily under maintenance. Please try again "
+"in a few minutes or use the HTML export option."
+msgstr ""
+"Услугата filebin.net е временно в профилактика. Моля, опитайте отново след "
+"няколко минути или използвайте опцията за HTML експортиране."
+
+msgid ""
+"The filebin.net server is temporarily unavailable. Please try again later or "
+"use the HTML export option."
+msgstr ""
+"Сървърът filebin.net в момента не е наличен. Моля, опитайте отново по-късно "
+"или използвайте опцията за HTML експортиране."
+
+msgid ""
+"The filebin.net server returned an unexpected response. Please try again "
+"later or use the HTML export option."
+msgstr ""
+"Сървърът filebin.net върна неочакван отговор. Моля, опитайте отново по-късно "
+"или използвайте опцията за HTML експортиране."
+
+msgid ""
+"Upload the hardware report, without serial numbers, MAC or IP addresses, to "
+"filebin.net and print its link"
+msgstr ""
+"Качване на отчета за хардуера, без серийни номера, MAC и IP адреси, във "
+"filebin.net и извеждане на връзката към него"
+
+msgid ""
+"Save the hardware report, without serial numbers, MAC or IP addresses, to "
+"FILE"
+msgstr ""
+"Запазване на отчета за хардуера, без серийни номера, MAC и IP адреси, във "
+"ФАЙЛ"
+
+msgid "FILE"
+msgstr "ФАЙЛ"
+
+msgid ""
+"View detailed hardware information and share diagnostic reports.\n"
+"\n"
+"Collect comprehensive system data including CPU, GPU, memory, storage, "
+"network, and more. Export reports to HTML or share online."
+msgstr ""
+"Прегледайте подробна информация за хардуера и споделете диагностични "
+"отчети.\n"
+"\n"
+"Съберете обширни системни данни, включително CPU, GPU, памет, съхранение, "
+"мрежа и др. Експортирайте отчети в HTML или споделете онлайн."
+
+msgid "Special Thanks"
+msgstr "Специални благодарности"
+
+#, python-brace-format
+msgid ""
+"<p>Big Hardware Info {version} - Complete Rewrite:</p><ul><li>Comprehensive "
+"hardware detection</li><li>Export to HTML with modern design</li><li>Online "
+"sharing via filebin.net</li><li>Syntax highlighting for system files</"
+"li><li>USB/PCIe device distinction</li></ul>"
+msgstr ""
+"<p>Big Hardware Info {version} - Пълна преработка:</p><ul><li>Обширно "
+"откриване на хардуер</li><li>Експорт в HTML с модерен дизайн</li><li>Онлайн "
+"споделяне чрез filebin.net</li><li>Оцветяване на синтаксиса за системни "
+"файлове</li><li>Разграничаване на USB/PCIe устройства</li></ul>"
+
+msgid "Summary"
+msgstr "Обобщение"
+
+msgid "Overview of main hardware"
+msgstr "Преглед на основния хардуер"
+
+msgid "AI Help"
+msgstr "AI помощ"
+
+msgid "Pre-built prompts to ask an AI chatbot for help"
+msgstr "Готови подкани, с които да помолите AI чатбот за помощ"
+
+msgid "Processor"
+msgstr "Процесор"
+
+msgid "CPU information"
+msgstr "Информация за процесора"
+
+msgid "Graphics"
+msgstr "Графика"
+
+msgid "Video card information"
+msgstr "Информация за видеокартата"
+
+msgid "Webcams"
+msgstr "Уеб камери"
+
+msgid "Camera devices"
+msgstr "Камерни устройства"
+
+msgid "Motherboard"
+msgstr "Дънна платка"
+
+msgid "Motherboard and BIOS information"
+msgstr "Информация за дънната платка и BIOS"
+
+msgid "Memory"
+msgstr "Памет"
+
+msgid "RAM information"
+msgstr "Информация за RAM паметта"
+
+msgid "Audio"
+msgstr "Аудио"
+
+msgid "Sound devices"
+msgstr "Звукови устройства"
+
+msgid "Network"
+msgstr "Мрежа"
+
+msgid "Network devices and connections"
+msgstr "Мрежови устройства и връзки"
+
+msgid "Storage"
+msgstr "Съхранение"
+
+msgid "Storage devices"
+msgstr "Устройства за съхранение"
+
+msgid "Battery"
+msgstr "Батерия"
+
+msgid "Battery status"
+msgstr "Състояние на батерията"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Bluetooth devices"
+msgstr "Bluetooth устройства"
+
+msgid "USB Components"
+msgstr "USB компоненти"
+
+msgid "USB devices"
+msgstr "USB устройства"
+
+msgid "PCI Devices"
+msgstr "PCI устройства"
+
+msgid "PCI devices"
+msgstr "PCI устройства"
+
+msgid "System"
+msgstr "Система"
+
+msgid "System information"
+msgstr "Системна информация"
+
+msgid "Printers"
+msgstr "Принтери"
+
+msgid "Printer devices"
+msgstr "Печатащи устройства"
+
+msgid "Sensors"
+msgstr "Сензори"
+
+msgid "Temperature and fan sensors"
+msgstr "Сензори за температура и вентилатори"
+
+msgid "More Info"
+msgstr "Още информация"
+
+msgid "Raw system data and logs"
+msgstr "Необработени системни данни и журнали"
+
+msgid "Collecting Administrator Data"
+msgstr "Събиране на администраторски данни"
+
+msgid "Reading the hardware details only the administrator can see..."
+msgstr "Четене на хардуерните данни, видими само за администратора..."
+
+msgid "Hide"
+msgstr "Скриване"
+
+msgid "Admin data collected successfully"
+msgstr "Администраторските данни са събрани успешно"
+
+msgid "Failed to collect admin data"
+msgstr "Неуспешно събиране на администраторски данни"
+
+msgid "Admin Access Unavailable"
+msgstr "Няма достъп с администраторски права"
+
+msgid "The pkexec command is not available on this system."
+msgstr "Командата pkexec не е налична в тази система."
+
+msgid "OK"
+msgstr "ОК"
+
+msgid "Copy to clipboard"
+msgstr "Копиране в клипборда"
+
+msgid "N/A"
+msgstr "Н/Д"
+
+msgid "Share Report Online"
+msgstr "Споделяне на отчета онлайн"
+
+msgid ""
+"Your hardware report will be uploaded to filebin.net, a public file hosting "
+"service.\n"
 "\n"
 "The generated link will be publicly accessible for 7 days."
 msgstr ""
-"Вашият доклад за хардуер ще бъде качен на filebin.net, публична услуга за хостинг на файлове.\n"
+"Вашият отчет за хардуера ще бъде качен във filebin.net, публична услуга за "
+"хостинг на файлове.\n"
 "\n"
-"Създаденият линк ще бъде публично достъпен за 7 дни."
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 41
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 119
+"Създадената връзка ще бъде публично достъпна 7 дни."
+
 msgid "Export Hardware Report"
-msgstr "Експорт на доклад за хардуер"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 42
+msgstr "Експортиране на отчет за хардуера"
+
 msgid "Your hardware report will be saved as an HTML file."
-msgstr "Вашият доклад за хардуер ще бъде запазен като HTML файл."
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 60
+msgstr "Вашият отчет за хардуера ще бъде запазен като HTML файл."
+
 msgid ""
-"Sensitive data (serial numbers, MAC addresses) can be included. For privacy, it's recommended to "
-"exclude them when sharing."
+"Sensitive data (serial numbers, MAC addresses) can be included. For privacy, "
+"it's recommended to exclude them when sharing."
 msgstr ""
-"Чувствителни данни (серийни номера, MAC адреси) могат да бъдат включени. За защита на личните данни "
-"се препоръчва да ги изключите при споделяне."
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 74
+"Чувствителни данни (серийни номера, MAC адреси) могат да бъдат включени. За "
+"защита на личните данни се препоръчва да ги изключите при споделяне."
+
 msgid "Include sensitive information"
-msgstr "Включете чувствителна информация"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 88
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 93
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 172
+msgstr "Включване на чувствителна информация"
+
 msgid "Cancel"
 msgstr "Отмяна"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 89
+
 msgid "Share"
 msgstr "Сподели"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 94
+
 msgid "Export"
 msgstr "Експорт"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 128
+
 msgid "HTML files"
 msgstr "HTML файлове"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 159
+
 msgid "Uploading Report"
-msgstr "Качване на доклад"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 160
+msgstr "Качване на отчета"
+
 msgid "Generating and uploading your hardware report..."
-msgstr "Генериране и качване на вашия доклад за хардуер..."
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 267
-msgid "Report Uploaded Successfully"
-msgstr "Докладът е качен успешно."
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 268
-msgid "Your report has been uploaded. The link is available for 7 days."
-msgstr "Вашият доклад е качен. Връзката е налична за 7 дни."
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 288
-msgid "Copy URL to clipboard"
-msgstr "Копирайт URL в клипборда"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 305
-msgid "Tip: Click the copy button or select the URL to copy it."
-msgstr "Съвет: Щракнете бутона за копиране или изберете URL адреса, за да го копирате."
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 313
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 335
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 410
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 418
+msgstr "Генериране и качване на вашия отчет за хардуера..."
+
+msgid "Could not collect the data that needs administrator access."
+msgstr ""
+"Данните, които изискват администраторски достъп, не можаха да бъдат събрани."
+
+msgid "Nothing Was Shared"
+msgstr "Нищо не е споделено"
+
 msgid "Close"
 msgstr "Затвори"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 314
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 419
+
+msgid "Report Uploaded Successfully"
+msgstr "Отчетът е качен успешно"
+
+msgid "Your report has been uploaded. The link is available for 7 days."
+msgstr "Вашият отчет е качен. Връзката е налична за 7 дни."
+
+msgid "Copy URL to clipboard"
+msgstr "Копиране на URL адреса в клипборда"
+
+msgid "Tip: Click the copy button or select the URL to copy it."
+msgstr ""
+"Съвет: Щракнете бутона за копиране или изберете URL адреса, за да го "
+"копирате."
+
 msgid "Open in Browser"
 msgstr "Отвори в браузъра"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 333
+
 msgid "Upload Failed"
 msgstr "Неуспешно качване"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/dialogs.py, line: 334
+
 msgid ""
 "Could not upload the report:\n"
 "\n"
-msgstr "Не можа да се качи докладът:\n\n"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 408
+msgstr ""
+"Отчетът не можа да бъде качен:\n"
+"\n"
+
+msgid "Exporting Report"
+msgstr "Експортиране на отчета"
+
+msgid "Collecting the hardware data and writing the report..."
+msgstr "Събиране на хардуерните данни и записване на отчета..."
+
 msgid "Export Failed"
 msgstr "Експортът не успя"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/dialogs.py, line: 409
+
 msgid ""
 "Could not export the report:\n"
 "\n"
-msgstr "Не можа да експортира отчета:\n\n"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 415
+msgstr ""
+"Отчетът не можа да бъде експортиран:\n"
+"\n"
+
 msgid "Report Exported"
-msgstr "Докладът е експортиран"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/dialogs.py, line: 417
+msgstr "Отчетът е експортиран"
+
 msgid ""
 "Report saved successfully to:\n"
 "\n"
-msgstr "Докладът беше успешно запазен в:\n\n"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 432
+msgstr ""
+"Отчетът е запазен успешно в:\n"
+"\n"
+
 msgid "Failed to open browser"
-msgstr "Неуспешно отваряне на браузъра."
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 1972
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 26
-msgid "No battery detected (Desktop system)"
-msgstr "Не е открита батерия (десктоп система)"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 84
-# File: big-hardware-info/src/app/ui/renderers/sensors.py, line: 47
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 48
-# File: big-hardware-info/src/app/ui/main_window.py, line: 757
-# File: big-hardware-info/src/app/ui/main_window.py, line: 778
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 67
-msgid "Full Output"
-msgstr "Пълен изход"
-# 
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 61
-msgid "Battery"
-msgstr "Батерия"
-# 
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 111
-msgid "Condition"
-msgstr "Условие"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 38
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 112
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 132
-# File: big-hardware-info/src/app/ui/search.py, line: 193
-msgid "Type"
-msgstr "Тип"
-# 
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 113
-msgid "Cycles"
-msgstr "Цикли"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 260
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 117
-msgid "Voltage"
-msgstr "Напрежение"
-# 
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 118
-msgid "Min Voltage"
-msgstr "Минимално напрежение"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 119
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 139
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 163
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 241
-msgid "Serial"
-msgstr "Сериен"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 47
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 1450
+msgstr "Неуспешно отваряне на браузъра"
+
+msgid "About"
+msgstr "За програмата"
+
+msgid "Categories"
+msgstr "Категории"
+
+msgid "Refresh hardware information (Ctrl+R)"
+msgstr "Обнови информацията за хардуера (Ctrl+R)"
+
+msgid "Collect restricted data (requires admin)"
+msgstr "Събиране на ограничени данни (изисква администраторски права)"
+
+msgid "Search..."
+msgstr "Търсене..."
+
+msgid "Export Report"
+msgstr "Експорт на отчет"
+
+msgid "Share Online"
+msgstr "Сподели онлайн"
+
+msgid "Main Menu"
+msgstr "Главно меню"
+
+msgid "Collecting hardware information..."
+msgstr "Събиране на информация за хардуер..."
+
+msgid "Opening in browser..."
+msgstr "Отваряне в браузъра..."
+
+msgid "Copied:"
+msgstr "Копирано:"
+
+msgid "Copied to clipboard"
+msgstr "Копирано в клипборда"
+
+msgid "Requires Administrator"
+msgstr "Изисква администраторски права"
+
+#, python-brace-format
+msgid "Click to run as administrator and show {field}"
+msgstr "Щракнете, за да стартирате като администратор и да покажете {field}"
+
+msgid "Administrator Access Required"
+msgstr "Изисква се администраторски достъп"
+
+msgid ""
+"Some hardware information requires administrator privileges to access. Do "
+"you want to reload with elevated access?"
+msgstr ""
+"Някои хардуерни данни изискват администраторски права за достъп. Искате ли "
+"да презаредите с повишени права?"
+
+msgid "Reload as Admin"
+msgstr "Презареди като администратор"
+
+msgid "Copy category data to clipboard"
+msgstr "Копиране на данните от категорията в клипборда"
+
+msgid "No data to copy"
+msgstr "Няма данни за копиране"
+
+msgid "Data copied to clipboard"
+msgstr "Данните са копирани в клипборда"
+
 #, python-format
 msgid "Show prompt list (%d available)"
-msgstr "Покажи списък с подканите (%d налични)"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 77
+msgstr "Показване на списъка с подкани (%d налични)"
+
 msgid "AI Help — Ready Prompts"
-msgstr "AI помощ — Готови подсказки"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 82
+msgstr "AI помощ — готови подкани"
+
 #, python-format
 msgid ""
-"%(n)d ready prompts for common Linux desktop issues (Wi-Fi, suspend, GPU, audio, updates…). Click a "
-"row to review and copy. Replies in %(lang)s; sensitive data (MAC, IP, serial) is removed before "
-"sharing."
+"%(n)d ready prompts for common Linux desktop issues (Wi-Fi, suspend, GPU, "
+"audio, updates…). Click a row to review and copy. Replies in %(lang)s; "
+"sensitive data (MAC, IP, serial) is removed before sharing."
 msgstr ""
-"%(n)d готови подсказки за често срещани проблеми с Linux десктоп (Wi-Fi, заспиване, GPU, аудио, "
-"актуализации…). Кликнете върху ред, за да прегледате и копирате. Отговори на %(lang)s; чувствителни "
-"данни (MAC, IP, сериен номер) са премахнати преди споделяне."
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 104
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 1447
+"%(n)d готови подкани за чести проблеми с Linux на настолен компютър (Wi-Fi, "
+"заспиване, GPU, аудио, актуализации…). Щракнете върху ред, за да го "
+"прегледате и копирате. Език на отговорите: %(lang)s; чувствителните данни "
+"(MAC, IP, сериен номер) се премахват преди споделяне."
+
 msgid "Filter prompts (e.g. wifi, suspend, nvidia, pacman)…"
-msgstr "Филтрирайте подканите (напр. wifi, суспендиране, nvidia, pacman)…"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 150
+msgstr "Филтриране на подканите (напр. wifi, заспиване, nvidia, pacman)…"
+
 msgid "Copy prompt to clipboard"
-msgstr "Копирайте подсказката в клипборда."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 160
+msgstr "Копиране на подканата в клипборда"
+
 msgid "Open editor / preview"
-msgstr "Отворете редактора / прегледа"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 229
+msgstr "Отваряне на редактора / прегледа"
+
 #, python-format
 msgid "Edit the <fill in> placeholders, then press Copy. Reply in %(lang)s."
-msgstr "Редактирайте запълнените <fill in> места, след това натиснете Копирай."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 260
+msgstr ""
+"Попълнете полетата <fill in>, след което натиснете „Копиране“. Език на "
+"отговора: %(lang)s."
+
 msgid "Reset"
 msgstr "Нулиране"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 261
+
 msgid "Restore the original template"
-msgstr "Възстановете оригиналния шаблон."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/network.py, line: 227
+msgstr "Възстановяване на оригиналния шаблон"
+
 msgid "Copy"
-msgstr "Копирайт"
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 20
-msgid "No motherboard information available"
-msgstr "Няма налична информация за дънната платка."
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 29
-# File: big-hardware-info/src/app/ui/search.py, line: 73
-# File: big-hardware-info/src/app/ui/search.py, line: 221
-# File: big-hardware-info/src/app/ui/search.py, line: 222
-msgid "Motherboard"
-msgstr "Дънна платка"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 37
-# File: big-hardware-info/src/app/ui/search.py, line: 195
-msgid "Manufacturer"
-msgstr "Производител"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 39
-# File: big-hardware-info/src/app/ui/search.py, line: 92
-# File: big-hardware-info/src/app/ui/search.py, line: 213
-msgid "System"
-msgstr "Система"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 40
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 162
-msgid "Firmware"
-msgstr "Фърмуер"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 44
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 295
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 311
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 324
-msgid "Version"
-msgstr "Версия"
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 45
-msgid "BIOS Vendor"
-msgstr "Доставчик на BIOS"
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 46
-msgid "BIOS Version"
-msgstr "Версия на BIOS"
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 47
-msgid "BIOS Date"
-msgstr "Дата на BIOS"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/printers.py, line: 55
-msgid "Printer Details"
-msgstr "Детайли на принтера"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2395
-msgid "No printers configured"
-msgstr "Няма конфигурирани принтери"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/printers.py, line: 75
-msgid "Configure printers in System Settings"
-msgstr "Конфигурирайте принтери в Настройки на системата"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: src/big_hardware_info/ui/sections.py, line: 97
-# File: src/big_hardware_info/ui/sections.py, line: 102
-# File: src/big_hardware_info/ui/sections.py, line: 103
-# File: src/big_hardware_info/ui/sections.py, line: 104
-# File: src/big_hardware_info/ui/sections.py, line: 285
-# File: src/big_hardware_info/ui/renderers/printers.py, line: 93
-msgid "Unknown"
-msgstr "Неизвестен"
-# 
-# File: src/big_hardware_info/ui/renderers/printers.py, line: 95
-msgid "Idle"
-msgstr "Неактивен"
-# 
-# File: src/big_hardware_info/ui/renderers/printers.py, line: 97
-msgid "Printing"
-msgstr "Печатане"
-# 
-# File: src/big_hardware_info/ui/renderers/printers.py, line: 99
-msgid "Disabled"
-msgstr "Деактивиран"
-# 
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 44
-msgid "No PCI devices detected"
-msgstr "Не са открити PCI устройства."
-# 
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 64
-msgid "Hardware Devices"
-msgstr "Хардуерни устройства"
-# 
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 86
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 174
-msgid "Unknown Device"
-msgstr "Непознато устройство"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 336
-# File: big-hardware-info/src/app/ui/sections.py, line: 542
-# File: big-hardware-info/src/app/ui/renderers/bluetooth.py, line: 58
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 110
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 230
-# File: big-hardware-info/src/app/ui/renderers/webcams.py, line: 80
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 106
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 180
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 267
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 119
-# File: big-hardware-info/src/app/ui/views/network.py, line: 153
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 135
-msgid "info"
-msgstr "информация"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 337
-# File: big-hardware-info/src/app/ui/sections.py, line: 543
-# File: big-hardware-info/src/app/ui/renderers/bluetooth.py, line: 59
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 111
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 231
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 107
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 181
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 268
-msgid "View device info on Linux Hardware Database"
-msgstr "Преглед на информация за устройството в базата данни за хардуер на Linux"
-# 
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 130
-msgid "Category"
-msgstr "Категория"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 329
-# File: big-hardware-info/src/app/ui/renderers/bluetooth.py, line: 51
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 131
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 130
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 149
-# File: big-hardware-info/src/app/ui/views/network.py, line: 117
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 109
-msgid "Bus ID"
-msgstr "Идентификатор на шина"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 325
-# File: big-hardware-info/src/app/ui/sections.py, line: 528
-# File: big-hardware-info/src/app/ui/renderers/bluetooth.py, line: 47
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 132
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 129
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 150
-# File: big-hardware-info/src/app/ui/views/network.py, line: 118
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 110
+msgstr "Копиране"
+
+msgid "Charging"
+msgstr "Зарежда се"
+
+msgid "Discharging"
+msgstr "Разрежда се"
+
+msgid "Full"
+msgstr "Напълно заредена"
+
+msgid "Not charging"
+msgstr "Не се зарежда"
+
+msgid "Condition"
+msgstr "Състояние"
+
+msgid "Type"
+msgstr "Тип"
+
+msgid "Cycles"
+msgstr "Цикли"
+
+msgid "Voltage"
+msgstr "Напрежение"
+
+msgid "Min Voltage"
+msgstr "Минимално напрежение"
+
+msgid "Serial"
+msgstr "Сериен номер"
+
+msgid "No Bluetooth devices detected"
+msgstr "Не са открити Bluetooth устройства"
+
+msgid "Unknown Bluetooth Device"
+msgstr "Неизвестно Bluetooth устройство"
+
+msgid "Vendor"
+msgstr "Доставчик"
+
 msgid "Chip ID"
 msgstr "Идентификатор на чипа"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 330
-# File: big-hardware-info/src/app/ui/sections.py, line: 529
-# File: big-hardware-info/src/app/ui/renderers/bluetooth.py, line: 52
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 136
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 136
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 142
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 242
-# File: big-hardware-info/src/app/ui/views/network.py, line: 111
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 104
+
+msgid "Bus ID"
+msgstr "Идентификатор на шина"
+
 msgid "Driver"
 msgstr "Драйвер"
-# 
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 137
+
+msgid "info"
+msgstr "информация"
+
+msgid "View device info on Linux Hardware Database"
+msgstr ""
+"Преглед на информация за устройството в базата данни за хардуер на Linux"
+
+msgid "No motherboard information available"
+msgstr "Няма налична информация за дънната платка"
+
+msgid "Manufacturer"
+msgstr "Производител"
+
+msgid "Firmware"
+msgstr "Фърмуер"
+
+msgid "Version"
+msgstr "Версия"
+
+msgid "BIOS Vendor"
+msgstr "Доставчик на BIOS"
+
+msgid "BIOS Version"
+msgstr "Версия на BIOS"
+
+msgid "BIOS Date"
+msgstr "Дата на BIOS"
+
+msgid "Board Serial"
+msgstr "Сериен номер на дънната платка"
+
+msgid "UUID"
+msgstr "UUID"
+
+msgid "No PCI devices detected"
+msgstr "Не са открити PCI устройства"
+
+msgid "Hardware Devices"
+msgstr "Хардуерни устройства"
+
+msgid "Unknown Device"
+msgstr "Неизвестно устройство"
+
+msgid "Category"
+msgstr "Категория"
+
 msgid "Rev"
-msgstr "Рев"
-# 
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 138
+msgstr "Ревизия"
+
 msgid "Kernel Module"
 msgstr "Ядрен модул"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/pci.py, line: 154
+
+#, python-format
+msgid "Bus: %s"
+msgstr "Шина: %s"
+
+#, python-format
+msgid "Class: %s"
+msgstr "Клас: %s"
+
+msgid "Configure printers in System Settings"
+msgstr "Конфигурирайте принтери в Настройки на системата"
+
+msgid "No sensor data available"
+msgstr "Няма налични данни от сензора"
+
+msgid ""
+"Save a complete HTML report of your hardware to share with support or keep "
+"for reference."
+msgstr ""
+"Запазете пълен HTML отчет за вашия хардуер, за да го споделите с поддръжката "
+"или да го запазите за справка."
+
+msgid ""
+"Upload your hardware report to get a shareable link for forums or support "
+"tickets."
+msgstr ""
+"Качете отчета за хардуера си, за да получите връзка за споделяне във форуми "
+"или в заявки за поддръжка."
+
+msgid "Used"
+msgstr "Използвано"
+
+msgid "Size"
+msgstr "Размер"
+
+msgid "Free"
+msgstr "Свободно"
+
+msgid "Distro"
+msgstr "Дистрибуция"
+
+msgid "Video"
+msgstr "Видео"
+
+msgid "Install Date"
+msgstr "Дата на инсталиране"
+
+msgid "Kernel"
+msgstr "Ядро"
+
+msgid "=== Usage Overview ==="
+msgstr "=== Общ преглед на използването ==="
+
+msgid "  Used:"
+msgstr "  Използвано:"
+
+msgid "  Usage:"
+msgstr "  Използване:"
+
+msgid "  Size:"
+msgstr "  Размер:"
+
+msgid "  Free:"
+msgstr "  Свободно:"
+
+msgid "=== System Info ==="
+msgstr "=== Информация за системата ==="
+
+msgid "Distro:"
+msgstr "Дистрибуция:"
+
+msgid "Video:"
+msgstr "Видео:"
+
+msgid "Install Date:"
+msgstr "Дата на инсталиране:"
+
+msgid "Kernel:"
+msgstr "Ядро:"
+
+msgid "No system information available"
+msgstr "Няма налична системна информация"
+
+msgid "Compilers"
+msgstr "Компилатори"
+
+msgid "Flatpak Packages"
+msgstr "Flatpak пакети"
+
+msgid "Linux"
+msgstr "Linux"
+
+msgid "Hostname"
+msgstr "Име на хост"
+
+msgid "Desktop"
+msgstr "Работна среда"
+
+msgid "Shell"
+msgstr "Обвивка"
+
+msgid "Init System"
+msgstr "Система за инициализация"
+
+msgid "Session Type"
+msgstr "Тип сесия"
+
+msgid "Uptime"
+msgstr "Време на работа"
+
+msgid "Window Manager"
+msgstr "Мениджър на прозорци"
+
+msgid "Terminal"
+msgstr "Терминал"
+
+msgid "Display Manager"
+msgstr "Дисплей мениджър"
+
+msgid "Compositor"
+msgstr "Композитор"
+
+msgid "Processes"
+msgstr "Процеси"
+
+msgid "Packages"
+msgstr "Пакети"
+
+msgid "Locale"
+msgstr "Локализация"
+
+msgid "Top Processes"
+msgstr "Най-натоварващи процеси"
+
+msgid "CPU Usage"
+msgstr "Използване на процесора"
+
+msgid "Packages & Repositories"
+msgstr "Пакети и хранилища"
+
+msgid "Active Repositories"
+msgstr "Активни хранилища"
+
+msgid "Class"
+msgstr "Клас"
+
+msgid "Speed"
+msgstr "Скорост"
+
+msgid "Ports"
+msgstr "Портове"
+
+msgid "Device ID"
+msgstr "Идентификатор на устройството"
+
+msgid "Bus"
+msgstr "Шина"
+
+msgid "Hub"
+msgstr "Хъб"
+
 #, python-brace-format
-msgid "System Controllers & Bridges ({count} devices)"
-msgstr "Системни контролери и мостове ({count} устройства)"
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 513
+msgid "{count} port"
+msgid_plural "{count} ports"
+msgstr[0] "{count} порт"
+msgstr[1] "{count} порта"
+
+msgid "Mode"
+msgstr "Режим"
+
+#, python-brace-format
+msgid "System USB Controllers ({count} device)"
+msgid_plural "System USB Controllers ({count} devices)"
+msgstr[0] "Системни USB контролери ({count} устройство)"
+msgstr[1] "Системни USB контролери ({count} устройства)"
+
 msgid "No webcams detected"
 msgstr "Не са открити уебкамери"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/webcams.py, line: 81
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 122
-# File: big-hardware-info/src/app/ui/views/network.py, line: 156
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 138
+
 msgid ""
 "View device info on Linux Hardware Database\n"
 "See driver compatibility and troubleshooting tips"
 msgstr ""
-"Преглед на информация за устройството в базата данни за хардуер на Linux  \n"
-"Вижте съвместимост на драйверите и съвети за отстраняване на проблеми"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 526
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 231
+"Преглед на информация за устройството в базата данни за хардуер на Linux\n"
+"Вижте съвместимостта на драйверите и съвети за отстраняване на проблеми"
+
 msgid "Resolution"
 msgstr "Разделителна способност"
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 527
+
 msgid "Format"
 msgstr "Формат"
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 533
+
 msgid "Colorspace"
 msgstr "Цветово пространство"
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 534
+
 msgid "Max FPS"
 msgstr "Максимални FPS"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 536
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 171
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 156
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 313
-msgid "Device"
-msgstr "Устройство"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 535
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 143
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 312
+
 msgid "Driver Version"
 msgstr "Версия на драйвера"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 220
-msgid "Export Report"
-msgstr "Експорт на отчет"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 36
-msgid "Save a complete HTML report of your hardware to share with support or keep for reference."
-msgstr ""
-"Запазете пълен HTML отчет за вашия хардуер, за да го споделите с поддръжката или да го запазите за "
-"справка."
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 221
-msgid "Share Online"
-msgstr "Сподели онлайн"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 48
-msgid "Upload your hardware report to get a shareable link for forums or support tickets."
-msgstr "Качете отчета за хардуера си, за да получите споделима връзка за форуми или поддръжка на билети."
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 89
-# File: big-hardware-info/src/app/ui/sections.py, line: 109
-# File: big-hardware-info/src/app/ui/renderers/summary.py, line: 72
-# File: big-hardware-info/src/app/ui/renderers/summary.py, line: 77
-msgid "Usage Overview"
-msgstr "Общ преглед на използването"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 97
-msgid "Memory RAM:"
-msgstr "Памет RAM:"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 299
-msgid "Used"
-msgstr "Използвано"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 128
-msgid "Root Partition:"
-msgstr "Коренен дял:"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 153
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 295
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 233
-msgid "Size"
-msgstr "Размер"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 138
-msgid "Free"
-msgstr "Безплатно"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 183
-# File: big-hardware-info/src/app/ui/sections.py, line: 203
-# File: big-hardware-info/src/app/ui/renderers/summary.py, line: 145
-# File: big-hardware-info/src/app/ui/renderers/summary.py, line: 156
-msgid "System Info"
-msgstr "Информация за системата"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 173
-msgid "Distro"
-msgstr "Дистрибуция"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 174
-msgid "Video"
-msgstr "Видео"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 175
-msgid "Install Date"
-msgstr "Дата на инсталиране"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 114
-# File: big-hardware-info/src/app/ui/search.py, line: 291
-msgid "Kernel"
-msgstr "Ядро"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 206
-msgid "=== Usage Overview ==="
-msgstr "=== Преглед на употребата ==="
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 209
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 222
-msgid "  Used:"
-msgstr "Използвано:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 210
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 224
-msgid "  Usage:"
-msgstr "Използване:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 221
-msgid "  Size:"
-msgstr "Размер:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 223
-msgid "  Free:"
-msgstr "Безплатно:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 223
-msgid "=== System Info ==="
-msgstr "=== Информация за системата ==="
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 231
-msgid "Distro:"
-msgstr "Дистрибуция:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 233
-msgid "Video:"
-msgstr "Видео:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 235
-msgid "Install Date:"
-msgstr "Дата на инсталиране:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 236
-msgid "Kernel:"
-msgstr "Ядро:"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 24
-msgid "No system information available"
-msgstr "Няма налична системна информация"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 37
-msgid "Compilers"
-msgstr "Компилатори"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 44
-msgid "Flatpak Packages"
-msgstr "Flatpak пакети"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 90
-msgid "Linux"
-msgstr "Линукс"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 113
-msgid "Hostname"
-msgstr "Име на хост"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 115
-msgid "Desktop"
-msgstr "Работен плот"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 117
-msgid "Shell"
-msgstr "Обвивка"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 122
-msgid "Init System"
-msgstr "Инициализиране на система"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 123
-msgid "Session Type"
-msgstr "Тип сесия"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 126
-msgid "Uptime"
-msgstr "Наличност"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 116
-msgid "Window Manager"
-msgstr "Мениджър на прозорци"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 118
-msgid "Terminal"
-msgstr "Терминал"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 124
-msgid "Display Manager"
-msgstr "Дисплей мениджър"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 125
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 283
-msgid "Compositor"
-msgstr "Композиратор"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 127
-msgid "Processes"
-msgstr "Процеси"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 128
-msgid "Packages"
-msgstr "Пакети"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 129
-msgid "Locale"
-msgstr "Локализация"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 173
-msgid "Top Processes"
-msgstr "Най-важни процеси"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 182
-msgid "CPU Usage"
-msgstr "Използване на ЦПУ"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 189
-msgid "Memory Usage"
-msgstr "Използване на паметта"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 220
-msgid "Packages & Repositories"
-msgstr "Пакети и хранилища"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/system.py, line: 258
-msgid "Active Repositories"
-msgstr "Активни хранилища"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 307
-# File: big-hardware-info/src/app/ui/renderers/bluetooth.py, line: 25
-msgid "No Bluetooth devices detected"
-msgstr "Не са открити Bluetooth устройства."
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 255
-# File: big-hardware-info/src/app/ui/sections.py, line: 324
-# File: big-hardware-info/src/app/ui/renderers/bluetooth.py, line: 46
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 154
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 141
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 297
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 325
-# File: big-hardware-info/src/app/ui/views/network.py, line: 110
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 103
-msgid "Vendor"
-msgstr "Доставчик"
-# 
-# File: big-hardware-info/src/app/ui/renderers/sensors.py, line: 24
-msgid "No sensor data available"
-msgstr "Няма налични данни от сензора"
-# 
-# File: big-hardware-info/src/app/ui/renderers/sensors.py, line: 30
-msgid "System Temperatures"
-msgstr "Температури на системата"
-# 
-# File: big-hardware-info/src/app/ui/renderers/sensors.py, line: 36
-msgid "Fan Speeds"
-msgstr "Скорости на вентилатора"
-# 
-# File: big-hardware-info/src/app/ui/renderers/sensors.py, line: 42
-msgid "Detailed Sensor Data (sensors)"
-msgstr "Подробни данни за сензорите (сензори)"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2110
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2116
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 35
-msgid "No USB devices found"
-msgstr "Не са намерени USB устройства"
-# 
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 43
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 66
-msgid "Connected Devices"
-msgstr "Свързани устройства"
-# 
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 131
-msgid "Class"
-msgstr "Клас"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 137
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 155
-# File: big-hardware-info/src/app/ui/views/network.py, line: 113
-msgid "Speed"
-msgstr "Скорост"
-# 
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 138
-msgid "Ports"
-msgstr "Портове"
-# 
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 166
-msgid "Device ID"
-msgstr "Идентификатор на устройството"
-# 
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 167
-msgid "Bus"
-msgstr "Автобус"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/usb.py, line: 194
-msgid "USB Hubs & Controllers"
-msgstr "USB хъбове и контролери"
-# 
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 221
-msgid "Hub"
-msgstr "Хъб"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/usb.py, line: 233
-msgid "ports"
-msgstr "портове"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/usb.py, line: 237
-msgid "Mode"
-msgstr "Режим"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/usb.py, line: 280
-#, python-brace-format
-msgid "System USB Controllers ({count} devices)"
-msgstr "Системни USB контролери ({count} устройства)"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 70
-msgid "Processor"
-msgstr "Процесор"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 71
-msgid "Graphics"
-msgstr "Графика"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 72
-msgid "Memory"
-msgstr "Памет"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 74
-msgid "Audio"
-msgstr "Аудио"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 75
-msgid "Network"
-msgstr "Мрежа"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 76
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 68
-msgid "Storage"
-msgstr "Съхранение"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 77
-msgid "PCI Devices"
-msgstr "PCI устройства"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 78
-msgid "USB Devices"
-msgstr "USB устройства"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 191
+
+#, python-format
+msgid "Driver: %s"
+msgstr "Драйвер: %s"
+
+#, python-format
+msgid "Search Results for \"%s\""
+msgstr "Резултати от търсенето за „%s“"
+
+#, python-format
+msgid "%(cores)s cores, %(threads)s threads"
+msgstr "Ядра: %(cores)s, нишки: %(threads)s"
+
+msgid "System Memory"
+msgstr "Системна памет"
+
 msgid "Slot"
 msgstr "Слот"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 197
+
 msgid "Part Number"
 msgstr "Номер на частта"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 214
-# File: big-hardware-info/src/app/ui/search.py, line: 294
+
 msgid "System Information"
 msgstr "Информация за системата"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 289
+
+#, python-format
+msgid "Interface: %s"
+msgstr "Интерфейс: %s"
+
+#, python-format
+msgid "Size: %s"
+msgstr "Размер: %s"
+
 msgid "Distribution"
-msgstr "Разпределение"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 321
+msgstr "Дистрибуция"
+
+#, python-format
+msgid "Kernel: %s"
+msgstr "Ядро: %s"
+
 msgid "No results found"
 msgstr "Няма намерени резултати"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 325
+
 msgid "Try a different search term"
-msgstr "Опитайте с различен термин за търсене."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/base.py, line: 388
-msgid "No data available"
-msgstr "Няма налични данни"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 56
-msgid "No network information available"
-msgstr "Няма налична информация за мрежата."
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 63
-msgid "No network devices found"
-msgstr "Не са намерени мрежови устройства"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 75
-msgid "Unknown Network Device"
-msgstr "Непознато мрежово устройство"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 88
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 85
+msgstr "Опитайте с друг термин за търсене"
+
+msgid "Copy content to clipboard"
+msgstr "Копиране на съдържанието в клипборда"
+
+#, python-format
+msgid "... %d more line hidden"
+msgid_plural "... %d more lines hidden"
+msgstr[0] "... още %d скрит ред"
+msgstr[1] "... още %d скрити реда"
+
+msgid "Show all"
+msgstr "Показване на всичко"
+
+msgid "Show less"
+msgstr "Показване на по-малко"
+
+#, python-format
+msgid "Showing all %d line"
+msgid_plural "Showing all %d lines"
+msgstr[0] "Показан е %d ред"
+msgstr[1] "Показани са всички %d реда"
+
+msgid "No audio information available"
+msgstr "Няма налична аудио информация"
+
+msgid "Unknown Audio Device"
+msgstr "Неизвестно аудио устройство"
+
 msgid "USB"
 msgstr "USB"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 151
-# File: big-hardware-info/src/app/ui/views/network.py, line: 98
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 95
+
 msgid "PCIe"
 msgstr "PCIe"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 112
+
+msgid "Class ID"
+msgstr "Идентификатор на класа"
+
+msgid "Copy device info"
+msgstr "Копиране на информацията за устройството"
+
+msgid "No data available"
+msgstr "Няма налични данни"
+
+msgid "No CPU information available"
+msgstr "Няма налична информация за процесора"
+
+msgid "Copy CPU info"
+msgstr "Копиране на информацията за процесора"
+
+msgid "Cores"
+msgstr "Ядра"
+
+msgid "Architecture"
+msgstr "Архитектура"
+
+msgid "Bits"
+msgstr "Битове"
+
+msgid "Generation"
+msgstr "Поколение"
+
+msgid "Process"
+msgstr "Технологичен процес"
+
+msgid "Built"
+msgstr "Произведен"
+
+msgid "Scaling"
+msgstr "Мащабиране"
+
+msgid "Family"
+msgstr "Семейство"
+
+msgid "Model ID"
+msgstr "Идентификатор на модела"
+
+msgid "Stepping"
+msgstr "Stepping"
+
+msgid "Microcode"
+msgstr "Микрокод"
+
+msgid "Bogomips"
+msgstr "Bogomips"
+
+msgid "=== Processor ==="
+msgstr "=== Процесор ==="
+
+msgid "Model:"
+msgstr "Модел:"
+
+msgid "Cores/Threads:"
+msgstr "Ядра/нишки:"
+
+msgid "Architecture:"
+msgstr "Архитектура:"
+
+msgid "Bits:"
+msgstr "Битове:"
+
+msgid "Max Speed:"
+msgstr "Максимална скорост:"
+
+msgid "L3 Cache:"
+msgstr "L3 кеш:"
+
+msgid "No disk information available"
+msgstr "Няма налична информация за диска"
+
+msgid "Unknown Drive"
+msgstr "Неизвестен диск"
+
+msgid "Lanes"
+msgstr "Линии"
+
+msgid "Temp"
+msgstr "Температура"
+
+msgid "Mounted Partitions"
+msgstr "Монтирани дялове"
+
+msgid "Mounted at"
+msgstr "Монтирано на"
+
+msgid "No GPU information available"
+msgstr "Няма налична информация за GPU"
+
+msgid "No GPU devices found"
+msgstr "Не са намерени GPU устройства"
+
+msgid "Unknown GPU"
+msgstr "Неизвестен GPU"
+
+msgid "Video Memory"
+msgstr "Видео памет"
+
+msgid "Active Ports"
+msgstr "Активни портове"
+
+msgid "Empty Ports"
+msgstr "Празни портове"
+
+msgid "Monitor"
+msgstr "Монитор"
+
+msgid "Model"
+msgstr "Модел"
+
+msgid "Refresh Rate"
+msgstr "Честота на опресняване"
+
+msgid "Diagonal"
+msgstr "Диагонал"
+
+msgid "Aspect Ratio"
+msgstr "Съотношение на страните"
+
+msgid "DPI"
+msgstr "DPI"
+
+msgid "Gamma"
+msgstr "Гама"
+
+msgid "Built Year"
+msgstr "Година на производство"
+
+msgid "Max Resolution"
+msgstr "Максимална разделителна способност"
+
+msgid "Min Resolution"
+msgstr "Минимална разделителна способност"
+
+msgid "Mapped"
+msgstr "Съпоставен"
+
+msgid "Display"
+msgstr "Дисплей"
+
+msgid "With"
+msgstr "Със"
+
+msgid "Driver Loaded"
+msgstr "Драйверът е зареден"
+
+msgid "GPU"
+msgstr "GPU"
+
+msgid "Compatibility"
+msgstr "Съвместимост"
+
+msgid "GLX Version"
+msgstr "GLX версия"
+
+msgid "Direct Render"
+msgstr "Директно рендериране"
+
+msgid "Renderer"
+msgstr "Рендерер"
+
+msgid "Device Type"
+msgstr "Тип на устройството"
+
+msgid "No memory information available"
+msgstr "Няма налична информация за паметта"
+
+msgid "Total Memory:"
+msgstr "Обща памет:"
+
+msgid "Copy memory info"
+msgstr "Копиране на информацията за паметта"
+
+msgid "used"
+msgstr "използвани"
+
+msgid "Capacity"
+msgstr "Капацитет"
+
+msgid "Modules"
+msgstr "Модули"
+
+msgid "Slots"
+msgstr "Слотове"
+
+msgid "Max Module Size"
+msgstr "Максимален размер на модула"
+
+msgid "ECC"
+msgstr "ECC"
+
+msgid "Volts"
+msgstr "Волтове"
+
+msgid "Swap / ZRAM"
+msgstr "Swap / ZRAM"
+
+msgid "Kernel Settings"
+msgstr "Настройки на ядрото"
+
+msgid "Swappiness"
+msgstr "Swappiness"
+
+msgid "Cache Pressure"
+msgstr "Натиск върху кеша"
+
+msgid "ZSwap"
+msgstr "ZSwap"
+
+msgid "Compressor"
+msgstr "Компресор"
+
+msgid "Priority:"
+msgstr "Приоритет:"
+
+msgid "Compression:"
+msgstr "Компресия:"
+
+msgid "Device:"
+msgstr "Устройство:"
+
+msgid "=== Memory ==="
+msgstr "=== Памет ==="
+
+msgid "Usage:"
+msgstr "Използване:"
+
+msgid "Capacity:"
+msgstr "Капацитет:"
+
+msgid "Modules:"
+msgstr "Модули:"
+
+msgid "Slots:"
+msgstr "Слотове:"
+
+msgid "No network information available"
+msgstr "Няма налична информация за мрежата"
+
+msgid "No network devices found"
+msgstr "Не са намерени мрежови устройства"
+
+msgid "Unknown Network Device"
+msgstr "Неизвестно мрежово устройство"
+
 msgid "Interface"
 msgstr "Интерфейс"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 119
+
 msgid "MAC"
-msgstr "МАК"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 205
+msgstr "MAC"
+
 msgid "IPv4"
 msgstr "IPv4"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 209
+
 msgid "IPv6"
 msgstr "IPv6"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/network.py, line: 241
+
 #, python-brace-format
 msgid "Virtual Networks ({count})"
 msgstr "Виртуални мрежи ({count})"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 272
+
 msgid "Virtual"
 msgstr "Виртуален"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 305
+
 msgid "Type:"
 msgstr "Тип:"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 318
+
 msgid "Driver:"
 msgstr "Драйвер:"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 331
+
 msgid "MAC:"
 msgstr "MAC:"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 344
+
 msgid "IPv4:"
 msgstr "IPv4:"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 357
+
 msgid "IPv6:"
 msgstr "IPv6:"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 372
+
 msgid "Speed:"
 msgstr "Скорост:"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 385
+
 msgid "Bus ID:"
 msgstr "Идентификатор на шина:"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 318
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 354
-# File: big-hardware-info/src/app/ui/views/network.py, line: 408
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 185
-msgid "Copy device info"
-msgstr "Копирай информация за устройството"
-# 
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 52
-msgid "No audio information available"
-msgstr "Няма налична аудио информация"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 1782
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 58
-msgid "No audio devices found"
-msgstr "Не са намерени аудио устройства."
-# 
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 72
-msgid "Unknown Audio Device"
-msgstr "Непознато аудио устройство"
-# 
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 105
-msgid "Class ID"
-msgstr "Идентификатор на класа"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 67
-msgid "No memory information available"
-msgstr "Няма налична информация за паметта"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 88
-msgid "Total Memory:"
-msgstr "Обща памет:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 98
-msgid "Copy memory info"
-msgstr "Копирай информация за паметта"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/disk.py, line: 103
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 120
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 423
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 462
-msgid "Used:"
-msgstr "Използвано:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 140
-msgid "used"
-msgstr "използван"
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 262
-msgid "Capacity"
-msgstr "Капацитет"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 152
-msgid "Modules"
-msgstr "Модули"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 154
-msgid "Slots"
-msgstr "Слотове"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 158
-msgid "Max Module Size"
-msgstr "Максимален размер на модула"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 162
-msgid "ECC"
-msgstr "ЕЦК"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 232
-msgid "Memory Modules"
-msgstr "Модули памет"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 296
-msgid "Volts"
-msgstr "Волтове"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 337
-msgid "Swap / ZRAM"
-msgstr "Смяна / ZRAM"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 353
-msgid "Kernel Settings"
-msgstr "Настройки на ядрото"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 359
-msgid "Swappiness"
-msgstr "Сменяемост"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 360
-msgid "Cache Pressure"
-msgstr "Налягане на кеша"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 361
-msgid "ZSwap"
-msgstr "ZSwap"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 362
-msgid "Compressor"
-msgstr "Компресор"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 434
-msgid "Priority:"
-msgstr "Приоритет:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 436
-msgid "Compression:"
-msgstr "Сжатие:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 438
-msgid "Device:"
-msgstr "Устройство:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 469
-msgid "=== Memory ==="
-msgstr "=== Памет ==="
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 461
-msgid "Total:"
-msgstr "Общо:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 463
-msgid "Usage:"
-msgstr "Използване:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 473
-msgid "Capacity:"
-msgstr "Капацитет:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 475
-msgid "Modules:"
-msgstr "Модули:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 477
-msgid "Slots:"
-msgstr "Слотове:"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 49
-msgid "No GPU information available"
-msgstr "Няма налична информация за GPU."
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 61
-msgid "No GPU devices found"
-msgstr "Не са намерени GPU устройства."
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 104
-msgid "Unknown GPU"
-msgstr "Непозната GPU"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/gpu.py, line: 161
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 1596
-msgid "Shared"
-msgstr "Споделено"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 144
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 301
-msgid "Video Memory"
-msgstr "Видео памет"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 145
-msgid "Architecture"
-msgstr "Архитектура"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 152
-msgid "Active Ports"
-msgstr "Активни портове"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 153
-msgid "Empty Ports"
-msgstr "Празни портове"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 203
-msgid "Monitors"
-msgstr "Монитори"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 211
-msgid "Monitor"
-msgstr "Монитор"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 252
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 230
-msgid "Model"
-msgstr "Модел"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 232
-msgid "Refresh Rate"
-msgstr "Честота на опресняване"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 234
-msgid "Diagonal"
-msgstr "Диагонален"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 235
-msgid "Aspect Ratio"
-msgstr "Степен на страните"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 236
-msgid "DPI"
-msgstr "DPI"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 237
-msgid "Gamma"
-msgstr "Гама"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 238
-msgid "Built Year"
-msgstr "Година на изграждане"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 239
-msgid "Max Resolution"
-msgstr "Максимална резолюция"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 240
-msgid "Min Resolution"
-msgstr "Минимална резолюция"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 243
-msgid "Mapped"
-msgstr "Картографирано"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 270
-msgid "Advanced Information"
-msgstr "Разширена информация"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 279
-msgid "Display Server"
-msgstr "Сървър за показване"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 281
-msgid "Display"
-msgstr "Показване"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 282
-msgid "With"
-msgstr "Със"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 284
-msgid "Driver Loaded"
-msgstr "Драйверът е зареден"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 285
-msgid "GPU"
-msgstr "ГПУ"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 296
-msgid "Compatibility"
-msgstr "Съвместимост"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 298
-msgid "GLX Version"
-msgstr "GLX версия"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 299
-msgid "Direct Render"
-msgstr "Директно рендериране"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 300
-msgid "Renderer"
-msgstr "Рендерер"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 314
-msgid "Device Type"
-msgstr "Тип устройство"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 39
-msgid "No disk information available"
-msgstr "Няма налична информация за диска"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/disk.py, line: 69
-msgid "Total Storage:"
-msgstr "Обща памет:"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 110
-msgid "Storage Devices"
-msgstr "Устройства за съхранение"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 119
-msgid "Unknown Drive"
-msgstr "Непознат диск"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 160
-msgid "Lanes"
-msgstr "Ленти"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 161
-msgid "Temp"
-msgstr "Темп"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 202
-msgid "Mounted Partitions"
-msgstr "Монтирани дялове"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 308
-msgid "Mounted at"
-msgstr "Монтирано на"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 43
-msgid "No CPU information available"
-msgstr "Няма налична информация за процесора"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 71
-msgid "Copy CPU info"
-msgstr "Копирай информация за процесора"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 88
-msgid "Cores"
-msgstr "Ядра"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 90
-msgid "Bits"
-msgstr "Битове"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 95
-msgid "Generation"
-msgstr "Поколение"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 96
-msgid "Process"
-msgstr "Процес"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 97
-msgid "Built"
-msgstr "Създадено"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 99
-msgid "Scaling"
-msgstr "Мащабиране"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 184
-msgid "Cache"
-msgstr "Кеш"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 220
-msgid "Family"
-msgstr "Семейство"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 221
-msgid "Model ID"
-msgstr "Идентификатор на модела"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 222
-msgid "Stepping"
-msgstr "Стъпване"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 223
-msgid "Microcode"
-msgstr "Микрокод"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 225
-msgid "Bogomips"
-msgstr "Богомипс"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 246
-msgid "Technical Details"
-msgstr "Технически детайли"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 260
-msgid "Thread Speeds"
-msgstr "Скорости на нишките"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 272
-msgid "Thread"
-msgstr "Нишка"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 291
-msgid "CPU Flags"
-msgstr "CPU флагове"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 312
-msgid "CPU Vulnerabilities"
-msgstr "Уязвимости на процесора"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 373
-msgid "=== Processor ==="
-msgstr "=== Процесор ==="
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 369
-msgid "Model:"
-msgstr "Модел:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 373
-msgid "Cores/Threads:"
-msgstr "Ядра/Нитки:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 375
-msgid "Architecture:"
-msgstr "Архитектура:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 377
-msgid "Bits:"
-msgstr "Битове:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 379
-msgid "Max Speed:"
-msgstr "Максимална скорост:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 381
-msgid "L3 Cache:"
-msgstr "L3 кеш:"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 222
-msgid "About"
-msgstr "За програмата"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 200
-msgid "Refresh hardware information (Ctrl+R)"
-msgstr "Обнови информацията за хардуера (Ctrl+R)"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 206
-msgid "Collect restricted data (requires admin)"
-msgstr "Събиране на ограничени данни (изисква администраторски права)"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 212
-msgid "Search..."
-msgstr "Търсене..."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 327
-msgid "Collecting hardware information..."
-msgstr "Събиране на информация за хардуер..."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 868
-msgid "Opening in browser..."
-msgstr "Отваряне в браузъра..."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 985
-msgid "Copied:"
-msgstr "Копирано:"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 956
-msgid "Copied to clipboard"
-msgstr "Копирано в клипборда"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1171
-msgid "Requires Administrator"
-msgstr "Изисква администраторски права"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1178
-msgid "Click to run as administrator and show"
-msgstr "Щракнете, за да стартирате като администратор и покажете"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1204
-msgid "Administrator Access Required"
-msgstr "Изисква се администраторски достъп"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1207
-msgid ""
-"Some hardware information requires administrator privileges to access. Do you want to reload with "
-"elevated access?"
-msgstr ""
-"Някои хардуерни данни изискват администраторски права за достъп. Искате ли да презаредите с "
-"повишени права?"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1211
-msgid "Reload as Admin"
-msgstr "Презареди като администратор"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 877
-msgid "Copy category data to clipboard"
-msgstr "Копирайте данните за категорията в клипборда."
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 889
-msgid "No data to copy"
-msgstr "Няма данни за копиране."
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 903
-msgid "Data copied to clipboard"
-msgstr "Данните са копирани в клипборда."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 496
-msgid "Admin data collected successfully"
-msgstr "Данните на администратора са събрани успешно."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 501
-msgid "Failed to collect admin data"
-msgstr "Неуспешно събиране на администраторски данни."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 392
-msgid "Admin Access Unavailable"
-msgstr "Достъпът на администратора е недостъпен"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 393
-msgid "The pkexec command is not available on this system."
-msgstr "Командата pkexec не е налична в тази система."
-# 
-# File: src/big_hardware_info/ui/main_window.py, line: 395
-msgid "OK"
-msgstr "ОК"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 59
+
 msgid "=== AI Support Context ==="
-msgstr "=== Контекст на AI Поддръжка ==="
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 63
+msgstr "=== Контекст за AI поддръжка ==="
+
 msgid "Paste this below your problem description."
 msgstr "Поставете това под описанието на проблема си."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 91
+
 msgid "[System]"
 msgstr "[Система]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 118
+
+msgid "Desktop:"
+msgstr "Работна среда:"
+
+msgid "Package Manager:"
+msgstr "Мениджър на пакети:"
+
+msgid "Uptime:"
+msgstr "Време на работа:"
+
 msgid "[Hardware]"
 msgstr "[Хардуер]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 143
+
+msgid "CPU:"
+msgstr "CPU:"
+
+msgid "RAM:"
+msgstr "RAM:"
+
 msgid "GPU:"
-msgstr "ГПУ:"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 143
+msgstr "GPU:"
+
 #, python-format
 msgid "GPU#%d:"
 msgstr "GPU#%d:"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 217
+
+msgid "Display:"
+msgstr "Дисплей:"
+
+msgid "OpenGL:"
+msgstr "OpenGL:"
+
+msgid "Disk:"
+msgstr "Диск:"
+
+msgid "Root:"
+msgstr "Коренов дял:"
+
+msgid "Audio Server:"
+msgstr "Аудиосървър:"
+
+msgid "Battery:"
+msgstr "Батерия:"
+
+msgid "Machine:"
+msgstr "Компютър:"
+
 msgid "[Network & Bluetooth]"
 msgstr "[Мрежа и Bluetooth]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 248
+
+msgid "Bluetooth:"
+msgstr "Bluetooth:"
+
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 250
+
 msgid "Ethernet"
-msgstr "Етернет"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 291
+msgstr "Ethernet"
+
 msgid "[Drivers]"
 msgstr "[Драйвери]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 307
+
+msgid "mhwd:"
+msgstr "mhwd:"
+
+msgid "Kernels:"
+msgstr "Ядра:"
+
 msgid "[PCI Bus — lspci]"
 msgstr "[PCI шина — lspci]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 311
+
 msgid "[USB Bus — lsusb]"
 msgstr "[USB шина — lsusb]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 325
+
 msgid "[Recent Errors — dmesg]"
 msgstr "[Наскоро срещнати грешки — dmesg]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 330
+
 msgid "[Recent Errors — journal]"
 msgstr "[Наскоро срещнати грешки — журнал]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 42
+
 msgid "Network & Bluetooth"
 msgstr "Мрежа и Bluetooth"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 43
+
 msgid "Wi-Fi, Ethernet, Bluetooth pairing/audio."
-msgstr "Wi-Fi, Ethernet, Bluetooth сдвижение/аудио."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 47
+msgstr "Wi-Fi, Ethernet, сдвояване/аудио при Bluetooth."
+
 msgid "Graphics & Display"
 msgstr "Графика и дисплей"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 48
+
 msgid "GPU drivers, hybrid graphics, scaling, multi-monitor."
-msgstr "Драйвери на GPU, хибридна графика, мащабиране, многоекранен."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 53
+msgstr "Драйвери за GPU, хибридна графика, мащабиране, няколко монитора."
+
 msgid "Sound, microphone, PipeWire/PulseAudio."
 msgstr "Звук, микрофон, PipeWire/PulseAudio."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 57
+
 msgid "Power & Thermals"
-msgstr "Захранване и термали"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 58
+msgstr "Захранване и температура"
+
 msgid "Suspend/hibernate, battery, fan, overheating."
-msgstr "Спиране/хибернация, батерия, вентилатор, прегряване."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 62
+msgstr "Заспиване/хибернация, батерия, вентилатор, прегряване."
+
 msgid "System & Packages"
 msgstr "Система и пакети"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 63
+
 msgid "Boot, package manager, broken updates, rollback, disk space."
-msgstr "Зареждане, мениджър на пакети, повредени актуализации, възстановяване, дисково пространство."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 67
+msgstr ""
+"Зареждане, мениджър на пакети, повредени актуализации, възстановяване, "
+"дисково пространство."
+
 msgid "Peripherals"
-msgstr "Перферии"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 68
+msgstr "Периферни устройства"
+
 msgid "Webcam, touchpad, printer, scanner, USB."
 msgstr "Уебкамера, тъчпад, принтер, скенер, USB."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 72
+
 msgid "Performance"
-msgstr "Представяне"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 73
+msgstr "Производителност"
+
 msgid "Lag, high load, slow boot, wake-up sources."
 msgstr "Забавяне, високо натоварване, бавно зареждане, източници на събуждане."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 77
+
 msgid "Other"
 msgstr "Други"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 78
+
 msgid "Apps, Flatpak, generic problem with full snapshot."
-msgstr "Приложения, Flatpak, общ проблем с пълен моментен образ."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 281
+msgstr "Приложения, Flatpak, общ проблем с пълна моментна снимка."
+
+msgid "Full system check"
+msgstr "Пълна проверка на системата"
+
+msgid "Everything this app collected, in one prompt, for a complete review"
+msgstr ""
+"Всичко, което това приложение е събрало, в една подкана за цялостен преглед"
+
 msgid "Wi-Fi unstable / drops"
 msgstr "Wi-Fi нестабилен / прекъсва"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 282
+
 msgid "Disconnects, slow, missing networks, 5 GHz absent"
 msgstr "Разединяване, бавна връзка, липсващи мрежи, 5 GHz отсъства"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 298
+
 msgid "Wi-Fi gone after suspend"
-msgstr "Wi-Fi изчезва след сън"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 299
+msgstr "Wi-Fi изчезва след заспиване"
+
 msgid "NIC disappears until reboot after sleep/resume"
-msgstr "NIC изчезва до рестартиране след сън/възобновяване"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 315
+msgstr "Мрежовата карта изчезва след заспиване/събуждане до рестартиране"
+
 msgid "Ethernet no link / slow"
 msgstr "Ethernet без връзка / бавно"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 316
+
 msgid "Cable connected but no IP, wrong speed, or down on boot"
-msgstr "Кабелът е свързан, но няма IP, грешна скорост или не работи при стартиране."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 337
+msgstr ""
+"Кабелът е свързан, но няма IP, грешна скорост или не работи при стартиране"
+
 msgid "Bluetooth audio cuts / mic missing"
 msgstr "Bluetooth аудио прекъсва / микрофонът липсва"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 338
+
 msgid "Headphone stutters, no A2DP, mic profile absent"
-msgstr "Скърцане на слушалките, без A2DP, профил на микрофона отсъства"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 355
+msgstr "Накъсване в слушалките, няма A2DP, липсва профил за микрофона"
+
 msgid "Bluetooth pairing / detection"
-msgstr "Сдвижение / откриване на Bluetooth"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 356
+msgstr "Сдвояване / откриване на Bluetooth"
+
 msgid "Adapter missing, won't pair, won't reconnect"
-msgstr "Адаптерът липсва, няма да се свърже, няма да се повтори свързването."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 383
+msgstr "Адаптерът липсва, не се сдвоява, не се свързва отново"
+
 msgid "Hybrid GPU / wrong renderer"
 msgstr "Хибриден GPU / грешен рендерер"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 384
+
 msgid "App uses iGPU, dGPU stays on, external monitor blank"
-msgstr "Приложението използва iGPU, dGPU остава включен, външният монитор е празен."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 400
+msgstr ""
+"Приложението използва iGPU, dGPU остава включен, външният монитор е черен"
+
 msgid "Tearing / flicker (Wayland or X11)"
 msgstr "Разкъсване / трептене (Wayland или X11)"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 401
+
 msgid "Visible tearing, black flashes, scroll judder"
 msgstr "Видимо разкъсване, черни мигания, трептене при превъртане"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 417
+
 msgid "Fractional scaling / HiDPI"
 msgstr "Фракционно мащабиране / HiDPI"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 418
+
 msgid "Blurry apps, 60Hz cap, cursor flicker, XWayland tiny"
-msgstr "Размити приложения, ограничение на 60Hz, трептене на курсора, XWayland малък"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 437
+msgstr ""
+"Размити приложения, ограничение до 60Hz, трептене на курсора, дребни "
+"приложения в XWayland"
+
 msgid "External monitor / refresh rate"
 msgstr "Външен монитор / честота на опресняване"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 438
+
 msgid "Not detected, stuck 60 Hz, no HDR, DP MST"
-msgstr "Не е открито, зациклено на 60 Hz, без HDR, DP MST"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 453
+msgstr "Не се открива, остава на 60 Hz, няма HDR, DP MST"
+
 msgid "Blurry / bad fonts"
 msgstr "Размити / лоши шрифтове"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 454
+
 msgid "Soft Wayland fonts, wrong subpixel, Electron blurry"
-msgstr "Меки шрифтове Wayland, грешен субпиксел, размазан Electron"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 469
+msgstr "Размити шрифтове в Wayland, грешен субпиксел, размит Electron"
+
 msgid "VRR / FreeSync / G-Sync"
 msgstr "VRR / FreeSync / G-Sync"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 470
+
 msgid "Adaptive sync not engaging or flickering"
-msgstr "Адаптивната синхронизация не се активира или мига."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 492
+msgstr "Адаптивната синхронизация не се активира или мига"
+
 msgid "No sound / wrong output"
 msgstr "Няма звук / грешен изход"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 493
+
 msgid "Silent speakers, HDMI silent, profile won't switch"
-msgstr "Тихи говорители, HDMI без звук, профилът няма да се смени"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 509
+msgstr "Високоговорителите мълчат, HDMI без звук, профилът не се превключва"
+
 msgid "Microphone not working"
 msgstr "Микрофонът не работи"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 510
+
 msgid "No detection, low gain, app-specific mute"
-msgstr "Няма откритие, ниско усилване, мълчание за конкретно приложение"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 525
+msgstr "Не се открива, ниско усилване, заглушаване в отделно приложение"
+
 msgid "Crackling / underrun"
-msgstr "Скърцане / недостиг"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 526
+msgstr "Пращене / недостиг на буфер"
+
 msgid "Pops under load, USB DAC stutters, BT coexistence"
-msgstr "Проблеми при натоварване, USB ЦАП заеква, съвместимост на BT"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 544
+msgstr "Пукане при натоварване, USB ЦАП прекъсва, съвместна работа с BT"
+
 msgid "Suspend wakes alone / black screen"
-msgstr "Състоянието на заспиване е само / черен екран"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 545
+msgstr "Събужда се само от заспиване / черен екран"
+
 msgid "Instant wake, won't sleep, blank on resume"
-msgstr "Моментално събуждане, няма да заспи, празен при възобновяване"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 561
+msgstr "Моментално събуждане, не заспива, черен екран при събуждане"
+
 msgid "Hibernate fails / no resume"
-msgstr "Hibernate неуспешен / няма възобновяване"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 562
+msgstr "Хибернацията не успява / няма възобновяване"
+
 msgid "Won't enter, IO error, or session lost on boot"
-msgstr "Не може да влезе, IO грешка или сесията е загубена при стартиране"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 583
+msgstr ""
+"Не влиза в хибернация, входно-изходна грешка или загубена сесия при зареждане"
+
 msgid "Battery drain / charging"
 msgstr "Изтощаване на батерията / зареждане"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 584
+
 msgid "Fast drain, charge limit ignored, ppd vs TLP"
 msgstr "Бързо разреждане, лимит на заряда игнориран, ppd срещу TLP"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 602
+
 msgid "Overheating / fan / throttle"
 msgstr "Прегряване / вентилатор / ограничаване"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 603
+
 msgid "High temps, loud fan, shutdown under load"
 msgstr "Високи температури, силен вентилатор, изключване под натоварване"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 626
+
 msgid "pacman keyring / signature error"
-msgstr "грешка с ключовете на pacman / подписа"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 627
+msgstr "Ключодържател на pacman / грешка в подписа"
+
 msgid "Invalid sig, unknown key, after long no-update"
-msgstr "Невалиден подпис, неизвестен ключ, след дълго време без актуализация."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 647
+msgstr "Невалиден подпис, неизвестен ключ, след дълго време без актуализация"
+
 msgid "Dependency conflict / broken update"
 msgstr "Конфликт на зависимости / счупена актуализация"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 648
+
 msgid "Refuses upgrade, partial state, held packages"
 msgstr "Отказва ъпгрейд, частично състояние, задържани пакети"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 664
+
 msgid "Boot fails / emergency shell / GRUB"
 msgstr "Неуспешно зареждане / спешна обвивка / GRUB"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 665
+
 msgid "Won't boot, drops to shell, GRUB rescue, panic"
-msgstr "Не се стартира, пада на шел, GRUB възстановяване, паника"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 685
+msgstr "Не се зарежда, попада в обвивка, GRUB възстановяване, паника"
+
 msgid "Broken after update / rollback"
 msgstr "Счупено след актуализация / възстановяване"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 686
+
 msgid "Find regressing package, downgrade, snapper rollback"
-msgstr "Намерете пакет за регресия, понижаване, възстановяване на snapper."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 707
+msgstr ""
+"Откриване на пакета с регресия, връщане към по-стара версия, връщане със "
+"snapper"
+
 msgid "Disk full / root partition"
 msgstr "Дискът е пълен / коренов дял"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 708
+
 msgid "No space, package cache huge, snapshots eat space"
-msgstr "Няма място, кеш на пакета огромен, моментни снимки заемат място"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 730
+msgstr "Няма място, огромен кеш на пакетите, моментните снимки заемат място"
+
 msgid "Webcam not detected / black"
 msgstr "Уебкамерата не е открита / черна"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 731
+
 msgid "No /dev/video, IPU6 stack needed, dark image"
-msgstr "Няма /dev/video, необходим стек IPU6, тъмен образ"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 746
+msgstr "Няма /dev/video, нужен е стекът IPU6, тъмно изображение"
+
 msgid "Touchpad / gestures"
 msgstr "Тъчпад / жестове"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 747
+
 msgid "No gestures, wrong driver, palm rejection bad"
-msgstr "Няма жестове, грешен драйвер, лошо отхвърляне на дланта."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 762
+msgstr "Няма жестове, грешен драйвер, лошо отхвърляне на дланта"
+
 msgid "Printer / scanner"
 msgstr "Принтер / скенер"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 763
+
 msgid "Not detected, queue stuck, IPP-everywhere fails"
-msgstr "Не е открито, опашката е блокирана, IPP-всякъде неуспех."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 781
+msgstr "Не се открива, опашката е блокирана, IPP Everywhere не работи"
+
 msgid "System lag / high load"
 msgstr "Забавяне на системата / високо натоварване"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 782
+
 msgid "UI stutter, CPU peg, swap thrash, OOM"
-msgstr "UI забавяне, CPU натоварване, размяна на памет, OOM"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 797
+msgstr ""
+"Накъсване на интерфейса, CPU на 100%, прекомерно използване на swap, OOM"
+
 msgid "Slow boot"
-msgstr "Бавен старт"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 798
+msgstr "Бавно зареждане"
+
 msgid "Long boot, service stalls, fsck every time"
-msgstr "Дълго зареждане, спиране на услугата, fsck всеки път"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 818
+msgstr "Дълго зареждане, забавяне на услуги, fsck всеки път"
+
 msgid "Flatpak / Snap app issue"
 msgstr "Проблем с Flatpak / Snap приложение"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 819
+
 msgid "Won't launch, no perms, wrong theme, no GPU"
 msgstr "Не се стартира, няма разрешения, грешна тема, няма GPU"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 836
+
 msgid "Generic issue (full snapshot)"
-msgstr "Общ проблем (пълен моментен снимка)"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 837
+msgstr "Общ проблем (пълна моментна снимка)"
+
 msgid "Anything not covered — includes full report"
-msgstr "Всичко, което не е обхванато — включва пълен доклад"
-# 
-# File: big-hardware-info/src/app/__init__.py, line: 123
-msgid ""
-"View detailed hardware information and share diagnostic reports.\n"
-"\n"
-"Collect comprehensive system data including CPU, GPU, memory, storage, network, and more. Export "
-"reports to HTML or share online."
-msgstr ""
-"Прегледайте подробна информация за хардуера и споделете диагностични отчети.\n"
-"\n"
-"Съберете обширни системни данни, включително CPU, GPU, памет, съхранение, мрежа и др. Експортирайте "
-"отчети в HTML или споделете онлайн."
-# 
-# File: big-hardware-info/src/app/__init__.py, line: 140
-msgid "Special Thanks"
-msgstr "Специални благодарности"
-# 
-# File: big-hardware-info/src/app/__init__.py, line: 145
-msgid "translator-credits"
-msgstr "кредити на преводача"
-# 
-# File: big-hardware-info/src/big_hardware_info/__init__.py, line: 102
-#, python-brace-format
-msgid ""
-"<p>Big Hardware Info {version} - Complete Rewrite:</p><ul><li>Comprehensive hardware "
-"detection</li><li>Export to HTML with modern design</li><li>Online sharing via "
-"filebin.net</li><li>Syntax highlighting for system files</li><li>USB/PCIe device "
-"distinction</li></ul>"
-msgstr ""
-"<p>Big Hardware Info {version} - Пълен преработка:</p><ul><li>Обширно откриване на "
-"хардуер</li><li>Експорт в HTML с модерен дизайн</li><li>Онлайн споделяне чрез "
-"filebin.net</li><li>Оцветяване на синтаксиса за системни файлове</li><li>Разграничаване на USB/PCIe "
-"устройства</li></ul>"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 54
-msgid "Hardware Report"
-msgstr "Доклад за хардуер"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 57
-msgid "Search sections..."
-msgstr "Търсене на секции..."
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 58
-msgid "Generated:"
-msgstr "Генерирано:"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 59
-msgid "Visit BigLinux website"
-msgstr "Посетете уебсайта на BigLinux"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 1439
-#, python-format
-msgid ""
-"%(n)d ready prompts for common Linux desktop issues. Open the list, copy one, paste into your "
-"chatbot. Replies in %(lang)s; MAC, IP, UUID, serial and hostname are removed before sharing."
-msgstr ""
-"%(n)d готови подсказки за често срещани проблеми с Linux десктопа. Отворете списъка, копирайте "
-"една, поставете в чата си. Отговори на %(lang)s; MAC, IP, UUID, сериен номер и име на хост са "
-"премахнати преди споделяне."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 1449
-msgid "Copied"
-msgstr "Копирано"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 1105
-msgid "No graphics devices found"
-msgstr "Не са намерени графични устройства."
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 1459
-msgid "No storage drives found"
-msgstr "Не са намерени устройства за съхранение."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 1615
-msgid "Disk Partitions"
-msgstr "Дискови дялове"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 1840
-msgid "No network interfaces found"
-msgstr "Не са намерени мрежови интерфейси."
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2054
-msgid "No Bluetooth devices found"
-msgstr "Не са намерени Bluetooth устройства."
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2215
-msgid "No PCI devices found"
-msgstr "Не са намерени PCI устройства"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2334
-msgid "No webcams found"
-msgstr "Не са намерени уебкамери"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2479
-# File: big-hardware-info/src/app/ui/sections.py, line: 359
-msgid "No sensors detected"
-msgstr "Не са открити сензори"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2599
-msgid "Package Repositories"
-msgstr "Пакетни хранилища"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2607
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2609
-msgid "No SDIO devices detected"
-msgstr "Не са открити SDIO устройства."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2635
-msgid "SDIO"
-msgstr "SDIO"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2665
-msgid "Mhwd driver"
-msgstr "Драйвер Mhwd"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2667
-msgid "Mhwd kernel"
-msgstr "Ядро Mhwd"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2672
-msgid "Cmdline"
-msgstr "Команден ред"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2687
-msgid "ACPI Interrupts"
-msgstr "ACPI прекъсвания"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2693
-msgid "dmesg (errors)"
-msgstr "dmesg (грешки)"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2697
-msgid "journalctl (errors)"
-msgstr "journalctl (грешки)"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2675
-msgid "No additional information available"
-msgstr "Няма налична допълнителна информация."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 54
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 116
-msgid ""
-"The filebin.net service is temporarily under maintenance. Please try again in a few minutes or use "
-"the HTML export option."
-msgstr ""
-"Услугата filebin.net в момента е временно в поддръжка. Моля, опитайте отново след няколко минути "
-"или използвайте опцията за HTML експортиране."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 61
-msgid ""
-"The filebin.net server is temporarily unavailable. Please try again later or use the HTML export "
-"option."
-msgstr ""
-"Сървърът filebin.net в момента не е наличен. Моля, опитайте отново по-късно или използвайте опцията "
-"за HTML експортиране."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 68
-msgid "Failed to upload the file. Please check your internet connection."
-msgstr "Неуспешно качване на файла. Моля, проверете интернет връзката си."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 106
-msgid "The server did not return a valid URL. Please try again."
-msgstr "Сървърът не върна валиден URL. Моля, опитайте отново."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 121
-msgid ""
-"The filebin.net server returned an unexpected response. Please try again later or use the HTML "
-"export option."
-msgstr ""
-"Сървърът filebin.net върна неочакван отговор. Моля, опитайте отново по-късно или използвайте "
-"опцията за HTML експортиране."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 137
-msgid "Invalid response from server. Please try again."
-msgstr "Невалиден отговор от сървъра. Моля, опитайте отново."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 143
-msgid "Upload timed out. Please check your internet connection and try again."
-msgstr "Изтеглянето изтече. Моля, проверете интернет връзката си и опитайте отново."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 148
-msgid "The curl command was not found. Please install curl."
-msgstr "Командата curl не беше намерена. Моля, инсталирайте curl."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 154
-msgid "Upload error: {}"
-msgstr "Грешка при качване: {}"
+msgstr "Всичко останало — включва пълен отчет"
