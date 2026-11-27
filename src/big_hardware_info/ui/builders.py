@@ -9,7 +9,8 @@ from typing import Any, Callable, List, Tuple
 
 import gi
 gi.require_version("Gtk", "4.0")
-from gi.repository import Gtk
+gi.require_version("Adw", "1")
+from gi.repository import Adw, Gtk
 
 from big_hardware_info.utils.i18n import _
 
@@ -345,6 +346,22 @@ def flow_box(
     fb.set_row_spacing(row_spacing)
     fb.set_column_spacing(col_spacing)
     return fb
+
+
+def progress_dialog(heading: str, body: str, close_label: str) -> Adw.AlertDialog:
+    """A dialog with a spinner for work the person waits on.
+
+    Its one response, close_label, closes it; the caller decides whether that
+    cancels the work or only hides the dialog.
+    """
+    dialog = Adw.AlertDialog(heading=heading, body=body)
+    spinner = Adw.Spinner()
+    spinner.set_size_request(48, 48)
+    spinner.set_margin_top(12)
+    dialog.set_extra_child(spinner)
+    dialog.add_response("close", close_label)
+    dialog.set_close_response("close")
+    return dialog
 
 
 def no_data_label(message: str = "No data available") -> Gtk.Label:

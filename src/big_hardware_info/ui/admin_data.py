@@ -25,6 +25,7 @@ from big_hardware_info.collectors.inxi_collector import (
     _looks_like_inxi_failure,
 )
 from big_hardware_info.collectors.inxi_parser import InxiParser
+from big_hardware_info.ui import builders as ui
 from big_hardware_info.utils.i18n import _
 
 
@@ -177,16 +178,28 @@ class AdminDataController:
         self._running = True
         button.set_sensitive(False)
         button.set_icon_name("emblem-synchronizing-symbolic")
+        # Hide only hides it: a root inxi run cannot be stopped from here.
+        progress = ui.progress_dialog(
+            _("Collecting Administrator Data"),
+            _("Reading the hardware details only the administrator can see..."),
+            _("Hide"),
+        )
+        hidden = threading.Event()
+        progress.connect("closed", lambda _dialog: hidden.set())
+        progress.present(self._window)
 
         def worker() -> None:
             outcome, root_data = collect_root_data()
-            GLib.idle_add(self._finalize, button, outcome, root_data)
+            GLib.idle_add(self._finalize, button, progress, hidden, outcome, root_data)
 
         threading.Thread(target=worker, daemon=True).start()
 
     def _finalize(
-        self, button, outcome: RootCollection, root_data: Optional[Dict[str, Any]],
+        self, button, progress: Adw.AlertDialog, hidden: threading.Event,
+        outcome: RootCollection, root_data: Optional[Dict[str, Any]],
     ) -> bool:
+        if not hidden.is_set():
+            progress.force_close()
         self._running = False
         button.set_sensitive(True)
         button.set_icon_name("system-lock-screen-symbolic")

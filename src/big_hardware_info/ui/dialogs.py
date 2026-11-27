@@ -146,26 +146,18 @@ def start_share_upload(
 ) -> None:
     """Generate, upload, and notify the report via filebin in a worker thread."""
 
-    progress_dialog = Adw.AlertDialog()
-    progress_dialog.set_heading(_("Uploading Report"))
-    progress_dialog.set_body(_("Generating and uploading your hardware report..."))
-
-    spinner = Gtk.Spinner()
-    spinner.set_size_request(48, 48)
-    spinner.start()
-    spinner.set_halign(Gtk.Align.CENTER)
-    spinner.set_margin_top(16)
-    spinner.set_margin_bottom(16)
-    progress_dialog.set_extra_child(spinner)
-
-    progress_dialog.add_response("cancel", _("Cancel"))
+    progress_dialog = ui.progress_dialog(
+        _("Uploading Report"),
+        _("Generating and uploading your hardware report..."),
+        _("Cancel"),
+    )
 
     # Per share: a second share must not reset this one's Cancel.
     cancelled = threading.Event()
     progress_dialog.connect("closed", lambda _dialog: cancelled.set())
 
     def on_progress_response(dialog: Adw.AlertDialog, response: str) -> None:
-        if response == "cancel":
+        if response == "close":
             cancelled.set()
             dialog.close()
     
@@ -356,22 +348,34 @@ def export_to_html(
     """Generate the HTML report in a worker thread and notify on completion."""
     from big_hardware_info.export.html_generator import write_html_report
 
-    window.set_cursor(Gdk.Cursor.new_from_name("wait", None))
+    progress = ui.progress_dialog(
+        _("Exporting Report"),
+        _("Collecting the hardware data and writing the report..."),
+        _("Cancel"),
+    )
+    # Cancel, or closing the dialog, drops the report before it is written.
+    cancelled = threading.Event()
+    progress.connect("closed", lambda _dialog: cancelled.set())
+    progress.present(window)
+
+    def finish(error: Optional[str]) -> bool:
+        if not cancelled.is_set():
+            cancelled.set()
+            progress.close()
+            _on_export_complete(window, file_path, error)
+        return GLib.SOURCE_REMOVE
 
     def generate_html() -> None:
         try:
             export_data = _resolve_export_data(window, filter_sensitive)
-            if export_data is None:
-                GLib.idle_add(lambda: window.set_cursor(None))
+            if export_data is None or cancelled.is_set():
+                GLib.idle_add(_close_progress, progress, cancelled)
                 return
             write_html_report(export_data, file_path)
-
-            GLib.idle_add(lambda p=file_path: _on_export_complete(window, p, None))
-
+            GLib.idle_add(finish, None)
         except Exception as err:
             logger.exception("Export error")
-            error_msg = str(err)
-            GLib.idle_add(lambda p=file_path, msg=error_msg: _on_export_complete(window, p, msg))
+            GLib.idle_add(finish, str(err))
 
     threading.Thread(target=generate_html, daemon=True).start()
 
@@ -381,8 +385,6 @@ def _on_export_complete(
     file_path: str,
     error: Optional[str] = None,
 ) -> bool:
-    window.set_cursor(None)
-
     if error:
         dialog = Adw.AlertDialog()
         dialog.set_heading(_("Export Failed"))
