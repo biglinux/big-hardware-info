@@ -19,6 +19,30 @@ logger = logging.getLogger(__name__)
 _FSTAB_PASSWORD_RE = re.compile(r"((?:^|[,\s])(?:password2?|pass)=)(?:,,|[^,\s])*", re.MULTILINE)
 
 
+# lpstat runs under LC_ALL=C (BaseCollector), so its English wording is stable:
+# "printer NAME is idle.  enabled since ...", "printer NAME now printing NAME-12.
+# enabled since ...", "printer NAME disabled since ..." and
+# "system default destination: NAME".
+_LPSTAT_DEFAULT = "system default destination:"
+
+
+def _parse_lpstat_printers(text: str) -> list[dict]:
+    """Return name, state (idle, printing, disabled) and enabled for each queue of ``lpstat -p``."""
+    queues = []
+    for line in text.splitlines():
+        words = line.split()
+        if len(words) < 3 or words[0] != "printer":
+            continue
+        if "disabled" in words[2:4]:
+            state = "disabled"
+        elif "printing" in words[2:4]:
+            state = "printing"
+        else:
+            state = "idle"
+        queues.append({"name": words[1], "state": state, "enabled": state != "disabled"})
+    return queues
+
+
 class SystemCollector(BaseCollector):
     """
     Collector for system configuration and state.
@@ -308,6 +332,8 @@ class SystemCollector(BaseCollector):
             "printers": "",
             "status": "",
             "queue": "",
+            "queues": [],
+            "default": "",
         }
         
         if not self.command_exists("lpstat"):
@@ -317,11 +343,15 @@ class SystemCollector(BaseCollector):
         success, stdout, _ = self.run_command(["lpstat", "-p"])
         if success:
             result["printers"] = stdout
+            result["queues"] = _parse_lpstat_printers(stdout)
         
         # Get printer status
         success, stdout, _ = self.run_command(["lpstat", "-s"])
         if success:
             result["status"] = stdout
+            for line in stdout.splitlines():
+                if line.startswith(_LPSTAT_DEFAULT):
+                    result["default"] = line[len(_LPSTAT_DEFAULT):].strip()
         
         # Get print queue
         if self.command_exists("lpq"):

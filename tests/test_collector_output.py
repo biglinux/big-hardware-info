@@ -51,3 +51,28 @@ def test_journal_read_is_bounded() -> None:
 
     argv = run.call_args.args[0]
     assert argv[argv.index("-n") + 1] == str(JOURNAL_MAX_LINES)
+
+
+# lpstat output under LC_ALL=C, as BaseCollector runs it.
+LPSTAT_P = (
+    "printer Office is idle.  enabled since Thu 27 Nov 2026 10:00:00\n"
+    "printer Label now printing Label-12.  enabled since Thu 27 Nov 2026 10:05:00\n"
+    "printer Old disabled since Wed 26 Nov 2026 09:00:00 -\n"
+    "\treason unknown\n"
+)
+LPSTAT_S = "system default destination: Office\ndevice for Office: ipp://printer.local/ipp/print\n"
+
+
+def test_printer_queues_parsed() -> None:
+    collector = SystemCollector()
+    replies = {("lpstat", "-p"): (True, LPSTAT_P, ""), ("lpstat", "-s"): (True, LPSTAT_S, "")}
+    with patch.object(collector, "command_exists", side_effect=lambda name: name == "lpstat"), \
+         patch.object(collector, "run_command", side_effect=lambda cmd, **_: replies[tuple(cmd)]):
+        printer = collector.collect_printer()
+
+    assert printer["queues"] == [
+        {"name": "Office", "state": "idle", "enabled": True},
+        {"name": "Label", "state": "printing", "enabled": True},
+        {"name": "Old", "state": "disabled", "enabled": False},
+    ]
+    assert printer["default"] == "Office"

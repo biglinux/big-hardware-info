@@ -3049,67 +3049,22 @@ class HtmlGenerator:
     def _render_printer(self, data: Dict[str, Any]) -> str:
         """Render Printers section with GTK-like display."""
         html = []
-        
-        raw = data.get("raw", "")
-        if not raw:
-            # Try getting from printers key (different data format)
-            printers_str = data.get("printers", "")
-            if printers_str:
-                raw = printers_str
-        
-        if not raw:
+        queues = data.get("queues", [])
+        raw = "\n".join(text for text in (data.get("printers", ""), data.get("status", "")) if text)
+
+        if not queues and not raw:
             return self._render_no_data(_("No printers configured"))
-        
-        # Parse lpstat output
-        printers = []
-        default_printer = ""
-        
-        for line in raw.split("\n"):
-            line = line.strip()
-            if line.startswith("printer "):
-                parts = line.split()
-                if len(parts) >= 2:
-                    name = parts[1]
-                    status = "Unknown"
-                    if "idle" in line.lower():
-                        status = "Idle"
-                    elif "printing" in line.lower():
-                        status = "Printing"
-                    elif "disabled" in line.lower() or "inativa" in line.lower():
-                        status = "Disabled"
-                    
-                    enabled = "enabled" in line.lower() or "habilitada" in line.lower()
-                    printers.append({
-                        "name": name,
-                        "status": status,
-                        "enabled": enabled,
-                    })
-            elif "default destination:" in line.lower() or "destino padrão" in line.lower():
-                default_printer = line.split(":")[-1].strip()
-        
-        # If no printers parsed from format, try simple display
-        if not printers and raw:
-            # Just display the raw info nicely
-            html.append(f"""
-            <div class="card terminal-card">
-                <div class="terminal-title">{_("Printer Status")}</div>
-                <div class="terminal-text">{raw}</div>
-            </div>
-            """)
-            return "\n".join(html)
-        
-        # Display parsed printers
-        for printer in printers:
-            status_class = ""
-            if printer["status"] == "Idle":
-                status_class = "success-badge"
-            elif printer["status"] == "Printing":
-                status_class = "warning-badge"
-            
+
+        for printer in queues:
+            status_text, status_class = {
+                "printing": (_("Printing"), "warning-badge"),
+                "disabled": (_("Disabled"), ""),
+            }.get(printer["state"], (_("Idle"), "success-badge"))
+
             default_badge = ""
-            if printer["name"] == default_printer:
-                default_badge = '<div class="device-badge success-badge" style="margin-left: 8px;">DEFAULT</div>'
-            
+            if printer["name"] == data.get("default"):
+                default_badge = f'<div class="device-badge success-badge" style="margin-left: 8px;">{_("Default")}</div>'
+
             html.append(f"""
             <div class="card device-card" style="margin-bottom: 8px;">
                 <div class="box-horizontal" style="align-items: center; gap: 16px;">
@@ -3118,12 +3073,11 @@ class HtmlGenerator:
                         <div class="device-title">{printer["name"]}</div>
                     </div>
                     {default_badge}
-                    <div class="device-badge {status_class}">{printer["status"]}</div>
+                    <div class="device-badge {status_class}">{status_text}</div>
                 </div>
             </div>
             """)
-        
-        # Show raw output
+
         if raw:
             html.append(f"""
             <div class="card terminal-card" style="margin-top: 16px;">
@@ -3131,7 +3085,7 @@ class HtmlGenerator:
                 <div class="terminal-text" style="max-height: 300px; overflow: auto;">{raw}</div>
             </div>
             """)
-        
+
         return "\n".join(html)
 
     def _render_sensors(self, data: Dict[str, Any]) -> str:
