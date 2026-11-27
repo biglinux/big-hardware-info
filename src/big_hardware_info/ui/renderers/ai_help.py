@@ -9,8 +9,6 @@ UX:
 
 from __future__ import annotations
 
-from typing import Optional
-
 import gi
 gi.require_version("Adw", "1")
 gi.require_version("Gtk", "4.0")
@@ -183,7 +181,6 @@ class AiHelpRenderer(SectionRenderer):
         needle = query.strip().lower()
         for group in groups.values():
             visible_rows = 0
-            row = group.get_first_child()  # internal box; iterate via list_box
             for action_row in self._iter_action_rows(group):
                 text = getattr(action_row, "_prompt_search_text", "")
                 visible = (not needle) or (needle in text)
@@ -281,19 +278,10 @@ class AiHelpRenderer(SectionRenderer):
         toolbar.set_content(body_box)
         dialog.set_child(toolbar)
 
-        parent = self._toplevel_window()
-        if parent is not None:
-            dialog.present(parent)
-        else:
-            dialog.present()
+        dialog.present(self.window)
 
     def _copy_buffer(self, buffer: Gtk.TextBuffer, title: str) -> None:
         start, end = buffer.get_bounds()
         text = buffer.get_text(start, end, True)
         self.copy_to_clipboard(text, title)
 
-    def _toplevel_window(self) -> Optional[Gtk.Widget]:
-        widget = self.window
-        if hasattr(widget, "get_window"):
-            return widget
-        return None
