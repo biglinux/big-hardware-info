@@ -9,7 +9,9 @@ from .base_collector import BaseCollector
 logger = logging.getLogger(__name__)
 
 
-INXI_BASE_COMMAND = ["inxi", "--tty", "-y", "80", "-c", "0"]
+# -v8 implies -i, whose WAN IP line asks an outside server (dig to Akamai,
+# then curl to whatismyip.akamai.com) on every run; nothing shows that line.
+INXI_BASE_COMMAND = ["inxi", "--tty", "-y", "80", "-c", "0", "--no-dig", "--no-html-wan"]
 INXI_JSON_OUTPUT_ARGS = ["--output", "json", "--output-file", "print"]
 
 

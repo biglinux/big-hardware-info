@@ -136,3 +136,13 @@ class TestSubprocessEnvironment:
         assert kwargs["stdout"] is not subprocess.PIPE
         assert kwargs["stderr"] is not subprocess.PIPE
         assert kwargs["env"]["LC_ALL"] == "C"
+
+
+def test_inxi_skips_wan_lookup() -> None:
+    collector = InxiCollector()
+    with patch.object(collector, "command_exists", return_value=True), \
+         patch.object(collector, "run_command", return_value=(False, "", "timed out")) as run:
+        collector.collect()
+
+    for call in run.call_args_list:
+        assert {"--no-dig", "--no-html-wan"} <= set(call.args[0])
