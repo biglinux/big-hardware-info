@@ -36,6 +36,17 @@ def test_created_bin_is_success(tmp_path: Path) -> None:
     assert _upload(tmp_path, SUCCESS_BODY + "\n201") == (True, "https://filebin.net/abc123xyz")
 
 
+def test_curl_prints_status(tmp_path: Path) -> None:
+    # The status line the results above end with comes from this option.
+    report = tmp_path / "report.html"
+    report.write_text("<html></html>", encoding="utf-8")
+    done = subprocess.CompletedProcess([], 0, stdout=SUCCESS_BODY + "\n201", stderr="")
+    with patch("big_hardware_info.export.uploader.subprocess.run", return_value=done) as run:
+        upload_to_filebin(str(report))
+    argv = run.call_args.args[0]
+    assert argv[argv.index("--write-out") + 1] == "\n%{http_code}"
+
+
 @pytest.mark.parametrize("stdout", [
     "<html>Bad Gateway</html>\n502",
     "<html>We are down for maintenance</html>\n503",
