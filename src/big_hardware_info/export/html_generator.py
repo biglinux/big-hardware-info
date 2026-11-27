@@ -3400,7 +3400,7 @@ class HtmlGenerator:
         
         # Check for journalctl
         for line in lines[:5]:
-            if re.match(r'^[A-Z][a-z]{2}\s+\d{1,2}\s+\d{2}:\d{2}:\d{2}\s+\w+', line):
+            if re.match(r'^[A-Z][a-z]{2}\s+\d{1,2}\s+\d{2}:\d{2}:\d{2}\s+\S+', line):
                 return 'journalctl'
         
         # Check for cmdline (single line with boot params)
@@ -3662,7 +3662,8 @@ class HtmlGenerator:
             result = safe_sub(r'\b(0x[0-9a-fA-F]+)\b', r'<span class="hl-number">\1</span>', result)
             
             # Format/codec names 'MJPG'
-            result = safe_sub(r"'([A-Z0-9]{4})'", r"'<span class=\"hl-keyword\">\1</span>'", result)
+            # The text arrives markup-escaped: ' is &#x27;.
+            result = safe_sub(r"&#x27;([A-Z0-9]{4})&#x27;", r"&#x27;<span class=\"hl-keyword\">\1</span>&#x27;", result)
             
             highlighted_lines.append(result)
         
