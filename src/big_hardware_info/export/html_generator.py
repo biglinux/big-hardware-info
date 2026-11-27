@@ -1,12 +1,10 @@
 """HTML report generator that mirrors the GTK UI as a self-contained file."""
 
-import base64
 import functools
-import gzip
 import html as html_utils
-import json
 import logging
 import re
+from collections import Counter
 from datetime import datetime
 from pathlib import Path
 from typing import Dict, Any, List
@@ -46,8 +44,6 @@ class HtmlGenerator:
         # markup-escaped once here and every section renders from this copy;
         # only the AI prompts read the raw data, and they escape their output.
         self.data: Dict[str, Any] = _escape_markup(self._raw_data)
-        # Command output too long to inline; shipped once, gzip-compressed.
-        self._packed: List[str] = []
 
     def generate(self) -> str:
         """Return the full HTML document as a string."""
@@ -55,11 +51,14 @@ class HtmlGenerator:
         js = self._get_js()
         sidebar = self._render_sidebar()
         content = self._render_content()
-        packed = base64.b64encode(
-            gzip.compress(json.dumps(self._packed).encode("utf-8"), mtime=0),
-        ).decode("ascii")
-        no_script = _("This report needs JavaScript to show command output.")
         skip_text = _("Skip to content")
+        machine = self.data.get("machine", {})
+        subject_parts = [
+            " ".join(part for part in (machine.get("system", ""), machine.get("product", "")) if part),
+            self.data.get("system", {}).get("distro", ""),
+        ]
+        subject = " — ".join(part for part in subject_parts if part)
+        subject = f'<p class="report-subject">{subject}</p>' if subject else ""
         
         timestamp = datetime.now().strftime("%Y-%m-%d %H:%M")
         title = _("Hardware Report")
@@ -116,15 +115,16 @@ class HtmlGenerator:
             
             <div class="content-scroll" id="contentScroll" tabindex="-1">
                 <div class="content-container">
-                    <h1 class="visually-hidden">{title}</h1>
+                    <header class="report-intro">
+                        <h1>{title}</h1>
+                        {subject}
+                    </header>
                     {content}
                 </div>
             </div>
         </main>
     </div>
     
-    <noscript><p class="no-script">{no_script}</p></noscript>
-    <script type="application/octet-stream" id="packedOutput">{packed}</script>
     <script>
         {js}
     </script>
@@ -133,974 +133,12 @@ class HtmlGenerator:
         return _TEMPLATE_INDENT_RE.sub("\n", document)
 
     def _get_css(self) -> str:
-        """Get Modern CSS content with premium design."""
-        return """
-        :root {
-            /* Premium Dark Palette with vibrant accents */
-            --bg-body: #0a0e17;
-            --bg-body-gradient: linear-gradient(135deg, #0a0e17 0%, #141b2d 50%, #0d1420 100%);
-            --bg-sidebar: #0f1319;
-            --bg-sidebar-gradient: linear-gradient(180deg, #131920 0%, #0a0e14 100%);
-            --bg-header: rgba(15, 19, 25, 0.85);
-            --bg-card: rgba(22, 28, 38, 0.8);
-            --bg-card-hover: rgba(32, 40, 55, 0.9);
-            --bg-card-glass: rgba(255, 255, 255, 0.03);
-            
-            --text-primary: #f0f6fc;
-            --text-secondary: #8b949e;
-            /* 4.5:1 on the cards' background (WCAG AA) */
-            --text-muted: #8f98a3;
-            
-            /* Vibrant accent colors */
-            --accent-primary: #58a6ff;
-            --accent-secondary: #7ee787;
-            --accent-purple: #a371f7;
-            --accent-pink: #f778ba;
-            --accent-highlight: #79c0ff;
-            --accent-bg-color: #58a6ff;
-            --accent-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            --accent-glow: 0 0 30px rgba(102, 126, 234, 0.3);
-            
-            /* Glass morphism */
-            --glass-bg: rgba(255, 255, 255, 0.04);
-            --glass-border: rgba(255, 255, 255, 0.08);
-            --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-            
-            --border-color: rgba(240, 246, 252, 0.08);
-            --border-radius: 16px;
-            --border-radius-sm: 8px;
-            --border-radius-lg: 24px;
-            
-            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
-            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.3);
-            --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.4);
-            --shadow-glow: 0 0 40px rgba(88, 166, 255, 0.15);
-            
-            --success: #3fb950;
-            --success-color: #3fb950;
-            --warning: #d29922;
-            --warning-color: #d29922;
-            --error: #f85149;
-            --error-color: #f85149;
-            
-            /* Syntax Highlighting */
-            --hl-path: #58a6ff;
-            --hl-number: #7ee787;
-            --hl-keyword: #ffa657;
-            --hl-comment: #8b949e;
-            --hl-success: #56d364;
-            --hl-warning: #e3b341;
-            --hl-error: #f85149;
-            --hl-osname: #79c0ff;
-            
-            /* Animation timings */
-            --transition-fast: 0.15s ease;
-            --transition-normal: 0.25s ease;
-            --transition-slow: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        /* Reset & Base */
-        * { box-sizing: border-box; }
-        
-        .visually-hidden {
-            position: absolute; width: 1px; height: 1px; overflow: hidden;
-            clip: rect(0 0 0 0); white-space: nowrap;
-        }
-
-        .skip-link {
-            position: absolute; left: 8px; top: -48px; z-index: 100;
-            padding: 8px 16px; border-radius: 8px;
-            background: var(--accent-primary); color: #0d1117; font-weight: 600;
-        }
-        .skip-link:focus { top: 8px; }
-
-        :focus-visible {
-            outline: 2px solid var(--accent-primary);
-            outline-offset: 2px;
-        }
-
-        .terminal-card { margin-bottom: 16px; }
-        .terminal-text { max-height: 400px; overflow: auto; white-space: pre-wrap; }
-        .ai-help-body {
-            max-height: 200px; font-family: monospace; font-size: 0.82em; margin: 0;
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.01ms !important;
-                scroll-behavior: auto !important;
-            }
-        }
-
-        body {
-            font-family: 'Cantarell', 'Noto Sans', system-ui, sans-serif;
-            background: var(--bg-body-gradient);
-            background-attachment: fixed;
-            color: var(--text-primary);
-            margin: 0;
-            padding: 0;
-            height: 100vh;
-            overflow: hidden;
-            line-height: 1.6;
-            -webkit-font-smoothing: antialiased;
-            font-weight: 400;
-        }
-        
-        /* Lucide Icons Styling */
-        [data-lucide] {
-            width: 18px;
-            height: 18px;
-            stroke-width: 2;
-            vertical-align: middle;
-        }
-        
-        .nav-icon [data-lucide] {
-            width: 20px;
-            height: 20px;
-            stroke: currentColor;
-            opacity: 0.9;
-            transition: all var(--transition-normal);
-        }
-        
-        .nav-item:hover .nav-icon [data-lucide],
-        .nav-item.active .nav-icon [data-lucide] {
-            opacity: 1;
-            filter: drop-shadow(0 0 6px currentColor);
-        }
-        
-        .app-icon [data-lucide] {
-            width: 28px;
-            height: 28px;
-            stroke: var(--accent-primary);
-            filter: drop-shadow(0 0 10px rgba(88, 166, 255, 0.5));
-        }
-        
-        .search-icon [data-lucide] {
-            width: 16px;
-            height: 16px;
-            stroke: var(--text-muted);
-            transition: stroke var(--transition-normal);
-        }
-        
-        .header-search:focus-within .search-icon [data-lucide] {
-            stroke: var(--accent-primary);
-        }
-        
-        .timestamp-icon {
-            width: 14px;
-            height: 14px;
-            margin-right: 6px;
-            opacity: 0.7;
-        }
-        
-        /* Layout */
-        .app-window {
-            display: flex;
-            height: 100vh;
-            width: 100vw;
-        }
-        
-        /* Sidebar with glass effect */
-        .sidebar {
-            width: 280px;
-            background: var(--bg-sidebar-gradient);
-            border-right: 1px solid var(--glass-border);
-            display: flex;
-            flex-direction: column;
-            z-index: 10;
-            backdrop-filter: blur(20px);
-            position: relative;
-        }
-        
-        .sidebar::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 150px;
-            background: linear-gradient(180deg, rgba(88, 166, 255, 0.05) 0%, transparent 100%);
-            pointer-events: none;
-        }
-        
-        .sidebar-header {
-            height: 80px;
-            display: flex;
-            align-items: center;
-            padding: 0 24px;
-            border-bottom: 1px solid var(--glass-border);
-            background: linear-gradient(90deg, rgba(88, 166, 255, 0.08) 0%, rgba(167, 113, 247, 0.05) 100%);
-            position: relative;
-            z-index: 1;
-        }
-        
-        .sidebar-title-link {
-            display: flex;
-            align-items: center;
-            text-decoration: none;
-            transition: all var(--transition-normal);
-            padding: 8px 12px;
-            margin: -8px -12px;
-            border-radius: var(--border-radius-sm);
-        }
-        
-        .sidebar-title-link:hover {
-            background: rgba(255, 255, 255, 0.05);
-            transform: translateX(2px);
-        }
-        
-        .app-icon {
-            margin-right: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        
-        .app-title {
-            font-weight: 700;
-            font-size: 1.15rem;
-            letter-spacing: -0.02em;
-            background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent-highlight) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        
-        .sidebar-content {
-            flex: 1;
-            overflow-y: auto;
-            padding: 16px 12px;
-            scrollbar-width: thin;
-            scrollbar-color: var(--glass-border) transparent;
-        }
-        
-        .sidebar-content::-webkit-scrollbar {
-            width: 6px;
-        }
-        
-        .sidebar-content::-webkit-scrollbar-track {
-            background: transparent;
-        }
-        
-        .sidebar-content::-webkit-scrollbar-thumb {
-            background: var(--glass-border);
-            border-radius: 3px;
-        }
-        
-        /* Navigation Items with glow effect */
-        .nav-item {
-            display: flex;
-            align-items: center;
-            padding: 12px 16px;
-            margin-bottom: 4px;
-            border-radius: var(--border-radius-sm);
-            cursor: pointer;
-            transition: all var(--transition-normal);
-            color: var(--text-secondary);
-            font-weight: 500;
-            font-size: 0.95rem;
-            text-decoration: none;
-            border: 1px solid transparent;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .nav-item::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 0;
-            height: 100%;
-            width: 3px;
-            background: var(--accent-gradient);
-            opacity: 0;
-            transition: opacity var(--transition-normal);
-        }
-        
-        .nav-item:hover, .nav-item:focus {
-            background: linear-gradient(90deg, rgba(88, 166, 255, 0.1) 0%, rgba(88, 166, 255, 0.03) 100%);
-            color: var(--text-primary);
-            transform: translateX(4px);
-            border-color: rgba(88, 166, 255, 0.15);
-        }
-        
-        .nav-item:hover::before {
-            opacity: 0.7;
-        }
-        
-        .nav-item:active { transform: translateX(2px); }
-        
-        .nav-item.active {
-            background: linear-gradient(90deg, rgba(88, 166, 255, 0.15) 0%, rgba(126, 231, 135, 0.05) 100%);
-            color: var(--accent-primary);
-            border-color: rgba(88, 166, 255, 0.3);
-            box-shadow: var(--shadow-glow);
-        }
-        
-        .nav-item.active::before {
-            opacity: 1;
-        }
-        
-        .nav-icon {
-            margin-right: 14px;
-            min-width: 22px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        
-        /* Main Content */
-        .main-content {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            background: transparent;
-            min-width: 0;
-            position: relative;
-        }
-        
-        /* Header with glass morphism */
-        .content-header {
-            height: 72px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 32px;
-            border-bottom: 1px solid var(--glass-border);
-            background: var(--bg-header);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            position: sticky;
-            top: 0;
-            z-index: 5;
-        }
-        
-        .header-search {
-            position: relative;
-            background: var(--glass-bg);
-            border-radius: var(--border-radius);
-            border: 1px solid var(--glass-border);
-            padding: 10px 18px;
-            width: 340px;
-            display: flex;
-            align-items: center;
-            transition: all var(--transition-normal);
-        }
-        
-        .header-search:focus-within {
-            border-color: var(--accent-primary);
-            background: rgba(88, 166, 255, 0.08);
-            box-shadow: 0 0 0 4px rgba(88, 166, 255, 0.1), var(--shadow-glow);
-        }
-        
-        .header-search input {
-            background: transparent;
-            border: none;
-            color: var(--text-primary);
-            margin-left: 12px;
-            width: 100%;
-            outline: none;
-            font-family: inherit;
-            font-size: 0.95rem;
-            font-weight: 400;
-        }
-        
-        .header-search input::placeholder {
-            color: var(--text-muted);
-        }
-        
-        .search-icon {
-            display: flex;
-            align-items: center;
-        }
-        
-        .header-spacer { flex: 1; }
-        .header-actions { flex: 1; display: flex; justify-content: flex-end; align-items: center; }
-        
-        .timestamp {
-            color: var(--text-secondary);
-            font-size: 0.85rem;
-            display: flex;
-            align-items: center;
-            padding: 8px 14px;
-            background: var(--glass-bg);
-            border-radius: var(--border-radius-sm);
-            border: 1px solid var(--glass-border);
-        }
-        
-        /* Content Area */
-        .content-scroll {
-            flex: 1;
-            overflow-y: auto;
-            padding: 40px;
-            scroll-behavior: smooth;
-            scrollbar-width: thin;
-            scrollbar-color: var(--glass-border) transparent;
-        }
-        
-        .content-scroll::-webkit-scrollbar {
-            width: 8px;
-        }
-        
-        .content-scroll::-webkit-scrollbar-track {
-            background: transparent;
-        }
-        
-        .content-scroll::-webkit-scrollbar-thumb {
-            background: var(--glass-border);
-            border-radius: 4px;
-        }
-        
-        .content-scroll::-webkit-scrollbar-thumb:hover {
-            background: rgba(255, 255, 255, 0.15);
-        }
-        
-        .content-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding-bottom: 80px;
-        }
-        
-        /* Section Headers with icon support */
-        h2.title-3 {
-            font-size: 1.6rem;
-            font-weight: 700;
-            margin: 0;
-            color: var(--text-primary);
-            letter-spacing: -0.02em;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-        
-        h2.title-3 [data-lucide] {
-            width: 24px;
-            height: 24px;
-            stroke: var(--accent-primary);
-            opacity: 0.9;
-        }
-        
-        /* Staggered fade-in animation for sections */
-        .section-anchor {
-            scroll-margin-top: 100px;
-            margin-bottom: 48px;
-            animation: fadeSlideIn 0.6s ease-out backwards;
-            transition: all var(--transition-slow);
-        }
-        
-        .section-anchor:nth-child(1) { animation-delay: 0.05s; }
-        .section-anchor:nth-child(2) { animation-delay: 0.1s; }
-        .section-anchor:nth-child(3) { animation-delay: 0.15s; }
-        .section-anchor:nth-child(4) { animation-delay: 0.2s; }
-        .section-anchor:nth-child(5) { animation-delay: 0.25s; }
-        .section-anchor:nth-child(6) { animation-delay: 0.3s; }
-        .section-anchor:nth-child(7) { animation-delay: 0.35s; }
-        .section-anchor:nth-child(8) { animation-delay: 0.4s; }
-        
-        .section-anchor.search-match {
-            border-left: 3px solid var(--accent-primary);
-            padding-left: 20px;
-            margin-left: -23px;
-            background: linear-gradient(90deg, rgba(88, 166, 255, 0.05) 0%, transparent 100%);
-        }
-        
-        @keyframes fadeSlideIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        
-        /* Premium Cards with glass morphism */
-        .card {
-            background: var(--bg-card);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid var(--glass-border);
-            border-radius: var(--border-radius);
-            padding: 24px;
-            margin-bottom: 16px;
-            transition: all var(--transition-slow);
-            box-shadow: var(--shadow-sm);
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
-            opacity: 0;
-            transition: opacity var(--transition-normal);
-        }
-        
-        .card:hover {
-            transform: translateY(-4px);
-            box-shadow: var(--shadow-lg), var(--shadow-glow);
-            background: var(--bg-card-hover);
-            border-color: rgba(88, 166, 255, 0.2);
-        }
-        
-        .card:hover::before {
-            opacity: 1;
-        }
-        
-        /* Hero Card with gradient border */
-        .card.hero-card {
-            background: linear-gradient(145deg, rgba(30, 38, 52, 0.95) 0%, rgba(22, 28, 38, 0.9) 100%);
-            border: none;
-            position: relative;
-            padding: 28px;
-        }
-        
-        .card.hero-card::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            border-radius: var(--border-radius);
-            padding: 1px;
-            background: linear-gradient(135deg, var(--accent-primary), var(--accent-purple), var(--accent-secondary));
-            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-            -webkit-mask-composite: xor;
-            mask-composite: exclude;
-            opacity: 0.6;
-            transition: opacity var(--transition-normal);
-        }
-        
-        .card.hero-card:hover::after {
-            opacity: 1;
-        }
-        
-        .hero-title {
-            font-size: 1.35rem;
-            font-weight: 700;
-            background: linear-gradient(135deg, var(--accent-highlight) 0%, var(--accent-primary) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        
-        .title-4 {
-            font-size: 1.1rem;
-            font-weight: 600;
-            margin-bottom: 16px;
-            color: var(--accent-highlight);
-        }
-        
-        .device-title {
-            font-size: 1.1rem;
-            font-weight: 600;
-            color: var(--accent-highlight);
-        }
-        
-        /* Typography Utils */
-        .heading {
-            font-weight: 600;
-            color: var(--text-primary);
-        }
-        
-        .dim-label {
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-            font-weight: 400;
-        }
-        
-        .caption {
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            font-weight: 600;
-            color: var(--text-muted);
-        }
-        
-        /* Layout Utils */
-        .box-horizontal {
-            display: flex;
-            flex-direction: row;
-            gap: 12px;
-        }
-        
-        .box-vertical {
-            display: flex;
-            flex-direction: column;
-        }
-        
-        .separator {
-            width: 1px;
-            background: linear-gradient(180deg, transparent, var(--glass-border), transparent);
-            margin: 0 28px;
-        }
-        
-        .separator-horizontal {
-            height: 1px;
-            width: 100%;
-            background: linear-gradient(90deg, transparent, var(--glass-border), transparent);
-            margin: 20px 0;
-        }
-        
-        /* Badges with glow */
-        .device-badge {
-            display: inline-flex;
-            align-items: center;
-            padding: 6px 14px;
-            border-radius: 99px;
-            font-size: 0.75rem;
-            font-weight: 600;
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            color: var(--text-primary);
-            letter-spacing: 0.04em;
-            text-transform: uppercase;
-            transition: all var(--transition-normal);
-        }
-        
-        .device-badge:hover {
-            background: rgba(255, 255, 255, 0.08);
-        }
-        
-        .success-badge {
-            background: rgba(63, 185, 80, 0.15);
-            color: var(--success);
-            border-color: rgba(63, 185, 80, 0.3);
-        }
-        
-        .warning-badge {
-            background: rgba(210, 153, 34, 0.15);
-            color: var(--warning);
-            border-color: rgba(210, 153, 34, 0.3);
-        }
-        
-        .accent-badge {
-            background: rgba(88, 166, 255, 0.15);
-            color: var(--accent-primary);
-            border-color: rgba(88, 166, 255, 0.3);
-        }
-        
-        .success-color { color: var(--success); }
-        .warning-color { color: var(--warning); }
-        .error-color { color: var(--error); }
-        
-        /* Info Links */
-        .info-btn {
-            color: var(--accent-highlight);
-            text-decoration: none;
-            cursor: pointer;
-            padding: 6px 12px;
-            border-radius: var(--border-radius-sm);
-            transition: all var(--transition-normal);
-            font-size: 0.85rem;
-            font-weight: 500;
-            border: 1px solid transparent;
-        }
-        
-        .info-btn:hover {
-            background: rgba(88, 166, 255, 0.1);
-            border-color: rgba(88, 166, 255, 0.2);
-        }
-
-        /* Animated Progress Bars */
-        .usage-bar {
-            margin-top: 10px;
-            position: relative;
-            background: rgba(255, 255, 255, 0.06);
-            border-radius: 6px;
-            height: 10px;
-            overflow: hidden;
-        }
-        
-        .usage-bar .progress {
-            height: 100%;
-            border-radius: 6px;
-            position: relative;
-            animation: progressSlide 1s ease-out;
-            background-size: 200% 100%;
-        }
-        
-        @keyframes progressSlide {
-            from { width: 0; }
-        }
-        
-        .usage-bar .progress::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
-            animation: shimmer 2s infinite;
-        }
-        
-        @keyframes shimmer {
-            0% { transform: translateX(-100%); }
-            100% { transform: translateX(100%); }
-        }
-        
-        /* Details/Summary with smooth animation */
-        details {
-            margin-bottom: 12px;
-            border-radius: var(--border-radius);
-            background: var(--bg-card);
-            border: 1px solid var(--glass-border);
-            transition: all var(--transition-normal);
-            overflow: hidden;
-        }
-        
-        details[open] {
-            background: var(--bg-card-hover);
-            box-shadow: var(--shadow-md);
-        }
-        
-        summary {
-            padding: 16px 24px;
-            cursor: pointer;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            list-style: none;
-            outline: none;
-            border-radius: var(--border-radius);
-            transition: all var(--transition-normal);
-            color: var(--text-primary);
-        }
-        
-        summary:hover {
-            background: rgba(255, 255, 255, 0.03);
-        }
-        
-        summary::-webkit-details-marker { display: none; }
-        
-        summary::before {
-            content: '';
-            display: inline-block;
-            width: 8px;
-            height: 8px;
-            margin-right: 14px;
-            border-right: 2px solid var(--accent-primary);
-            border-bottom: 2px solid var(--accent-primary);
-            transform: rotate(-45deg);
-            transition: transform var(--transition-normal);
-        }
-        
-        details[open] > summary::before {
-            transform: rotate(45deg);
-        }
-        
-        details > div {
-            padding: 0 24px 24px 24px;
-            margin-top: 0;
-            border-top: 1px solid var(--glass-border);
-            padding-top: 20px;
-            animation: expandContent 0.3s ease-out;
-        }
-        
-        @keyframes expandContent {
-            from {
-                opacity: 0;
-                transform: translateY(-10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        
-        details.flat-expander {
-            border: none;
-            background: transparent;
-            padding: 0;
-        }
-        
-        details.flat-expander > summary {
-            padding-left: 0;
-            padding-right: 0;
-        }
-        
-        details.flat-expander > div {
-            padding: 12px 0 0 0;
-            border: none;
-        }
-        
-        /* Terminal / Code blocks */
-        .terminal-card {
-            font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
-            background: rgba(0, 0, 0, 0.3);
-            border: 1px solid var(--glass-border);
-        }
-        
-        .terminal-text {
-            font-size: 0.85rem;
-            color: var(--text-secondary);
-            line-height: 1.7;
-        }
-        
-        /* Syntax Highlighting */
-        .hl-path { color: var(--hl-path); }
-        .hl-number { color: var(--hl-number); }
-        .hl-keyword { color: var(--hl-keyword); font-weight: 600; }
-        .hl-comment { color: var(--hl-comment); font-style: italic; }
-        .hl-success { color: var(--hl-success); }
-        .hl-warning { color: var(--hl-warning); }
-        .hl-error { color: var(--hl-error); font-weight: 600; }
-        .hl-osname { color: var(--hl-osname); font-weight: 700; }
-
-        /* AI Help section */
-        .ai-help-search {
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            border-radius: 8px;
-            color: var(--text-primary);
-            font-family: inherit;
-            font-size: 0.9rem;
-            outline: none;
-            transition: border-color 0.15s ease, background 0.15s ease;
-        }
-        .ai-help-search::placeholder {
-            color: var(--text-muted);
-        }
-        .ai-help-search:focus {
-            border-color: var(--accent-primary);
-            background: var(--bg-card);
-        }
-        .ai-help-collapse > summary {
-            cursor: pointer;
-            padding: 8px 12px;
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            border-radius: 8px;
-            color: var(--text-primary);
-            font-weight: 500;
-            list-style: none;
-            user-select: none;
-        }
-        .ai-help-collapse > summary::-webkit-details-marker { display: none; }
-        .ai-help-collapse > summary:hover {
-            border-color: var(--accent-primary);
-            background: var(--bg-card-hover);
-        }
-        .ai-help-collapse[open] > summary {
-            border-color: var(--accent-primary);
-        }
-        .ai-help-group h3 {
-            color: var(--text-primary);
-            margin: 0 0 4px 0;
-        }
-        .ai-help-prompt .ai-help-body {
-            background: rgba(0, 0, 0, 0.3);
-            border: 1px solid var(--glass-border);
-            border-radius: 6px;
-            padding: 8px;
-            color: var(--text-secondary);
-        }
-
-        /* Responsive Design */
-        @media (max-width: 900px) {
-            html, body {
-                height: auto;
-                min-height: 100vh;
-                overflow-x: hidden;
-                overflow-y: auto;
-                -webkit-overflow-scrolling: touch;
-            }
-            
-            .app-window {
-                flex-direction: column;
-                overflow: visible;
-                height: auto;
-                min-height: 100vh;
-            }
-            
-            .sidebar {
-                width: 100%;
-                height: auto;
-                border-right: none;
-                border-bottom: 1px solid var(--glass-border);
-            }
-            
-            .sidebar::before { display: none; }
-            
-            .sidebar-content {
-                display: none;
-            }
-            
-            .sidebar-header {
-                height: 64px;
-                justify-content: center;
-            }
-            
-            .content-header {
-                padding: 0 16px;
-                height: 64px;
-                position: relative;
-                backdrop-filter: none;
-            }
-            
-            .header-search {
-                width: 100%;
-                max-width: 280px;
-            }
-            
-            .content-scroll {
-                padding: 20px;
-                overflow: visible;
-                height: auto;
-                flex: none;
-            }
-            
-            .main-content {
-                overflow: visible;
-                height: auto;
-            }
-            
-            .box-horizontal {
-                flex-direction: column;
-                gap: 16px;
-            }
-            
-            .separator { display: none; }
-            
-            .card { padding: 20px; }
-            .card.hero-card { padding: 20px; }
-        }
-        
-        /* Print styles */
-        @media print {
-            body { background: white; color: black; }
-            .sidebar { display: none; }
-            .content-header { display: none; }
-            .card { 
-                box-shadow: none; 
-                border: 1px solid #ddd;
-                break-inside: avoid;
-            }
-        }
-        """
+        """Return the report's stylesheet."""
+        return _REPORT_CSS.read_text(encoding="utf-8")
 
     def _get_js(self) -> str:
         """Get JavaScript for interactivity."""
         return """
-        // Command output ships gzip-compressed (a tenth of its size); unpack
-        // it into its blocks before anything reads or searches them.
-        (async () => {
-            const source = document.getElementById('packedOutput');
-            const bytes = Uint8Array.from(atob(source.textContent.trim()), c => c.charCodeAt(0));
-            const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
-            const blocks = JSON.parse(await new Response(stream).text());
-            document.querySelectorAll('[data-packed]').forEach(node => {
-                node.innerHTML = blocks[Number(node.dataset.packed)];
-            });
-        })();
         // ScrollSpy to update Sidebar active state
         document.addEventListener('DOMContentLoaded', () => {
             const scrollContainer = document.getElementById('contentScroll');
@@ -1251,27 +289,7 @@ class HtmlGenerator:
         
         # Helper to render a single item
         def render_item(cid: str, cinfo: Dict[str, Any]) -> str:
-            icon_map = {
-                "view-grid-symbolic": "layout-grid",
-                "cpu-symbolic": "cpu",
-                "video-display-symbolic": "monitor",
-                "camera-web-symbolic": "camera",
-                "computer-symbolic": "laptop",
-                "memory-symbolic": "memory-stick",
-                "audio-card-symbolic": "volume-2",
-                "network-wired-symbolic": "network",
-                "drive-harddisk-symbolic": "hard-drive",
-                "battery-symbolic": "battery-full",
-                "bluetooth-symbolic": "bluetooth",
-                "media-removable-symbolic": "usb",
-                "drive-multidisk-symbolic": "database",
-                "system-run-symbolic": "settings",
-                "printer-symbolic": "printer",
-                "temperature-symbolic": "thermometer",
-                "dialog-information-symbolic": "info",
-                "system-help-symbolic": "help-circle",
-            }
-            lucide_icon = icon_map[cinfo["icon"]]
+            lucide_icon = _LUCIDE_ICONS[cinfo["icon"]]
             # Translate the category name for the sidebar so exported HTML is localized
             name = _(cinfo.get("name", cid.title()))
             return f"""
@@ -1350,13 +368,10 @@ class HtmlGenerator:
 
     def _render_section_header(self, cat_id: str) -> str:
         """Render section header."""
-        info = CATEGORIES.get(cat_id, {})
-        name = _(info.get("name", cat_id.title()))
-        # Icon handling logic (using emoji proxy for now)
+        info = CATEGORIES[cat_id]
+        icon = _icon(_LUCIDE_ICONS[info["icon"]])
         return f"""
-        <div class="box-horizontal" style="margin-bottom: 6px; margin-top: 24px; align-items: center;">
-            <h2 id="{cat_id}-header" class="title-3">{name}</h2>
-        </div>
+        <h2 id="{cat_id}-header" class="title-3"><span class="section-icon" aria-hidden="true">{icon}</span>{_(info["name"])}</h2>
         """
 
     def _render_summary(self, data: Dict[str, Any]) -> str:
@@ -1441,7 +456,7 @@ class HtmlGenerator:
                     <div class="box-horizontal" style="font-size: 0.85em; gap: 12px; margin-top: 4px;">
                         <span class="dim-label">{_("Used:")} {ram_used_str.split("(")[0].strip() if "(" in str(ram_used_str) else ram_used_str}</span>
                     </div>
-                    <div class="usage-bar" style="background: rgba(255,255,255,0.1); border-radius: 4px; height: 8px; margin-top: 6px;">
+                    <div class="usage-bar" style="background: var(--track); border-radius: 4px; height: 8px; margin-top: 6px;">
                         <div class="progress" style="width: {ram_percent}%; background-color: var({ram_color_var}); height: 100%; border-radius: 4px;"></div>
                     </div>
                     <div class="caption dim-label" style="text-align: right; margin-top: 2px;">{ram_percent:.1f}%</div>
@@ -1460,7 +475,7 @@ class HtmlGenerator:
                         <span class="dim-label">{_("Used:")} {part_used}</span>
                         <span class="dim-label">{_("Free:")} {part_free}</span>
                     </div>
-                    <div class="usage-bar" style="background: rgba(255,255,255,0.1); border-radius: 4px; height: 8px; margin-top: 6px;">
+                    <div class="usage-bar" style="background: var(--track); border-radius: 4px; height: 8px; margin-top: 6px;">
                         <div class="progress" style="width: {part_percent}%; background-color: var({part_color_var}); height: 100%; border-radius: 4px;"></div>
                     </div>
                     <div class="caption dim-label" style="text-align: right; margin-top: 2px;">{part_percent:.1f}%</div>
@@ -1525,7 +540,7 @@ class HtmlGenerator:
                             onclick="(function(b){{const t=b.closest('.ai-help-prompt').querySelector('.ai-help-body').innerText;navigator.clipboard.writeText(t);b.innerText='{copied_label}';setTimeout(()=>b.innerText='{copy_label}',1500);}})(this)">{copy_label}</button>
                     </div>
                     <div class="dim-label" style="font-size:0.9em;margin-bottom:6px;">{summary}</div>
-                    <pre class="ai-help-body terminal-text" tabindex="0" aria-label="{title}"{self._pack(body)}</pre>
+                    <pre class="ai-help-body terminal-text" tabindex="0" aria-label="{title}">{body}</pre>
                 </div>
                 """)
             cat_title = html_utils.escape(cat.title)
@@ -1701,7 +716,7 @@ class HtmlGenerator:
             # Thread Speeds
             if core_speeds:
                 speeds_html = "".join([f"""
-                    <div class="core-box" style="text-align: center; padding: 8px; background: rgba(255,255,255,0.03); border-radius: 6px;">
+                    <div class="core-box" style="text-align: center; padding: 8px; background: var(--surface-sunken); border-radius: 6px;">
                         <div class="caption dim-label">{_("Thread")} {num}</div>
                         <div class="core-speed">{speed} MHz</div>
                     </div>
@@ -2056,7 +1071,7 @@ class HtmlGenerator:
                 <div class="heading">{percent}%</div>
             </div>
             
-            <div class="usage-bar" style="background: rgba(255,255,255,0.1); border-radius: 4px; height: 12px; margin-bottom: 12px; overflow: hidden;">
+            <div class="usage-bar" style="background: var(--track); border-radius: 4px; height: 12px; margin-bottom: 12px; overflow: hidden;">
                 <div class="progress" style="width: {percent}%; background: {bar_color}; height: 100%; border-radius: 4px;"></div>
             </div>
             
@@ -2161,7 +1176,7 @@ class HtmlGenerator:
             <div class="card" style="margin-bottom: 24px;">
                 <div class="title-4" style="margin-bottom: 8px;">{_("Total Storage:")} {total_size}</div>
                 <div class="box-horizontal" style="align-items: center; gap: 12px; margin-bottom: 4px;">
-                    <div style="flex: 1; background: rgba(255,255,255,0.1); border-radius: 4px; height: 8px; overflow: hidden;">
+                    <div style="flex: 1; background: var(--track); border-radius: 4px; height: 8px; overflow: hidden;">
                         <div style="width: {used_percent}%; height: 100%; background: var(--{bar_color}); border-radius: 4px;"></div>
                     </div>
                     <div class="heading">{used_percent:.0f}%</div>
@@ -2358,7 +1373,7 @@ class HtmlGenerator:
             
             <!-- Usage bar -->
             <div class="box-horizontal" style="align-items: center; gap: 12px;">
-                <div style="flex: 1; background: rgba(255,255,255,0.1); border-radius: 4px; height: 6px; overflow: hidden;">
+                <div style="flex: 1; background: var(--track); border-radius: 4px; height: 6px; overflow: hidden;">
                     <div style="width: {used_percent}%; height: 100%; background: var(--{bar_color}); border-radius: 4px;"></div>
                 </div>
                 <div class="dim-label" style="min-width: 100px; text-align: right;">{usage_display}</div>
@@ -2723,7 +1738,7 @@ class HtmlGenerator:
                 
                 <!-- Charge bar -->
                 <div class="box-horizontal" style="align-items: center; gap: 12px; margin-bottom: 12px;">
-                    <div style="flex: 1; background: rgba(255,255,255,0.1); border-radius: 4px; height: 8px; overflow: hidden;">
+                    <div style="flex: 1; background: var(--track); border-radius: 4px; height: 8px; overflow: hidden;">
                         <div style="width: {charge}%; height: 100%; background: var(--{bar_color}); border-radius: 4px;"></div>
                     </div>
                     <div class="stat-value">{charge:.0f}%</div>
@@ -3314,11 +2329,11 @@ class HtmlGenerator:
         if isinstance(logs_data, dict):
             dmesg = logs_data.get("dmesg_errors", {})
             if isinstance(dmesg, dict) and dmesg.get("raw"):
-                add_terminal_block(_("dmesg (errors)"), dmesg.get("raw", ""))
+                add_terminal_block(_("dmesg (errors)"), _collapse_repeats(dmesg["raw"]))
             
             journal = logs_data.get("journal_errors", {})
             if isinstance(journal, dict) and journal.get("raw"):
-                add_terminal_block(_("journalctl (errors)"), journal.get("raw", ""))
+                add_terminal_block(_("journalctl (errors)"), _collapse_repeats(journal["raw"]))
         
         if not html:
             return self._render_no_data(_("No additional information available"))
@@ -3328,14 +2343,14 @@ class HtmlGenerator:
     def _apply_syntax_highlighting(self, text: str) -> str:
         """Apply detailed syntax highlighting to terminal output.
         
-        Colors are consistent with GTK Adwaita theme:
-        - hl-path (blue): Filesystem paths like /dev/, /etc/, /sys/
-        - hl-number (green): IDs, addresses, hex values, numbers with units
-        - hl-keyword (orange): Hardware vendors, bus types, device types, mount options
-        - hl-comment (gray): Comments, URLs, revision info
-        - hl-success (bright green): enabled, UP, OK, active, running
-        - hl-warning (yellow): disabled, dormant, suspended, warning
-        - hl-error (red): DOWN, FAILED, error, critical
+        Span classes (report.css colors them):
+        - p, path: filesystem paths like /dev/, /etc/, /sys/
+        - n, number: IDs, addresses, hex values, numbers with units
+        - k, keyword: hardware vendors, bus types, device types, mount options
+        - c, comment: comments, URLs, revision info
+        - s, success: enabled, UP, OK, active, running
+        - w, warning: disabled, dormant, suspended, warning
+        - e, error: DOWN, FAILED, error, critical
         
         Enhanced highlighting for:
         - fstab: mount options, filesystem types, UUID/LABEL, dump/pass values
@@ -3466,7 +2481,7 @@ class HtmlGenerator:
             
             # Comment lines - entire line in gray
             if stripped.startswith('#'):
-                highlighted_lines.append(f'<span class="hl-comment">{line}</span>')
+                highlighted_lines.append(f'<span class=c>{line}</span>')
                 continue
             
             result = line
@@ -3474,39 +2489,39 @@ class HtmlGenerator:
             # UUID= with value (standard format)
             result = safe_sub(
                 r'(UUID=)([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})',
-                r'<span class="hl-keyword">\1</span><span class="hl-number">\2</span>',
+                r'<span class=k>\1</span><span class=n>\2</span>',
                 result
             )
             
             # UUID= short format (vfat)
             result = safe_sub(
                 r'(UUID=)([0-9A-Fa-f]{4}-[0-9A-Fa-f]{4})',
-                r'<span class="hl-keyword">\1</span><span class="hl-number">\2</span>',
+                r'<span class=k>\1</span><span class=n>\2</span>',
                 result
             )
             
             # LABEL= with value
             result = safe_sub(
                 r'(LABEL=)([^\s]+)',
-                r'<span class="hl-keyword">\1</span><span class="hl-number">\2</span>',
+                r'<span class=k>\1</span><span class=n>\2</span>',
                 result
             )
             
             # Paths (including just /)
-            result = safe_sub(r'(?<=\s)(\/[^\s,]*)', r'<span class="hl-path">\1</span>', result)
+            result = safe_sub(r'(?<=\s)(\/[^\s,]*)', r'<span class=p>\1</span>', result)
             
             # Filesystem types
             result = safe_sub(
                 r'(?<=\s)(ext4|ext3|ext2|btrfs|xfs|ntfs|ntfs3|vfat|fat32|exfat|swap|tmpfs|proc|sysfs|cifs|nfs|nfs4|overlay|squashfs)(?=\s)',
-                r'<span class="hl-keyword">\1</span>',
+                r'<span class=k>\1</span>',
                 result
             )
             
             # Mount options (sorted by length)
             def make_opt_repl(m: 're.Match[str]') -> str:
                 prefix = m.group(0)[0] if m.group(0)[0] in ", " else ""
-                opt_span = f'<span class="hl-keyword">{m.group(1)}</span>'
-                val_span = f'<span class="hl-number">{m.group(2)}</span>' if m.group(2) else ""
+                opt_span = f'<span class=k>{m.group(1)}</span>'
+                val_span = f'<span class=n>{m.group(2)}</span>' if m.group(2) else ""
                 return prefix + opt_span + val_span
             
             for opt in mount_opts:
@@ -3521,7 +2536,7 @@ class HtmlGenerator:
             # Dump and pass fields at end of line
             result = safe_sub(
                 r'\s+(\d)\s+(\d)\s*$',
-                r' <span class="hl-number">\1</span> <span class="hl-number">\2</span>',
+                r' <span class=n>\1</span> <span class=n>\2</span>',
                 result
             )
             
@@ -3541,7 +2556,7 @@ class HtmlGenerator:
             
             # Header line
             if stripped.startswith('Module') and 'Size' in stripped and 'Used' in stripped:
-                highlighted_lines.append(f'<span class="hl-comment">{line}</span>')
+                highlighted_lines.append(f'<span class=c>{line}</span>')
                 continue
             
             # Parse lsmod line: module_name    size  used_count  dependencies
@@ -3556,21 +2571,21 @@ class HtmlGenerator:
                     # Module name (keyword)
                     result = safe_sub(
                         f'^({re.escape(parts[0])})',
-                        r'<span class="hl-keyword">\1</span>',
+                        r'<span class=k>\1</span>',
                         result
                     )
                     
                     # Size (number)
                     result = safe_sub(
                         f'\\s({re.escape(parts[1])})\\s',
-                        r' <span class="hl-number">\1</span> ',
+                        r' <span class=n>\1</span> ',
                         result
                     )
                     
                     # Used count (number)
                     result = safe_sub(
                         f'\\s({re.escape(parts[2])})(\\s|$)',
-                        r' <span class="hl-number">\1</span>\2',
+                        r' <span class=n>\1</span>\2',
                         result
                     )
                     
@@ -3581,7 +2596,7 @@ class HtmlGenerator:
                             if dep:
                                 result = safe_sub(
                                     f'({re.escape(dep)})',
-                                    r'<span class="hl-path">\1</span>',
+                                    r'<span class=p>\1</span>',
                                     result
                                 )
                     
@@ -3605,24 +2620,24 @@ class HtmlGenerator:
             result = line
             
             # PCI address at start (00:00.0)
-            result = safe_sub(r'^([0-9a-fA-F]{2}:[0-9a-fA-F]{2}\.[0-9a-fA-F])', r'<span class="hl-number">\1</span>', result)
+            result = safe_sub(r'^([0-9a-fA-F]{2}:[0-9a-fA-F]{2}\.[0-9a-fA-F])', r'<span class=n>\1</span>', result)
             
             # Device class in brackets [0600]
-            result = safe_sub(r'(\[[0-9a-fA-F]{4}\])', r'<span class="hl-comment">\1</span>', result)
+            result = safe_sub(r'(\[[0-9a-fA-F]{4}\])', r'<span class=c>\1</span>', result)
             
             # Vendor:Device ID [8086:0c00]
-            result = safe_sub(r'(\[[0-9a-fA-F]{4}:[0-9a-fA-F]{4}\])', r'<span class="hl-number">\1</span>', result)
+            result = safe_sub(r'(\[[0-9a-fA-F]{4}:[0-9a-fA-F]{4}\])', r'<span class=n>\1</span>', result)
             
             # Revision (rev xx)
-            result = safe_sub(r'(\(rev\s+[0-9a-fA-F]+\))', r'<span class="hl-comment">\1</span>', result)
+            result = safe_sub(r'(\(rev\s+[0-9a-fA-F]+\))', r'<span class=c>\1</span>', result)
             
             # Device types
             device_types = r'\b(Host bridge|PCI bridge|USB controller|VGA compatible controller|Audio device|SATA controller|ISA bridge|SMBus|Communication controller|Ethernet controller|Non-Volatile memory controller|Network controller|Serial bus controller|Signal processing controller|System peripheral|Memory controller|Encryption controller)\b'
-            result = safe_sub(device_types, r'<span class="hl-keyword">\1</span>', result)
+            result = safe_sub(device_types, r'<span class=k>\1</span>', result)
             
             # Vendor names
             vendors = r'\b(Intel|NVIDIA|AMD|Realtek|Samsung|Kingston|Broadcom|Qualcomm|Marvell|ASMedia|JMicron|VIA|SanDisk|Western Digital|Seagate|Micron|SK hynix|Crucial|Corsair|ASUS|Gigabyte|MSI)\b'
-            result = safe_sub(vendors, r'<span class="hl-keyword">\1</span>', result, flags=re.IGNORECASE)
+            result = safe_sub(vendors, r'<span class=k>\1</span>', result, flags=re.IGNORECASE)
             
             highlighted_lines.append(result)
         
@@ -3639,23 +2654,23 @@ class HtmlGenerator:
             result = line
             
             # Timestamp at start
-            result = safe_sub(r'^(\[\s*[\d\+\.,]+\s*\])', r'<span class="hl-comment">\1</span>', result)
-            result = safe_sub(r'^(\[[a-z]{3}\d{2}\s+[\d:]+\])', r'<span class="hl-comment">\1</span>', result, flags=re.IGNORECASE)
+            result = safe_sub(r'^(\[\s*[\d\+\.,]+\s*\])', r'<span class=c>\1</span>', result)
+            result = safe_sub(r'^(\[[a-z]{3}\d{2}\s+[\d:]+\])', r'<span class=c>\1</span>', result, flags=re.IGNORECASE)
             
             # Error keywords
-            result = safe_sub(r'\b(error|fail|failed|failure|fatal|critical|panic|oops|bug|corrupt|invalid)\b', r'<span class="hl-error">\1</span>', result, flags=re.IGNORECASE)
+            result = safe_sub(r'\b(error|fail|failed|failure|fatal|critical|panic|oops|bug|corrupt|invalid)\b', r'<span class=e>\1</span>', result, flags=re.IGNORECASE)
             
             # Warning keywords  
-            result = safe_sub(r'\b(warning|warn|deprecated|timeout|retry|retrying)\b', r'<span class="hl-warning">\1</span>', result, flags=re.IGNORECASE)
+            result = safe_sub(r'\b(warning|warn|deprecated|timeout|retry|retrying)\b', r'<span class=w>\1</span>', result, flags=re.IGNORECASE)
             
             # Success/state keywords
-            result = safe_sub(r'\b(enabled|initialized|registered|loaded|started|ready|connected|authenticated|associated)\b', r'<span class="hl-success">\1</span>', result, flags=re.IGNORECASE)
+            result = safe_sub(r'\b(enabled|initialized|registered|loaded|started|ready|connected|authenticated|associated)\b', r'<span class=s>\1</span>', result, flags=re.IGNORECASE)
             
             # Network interfaces
-            result = safe_sub(r'\b(eth\d+|wlan\d+|wlp\d+s\d+|enp\d+s\d+|lo)\b', r'<span class="hl-path">\1</span>', result)
+            result = safe_sub(r'\b(eth\d+|wlan\d+|wlp\d+s\d+|enp\d+s\d+|lo)\b', r'<span class=p>\1</span>', result)
             
             # Kernel modules/drivers
-            result = safe_sub(r'\b(nvidia|amdgpu|i915|nouveau|radeon|iwlwifi|iwlmvm|r8169|e1000e|ath9k|ath10k|btusb|bluetooth|usb|pci|acpi|drm)\b', r'<span class="hl-keyword">\1</span>', result, flags=re.IGNORECASE)
+            result = safe_sub(r'\b(nvidia|amdgpu|i915|nouveau|radeon|iwlwifi|iwlmvm|r8169|e1000e|ath9k|ath10k|btusb|bluetooth|usb|pci|acpi|drm)\b', r'<span class=k>\1</span>', result, flags=re.IGNORECASE)
             
             highlighted_lines.append(result)
         
@@ -3674,20 +2689,20 @@ class HtmlGenerator:
             # Key: value pattern
             match = re.match(r'^(\s*)(\w[\w\s/]+)(\s*:\s*)(.*)$', line)
             if match:
-                result = f'{match.group(1)}<span class="hl-keyword">{match.group(2)}</span>{match.group(3)}<span class="hl-number">{match.group(4)}</span>'
+                result = f'{match.group(1)}<span class=k>{match.group(2)}</span>{match.group(3)}<span class=n>{match.group(4)}</span>'
             
             # Capabilities/Flags in indented list
-            result = safe_sub(r'^(\s+)(Video Capture|Metadata Capture|Streaming|Extended Pix Format|Device Capabilities)', r'\1<span class="hl-keyword">\2</span>', result)
+            result = safe_sub(r'^(\s+)(Video Capture|Metadata Capture|Streaming|Extended Pix Format|Device Capabilities)', r'\1<span class=k>\2</span>', result)
             
             # Device paths
-            result = safe_sub(r'(usb-[^\s,]+)', r'<span class="hl-path">\1</span>', result)
+            result = safe_sub(r'(usb-[^\s,]+)', r'<span class=p>\1</span>', result)
             
             # Hex values
-            result = safe_sub(r'\b(0x[0-9a-fA-F]+)\b', r'<span class="hl-number">\1</span>', result)
+            result = safe_sub(r'\b(0x[0-9a-fA-F]+)\b', r'<span class=n>\1</span>', result)
             
             # Format/codec names 'MJPG'
             # The text arrives markup-escaped: ' is &#x27;.
-            result = safe_sub(r"&#x27;([A-Z0-9]{4})&#x27;", r"&#x27;<span class=\"hl-keyword\">\1</span>&#x27;", result)
+            result = safe_sub(r"&#x27;([A-Z0-9]{4})&#x27;", r"&#x27;<span class=k>\1</span>&#x27;", result)
             
             highlighted_lines.append(result)
         
@@ -3704,18 +2719,18 @@ class HtmlGenerator:
             
             # Bus/Device header line
             if line.startswith('Bus '):
-                result = safe_sub(r'(Bus\s+)(\d+)', r'<span class="hl-keyword">\1</span><span class="hl-number">\2</span>', result)
-                result = safe_sub(r'(Device\s+)(\d+)', r'<span class="hl-keyword">\1</span><span class="hl-number">\2</span>', result)
-                result = safe_sub(r'(ID\s+)([0-9a-fA-F]{4}:[0-9a-fA-F]{4})', r'\1<span class="hl-number">\2</span>', result)
+                result = safe_sub(r'(Bus\s+)(\d+)', r'<span class=k>\1</span><span class=n>\2</span>', result)
+                result = safe_sub(r'(Device\s+)(\d+)', r'<span class=k>\1</span><span class=n>\2</span>', result)
+                result = safe_sub(r'(ID\s+)([0-9a-fA-F]{4}:[0-9a-fA-F]{4})', r'\1<span class=n>\2</span>', result)
             else:
                 # Descriptor field names
-                result = safe_sub(r'^(\s+)(b\w+|i\w+|wMaxPacketSize|bmAttributes)', r'\1<span class="hl-keyword">\2</span>', result)
+                result = safe_sub(r'^(\s+)(b\w+|i\w+|wMaxPacketSize|bmAttributes)', r'\1<span class=k>\2</span>', result)
                 
                 # Hex values
-                result = safe_sub(r'\b(0x[0-9a-fA-F]+)\b', r'<span class="hl-number">\1</span>', result)
+                result = safe_sub(r'\b(0x[0-9a-fA-F]+)\b', r'<span class=n>\1</span>', result)
                 
                 # Device class info
-                result = safe_sub(r'\b(Hub|Human Interface Device|Mass Storage|Video|Audio|Wireless Controller|Vendor Specific)\b', r'<span class="hl-keyword">\1</span>', result)
+                result = safe_sub(r'\b(Hub|Human Interface Device|Mass Storage|Video|Audio|Wireless Controller|Vendor Specific)\b', r'<span class=k>\1</span>', result)
             
             highlighted_lines.append(result)
         
@@ -3734,21 +2749,21 @@ class HtmlGenerator:
             # Boot entry lines
             if line.startswith('Boot'):
                 # Boot number
-                result = safe_sub(r'^(Boot)([0-9A-Fa-f]{4})', r'<span class="hl-keyword">\1</span><span class="hl-number">\2</span>', result)
+                result = safe_sub(r'^(Boot)([0-9A-Fa-f]{4})', r'<span class=k>\1</span><span class=n>\2</span>', result)
                 # Active marker *
-                result = safe_sub(r'(Boot[0-9A-Fa-f]{4})(\*)', r'\1<span class="hl-success">\2</span>', result)
+                result = safe_sub(r'(Boot[0-9A-Fa-f]{4})(\*)', r'\1<span class=s>\2</span>', result)
                 # OS/partition name - highlight prominently with bold blue (after Boot0000* and before HD( or BBS( or tabs)
                 result = safe_sub(r'(\*|\d{4})\s+([^\t]+?)(\t|\s{2,}|HD\(|BBS\(|$)', 
-                                  r'\1 <span class="hl-osname">\2</span>\3', result)
+                                  r'\1 <span class=o>\2</span>\3', result)
                 # HD(...) path info
-                result = safe_sub(r'(HD\([^)]+\))', r'<span class="hl-comment">\1</span>', result)
+                result = safe_sub(r'(HD\([^)]+\))', r'<span class=c>\1</span>', result)
                 # EFI file path (\EFI\...\*.efi)
-                result = safe_sub(r'(/|\\)(EFI[^\s<]*\.efi)', r'<span class="hl-path">\1\2</span>', result, flags=re.IGNORECASE)
+                result = safe_sub(r'(/|\\)(EFI[^\s<]*\.efi)', r'<span class=p>\1\2</span>', result, flags=re.IGNORECASE)
                 # BBS(...) for UEFI devices
-                result = safe_sub(r'(BBS\([^)]+\))', r'<span class="hl-comment">\1</span>', result)
+                result = safe_sub(r'(BBS\([^)]+\))', r'<span class=c>\1</span>', result)
             else:
                 # Key: Value lines
-                result = safe_sub(r'^(BootCurrent|Timeout|BootOrder)(:?\s*)(.*)$', r'<span class="hl-keyword">\1</span>\2<span class="hl-number">\3</span>', result)
+                result = safe_sub(r'^(BootCurrent|Timeout|BootOrder)(:?\s*)(.*)$', r'<span class=k>\1</span>\2<span class=n>\3</span>', result)
             
             highlighted_lines.append(result)
         
@@ -3763,22 +2778,22 @@ class HtmlGenerator:
         for line in lines:
             # Header line with CPUs
             if 'CPU' in line and line.strip().startswith('CPU'):
-                highlighted_lines.append(f'<span class="hl-comment">{line}</span>')
+                highlighted_lines.append(f'<span class=c>{line}</span>')
                 continue
             
             result = line
             
             # IRQ number at start
-            result = safe_sub(r'^(\s*)(\d+)(:)', r'\1<span class="hl-number">\2</span>\3', result)
+            result = safe_sub(r'^(\s*)(\d+)(:)', r'\1<span class=n>\2</span>\3', result)
             
             # Controller types
-            result = safe_sub(r'\b(IO-APIC|PCI-MSI|DMAR-MSI|IR-PCI-MSI|XT-PIC|NMI|LOC|SPU|PMI|IWI|RTR|RES|CAL|TLB)\b', r'<span class="hl-keyword">\1</span>', result)
+            result = safe_sub(r'\b(IO-APIC|PCI-MSI|DMAR-MSI|IR-PCI-MSI|XT-PIC|NMI|LOC|SPU|PMI|IWI|RTR|RES|CAL|TLB)\b', r'<span class=k>\1</span>', result)
             
             # Trigger types
-            result = safe_sub(r'\b(edge|fasteoi|level)\b', r'<span class="hl-path">\1</span>', result)
+            result = safe_sub(r'\b(edge|fasteoi|level)\b', r'<span class=p>\1</span>', result)
             
             # Device names at end
-            result = safe_sub(r'(xhci_hcd|i915|nvme\S*|ahci\S*|snd_\S+|i8042|rtc0|acpi|timer|iwlwifi|eth\d+|wlan\d+)', r'<span class="hl-keyword">\1</span>', result)
+            result = safe_sub(r'(xhci_hcd|i915|nvme\S*|ahci\S*|snd_\S+|i8042|rtc0|acpi|timer|iwlwifi|eth\d+|wlan\d+)', r'<span class=k>\1</span>', result)
             
             highlighted_lines.append(result)
         
@@ -3795,27 +2810,27 @@ class HtmlGenerator:
             result = line
             
             # Timestamp at start
-            result = safe_sub(r'^([A-Z][a-z]{2}\s+\d{1,2}\s+\d{2}:\d{2}:\d{2})', r'<span class="hl-comment">\1</span>', result)
+            result = safe_sub(r'^([A-Z][a-z]{2}\s+\d{1,2}\s+\d{2}:\d{2}:\d{2})', r'<span class=c>\1</span>', result)
             
             # Hostname (after timestamp)
-            result = safe_sub(r'^<span class="hl-comment">([^<]+)</span>\s+(\S+)', r'<span class="hl-comment">\1</span> <span class="hl-path">\2</span>', result)
+            result = safe_sub(r'^<span class=c>([^<]+)</span>\s+(\S+)', r'<span class=c>\1</span> <span class=p>\2</span>', result)
             
             # Process name with PID
-            result = safe_sub(r'(\w+)\[(\d+)\]:', r'<span class="hl-keyword">\1</span>[<span class="hl-number">\2</span>]:', result)
+            result = safe_sub(r'(\w+)\[(\d+)\]:', r'<span class=k>\1</span>[<span class=n>\2</span>]:', result)
             
             # Log levels/tags
-            result = safe_sub(r'<(info|notice|debug)>', r'<<span class="hl-path">\1</span>>', result, flags=re.IGNORECASE)
-            result = safe_sub(r'<(warn|warning)>', r'<<span class="hl-warning">\1</span>>', result, flags=re.IGNORECASE)
-            result = safe_sub(r'<(err|error|crit|critical|alert|emerg)>', r'<<span class="hl-error">\1</span>>', result, flags=re.IGNORECASE)
+            result = safe_sub(r'<(info|notice|debug)>', r'<<span class=p>\1</span>>', result, flags=re.IGNORECASE)
+            result = safe_sub(r'<(warn|warning)>', r'<<span class=w>\1</span>>', result, flags=re.IGNORECASE)
+            result = safe_sub(r'<(err|error|crit|critical|alert|emerg)>', r'<<span class=e>\1</span>>', result, flags=re.IGNORECASE)
             
             # Error keywords
-            result = safe_sub(r'\b(error|failed|failure|fail)\b', r'<span class="hl-error">\1</span>', result, flags=re.IGNORECASE)
+            result = safe_sub(r'\b(error|failed|failure|fail)\b', r'<span class=e>\1</span>', result, flags=re.IGNORECASE)
             
             # Success keywords
-            result = safe_sub(r'\b(started|finished|success|connected|enabled)\b', r'<span class="hl-success">\1</span>', result, flags=re.IGNORECASE)
+            result = safe_sub(r'\b(started|finished|success|connected|enabled)\b', r'<span class=s>\1</span>', result, flags=re.IGNORECASE)
             
             # Service names
-            result = safe_sub(r'(\S+\.service)', r'<span class="hl-keyword">\1</span>', result)
+            result = safe_sub(r'(\S+\.service)', r'<span class=k>\1</span>', result)
             
             highlighted_lines.append(result)
         
@@ -3831,19 +2846,19 @@ class HtmlGenerator:
             result = line
             
             # BOOT_IMAGE=
-            result = safe_sub(r'(BOOT_IMAGE=)([^\s]+)', r'<span class="hl-keyword">\1</span><span class="hl-path">\2</span>', result)
+            result = safe_sub(r'(BOOT_IMAGE=)([^\s]+)', r'<span class=k>\1</span><span class=p>\2</span>', result)
             
             # root= with UUID or path
-            result = safe_sub(r'(root=)(UUID=)?([^\s]+)', r'<span class="hl-keyword">\1</span><span class="hl-keyword">\2</span><span class="hl-number">\3</span>', result)
+            result = safe_sub(r'(root=)(UUID=)?([^\s]+)', r'<span class=k>\1</span><span class=k>\2</span><span class=n>\3</span>', result)
             
             # rootflags=
-            result = safe_sub(r'(rootflags=)([^\s]+)', r'<span class="hl-keyword">\1</span><span class="hl-number">\2</span>', result)
+            result = safe_sub(r'(rootflags=)([^\s]+)', r'<span class=k>\1</span><span class=n>\2</span>', result)
             
             # Boolean params
-            result = safe_sub(r'(?<=\s)(quiet|splash|ro|rw)(?=\s|$)', r'<span class="hl-keyword">\1</span>', result)
+            result = safe_sub(r'(?<=\s)(quiet|splash|ro|rw)(?=\s|$)', r'<span class=k>\1</span>', result)
             
             # Key=value params (generic)
-            result = safe_sub(r'(?<=\s)(\w+\.?\w*)=([^\s]+)', r'<span class="hl-keyword">\1</span>=<span class="hl-number">\2</span>', result)
+            result = safe_sub(r'(?<=\s)(\w+\.?\w*)=([^\s]+)', r'<span class=k>\1</span>=<span class=n>\2</span>', result)
             
             highlighted_lines.append(result)
         
@@ -3860,65 +2875,57 @@ class HtmlGenerator:
             # Check if line is a comment (starts with #)
             stripped = line.strip()
             if stripped.startswith('#'):
-                highlighted_lines.append(f'<span class="hl-comment">{line}</span>')
+                highlighted_lines.append(f'<span class=c>{line}</span>')
                 continue
             
             result = line
             
             # Paths (blue)
-            result = safe_sub(r'(/dev/\S+|/etc/\S+|/sys/\S+|/proc/\S+|/var/\S+|/boot/\S+|/home/\S+|/mnt/\S+|/media/\S+|/run/\S+)', r'<span class="hl-path">\1</span>', result)
-            result = safe_sub(r'(/[\w/\-\.]+)', r'<span class="hl-path">\1</span>', result)
+            result = safe_sub(r'(/dev/\S+|/etc/\S+|/sys/\S+|/proc/\S+|/var/\S+|/boot/\S+|/home/\S+|/mnt/\S+|/media/\S+|/run/\S+)', r'<span class=p>\1</span>', result)
+            result = safe_sub(r'(/[\w/\-\.]+)', r'<span class=p>\1</span>', result)
             
             # Comments/URLs (gray)
-            result = safe_sub(r'(https?://\S+)', r'<span class="hl-comment">\1</span>', result)
-            result = safe_sub(r'(\(rev\s+[0-9a-fA-F]+\))', r'<span class="hl-comment">\1</span>', result)
+            result = safe_sub(r'(https?://\S+)', r'<span class=c>\1</span>', result)
+            result = safe_sub(r'(\(rev\s+[0-9a-fA-F]+\))', r'<span class=c>\1</span>', result)
             
             # Identifiers / Addresses (green)
-            result = safe_sub(r'(\[[0-9a-fA-F]{4}:[0-9a-fA-F]{4}\])', r'<span class="hl-number">\1</span>', result)
-            result = safe_sub(r'\b([0-9a-fA-F]{2}:[0-9a-fA-F]{2}\.[0-9a-fA-F])\b', r'<span class="hl-number">\1</span>', result)
-            result = safe_sub(r'(ID\s+[0-9a-fA-F]{4}:[0-9a-fA-F]{4})', r'<span class="hl-number">\1</span>', result)
-            result = safe_sub(r'\b([0-9a-fA-F]{2}(:[0-9a-fA-F]{2}){2,})\b', r'<span class="hl-number">\1</span>', result)
-            result = safe_sub(r'\b(0x[0-9a-fA-F]+)\b', r'<span class="hl-number">\1</span>', result)
+            result = safe_sub(r'(\[[0-9a-fA-F]{4}:[0-9a-fA-F]{4}\])', r'<span class=n>\1</span>', result)
+            result = safe_sub(r'\b([0-9a-fA-F]{2}:[0-9a-fA-F]{2}\.[0-9a-fA-F])\b', r'<span class=n>\1</span>', result)
+            result = safe_sub(r'(ID\s+[0-9a-fA-F]{4}:[0-9a-fA-F]{4})', r'<span class=n>\1</span>', result)
+            result = safe_sub(r'\b([0-9a-fA-F]{2}(:[0-9a-fA-F]{2}){2,})\b', r'<span class=n>\1</span>', result)
+            result = safe_sub(r'\b(0x[0-9a-fA-F]+)\b', r'<span class=n>\1</span>', result)
             
             # UUIDs
-            result = safe_sub(r'([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})', r'<span class="hl-number">\1</span>', result)
+            result = safe_sub(r'([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})', r'<span class=n>\1</span>', result)
             
             # Numbers with units
-            result = safe_sub(r'\b(\d+[KMGT]i?B)\b', r'<span class="hl-number">\1</span>', result, flags=re.IGNORECASE)
-            result = safe_sub(r'\b(\d+\.?\d*)\s*(Hz|kHz|MHz|GHz)\b', r'<span class="hl-number">\1 \2</span>', result, flags=re.IGNORECASE)
-            result = safe_sub(r'\b([+-]?\d+\.?\d*)\s*(°C|C)\b', r'<span class="hl-number">\1\2</span>', result)
-            result = safe_sub(r'\b(\d+\.?\d*)\s*(V|W|A)\b', r'<span class="hl-number">\1 \2</span>', result)
-            result = safe_sub(r'\b(\d+)\s*RPM\b', r'<span class="hl-number">\1 RPM</span>', result, flags=re.IGNORECASE)
+            result = safe_sub(r'\b(\d+[KMGT]i?B)\b', r'<span class=n>\1</span>', result, flags=re.IGNORECASE)
+            result = safe_sub(r'\b(\d+\.?\d*)\s*(Hz|kHz|MHz|GHz)\b', r'<span class=n>\1 \2</span>', result, flags=re.IGNORECASE)
+            result = safe_sub(r'\b([+-]?\d+\.?\d*)\s*(°C|C)\b', r'<span class=n>\1\2</span>', result)
+            result = safe_sub(r'\b(\d+\.?\d*)\s*(V|W|A)\b', r'<span class=n>\1 \2</span>', result)
+            result = safe_sub(r'\b(\d+)\s*RPM\b', r'<span class=n>\1 RPM</span>', result, flags=re.IGNORECASE)
             
             # Status states
-            result = safe_sub(r'\b(enabled|UP|OK|PASSED|active|running|idle|mounted|connected|unblocked|authenticated|associated)\b', r'<span class="hl-success">\1</span>', result, flags=re.IGNORECASE)
-            result = safe_sub(r'\b(disabled|dormant|suspended|warning|warn|deprecated|unmounted|disconnected|blocked)\b', r'<span class="hl-warning">\1</span>', result, flags=re.IGNORECASE)
-            result = safe_sub(r'\b(DOWN|FAILED|error|fail|failed|fatal|critical|inactive|missing|unavailable)\b', r'<span class="hl-error">\1</span>', result, flags=re.IGNORECASE)
+            result = safe_sub(r'\b(enabled|UP|OK|PASSED|active|running|idle|mounted|connected|unblocked|authenticated|associated)\b', r'<span class=s>\1</span>', result, flags=re.IGNORECASE)
+            result = safe_sub(r'\b(disabled|dormant|suspended|warning|warn|deprecated|unmounted|disconnected|blocked)\b', r'<span class=w>\1</span>', result, flags=re.IGNORECASE)
+            result = safe_sub(r'\b(DOWN|FAILED|error|fail|failed|fatal|critical|inactive|missing|unavailable)\b', r'<span class=e>\1</span>', result, flags=re.IGNORECASE)
             
             # Keywords (orange)
             result = safe_sub(r'\b(Host|bridge|controller|Intel|AMD|NVIDIA|Realtek|Samsung|Kingston|USB|PCI|SATA|NVMe|ACPI|GPU|CPU|RAM|SSD|HDD|AHCI|Bluetooth|Linux)\b', 
-                           r'<span class="hl-keyword">\1</span>', result)
-            result = safe_sub(r'(Bus\s+\d+)', r'<span class="hl-keyword">\1</span>', result)
-            result = safe_sub(r'(Device\s+\d+:?)', r'<span class="hl-keyword">\1</span>', result)
+                           r'<span class=k>\1</span>', result)
+            result = safe_sub(r'(Bus\s+\d+)', r'<span class=k>\1</span>', result)
+            result = safe_sub(r'(Device\s+\d+:?)', r'<span class=k>\1</span>', result)
             
             highlighted_lines.append(result)
         
         return '\n'.join(highlighted_lines)
-
-    def _pack(self, content: str) -> str:
-        """Return the rest of an opening tag and its content: the content
-        itself when short, else a data-packed index into the gzip payload."""
-        if len(content) < _PACK_MIN_BYTES:
-            return f">{content}"
-        self._packed.append(content)
-        return f' data-packed="{len(self._packed) - 1}">'
 
     def _terminal_block(self, title: str, content: str) -> str:
         """A titled block of command output, keyboard-scrollable."""
         return f"""
                 <div class="card terminal-card">
                     <div class="terminal-title">{title}</div>
-                    <div class="terminal-text" tabindex="0" role="region" aria-label="{title}"{self._pack(content)}</div>
+                    <div class="terminal-text" tabindex="0" role="region" aria-label="{title}">{content}</div>
                 </div>
                 """
 
@@ -3945,15 +2952,38 @@ class HtmlGenerator:
         return f'<a href="{url}" class="info-btn" target="_blank" title="View on Linux Hardware Database">info</a>'
 
 
-# Shorter command output stays inline, readable without JavaScript.
-_PACK_MIN_BYTES = 512
 # Template indentation before a tag; command output arrives escaped, so a
 # line of it never starts with "<" other than a highlight <span>.
 _TEMPLATE_INDENT_RE = re.compile(r"\n[ \t]+(?=<(?!span))")
 
+# The Lucide icon drawing each category's GTK icon.
+_LUCIDE_ICONS = {
+    "view-grid-symbolic": "layout-grid",
+    "cpu-symbolic": "cpu",
+    "video-display-symbolic": "monitor",
+    "camera-web-symbolic": "camera",
+    "computer-symbolic": "laptop",
+    "memory-symbolic": "memory-stick",
+    "audio-card-symbolic": "volume-2",
+    "network-wired-symbolic": "network",
+    "drive-harddisk-symbolic": "hard-drive",
+    "battery-symbolic": "battery-full",
+    "bluetooth-symbolic": "bluetooth",
+    "media-removable-symbolic": "usb",
+    "drive-multidisk-symbolic": "database",
+    "system-run-symbolic": "settings",
+    "printer-symbolic": "printer",
+    "temperature-symbolic": "thermometer",
+    "dialog-information-symbolic": "info",
+    "system-help-symbolic": "help-circle",
+}
+
+
 # Lucide 1.82.0 icons (ISC, LICENSE beside them), inlined so a shared report
 # loads nothing from another server and draws its icons offline too.
-_ICON_DIR = Path(__file__).resolve().parent.parent / "resources" / "report-icons"
+_RESOURCES = Path(__file__).resolve().parent.parent / "resources"
+_ICON_DIR = _RESOURCES / "report-icons"
+_REPORT_CSS = _RESOURCES / "report.css"
 
 
 @functools.cache
@@ -3964,6 +2994,31 @@ def _icon(name: str, css_class: str = "") -> str:
     if css_class:
         svg = svg.replace('class="lucide ', f'class="lucide {css_class} ', 1)
     return svg.replace("<svg ", f'<svg data-lucide="{name}" aria-hidden="true" ', 1)
+
+
+# What differs between repeats of one log message: the journal's time and
+# host columns ("Nov 27 14:16:00 host ") and process ids ("unit[123]").
+_LOG_TIME_HOST_RE = re.compile(r"^[A-Z][a-z]{2} [ \d]\d \d{2}:\d{2}:\d{2} \S+ ")
+_LOG_PID_RE = re.compile(r"\[\d+\]")
+
+
+def _collapse_repeats(log: str) -> str:
+    """Keep the latest line of each repeated message, followed by its count.
+
+    A looping service fills the journal with one message: on the measured
+    host 1000 lines held 284 messages.
+    """
+    latest: Dict[str, str] = {}
+    counts: Counter = Counter()
+    for line in log.splitlines():
+        message = _LOG_PID_RE.sub("", _LOG_TIME_HOST_RE.sub("", line))
+        counts[message] += 1
+        latest.pop(message, None)
+        latest[message] = line
+    return "\n".join(
+        line if counts[message] == 1 else f"{line}  (×{counts[message]})"
+        for message, line in latest.items()
+    )
 
 
 def _escape_markup(value: Any) -> Any:
