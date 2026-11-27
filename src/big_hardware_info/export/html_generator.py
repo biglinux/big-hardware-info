@@ -36,8 +36,11 @@ class HtmlGenerator:
     ]
 
     def __init__(self, hardware_info: HardwareInfo) -> None:
-        self.hardware_info = hardware_info
-        self.hardware_dict: Dict[str, Any] = hardware_info.to_dict()
+        self._raw_data: Dict[str, Any] = hardware_info.to_dict()
+        # Collected text (USB product strings, printer messages, logs) is
+        # markup-escaped once here and every section renders from this copy;
+        # only the AI prompts read the raw data, and they escape their output.
+        self.data: Dict[str, Any] = _escape_markup(self._raw_data)
 
     def generate(self) -> str:
         """Return the full HTML document as a string."""
@@ -47,7 +50,7 @@ class HtmlGenerator:
         content = self._render_content()
         
         timestamp = datetime.now().strftime("%Y-%m-%d %H:%M")
-        title = _("Hardware Report") + f" - {self.hardware_info.hostname}"
+        title = _("Hardware Report")
         
         # Translatable strings for HTML
         search_placeholder = _("Search sections...")
@@ -64,7 +67,7 @@ class HtmlGenerator:
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="{_("Hardware Report for")} {self.hardware_info.hostname}">
+    <meta name="description" content="{title}">
     <title>{title}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1287,7 +1290,7 @@ class HtmlGenerator:
         
         for cat_id, method in render_methods:
             header = self._render_section_header(cat_id)
-            content = method(self.hardware_info.to_dict().get(cat_id, {}))
+            content = method(self.data.get(cat_id, {}))
             html.append(f"""
             <section id="{cat_id}" class="section-anchor" aria-labelledby="{cat_id}-header">
                 {header}
@@ -1313,7 +1316,7 @@ class HtmlGenerator:
         html = []
         
         # Access full data for summary
-        full_data = self.hardware_info.to_dict()
+        full_data = self.data
         memory = full_data.get("memory", {})
         system = full_data.get("system", {})
         kernel = full_data.get("kernel", {})
@@ -1431,8 +1434,7 @@ class HtmlGenerator:
 
     def _render_ai_help(self, _data: Dict[str, Any]) -> str:
         """Render AI Help section: searchable collapse of pre-built prompts."""
-        full_data = self.hardware_info.to_dict()
-        prompts = build_prompts(full_data)
+        prompts = build_prompts(self._raw_data)
         lang = detect_reply_language()
 
         intro = _(
@@ -2094,7 +2096,7 @@ class HtmlGenerator:
         drives = data.get("drives", [])
         
         # Access partitions from multiple potential locations
-        full_data = self.hardware_info.to_dict()
+        full_data = self.data
         partitions = data.get("partitions", []) or full_data.get("partitions", {}) or full_data.get("all_partitions", [])
         
         if not drives:
@@ -2331,7 +2333,7 @@ class HtmlGenerator:
         shell_display = f"{shell_name} v{shell_version}" if shell_version else shell_name
         
         # Build kernel display with details
-        kernel = data.get("kernel", "") or self.hardware_info.kernel.get("version", "")
+        kernel = data.get("kernel", "") or self.data["kernel"].get("version", "")
         kernel_arch = data.get("kernel_arch", "")
         kernel_bits = data.get("kernel_bits", "")
         kernel_display = kernel
@@ -2343,7 +2345,7 @@ class HtmlGenerator:
         
         # Build left/right items matching GTK
         left_items = [
-            ("Hostname", data.get("hostname", "") or self.hardware_info.hostname),
+            ("Hostname", data.get("hostname", "")),
             ("Kernel", kernel_display),
             ("Desktop", f"{data.get('desktop', '')} {data.get('desktop_version', '')}".strip()),
             ("Window Manager", data.get("wm", "")),
@@ -2739,7 +2741,7 @@ class HtmlGenerator:
         html = []
         
         # Prefer inxi data over lsusb
-        full_data = self.hardware_info.to_dict()
+        full_data = self.data
         usb_inxi = full_data.get("usb_inxi", {})
         
         if usb_inxi.get("devices") or usb_inxi.get("hubs"):
@@ -2860,7 +2862,7 @@ class HtmlGenerator:
         html = []
         
         # Get data same as GTK
-        full_data = self.hardware_info.to_dict()
+        full_data = self.data
         pci_lspci = full_data.get("pci", {})
         pci_inxi = full_data.get("pci_inxi", {})
         
@@ -3206,7 +3208,7 @@ class HtmlGenerator:
         html = []
         
         # Access full data
-        full_data = self.hardware_info.to_dict()
+        full_data = self.data
         
         # Get all data sources just like GTK _show_more_info
         system_data = full_data.get("system", {})
@@ -3224,13 +3226,10 @@ class HtmlGenerator:
         sdio_data = full_data.get("sdio", {})
         webcam_data = full_data.get("webcam", {})
         
-        def add_terminal_block(title: str, content: str, highlight: bool = True) -> None:
+        def add_terminal_block(title: str, content: str) -> None:
             if content:
-                if highlight:
-                    highlighted_content = self._apply_syntax_highlighting(str(content))
-                else:
-                    highlighted_content = str(content).replace("<", "&lt;").replace(">", "&gt;")
-                    
+                highlighted_content = self._apply_syntax_highlighting(str(content))
+
                 html.append(f"""
                 <div class="card terminal-card" style="margin-bottom: 16px;">
                     <div class="terminal-title">{title}</div>
@@ -3364,10 +3363,7 @@ class HtmlGenerator:
         import re
         if not text:
             return text
-        
-        # Escape HTML first
-        text = str(text).replace("<", "&lt;").replace(">", "&gt;")
-        
+
         def safe_sub(pattern: str, repl: Any, source: str, flags: int = 0) -> str:
             """Apply regex only to text outside of HTML tags."""
             parts = re.split(r'(<[^>]+>)', source)
@@ -3996,6 +3992,17 @@ class HtmlGenerator:
             return f'<a href="{url}" class="info-btn" target="_blank" title="View on Linux Hardware Database">info</a>'
         except ValueError:
             return ""
+
+
+def _escape_markup(value: Any) -> Any:
+    """Return value with every string, keys included, HTML-escaped."""
+    if isinstance(value, str):
+        return html_utils.escape(value)
+    if isinstance(value, dict):
+        return {_escape_markup(key): _escape_markup(item) for key, item in value.items()}
+    if isinstance(value, list):
+        return [_escape_markup(item) for item in value]
+    return value
 
 
 def write_html_report(hardware_data: Dict[str, Any], file_path: str) -> None:
