@@ -334,16 +334,14 @@ class GpuSectionView(HardwareSectionView):
         
         # Vulkan
         if vulkan and vulkan.get("version"):
-            section = self._create_detail_section(
-                "Vulkan",
-                [
-                    (_("Version"), vulkan.get("version", "")),
-                    (_("Driver Version"), vulkan.get("driver_version", "")),
-                    (_("Device"), vulkan.get("device_name", "")),
-                    (_("Device Type"), vulkan.get("device_type", "")),
+            rows = [(_("Version"), vulkan.get("version", ""))]
+            for vk_device in vulkan.get("devices", []):
+                rows += [
+                    (_("Device"), vk_device.get("name", "")),
+                    (_("Device Type"), vk_device.get("type", "")),
+                    (_("Driver Version"), vk_device.get("driver_version", "")),
                 ]
-            )
-            content.append(section)
+            content.append(self._create_detail_section("Vulkan", rows))
         
         # EGL
         if egl and egl.get("version"):
@@ -351,7 +349,6 @@ class GpuSectionView(HardwareSectionView):
                 "EGL",
                 [
                     (_("Version"), str(egl.get("version", ""))),
-                    (_("Vendor"), egl.get("vendor", "")),
                 ]
             )
             content.append(section)

@@ -433,13 +433,16 @@ class InxiParser:
                     "layers": cleaned.get("layers", ""),
                     "devices": [],
                 }
-                if "device" in cleaned:
-                    result["vulkan"]["devices"].append({
-                        "device": cleaned.get("device", ""),
-                        "type": cleaned.get("type", ""),
-                        "name": cleaned.get("name", ""),
-                        "driver": cleaned.get("driver", ""),
-                    })
+                # Each "device" opens a device; its "v" is the driver version.
+                device = None
+                for field, value in self._ordered_fields(item):
+                    if field == "device":
+                        device = {"device": value}
+                        result["vulkan"]["devices"].append(device)
+                    elif device is not None and field in ("type", "name", "driver", "device-ID"):
+                        device[field.replace("-", "_").lower()] = value
+                    elif device is not None and field == "v":
+                        device["driver_version"] = value
             
             # EGL info
             elif "API" in cleaned and cleaned.get("API") == "EGL":

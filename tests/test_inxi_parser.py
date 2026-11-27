@@ -160,3 +160,12 @@ def test_compilers_from_info_item() -> None:
         {"019#1#1#Shell": "Bash", "015#1#1#Compilers": "", "017#0#2#gcc": "16.2.1", "016#0#2#clang": "23.1.5"},
     ])
     assert (info["gcc_version"], info["clang_version"]) == ("16.2.1", "23.1.5")
+
+
+def test_vulkan_device_driver_version() -> None:
+    item = {"001#0#2#v": "1.4.363", "000#1#1#API": "Vulkan", "003#1#2#device": "0",
+            "005#0#3#name": "NVIDIA GeForce GTX 1660 Ti", "004#0#3#type": "discrete-gpu",
+            "006#1#3#driver": "nvidia", "007#0#4#v": "620.70.06", "008#0#3#device-ID": "10de:2182"}
+    devices = InxiParser()._parse_gpu_section([item])["vulkan"]["devices"]
+    assert devices == [{"device": "0", "type": "discrete-gpu", "name": "NVIDIA GeForce GTX 1660 Ti",
+                        "driver": "nvidia", "driver_version": "620.70.06", "device_id": "10de:2182"}]
