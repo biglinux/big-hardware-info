@@ -63,14 +63,14 @@ def test_merge_fills_only_unknown_fields() -> None:
     # pkexec clears the desktop environment, so the root run reports a console.
     base = {
         "system": {"desktop": "KDE Plasma", "wm": "kwin_wayland"},
-        "machine": {"serial": "<superuser required>", "type": "Desktop"},
+        "machine": {"serial": "<superuser required>", "uuid": "<superuser required>", "type": "Desktop"},
         "memory": {"modules": [{"slot": "DIMM0", "serial": "N/A"}, {"slot": "DIMM1", "serial": "N/A"}]},
         "gpu": {"devices": [{"name": "TU116"}]},
         "processes": {"cpu_top": [{"command": "kwin", "mem": ""}]},
     }
     root = {
         "system": {"desktop": "", "wm": "", "dm": "SDDM"},
-        "machine": {"serial": "M80-ABC", "type": "Desktop"},
+        "machine": {"serial": "M80-ABC", "uuid": "N/A", "type": "Desktop"},
         "memory": {"modules": [{"slot": "DIMM1", "serial": "3C4D"}, {"slot": "DIMM0", "serial": "1A2B"}]},
         "gpu": {"devices": [{"name": "TU116"}, {"name": "llvmpipe"}]},
         "processes": {"cpu_top": [{"command": "inxi", "mem": "2.1"}]},
@@ -78,6 +78,7 @@ def test_merge_fills_only_unknown_fields() -> None:
     merged = merge_root_data(base, root)
     assert merged["system"] == {"desktop": "KDE Plasma", "wm": "kwin_wayland", "dm": "SDDM"}
     assert merged["machine"]["serial"] == "M80-ABC"
+    assert merged["machine"]["uuid"] == "N/A"
     assert [m["serial"] for m in merged["memory"]["modules"]] == ["1A2B", "3C4D"]
     assert merged["gpu"] == base["gpu"]
     assert merged["processes"] == base["processes"]

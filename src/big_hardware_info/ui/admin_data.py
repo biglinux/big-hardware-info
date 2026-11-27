@@ -86,10 +86,9 @@ def collect_root_data() -> Tuple[RootCollection, Optional[Dict[str, Any]]]:
     return RootCollection.DONE, InxiParser().parse_full(root_json)
 
 
-# What unprivileged inxi prints for a field only root can read, or lacks.
-_UNKNOWN_VALUES = frozenset({
-    "", "n/a", "<superuser required>", "<superuser/root required>", "<requires root>",
-})
+# What unprivileged inxi prints for a field only root can read.
+_ROOT_MARKERS = frozenset({"<superuser required>", "<superuser/root required>", "<requires root>"})
+_UNKNOWN_VALUES = frozenset({"", "n/a"}) | _ROOT_MARKERS
 
 
 # The fields that name one device in a list: a memory slot, a drive or
@@ -105,8 +104,12 @@ def _item_key(item: Any) -> Optional[tuple]:
     return None
 
 
+def _marker(value: Any) -> str:
+    return value.strip().lower() if isinstance(value, str) else ""
+
+
 def _unknown(value: Any) -> bool:
-    return value is None or (isinstance(value, str) and value.strip().lower() in _UNKNOWN_VALUES)
+    return value is None or _marker(value) in _UNKNOWN_VALUES
 
 
 def merge_root_data(base_data: Any, root_data: Any) -> Any:
@@ -130,6 +133,10 @@ def merge_root_data(base_data: Any, root_data: Any) -> Any:
             if _item_key(item) is not None and _item_key(item) in root_items else item
             for item in base_data
         ]
+    # Root's answer to a field marked root-only is final, "N/A" included: the
+    # firmware left it empty, and the field no longer waits for root.
+    if _marker(base_data) in _ROOT_MARKERS and root_data is not None and _marker(root_data) not in _ROOT_MARKERS:
+        return root_data
     if _unknown(base_data) and not _unknown(root_data):
         return root_data
     return base_data
