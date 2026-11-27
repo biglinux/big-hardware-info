@@ -281,23 +281,26 @@ def start_share_upload(
         import tempfile
 
         timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-        temp_file = os.path.join(tempfile.gettempdir(), f"big_hardware_info_{timestamp}.html")
 
         try:
             from big_hardware_info.export.html_generator import write_html_report
+            from big_hardware_info.export.uploader import upload_to_filebin
 
             export_data = _resolve_export_data(
                 window, filter_sensitive, sensitive_data,
             )
-            write_html_report(export_data, temp_file)
+            with tempfile.TemporaryDirectory() as temp_dir:
+                temp_file = os.path.join(temp_dir, f"big_hardware_info_{timestamp}.html")
+                write_html_report(export_data, temp_file)
 
-            if window._share_canceled:
-                return
+                if window._share_canceled:
+                    return
 
-            from big_hardware_info.export.uploader import upload_to_filebin
-            success, result = upload_to_filebin(temp_file)
+                success, result = upload_to_filebin(temp_file)
 
-            if not window._share_canceled:
+            # Once curl ran, the report may be public: show its link even
+            # after Cancel, so the person can find and delete it.
+            if success or not window._share_canceled:
                 GLib.idle_add(lambda s=success, r=result: _on_share_complete(window, s, r))
 
         except Exception as err:
