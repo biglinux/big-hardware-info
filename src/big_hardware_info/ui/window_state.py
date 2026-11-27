@@ -19,7 +19,6 @@ logger = logging.getLogger(__name__)
 
 
 SAVE_DEBOUNCE_MS = 500
-RESTORE_MAXIMIZE_DELAY_MS = 100
 
 DEFAULT_WIDTH = 1100
 DEFAULT_HEIGHT = 800
@@ -63,9 +62,9 @@ class WindowStatePersister:
         window.connect("close-request", self._on_close_request)
 
     def restore_maximized_if_needed(self, maximized: bool) -> None:
-        """Schedule ``maximize()`` shortly after the window is shown."""
+        """Maximize before the window is shown, so it opens at that size."""
         if maximized:
-            GLib.timeout_add(RESTORE_MAXIMIZE_DELAY_MS, self._window.maximize)
+            self._window.maximize()
 
     def _on_size_change(self, _window: Gtk.Window, _param) -> None:
         if self._window.is_maximized():
