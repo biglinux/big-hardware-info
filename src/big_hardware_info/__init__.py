@@ -139,7 +139,6 @@ class BigHardwareInfoApplication(Adw.Application):
             ],
         )
 
-        dialog.set_translator_credits(_("translator-credits"))
         dialog.set_copyright("© 2024-2025 BigLinux")
 
         dialog.set_release_notes(

@@ -12,7 +12,7 @@ from typing import Any
 
 from big_hardware_info.linux_hardware import linux_hardware_url
 from big_hardware_info.models.hardware_info import CATEGORIES, HardwareInfo
-from big_hardware_info.utils.i18n import _
+from big_hardware_info.utils.i18n import _, ngettext
 
 logger = logging.getLogger(__name__)
 
@@ -2079,7 +2079,11 @@ class HtmlGenerator:
                 infra_html.append(self._render_pci_item(device, inxi_lookup))
             html.append(
                 self._create_expander(
-                    f"{_('System Controllers & Bridges')} ({len(infrastructure_devices)} {_('devices')})",
+                    ngettext(
+                        "System Controllers & Bridges ({count} device)",
+                        "System Controllers & Bridges ({count} devices)",
+                        len(infrastructure_devices),
+                    ).format(count=len(infrastructure_devices)),
                     "\n".join(infra_html),
                 )
             )
