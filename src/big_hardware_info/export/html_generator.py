@@ -1,13 +1,11 @@
 """HTML report generator that mirrors the GTK UI as a self-contained file."""
 
 import functools
-import json
-import os
 import html as html_utils
 import logging
 from datetime import datetime
 from pathlib import Path
-from typing import Dict, Any, List, Optional, Tuple
+from typing import Dict, Any, List
 
 from big_hardware_info.models.hardware_info import HardwareInfo, CATEGORIES
 from big_hardware_info.utils.ai_prompts import (
@@ -1278,12 +1276,6 @@ class HtmlGenerator:
             if cat_id in method_map:
                 render_methods.append((cat_id, method_map[cat_id]))
         
-        # Add all other categories generically if not explicitly handled yet
-        # (For iterative development)
-        for cat_id in CATEGORIES:
-            if not any(x[0] == cat_id for x in render_methods):
-                render_methods.append((cat_id, self._render_generic))
-        
         for cat_id, method in render_methods:
             header = self._render_section_header(cat_id)
             content = method(self.data.get(cat_id, {}))
@@ -1981,7 +1973,6 @@ class HtmlGenerator:
         # Data extraction
         total = data.get("total", "N/A")
         used = data.get("used", "N/A")
-        available = data.get("available", "N/A")
         percent = data.get("used_percent", 0)
         
         capacity = data.get("capacity", "")
@@ -2091,9 +2082,7 @@ class HtmlGenerator:
         html = []
         drives = data.get("drives", [])
         
-        # Access partitions from multiple potential locations
-        full_data = self.data
-        partitions = data.get("partitions", []) or full_data.get("partitions", {}) or full_data.get("all_partitions", [])
+        partitions = data.get("partitions", [])
         
         if not drives:
             return self._render_no_data(_("No storage drives found"))
@@ -2180,7 +2169,7 @@ class HtmlGenerator:
             
             # Normalize to list
             if isinstance(partitions, dict):
-                for part_id, part_data in partitions.items():
+                for part_data in partitions.values():
                     if isinstance(part_data, dict):
                         part_list.append(part_data)
                     elif isinstance(part_data, list):
@@ -2215,7 +2204,7 @@ class HtmlGenerator:
                             consolidated_partitions[dev_id]["mount_points"].append(m)
             
             part_html = []
-            for dev_id, part in consolidated_partitions.items():
+            for part in consolidated_partitions.values():
                 part_html.append(self._render_partition_item(part))
             
             if part_html:
@@ -2388,10 +2377,7 @@ class HtmlGenerator:
     def _render_machine(self, data: Dict[str, Any]) -> str:
         """Render Motherboard/Machine section."""
         html = []
-        
-        # Determine icon based on chassis type (simple heuristic)
-        chassis_type = data.get("type", "Desktop")
-        icon = "💻" if "Laptop" in chassis_type or "Notebook" in chassis_type else "🖥️"
+
         
         html.append(f"""
         <div class="card hero-card" style="margin-bottom: 24px;">
@@ -3164,14 +3150,12 @@ class HtmlGenerator:
         full_data = self.data
         
         # Get all data sources just like GTK _show_more_info
-        system_data = full_data.get("system", {})
         pci_data = full_data.get("pci", {})
         usb_data = full_data.get("usb", {})
         logs_data = full_data.get("logs", {})
         fstab_data = full_data.get("fstab", {})
         modules_data = full_data.get("modules", {})
         mhwd_data = full_data.get("mhwd", {})
-        kernel_data = full_data.get("kernel", {})
         cmdline_data = full_data.get("cmdline", {})
         efi_data = full_data.get("efi", {})
         acpi_data = full_data.get("acpi", {})
@@ -3189,10 +3173,6 @@ class HtmlGenerator:
                     <div class="terminal-text" style="max-height: 400px; overflow: auto; white-space: pre-wrap;">{highlighted_content}</div>
                 </div>
                 """)
-        
-        # Package Repositories
-        repositories = system_data.get("repositories", "")
-        add_terminal_block(_("Package Repositories"), repositories)
         
         # PCI Devices (lspci -nn)
         if isinstance(pci_data, dict):
@@ -3667,7 +3647,6 @@ class HtmlGenerator:
     
     def _apply_lsusb_v_html_highlighting(self, text: str, safe_sub) -> str:
         """Apply lsusb -v specific syntax highlighting for HTML."""
-        import re
         
         lines = text.split('\n')
         highlighted_lines = []
@@ -3729,7 +3708,6 @@ class HtmlGenerator:
     
     def _apply_interrupts_html_highlighting(self, text: str, safe_sub) -> str:
         """Apply /proc/interrupts-specific syntax highlighting for HTML."""
-        import re
         
         lines = text.split('\n')
         highlighted_lines = []
@@ -3797,7 +3775,6 @@ class HtmlGenerator:
     
     def _apply_cmdline_html_highlighting(self, text: str, safe_sub) -> str:
         """Apply kernel cmdline-specific syntax highlighting for HTML."""
-        import re
         
         lines = text.split('\n')
         highlighted_lines = []
@@ -3880,40 +3857,9 @@ class HtmlGenerator:
         
         return '\n'.join(highlighted_lines)
 
-    def _render_generic(self, data: Dict[str, Any]) -> str:
-        """Generic renderer for NotImplemented sections."""
-        return f"""
-        <div class="card">
-            <div class="dim-label">Section implementation pending...</div>
-            <pre style="font-size: 0.8em; overflow: auto;">{json.dumps(data, indent=2)[:500]}...</pre>
-        </div>
-        """
-
     def _render_no_data(self, message: str) -> str:
         """Render empty state."""
         return f'<div class="card"><div class="dim-label" style="text-align: center; padding: 20px;">{message}</div></div>'
-
-    def _create_stat_card(self, icon: str, value: str, label: str) -> str:
-        icon_html = f'<div style="font-size: 24px; margin-bottom: 4px;">{icon}</div>' if icon else ""
-        # Auto-translate the label for i18n
-        translated_label = _(label)
-        return f"""
-        <div class="card stat-card" style="flex: 1; text-align: center;">
-            {icon_html}
-            <div class="heading" style="font-size: 1.2em;">{value}</div>
-            <div class="caption dim-label">{translated_label}</div>
-        </div>
-        """
-    def _create_info_row(self, label: str, value: str) -> str:
-        if not value: return ""
-        # Auto-translate the label for i18n
-        translated_label = _(label)
-        return f"""
-        <div class="info-row" style="display: flex; padding: 4px 0; border-bottom: 1px solid var(--borders);">
-            <div class="dim-label" style="width: 120px;">{translated_label}</div>
-            <div style="flex: 1; text-align: right;">{value}</div>
-        </div>
-        """
 
     def _create_spec_item(self, label: str, value: str) -> str:
         if not value: return ""

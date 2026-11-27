@@ -15,7 +15,6 @@ def create_info_card(
     subtitle: str = "",
     icon_name: str = "",
     properties: Optional[list[tuple]] = None,
-    searchable_extra: str = "",
 ) -> Gtk.Widget:
     """Create an Adwaita-style info card with optional properties list."""
     card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
@@ -77,13 +76,5 @@ def create_info_card(
                 props_box.append(prop_row)
 
         card.append(props_box)
-
-    searchable_parts = [title, subtitle, searchable_extra]
-    if properties:
-        for prop in properties:
-            if len(prop) >= 2:
-                searchable_parts.append(f"{prop[0]} {prop[1]}")
-
-    card.searchable_text = " ".join(filter(None, searchable_parts))
 
     return card

@@ -353,28 +353,3 @@ def no_data_label(message: str = "No data available") -> Gtk.Label:
     lbl.set_margin_top(32)
     lbl.set_margin_bottom(32)
     return lbl
-
-
-def expander_with_text(title_text: str, content: str, expanded: bool = False) -> Gtk.Expander:
-    """Create an expandable section with scrollable text."""
-    exp = Gtk.Expander(label=title_text)
-    exp.set_expanded(expanded)
-    exp.add_css_class("card")
-    
-    scroll = Gtk.ScrolledWindow()
-    scroll.set_policy(Gtk.PolicyType.AUTOMATIC, Gtk.PolicyType.AUTOMATIC)
-    scroll.set_max_content_height(300)
-    scroll.set_propagate_natural_height(True)
-    
-    tv = Gtk.TextView()
-    tv.set_editable(False)
-    tv.set_cursor_visible(False)
-    tv.set_monospace(True)
-    tv.set_wrap_mode(Gtk.WrapMode.WORD_CHAR)
-    tv.set_margin_top(8)
-    tv.get_buffer().set_text(content)
-    
-    scroll.set_child(tv)
-    exp.set_child(scroll)
-    
-    return exp

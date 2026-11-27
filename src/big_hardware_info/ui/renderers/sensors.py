@@ -63,9 +63,6 @@ class SensorsRenderer(SectionRenderer):
             self._add_section_title(_("Detailed Sensor Data (sensors)"))
             self._render_sensors_cmd(sensors_cmd)
         
-        # Raw output
-        if sensors_data.get("raw"):
-            self.add_raw_expander(_("Full Output"), sensors_data["raw"])
     
     def _add_section_title(self, title: str) -> None:
         """Add a section title."""

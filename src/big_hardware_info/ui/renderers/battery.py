@@ -35,7 +35,7 @@ class BatteryRenderer(SectionRenderer):
         
         # Check for battery data
         batteries = battery_data.get("batteries", [])
-        if not batteries and not battery_data.get("charge") and not battery_data.get("raw"):
+        if not batteries and not battery_data.get("charge"):
             self.show_no_data(_("No battery detected (Desktop system)"))
             return
         
@@ -56,9 +56,6 @@ class BatteryRenderer(SectionRenderer):
         for battery in batteries:
             self._render_battery_card(battery)
         
-        # Raw output
-        if battery_data.get("raw"):
-            self.add_raw_expander(_("Full Output"), battery_data["raw"])
     
     def _render_battery_card(self, battery: Dict) -> None:
         """Render a single battery card."""

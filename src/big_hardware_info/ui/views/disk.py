@@ -4,7 +4,7 @@ Disk/Storage Section View for Hardware Reporter.
 Renders detailed disk and partition information following GNOME HIG guidelines.
 """
 
-from typing import Dict, Any, Optional, Callable
+from typing import Dict, Any
 
 import gi
 gi.require_version("Gtk", "4.0")
@@ -225,7 +225,7 @@ class DiskSectionView(HardwareSectionView):
             if mount_point and mount_point not in device_partitions[dev]["mount_points"]:
                 device_partitions[dev]["mount_points"].append(mount_point)
         
-        for dev, part_info in device_partitions.items():
+        for part_info in device_partitions.values():
             card = self._create_partition_card(part_info)
             self.append(card)
     

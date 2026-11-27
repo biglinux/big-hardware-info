@@ -61,10 +61,6 @@ class AudioSectionView(HardwareSectionView):
             card = self._create_audio_card(device)
             self.append(card)
         
-        # Raw output
-        if data.get("raw"):
-            expander = self.create_raw_expander(_("Full Output"), data["raw"])
-            self.append(expander)
     
     def _create_audio_card(self, device: Dict[str, Any]) -> Gtk.Box:
         """Create a card for an audio device."""

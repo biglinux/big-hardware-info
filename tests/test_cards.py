@@ -22,17 +22,3 @@ def test_create_info_card_handles_empty_value() -> None:
         properties=[("Label", "")],  # empty value must not raise NameError
     )
     assert card is not None
-    assert hasattr(card, "searchable_text")
-
-
-def test_create_info_card_populates_searchable_text() -> None:
-    from big_hardware_info.ui.cards import create_info_card
-    card = create_info_card(
-        title="My Card",
-        subtitle="Subtitle",
-        icon_name="",
-        properties=[("Vendor", "Intel")],
-    )
-    text = card.searchable_text
-    assert "My Card" in text
-    assert "Intel" in text

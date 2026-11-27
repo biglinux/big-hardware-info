@@ -4,7 +4,7 @@ GPU Section View for Hardware Reporter.
 Renders detailed GPU/Graphics information following GNOME HIG guidelines.
 """
 
-from typing import Dict, Any, Optional
+from typing import Dict, Any
 
 import gi
 gi.require_version("Gtk", "4.0")

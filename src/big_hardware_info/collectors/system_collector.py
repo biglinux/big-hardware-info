@@ -7,8 +7,6 @@ Gathers various system configuration and state information.
 import os
 import logging
 import re
-from datetime import datetime
-from typing import Optional, List
 from .base_collector import BaseCollector
 
 

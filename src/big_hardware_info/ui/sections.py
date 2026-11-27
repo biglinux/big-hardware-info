@@ -89,9 +89,6 @@ def _render_audio(window) -> None:
     audio_data = window.hardware_data.get("audio", {}) or {}
     view.render(audio_data)
     window.content_container.append(view)
-    raw = audio_data.get("raw") if isinstance(audio_data, dict) else None
-    if raw:
-        window._add_raw_expander(_full_output_label(), raw)
 
 
 def _render_network(window) -> None:
@@ -102,9 +99,6 @@ def _render_network(window) -> None:
     net_data = window.hardware_data.get("network", {}) or {}
     view.render(net_data)
     window.content_container.append(view)
-    raw = net_data.get("raw") if isinstance(net_data, dict) else None
-    if raw:
-        window._add_raw_expander(_full_output_label(), raw)
 
 
 def _render_disk(window) -> None:
@@ -112,9 +106,6 @@ def _render_disk(window) -> None:
     disk_data = window.hardware_data.get("disk", {}) or {}
     view.render(disk_data)
     window.content_container.append(view)
-    raw = disk_data.get("raw") if isinstance(disk_data, dict) else None
-    if raw:
-        window._add_raw_expander(_full_output_label(), raw)
 
 
 def _render_battery(window) -> None:
@@ -147,12 +138,6 @@ def _render_sensors(window) -> None:
 
 def _render_more_info(window) -> None:
     MoreInfoRenderer(window).render()
-
-
-def _full_output_label() -> str:
-    # Imported lazily to avoid a hard gettext dependency at module load.
-    from big_hardware_info.utils.i18n import _
-    return _("Full Output")
 
 
 #: Declarative list of (category_id, renderer) tuples, in display order.

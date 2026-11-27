@@ -5,9 +5,8 @@ Uses v4l2-ctl to gather detailed webcam information.
 """
 
 import logging
-import os
 import re
-from typing import List, Dict, Optional
+from typing import List, Dict
 from .base_collector import BaseCollector
 
 

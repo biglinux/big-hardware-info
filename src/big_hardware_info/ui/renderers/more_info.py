@@ -2,13 +2,11 @@
 More Info section renderer.
 """
 
-from typing import Dict, List
+from typing import Dict
 
 import gi
 gi.require_version("Gtk", "4.0")
-from gi.repository import Gtk
 
-from big_hardware_info.ui import builders as ui
 from big_hardware_info.ui.renderers.base import SectionRenderer
 from big_hardware_info.utils.i18n import _
 
@@ -18,14 +16,12 @@ class MoreInfoRenderer(SectionRenderer):
     
     def render(self) -> None:
         """Render additional system information with terminal-style blocks."""
-        system_data = self.data.get("system", {})
         pci_data = self.data.get("pci", {})
         usb_data = self.data.get("usb", {})
         logs_data = self.data.get("logs", {})
         fstab_data = self.data.get("fstab", {})
         modules_data = self.data.get("modules", {})
         mhwd_data = self.data.get("mhwd", {})
-        kernel_data = self.data.get("kernel", {})
         cmdline_data = self.data.get("cmdline", {})
         efi_data = self.data.get("efi", {})
         acpi_data = self.data.get("acpi", {})
@@ -36,9 +32,6 @@ class MoreInfoRenderer(SectionRenderer):
         journal = logs_data.get("journal_errors", {})
         
         # Repositories
-        repositories = system_data.get("repositories", "")
-        if repositories:
-            self._add_terminal_block("Package Repositories", repositories)
         
         # PCI Devices (lspci -nn)
         self._add_pci_block(pci_data)

@@ -119,31 +119,6 @@ class HardwareSectionView(Gtk.Box):
         flow.set_column_spacing(column_spacing)
         return flow
 
-    def create_raw_expander(
-        self, title: str, text: str, expanded: bool = False,
-    ) -> Gtk.Expander:
-        expander = Gtk.Expander(label=title)
-        expander.set_expanded(expanded)
-        expander.add_css_class("card")
-
-        scroll = Gtk.ScrolledWindow()
-        scroll.set_policy(Gtk.PolicyType.AUTOMATIC, Gtk.PolicyType.AUTOMATIC)
-        scroll.set_max_content_height(300)
-        scroll.set_propagate_natural_height(True)
-
-        text_view = Gtk.TextView()
-        text_view.set_editable(False)
-        text_view.set_cursor_visible(False)
-        text_view.set_monospace(True)
-        text_view.set_wrap_mode(Gtk.WrapMode.WORD_CHAR)
-        text_view.set_margin_top(8)
-        text_view.get_buffer().set_text(text)
-
-        scroll.set_child(text_view)
-        expander.set_child(scroll)
-
-        return expander
-
     def _create_spec_item(self, label: str, value: str) -> Gtk.Box:
         """Spec item: small dim caption above bold heading value."""
         item = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)

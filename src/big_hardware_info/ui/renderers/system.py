@@ -51,9 +51,6 @@ class SystemRenderer(SectionRenderer):
         # Repositories
         self._render_repos_section()
         
-        # Raw output
-        if system_data.get("raw"):
-            self.add_raw_expander(_("Full Output"), system_data["raw"])
     
     def _build_shell_display(self, data: Dict) -> str:
         """Build shell display string."""

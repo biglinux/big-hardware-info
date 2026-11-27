@@ -127,10 +127,6 @@ class AiHelpRenderer(SectionRenderer):
         for cat_key, rows in rows_per_group.items():
             if not rows:
                 groups[cat_key].set_visible(False)
-            self.make_searchable(
-                groups[cat_key],
-                " ".join(self._row_search_text(r) for r in rows),
-            )
 
         return groups
 
@@ -166,9 +162,6 @@ class AiHelpRenderer(SectionRenderer):
         return row
 
     # ---------------- search ------------------------------------------------
-
-    def _row_search_text(self, row: Adw.ActionRow) -> str:
-        return getattr(row, "_prompt_search_text", "")
 
     def _prompt_search_text(self, prompt: Prompt) -> str:
         return " ".join(

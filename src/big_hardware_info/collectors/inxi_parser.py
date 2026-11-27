@@ -215,7 +215,6 @@ class InxiParser:
             "core_speeds": {},
             "flags": "",
             "vulnerabilities": [],
-            "raw": "",
         }
         
         for item in items:

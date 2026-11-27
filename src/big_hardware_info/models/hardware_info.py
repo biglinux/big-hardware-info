@@ -4,7 +4,6 @@ Hardware information data model.
 Main data structure for storing all collected hardware information.
 """
 
-from datetime import datetime
 from dataclasses import dataclass, field, asdict
 from typing import Dict, Any
 
@@ -17,16 +16,11 @@ class HardwareInfo:
     Stores data from all collectors in a unified structure.
     """
     
-    # Metadata
-    collection_date: str = field(default_factory=lambda: datetime.now().isoformat())
-    hostname: str = ""
-    
     # Inxi data (main hardware info)
     cpu: Dict[str, Any] = field(default_factory=dict)
     gpu: Dict[str, Any] = field(default_factory=dict)
     machine: Dict[str, Any] = field(default_factory=dict)
     memory: Dict[str, Any] = field(default_factory=dict)
-    swap: Dict[str, Any] = field(default_factory=dict)
     audio: Dict[str, Any] = field(default_factory=dict)
     network: Dict[str, Any] = field(default_factory=dict)
     battery: Dict[str, Any] = field(default_factory=dict)
@@ -44,13 +38,9 @@ class HardwareInfo:
     
     # Storage
     disk: Dict[str, Any] = field(default_factory=dict)
-    partitions: Dict[str, Any] = field(default_factory=dict)
-    logical: Dict[str, Any] = field(default_factory=dict)
-    raid: Dict[str, Any] = field(default_factory=dict)
     
     # System
     system: Dict[str, Any] = field(default_factory=dict)
-    info: Dict[str, Any] = field(default_factory=dict)
     repos: Dict[str, Any] = field(default_factory=dict)
     
     # Devices
@@ -73,7 +63,6 @@ class HardwareInfo:
     
     # Logs
     logs: Dict[str, Any] = field(default_factory=dict)
-    more_info: Dict[str, Any] = field(default_factory=dict)
 
     # AI diagnostic command outputs (collected by AiDiagnosticsCollector)
     ai_diag: Dict[str, Any] = field(default_factory=dict)

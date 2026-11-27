@@ -439,12 +439,6 @@ class MainWindow(Adw.ApplicationWindow):
         msg = (_("Copied:") + " " + title) if title else _("Copied to clipboard")
         self._show_toast(msg, 2)
 
-    def _add_raw_expander(
-        self, title: str, text: str, expanded: bool = False,
-    ) -> None:
-        """Append an expandable scrollable text section to the container."""
-        self.content_container.append(ui.expander_with_text(title, text, expanded))
-
     def _add_terminal_block(self, title: str, text: str, max_lines: int = 15) -> None:
         """Append a monospace terminal block widget to the container."""
         widget = create_terminal_block(

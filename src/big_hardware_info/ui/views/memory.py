@@ -63,7 +63,6 @@ class MemorySectionView(HardwareSectionView):
         self._render_hero_card(data)
         self._render_modules(data)
         self._render_swap_section()
-        self._render_raw_output(data)
     
     def _render_hero_card(self, data: Dict[str, Any]) -> None:
         """Render the main memory usage hero card."""
@@ -412,14 +411,6 @@ class MemorySectionView(HardwareSectionView):
             swap_card.append(detail_label)
         
         self.append(swap_card)
-    
-    def _render_raw_output(self, data: Dict[str, Any]) -> None:
-        """Render raw output in collapsible section."""
-        raw = data.get("raw", "")
-        
-        if raw:
-            expander = self.create_raw_expander(_("Full Output"), raw)
-            self.append(expander)
     
     def _copy_memory_data(self, data: Dict[str, Any]) -> None:
         """Copy memory data to clipboard as readable text."""

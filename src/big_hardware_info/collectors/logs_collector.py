@@ -5,7 +5,6 @@ Gathers error and warning logs from dmesg and journald.
 """
 
 import logging
-from typing import List, Optional
 from .base_collector import BaseCollector
 
 

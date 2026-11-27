@@ -26,7 +26,6 @@ class Prompt:
     summary: str
     body: str
     keywords: tuple[str, ...] = field(default_factory=tuple)
-    relevant: bool = False  # auto-flagged when hardware matches
 
 
 @dataclass(frozen=True)
@@ -227,33 +226,6 @@ def _diag_block(data: dict[str, Any], keys: tuple[str, ...]) -> str:
     return "\n\nCurrent system output (already collected):\n\n" + "\n\n".join(parts)
 
 
-def _has_hybrid_gpu(data: dict[str, Any]) -> bool:
-    devs = (data.get("gpu") or {}).get("devices") or []
-    vendors = {
-        (d.get("vendor") or d.get("name") or "").lower()[:6]
-        for d in devs if isinstance(d, dict)
-    }
-    return len([v for v in vendors if v]) >= 2
-
-
-def _has_battery(data: dict[str, Any]) -> bool:
-    bat = data.get("battery") or {}
-    return bool(bat) and any(bat.get(k) for k in ("status", "state", "charge", "model"))
-
-
-def _has_bluetooth(data: dict[str, Any]) -> bool:
-    return bool((data.get("bluetooth") or {}).get("devices"))
-
-
-def _has_wifi(data: dict[str, Any]) -> bool:
-    for d in (data.get("network") or {}).get("devices", []):
-        name = (d.get("name") or "").lower()
-        iface = (d.get("IF") or "").lower()
-        if "wireless" in name or "wi-fi" in name or "wifi" in name or iface.startswith("wlp") or iface.startswith("wlan"):
-            return True
-    return False
-
-
 # ---------- network ---------------------------------------------------------
 
 
@@ -281,7 +253,6 @@ def _wifi_unstable(data: dict[str, Any], ctx: str, lang: str) -> Prompt:
         "wifi_unstable", "network", _("Wi-Fi unstable / drops"),
         _("Disconnects, slow, missing networks, 5 GHz absent"), body,
         ("wifi", "wireless", "iwlwifi", "broadcom", "ath", "drop"),
-        relevant=_has_wifi(data),
     )
 
 
@@ -298,7 +269,6 @@ def _wifi_after_suspend(data: dict[str, Any], ctx: str, lang: str) -> Prompt:
         "wifi_suspend", "network", _("Wi-Fi gone after suspend"),
         _("NIC disappears until reboot after sleep/resume"), body,
         ("wifi", "suspend", "resume", "wake"),
-        relevant=_has_wifi(data),
     )
 
 
@@ -337,7 +307,6 @@ def _bluetooth_audio(data: dict[str, Any], ctx: str, lang: str) -> Prompt:
         "bt_audio", "network", _("Bluetooth audio cuts / mic missing"),
         _("Headphone stutters, no A2DP, mic profile absent"), body,
         ("bluetooth", "a2dp", "hsp", "hfp", "audio", "headset"),
-        relevant=_has_bluetooth(data),
     )
 
 
@@ -355,7 +324,6 @@ def _bluetooth_pairing(data: dict[str, Any], ctx: str, lang: str) -> Prompt:
         "bt_pairing", "network", _("Bluetooth pairing / detection"),
         _("Adapter missing, won't pair, won't reconnect"), body,
         ("bluetooth", "pair", "scan", "firmware"),
-        relevant=_has_bluetooth(data),
     )
 
 
@@ -383,7 +351,6 @@ def _hybrid_gpu(data: dict[str, Any], ctx: str, lang: str) -> Prompt:
         "hybrid_gpu", "graphics", _("Hybrid GPU / wrong renderer"),
         _("App uses iGPU, dGPU stays on, external monitor blank"), body,
         ("nvidia", "optimus", "prime", "amdgpu", "intel", "hybrid"),
-        relevant=_has_hybrid_gpu(data),
     )
 
 
@@ -544,7 +511,6 @@ def _suspend_broken(data: dict[str, Any], ctx: str, lang: str) -> Prompt:
         "suspend", "power", _("Suspend wakes alone / black screen"),
         _("Instant wake, won't sleep, blank on resume"), body,
         ("suspend", "sleep", "s2idle", "wake"),
-        relevant=_has_battery(data),
     )
 
 
@@ -561,7 +527,6 @@ def _hibernate_broken(data: dict[str, Any], ctx: str, lang: str) -> Prompt:
         "hibernate", "power", _("Hibernate fails / no resume"),
         _("Won't enter, IO error, or session lost on boot"), body,
         ("hibernate", "swap", "resume", "btrfs"),
-        relevant=_has_battery(data),
     )
 
 
@@ -583,7 +548,6 @@ def _battery_drain(data: dict[str, Any], ctx: str, lang: str) -> Prompt:
         "battery", "power", _("Battery drain / charging"),
         _("Fast drain, charge limit ignored, ppd vs TLP"), body,
         ("battery", "tlp", "ppd", "drain", "charge"),
-        relevant=_has_battery(data),
     )
 
 

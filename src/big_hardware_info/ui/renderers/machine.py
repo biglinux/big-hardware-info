@@ -83,8 +83,6 @@ class MachineRenderer(SectionRenderer):
         card.append(columns_box)
         self.container.append(card)
         
-        if machine_data.get("raw"):
-            self.add_raw_expander(_("Full Output"), machine_data["raw"])
     
     def _create_spec_item(self, label: str, value: str) -> Gtk.Box:
         """Create a specification item with label and value."""
