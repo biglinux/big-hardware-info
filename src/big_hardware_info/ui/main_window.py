@@ -54,6 +54,7 @@ class MainWindow(Adw.ApplicationWindow):
             default_height=height,
             **kwargs,
         )
+        self.add_css_class("big-hardware-info")
 
         self.collector = HardwareCollector()
         self.hardware_data: Dict[str, Any] = {}

@@ -37,7 +37,7 @@ def test_mhwd_kernels_without_drivers() -> None:
         ("mhwd", "-li"): (False, "", "error"),
         ("mhwd-kernel", "-li"): (True, "\x1b[1m* linux612\x1b[0m", ""),
     }
-    with patch.object(collector, "command_exists", return_value=True), \
+    with patch.object(collector, "command_exists", side_effect=lambda name: name != "big-drivers"), \
          patch.object(collector, "run_command", side_effect=lambda cmd, **_: replies[tuple(cmd)]):
         mhwd = collector.collect_mhwd()
 
