@@ -2,30 +2,15 @@
 
 Before the fix, ``cards.py`` referenced ``_()`` without importing it, so
 calling ``create_info_card`` with a falsy value raised ``NameError``.
-These tests require a display server; skip cleanly if GTK can't init.
+These tests build widgets, so the gtk marker skips them without a display.
 """
 
 from __future__ import annotations
 
-import os
-
 import pytest
 
 
-def _gtk_available() -> bool:
-    if not os.environ.get("DISPLAY") and not os.environ.get("WAYLAND_DISPLAY"):
-        return False
-    try:
-        import gi
-        gi.require_version("Gtk", "4.0")
-        from gi.repository import Gtk
-        return Gtk.init_check() if hasattr(Gtk, "init_check") else True
-    except Exception:
-        return False
-
-
-pytestmark = pytest.mark.skipif(not _gtk_available(),
-                                reason="GTK not available in this environment")
+pytestmark = pytest.mark.gtk
 
 
 def test_create_info_card_handles_empty_value() -> None:

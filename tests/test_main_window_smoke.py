@@ -9,28 +9,10 @@ the count was near zero.
 
 from __future__ import annotations
 
-import os
-
 import pytest
 
 
-def _gtk_available() -> bool:
-    if not os.environ.get("DISPLAY") and not os.environ.get("WAYLAND_DISPLAY"):
-        return False
-    try:
-        import gi
-        gi.require_version("Gtk", "4.0")
-        gi.require_version("Adw", "1")
-        from gi.repository import Gtk
-        return True if not hasattr(Gtk, "init_check") else bool(Gtk.init_check())
-    except Exception:
-        return False
-
-
-pytestmark = pytest.mark.skipif(
-    not _gtk_available(),
-    reason="GTK/Adwaita not available in this environment",
-)
+pytestmark = pytest.mark.gtk
 
 
 def test_main_window_renders_every_section_despite_broken_data() -> None:
