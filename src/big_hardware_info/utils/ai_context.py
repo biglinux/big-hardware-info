@@ -145,7 +145,8 @@ def _hardware_block(lines: list[str], data: dict[str, Any]) -> None:
     cpu_model = _str(cpu.get("model"))
     cores = cpu.get("cores")
     threads = cpu.get("threads")
-    speed = _str(cpu.get("speed") or cpu.get("max_speed"))
+    speed_max = cpu.get("speed_max")
+    speed = f"{speed_max} MHz" if speed_max else ""
     if cpu_model or cores:
         bits = [cpu_model or "?"]
         if cores or threads:
@@ -192,7 +193,7 @@ def _hardware_block(lines: list[str], data: dict[str, Any]) -> None:
         gl_v = _str(opengl.get("version"))
         lines.append(f"{_('OpenGL:')} {gl_v} — {renderer}".rstrip(" —"))
 
-    disk_devices = list(_iter_devices(disk, "devices"))[:4]
+    disk_devices = list(_iter_devices(disk, "drives"))[:4]
     for dev in disk_devices:
         name = _str(dev.get("model")) or _str(dev.get("name"))
         size = _str(dev.get("size"))

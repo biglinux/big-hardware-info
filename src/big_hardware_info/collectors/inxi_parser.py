@@ -938,6 +938,8 @@ class InxiParser:
         except Exception:
             pass
         
+        extra["session_type"] = os.environ.get("XDG_SESSION_TYPE", "")
+
         # Shell
         shell_name = os.environ.get("SHELL", "").split("/")[-1]
         extra["shell"] = shell_name

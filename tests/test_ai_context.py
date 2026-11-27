@@ -75,3 +75,14 @@ def test_cut_error_lines_keep_no_partial_mac() -> None:
     line = "r8169 eth0: link down " + "x" * 362 + " peer 9c:6b:00:3b:a0:ca"
     data = {"logs": {"dmesg_errors": {"errors": [line]}}}
     assert "9c:6b" not in build_ai_support_context_text(data)
+
+
+def test_context_lists_cpu_speed_and_disks() -> None:
+    # Keys as InxiParser writes them (_parse_cpu_section, _parse_disk_section).
+    data = {
+        "cpu": {"model": "Core i5-13400", "cores": 10, "threads": 16, "speed_max": 4600},
+        "disk": {"drives": [{"model": "SSD 980", "size": "931.51 GiB"}]},
+    }
+    text = build_ai_support_context_text(data)
+    assert "Core i5-13400 10c/16t @ 4600 MHz" in text
+    assert "SSD 980 931.51 GiB" in text
