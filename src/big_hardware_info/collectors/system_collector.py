@@ -402,10 +402,7 @@ class SystemCollector(BaseCollector):
         """
         try:
             # Get oldest file in /etc
-            success, stdout, _ = self.run_command(
-                ["ls", "-lct", "/etc"],
-                shell=False
-            )
+            success, stdout, _ = self.run_command(["ls", "-lct", "/etc"])
             
             if success:
                 lines = stdout.split("\n")

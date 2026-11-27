@@ -55,34 +55,18 @@ class BaseCollector(ABC):
         self,
         command: list,
         timeout: int = 30,
-        shell: bool = False,
-        capture_stderr: bool = True,
-        use_pkexec: bool = False,
     ) -> Tuple[bool, str, str]:
         """
-        Run a shell command and return its output.
+        Run a command and return its output.
         
         Args:
             command: Command to run as list of arguments.
             timeout: Timeout in seconds.
-            shell: Whether to run through shell.
-            capture_stderr: Whether to capture stderr.
-            use_pkexec: Whether to use pkexec for privilege escalation.
             
         Returns:
             Tuple of (success, stdout, stderr)
         """
         try:
-            if use_pkexec:
-                # Check if pkexec is available
-                if shutil.which("pkexec"):
-                    command = ["pkexec"] + command
-                else:
-                    logger.warning("pkexec not available, running without elevation")
-            
-            if shell and isinstance(command, list):
-                command = " ".join(command)
-
             # Use regular temporary files instead of stdout/stderr pipes.
             # Some tools spawned by inxi can leave inherited pipe FDs open after
             # the main process exits, making Python wait for EOF until timeout.
@@ -92,24 +76,15 @@ class BaseCollector(ABC):
             # forever when stdin gives EOF. A pty never EOFs, so it behaves like
             # the interactive shell case where the bug never fires.
             stdin_master_fd, stdin_slave_fd = pty.openpty()
-            with tempfile.TemporaryFile("w+", encoding="utf-8", errors="replace") as stdout_file:
-                if capture_stderr:
-                    stderr_target = tempfile.TemporaryFile(
-                        "w+",
-                        encoding="utf-8",
-                        errors="replace",
-                    )
-                else:
-                    stderr_target = subprocess.DEVNULL
-
+            with tempfile.TemporaryFile("w+", encoding="utf-8", errors="replace") as stdout_file, \
+                 tempfile.TemporaryFile("w+", encoding="utf-8", errors="replace") as stderr_file:
                 try:
                     result = subprocess.run(
                         command,
                         stdout=stdout_file,
-                        stderr=stderr_target,
+                        stderr=stderr_file,
                         text=True,
                         timeout=timeout,
-                        shell=shell,
                         stdin=stdin_slave_fd,
                         start_new_session=True,
                         env=_build_subprocess_env(),
@@ -117,14 +92,9 @@ class BaseCollector(ABC):
 
                     stdout_file.seek(0)
                     stdout = stdout_file.read().strip()
-
-                    stderr = ""
-                    if capture_stderr:
-                        stderr_target.seek(0)
-                        stderr = stderr_target.read().strip()
+                    stderr_file.seek(0)
+                    stderr = stderr_file.read().strip()
                 finally:
-                    if capture_stderr:
-                        stderr_target.close()
                     os.close(stdin_master_fd)
                     os.close(stdin_slave_fd)
 
