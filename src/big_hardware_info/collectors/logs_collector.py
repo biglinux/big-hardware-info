@@ -11,6 +11,10 @@ from .base_collector import BaseCollector
 
 logger = logging.getLogger(__name__)
 
+# A boot with a looping service logs hundreds of thousands of errors; the
+# report, the GUI and the AI context need only the latest ones.
+JOURNAL_MAX_LINES = 1000
+
 
 class LogsCollector(BaseCollector):
     """
@@ -90,37 +94,12 @@ class LogsCollector(BaseCollector):
         if not self.command_exists("journalctl"):
             return {"error": "journalctl command not found"}
         
-        # Get errors from current boot
         success, stdout, stderr = self.run_command(
-            ["journalctl", "-p", "err", "-b", "--no-pager"],
+            ["journalctl", "-p", "err", "-b", "-n", str(JOURNAL_MAX_LINES), "--no-pager"],
             timeout=60
         )
-        
+
         if not success:
             return {"error": stderr or "journalctl command failed"}
-        
-        # Count errors by unit
-        units = {}
-        total_errors = 0
-        
-        for line in stdout.split("\n"):
-            line = line.strip()
-            if not line or line.startswith("--"):
-                continue
-            
-            total_errors += 1
-            
-            # Try to extract unit name
-            # Format: "Jan 01 00:00:00 hostname unit[pid]: message"
-            parts = line.split()
-            if len(parts) >= 5:
-                unit_part = parts[4]
-                # Remove [pid] suffix if present
-                unit = unit_part.split("[")[0].rstrip(":")
-                units[unit] = units.get(unit, 0) + 1
-        
-        return {
-            "total_errors": total_errors,
-            "by_unit": units,
-            "raw": stdout,
-        }
+
+        return {"raw": stdout}
