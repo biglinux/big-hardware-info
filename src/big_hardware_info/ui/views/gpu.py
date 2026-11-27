@@ -12,6 +12,7 @@ from gi.repository import Gtk, Gdk
 
 from big_hardware_info.ui.views.base import HardwareSectionView
 from big_hardware_info.utils.i18n import _
+from big_hardware_info.linux_hardware import linux_hardware_url
 
 
 class GpuSectionView(HardwareSectionView):
@@ -91,10 +92,7 @@ class GpuSectionView(HardwareSectionView):
         
         # Build Linux Hardware URL from chip_id
         chip_id = device.get("chip_id", "")
-        linux_hardware_url = ""
-        if chip_id and ":" in chip_id:
-            vendor_id, device_id = chip_id.split(":", 1)
-            linux_hardware_url = f"https://linux-hardware.org/?id=pci:{vendor_id}-{device_id}"
+        info_url = linux_hardware_url("pci", chip_id)
         
         # Title row
         title_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
@@ -113,7 +111,7 @@ class GpuSectionView(HardwareSectionView):
         title_row.append(copy_btn)
         
         # Info button
-        if linux_hardware_url and self._open_url_callback:
+        if info_url and self._open_url_callback:
             link_btn = Gtk.Button(label=_("info"))
             link_btn.add_css_class("flat")
             link_btn.set_tooltip_text(
@@ -121,7 +119,7 @@ class GpuSectionView(HardwareSectionView):
                   "See driver compatibility and troubleshooting tips")
             )
             link_btn.set_valign(Gtk.Align.CENTER)
-            link_btn.connect("clicked", lambda b, u=linux_hardware_url: self._open_url_callback(u))
+            link_btn.connect("clicked", lambda b, u=info_url: self._open_url_callback(u))
             title_row.append(link_btn)
         
         card.append(title_row)

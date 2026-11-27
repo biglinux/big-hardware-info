@@ -13,6 +13,7 @@ from big_hardware_info.utils.ai_prompts import (
     build_prompts,
     detect_reply_language,
 )
+from big_hardware_info.linux_hardware import linux_hardware_url
 from big_hardware_info.utils.i18n import _
 
 logger = logging.getLogger(__name__)
@@ -3926,25 +3927,11 @@ class HtmlGenerator:
         """
 
     def _create_info_link(self, chip_id: str, dev_type: str = 'pci') -> str:
-        """
-        Create an HTML info link to linux-hardware.org.
-        
-        Args:
-            chip_id: Device chip ID in format "vendor_id:device_id"
-            dev_type: Device type - 'pci' or 'usb'
-        
-        Returns:
-            HTML anchor tag styled as info button, or empty string if invalid.
-        """
-        if not chip_id or ':' not in chip_id:
+        """Return an "info" link to the device's Linux Hardware page, or "" without an id."""
+        url = linux_hardware_url(dev_type, chip_id)
+        if not url:
             return ""
-        
-        try:
-            vendor_id, device_id = chip_id.split(':', 1)
-            url = f"https://linux-hardware.org/?id={dev_type}:{vendor_id}-{device_id}"
-            return f'<a href="{url}" class="info-btn" target="_blank" title="View on Linux Hardware Database">info</a>'
-        except ValueError:
-            return ""
+        return f'<a href="{url}" class="info-btn" target="_blank" title="View on Linux Hardware Database">info</a>'
 
 
 def _escape_markup(value: Any) -> Any:

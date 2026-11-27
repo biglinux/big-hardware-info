@@ -12,6 +12,7 @@ from big_hardware_info.ui import builders as ui
 from big_hardware_info.ui.renderers.base import SectionRenderer
 from big_hardware_info.utils.constants import PCI_INFRASTRUCTURE_KEYWORDS
 from big_hardware_info.utils.i18n import _
+from big_hardware_info.linux_hardware import linux_hardware_url
 
 
 class PciRenderer(SectionRenderer):
@@ -82,9 +83,7 @@ class PciRenderer(SectionRenderer):
         driver = inxi_device.get("driver", device.get("driver", ""))
         
         # Build Linux Hardware URL
-        linux_hardware_url = ""
-        if vendor_id and device_id:
-            linux_hardware_url = f"https://linux-hardware.org/?id=pci:{vendor_id}-{device_id}"
+        info_url = linux_hardware_url("pci", f"{vendor_id}:{device_id}")
         
         card = ui.hero_card()
         
@@ -96,11 +95,11 @@ class PciRenderer(SectionRenderer):
         title_row.append(title_lbl)
         
         # Info button
-        if linux_hardware_url:
+        if info_url:
             info_btn = ui.flat_button(
                 label_text=_("info"),
                 tooltip=_("View device info on Linux Hardware Database"),
-                on_click=lambda b, u=linux_hardware_url: self.open_url(u)
+                on_click=lambda b, u=info_url: self.open_url(u)
             )
             info_btn.set_valign(Gtk.Align.CENTER)
             title_row.append(info_btn)
@@ -174,9 +173,7 @@ class PciRenderer(SectionRenderer):
         full_id = device.get("full_id", "") or inxi_device.get("chip_id", "")
         
         # Build URL
-        linux_hardware_url = ""
-        if vendor_id and device_id:
-            linux_hardware_url = f"https://linux-hardware.org/?id=pci:{vendor_id}-{device_id}"
+        info_url = linux_hardware_url("pci", f"{vendor_id}:{device_id}")
         
         row = ui.row(spacing=12)
         
@@ -220,11 +217,11 @@ class PciRenderer(SectionRenderer):
         row.append(ui.copy_button(on_click=lambda b: self.copy_to_clipboard(copy_text, name)))
         
         # Info button
-        if linux_hardware_url:
+        if info_url:
             row.append(ui.flat_button(
                 label_text=_("info"),
                 tooltip=_("View device info on Linux Hardware Database"),
-                on_click=lambda b, u=linux_hardware_url: self.open_url(u)
+                on_click=lambda b, u=info_url: self.open_url(u)
             ))
         
         container.append(row)
