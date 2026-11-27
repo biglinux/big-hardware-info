@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-hardware-info\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 18:00-0300\n"
+"POT-Creation-Date: 2026-11-27 18:11-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -89,29 +89,6 @@ msgid "Free:"
 msgstr ""
 
 msgid "System Info"
-msgstr ""
-
-#, python-format
-msgid ""
-"%(n)d ready prompts for common Linux desktop issues. Open the list, copy "
-"one, paste into your chatbot. Replies in %(lang)s; MAC, IP, UUID, serial and "
-"hostname are removed before sharing."
-msgstr ""
-
-msgid "Filter prompts (e.g. wifi, suspend, nvidia, pacman)…"
-msgstr ""
-
-msgid "Copy"
-msgstr ""
-
-msgid "Copied"
-msgstr ""
-
-#, python-format
-msgid "Show prompt list (%d available)"
-msgstr ""
-
-msgid "No prompts available."
 msgstr ""
 
 msgid "Cache"
@@ -417,6 +394,15 @@ msgstr ""
 msgid "Raw system data and logs"
 msgstr ""
 
+msgid "Collecting Administrator Data"
+msgstr ""
+
+msgid "Reading the hardware details only the administrator can see..."
+msgstr ""
+
+msgid "Hide"
+msgstr ""
+
 msgid "Admin data collected successfully"
 msgstr ""
 
@@ -512,6 +498,12 @@ msgid ""
 "\n"
 msgstr ""
 
+msgid "Exporting Report"
+msgstr ""
+
+msgid "Collecting the hardware data and writing the report..."
+msgstr ""
+
 msgid "Export Failed"
 msgstr ""
 
@@ -593,6 +585,10 @@ msgstr ""
 msgid "Data copied to clipboard"
 msgstr ""
 
+#, python-format
+msgid "Show prompt list (%d available)"
+msgstr ""
+
 msgid "AI Help — Ready Prompts"
 msgstr ""
 
@@ -601,6 +597,9 @@ msgid ""
 "%(n)d ready prompts for common Linux desktop issues (Wi-Fi, suspend, GPU, "
 "audio, updates…). Click a row to review and copy. Replies in %(lang)s; "
 "sensitive data (MAC, IP, serial) is removed before sharing."
+msgstr ""
+
+msgid "Filter prompts (e.g. wifi, suspend, nvidia, pacman)…"
 msgstr ""
 
 msgid "Copy prompt to clipboard"
@@ -617,6 +616,9 @@ msgid "Reset"
 msgstr ""
 
 msgid "Restore the original template"
+msgstr ""
+
+msgid "Copy"
 msgstr ""
 
 msgid "Charging"
@@ -1413,6 +1415,12 @@ msgid "Other"
 msgstr ""
 
 msgid "Apps, Flatpak, generic problem with full snapshot."
+msgstr ""
+
+msgid "Full system check"
+msgstr ""
+
+msgid "Everything this app collected, in one prompt, for a complete review"
 msgstr ""
 
 msgid "Wi-Fi unstable / drops"
