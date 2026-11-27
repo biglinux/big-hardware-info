@@ -6,12 +6,17 @@ Gathers various system configuration and state information.
 
 import os
 import logging
+import re
 from datetime import datetime
 from typing import Optional, List
 from .base_collector import BaseCollector
 
 
 logger = logging.getLogger(__name__)
+
+# CIFS takes credentials as mount options (password, password2 and the pass
+# alias) and writes a literal comma as ",,"; reports are shared publicly.
+_FSTAB_PASSWORD_RE = re.compile(r"((?:^|[,\s])(?:password2?|pass)=)(?:,,|[^,\s])*", re.MULTILINE)
 
 
 class SystemCollector(BaseCollector):
@@ -130,6 +135,8 @@ class SystemCollector(BaseCollector):
         
         if content is None:
             return {"error": "Could not read /etc/fstab"}
+
+        content = _FSTAB_PASSWORD_RE.sub(r"\1<password>", content)
         
         # Parse fstab entries
         entries = []
