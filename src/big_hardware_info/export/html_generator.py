@@ -7,14 +7,9 @@ import re
 from collections import Counter
 from datetime import datetime
 from pathlib import Path
-from typing import Dict, Any, List
+from typing import Dict, Any
 
 from big_hardware_info.models.hardware_info import HardwareInfo, CATEGORIES
-from big_hardware_info.utils.ai_prompts import (
-    CATEGORIES as PROMPT_CATEGORIES,
-    build_prompts,
-    detect_reply_language,
-)
 from big_hardware_info.linux_hardware import linux_hardware_url
 from big_hardware_info.utils.i18n import _
 
@@ -33,17 +28,15 @@ class HtmlGenerator:
     """Render a HardwareInfo into a single HTML document."""
 
     SECTION_ORDER = [
-        "summary", "ai_help", "cpu", "gpu", "memory", "disk", "system",
+        "summary", "cpu", "gpu", "memory", "disk", "system",
         "machine", "audio", "network", "battery", "bluetooth",
         "usb", "pci", "webcam", "printer", "sensors", "more_info",
     ]
 
     def __init__(self, hardware_info: HardwareInfo) -> None:
-        self._raw_data: Dict[str, Any] = hardware_info.to_dict()
         # Collected text (USB product strings, printer messages, logs) is
-        # markup-escaped once here and every section renders from this copy;
-        # only the AI prompts read the raw data, and they escape their output.
-        self.data: Dict[str, Any] = _escape_markup(self._raw_data)
+        # markup-escaped once here and every section renders from this copy.
+        self.data: Dict[str, Any] = _escape_markup(hardware_info.to_dict())
 
     def generate(self) -> str:
         """Return the full HTML document as a string."""
@@ -299,16 +292,10 @@ class HtmlGenerator:
             </a>
             """
 
-        # Render strictly ordered items first
+        # AI Help lives in the app only: its prompts repeat the output
+        # More Info already shows.
         for cat_id in self.SECTION_ORDER:
-            if cat_id in CATEGORIES:
-                html.append(render_item(cat_id, CATEGORIES[cat_id]))
-                
-        # Render any remaining categories
-        for cat_id, cat_info in CATEGORIES.items():
-            if cat_id not in self.SECTION_ORDER:
-                html.append(render_item(cat_id, cat_info))
-                
+            html.append(render_item(cat_id, CATEGORIES[cat_id]))
         return "\n".join(html)
 
     def _create_expander(self, title: str, content: str, expanded: bool = False, flat: bool = False) -> str:
@@ -330,7 +317,6 @@ class HtmlGenerator:
         # Map method names to keys
         method_map = {
             "summary": self._render_summary,
-            "ai_help": self._render_ai_help,
             "cpu": self._render_cpu,
             "gpu": self._render_gpu,
             "memory": self._render_memory,
@@ -494,105 +480,6 @@ class HtmlGenerator:
         """)
         
         return "\n".join(html)
-
-    def _render_ai_help(self, _data: Dict[str, Any]) -> str:
-        """Render AI Help section: searchable collapse of pre-built prompts."""
-        prompts = build_prompts(self._raw_data)
-        lang = detect_reply_language()
-
-        intro = _(
-            "%(n)d ready prompts for common Linux desktop issues. "
-            "Open the list, copy one, paste into your chatbot. "
-            "Replies in %(lang)s; MAC, IP, UUID, serial and hostname are removed before sharing."
-        ) % {"n": len(prompts), "lang": lang}
-
-        search_label = _("Filter prompts (e.g. wifi, suspend, nvidia, pacman)…")
-        copy_label = _("Copy")
-        copied_label = _("Copied")
-        toggle_label = _("Show prompt list (%d available)") % len(prompts)
-
-        prompts_by_category: Dict[str, List[Any]] = {}
-        for prompt in prompts:
-            prompts_by_category.setdefault(prompt.category, []).append(prompt)
-
-        groups_html: List[str] = []
-        for cat in PROMPT_CATEGORIES:
-            cat_prompts = prompts_by_category.get(cat.key, [])
-            if not cat_prompts:
-                continue
-            cards: List[str] = []
-            for prompt in cat_prompts:
-                title = html_utils.escape(prompt.title)
-                summary = html_utils.escape(prompt.summary)
-                body = html_utils.escape(prompt.body)
-                search_text = html_utils.escape(
-                    " ".join((
-                        prompt.title, prompt.summary, prompt.category,
-                        *prompt.keywords,
-                    )).lower(),
-                    quote=True,
-                )
-                cards.append(f"""
-                <div class="ai-help-prompt card" data-search="{search_text}" style="padding:12px;margin-bottom:10px;">
-                    <div class="box-horizontal" style="align-items:center;gap:8px;margin-bottom:4px;">
-                        <strong style="flex:1;">{title}</strong>
-                        <button type="button" class="copy-btn"
-                            onclick="(function(b){{const t=b.closest('.ai-help-prompt').querySelector('.ai-help-body').innerText;navigator.clipboard.writeText(t);b.innerText='{copied_label}';setTimeout(()=>b.innerText='{copy_label}',1500);}})(this)">{copy_label}</button>
-                    </div>
-                    <div class="dim-label" style="font-size:0.9em;margin-bottom:6px;">{summary}</div>
-                    <pre class="ai-help-body terminal-text" tabindex="0" aria-label="{title}">{body}</pre>
-                </div>
-                """)
-            cat_title = html_utils.escape(cat.title)
-            cat_desc = html_utils.escape(cat.description)
-            groups_html.append(f"""
-            <div class="ai-help-group" style="margin-bottom:18px;">
-                <h3 style="margin:8px 0 4px 0;">{cat_title}</h3>
-                <div class="dim-label" style="font-size:0.88em;margin-bottom:8px;">{cat_desc}</div>
-                {''.join(cards)}
-            </div>
-            """)
-
-        groups_block = "\n".join(groups_html) or (
-            f"<div class='dim-label'>{_('No prompts available.')}</div>"
-        )
-
-        return f"""
-        <div class="ai-help-section">
-            <p class="dim-label" style="margin-bottom:8px;">{html_utils.escape(intro)}</p>
-            <input type="search" class="ai-help-search" placeholder="{search_label}"
-                style="width:100%;padding:8px;margin-bottom:8px;box-sizing:border-box;" />
-            <details class="ai-help-collapse">
-                <summary>{toggle_label}</summary>
-                <div class="ai-help-list" style="margin-top:12px;">
-                    {groups_block}
-                </div>
-            </details>
-        </div>
-        <script>
-        (function() {{
-            const root = document.getElementById('ai_help');
-            if (!root) return;
-            const input = root.querySelector('.ai-help-search');
-            const details = root.querySelector('.ai-help-collapse');
-            const cards = root.querySelectorAll('.ai-help-prompt');
-            const groups = root.querySelectorAll('.ai-help-group');
-            input.addEventListener('input', () => {{
-                const q = input.value.trim().toLowerCase();
-                cards.forEach(c => {{
-                    const visible = !q || (c.dataset.search || '').includes(q);
-                    c.style.display = visible ? '' : 'none';
-                }});
-                groups.forEach(g => {{
-                    const any = Array.from(g.querySelectorAll('.ai-help-prompt'))
-                        .some(c => c.style.display !== 'none');
-                    g.style.display = any ? '' : 'none';
-                }});
-                if (q) details.open = true;
-            }});
-        }})();
-        </script>
-        """
 
     def _render_cpu(self, data: Dict[str, Any]) -> str:
         """Render CPU section with complete information matching GTK."""

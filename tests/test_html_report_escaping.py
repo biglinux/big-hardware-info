@@ -24,7 +24,3 @@ def test_collected_markup_is_escaped() -> None:
     report = _report()
     assert "<img" not in report
     assert "&lt;img src=x onerror=&quot;alert(1)&quot;&gt;" in report
-
-
-def test_prompts_escape_once() -> None:
-    assert "&amp;lt;img" not in _report()

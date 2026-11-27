@@ -34,8 +34,9 @@ def test_report_loads_nothing_remote() -> None:
 
     report = HtmlGenerator(HardwareInfo()).generate()
     assert not re.search(r"<(?:script|link|img)\b[^>]*(?:src|href)=\"https?:", report)
-    # One inline icon per sidebar entry and per section heading, plus the header's three.
-    assert report.count("<svg data-lucide=") == 2 * len(CATEGORIES) + 3
+    # One inline icon per sidebar entry and section heading (AI Help is the
+    # app's only), plus the header's three.
+    assert report.count("<svg data-lucide=") == 2 * (len(CATEGORIES) - 1) + 3
 
 
 def test_page_landmarks_for_assistive_tech() -> None:
