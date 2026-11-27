@@ -15,7 +15,9 @@ import pytest
 pytestmark = pytest.mark.gtk
 
 
-def test_main_window_renders_every_section_despite_broken_data() -> None:
+def test_main_window_renders_every_section_despite_broken_data(
+    tmp_path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
     """With memory=None and a bare inxi_error, 17 sections still appear."""
     import gi
     gi.require_version("Gtk", "4.0")
@@ -26,6 +28,9 @@ def test_main_window_renders_every_section_despite_broken_data() -> None:
     from big_hardware_info.ui import MainWindow
     from big_hardware_info.ui import sections
     from big_hardware_info.utils.config import AppConfig
+
+    # The window saves its size; keep that out of the runner's own settings.
+    monkeypatch.setattr("gi.repository.GLib.get_user_config_dir", lambda: str(tmp_path))
 
     # Stub the collector — we don't want real hardware calls during tests.
     def fake_collect(self, progress_callback=None):

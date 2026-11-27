@@ -21,13 +21,13 @@ logger = logging.getLogger(__name__)
 SAVE_DEBOUNCE_MS = 500
 RESTORE_MAXIMIZE_DELAY_MS = 100
 
-DEFAULT_WIDTH = 1200
-DEFAULT_HEIGHT = 850
+DEFAULT_WIDTH = 1100
+DEFAULT_HEIGHT = 800
 
 
 class _ConfigLike(Protocol):
     def get(self, key: str, default=None): ...
-    def set(self, key: str, value) -> bool: ...
+    def update(self, values: dict) -> bool: ...
 
 
 def read_initial_geometry(config: Optional[_ConfigLike]) -> tuple[int, int, bool]:
@@ -79,7 +79,7 @@ class WindowStatePersister:
     def _on_maximize_change(self, _window: Gtk.Window, _param) -> None:
         if self._config is None:
             return
-        self._config.set("window_maximized", self._window.is_maximized())
+        self._config.update({"window_maximized": self._window.is_maximized()})
 
     def _on_close_request(self, _window: Gtk.Window) -> bool:
         if not self._window.is_maximized():
@@ -90,6 +90,8 @@ class WindowStatePersister:
         self._save_timeout_id = None
         if self._config is None:
             return False
-        self._config.set("window_width", self._window.get_width())
-        self._config.set("window_height", self._window.get_height())
+        self._config.update({
+            "window_width": self._window.get_width(),
+            "window_height": self._window.get_height(),
+        })
         return False
