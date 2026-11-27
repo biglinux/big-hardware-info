@@ -1,8 +1,12 @@
 """HTML report generator that mirrors the GTK UI as a self-contained file."""
 
+import base64
 import functools
+import gzip
 import html as html_utils
+import json
 import logging
+import re
 from datetime import datetime
 from pathlib import Path
 from typing import Dict, Any, List
@@ -42,6 +46,8 @@ class HtmlGenerator:
         # markup-escaped once here and every section renders from this copy;
         # only the AI prompts read the raw data, and they escape their output.
         self.data: Dict[str, Any] = _escape_markup(self._raw_data)
+        # Command output too long to inline; shipped once, gzip-compressed.
+        self._packed: List[str] = []
 
     def generate(self) -> str:
         """Return the full HTML document as a string."""
@@ -49,6 +55,11 @@ class HtmlGenerator:
         js = self._get_js()
         sidebar = self._render_sidebar()
         content = self._render_content()
+        packed = base64.b64encode(
+            gzip.compress(json.dumps(self._packed).encode("utf-8"), mtime=0),
+        ).decode("ascii")
+        no_script = _("This report needs JavaScript to show command output.")
+        skip_text = _("Skip to content")
         
         timestamp = datetime.now().strftime("%Y-%m-%d %H:%M")
         title = _("Hardware Report")
@@ -62,7 +73,7 @@ class HtmlGenerator:
         import locale as _locale
         lang_code = (_locale.getlocale()[0] or "en").split("_")[0]
 
-        return f"""<!DOCTYPE html>
+        document = f"""<!DOCTYPE html>
 <html lang="{lang_code}">
 <head>
     <meta charset="UTF-8">
@@ -74,6 +85,7 @@ class HtmlGenerator:
     </style>
 </head>
 <body>
+    <a class="skip-link" href="#contentScroll">{skip_text}</a>
     <div class="app-window">
         <!-- Sidebar -->
         <aside class="sidebar" aria-label="{_("Main Navigation")}">
@@ -102,19 +114,23 @@ class HtmlGenerator:
                 </div>
             </header>
             
-            <div class="content-scroll" id="contentScroll">
+            <div class="content-scroll" id="contentScroll" tabindex="-1">
                 <div class="content-container">
+                    <h1 class="visually-hidden">{title}</h1>
                     {content}
                 </div>
             </div>
         </main>
     </div>
     
+    <noscript><p class="no-script">{no_script}</p></noscript>
+    <script type="application/octet-stream" id="packedOutput">{packed}</script>
     <script>
         {js}
     </script>
 </body>
 </html>"""
+        return _TEMPLATE_INDENT_RE.sub("\n", document)
 
     def _get_css(self) -> str:
         """Get Modern CSS content with premium design."""
@@ -132,7 +148,8 @@ class HtmlGenerator:
             
             --text-primary: #f0f6fc;
             --text-secondary: #8b949e;
-            --text-muted: #6e7681;
+            /* 4.5:1 on the cards' background (WCAG AA) */
+            --text-muted: #8f98a3;
             
             /* Vibrant accent colors */
             --accent-primary: #58a6ff;
@@ -185,6 +202,38 @@ class HtmlGenerator:
         /* Reset & Base */
         * { box-sizing: border-box; }
         
+        .visually-hidden {
+            position: absolute; width: 1px; height: 1px; overflow: hidden;
+            clip: rect(0 0 0 0); white-space: nowrap;
+        }
+
+        .skip-link {
+            position: absolute; left: 8px; top: -48px; z-index: 100;
+            padding: 8px 16px; border-radius: 8px;
+            background: var(--accent-primary); color: #0d1117; font-weight: 600;
+        }
+        .skip-link:focus { top: 8px; }
+
+        :focus-visible {
+            outline: 2px solid var(--accent-primary);
+            outline-offset: 2px;
+        }
+
+        .terminal-card { margin-bottom: 16px; }
+        .terminal-text { max-height: 400px; overflow: auto; white-space: pre-wrap; }
+        .ai-help-body {
+            max-height: 200px; font-family: monospace; font-size: 0.82em; margin: 0;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
         body {
             font-family: 'Cantarell', 'Noto Sans', system-ui, sans-serif;
             background: var(--bg-body-gradient);
@@ -1041,6 +1090,17 @@ class HtmlGenerator:
     def _get_js(self) -> str:
         """Get JavaScript for interactivity."""
         return """
+        // Command output ships gzip-compressed (a tenth of its size); unpack
+        // it into its blocks before anything reads or searches them.
+        (async () => {
+            const source = document.getElementById('packedOutput');
+            const bytes = Uint8Array.from(atob(source.textContent.trim()), c => c.charCodeAt(0));
+            const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+            const blocks = JSON.parse(await new Response(stream).text());
+            document.querySelectorAll('[data-packed]').forEach(node => {
+                node.innerHTML = blocks[Number(node.dataset.packed)];
+            });
+        })();
         // ScrollSpy to update Sidebar active state
         document.addEventListener('DOMContentLoaded', () => {
             const scrollContainer = document.getElementById('contentScroll');
@@ -1215,7 +1275,7 @@ class HtmlGenerator:
             # Translate the category name for the sidebar so exported HTML is localized
             name = _(cinfo.get("name", cid.title()))
             return f"""
-            <a class="nav-item" href="#{cid}" onclick="scrollToSection('{cid}'); return false;" data-target="{cid}" role="menuitem" aria-label="{_('Go to')} {name}">
+            <a class="nav-item" href="#{cid}" onclick="scrollToSection('{cid}'); return false;" data-target="{cid}">
                 <span class="nav-icon" aria-hidden="true">{_icon(lucide_icon)}</span>
                 <span class="nav-label">{name}</span>
             </a>
@@ -1465,7 +1525,7 @@ class HtmlGenerator:
                             onclick="(function(b){{const t=b.closest('.ai-help-prompt').querySelector('.ai-help-body').innerText;navigator.clipboard.writeText(t);b.innerText='{copied_label}';setTimeout(()=>b.innerText='{copy_label}',1500);}})(this)">{copy_label}</button>
                     </div>
                     <div class="dim-label" style="font-size:0.9em;margin-bottom:6px;">{summary}</div>
-                    <pre class="ai-help-body terminal-text" style="max-height:200px;overflow:auto;white-space:pre-wrap;font-family:monospace;font-size:0.82em;margin:0;">{body}</pre>
+                    <pre class="ai-help-body terminal-text" tabindex="0" aria-label="{title}"{self._pack(body)}</pre>
                 </div>
                 """)
             cat_title = html_utils.escape(cat.title)
@@ -3054,7 +3114,7 @@ class HtmlGenerator:
             html.append(f"""
             <div class="card device-card" style="margin-bottom: 8px;">
                 <div class="box-horizontal" style="align-items: center; gap: 16px;">
-                    <div style="font-size: 1.5em; opacity: 0.7;">🖨️</div>
+                    <div style="font-size: 1.5em; opacity: 0.7;" aria-hidden="true">🖨️</div>
                     <div class="box-vertical" style="flex: 1;">
                         <div class="device-title">{printer["name"]}</div>
                     </div>
@@ -3065,12 +3125,7 @@ class HtmlGenerator:
             """)
 
         if raw:
-            html.append(f"""
-            <div class="card terminal-card" style="margin-top: 16px;">
-                <div class="terminal-title">{_("Printer Details")}</div>
-                <div class="terminal-text" style="max-height: 300px; overflow: auto;">{raw}</div>
-            </div>
-            """)
+            html.append(self._terminal_block(_("Printer Details"), raw))
 
         return "\n".join(html)
 
@@ -3132,13 +3187,9 @@ class HtmlGenerator:
         
         # Detailed Sensor Data (sensors command output)
         if sensors_cmd:
-            escaped_cmd = self._apply_syntax_highlighting(sensors_cmd)
-            html.append(f"""
-            <div class="card terminal-card" style="margin-top: 16px;">
-                <div class="terminal-title">{_("Detailed Sensor Data (sensors)")}</div>
-                <div class="terminal-text" style="max-height: 500px; overflow: auto; white-space: pre-wrap;">{escaped_cmd}</div>
-            </div>
-            """)
+            html.append(self._terminal_block(
+                _("Detailed Sensor Data (sensors)"), self._apply_syntax_highlighting(sensors_cmd),
+            ))
             
         return "\n".join(html)
 
@@ -3165,14 +3216,7 @@ class HtmlGenerator:
         
         def add_terminal_block(title: str, content: str) -> None:
             if content:
-                highlighted_content = self._apply_syntax_highlighting(str(content))
-
-                html.append(f"""
-                <div class="card terminal-card" style="margin-bottom: 16px;">
-                    <div class="terminal-title">{title}</div>
-                    <div class="terminal-text" style="max-height: 400px; overflow: auto; white-space: pre-wrap;">{highlighted_content}</div>
-                </div>
-                """)
+                html.append(self._terminal_block(title, self._apply_syntax_highlighting(str(content))))
         
         # PCI Devices (lspci -nn)
         if isinstance(pci_data, dict):
@@ -3861,6 +3905,23 @@ class HtmlGenerator:
         
         return '\n'.join(highlighted_lines)
 
+    def _pack(self, content: str) -> str:
+        """Return the rest of an opening tag and its content: the content
+        itself when short, else a data-packed index into the gzip payload."""
+        if len(content) < _PACK_MIN_BYTES:
+            return f">{content}"
+        self._packed.append(content)
+        return f' data-packed="{len(self._packed) - 1}">'
+
+    def _terminal_block(self, title: str, content: str) -> str:
+        """A titled block of command output, keyboard-scrollable."""
+        return f"""
+                <div class="card terminal-card">
+                    <div class="terminal-title">{title}</div>
+                    <div class="terminal-text" tabindex="0" role="region" aria-label="{title}"{self._pack(content)}</div>
+                </div>
+                """
+
     def _render_no_data(self, message: str) -> str:
         """Render empty state."""
         return f'<div class="card"><div class="dim-label" style="text-align: center; padding: 20px;">{message}</div></div>'
@@ -3883,6 +3944,12 @@ class HtmlGenerator:
             return ""
         return f'<a href="{url}" class="info-btn" target="_blank" title="View on Linux Hardware Database">info</a>'
 
+
+# Shorter command output stays inline, readable without JavaScript.
+_PACK_MIN_BYTES = 512
+# Template indentation before a tag; command output arrives escaped, so a
+# line of it never starts with "<" other than a highlight <span>.
+_TEMPLATE_INDENT_RE = re.compile(r"\n[ \t]+(?=<(?!span))")
 
 # Lucide 1.82.0 icons (ISC, LICENSE beside them), inlined so a shared report
 # loads nothing from another server and draws its icons offline too.

@@ -14,5 +14,3 @@ def test_sidebar_uses_translated_names(monkeypatch):
     # Ensure that category names are translated in the sidebar
     assert "X[Summary]" in sidebar_html
     assert "X[Processor]" in sidebar_html
-    # Ensure aria-label uses translated 'Go to' prefix
-    assert "X[Go to]" in sidebar_html
