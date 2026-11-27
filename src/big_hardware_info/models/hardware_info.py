@@ -6,7 +6,7 @@ Main data structure for storing all collected hardware information.
 
 from datetime import datetime
 from dataclasses import dataclass, field, asdict
-from typing import List, Dict, Any
+from typing import Dict, Any
 
 
 @dataclass
@@ -55,9 +55,7 @@ class HardwareInfo:
     repos: Dict[str, Any] = field(default_factory=dict)
     
     # Devices
-    pci_devices: List[Dict[str, Any]] = field(default_factory=list)
-    usb_devices: List[Dict[str, Any]] = field(default_factory=list)
-    sdio_devices: List[Dict[str, Any]] = field(default_factory=list)
+    sdio: Dict[str, Any] = field(default_factory=dict)
     
     # Configuration
     kernel: Dict[str, Any] = field(default_factory=dict)

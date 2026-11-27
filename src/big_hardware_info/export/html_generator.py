@@ -59,8 +59,7 @@ class HtmlGenerator:
         
         # Determine HTML lang attribute from current locale
         import locale as _locale
-        lang_code = _locale.getlocale()[0] or _locale.getdefaultlocale()[0] or "en"
-        lang_code = lang_code.split("_")[0] if lang_code else "en"
+        lang_code = (_locale.getlocale()[0] or "en").split("_")[0]
 
         return f"""<!DOCTYPE html>
 <html lang="{lang_code}">
@@ -3324,7 +3323,7 @@ class HtmlGenerator:
             acpi_interrupts = acpi_data.get("interrupts", [])
             if acpi_interrupts:
                 acpi_text = "\n".join(
-                    f"{i.get('name', 'Unknown')}: {i.get('count', 0)}"
+                    f"{i.get('name', 'Unknown')}: {i.get('value', '')}"
                     for i in acpi_interrupts
                 )
                 add_terminal_block(_("ACPI Interrupts"), acpi_text)
