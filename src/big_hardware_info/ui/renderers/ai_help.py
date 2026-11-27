@@ -19,6 +19,7 @@ from big_hardware_info.ui.renderers.base import SectionRenderer
 from big_hardware_info.utils.ai_prompts import (
     CATEGORIES,
     Prompt,
+    build_full_check_prompt,
     build_prompts,
     detect_reply_language,
 )
@@ -33,6 +34,9 @@ class AiHelpRenderer(SectionRenderer):
         prompts = build_prompts(self.data)
 
         self.container.append(self._build_intro(lang, len(prompts)))
+        full_check = Adw.PreferencesGroup()
+        full_check.add(self._build_row(build_full_check_prompt(self.data)))
+        self.container.append(full_check)
         search_entry = self._build_search_entry()
         self.container.append(search_entry)
 

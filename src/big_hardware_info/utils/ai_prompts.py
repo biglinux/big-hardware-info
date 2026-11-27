@@ -97,6 +97,57 @@ def detect_reply_language() -> str:
     return "en-US"
 
 
+# Chatbots take a long paste, but a few tens of kilobytes keeps every common
+# one inside its input limit with room for the answer.
+FULL_CHECK_MAX_BYTES = 40_000
+
+
+def build_full_check_prompt(hardware_data: dict[str, Any] | None) -> Prompt:
+    """One prompt asking for a review of the whole system.
+
+    It carries the support context and every collected diagnostic output,
+    in _DIAG_LABELS order, leaving out an output that would pass
+    FULL_CHECK_MAX_BYTES; the prompt names what it left out.
+    """
+    data = hardware_data or {}
+    lang = detect_reply_language()
+    head = (
+        "Full system check of my Linux desktop. Review everything below and "
+        "report: 1) problems found, most severe first, each with its evidence "
+        "line; 2) likely cause; 3) exact fix commands for this distro, in order; "
+        "4) what looks healthy; 5) anything worth checking that the data cannot show.\n"
+        f"Setup: {_short_ctx(data)}.\n"
+        f"{_footer(lang)}\n\n"
+        f"{build_ai_support_context_text(data)}"
+    )
+    diag = data.get("ai_diag") or {}
+    blocks: list[str] = []
+    left_out: list[str] = []
+    used = len(head.encode("utf-8"))
+    for key, label in _DIAG_LABELS.items():
+        out = diag.get(key) if isinstance(diag, dict) else None
+        # The support context already embeds the lspci and lsusb output.
+        if not out or key in ("lspci", "lsusb"):
+            continue
+        block = f"### {label}\n```\n{out}\n```"
+        size = len(block.encode("utf-8")) + 2
+        if used + size > FULL_CHECK_MAX_BYTES:
+            left_out.append(label)
+            continue
+        blocks.append(block)
+        used += size
+    body = head
+    if blocks:
+        body += "\n\nCurrent system output (already collected):\n\n" + "\n\n".join(blocks)
+    if left_out:
+        body += "\n\nLeft out for length: " + ", ".join(left_out) + "."
+    return Prompt(
+        "full_check", "full", _("Full system check"),
+        _("Everything this app collected, in one prompt, for a complete review"), body,
+        ("full", "complete", "check", "review"),
+    )
+
+
 def build_prompts(hardware_data: dict[str, Any] | None) -> list[Prompt]:
     """Build the ordered prompt catalog with hardware context injected."""
     data = hardware_data or {}

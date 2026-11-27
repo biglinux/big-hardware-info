@@ -110,3 +110,15 @@ def test_context_lists_cpu_speed_and_disks() -> None:
     text = build_ai_support_context_text(data)
     assert "Core i5-13400 10c/16t @ 4600 MHz" in text
     assert "SSD 980 931.51 GiB" in text
+
+
+def test_full_check_prompt_bounded() -> None:
+    from big_hardware_info.utils.ai_prompts import FULL_CHECK_MAX_BYTES, build_full_check_prompt
+
+    data = {"ai_diag": {"rfkill": "0: phy0: Wireless LAN", "sensors": "y" * FULL_CHECK_MAX_BYTES,
+                        "journal_err": "Nov 27 14:16:00 desk-7 kernel: oops"}}
+    body = build_full_check_prompt(data).body
+    assert "0: phy0: Wireless LAN" in body
+    assert "kernel: oops" in body
+    assert "Left out for length: sensors." in body
+    assert len(body.encode("utf-8")) <= FULL_CHECK_MAX_BYTES
