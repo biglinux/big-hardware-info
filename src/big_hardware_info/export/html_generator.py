@@ -1,10 +1,12 @@
 """HTML report generator that mirrors the GTK UI as a self-contained file."""
 
+import functools
 import json
 import os
 import html as html_utils
 import logging
 from datetime import datetime
+from pathlib import Path
 from typing import Dict, Any, List, Optional, Tuple
 
 from big_hardware_info.models.hardware_info import HardwareInfo, CATEGORIES
@@ -69,10 +71,6 @@ class HtmlGenerator:
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="{title}">
     <title>{title}</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@1.82.0/dist/umd/lucide.min.js" integrity="sha384-lTvCvhzrawxqErQhhTLFaLDJWXCN04bDuTu6mUHH87XNTXtLEpZR4llgUPQld/i6" crossorigin="anonymous"></script>
     <style>
         {css}
     </style>
@@ -83,7 +81,7 @@ class HtmlGenerator:
         <aside class="sidebar" aria-label="{_("Main Navigation")}">
             <div class="sidebar-header">
                 <a href="https://www.biglinux.com.br" target="_blank" rel="noopener noreferrer" class="sidebar-title-link" title="{visit_website}">
-                    <div class="app-icon" aria-hidden="true"><i data-lucide="monitor"></i></div>
+                    <div class="app-icon" aria-hidden="true">{_icon("monitor")}</div>
                     <div class="app-title">Big Hardware Info</div>
                 </a>
             </div>
@@ -98,11 +96,11 @@ class HtmlGenerator:
             <header class="content-header">
                 <div class="header-spacer"></div>
                 <div class="header-search">
-                    <span class="search-icon" aria-hidden="true"><i data-lucide="search"></i></span>
+                    <span class="search-icon" aria-hidden="true">{_icon("search")}</span>
                     <input type="text" id="searchInput" placeholder="{search_placeholder}" aria-label="{search_placeholder}" oninput="filterContent()">
                 </div>
                 <div class="header-actions">
-                    <span class="timestamp"><i data-lucide="clock" class="timestamp-icon"></i> {generated_text} {timestamp}</span>
+                    <span class="timestamp">{_icon("clock", "timestamp-icon")} {generated_text} {timestamp}</span>
                 </div>
             </header>
             
@@ -116,8 +114,6 @@ class HtmlGenerator:
     
     <script>
         {js}
-        // Initialize Lucide icons
-        lucide.createIcons();
     </script>
 </body>
 </html>"""
@@ -192,7 +188,7 @@ class HtmlGenerator:
         * { box-sizing: border-box; }
         
         body {
-            font-family: 'Outfit', 'Inter', system-ui, -apple-system, sans-serif;
+            font-family: 'Cantarell', 'Noto Sans', system-ui, sans-serif;
             background: var(--bg-body-gradient);
             background-attachment: fixed;
             color: var(--text-primary);
@@ -1217,12 +1213,12 @@ class HtmlGenerator:
                 "dialog-information-symbolic": "info",
                 "system-help-symbolic": "help-circle",
             }
-            lucide_icon = icon_map.get(cinfo["icon"], "circle")
+            lucide_icon = icon_map[cinfo["icon"]]
             # Translate the category name for the sidebar so exported HTML is localized
             name = _(cinfo.get("name", cid.title()))
             return f"""
             <a class="nav-item" href="#{cid}" onclick="scrollToSection('{cid}'); return false;" data-target="{cid}" role="menuitem" aria-label="{_('Go to')} {name}">
-                <span class="nav-icon" aria-hidden="true"><i data-lucide="{lucide_icon}"></i></span>
+                <span class="nav-icon" aria-hidden="true">{_icon(lucide_icon)}</span>
                 <span class="nav-label">{name}</span>
             </a>
             """
@@ -3936,6 +3932,21 @@ class HtmlGenerator:
         if not url:
             return ""
         return f'<a href="{url}" class="info-btn" target="_blank" title="View on Linux Hardware Database">info</a>'
+
+
+# Lucide 1.82.0 icons (ISC, LICENSE beside them), inlined so a shared report
+# loads nothing from another server and draws its icons offline too.
+_ICON_DIR = Path(__file__).resolve().parent.parent / "resources" / "report-icons"
+
+
+@functools.cache
+def _icon(name: str, css_class: str = "") -> str:
+    """Return the icon as one line of inline SVG, marked as Lucide draws it."""
+    svg = (_ICON_DIR / f"{name}.svg").read_text(encoding="utf-8")
+    svg = " ".join(svg.split("-->", 1)[1].split())
+    if css_class:
+        svg = svg.replace('class="lucide ', f'class="lucide {css_class} ', 1)
+    return svg.replace("<svg ", f'<svg data-lucide="{name}" aria-hidden="true" ', 1)
 
 
 def _escape_markup(value: Any) -> Any:

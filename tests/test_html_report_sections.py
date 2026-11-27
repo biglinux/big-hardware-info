@@ -27,3 +27,12 @@ def test_acpi_interrupt_values_listed() -> None:
         {"name": "gpe6F", "value": "      12  EN     enabled      unmasked"},
     ]}})
     assert "gpe6F:       12  EN     enabled      unmasked" in report
+
+
+def test_report_loads_nothing_remote() -> None:
+    from big_hardware_info.models.hardware_info import CATEGORIES
+
+    report = HtmlGenerator(HardwareInfo()).generate()
+    assert not re.search(r"<(?:script|link|img)\b[^>]*(?:src|href)=\"https?:", report)
+    # One inline icon per sidebar entry, plus the header's three.
+    assert report.count("<svg data-lucide=") == len(CATEGORIES) + 3
