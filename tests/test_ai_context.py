@@ -33,6 +33,13 @@ def _hostname() -> Iterator[None]:
     ("inet6 fe80::539:40f2:324c:26ca/64", "inet6 <ipv6>/64"),
     ("tailscale fd7a:115c:a1e0::6 up", "tailscale <ipv6> up"),
     ("r8152 enx00e04c680123: renamed from eth0", "r8152 enx<mac>: renamed from eth0"),
+    ("bluez_output.9C_6B_00_3B_A0_CA.1", "bluez_output.<mac>.1"),
+    ("/org/bluez/hci0/dev_9C_6B_00_3B_A0_CA/fd0", "/org/bluez/hci0/dev_<mac>/fd0"),
+    ("peer 9C-6B-00-3B-A0-CA", "peer <mac>"),
+    ("resume=/dev/disk/by-id/nvme-Samsung_SSD_980_1TB_S64ANS0T123456X",
+     "resume=/dev/disk/by-id/nvme-<serial>"),
+    ("Timed out waiting for dev-disk-by\\x2did-ata\\x2dWDC_WD10_WD-WCC6Y3RL1234.device",
+     "Timed out waiting for dev-disk-by\\x2did-ata\\x2d<serial>"),
     ("Nov 27 14:16:00 desk-7 systemd[1]: Failed", "Nov 27 14:16:00 <hostname> systemd[1]: Failed"),
     ("client.name = bruno@desk-7", "client.name = <user>@<hostname>"),
 ])
@@ -62,13 +69,30 @@ def test_redact_identifiers_walks_nested_data() -> None:
 
 
 def test_hostname_field_filtered() -> None:
-    assert redact_identifiers({"system": {"hostname": "desk-7"}}) == {"system": {"hostname": "<filter>"}}
+    assert redact_identifiers({"system": {"hostname": "desk-7", "host": "desk-7"}}) == {
+        "system": {"hostname": "<filter>", "host": "<filter>"},
+    }
+
+
+def test_partuuid_redacted_for_ai() -> None:
+    assert ai_context.redact_sensitive("root=PARTUUID=0a1b2c3d-02 rw") == "root=PARTUUID=<uuid> rw"
 
 
 def test_prompts_hold_no_hostname() -> None:
-    journal = "Nov 27 14:16:00 desk-7 pipewire[9]: client bruno@desk-7 failed"
-    data = {"ai_diag": {"journal_err": ai_context.redact_sensitive(journal)}}
-    assert not any("desk-7" in prompt.body for prompt in build_prompts(data))
+    from big_hardware_info.collectors.ai_diagnostics_collector import AiDiagnosticsCollector
+
+    outputs = {
+        ("journalctl", "-b"): "Nov 27 14:16:00 desk-7 pipewire[9]: client bruno@desk-7 failed",
+        ("bluetoothctl", "show"): "Controller 9C:6B:00:3B:A0:CA (public)\n\tName: desk-7\n\tAlias: desk-7",
+    }
+    collector = AiDiagnosticsCollector()
+    with patch("big_hardware_info.collectors.ai_diagnostics_collector.shutil.which", return_value="/usr/bin/x"), \
+         patch.object(collector, "run_command",
+                      side_effect=lambda cmd, **_: (tuple(cmd[:2]) in outputs, outputs.get(tuple(cmd[:2]), ""), "")):
+        data = {"ai_diag": collector.collect()}
+    prompts = build_prompts(data)
+    assert any("pipewire" in prompt.body for prompt in prompts)
+    assert not any("desk-7" in prompt.body for prompt in prompts)
 
 
 def test_cut_keeps_no_partial_mac() -> None:

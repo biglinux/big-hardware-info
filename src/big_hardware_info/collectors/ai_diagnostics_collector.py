@@ -9,6 +9,7 @@ from __future__ import annotations
 import glob
 import logging
 import os
+import re
 import shutil
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from typing import Callable
@@ -23,6 +24,8 @@ logger = logging.getLogger(__name__)
 PER_OUTPUT_MAX_BYTES = 2048
 PER_OUTPUT_MAX_BYTES_LARGE = 6144  # lspci/lsusb/cups config can be big
 COMMAND_TIMEOUT_S = 8
+
+_ADAPTER_NAME_RE = re.compile(r"^(\s*(?:Name|Alias):\s*).+$", re.MULTILINE)
 
 _LARGE_OUTPUT_KEYS = frozenset({
     "lspci", "lsusb", "cups_config", "nm_config", "bt_config",
@@ -42,7 +45,7 @@ class AiDiagnosticsCollector(BaseCollector):
             "nmcli_status": lambda: self._run(["nmcli", "general", "status"]),
             "ip_link": lambda: self._run(["ip", "-br", "link"]),
             "iw_reg": lambda: self._run(["iw", "reg", "get"]),
-            "bluetoothctl_show": lambda: self._run(["bluetoothctl", "show"]),
+            "bluetoothctl_show": lambda: self._bluetooth_controller(),
             "bluetoothctl_devices": lambda: self._run(
                 ["bluetoothctl", "devices"],
             ),
@@ -152,6 +155,12 @@ class AiDiagnosticsCollector(BaseCollector):
         if content is None:
             return False, ""
         return True, content.strip()
+
+    def _bluetooth_controller(self) -> tuple[bool, str]:
+        """``bluetoothctl show`` without the adapter's Name and Alias, which
+        BlueZ takes from the hostname."""
+        ok, out = self._run(["bluetoothctl", "show"])
+        return ok, _ADAPTER_NAME_RE.sub(r"\1<hostname>", out)
 
     def _session_info(self) -> tuple[bool, str]:
         sid = os.environ.get("XDG_SESSION_ID", "")

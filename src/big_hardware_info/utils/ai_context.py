@@ -32,9 +32,13 @@ _PKG_MANAGERS: tuple[tuple[str, str], ...] = (
     ("nix-env", "nix"),
 )
 
-# The EFI form is efibootmgr's PXE device path, MAC(9c6b003ba0ca,0).
+# One separator throughout: 9c:6b:..., BlueZ object paths and PipeWire names
+# write 9C_6B_..., some tools 9C-6B-.... The EFI form is efibootmgr's PXE
+# device path, MAC(9c6b003ba0ca,0).
 _MAC_RE = re.compile(
-    r"\b[0-9a-f]{2}(?::[0-9a-f]{2}){5}\b|(?<=MAC\()[0-9a-f]{12}\b", re.IGNORECASE,
+    r"(?<![0-9a-f])[0-9a-f]{2}([:_-])[0-9a-f]{2}(?:\1[0-9a-f]{2}){4}(?![0-9a-f])"
+    r"|(?<=MAC\()[0-9a-f]{12}\b",
+    re.IGNORECASE,
 )
 _IPV4_RE = re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b")
 # Eight groups, or "::" between groups: PCI addresses (0000:00:1f.3) and
@@ -56,14 +60,24 @@ _UUID_RE = re.compile(
     re.IGNORECASE,
 )
 # USB network adapters are named after their MAC: enx00e04c680123.
-_MAC_IFNAME_RE = re.compile(r"\b(en|wl)x[0-9a-f]{12}\b", re.IGNORECASE)
+_MAC_IFNAME_RE = re.compile(r"\b(en|wl|ww)x[0-9a-f]{12}\b", re.IGNORECASE)
+# /dev/disk/by-id names carry the drive serial after the bus and model, also
+# in systemd's escaped unit form dev-disk-by\x2did-ata\x2dWDC_....
+_DISK_ID_RE = re.compile(
+    r"((?:by-id/|by\\x2did-)(?:ata|nvme|usb|scsi|mmc|memstick|ieee1394|virtio|wwn)(?:-|\\x2d))"
+    r"[^\s/,]+",
+)
+# An MBR partition id, PARTUUID=0a1b2c3d-02, is no RFC 4122 UUID.
+_PARTUUID_RE = re.compile(r"(PARTUUID=)[0-9a-f]{8}-[0-9a-f]{2}\b", re.IGNORECASE)
 # The host column of journal lines: "Nov 27 14:16:00 <host> unit[pid]: ...".
 _JOURNAL_HOST_RE = re.compile(
     r"^([A-Z][a-z]{2}\s+\d{1,2}\s+\d{2}:\d{2}:\d{2}\s+)\S+", re.MULTILINE,
 )
 # Parsed fields hold bare values ("S4EWNX0R123456") no label pattern can
 # recognize; inxi -z writes the same marker for what it filters.
-_IDENTIFIER_KEYS = frozenset({"serial", "mobo_serial", "uuid", "mac", "ip", "ipv6", "hostname"})
+_IDENTIFIER_KEYS = frozenset({
+    "serial", "mobo_serial", "uuid", "mac", "ip", "ipv6", "hostname", "host",
+})
 _FILTERED = "<filter>"
 _HOMEDIR_RE = re.compile(r"/home/[^/\s]+")
 _HEX_ADDR_RE = re.compile(r"\b0x[0-9a-f]{4,}\b", re.IGNORECASE)
@@ -411,6 +425,7 @@ def redact_identifiers(value: Any) -> Any:
     if isinstance(value, str):
         text = _MAC_RE.sub("<mac>", value)
         text = _MAC_IFNAME_RE.sub(r"\1x<mac>", text)
+        text = _DISK_ID_RE.sub(r"\1<serial>", text)
         text = _JOURNAL_HOST_RE.sub(r"\1<hostname>", text)
         login = _login_re()
         if login is not None:
@@ -432,6 +447,7 @@ def redact_identifiers(value: Any) -> Any:
 def redact_sensitive(text: str) -> str:
     text = redact_identifiers(text)
     text = _UUID_RE.sub("<uuid>", text)
+    text = _PARTUUID_RE.sub(r"\1<uuid>", text)
     text = _HOMEDIR_RE.sub("/home/<user>", text)
     return text
 
