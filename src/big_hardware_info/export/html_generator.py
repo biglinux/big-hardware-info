@@ -71,7 +71,7 @@ class HtmlGenerator:
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script src="https://unpkg.com/lucide@1.82.0/dist/umd/lucide.min.js" integrity="sha384-lTvCvhzrawxqErQhhTLFaLDJWXCN04bDuTu6mUHH87XNTXtLEpZR4llgUPQld/i6" crossorigin="anonymous"></script>
     <style>
         {css}
     </style>
