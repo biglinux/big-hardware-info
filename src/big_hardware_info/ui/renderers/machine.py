@@ -45,6 +45,9 @@ class MachineRenderer(SectionRenderer):
             (_("BIOS Vendor"), machine_data.get("firmware_vendor", "")),
             (_("BIOS Version"), machine_data.get("firmware_version", "")),
             (_("BIOS Date"), machine_data.get("firmware_date", "")),
+            (_("Serial"), machine_data.get("serial", "")),
+            (_("Board Serial"), machine_data.get("mobo_serial", "")),
+            (_("UUID"), machine_data.get("uuid", "")),
         ]
         
         # Filter empty values
@@ -93,6 +96,12 @@ class MachineRenderer(SectionRenderer):
         label_widget.set_halign(Gtk.Align.START)
         box.append(label_widget)
         
+        if self.is_filtered_value(value):
+            superuser = self.create_superuser_widget(label)
+            superuser.set_halign(Gtk.Align.START)
+            box.append(superuser)
+            return box
+
         value_widget = Gtk.Label(label=value)
         value_widget.set_halign(Gtk.Align.START)
         value_widget.set_selectable(True)

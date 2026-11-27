@@ -169,3 +169,15 @@ def test_vulkan_device_driver_version() -> None:
     devices = InxiParser()._parse_gpu_section([item])["vulkan"]["devices"]
     assert devices == [{"device": "0", "type": "discrete-gpu", "name": "NVIDIA GeForce GTX 1660 Ti",
                         "driver": "nvidia", "driver_version": "620.70.06", "device_id": "10de:2182"}]
+
+
+def test_machine_serials_by_owner() -> None:
+    # Rows as inxi -Mxxx prints them; the chassis row repeats "serial".
+    machine = InxiParser()._parse_machine_section([
+        {"001#1#1#System": "LENOVO", "002#1#2#product": "20XW", "004#0#3#serial": "PF2ABCDE",
+         "005#1#1#Chassis": "LENOVO", "006#0#2#type": "10", "008#0#3#serial": "CHASSIS1"},
+        {"009#1#1#Mobo": "LENOVO", "010#1#2#model": "20XW", "011#0#3#serial": "L1HF1",
+         "012#0#3#uuid": "<superuser required>", "013#1#1#Firmware": "UEFI"},
+    ])
+    assert (machine["serial"], machine["mobo_serial"], machine["uuid"]) == (
+        "PF2ABCDE", "L1HF1", "<superuser required>")

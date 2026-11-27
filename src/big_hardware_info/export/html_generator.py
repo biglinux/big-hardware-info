@@ -2415,6 +2415,9 @@ class HtmlGenerator:
                     {self._create_spec_item("Firmware Vendor", data.get("firmware_vendor", "N/A"))}
                     {self._create_spec_item("Firmware Version", data.get("firmware_version", "N/A"))}
                     {self._create_spec_item("Date", data.get("firmware_date", "N/A"))}
+                    {self._create_spec_item("Serial", data.get("serial", ""))}
+                    {self._create_spec_item("Board Serial", data.get("mobo_serial", ""))}
+                    {self._create_spec_item("UUID", data.get("uuid", ""))}
                 </div>
             </div>
         </div>

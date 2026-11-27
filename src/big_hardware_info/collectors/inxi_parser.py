@@ -966,11 +966,15 @@ class InxiParser:
             "firmware_vendor": "",
             "firmware_version": "",
             "firmware_date": "",
+            "serial": "",
+            "mobo_serial": "",
+            "uuid": "",
         }
         
         for item in items:
             sorted_keys = sorted(item.keys())
             found_mobo = False
+            found_chassis = False
             found_firmware = False
             mobo_v_set = False
             
@@ -1004,6 +1008,14 @@ class InxiParser:
                     result["firmware_version"] = value
                 elif clean_key == "date":
                     result["firmware_date"] = value
+                elif clean_key == "Chassis":
+                    found_chassis = True
+                elif clean_key == "serial" and found_mobo:
+                    result["mobo_serial"] = value
+                elif clean_key == "serial" and not found_chassis:
+                    result["serial"] = value
+                elif clean_key == "uuid":
+                    result["uuid"] = value
         
         return result
     

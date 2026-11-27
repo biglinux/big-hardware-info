@@ -63,7 +63,7 @@ _JOURNAL_HOST_RE = re.compile(
 )
 # Parsed fields hold bare values ("S4EWNX0R123456") no label pattern can
 # recognize; inxi -z writes the same marker for what it filters.
-_IDENTIFIER_KEYS = frozenset({"serial", "mac", "ip", "ipv6", "hostname"})
+_IDENTIFIER_KEYS = frozenset({"serial", "mobo_serial", "uuid", "mac", "ip", "ipv6", "hostname"})
 _FILTERED = "<filter>"
 _HOMEDIR_RE = re.compile(r"/home/[^/\s]+")
 _HEX_ADDR_RE = re.compile(r"\b0x[0-9a-f]{4,}\b", re.IGNORECASE)

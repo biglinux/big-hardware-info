@@ -17,7 +17,7 @@ from big_hardware_info.models.hardware_info import CATEGORIES
 from big_hardware_info.ui import builders as ui
 from big_hardware_info.ui import dialogs
 from big_hardware_info.ui import sections as section_registry
-from big_hardware_info.ui.admin_data import AdminDataController
+from big_hardware_info.ui.admin_data import AdminDataController, merge_root_data
 from big_hardware_info.ui.search import SearchHandler
 from big_hardware_info.ui.terminal_block import create_terminal_block
 from big_hardware_info.ui.window_state import (
@@ -61,6 +61,8 @@ class MainWindow(Adw.ApplicationWindow):
         self.search_handler = SearchHandler(self)
         self._saved_scroll_position: Optional[float] = None
         self._collecting = False
+        # The last root collection, merged again into every refreshed collection.
+        self._root_data: Dict[str, Any] = {}
         self._admin_controller = AdminDataController(
             self, on_complete=self._merge_admin_data,
         )
@@ -267,7 +269,7 @@ class MainWindow(Adw.ApplicationWindow):
 
     def _on_data_collected(self, data: Dict[str, object]) -> bool:
         self._collecting = False
-        self.hardware_data = data
+        self.hardware_data = merge_root_data(data, self._root_data)
         logger.info("Hardware data collection complete")
         self._update_content()
         return False
@@ -406,10 +408,11 @@ class MainWindow(Adw.ApplicationWindow):
         dialogs.show_privacy_export_dialog(self, is_upload=True)
 
     def _merge_admin_data(self, admin_data: Dict[str, object]) -> None:
-        """Merge data from AdminDataController and rebuild content."""
-        if not admin_data:
+        """Fill the fields only root can read; a running collection merges them when it ends."""
+        self._root_data = admin_data
+        if self._collecting:
             return
-        self.hardware_data.update(admin_data)
+        self.hardware_data = merge_root_data(self.hardware_data, admin_data)
         self._update_content()
 
     # ------------------------------------------------------------------

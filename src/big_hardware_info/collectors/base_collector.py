@@ -54,18 +54,27 @@ class BaseCollector(ABC):
     def run_command(
         self,
         command: list,
-        timeout: int = 30,
+        timeout: Optional[int] = 30,
     ) -> Tuple[bool, str, str]:
         """
         Run a command and return its output.
         
         Args:
             command: Command to run as list of arguments.
-            timeout: Timeout in seconds.
+            timeout: Timeout in seconds; None waits for the command to end.
             
         Returns:
             Tuple of (success, stdout, stderr)
         """
+        returncode, stdout, stderr = self.run_command_status(command, timeout)
+        return returncode == 0, stdout, stderr
+
+    def run_command_status(
+        self,
+        command: list,
+        timeout: Optional[int] = 30,
+    ) -> Tuple[Optional[int], str, str]:
+        """Run a command; return its exit status (None when it could not run or end), stdout and stderr."""
         try:
             # Use regular temporary files instead of stdout/stderr pipes.
             # Some tools spawned by inxi can leave inherited pipe FDs open after
@@ -98,21 +107,17 @@ class BaseCollector(ABC):
                     os.close(stdin_master_fd)
                     os.close(stdin_slave_fd)
 
-            return (
-                result.returncode == 0,
-                stdout,
-                stderr,
-            )
-            
+            return result.returncode, stdout, stderr
+
         except subprocess.TimeoutExpired:
             logger.error(f"Command timed out: {command}")
-            return False, "", "Command timed out"
+            return None, "", "Command timed out"
         except FileNotFoundError as e:
             logger.error(f"Command not found: {e}")
-            return False, "", str(e)
+            return None, "", str(e)
         except Exception as e:
             logger.error(f"Error running command {command}: {e}")
-            return False, "", str(e)
+            return None, "", str(e)
     
     def command_exists(self, command: str) -> bool:
         """

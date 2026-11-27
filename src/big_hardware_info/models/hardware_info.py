@@ -45,7 +45,6 @@ class HardwareInfo:
     # Storage
     disk: Dict[str, Any] = field(default_factory=dict)
     partitions: Dict[str, Any] = field(default_factory=dict)
-    unmounted: Dict[str, Any] = field(default_factory=dict)
     logical: Dict[str, Any] = field(default_factory=dict)
     raid: Dict[str, Any] = field(default_factory=dict)
     
@@ -67,12 +66,6 @@ class HardwareInfo:
     acpi: Dict[str, Any] = field(default_factory=dict)
     rfkill: Dict[str, Any] = field(default_factory=dict)
     
-    # Root/Admin Data (Collected via pkexec)
-    smart_data: Dict[str, Any] = field(default_factory=dict)
-    advanced_sensors: Dict[str, Any] = field(default_factory=dict)
-    advanced_gpu: Dict[str, Any] = field(default_factory=dict)
-    root_collected: bool = False
-    
     # Other
     printer: Dict[str, Any] = field(default_factory=dict)
     disk_usage: Dict[str, Any] = field(default_factory=dict)
@@ -84,9 +77,6 @@ class HardwareInfo:
 
     # AI diagnostic command outputs (collected by AiDiagnosticsCollector)
     ai_diag: Dict[str, Any] = field(default_factory=dict)
-    
-    # Raw inxi output (for display)
-    raw_inxi: Dict[str, str] = field(default_factory=dict)
     
     def to_dict(self) -> dict:
         """Convert to dictionary."""
