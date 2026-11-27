@@ -1,50 +1,52 @@
-"""
-Terminal output syntax highlighting for Hardware Reporter.
-
-Applies syntax coloring to terminal/log output text using GTK TextBuffer tags.
-Colors are consistent with Adwaita theme and used in both GTK views and HTML export.
-"""
+"""Adwaita-themed syntax highlighting for terminal/log output in TextBuffers."""
 
 import re
-from typing import Optional
 
 import gi
+gi.require_version("Adw", "1")
 gi.require_version("Gtk", "4.0")
-from gi.repository import Gtk
+from gi.repository import Adw, Gtk
 
 
-# Adwaita theme colors for consistency
-COLORS = {
-    "path": "#3584e4",      # Blue - filesystem paths
-    "number": "#26a269",    # Green - IDs, addresses, numbers
-    "keyword": "#ff7800",   # Orange - keywords, vendors
-    "comment": "#8d93a8",   # Gray - comments, URLs
-    "success": "#33d17a",   # Bright green - enabled, UP, OK
-    "warning": "#e5a50a",   # Yellow - warnings
-    "error": "#e01b24",     # Red - errors, DOWN
-    "osname": "#62a0ea",    # Light blue - OS names
+# GNOME palette shades: the light set keeps 4.5:1 contrast on the light
+# terminal background (#f1f1f2), the dark set on the dark one.
+DARK_COLORS = {
+    "path": "#3584e4",
+    "number": "#26a269",
+    "keyword": "#ff7800",
+    "comment": "#8d93a8",
+    "success": "#33d17a",
+    "warning": "#e5a50a",
+    "error": "#e01b24",
+    "osname": "#62a0ea",
 }
+LIGHT_COLORS = {
+    "path": "#1a5fb4",
+    "number": "#1c6b44",
+    "keyword": "#b03c00",
+    "comment": "#5e5c64",
+    "success": "#1e7b4b",
+    "warning": "#8a5a00",
+    "error": "#c01c28",
+    "osname": "#1a5fb4",
+}
+_WEIGHTS = {"keyword": 600, "error": 600, "osname": 700}
 
 
 def setup_tags(buffer: Gtk.TextBuffer) -> None:
-    """Create text tags for syntax highlighting."""
+    """Create the highlight tags once per buffer, in the current theme's colors.
+
+    A theme switch recolors new blocks only; the text of the open page keeps
+    the colors it was rendered with until the next refresh.
+    """
     tag_table = buffer.get_tag_table()
-    
-    tags = [
-        ("path", {"foreground": COLORS["path"]}),
-        ("number", {"foreground": COLORS["number"]}),
-        ("keyword", {"foreground": COLORS["keyword"], "weight": 600}),
-        ("comment", {"foreground": COLORS["comment"]}),
-        ("success", {"foreground": COLORS["success"]}),
-        ("warning", {"foreground": COLORS["warning"]}),
-        ("error", {"foreground": COLORS["error"], "weight": 600}),
-        ("osname", {"foreground": COLORS["osname"], "weight": 700}),
-    ]
-    
-    for name, props in tags:
-        tag = Gtk.TextTag(name=name)
-        for prop, value in props.items():
-            tag.set_property(prop, value)
+    if tag_table.lookup("path") is not None:
+        return
+    dark = Adw.StyleManager.get_default().get_dark()
+    for name, color in (DARK_COLORS if dark else LIGHT_COLORS).items():
+        tag = Gtk.TextTag(name=name, foreground=color)
+        if name in _WEIGHTS:
+            tag.set_property("weight", _WEIGHTS[name])
         tag_table.add(tag)
 
 
@@ -140,8 +142,14 @@ def _apply_pattern(buffer: Gtk.TextBuffer, text: str, pattern: str, tag: str,
         buffer.apply_tag_by_name(tag, start, end)
 
 
-def _apply_group(buffer: Gtk.TextBuffer, match, group: int, tag: str, offset: int = 0) -> None:
-    """Helper to apply tag to a regex match group."""
+def _apply_group(
+    buffer: Gtk.TextBuffer,
+    match: re.Match[str],
+    group: int,
+    tag: str,
+    offset: int = 0,
+) -> None:
+    """Apply ``tag`` to ``match.group(group)`` accounting for buffer offset."""
     if match.group(group):
         start = buffer.get_iter_at_offset(offset + match.start(group))
         end = buffer.get_iter_at_offset(offset + match.end(group))

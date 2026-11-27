@@ -13,16 +13,6 @@ from big_hardware_info.ui.views.network import NetworkSectionView
 from big_hardware_info.ui.views.audio import AudioSectionView
 from big_hardware_info.ui.views.disk import DiskSectionView
 
-# View class registry - maps category IDs to their view classes
-VIEW_REGISTRY = {
-    "cpu": CpuSectionView,
-    "memory": MemorySectionView,
-    "gpu": GpuSectionView,
-    "network": NetworkSectionView,
-    "audio": AudioSectionView,
-    "disk": DiskSectionView,
-}
-
 __all__ = [
     "HardwareSectionView",
     "CpuSectionView", 
@@ -31,5 +21,4 @@ __all__ = [
     "NetworkSectionView",
     "AudioSectionView",
     "DiskSectionView",
-    "VIEW_REGISTRY",
 ]

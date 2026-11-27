@@ -4,11 +4,11 @@ Disk/Storage Section View for Hardware Reporter.
 Renders detailed disk and partition information following GNOME HIG guidelines.
 """
 
-from typing import Dict, Any, Optional, Callable
+from typing import Dict, Any
 
 import gi
 gi.require_version("Gtk", "4.0")
-from gi.repository import Gtk, Gdk
+from gi.repository import Gtk
 
 from big_hardware_info.ui.views.base import HardwareSectionView
 from big_hardware_info.utils.i18n import _
@@ -23,9 +23,7 @@ class DiskSectionView(HardwareSectionView):
     - Individual drive cards with two-column layout
     - Mounted partitions with usage indicators
     """
-    
-    CATEGORY_ID = "disk"
-    
+
     def render(self, data: Dict[str, Any]) -> None:
         """
         Render disk information.
@@ -227,7 +225,7 @@ class DiskSectionView(HardwareSectionView):
             if mount_point and mount_point not in device_partitions[dev]["mount_points"]:
                 device_partitions[dev]["mount_points"].append(mount_point)
         
-        for dev, part_info in device_partitions.items():
+        for part_info in device_partitions.values():
             card = self._create_partition_card(part_info)
             self.append(card)
     
@@ -332,5 +330,4 @@ class DiskSectionView(HardwareSectionView):
                 lines.append(f"{key}: {value}")
         
         text = "\n".join(lines)
-        clipboard = Gdk.Display.get_default().get_clipboard()
-        clipboard.set(text)
+        self._copy_text_callback(text, "")

@@ -20,8 +20,6 @@ class UsbCollector(BaseCollector):
     Uses lsusb to enumerate and describe USB devices.
     """
     
-    # Linux Hardware database URL pattern
-    LINUX_HARDWARE_URL = "https://linux-hardware.org/?id=usb:{vendor_id}-{device_id}"
     
     def collect(self) -> dict:
         """
@@ -130,11 +128,6 @@ class UsbCollector(BaseCollector):
             # Clean up duplicate vendor/product names
             name = self._clean_duplicate_name(raw_name)
             
-            # Build linux-hardware.org URL
-            hw_url = self.LINUX_HARDWARE_URL.format(
-                vendor_id=vendor_id.lower(),
-                device_id=device_id.lower(),
-            )
             
             return {
                 "bus": bus,
@@ -143,7 +136,6 @@ class UsbCollector(BaseCollector):
                 "device_id": device_id,
                 "full_id": f"{vendor_id}:{device_id}",
                 "name": name,
-                "linux_hardware_url": hw_url,
                 "raw": line,
             }
             
@@ -160,23 +152,3 @@ class UsbCollector(BaseCollector):
         """
         success, stdout, stderr = self.run_command(["lsusb", "-v"], timeout=60)
         return stdout if success else ""
-    
-    def get_device_ids(self) -> List[str]:
-        """
-        Get just the list of vendor:device IDs.
-        
-        Returns:
-            List of ID strings in format "XXXX:XXXX".
-        """
-        success, stdout, stderr = self.run_command(["lsusb"])
-        
-        if not success:
-            return []
-        
-        ids = []
-        for line in stdout.split("\n"):
-            match = re.search(r"ID\s+([0-9a-fA-F]{4}:[0-9a-fA-F]{4})", line)
-            if match:
-                ids.append(match.group(1))
-        
-        return ids

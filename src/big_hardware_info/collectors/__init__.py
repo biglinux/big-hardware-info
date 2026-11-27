@@ -4,10 +4,12 @@ Hardware data collectors package.
 This module provides unified access to all hardware information collectors.
 Architecture:
 - InxiCollector: Executes inxi command ONCE and returns raw JSON
-- InxiParser: Parses JSON data into structured dictionaries (NO command execution)
+- InxiParser: Parses JSON data into structured dictionaries, adding what
+  inxi lacks (addresses, uptime, shell, sensors) from its own commands
 - HardwareCollector: Orchestrates collection using both classes
 """
 
+import threading
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from .base_collector import BaseCollector
@@ -18,6 +20,8 @@ from .usb_collector import UsbCollector
 from .system_collector import SystemCollector
 from .logs_collector import LogsCollector
 from .webcam_collector import WebcamCollector
+from .ai_diagnostics_collector import AiDiagnosticsCollector
+from big_hardware_info.utils.ai_context import redact_identifiers
 
 
 class HardwareCollector:
@@ -37,8 +41,9 @@ class HardwareCollector:
         self.system = SystemCollector()
         self.logs = LogsCollector()
         self.webcam = WebcamCollector()
+        self.ai_diag = AiDiagnosticsCollector()
     
-    def collect_all(self, progress_callback=None) -> dict:
+    def collect_all(self, progress_callback=None, filter_sensitive: bool = False) -> dict:
         """
         Collect all hardware information efficiently.
         
@@ -46,6 +51,8 @@ class HardwareCollector:
         
         Args:
             progress_callback: Optional callback(category, progress) for progress updates.
+            filter_sensitive: Leave out serial numbers, MAC and IP addresses:
+                inxi runs with ``-z`` and the other collectors' text is redacted.
             
         Returns:
             Dictionary containing all collected hardware information.
@@ -54,23 +61,43 @@ class HardwareCollector:
         
         if progress_callback:
             progress_callback("inxi", 0.1)
-        
+
+        # Heartbeat: nudge progress 0.10 → 0.55 every 0.7s while inxi runs, so
+        # the UI does not look frozen on desktop launches where inxi can take
+        # 30+ seconds (lots of subprocesses without a controlling tty).
+        stop_heartbeat = threading.Event()
+
+        def _heartbeat() -> None:
+            steps = 30
+            i = 0
+            while not stop_heartbeat.wait(0.7) and i < steps:
+                i += 1
+                if progress_callback:
+                    progress_callback("inxi", 0.1 + 0.45 * i / steps)
+
+        beat = threading.Thread(target=_heartbeat, daemon=True)
+        beat.start()
+
         # Step 1: Execute inxi command ONCE via InxiCollector
-        inxi_result = self.inxi.collect(filter_sensitive=False)
-        
+        try:
+            inxi_result = self.inxi.collect(filter_sensitive=filter_sensitive)
+        finally:
+            stop_heartbeat.set()
+            beat.join(timeout=1.0)
+
         if progress_callback:
-            progress_callback("inxi", 0.3)
+            progress_callback("inxi", 0.55)
         
         # Step 2: Parse the JSON data via InxiParser
         if "data" in inxi_result and inxi_result["data"]:
-            parsed_data = self.inxi_parser.parse_full(inxi_result["data"])
+            parsed_data = self.inxi_parser.parse_full(inxi_result["data"], filter_sensitive)
             data.update(parsed_data)
         elif "error" in inxi_result:
             data["inxi_error"] = inxi_result["error"]
         
         if progress_callback:
             progress_callback("inxi", 0.6)
-        
+
         # Collect additional system data in parallel
         tasks = {
             "pci": self.pci.collect,
@@ -78,6 +105,7 @@ class HardwareCollector:
             "system_extra": self.system.collect,
             "logs": self.logs.collect,
             "webcam": self.webcam.collect,
+            "ai_diag": self.ai_diag.collect,
         }
         
         completed = 0
@@ -106,25 +134,10 @@ class HardwareCollector:
         
         if progress_callback:
             progress_callback("complete", 1.0)
-        
+
+        if filter_sensitive:
+            return redact_identifiers(data)
         return data
-    
-    def collect_for_export(self, filter_sensitive: bool = True) -> dict:
-        """
-        Collect data for export/upload with optional privacy filtering.
-        
-        Args:
-            filter_sensitive: If True, filter serial numbers, MACs etc.
-            
-        Returns:
-            Dictionary containing collected hardware information.
-        """
-        inxi_result = self.inxi.collect(filter_sensitive=filter_sensitive)
-        
-        if "data" in inxi_result and inxi_result["data"]:
-            return self.inxi_parser.parse_full(inxi_result["data"])
-        
-        return {"error": inxi_result.get("error", "Unknown error")}
 
 
 __all__ = [
@@ -136,5 +149,6 @@ __all__ = [
     "SystemCollector",
     "LogsCollector",
     "WebcamCollector",
+    "AiDiagnosticsCollector",
     "HardwareCollector",
 ]

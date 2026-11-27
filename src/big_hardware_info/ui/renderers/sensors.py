@@ -2,6 +2,7 @@
 Sensors section renderer.
 """
 
+import re
 from typing import Dict, List
 
 import gi
@@ -11,6 +12,26 @@ from gi.repository import Gtk
 from big_hardware_info.ui import builders as ui
 from big_hardware_info.ui.renderers.base import SectionRenderer
 from big_hardware_info.utils.i18n import _
+
+
+_TEMPERATURE_RE = re.compile(r"([+-]?\d+(?:\.\d+)?)°C")
+_LIMIT_RE = re.compile(r"\b(high|crit)\s*=\s*([+-]?\d+(?:\.\d+)?)°C")
+
+
+def _temperature_level(reading: str) -> str:
+    """Style class for a sensors(1) reading: against the chip's own high and
+    crit limits when it states them ("+45.2°C  (high = +55.0°C, crit = +85.0°C)"),
+    60 and 80 °C otherwise; empty for a reading that is no temperature."""
+    temperature = _TEMPERATURE_RE.match(reading)
+    if temperature is None:
+        return ""
+    value = float(temperature.group(1))
+    limits = {name: float(limit) for name, limit in _LIMIT_RE.findall(reading)}
+    if value >= limits.get("crit", 80.0):
+        return "error"
+    if value >= limits.get("high", 60.0):
+        return "warning"
+    return "success"
 
 
 class SensorsRenderer(SectionRenderer):
@@ -42,9 +63,6 @@ class SensorsRenderer(SectionRenderer):
             self._add_section_title(_("Detailed Sensor Data (sensors)"))
             self._render_sensors_cmd(sensors_cmd)
         
-        # Raw output
-        if sensors_data.get("raw"):
-            self.add_raw_expander(_("Full Output"), sensors_data["raw"])
     
     def _add_section_title(self, title: str) -> None:
         """Add a section title."""
@@ -146,11 +164,13 @@ class SensorsRenderer(SectionRenderer):
         current_adapter = ""
         current_box = None
         
-        for line in sensors_cmd.split("\n"):
-            line = line.rstrip()
-            
-            # New adapter (e.g., "coretemp-isa-0000")
-            if line and not line.startswith(" ") and ":" not in line:
+        lines = [line.rstrip() for line in sensors_cmd.split("\n")]
+        for index, line in enumerate(lines):
+            next_line = lines[index + 1] if index + 1 < len(lines) else ""
+
+            # A chip header ("coretemp-isa-0000", "r8169_0_400:00-mdio-0") is
+            # the unindented line its "Adapter:" line follows.
+            if line and not line[0].isspace() and next_line.startswith("Adapter:"):
                 if current_box:
                     card.append(current_box)
                 
@@ -194,19 +214,9 @@ class SensorsRenderer(SectionRenderer):
                     value_lbl.set_halign(Gtk.Align.START)
                     value_lbl.set_selectable(True)
                     
-                    # Color code temperatures
-                    if "°C" in sensor_value:
-                        try:
-                            temp_match = sensor_value.split()[0].replace("+", "").replace("°C", "")
-                            temp_val = float(temp_match)
-                            if temp_val > 80:
-                                value_lbl.add_css_class("error")
-                            elif temp_val > 60:
-                                value_lbl.add_css_class("warning")
-                            else:
-                                value_lbl.add_css_class("success")
-                        except (ValueError, IndexError):
-                            pass
+                    level = _temperature_level(sensor_value)
+                    if level:
+                        value_lbl.add_css_class(level)
                     
                     row.append(value_lbl)
                     current_box.append(row)

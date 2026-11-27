@@ -2,7 +2,7 @@
 Summary section renderer.
 """
 
-from typing import Dict, Any
+from typing import Dict
 
 import gi
 gi.require_version("Gtk", "4.0")
@@ -64,10 +64,7 @@ class SummaryRenderer(SectionRenderer):
         
         # Right card - System Info
         overview_row.append(self._render_system_info_card(gpu_data, system_data))
-        
-        # Make row searchable
-        searchable = self._build_searchable_text(memory_data, disk_usage, gpu_data, system_data)
-        self.make_searchable(overview_row, searchable)
+
         
         self.container.append(overview_row)
     
@@ -90,7 +87,7 @@ class SummaryRenderer(SectionRenderer):
         ram_used = memory_data.get("used", "")
         ram_percent = memory_data.get("used_percent", 0)
         
-        ram_display = str(ram_total).replace("GiB", "GB") if "GiB" in str(ram_total) else str(ram_total)
+        ram_display = str(ram_total)
         ram_used_clean = str(ram_used).split("(")[0].strip() if "(" in str(ram_used) else ram_used
         
         ram_row = ui.row(spacing=8)
@@ -235,16 +232,3 @@ class SummaryRenderer(SectionRenderer):
             lines.append(_("Install Date:") + " " + str(date))
         lines.append(_("Kernel:") + " " + str(kernel or "Unknown"))
         return "\n".join(lines)
-    
-    def _build_searchable_text(self, memory: Dict, disk: Dict, gpu: Dict, system: Dict) -> str:
-        """Build searchable text for the section."""
-        parts = []
-        parts.append(f"Memory RAM {memory.get('total', '')}")
-        parts.append(f"Partition {disk.get('device', '')}")
-        if system.get("distro"):
-            parts.append(f"Distro {system['distro']}")
-        gpus = gpu.get("devices", [])
-        if gpus:
-            parts.append(f"Video GPU {gpus[0].get('model', gpus[0].get('name', ''))}")
-        parts.append(f"Kernel {system.get('kernel', '')}")
-        return " ".join(parts)

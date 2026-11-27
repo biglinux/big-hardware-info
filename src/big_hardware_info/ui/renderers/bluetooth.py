@@ -6,11 +6,11 @@ from typing import Dict
 
 import gi
 gi.require_version("Gtk", "4.0")
-from gi.repository import Gtk
 
 from big_hardware_info.ui import builders as ui
 from big_hardware_info.ui.renderers.base import SectionRenderer
 from big_hardware_info.utils.i18n import _
+from big_hardware_info.linux_hardware import linux_hardware_url
 
 
 class BluetoothRenderer(SectionRenderer):
@@ -30,17 +30,14 @@ class BluetoothRenderer(SectionRenderer):
     
     def _render_device_card(self, device: Dict) -> None:
         """Render a Bluetooth device card."""
-        name = device.get("name", "Unknown Bluetooth Device")
+        name = device.get("name", _("Unknown Bluetooth Device"))
         vendor = device.get("vendor", "")
         bus_id = device.get("bus_id", "")
         chip_id = device.get("chip_id", "")
         driver = device.get("driver", "")
         
         # Build hardware info URL
-        info_url = ""
-        if chip_id and ":" in chip_id:
-            url_id = chip_id.replace(":", "-")
-            info_url = f"https://linux-hardware.org/?id=usb:{url_id}"
+        info_url = linux_hardware_url("usb", chip_id)
         
         left_items = [
             (_("Vendor"), vendor),

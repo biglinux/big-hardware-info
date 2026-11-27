@@ -8,7 +8,7 @@ from typing import Dict, Any
 
 import gi
 gi.require_version("Gtk", "4.0")
-from gi.repository import Gtk, Gdk
+from gi.repository import Gtk
 
 from big_hardware_info.ui.views.base import HardwareSectionView
 from big_hardware_info.utils.i18n import _
@@ -27,9 +27,7 @@ class CpuSectionView(HardwareSectionView):
     - Vulnerabilities (collapsible)
     - Raw output (collapsible)
     """
-    
-    CATEGORY_ID = "cpu"
-    
+
     def render(self, data: Dict[str, Any]) -> None:
         """
         Render CPU information.
@@ -47,7 +45,6 @@ class CpuSectionView(HardwareSectionView):
         self._render_hero_card(data)
         self._render_cache_section(data)
         self._render_advanced_info(data)
-        self._render_raw_output(data)
     
     def _render_hero_card(self, data: Dict[str, Any]) -> None:
         """Render the main CPU info hero card with modern two-column layout."""
@@ -135,25 +132,6 @@ class CpuSectionView(HardwareSectionView):
         hero_card.append(columns_box)
         self.append(hero_card)
     
-    def _create_spec_item(self, label: str, value: str) -> Gtk.Box:
-        """Create a modern spec item with label above value."""
-        item = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
-        
-        # Small dim label on top
-        label_w = Gtk.Label(label=label)
-        label_w.add_css_class("dim-label")
-        label_w.add_css_class("caption")
-        label_w.set_halign(Gtk.Align.START)
-        item.append(label_w)
-        
-        # Bold value below
-        value_w = Gtk.Label(label=str(value))
-        value_w.add_css_class("heading")
-        value_w.set_halign(Gtk.Align.START)
-        value_w.set_selectable(True)
-        item.append(value_w)
-        
-        return item
     
     def _build_speed_display(self, data: Dict[str, Any]) -> str:
         """Build the CPU speed display string."""
@@ -349,14 +327,6 @@ class CpuSectionView(HardwareSectionView):
         expander.set_child(content_box)
         self.append(expander)
     
-    def _render_raw_output(self, data: Dict[str, Any]) -> None:
-        """Render raw output in collapsible section."""
-        raw = data.get("raw", "")
-        
-        if raw:
-            expander = self.create_raw_expander(_("Full Output"), raw)
-            self.append(expander)
-    
     def _copy_cpu_data(self, data: Dict[str, Any]) -> None:
         """Copy CPU data to clipboard as readable text."""
         cores = data.get("cores", 0)
@@ -381,5 +351,4 @@ class CpuSectionView(HardwareSectionView):
             lines.append(_("L3 Cache:") + " " + str(data.get("cache_l3")))
         
         text = "\n".join(lines)
-        clipboard = Gdk.Display.get_default().get_clipboard()
-        clipboard.set(text)
+        self._copy_text_callback(text, "")

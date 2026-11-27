@@ -8,14 +8,7 @@ from typing import Dict, Any
 
 import gi
 gi.require_version("Gtk", "4.0")
-from gi.repository import Gtk, Gdk
-
-try:
-    gi.require_version("Adw", "1")
-    from gi.repository import Adw
-    HAS_ADW = True
-except (ValueError, ImportError):
-    HAS_ADW = False
+from gi.repository import Gtk
 
 from big_hardware_info.ui.views.base import HardwareSectionView
 from big_hardware_info.ui import builders as ui
@@ -32,19 +25,10 @@ class MemorySectionView(HardwareSectionView):
     - Swap/ZRAM section with usage
     - Raw output (collapsible)
     """
-    
-    CATEGORY_ID = "memory"
-    
-    def __init__(self, disk_data: Dict[str, Any] = None, **kwargs) -> None:
-        """
-        Initialize memory view.
-        
-        Args:
-            disk_data: Optional disk data containing swap information.
-            **kwargs: Additional arguments passed to parent.
-        """
+
+    def __init__(self, **kwargs) -> None:
         super().__init__(**kwargs)
-        self._disk_data = disk_data or {}
+        self._disk_data: Dict[str, Any] = {}
     
     def set_disk_data(self, disk_data: Dict[str, Any]) -> None:
         """
@@ -72,7 +56,6 @@ class MemorySectionView(HardwareSectionView):
         self._render_hero_card(data)
         self._render_modules(data)
         self._render_swap_section()
-        self._render_raw_output(data)
     
     def _render_hero_card(self, data: Dict[str, Any]) -> None:
         """Render the main memory usage hero card."""
@@ -112,9 +95,6 @@ class MemorySectionView(HardwareSectionView):
             usage_labels.set_hexpand(True)
             
             used = data.get("used", "")
-            available = data.get("available", "")
-            
-            # Clean percentage from used string
             used_clean = self.clean_percentage_string(used)
 
             used_label = Gtk.Label(label=_("Used:") + " " + str(used_clean))
@@ -201,24 +181,6 @@ class MemorySectionView(HardwareSectionView):
             hero_card.append(columns_box)
 
         self.append(hero_card)
-
-    def _create_spec_item(self, label: str, value: str) -> Gtk.Box:
-        """Create a spec item with label on top and value below."""
-        item_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
-
-        label_widget = Gtk.Label(label=label)
-        label_widget.add_css_class("caption")
-        label_widget.add_css_class("dim-label")
-        label_widget.set_halign(Gtk.Align.START)
-        item_box.append(label_widget)
-
-        value_widget = Gtk.Label(label=value)
-        value_widget.add_css_class("heading")
-        value_widget.set_halign(Gtk.Align.START)
-        value_widget.set_selectable(True)
-        item_box.append(value_widget)
-
-        return item_box
 
     def _render_modules(self, data: Dict[str, Any]) -> None:
         """Render memory modules (RAM sticks) section in a collapsible expander."""
@@ -443,14 +405,6 @@ class MemorySectionView(HardwareSectionView):
         
         self.append(swap_card)
     
-    def _render_raw_output(self, data: Dict[str, Any]) -> None:
-        """Render raw output in collapsible section."""
-        raw = data.get("raw", "")
-        
-        if raw:
-            expander = self.create_raw_expander(_("Full Output"), raw)
-            self.append(expander)
-    
     def _copy_memory_data(self, data: Dict[str, Any]) -> None:
         """Copy memory data to clipboard as readable text."""
         lines = [
@@ -475,5 +429,4 @@ class MemorySectionView(HardwareSectionView):
             lines.append(_("Slots:") + " " + str(data.get("slots")))
         
         text = "\n".join(lines)
-        clipboard = Gdk.Display.get_default().get_clipboard()
-        clipboard.set(text)
+        self._copy_text_callback(text, "")

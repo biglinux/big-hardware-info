@@ -10,7 +10,8 @@ from gi.repository import Gtk
 
 from big_hardware_info.ui import builders as ui
 from big_hardware_info.ui.renderers.base import SectionRenderer
-from big_hardware_info.utils.i18n import _
+from big_hardware_info.utils.i18n import _, ngettext
+from big_hardware_info.linux_hardware import linux_hardware_url
 
 
 class UsbRenderer(SectionRenderer):
@@ -86,10 +87,7 @@ class UsbRenderer(SectionRenderer):
         chip_id = device.get("chip_id", "")
         
         # Build Linux Hardware URL
-        linux_hardware_url = ""
-        if chip_id and ":" in chip_id:
-            url_id = chip_id.replace(":", "-")
-            linux_hardware_url = f"https://linux-hardware.org/?id=usb:{url_id}"
+        info_url = linux_hardware_url("usb", chip_id)
         
         card = ui.hero_card()
         
@@ -101,11 +99,11 @@ class UsbRenderer(SectionRenderer):
         title_row.append(title_lbl)
         
         # Info button
-        if linux_hardware_url:
+        if info_url:
             info_btn = ui.flat_button(
                 label_text=_("info"),
                 tooltip=_("View device info on Linux Hardware Database"),
-                on_click=lambda b, u=linux_hardware_url: self.open_url(u)
+                on_click=lambda b, u=info_url: self.open_url(u)
             )
             info_btn.set_valign(Gtk.Align.CENTER)
             title_row.append(info_btn)
@@ -157,10 +155,7 @@ class UsbRenderer(SectionRenderer):
         chip_id = device.get("id", device.get("chip_id", ""))
         
         # Build URL
-        linux_hardware_url = ""
-        if chip_id and ":" in chip_id:
-            url_id = chip_id.replace(":", "-")
-            linux_hardware_url = f"https://linux-hardware.org/?id=usb:{url_id}"
+        info_url = linux_hardware_url("usb", chip_id)
         
         left_items = [
             (_("Device ID"), chip_id),
@@ -175,11 +170,11 @@ class UsbRenderer(SectionRenderer):
         right_items = [(l, v) for l, v in right_items if v]
         
         title_widgets = []
-        if linux_hardware_url:
+        if info_url:
             title_widgets.append(ui.flat_button(
                 label_text=_("info"),
                 tooltip=_("View device info on Linux Hardware Database"),
-                on_click=lambda b, u=linux_hardware_url: self.open_url(u)
+                on_click=lambda b, u=info_url: self.open_url(u)
             ))
         
         copy_text = self.format_copy_text(name, [(k, v) for k, v in [("ID", chip_id), ("Bus", device.get("bus", ""))]])
@@ -236,7 +231,7 @@ class UsbRenderer(SectionRenderer):
         if hub.get("mode"):
             details.append(_("Mode") + " " + str(hub["mode"]))
         if class_id:
-            details.append(f"Class: {class_id}")
+            details.append(_("Class: %s") % class_id)
         if chip_id:
             details.append(f"ID: {chip_id}")
         
@@ -260,13 +255,12 @@ class UsbRenderer(SectionRenderer):
         row.append(ui.copy_button(on_click=lambda b: self.copy_to_clipboard(copy_text, hub_name)))
         
         # Info button
-        if chip_id and ":" in chip_id:
-            url_id = chip_id.replace(":", "-")
-            linux_hardware_url = f"https://linux-hardware.org/?id=usb:{url_id}"
+        info_url = linux_hardware_url("usb", chip_id)
+        if info_url:
             row.append(ui.flat_button(
                 label_text=_("info"),
                 tooltip=_("View device info on Linux Hardware Database"),
-                on_click=lambda b, u=linux_hardware_url: self.open_url(u)
+                on_click=lambda b, u=info_url: self.open_url(u)
             ))
         
         container.append(row)
@@ -275,7 +269,11 @@ class UsbRenderer(SectionRenderer):
         """Render system USB controllers in an expandable section."""
         expander = Gtk.Expander()
         expander.set_label(
-            _("System USB Controllers ({count} devices)").format(count=len(devices))
+            ngettext(
+                "System USB Controllers ({count} device)",
+                "System USB Controllers ({count} devices)",
+                len(devices),
+            ).format(count=len(devices))
         )
         expander.add_css_class("card")
         expander.set_margin_top(16)

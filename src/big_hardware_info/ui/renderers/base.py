@@ -3,14 +3,13 @@ Base renderer class for hardware sections.
 """
 
 from abc import ABC, abstractmethod
-from typing import Any, Callable, Dict
+from typing import Any, Dict
 
 import gi
 gi.require_version("Gtk", "4.0")
-from gi.repository import Gtk, Gdk
+from gi.repository import Gtk
 
 from big_hardware_info.ui import builders as ui
-from big_hardware_info.utils.i18n import _
 
 
 class SectionRenderer(ABC):
@@ -52,10 +51,6 @@ class SectionRenderer(ABC):
         """Show a no-data message."""
         self.container.append(ui.no_data_label(message))
     
-    def add_raw_expander(self, title: str, text: str, expanded: bool = False) -> None:
-        """Add expandable raw text section."""
-        self.container.append(ui.expander_with_text(title, text, expanded))
-    
     def is_filtered_value(self, value: str) -> bool:
         """Check if value requires superuser."""
         if not value or not isinstance(value, str):
@@ -70,10 +65,6 @@ class SectionRenderer(ABC):
     def create_superuser_widget(self, field_name: str) -> Gtk.Widget:
         """Create a widget indicating superuser requirement."""
         return self.window._create_superuser_required_widget(field_name)
-    
-    def make_searchable(self, widget: Gtk.Widget, text: str) -> None:
-        """Mark widget as searchable."""
-        widget.searchable_text = text
     
     def format_copy_text(self, title: str, items: list) -> str:
         """Format items for clipboard copy."""

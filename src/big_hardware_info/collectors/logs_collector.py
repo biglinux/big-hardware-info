@@ -5,11 +5,14 @@ Gathers error and warning logs from dmesg and journald.
 """
 
 import logging
-from typing import List, Optional
 from .base_collector import BaseCollector
 
 
 logger = logging.getLogger(__name__)
+
+# A boot with a looping service logs hundreds of thousands of errors; the
+# report, the GUI and the AI context need only the latest ones.
+JOURNAL_MAX_LINES = 1000
 
 
 class LogsCollector(BaseCollector):
@@ -90,63 +93,17 @@ class LogsCollector(BaseCollector):
         if not self.command_exists("journalctl"):
             return {"error": "journalctl command not found"}
         
-        # Get errors from current boot
         success, stdout, stderr = self.run_command(
-            ["journalctl", "-p", "err", "-b", "--no-pager"],
+            [
+                "journalctl", "-p", "err", "-b", "-n", str(JOURNAL_MAX_LINES),
+                "--truncate-newline", "--no-pager",
+            ],
             timeout=60
         )
-        
+
         if not success:
             return {"error": stderr or "journalctl command failed"}
-        
-        # Count errors by unit
-        units = {}
-        total_errors = 0
-        
-        for line in stdout.split("\n"):
-            line = line.strip()
-            if not line or line.startswith("--"):
-                continue
-            
-            total_errors += 1
-            
-            # Try to extract unit name
-            # Format: "Jan 01 00:00:00 hostname unit[pid]: message"
-            parts = line.split()
-            if len(parts) >= 5:
-                unit_part = parts[4]
-                # Remove [pid] suffix if present
-                unit = unit_part.split("[")[0].rstrip(":")
-                units[unit] = units.get(unit, 0) + 1
-        
-        return {
-            "total_errors": total_errors,
-            "by_unit": units,
-            "raw": stdout,
-        }
-    
-    def collect_recent_errors(self, hours: int = 24) -> dict:
-        """
-        Collect errors from the last N hours.
-        
-        Args:
-            hours: Number of hours to look back.
-            
-        Returns:
-            Dictionary with recent error data.
-        """
-        if not self.command_exists("journalctl"):
-            return {"error": "journalctl command not found"}
-        
-        success, stdout, stderr = self.run_command(
-            ["journalctl", "-p", "err", f"--since={hours} hours ago", "--no-pager"],
-            timeout=60
-        )
-        
-        if not success:
-            return {"error": stderr or "journalctl command failed"}
-        
-        return {
-            "hours": hours,
-            "raw": stdout,
-        }
+
+        # -n counts entries, and one entry can hold a whole stack trace:
+        # --truncate-newline keeps its first line, the slice caps the rest.
+        return {"raw": "\n".join(stdout.splitlines()[-JOURNAL_MAX_LINES:])}

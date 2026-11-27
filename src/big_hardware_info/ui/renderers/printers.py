@@ -2,8 +2,7 @@
 Printers section renderer.
 """
 
-from typing import Dict, List
-import subprocess
+from typing import Dict
 
 import gi
 gi.require_version("Gtk", "4.0")
@@ -14,46 +13,36 @@ from big_hardware_info.ui.renderers.base import SectionRenderer
 from big_hardware_info.utils.i18n import _
 
 
+def _state_badge(state: str) -> tuple[str, str | None]:
+    """Return the badge text and style for a queue state from the collector."""
+    if state == "printing":
+        return _("Printing"), "warning"
+    if state == "disabled":
+        return _("Disabled"), None
+    return _("Idle"), "success"
+
+
 class PrintersRenderer(SectionRenderer):
     """Renderer for printers section."""
     
     def render(self) -> None:
         """Render printer information."""
         printer_data = self.data.get("printer", {})
-        
-        # Try to get printer info from lpstat if not in data
-        if not printer_data or not printer_data.get("raw"):
-            try:
-                result = subprocess.run(
-                    ["lpstat", "-p", "-d"],
-                    capture_output=True,
-                    text=True,
-                    timeout=10
-                )
-                if result.returncode == 0 and result.stdout.strip():
-                    printer_data = {"raw": result.stdout.strip()}
-                else:
-                    printer_data = {}
-            except Exception:
-                printer_data = {}
-        
-        raw = printer_data.get("raw", "")
-        
-        if not raw:
+        queues = printer_data.get("queues", [])
+        raw = "\n".join(
+            text for text in (printer_data.get("printers", ""), printer_data.get("status", "")) if text
+        )
+
+        if not queues and not raw:
             self._render_empty_state()
             return
-        
-        # Parse and display printer info
-        printers, default_printer = self._parse_printers(raw)
-        
-        if printers:
-            for printer in printers:
-                self._render_printer_card(printer, default_printer)
-        
-        # Show raw output
+
+        for printer in queues:
+            self._render_printer_card(printer, printer_data.get("default", ""))
+
         if raw:
             self.window._add_terminal_block(_("Printer Details"), raw)
-    
+
     def _render_empty_state(self) -> None:
         """Render empty state when no printers found."""
         card = ui.box(vertical=True, spacing=16)
@@ -78,36 +67,6 @@ class PrintersRenderer(SectionRenderer):
         card.append(hint)
         
         self.container.append(card)
-    
-    def _parse_printers(self, raw: str) -> tuple:
-        """Parse printer info from lpstat output."""
-        printers = []
-        default_printer = ""
-        
-        for line in raw.split("\n"):
-            line = line.strip()
-            if line.startswith("printer "):
-                parts = line.split()
-                if len(parts) >= 2:
-                    name = parts[1]
-                    status = _("Unknown")
-                    if "idle" in line.lower():
-                        status = _("Idle")
-                    elif "printing" in line.lower():
-                        status = _("Printing")
-                    elif "disabled" in line.lower():
-                        status = _("Disabled")
-                    
-                    enabled = "enabled" in line.lower()
-                    printers.append({
-                        "name": name,
-                        "status": status,
-                        "enabled": enabled,
-                    })
-            elif line.startswith("system default destination:"):
-                default_printer = line.replace("system default destination:", "").strip()
-        
-        return printers, default_printer
     
     def _render_printer_card(self, printer: Dict, default_printer: str) -> None:
         """Render a single printer card."""
@@ -140,16 +99,9 @@ class PrintersRenderer(SectionRenderer):
         
         # Default badge
         if printer["name"] == default_printer:
-            header.append(ui.badge("DEFAULT", "success"))
-        
-        # Status badge
-        status = printer["status"]
-        status_style = None
-        if status == "Idle":
-            status_style = "success"
-        elif status == "Printing":
-            status_style = "warning"
-        header.append(ui.badge(status, status_style))
+            header.append(ui.badge(_("Default"), "success"))
+
+        header.append(ui.badge(*_state_badge(printer["state"])))
         
         content.append(header)
         card.append(content)

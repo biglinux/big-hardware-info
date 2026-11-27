@@ -1,57 +1,57 @@
-"""
-HTML Generator for Hardware Reporter.
-Generates a self-contained HTML report mirroring the GTK UI.
-"""
+"""HTML report generator that mirrors the GTK UI as a self-contained file."""
 
-import json
-import os
+import functools
+import html as html_utils
 import logging
 from datetime import datetime
-from typing import Dict, Any, List, Optional, Tuple
+from pathlib import Path
+from typing import Dict, Any, List
 
 from big_hardware_info.models.hardware_info import HardwareInfo, CATEGORIES
+from big_hardware_info.utils.ai_prompts import (
+    CATEGORIES as PROMPT_CATEGORIES,
+    build_prompts,
+    detect_reply_language,
+)
+from big_hardware_info.linux_hardware import linux_hardware_url
 from big_hardware_info.utils.i18n import _
 
 logger = logging.getLogger(__name__)
 
-# PCI device classification keywords for separating important devices from infrastructure
 PCI_INFRASTRUCTURE_KEYWORDS = [
     "bridge", "bus", "usb controller", "hub", "host bridge",
     "isa bridge", "pci bridge", "pcie", "smbus", "communication controller",
     "signal processing", "serial bus", "system peripheral", "pic", "dma",
     "rtc", "timer", "watchdog", "sd host", "sd/mmc",
-    "sata controller", "ahci", "sata ahci"
+    "sata controller", "ahci", "sata ahci",
 ]
 
+
 class HtmlGenerator:
-    """Generates HTML reports from HardwareInfo data."""
-    
-    def __init__(self, hardware_info: HardwareInfo):
-        """Initialize with hardware data."""
-        self.data = hardware_info
-        self.raw_data = hardware_info.to_dict()
-        
-    # Order of sections in the report and sidebar
+    """Render a HardwareInfo into a single HTML document."""
+
     SECTION_ORDER = [
-        "summary", "cpu", "gpu", "memory", "disk", "system", 
-        "machine", "audio", "network", "battery", "bluetooth", 
-        "usb", "pci", "webcam", "printer", "sensors", "more_info"
+        "summary", "ai_help", "cpu", "gpu", "memory", "disk", "system",
+        "machine", "audio", "network", "battery", "bluetooth",
+        "usb", "pci", "webcam", "printer", "sensors", "more_info",
     ]
-        
+
+    def __init__(self, hardware_info: HardwareInfo) -> None:
+        self._raw_data: Dict[str, Any] = hardware_info.to_dict()
+        # Collected text (USB product strings, printer messages, logs) is
+        # markup-escaped once here and every section renders from this copy;
+        # only the AI prompts read the raw data, and they escape their output.
+        self.data: Dict[str, Any] = _escape_markup(self._raw_data)
+
     def generate(self) -> str:
-        """
-        Generate the complete HTML report.
-        
-        Returns:
-            String containing the full HTML document.
-        """
+        """Return the full HTML document as a string."""
         css = self._get_css()
         js = self._get_js()
         sidebar = self._render_sidebar()
         content = self._render_content()
         
         timestamp = datetime.now().strftime("%Y-%m-%d %H:%M")
-        title = _("Hardware Report") + f" - {self.data.hostname}"
+        title = _("Hardware Report")
         
         # Translatable strings for HTML
         search_placeholder = _("Search sections...")
@@ -60,20 +60,15 @@ class HtmlGenerator:
         
         # Determine HTML lang attribute from current locale
         import locale as _locale
-        lang_code = _locale.getlocale()[0] or _locale.getdefaultlocale()[0] or "en"
-        lang_code = lang_code.split("_")[0] if lang_code else "en"
+        lang_code = (_locale.getlocale()[0] or "en").split("_")[0]
 
         return f"""<!DOCTYPE html>
 <html lang="{lang_code}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="{_("Hardware Report for")} {self.data.hostname}">
+    <meta name="description" content="{title}">
     <title>{title}</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
     <style>
         {css}
     </style>
@@ -84,7 +79,7 @@ class HtmlGenerator:
         <aside class="sidebar" aria-label="{_("Main Navigation")}">
             <div class="sidebar-header">
                 <a href="https://www.biglinux.com.br" target="_blank" rel="noopener noreferrer" class="sidebar-title-link" title="{visit_website}">
-                    <div class="app-icon" aria-hidden="true"><i data-lucide="monitor"></i></div>
+                    <div class="app-icon" aria-hidden="true">{_icon("monitor")}</div>
                     <div class="app-title">Big Hardware Info</div>
                 </a>
             </div>
@@ -99,11 +94,11 @@ class HtmlGenerator:
             <header class="content-header">
                 <div class="header-spacer"></div>
                 <div class="header-search">
-                    <span class="search-icon" aria-hidden="true"><i data-lucide="search"></i></span>
+                    <span class="search-icon" aria-hidden="true">{_icon("search")}</span>
                     <input type="text" id="searchInput" placeholder="{search_placeholder}" aria-label="{search_placeholder}" oninput="filterContent()">
                 </div>
                 <div class="header-actions">
-                    <span class="timestamp"><i data-lucide="clock" class="timestamp-icon"></i> {generated_text} {timestamp}</span>
+                    <span class="timestamp">{_icon("clock", "timestamp-icon")} {generated_text} {timestamp}</span>
                 </div>
             </header>
             
@@ -117,8 +112,6 @@ class HtmlGenerator:
     
     <script>
         {js}
-        // Initialize Lucide icons
-        lucide.createIcons();
     </script>
 </body>
 </html>"""
@@ -193,7 +186,7 @@ class HtmlGenerator:
         * { box-sizing: border-box; }
         
         body {
-            font-family: 'Outfit', 'Inter', system-ui, -apple-system, sans-serif;
+            font-family: 'Cantarell', 'Noto Sans', system-ui, sans-serif;
             background: var(--bg-body-gradient);
             background-attachment: fixed;
             color: var(--text-primary);
@@ -913,6 +906,55 @@ class HtmlGenerator:
         .hl-error { color: var(--hl-error); font-weight: 600; }
         .hl-osname { color: var(--hl-osname); font-weight: 700; }
 
+        /* AI Help section */
+        .ai-help-search {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color 0.15s ease, background 0.15s ease;
+        }
+        .ai-help-search::placeholder {
+            color: var(--text-muted);
+        }
+        .ai-help-search:focus {
+            border-color: var(--accent-primary);
+            background: var(--bg-card);
+        }
+        .ai-help-collapse > summary {
+            cursor: pointer;
+            padding: 8px 12px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-weight: 500;
+            list-style: none;
+            user-select: none;
+        }
+        .ai-help-collapse > summary::-webkit-details-marker { display: none; }
+        .ai-help-collapse > summary:hover {
+            border-color: var(--accent-primary);
+            background: var(--bg-card-hover);
+        }
+        .ai-help-collapse[open] > summary {
+            border-color: var(--accent-primary);
+        }
+        .ai-help-group h3 {
+            color: var(--text-primary);
+            margin: 0 0 4px 0;
+        }
+        .ai-help-prompt .ai-help-body {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--glass-border);
+            border-radius: 6px;
+            padding: 8px;
+            color: var(--text-secondary);
+        }
+
         /* Responsive Design */
         @media (max-width: 900px) {
             html, body {
@@ -1148,8 +1190,7 @@ class HtmlGenerator:
         html = []
         
         # Helper to render a single item
-        def render_item(cid, cinfo):
-            # Map GTK symbolic icons to Lucide icon names
+        def render_item(cid: str, cinfo: Dict[str, Any]) -> str:
             icon_map = {
                 "view-grid-symbolic": "layout-grid",
                 "cpu-symbolic": "cpu",
@@ -1167,14 +1208,15 @@ class HtmlGenerator:
                 "system-run-symbolic": "settings",
                 "printer-symbolic": "printer",
                 "temperature-symbolic": "thermometer",
-                "dialog-information-symbolic": "info"
+                "dialog-information-symbolic": "info",
+                "system-help-symbolic": "help-circle",
             }
-            lucide_icon = icon_map.get(cinfo["icon"], "circle")
+            lucide_icon = icon_map[cinfo["icon"]]
             # Translate the category name for the sidebar so exported HTML is localized
             name = _(cinfo.get("name", cid.title()))
             return f"""
             <a class="nav-item" href="#{cid}" onclick="scrollToSection('{cid}'); return false;" data-target="{cid}" role="menuitem" aria-label="{_('Go to')} {name}">
-                <span class="nav-icon" aria-hidden="true"><i data-lucide="{lucide_icon}"></i></span>
+                <span class="nav-icon" aria-hidden="true">{_icon(lucide_icon)}</span>
                 <span class="nav-label">{name}</span>
             </a>
             """
@@ -1210,6 +1252,7 @@ class HtmlGenerator:
         # Map method names to keys
         method_map = {
             "summary": self._render_summary,
+            "ai_help": self._render_ai_help,
             "cpu": self._render_cpu,
             "gpu": self._render_gpu,
             "memory": self._render_memory,
@@ -1233,15 +1276,9 @@ class HtmlGenerator:
             if cat_id in method_map:
                 render_methods.append((cat_id, method_map[cat_id]))
         
-        # Add all other categories generically if not explicitly handled yet
-        # (For iterative development)
-        for cat_id in CATEGORIES:
-            if not any(x[0] == cat_id for x in render_methods):
-                render_methods.append((cat_id, self._render_generic))
-        
         for cat_id, method in render_methods:
             header = self._render_section_header(cat_id)
-            content = method(self.data.to_dict().get(cat_id, {}))
+            content = method(self.data.get(cat_id, {}))
             html.append(f"""
             <section id="{cat_id}" class="section-anchor" aria-labelledby="{cat_id}-header">
                 {header}
@@ -1267,14 +1304,14 @@ class HtmlGenerator:
         html = []
         
         # Access full data for summary
-        full_data = self.data.to_dict()
+        full_data = self.data
         memory = full_data.get("memory", {})
         system = full_data.get("system", {})
         kernel = full_data.get("kernel", {})
         gpu = full_data.get("gpu", {})
         disk_usage = full_data.get("disk_usage", {})
         install_date_data = full_data.get("install_date", {})
-        
+
         # Calculate RAM percent safely
         ram_used_str = memory.get("used", "0")
         ram_total_str = memory.get("total", "0")
@@ -1382,6 +1419,105 @@ class HtmlGenerator:
         """)
         
         return "\n".join(html)
+
+    def _render_ai_help(self, _data: Dict[str, Any]) -> str:
+        """Render AI Help section: searchable collapse of pre-built prompts."""
+        prompts = build_prompts(self._raw_data)
+        lang = detect_reply_language()
+
+        intro = _(
+            "%(n)d ready prompts for common Linux desktop issues. "
+            "Open the list, copy one, paste into your chatbot. "
+            "Replies in %(lang)s; MAC, IP, UUID, serial and hostname are removed before sharing."
+        ) % {"n": len(prompts), "lang": lang}
+
+        search_label = _("Filter prompts (e.g. wifi, suspend, nvidia, pacman)…")
+        copy_label = _("Copy")
+        copied_label = _("Copied")
+        toggle_label = _("Show prompt list (%d available)") % len(prompts)
+
+        prompts_by_category: Dict[str, List[Any]] = {}
+        for prompt in prompts:
+            prompts_by_category.setdefault(prompt.category, []).append(prompt)
+
+        groups_html: List[str] = []
+        for cat in PROMPT_CATEGORIES:
+            cat_prompts = prompts_by_category.get(cat.key, [])
+            if not cat_prompts:
+                continue
+            cards: List[str] = []
+            for prompt in cat_prompts:
+                title = html_utils.escape(prompt.title)
+                summary = html_utils.escape(prompt.summary)
+                body = html_utils.escape(prompt.body)
+                search_text = html_utils.escape(
+                    " ".join((
+                        prompt.title, prompt.summary, prompt.category,
+                        *prompt.keywords,
+                    )).lower(),
+                    quote=True,
+                )
+                cards.append(f"""
+                <div class="ai-help-prompt card" data-search="{search_text}" style="padding:12px;margin-bottom:10px;">
+                    <div class="box-horizontal" style="align-items:center;gap:8px;margin-bottom:4px;">
+                        <strong style="flex:1;">{title}</strong>
+                        <button type="button" class="copy-btn"
+                            onclick="(function(b){{const t=b.closest('.ai-help-prompt').querySelector('.ai-help-body').innerText;navigator.clipboard.writeText(t);b.innerText='{copied_label}';setTimeout(()=>b.innerText='{copy_label}',1500);}})(this)">{copy_label}</button>
+                    </div>
+                    <div class="dim-label" style="font-size:0.9em;margin-bottom:6px;">{summary}</div>
+                    <pre class="ai-help-body terminal-text" style="max-height:200px;overflow:auto;white-space:pre-wrap;font-family:monospace;font-size:0.82em;margin:0;">{body}</pre>
+                </div>
+                """)
+            cat_title = html_utils.escape(cat.title)
+            cat_desc = html_utils.escape(cat.description)
+            groups_html.append(f"""
+            <div class="ai-help-group" style="margin-bottom:18px;">
+                <h3 style="margin:8px 0 4px 0;">{cat_title}</h3>
+                <div class="dim-label" style="font-size:0.88em;margin-bottom:8px;">{cat_desc}</div>
+                {''.join(cards)}
+            </div>
+            """)
+
+        groups_block = "\n".join(groups_html) or (
+            f"<div class='dim-label'>{_('No prompts available.')}</div>"
+        )
+
+        return f"""
+        <div class="ai-help-section">
+            <p class="dim-label" style="margin-bottom:8px;">{html_utils.escape(intro)}</p>
+            <input type="search" class="ai-help-search" placeholder="{search_label}"
+                style="width:100%;padding:8px;margin-bottom:8px;box-sizing:border-box;" />
+            <details class="ai-help-collapse">
+                <summary>{toggle_label}</summary>
+                <div class="ai-help-list" style="margin-top:12px;">
+                    {groups_block}
+                </div>
+            </details>
+        </div>
+        <script>
+        (function() {{
+            const root = document.getElementById('ai_help');
+            if (!root) return;
+            const input = root.querySelector('.ai-help-search');
+            const details = root.querySelector('.ai-help-collapse');
+            const cards = root.querySelectorAll('.ai-help-prompt');
+            const groups = root.querySelectorAll('.ai-help-group');
+            input.addEventListener('input', () => {{
+                const q = input.value.trim().toLowerCase();
+                cards.forEach(c => {{
+                    const visible = !q || (c.dataset.search || '').includes(q);
+                    c.style.display = visible ? '' : 'none';
+                }});
+                groups.forEach(g => {{
+                    const any = Array.from(g.querySelectorAll('.ai-help-prompt'))
+                        .some(c => c.style.display !== 'none');
+                    g.style.display = any ? '' : 'none';
+                }});
+                if (q) details.open = true;
+            }});
+        }})();
+        </script>
+        """
 
     def _render_cpu(self, data: Dict[str, Any]) -> str:
         """Render CPU section with complete information matching GTK."""
@@ -1837,7 +1973,6 @@ class HtmlGenerator:
         # Data extraction
         total = data.get("total", "N/A")
         used = data.get("used", "N/A")
-        available = data.get("available", "N/A")
         percent = data.get("used_percent", 0)
         
         capacity = data.get("capacity", "")
@@ -1947,9 +2082,7 @@ class HtmlGenerator:
         html = []
         drives = data.get("drives", [])
         
-        # Access partitions from multiple potential locations
-        full_data = self.data.to_dict()
-        partitions = data.get("partitions", []) or full_data.get("partitions", {}) or full_data.get("all_partitions", [])
+        partitions = data.get("partitions", [])
         
         if not drives:
             return self._render_no_data(_("No storage drives found"))
@@ -2036,7 +2169,7 @@ class HtmlGenerator:
             
             # Normalize to list
             if isinstance(partitions, dict):
-                for part_id, part_data in partitions.items():
+                for part_data in partitions.values():
                     if isinstance(part_data, dict):
                         part_list.append(part_data)
                     elif isinstance(part_data, list):
@@ -2071,7 +2204,7 @@ class HtmlGenerator:
                             consolidated_partitions[dev_id]["mount_points"].append(m)
             
             part_html = []
-            for dev_id, part in consolidated_partitions.items():
+            for part in consolidated_partitions.values():
                 part_html.append(self._render_partition_item(part))
             
             if part_html:
@@ -2185,7 +2318,7 @@ class HtmlGenerator:
         shell_display = f"{shell_name} v{shell_version}" if shell_version else shell_name
         
         # Build kernel display with details
-        kernel = data.get("kernel", "") or self.data.kernel.get("version", "")
+        kernel = data.get("kernel", "") or self.data["kernel"].get("version", "")
         kernel_arch = data.get("kernel_arch", "")
         kernel_bits = data.get("kernel_bits", "")
         kernel_display = kernel
@@ -2197,7 +2330,7 @@ class HtmlGenerator:
         
         # Build left/right items matching GTK
         left_items = [
-            ("Hostname", data.get("hostname", "") or self.data.hostname),
+            ("Hostname", data.get("hostname", "")),
             ("Kernel", kernel_display),
             ("Desktop", f"{data.get('desktop', '')} {data.get('desktop_version', '')}".strip()),
             ("Window Manager", data.get("wm", "")),
@@ -2244,10 +2377,7 @@ class HtmlGenerator:
     def _render_machine(self, data: Dict[str, Any]) -> str:
         """Render Motherboard/Machine section."""
         html = []
-        
-        # Determine icon based on chassis type (simple heuristic)
-        chassis_type = data.get("type", "Desktop")
-        icon = "💻" if "Laptop" in chassis_type or "Notebook" in chassis_type else "🖥️"
+
         
         html.append(f"""
         <div class="card hero-card" style="margin-bottom: 24px;">
@@ -2267,6 +2397,9 @@ class HtmlGenerator:
                     {self._create_spec_item("Firmware Vendor", data.get("firmware_vendor", "N/A"))}
                     {self._create_spec_item("Firmware Version", data.get("firmware_version", "N/A"))}
                     {self._create_spec_item("Date", data.get("firmware_date", "N/A"))}
+                    {self._create_spec_item("Serial", data.get("serial", ""))}
+                    {self._create_spec_item("Board Serial", data.get("mobo_serial", ""))}
+                    {self._create_spec_item("UUID", data.get("uuid", ""))}
                 </div>
             </div>
         </div>
@@ -2593,7 +2726,7 @@ class HtmlGenerator:
         html = []
         
         # Prefer inxi data over lsusb
-        full_data = self.data.to_dict()
+        full_data = self.data
         usb_inxi = full_data.get("usb_inxi", {})
         
         if usb_inxi.get("devices") or usb_inxi.get("hubs"):
@@ -2714,7 +2847,7 @@ class HtmlGenerator:
         html = []
         
         # Get data same as GTK
-        full_data = self.data.to_dict()
+        full_data = self.data
         pci_lspci = full_data.get("pci", {})
         pci_inxi = full_data.get("pci_inxi", {})
         
@@ -2902,67 +3035,22 @@ class HtmlGenerator:
     def _render_printer(self, data: Dict[str, Any]) -> str:
         """Render Printers section with GTK-like display."""
         html = []
-        
-        raw = data.get("raw", "")
-        if not raw:
-            # Try getting from printers key (different data format)
-            printers_str = data.get("printers", "")
-            if printers_str:
-                raw = printers_str
-        
-        if not raw:
+        queues = data.get("queues", [])
+        raw = "\n".join(text for text in (data.get("printers", ""), data.get("status", "")) if text)
+
+        if not queues and not raw:
             return self._render_no_data(_("No printers configured"))
-        
-        # Parse lpstat output
-        printers = []
-        default_printer = ""
-        
-        for line in raw.split("\n"):
-            line = line.strip()
-            if line.startswith("printer "):
-                parts = line.split()
-                if len(parts) >= 2:
-                    name = parts[1]
-                    status = "Unknown"
-                    if "idle" in line.lower():
-                        status = "Idle"
-                    elif "printing" in line.lower():
-                        status = "Printing"
-                    elif "disabled" in line.lower() or "inativa" in line.lower():
-                        status = "Disabled"
-                    
-                    enabled = "enabled" in line.lower() or "habilitada" in line.lower()
-                    printers.append({
-                        "name": name,
-                        "status": status,
-                        "enabled": enabled,
-                    })
-            elif "default destination:" in line.lower() or "destino padrão" in line.lower():
-                default_printer = line.split(":")[-1].strip()
-        
-        # If no printers parsed from format, try simple display
-        if not printers and raw:
-            # Just display the raw info nicely
-            html.append(f"""
-            <div class="card terminal-card">
-                <div class="terminal-title">{_("Printer Status")}</div>
-                <div class="terminal-text">{raw}</div>
-            </div>
-            """)
-            return "\n".join(html)
-        
-        # Display parsed printers
-        for printer in printers:
-            status_class = ""
-            if printer["status"] == "Idle":
-                status_class = "success-badge"
-            elif printer["status"] == "Printing":
-                status_class = "warning-badge"
-            
+
+        for printer in queues:
+            status_text, status_class = {
+                "printing": (_("Printing"), "warning-badge"),
+                "disabled": (_("Disabled"), ""),
+            }.get(printer["state"], (_("Idle"), "success-badge"))
+
             default_badge = ""
-            if printer["name"] == default_printer:
-                default_badge = '<div class="device-badge success-badge" style="margin-left: 8px;">DEFAULT</div>'
-            
+            if printer["name"] == data.get("default"):
+                default_badge = f'<div class="device-badge success-badge" style="margin-left: 8px;">{_("Default")}</div>'
+
             html.append(f"""
             <div class="card device-card" style="margin-bottom: 8px;">
                 <div class="box-horizontal" style="align-items: center; gap: 16px;">
@@ -2971,12 +3059,11 @@ class HtmlGenerator:
                         <div class="device-title">{printer["name"]}</div>
                     </div>
                     {default_badge}
-                    <div class="device-badge {status_class}">{printer["status"]}</div>
+                    <div class="device-badge {status_class}">{status_text}</div>
                 </div>
             </div>
             """)
-        
-        # Show raw output
+
         if raw:
             html.append(f"""
             <div class="card terminal-card" style="margin-top: 16px;">
@@ -2984,7 +3071,7 @@ class HtmlGenerator:
                 <div class="terminal-text" style="max-height: 300px; overflow: auto;">{raw}</div>
             </div>
             """)
-        
+
         return "\n".join(html)
 
     def _render_sensors(self, data: Dict[str, Any]) -> str:
@@ -3060,17 +3147,15 @@ class HtmlGenerator:
         html = []
         
         # Access full data
-        full_data = self.data.to_dict()
+        full_data = self.data
         
         # Get all data sources just like GTK _show_more_info
-        system_data = full_data.get("system", {})
         pci_data = full_data.get("pci", {})
         usb_data = full_data.get("usb", {})
         logs_data = full_data.get("logs", {})
         fstab_data = full_data.get("fstab", {})
         modules_data = full_data.get("modules", {})
         mhwd_data = full_data.get("mhwd", {})
-        kernel_data = full_data.get("kernel", {})
         cmdline_data = full_data.get("cmdline", {})
         efi_data = full_data.get("efi", {})
         acpi_data = full_data.get("acpi", {})
@@ -3078,23 +3163,16 @@ class HtmlGenerator:
         sdio_data = full_data.get("sdio", {})
         webcam_data = full_data.get("webcam", {})
         
-        def add_terminal_block(title: str, content: str, highlight: bool = True):
+        def add_terminal_block(title: str, content: str) -> None:
             if content:
-                if highlight:
-                    highlighted_content = self._apply_syntax_highlighting(str(content))
-                else:
-                    highlighted_content = str(content).replace("<", "&lt;").replace(">", "&gt;")
-                    
+                highlighted_content = self._apply_syntax_highlighting(str(content))
+
                 html.append(f"""
                 <div class="card terminal-card" style="margin-bottom: 16px;">
                     <div class="terminal-title">{title}</div>
                     <div class="terminal-text" style="max-height: 400px; overflow: auto; white-space: pre-wrap;">{highlighted_content}</div>
                 </div>
                 """)
-        
-        # Package Repositories
-        repositories = system_data.get("repositories", "")
-        add_terminal_block(_("Package Repositories"), repositories)
         
         # PCI Devices (lspci -nn)
         if isinstance(pci_data, dict):
@@ -3183,7 +3261,7 @@ class HtmlGenerator:
             acpi_interrupts = acpi_data.get("interrupts", [])
             if acpi_interrupts:
                 acpi_text = "\n".join(
-                    f"{i.get('name', 'Unknown')}: {i.get('count', 0)}"
+                    f"{i.get('name', 'Unknown')}: {i.get('value', '')}"
                     for i in acpi_interrupts
                 )
                 add_terminal_block(_("ACPI Interrupts"), acpi_text)
@@ -3222,11 +3300,8 @@ class HtmlGenerator:
         import re
         if not text:
             return text
-        
-        # Escape HTML first
-        text = str(text).replace("<", "&lt;").replace(">", "&gt;")
-        
-        def safe_sub(pattern, repl, source, flags=0):
+
+        def safe_sub(pattern: str, repl: Any, source: str, flags: int = 0) -> str:
             """Apply regex only to text outside of HTML tags."""
             parts = re.split(r'(<[^>]+>)', source)
             for i, part in enumerate(parts):
@@ -3305,7 +3380,7 @@ class HtmlGenerator:
         
         # Check for journalctl
         for line in lines[:5]:
-            if re.match(r'^[A-Z][a-z]{2}\s+\d{1,2}\s+\d{2}:\d{2}:\d{2}\s+\w+', line):
+            if re.match(r'^[A-Z][a-z]{2}\s+\d{1,2}\s+\d{2}:\d{2}:\d{2}\s+\S+', line):
                 return 'journalctl'
         
         # Check for cmdline (single line with boot params)
@@ -3384,7 +3459,7 @@ class HtmlGenerator:
             )
             
             # Mount options (sorted by length)
-            def make_opt_repl(m):
+            def make_opt_repl(m: 're.Match[str]') -> str:
                 prefix = m.group(0)[0] if m.group(0)[0] in ", " else ""
                 opt_span = f'<span class="hl-keyword">{m.group(1)}</span>'
                 val_span = f'<span class="hl-number">{m.group(2)}</span>' if m.group(2) else ""
@@ -3567,7 +3642,8 @@ class HtmlGenerator:
             result = safe_sub(r'\b(0x[0-9a-fA-F]+)\b', r'<span class="hl-number">\1</span>', result)
             
             # Format/codec names 'MJPG'
-            result = safe_sub(r"'([A-Z0-9]{4})'", r"'<span class=\"hl-keyword\">\1</span>'", result)
+            # The text arrives markup-escaped: ' is &#x27;.
+            result = safe_sub(r"&#x27;([A-Z0-9]{4})&#x27;", r"&#x27;<span class=\"hl-keyword\">\1</span>&#x27;", result)
             
             highlighted_lines.append(result)
         
@@ -3575,7 +3651,6 @@ class HtmlGenerator:
     
     def _apply_lsusb_v_html_highlighting(self, text: str, safe_sub) -> str:
         """Apply lsusb -v specific syntax highlighting for HTML."""
-        import re
         
         lines = text.split('\n')
         highlighted_lines = []
@@ -3637,7 +3712,6 @@ class HtmlGenerator:
     
     def _apply_interrupts_html_highlighting(self, text: str, safe_sub) -> str:
         """Apply /proc/interrupts-specific syntax highlighting for HTML."""
-        import re
         
         lines = text.split('\n')
         highlighted_lines = []
@@ -3705,7 +3779,6 @@ class HtmlGenerator:
     
     def _apply_cmdline_html_highlighting(self, text: str, safe_sub) -> str:
         """Apply kernel cmdline-specific syntax highlighting for HTML."""
-        import re
         
         lines = text.split('\n')
         highlighted_lines = []
@@ -3788,40 +3861,9 @@ class HtmlGenerator:
         
         return '\n'.join(highlighted_lines)
 
-    def _render_generic(self, data: Dict[str, Any]) -> str:
-        """Generic renderer for NotImplemented sections."""
-        return f"""
-        <div class="card">
-            <div class="dim-label">Section implementation pending...</div>
-            <pre style="font-size: 0.8em; overflow: auto;">{json.dumps(data, indent=2)[:500]}...</pre>
-        </div>
-        """
-
     def _render_no_data(self, message: str) -> str:
         """Render empty state."""
         return f'<div class="card"><div class="dim-label" style="text-align: center; padding: 20px;">{message}</div></div>'
-
-    def _create_stat_card(self, icon: str, value: str, label: str) -> str:
-        icon_html = f'<div style="font-size: 24px; margin-bottom: 4px;">{icon}</div>' if icon else ""
-        # Auto-translate the label for i18n
-        translated_label = _(label)
-        return f"""
-        <div class="card stat-card" style="flex: 1; text-align: center;">
-            {icon_html}
-            <div class="heading" style="font-size: 1.2em;">{value}</div>
-            <div class="caption dim-label">{translated_label}</div>
-        </div>
-        """
-    def _create_info_row(self, label: str, value: str) -> str:
-        if not value: return ""
-        # Auto-translate the label for i18n
-        translated_label = _(label)
-        return f"""
-        <div class="info-row" style="display: flex; padding: 4px 0; border-bottom: 1px solid var(--borders);">
-            <div class="dim-label" style="width: 120px;">{translated_label}</div>
-            <div style="flex: 1; text-align: right;">{value}</div>
-        </div>
-        """
 
     def _create_spec_item(self, label: str, value: str) -> str:
         if not value: return ""
@@ -3835,22 +3877,41 @@ class HtmlGenerator:
         """
 
     def _create_info_link(self, chip_id: str, dev_type: str = 'pci') -> str:
-        """
-        Create an HTML info link to linux-hardware.org.
-        
-        Args:
-            chip_id: Device chip ID in format "vendor_id:device_id"
-            dev_type: Device type - 'pci' or 'usb'
-        
-        Returns:
-            HTML anchor tag styled as info button, or empty string if invalid.
-        """
-        if not chip_id or ':' not in chip_id:
+        """Return an "info" link to the device's Linux Hardware page, or "" without an id."""
+        url = linux_hardware_url(dev_type, chip_id)
+        if not url:
             return ""
-        
-        try:
-            vendor_id, device_id = chip_id.split(':', 1)
-            url = f"https://linux-hardware.org/?id={dev_type}:{vendor_id}-{device_id}"
-            return f'<a href="{url}" class="info-btn" target="_blank" title="View on Linux Hardware Database">info</a>'
-        except ValueError:
-            return ""
+        return f'<a href="{url}" class="info-btn" target="_blank" title="View on Linux Hardware Database">info</a>'
+
+
+# Lucide 1.82.0 icons (ISC, LICENSE beside them), inlined so a shared report
+# loads nothing from another server and draws its icons offline too.
+_ICON_DIR = Path(__file__).resolve().parent.parent / "resources" / "report-icons"
+
+
+@functools.cache
+def _icon(name: str, css_class: str = "") -> str:
+    """Return the icon as one line of inline SVG, marked as Lucide draws it."""
+    svg = (_ICON_DIR / f"{name}.svg").read_text(encoding="utf-8")
+    svg = " ".join(svg.split("-->", 1)[1].split())
+    if css_class:
+        svg = svg.replace('class="lucide ', f'class="lucide {css_class} ', 1)
+    return svg.replace("<svg ", f'<svg data-lucide="{name}" aria-hidden="true" ', 1)
+
+
+def _escape_markup(value: Any) -> Any:
+    """Return value with every string, keys included, HTML-escaped."""
+    if isinstance(value, str):
+        return html_utils.escape(value)
+    if isinstance(value, dict):
+        return {_escape_markup(key): _escape_markup(item) for key, item in value.items()}
+    if isinstance(value, list):
+        return [_escape_markup(item) for item in value]
+    return value
+
+
+def write_html_report(hardware_data: Dict[str, Any], file_path: str) -> None:
+    """Render collected hardware data as the HTML report at ``file_path``."""
+    html_content = HtmlGenerator(HardwareInfo.from_dict(hardware_data)).generate()
+    with open(file_path, "w", encoding="utf-8") as f:
+        f.write(html_content)

@@ -8,11 +8,12 @@ from typing import Dict, Any, Optional, Callable
 
 import gi
 gi.require_version("Gtk", "4.0")
-from gi.repository import Gtk, Gdk
+from gi.repository import Gtk
 
 from big_hardware_info.ui.views.base import HardwareSectionView
 from big_hardware_info.ui import builders as ui
 from big_hardware_info.utils.i18n import _
+from big_hardware_info.linux_hardware import linux_hardware_url
 
 
 class NetworkSectionView(HardwareSectionView):
@@ -25,24 +26,19 @@ class NetworkSectionView(HardwareSectionView):
     - Virtual networks in collapsible section
     - Status badges for connection state
     """
-    
-    CATEGORY_ID = "network"
-    
+
     def __init__(
-        self, 
+        self,
         open_url_callback: Optional[Callable[[str], None]] = None,
-        copy_text_callback: Optional[Callable[[str, str], None]] = None,
         **kwargs
     ) -> None:
         """Initialize the network section view.
         
         Args:
             open_url_callback: Callback for opening URLs.
-            copy_text_callback: Callback for copying text to clipboard.
         """
         super().__init__(**kwargs)
         self._open_url_callback = open_url_callback
-        self._copy_text_callback = copy_text_callback
     
     def render(self, data: Dict[str, Any]) -> None:
         """
@@ -77,10 +73,7 @@ class NetworkSectionView(HardwareSectionView):
         
         # Build Linux Hardware URL from chip_id
         chip_id = device.get("chip_id", "")
-        linux_hardware_url = ""
-        if chip_id and ":" in chip_id:
-            vendor_id, device_id = chip_id.split(":", 1)
-            linux_hardware_url = f"https://linux-hardware.org/?id=pci:{vendor_id}-{device_id}"
+        info_url = linux_hardware_url("usb" if device.get("type") == "USB" else "pci", chip_id)
         
         # Build connection info string (USB or PCIe)
         connection_info = ""
@@ -150,7 +143,7 @@ class NetworkSectionView(HardwareSectionView):
             title_row.append(state_badge)
         
         # Info button
-        if linux_hardware_url and self._open_url_callback:
+        if info_url and self._open_url_callback:
             link_btn = Gtk.Button(label=_("info"))
             link_btn.add_css_class("flat")
             link_btn.set_tooltip_text(
@@ -158,7 +151,7 @@ class NetworkSectionView(HardwareSectionView):
                   "See driver compatibility and troubleshooting tips")
             )
             link_btn.set_valign(Gtk.Align.CENTER)
-            link_btn.connect("clicked", lambda b, u=linux_hardware_url: self._open_url_callback(u))
+            link_btn.connect("clicked", lambda b, u=info_url: self._open_url_callback(u))
             title_row.append(link_btn)
         
         # Copy button
@@ -228,10 +221,7 @@ class NetworkSectionView(HardwareSectionView):
         copy_btn.set_tooltip_text(_("Copy") + " " + label)
         copy_btn.set_valign(Gtk.Align.CENTER)
         
-        if self._copy_text_callback:
-            copy_btn.connect("clicked", lambda b, i=ip, l=label: self._copy_text_callback(i, l))
-        else:
-            copy_btn.connect("clicked", lambda b, i=ip: self._copy_to_clipboard(i))
+        copy_btn.connect("clicked", lambda b, i=ip, l=label: self._copy_text_callback(i, l))
         
         row.append(copy_btn)
         return row
@@ -425,9 +415,4 @@ class NetworkSectionView(HardwareSectionView):
                 lines.append(f"{key}: {value}")
         
         text = "\n".join(lines)
-        self._copy_to_clipboard(text)
-    
-    def _copy_to_clipboard(self, text: str) -> None:
-        """Copy text to clipboard."""
-        clipboard = Gdk.Display.get_default().get_clipboard()
-        clipboard.set(text)
+        self._copy_text_callback(text, "")

@@ -20,8 +20,6 @@ class PciCollector(BaseCollector):
     Uses lspci to enumerate and describe PCI devices.
     """
     
-    # Linux Hardware database URL pattern
-    LINUX_HARDWARE_URL = "https://linux-hardware.org/?id=pci:{vendor_id}-{device_id}"
     
     def collect(self) -> dict:
         """
@@ -112,13 +110,6 @@ class PciCollector(BaseCollector):
             rev_match = re.search(r"\(rev\s+([0-9a-fA-F]+)\)", rest)
             revision = rev_match.group(1) if rev_match else ""
             
-            # Build linux-hardware.org URL
-            hw_url = ""
-            if vendor_id and device_id:
-                hw_url = self.LINUX_HARDWARE_URL.format(
-                    vendor_id=vendor_id.lower(),
-                    device_id=device_id.lower(),
-                )
             
             return {
                 "slot": slot,
@@ -129,7 +120,6 @@ class PciCollector(BaseCollector):
                 "device_id": device_id,
                 "full_id": f"{vendor_id}:{device_id}" if vendor_id and device_id else "",
                 "revision": revision,
-                "linux_hardware_url": hw_url,
                 "raw": line,
             }
             
@@ -146,26 +136,3 @@ class PciCollector(BaseCollector):
         """
         success, stdout, stderr = self.run_command(["lspci", "-nvv"])
         return stdout if success else ""
-    
-    def get_device_ids(self) -> List[str]:
-        """
-        Get just the list of vendor:device IDs.
-        
-        Returns:
-            List of ID strings in format "XXXX:XXXX".
-        """
-        success, stdout, stderr = self.run_command(["lspci", "-n"])
-        
-        if not success:
-            return []
-        
-        ids = []
-        for line in stdout.split("\n"):
-            parts = line.split()
-            if len(parts) >= 3:
-                # ID is usually the 3rd field
-                id_part = parts[2]
-                if ":" in id_part:
-                    ids.append(id_part)
-        
-        return ids

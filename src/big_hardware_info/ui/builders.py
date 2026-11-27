@@ -5,11 +5,11 @@ Factory functions for creating common GTK4 widgets with consistent styling.
 Reduces code duplication and ensures visual consistency.
 """
 
-from typing import Any, Callable, Optional, List, Tuple
+from typing import Any, Callable, List, Tuple
 
 import gi
 gi.require_version("Gtk", "4.0")
-from gi.repository import Gtk, Pango, Gdk
+from gi.repository import Gtk
 
 from big_hardware_info.utils.i18n import _
 
@@ -216,23 +216,6 @@ def spec_item(label_text: str, value: str) -> Gtk.Box:
     return item
 
 
-def info_row(label_text: str, value: str) -> Gtk.Box:
-    """Create a horizontal label-value row."""
-    r = row(spacing=12)
-    r.add_css_class("info-row")
-    
-    lbl = dim_label(label_text)
-    lbl.set_width_chars(15)
-    lbl.set_xalign(0)
-    r.append(lbl)
-    
-    val = label(str(value), halign=Gtk.Align.END, hexpand=True, wrap=True, selectable=True)
-    val.set_xalign(1)
-    r.append(val)
-    
-    return r
-
-
 def grid(row_spacing: int = 4, col_spacing: int = 16) -> Gtk.Grid:
     """Create a configured grid."""
     g = Gtk.Grid()
@@ -338,28 +321,6 @@ def action_card(
     return card_box
 
 
-def stat_card(icon_name: str, value: str, label_text: str) -> Gtk.Box:
-    """Create a stat display card."""
-    card_box = card(css_classes=["stat-card"])
-    card_box.set_halign(Gtk.Align.CENTER)
-    card_box.set_valign(Gtk.Align.CENTER)
-    
-    card_box.append(icon(icon_name, size=24, css_class="accent"))
-    
-    val = Gtk.Label(label=value)
-    val.add_css_class("stat-value")
-    val.set_wrap(True)
-    val.set_max_width_chars(20)
-    val.set_ellipsize(Pango.EllipsizeMode.END)
-    card_box.append(val)
-    
-    lbl = dim_label(label_text)
-    lbl.add_css_class("stat-label")
-    card_box.append(lbl)
-    
-    return card_box
-
-
 def badge(text: str, style: str = None) -> Gtk.Label:
     """Create a badge/pill label."""
     b = Gtk.Label(label=text.upper())
@@ -392,34 +353,3 @@ def no_data_label(message: str = "No data available") -> Gtk.Label:
     lbl.set_margin_top(32)
     lbl.set_margin_bottom(32)
     return lbl
-
-
-def expander_with_text(title_text: str, content: str, expanded: bool = False) -> Gtk.Expander:
-    """Create an expandable section with scrollable text."""
-    exp = Gtk.Expander(label=title_text)
-    exp.set_expanded(expanded)
-    exp.add_css_class("card")
-    
-    scroll = Gtk.ScrolledWindow()
-    scroll.set_policy(Gtk.PolicyType.AUTOMATIC, Gtk.PolicyType.AUTOMATIC)
-    scroll.set_max_content_height(300)
-    scroll.set_propagate_natural_height(True)
-    
-    tv = Gtk.TextView()
-    tv.set_editable(False)
-    tv.set_cursor_visible(False)
-    tv.set_monospace(True)
-    tv.set_wrap_mode(Gtk.WrapMode.WORD_CHAR)
-    tv.set_margin_top(8)
-    tv.get_buffer().set_text(content)
-    
-    scroll.set_child(tv)
-    exp.set_child(scroll)
-    
-    return exp
-
-
-def copy_to_clipboard(text: str):
-    """Copy text to system clipboard."""
-    clipboard = Gdk.Display.get_default().get_clipboard()
-    clipboard.set(text)

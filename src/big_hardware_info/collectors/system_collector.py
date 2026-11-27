@@ -6,12 +6,40 @@ Gathers various system configuration and state information.
 
 import os
 import logging
-from datetime import datetime
-from typing import Optional, List
+import re
 from .base_collector import BaseCollector
 
 
 logger = logging.getLogger(__name__)
+
+# CIFS takes credentials as mount options (password, password2 and their
+# aliases pass, pass2) and writes a literal comma as ",,"; reports are shared
+# publicly.
+_FSTAB_PASSWORD_RE = re.compile(r"((?:^|[,\s])(?:password2?|pass2?)=)(?:,,|[^,\s])*", re.MULTILINE)
+
+
+# lpstat runs under LC_ALL=C (BaseCollector), so its English wording is stable:
+# "printer NAME is idle.  enabled since ...", "printer NAME now printing NAME-12.
+# enabled since ...", "printer NAME disabled since ..." and
+# "system default destination: NAME".
+_LPSTAT_DEFAULT = "system default destination:"
+
+
+def _parse_lpstat_printers(text: str) -> list[dict]:
+    """Return name, state (idle, printing, disabled) and enabled for each queue of ``lpstat -p``."""
+    queues = []
+    for line in text.splitlines():
+        words = line.split()
+        if len(words) < 3 or words[0] != "printer":
+            continue
+        if "disabled" in words[2:4]:
+            state = "disabled"
+        elif "printing" in words[2:4]:
+            state = "printing"
+        else:
+            state = "idle"
+        queues.append({"name": words[1], "state": state, "enabled": state != "disabled"})
+    return queues
 
 
 class SystemCollector(BaseCollector):
@@ -130,6 +158,8 @@ class SystemCollector(BaseCollector):
         
         if content is None:
             return {"error": "Could not read /etc/fstab"}
+
+        content = _FSTAB_PASSWORD_RE.sub(r"\1<password>", content)
         
         # Parse fstab entries
         entries = []
@@ -165,10 +195,9 @@ class SystemCollector(BaseCollector):
         
         Returns:
             Dictionary with the drivers and kernels text and the commands
-            that produced it ("drivers_title", "kernels_title").
+            that produced it ("drivers_title", "kernels_title"; empty for mhwd,
+            whose blocks the pages title in the user's language).
         """
-        import re
-        
         result = {
             "installed_drivers": "",
             "installed_kernels": "",
@@ -200,12 +229,7 @@ class SystemCollector(BaseCollector):
         
         if not self.command_exists("mhwd"):
             return result
-        result.update(
-            available=True,
-            tool="mhwd",
-            drivers_title="Mhwd driver",
-            kernels_title="Mhwd kernel",
-        )
+        result.update(available=True, tool="mhwd")
         
         # Get installed drivers
         success, stdout, _ = self.run_command(["mhwd", "-li"])
@@ -337,6 +361,8 @@ class SystemCollector(BaseCollector):
             "printers": "",
             "status": "",
             "queue": "",
+            "queues": [],
+            "default": "",
         }
         
         if not self.command_exists("lpstat"):
@@ -346,11 +372,15 @@ class SystemCollector(BaseCollector):
         success, stdout, _ = self.run_command(["lpstat", "-p"])
         if success:
             result["printers"] = stdout
+            result["queues"] = _parse_lpstat_printers(stdout)
         
         # Get printer status
         success, stdout, _ = self.run_command(["lpstat", "-s"])
         if success:
             result["status"] = stdout
+            for line in stdout.splitlines():
+                if line.startswith(_LPSTAT_DEFAULT):
+                    result["default"] = line[len(_LPSTAT_DEFAULT):].strip()
         
         # Get print queue
         if self.command_exists("lpq"):
@@ -431,10 +461,7 @@ class SystemCollector(BaseCollector):
         """
         try:
             # Get oldest file in /etc
-            success, stdout, _ = self.run_command(
-                ["ls", "-lct", "/etc"],
-                shell=False
-            )
+            success, stdout, _ = self.run_command(["ls", "-lct", "/etc"])
             
             if success:
                 lines = stdout.split("\n")

@@ -4,14 +4,15 @@ GPU Section View for Hardware Reporter.
 Renders detailed GPU/Graphics information following GNOME HIG guidelines.
 """
 
-from typing import Dict, Any, Optional
+from typing import Dict, Any
 
 import gi
 gi.require_version("Gtk", "4.0")
-from gi.repository import Gtk, Gdk
+from gi.repository import Gtk
 
 from big_hardware_info.ui.views.base import HardwareSectionView
 from big_hardware_info.utils.i18n import _
+from big_hardware_info.linux_hardware import linux_hardware_url
 
 
 class GpuSectionView(HardwareSectionView):
@@ -24,9 +25,7 @@ class GpuSectionView(HardwareSectionView):
     - OpenGL/Vulkan/EGL details (collapsible)
     - Display server info
     """
-    
-    CATEGORY_ID = "gpu"
-    
+
     def __init__(self, open_url_callback=None, **kwargs) -> None:
         """Initialize the GPU section view.
         
@@ -93,10 +92,7 @@ class GpuSectionView(HardwareSectionView):
         
         # Build Linux Hardware URL from chip_id
         chip_id = device.get("chip_id", "")
-        linux_hardware_url = ""
-        if chip_id and ":" in chip_id:
-            vendor_id, device_id = chip_id.split(":", 1)
-            linux_hardware_url = f"https://linux-hardware.org/?id=pci:{vendor_id}-{device_id}"
+        info_url = linux_hardware_url("pci", chip_id)
         
         # Title row
         title_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
@@ -115,7 +111,7 @@ class GpuSectionView(HardwareSectionView):
         title_row.append(copy_btn)
         
         # Info button
-        if linux_hardware_url and self._open_url_callback:
+        if info_url and self._open_url_callback:
             link_btn = Gtk.Button(label=_("info"))
             link_btn.add_css_class("flat")
             link_btn.set_tooltip_text(
@@ -123,7 +119,7 @@ class GpuSectionView(HardwareSectionView):
                   "See driver compatibility and troubleshooting tips")
             )
             link_btn.set_valign(Gtk.Align.CENTER)
-            link_btn.connect("clicked", lambda b, u=linux_hardware_url: self._open_url_callback(u))
+            link_btn.connect("clicked", lambda b, u=info_url: self._open_url_callback(u))
             title_row.append(link_btn)
         
         card.append(title_row)
@@ -338,16 +334,14 @@ class GpuSectionView(HardwareSectionView):
         
         # Vulkan
         if vulkan and vulkan.get("version"):
-            section = self._create_detail_section(
-                "Vulkan",
-                [
-                    (_("Version"), vulkan.get("version", "")),
-                    (_("Driver Version"), vulkan.get("driver_version", "")),
-                    (_("Device"), vulkan.get("device_name", "")),
-                    (_("Device Type"), vulkan.get("device_type", "")),
+            rows = [(_("Version"), vulkan.get("version", ""))]
+            for vk_device in vulkan.get("devices", []):
+                rows += [
+                    (_("Device"), vk_device.get("name", "")),
+                    (_("Device Type"), vk_device.get("type", "")),
+                    (_("Driver Version"), vk_device.get("driver_version", "")),
                 ]
-            )
-            content.append(section)
+            content.append(self._create_detail_section("Vulkan", rows))
         
         # EGL
         if egl and egl.get("version"):
@@ -355,7 +349,6 @@ class GpuSectionView(HardwareSectionView):
                 "EGL",
                 [
                     (_("Version"), str(egl.get("version", ""))),
-                    (_("Vendor"), egl.get("vendor", "")),
                 ]
             )
             content.append(section)
@@ -401,5 +394,4 @@ class GpuSectionView(HardwareSectionView):
                 lines.append(f"{key}: {value}")
         
         text = "\n".join(lines)
-        clipboard = Gdk.Display.get_default().get_clipboard()
-        clipboard.set(text)
+        self._copy_text_callback(text, "")

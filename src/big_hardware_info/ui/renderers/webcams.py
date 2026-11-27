@@ -11,6 +11,7 @@ from gi.repository import Gtk
 from big_hardware_info.ui import builders as ui
 from big_hardware_info.ui.renderers.base import SectionRenderer
 from big_hardware_info.utils.i18n import _
+from big_hardware_info.linux_hardware import linux_hardware_url
 
 
 class WebcamsRenderer(SectionRenderer):
@@ -62,10 +63,7 @@ class WebcamsRenderer(SectionRenderer):
         
         # Build Linux Hardware URL
         chip_id = webcam.get("chip_id", "")
-        linux_hardware_url = ""
-        if chip_id and ":" in chip_id:
-            url_id = chip_id.replace(":", "-")
-            linux_hardware_url = f"https://linux-hardware.org/?id=usb:{url_id}"
+        info_url = linux_hardware_url("usb", chip_id)
         
         # Title row
         title_row = ui.row(spacing=12)
@@ -75,11 +73,11 @@ class WebcamsRenderer(SectionRenderer):
         title_row.append(name_lbl)
         
         # Info button
-        if linux_hardware_url:
+        if info_url:
             info_btn = ui.flat_button(
                 label_text=_("info"),
                 tooltip=_("View device info on Linux Hardware Database\nSee driver compatibility and troubleshooting tips"),
-                on_click=lambda b, u=linux_hardware_url: self.open_url(u)
+                on_click=lambda b, u=info_url: self.open_url(u)
             )
             info_btn.set_valign(Gtk.Align.CENTER)
             title_row.append(info_btn)

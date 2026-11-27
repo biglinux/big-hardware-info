@@ -2,7 +2,7 @@
 """
 Big Hardware Info - Module Entry Point.
 
-Allows running the application with: python -m app
+Allows running the application with: python -m big_hardware_info
 """
 
 import sys

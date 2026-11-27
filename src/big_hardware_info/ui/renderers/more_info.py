@@ -2,13 +2,11 @@
 More Info section renderer.
 """
 
-from typing import Dict, List
+from typing import Dict
 
 import gi
 gi.require_version("Gtk", "4.0")
-from gi.repository import Gtk
 
-from big_hardware_info.ui import builders as ui
 from big_hardware_info.ui.renderers.base import SectionRenderer
 from big_hardware_info.utils.i18n import _
 
@@ -18,14 +16,12 @@ class MoreInfoRenderer(SectionRenderer):
     
     def render(self) -> None:
         """Render additional system information with terminal-style blocks."""
-        system_data = self.data.get("system", {})
         pci_data = self.data.get("pci", {})
         usb_data = self.data.get("usb", {})
         logs_data = self.data.get("logs", {})
         fstab_data = self.data.get("fstab", {})
         modules_data = self.data.get("modules", {})
         mhwd_data = self.data.get("mhwd", {})
-        kernel_data = self.data.get("kernel", {})
         cmdline_data = self.data.get("cmdline", {})
         efi_data = self.data.get("efi", {})
         acpi_data = self.data.get("acpi", {})
@@ -36,9 +32,6 @@ class MoreInfoRenderer(SectionRenderer):
         journal = logs_data.get("journal_errors", {})
         
         # Repositories
-        repositories = system_data.get("repositories", "")
-        if repositories:
-            self._add_terminal_block("Package Repositories", repositories)
         
         # PCI Devices (lspci -nn)
         self._add_pci_block(pci_data)
@@ -82,18 +75,18 @@ class MoreInfoRenderer(SectionRenderer):
             mhwd_drivers = mhwd_data.get("installed_drivers", "")
             if mhwd_drivers:
                 self._add_terminal_block(
-                    mhwd_data.get("drivers_title") or "Mhwd driver", mhwd_drivers
+                    mhwd_data.get("drivers_title") or _("Mhwd driver"), mhwd_drivers
                 )
             mhwd_kernels = mhwd_data.get("installed_kernels", "")
             if mhwd_kernels:
                 self._add_terminal_block(
-                    mhwd_data.get("kernels_title") or "Mhwd kernel", mhwd_kernels
+                    mhwd_data.get("kernels_title") or _("Mhwd kernel"), mhwd_kernels
                 )
         
         # Cmdline
         cmdline_raw = cmdline_data.get("raw", "") if isinstance(cmdline_data, dict) else ""
         if cmdline_raw:
-            self._add_terminal_block("Cmdline", cmdline_raw)
+            self._add_terminal_block(_("Cmdline"), cmdline_raw)
         
         # EFI Boot Manager
         efi_verbose = ""
@@ -108,12 +101,12 @@ class MoreInfoRenderer(SectionRenderer):
         # Dmesg errors
         dmesg_raw = dmesg.get("raw", "")
         if dmesg_raw:
-            self._add_terminal_block("Dmesg error", dmesg_raw)
+            self._add_terminal_block(_("dmesg (errors)"), dmesg_raw)
         
         # Journal errors
         journal_raw = journal.get("raw", "")
         if journal_raw:
-            self._add_terminal_block("Journald error", journal_raw)
+            self._add_terminal_block(_("journalctl (errors)"), journal_raw)
     
     def _add_terminal_block(self, title: str, content: str) -> None:
         """Add a terminal-style text block."""
@@ -167,8 +160,8 @@ class MoreInfoRenderer(SectionRenderer):
                     sdio_text += f"  Uevent: {dev.get('uevent')}\n"
                 sdio_text += "\n"
         else:
-            sdio_text = "No SDIO devices detected"
-        self._add_terminal_block("SDIO", sdio_text)
+            sdio_text = _("No SDIO devices detected")
+        self._add_terminal_block(_("SDIO"), sdio_text)
     
     def _add_acpi_block(self, acpi_data: Dict) -> None:
         """Add ACPI interrupts block."""
@@ -179,4 +172,4 @@ class MoreInfoRenderer(SectionRenderer):
                     f"{i.get('name', '')}: {i.get('value', '')}" 
                     for i in acpi_interrupts
                 )
-                self._add_terminal_block("ACPI interrupts", acpi_text)
+                self._add_terminal_block(_("ACPI Interrupts"), acpi_text)
