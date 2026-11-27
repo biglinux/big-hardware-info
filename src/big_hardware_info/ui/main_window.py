@@ -60,7 +60,8 @@ class MainWindow(Adw.ApplicationWindow):
         self.hardware_data: Dict[str, Any] = {}
         self.section_widgets: Dict[str, Gtk.Widget] = {}
         self.search_handler = SearchHandler(self)
-        self._saved_scroll_position: Optional[float] = None
+        # (section id, pixels into it) at the top of the view before a re-render.
+        self._scroll_anchor: Optional[tuple[str, float]] = None
         self._collecting = False
         # The last root collection, merged again into every refreshed collection.
         self._root_data: Dict[str, Any] = {}
@@ -281,12 +282,7 @@ class MainWindow(Adw.ApplicationWindow):
         """Refresh hardware data, preserving the current scroll position."""
         if self._collecting:
             return
-        if getattr(self, "content_scroll", None) is not None:
-            vadj = self.content_scroll.get_vadjustment()
-            self._saved_scroll_position = vadj.get_value() if vadj else None
-        else:
-            self._saved_scroll_position = None
-
+        self._save_scroll_anchor()
         self._start_data_collection()
 
     def _update_content(self) -> None:
@@ -304,18 +300,36 @@ class MainWindow(Adw.ApplicationWindow):
         section_registry.render_all(self, self._add_section)
         self._restore_scroll_position()
 
+    def _save_scroll_anchor(self) -> None:
+        """Remember the section at the top of the view and how far into it.
+
+        A re-render changes section heights (root data adds rows, a refresh
+        new readings), so a pixel offset alone would land elsewhere.
+        """
+        self._scroll_anchor = None
+        top = self.content_scroll.get_vadjustment().get_value()
+        for cat_id, section in self.section_widgets.items():
+            section_top = section.get_allocation().y
+            if section_top > top:
+                break
+            self._scroll_anchor = (cat_id, top - section_top)
+
     def _restore_scroll_position(self) -> None:
-        if self._saved_scroll_position is None:
+        if self._scroll_anchor is None:
             return
-        saved = self._saved_scroll_position
-        self._saved_scroll_position = None
+        cat_id, offset = self._scroll_anchor
+        self._scroll_anchor = None
+        attempts = iter(range(40))
 
         def restore() -> bool:
-            if getattr(self, "content_scroll", None) is not None:
-                vadj = self.content_scroll.get_vadjustment()
-                if vadj is not None:
-                    vadj.set_value(saved)
-            return False
+            section = self.section_widgets.get(cat_id)
+            if section is None or next(attempts, None) is None:
+                return GLib.SOURCE_REMOVE
+            if not section.get_mapped() or section.get_allocated_height() == 0:
+                return GLib.SOURCE_CONTINUE
+            vadj = self.content_scroll.get_vadjustment()
+            vadj.set_value(section.get_allocation().y + offset)
+            return GLib.SOURCE_REMOVE
 
         GLib.timeout_add(50, restore)
 
@@ -416,6 +430,7 @@ class MainWindow(Adw.ApplicationWindow):
         if self._collecting:
             return
         self.hardware_data = merge_root_data(self.hardware_data, admin_data)
+        self._save_scroll_anchor()
         self._update_content()
 
     # ------------------------------------------------------------------
