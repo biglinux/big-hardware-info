@@ -8,7 +8,7 @@ from typing import Dict, Any, Optional, Callable
 
 import gi
 gi.require_version("Gtk", "4.0")
-from gi.repository import Gtk, Gdk
+from gi.repository import Gtk
 
 from big_hardware_info.ui.views.base import HardwareSectionView
 from big_hardware_info.ui import builders as ui
@@ -30,18 +30,15 @@ class NetworkSectionView(HardwareSectionView):
     def __init__(
         self,
         open_url_callback: Optional[Callable[[str], None]] = None,
-        copy_text_callback: Optional[Callable[[str, str], None]] = None,
         **kwargs
     ) -> None:
         """Initialize the network section view.
         
         Args:
             open_url_callback: Callback for opening URLs.
-            copy_text_callback: Callback for copying text to clipboard.
         """
         super().__init__(**kwargs)
         self._open_url_callback = open_url_callback
-        self._copy_text_callback = copy_text_callback
     
     def render(self, data: Dict[str, Any]) -> None:
         """
@@ -224,10 +221,7 @@ class NetworkSectionView(HardwareSectionView):
         copy_btn.set_tooltip_text(_("Copy") + " " + label)
         copy_btn.set_valign(Gtk.Align.CENTER)
         
-        if self._copy_text_callback:
-            copy_btn.connect("clicked", lambda b, i=ip, l=label: self._copy_text_callback(i, l))
-        else:
-            copy_btn.connect("clicked", lambda b, i=ip: self._copy_to_clipboard(i))
+        copy_btn.connect("clicked", lambda b, i=ip, l=label: self._copy_text_callback(i, l))
         
         row.append(copy_btn)
         return row
@@ -421,9 +415,4 @@ class NetworkSectionView(HardwareSectionView):
                 lines.append(f"{key}: {value}")
         
         text = "\n".join(lines)
-        self._copy_to_clipboard(text)
-    
-    def _copy_to_clipboard(self, text: str) -> None:
-        """Copy text to clipboard."""
-        clipboard = Gdk.Display.get_default().get_clipboard()
-        clipboard.set(text)
+        self._copy_text_callback(text, "")

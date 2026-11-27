@@ -8,7 +8,7 @@ from typing import Dict, Any
 
 import gi
 gi.require_version("Gtk", "4.0")
-from gi.repository import Gtk, Gdk
+from gi.repository import Gtk
 
 from big_hardware_info.ui.views.base import HardwareSectionView
 from big_hardware_info.ui import builders as ui
@@ -445,5 +445,4 @@ class MemorySectionView(HardwareSectionView):
             lines.append(_("Slots:") + " " + str(data.get("slots")))
         
         text = "\n".join(lines)
-        clipboard = Gdk.Display.get_default().get_clipboard()
-        clipboard.set(text)
+        self._copy_text_callback(text, "")

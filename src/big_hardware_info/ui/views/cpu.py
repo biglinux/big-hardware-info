@@ -8,7 +8,7 @@ from typing import Dict, Any
 
 import gi
 gi.require_version("Gtk", "4.0")
-from gi.repository import Gtk, Gdk
+from gi.repository import Gtk
 
 from big_hardware_info.ui.views.base import HardwareSectionView
 from big_hardware_info.utils.i18n import _
@@ -360,5 +360,4 @@ class CpuSectionView(HardwareSectionView):
             lines.append(_("L3 Cache:") + " " + str(data.get("cache_l3")))
         
         text = "\n".join(lines)
-        clipboard = Gdk.Display.get_default().get_clipboard()
-        clipboard.set(text)
+        self._copy_text_callback(text, "")

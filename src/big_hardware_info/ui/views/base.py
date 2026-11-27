@@ -1,7 +1,7 @@
 """Base class and shared widget factories for hardware section views."""
 
 import re
-from typing import Any
+from typing import Any, Callable
 
 import gi
 gi.require_version("Gtk", "4.0")
@@ -13,8 +13,10 @@ from big_hardware_info.utils.i18n import _
 class HardwareSectionView(Gtk.Box):
     """Base class for hardware section views (subclasses override ``render``)."""
 
-    def __init__(self, **kwargs: Any) -> None:
+    def __init__(self, copy_text_callback: Callable[[str, str], None], **kwargs: Any) -> None:
+        """copy_text_callback(text, title) copies and confirms, as MainWindow does."""
         super().__init__(orientation=Gtk.Orientation.VERTICAL, spacing=8, **kwargs)
+        self._copy_text_callback = copy_text_callback
 
     def render(self, data: dict[str, Any]) -> None:
         raise NotImplementedError("Subclasses must implement render() method")
