@@ -80,17 +80,17 @@ class MoreInfoRenderer(SectionRenderer):
         # MHWD driver
         mhwd_drivers = mhwd_data.get("installed_drivers", "") if isinstance(mhwd_data, dict) else ""
         if mhwd_drivers:
-            self._add_terminal_block("Mhwd driver", mhwd_drivers)
+            self._add_terminal_block(_("Mhwd driver"), mhwd_drivers)
         
         # MHWD kernel
         mhwd_kernels = mhwd_data.get("installed_kernels", "") if isinstance(mhwd_data, dict) else ""
         if mhwd_kernels:
-            self._add_terminal_block("Mhwd kernel", mhwd_kernels)
+            self._add_terminal_block(_("Mhwd kernel"), mhwd_kernels)
         
         # Cmdline
         cmdline_raw = cmdline_data.get("raw", "") if isinstance(cmdline_data, dict) else ""
         if cmdline_raw:
-            self._add_terminal_block("Cmdline", cmdline_raw)
+            self._add_terminal_block(_("Cmdline"), cmdline_raw)
         
         # EFI Boot Manager
         efi_verbose = ""
@@ -105,12 +105,12 @@ class MoreInfoRenderer(SectionRenderer):
         # Dmesg errors
         dmesg_raw = dmesg.get("raw", "")
         if dmesg_raw:
-            self._add_terminal_block("Dmesg error", dmesg_raw)
+            self._add_terminal_block(_("dmesg (errors)"), dmesg_raw)
         
         # Journal errors
         journal_raw = journal.get("raw", "")
         if journal_raw:
-            self._add_terminal_block("Journald error", journal_raw)
+            self._add_terminal_block(_("journalctl (errors)"), journal_raw)
     
     def _add_terminal_block(self, title: str, content: str) -> None:
         """Add a terminal-style text block."""
@@ -164,8 +164,8 @@ class MoreInfoRenderer(SectionRenderer):
                     sdio_text += f"  Uevent: {dev.get('uevent')}\n"
                 sdio_text += "\n"
         else:
-            sdio_text = "No SDIO devices detected"
-        self._add_terminal_block("SDIO", sdio_text)
+            sdio_text = _("No SDIO devices detected")
+        self._add_terminal_block(_("SDIO"), sdio_text)
     
     def _add_acpi_block(self, acpi_data: Dict) -> None:
         """Add ACPI interrupts block."""
@@ -176,4 +176,4 @@ class MoreInfoRenderer(SectionRenderer):
                     f"{i.get('name', '')}: {i.get('value', '')}" 
                     for i in acpi_interrupts
                 )
-                self._add_terminal_block("ACPI interrupts", acpi_text)
+                self._add_terminal_block(_("ACPI Interrupts"), acpi_text)

@@ -31,7 +31,7 @@ class BluetoothRenderer(SectionRenderer):
     
     def _render_device_card(self, device: Dict) -> None:
         """Render a Bluetooth device card."""
-        name = device.get("name", "Unknown Bluetooth Device")
+        name = device.get("name", _("Unknown Bluetooth Device"))
         vendor = device.get("vendor", "")
         bus_id = device.get("bus_id", "")
         chip_id = device.get("chip_id", "")

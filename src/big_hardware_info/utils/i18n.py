@@ -30,3 +30,4 @@ gettext.textdomain("big-hardware-info")
 
 # Export _ directly as the translation function with explicit type
 _: Callable[[str], str] = gettext.gettext
+ngettext: Callable[[str, str, int], str] = gettext.ngettext

@@ -12,7 +12,7 @@ from gi.repository import Gtk
 
 from big_hardware_info.ui import builders as ui
 from big_hardware_info.ui import highlighting
-from big_hardware_info.utils.i18n import _
+from big_hardware_info.utils.i18n import _, ngettext
 
 
 DEFAULT_MAX_LINES = 15
@@ -118,7 +118,8 @@ def _build_expander_row(
     row.set_margin_bottom(8)
 
     more_label = Gtk.Label(
-        label=f"... {total_lines - max_lines} " + _("more lines hidden")
+        label=ngettext("... %d more line hidden", "... %d more lines hidden", total_lines - max_lines)
+        % (total_lines - max_lines)
     )
     more_label.add_css_class("dim-label")
     more_label.add_css_class("caption")
@@ -156,10 +157,11 @@ def _on_toggle(
     if button.get_active():
         highlighting.apply_highlighting(buffer, full_text)
         button.set_label(_("Show less"))
-        label.set_text(_("Showing all") + f" {total_lines} " + _("lines"))
+        label.set_text(ngettext("Showing all %d line", "Showing all %d lines", total_lines) % total_lines)
     else:
         highlighting.apply_highlighting(buffer, short_text)
         button.set_label(_("Show all"))
         label.set_text(
-            f"... {total_lines - max_lines} " + _("more lines hidden")
+            ngettext("... %d more line hidden", "... %d more lines hidden", total_lines - max_lines)
+            % (total_lines - max_lines)
         )

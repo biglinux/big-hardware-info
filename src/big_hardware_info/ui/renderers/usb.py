@@ -10,7 +10,7 @@ from gi.repository import Gtk
 
 from big_hardware_info.ui import builders as ui
 from big_hardware_info.ui.renderers.base import SectionRenderer
-from big_hardware_info.utils.i18n import _
+from big_hardware_info.utils.i18n import _, ngettext
 from big_hardware_info.linux_hardware import linux_hardware_url
 
 
@@ -231,7 +231,7 @@ class UsbRenderer(SectionRenderer):
         if hub.get("mode"):
             details.append(_("Mode") + " " + str(hub["mode"]))
         if class_id:
-            details.append(f"Class: {class_id}")
+            details.append(_("Class: %s") % class_id)
         if chip_id:
             details.append(f"ID: {chip_id}")
         
@@ -269,7 +269,11 @@ class UsbRenderer(SectionRenderer):
         """Render system USB controllers in an expandable section."""
         expander = Gtk.Expander()
         expander.set_label(
-            _("System USB Controllers ({count} devices)").format(count=len(devices))
+            ngettext(
+                "System USB Controllers ({count} device)",
+                "System USB Controllers ({count} devices)",
+                len(devices),
+            ).format(count=len(devices))
         )
         expander.add_css_class("card")
         expander.set_margin_top(16)

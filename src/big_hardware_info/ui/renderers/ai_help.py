@@ -22,7 +22,7 @@ from big_hardware_info.utils.ai_prompts import (
     build_prompts,
     detect_reply_language,
 )
-from big_hardware_info.utils.i18n import _
+from big_hardware_info.utils.i18n import _, ngettext
 
 
 class AiHelpRenderer(SectionRenderer):
@@ -42,7 +42,9 @@ class AiHelpRenderer(SectionRenderer):
             groups_box.append(group)
 
         expander = Gtk.Expander(
-            label=_("Show prompt list (%d available)") % len(prompts),
+            label=ngettext(
+                "Show prompt list (%d available)", "Show prompt list (%d available)", len(prompts),
+            ) % len(prompts),
         )
         expander.set_expanded(False)
         expander.set_child(groups_box)
