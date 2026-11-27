@@ -5,7 +5,7 @@ import os
 import json
 import subprocess
 import logging
-from typing import Dict, List, Any, Optional
+from typing import Dict, List, Any
 
 logger = logging.getLogger(__name__)
 
@@ -17,6 +17,27 @@ class InxiParser:
         if "#" in key:
             return key.split("#")[-1]
         return key
+
+    def _ordered_fields(self, item: Dict[str, Any]) -> List[tuple]:
+        """Return (field, value) pairs of a non-empty inxi item in inxi's print order.
+
+        inxi's JSON keys are "NNN#a#b#field": the NNN prefix is the print
+        order, the dict order is Perl's hash order, and one item can repeat a
+        field (OpenGL's API version and its Mesa "v", each package manager's
+        "pm" and "pkgs").
+        """
+        return [
+            (self._clean_key(key), value)
+            for key, value in sorted(item.items())
+            if value not in (None, "", [])
+        ]
+
+    def _clean_item(self, item: Dict[str, Any]) -> Dict[str, Any]:
+        """Map each field of an inxi item to its first printed value."""
+        cleaned: Dict[str, Any] = {}
+        for field, value in self._ordered_fields(item):
+            cleaned.setdefault(field, value)
+        return cleaned
 
     def parse_full(
         self, data: List[Dict[str, Any]], filter_sensitive: bool = False,
@@ -198,11 +219,7 @@ class InxiParser:
         }
         
         for item in items:
-            cleaned = {}
-            for k, v in item.items():
-                clean_key = self._clean_key(k)
-                if v not in (None, "", []):
-                    cleaned[clean_key] = v
+            cleaned = self._clean_item(item)
             
             # CPU Info
             if "model" in cleaned:
@@ -272,11 +289,12 @@ class InxiParser:
             if "avg" in cleaned:
                 result["speed_current"] = cleaned["avg"]
             if "min/max" in cleaned:
+                # Hybrid CPUs list one maximum per core type: "800/4600:3300".
                 minmax = str(cleaned["min/max"]).split("/")
                 if len(minmax) == 2:
                     try:
                         result["speed_min"] = int(minmax[0])
-                        result["speed_max"] = int(minmax[1])
+                        result["speed_max"] = max(int(v) for v in minmax[1].split(":"))
                     except ValueError:
                         pass
             if "bogomips" in cleaned:
@@ -336,11 +354,7 @@ class InxiParser:
         ]
         
         for item in items:
-            cleaned = {}
-            for k, v in item.items():
-                clean_key = self._clean_key(k)
-                if v not in (None, "", []):
-                    cleaned[clean_key] = v
+            cleaned = self._clean_item(item)
             
             # GPU Devices
             if "Device" in cleaned:
@@ -453,11 +467,7 @@ class InxiParser:
         }
         
         for item in items:
-            cleaned = {}
-            for k, v in item.items():
-                clean_key = self._clean_key(k)
-                if v not in (None, "", []):
-                    cleaned[clean_key] = v
+            cleaned = self._clean_item(item)
             
             # System RAM info (from "RAM: total" entry)
             if "total" in cleaned and "Device" not in cleaned:
@@ -504,18 +514,10 @@ class InxiParser:
                         "serial": str(cleaned.get("serial", "")),
                     })
         
-        # Calculate used percentage
-        if result["total"] and result["used"]:
-            try:
-                total_match = re.search(r"([\d.]+)", result["total"])
-                used_match = re.search(r"([\d.]+)", result["used"])
-                if total_match and used_match:
-                    total_val = float(total_match.group(1))
-                    used_val = float(used_match.group(1))
-                    if total_val > 0:
-                        result["used_percent"] = round((used_val / total_val) * 100, 1)
-            except (ValueError, ZeroDivisionError):
-                pass
+        # inxi prints the share itself, "26.03 GiB (84.0%)", against available memory.
+        percent = re.search(r"\(([\d.]+)%\)", result["used"])
+        if percent:
+            result["used_percent"] = float(percent.group(1))
         
         return result
     
@@ -524,11 +526,7 @@ class InxiParser:
         result = {"devices": []}
         
         for item in items:
-            cleaned = {}
-            for k, v in item.items():
-                clean_key = self._clean_key(k)
-                if v not in (None, "", []):
-                    cleaned[clean_key] = v
+            cleaned = self._clean_item(item)
             
             if "Device" in cleaned:
                 device_type = cleaned.get("type", "").upper()
@@ -568,11 +566,7 @@ class InxiParser:
         current_device = None
         
         for item in items:
-            cleaned = {}
-            for k, v in item.items():
-                clean_key = self._clean_key(k)
-                if v not in (None, "", []):
-                    cleaned[clean_key] = v
+            cleaned = self._clean_item(item)
             
             # Hardware device entry
             if "Device" in cleaned:
@@ -617,9 +611,9 @@ class InxiParser:
                     "ipv6": cleaned.get("ipv6", ""),
                 }
                 
-                # Check if virtual interface
-                virtual_keywords = ["veth", "docker", "virbr", "br-", "vbox", "vmnet"]
-                is_virtual = any(x in interface_name.lower() for x in virtual_keywords)
+                # inxi lists an interface with no device under it as IF-ID
+                # (bridges, tunnels, VPNs such as tailscale0 or wg0).
+                is_virtual = "IF-ID" in cleaned
                 
                 if current_device:
                     current_device.update(interface_info)
@@ -752,11 +746,7 @@ class InxiParser:
         
         # Parse drives and Local Storage summary
         for item in items:
-            cleaned = {}
-            for k, v in item.items():
-                clean_key = self._clean_key(k)
-                if v not in (None, "", []):
-                    cleaned[clean_key] = v
+            cleaned = self._clean_item(item)
             
             # Local Storage summary
             if "Local Storage" in cleaned or "total" in cleaned:
@@ -778,6 +768,8 @@ class InxiParser:
                     drive_type = "NVMe"
                 if "nvme" in str(cleaned.get("ID", "")).lower():
                     drive_type = "NVMe"
+                elif str(cleaned.get("type", "")).upper() == "USB":
+                    drive_type = "USB"
                 
                 result["drives"].append({
                     "id": cleaned.get("ID", ""),
@@ -787,7 +779,7 @@ class InxiParser:
                     "type": drive_type,
                     "serial": cleaned.get("serial", ""),
                     "temp": cleaned.get("temp", ""),
-                    "speed": cleaned.get("speed", ""),
+                    "speed": cleaned.get("speed", "") or cleaned.get("spd", ""),
                     "lanes": cleaned.get("lanes", ""),
                     "firmware": cleaned.get("fw-rev", ""),
                     "scheme": cleaned.get("scheme", ""),
@@ -803,11 +795,7 @@ class InxiParser:
                 
                 if "Partition" in section_name and isinstance(value, list):
                     for item in value:
-                        cleaned = {}
-                        for k, v in item.items():
-                            clean_key = self._clean_key(k)
-                            if v not in (None, "", []):
-                                cleaned[clean_key] = v
+                        cleaned = self._clean_item(item)
                         
                         if "ID" in cleaned:
                             used_str = str(cleaned.get("used", ""))
@@ -830,11 +818,7 @@ class InxiParser:
                 
                 elif "Swap" in section_name and isinstance(value, list):
                     for item in value:
-                        cleaned = {}
-                        for k, v in item.items():
-                            clean_key = self._clean_key(k)
-                            if v not in (None, "", []):
-                                cleaned[clean_key] = v
+                        cleaned = self._clean_item(item)
                         
                         if "Kernel" in cleaned or "swappiness" in cleaned:
                             result["swap_kernel"] = {
@@ -882,11 +866,7 @@ class InxiParser:
         }
         
         for item in items:
-            cleaned = {}
-            for k, v in item.items():
-                clean_key = self._clean_key(k)
-                if v not in (None, "", []):
-                    cleaned[clean_key] = v
+            cleaned = self._clean_item(item)
             
             if "Host" in cleaned:
                 result["host"] = cleaned["Host"]
@@ -1032,11 +1012,7 @@ class InxiParser:
         }
         
         for item in items:
-            cleaned = {}
-            for k, v in item.items():
-                clean_key = self._clean_key(k)
-                if v not in (None, "", []):
-                    cleaned[clean_key] = v
+            cleaned = self._clean_item(item)
             
             if "ID" in cleaned or "charge" in cleaned:
                 result["present"] = True
@@ -1104,11 +1080,7 @@ class InxiParser:
         }
         
         for item in items:
-            cleaned = {}
-            for k, v in item.items():
-                clean_key = self._clean_key(k)
-                if v not in (None, "", []):
-                    cleaned[clean_key] = v
+            cleaned = self._clean_item(item)
             
             if "cpu" in cleaned:
                 temp_val = cleaned["cpu"]
@@ -1119,15 +1091,15 @@ class InxiParser:
                     if match:
                         result["temps"].append({"name": "CPU", "temp": float(match.group(1))})
             
-            if "mobo" in cleaned:
-                temp_val = cleaned["mobo"]
-                if isinstance(temp_val, (int, float)):
-                    result["temps"].append({"name": "Motherboard", "temp": temp_val})
-            
-            if "gpu" in cleaned:
-                temp_val = cleaned["gpu"]
-                if isinstance(temp_val, (int, float)):
-                    result["temps"].append({"name": "GPU", "temp": temp_val})
+            for key, name in (("mobo", "Motherboard"), ("gpu", "GPU")):
+                match = re.search(r"([\d.]+)", str(cleaned.get(key, "")))
+                if match:
+                    result["temps"].append({"name": name, "temp": float(match.group(1))})
+
+            # "fan-2": 864; a fan reading 0 rpm is a header with nothing on it.
+            for key, speed in cleaned.items():
+                if key.startswith("fan-") and isinstance(speed, (int, float)) and speed > 0:
+                    result["fans"].append({"name": key.replace("fan-", "Fan "), "speed": speed})
         
         # Run sensors command
         try:
@@ -1149,11 +1121,7 @@ class InxiParser:
         result = {}
         
         for item in items:
-            cleaned = {}
-            for k, v in item.items():
-                clean_key = self._clean_key(k)
-                if v not in (None, "", []):
-                    cleaned[clean_key] = v
+            cleaned = self._clean_item(item)
             
             if "total" in cleaned and "available" in cleaned:
                 result["memory_total"] = cleaned.get("total", "")
@@ -1177,8 +1145,11 @@ class InxiParser:
                 result["shell"] = cleaned.get("Shell", "")
                 result["shell_version"] = cleaned.get("v", "")
                 result["inxi_version"] = cleaned.get("inxi", "")
-                result["gcc_version"] = cleaned.get("gcc", "")
-                result["clang_version"] = cleaned.get("clang", "")
+
+            # -v8 prints gcc and clang in the item that starts with Compilers.
+            if "gcc" in cleaned or "clang" in cleaned:
+                result["gcc_version"] = str(cleaned.get("gcc", ""))
+                result["clang_version"] = str(cleaned.get("clang", ""))
             
             # Repos info
             if "Repos" in cleaned:
@@ -1191,11 +1162,7 @@ class InxiParser:
         result = {"devices": []}
         
         for item in items:
-            cleaned = {}
-            for k, v in item.items():
-                clean_key = self._clean_key(k)
-                if v not in (None, "", []):
-                    cleaned[clean_key] = v
+            cleaned = self._clean_item(item)
             
             if "Device" in cleaned:
                 result["devices"].append({
@@ -1218,11 +1185,7 @@ class InxiParser:
         current_section = None
         
         for item in items:
-            cleaned = {}
-            for k, v in item.items():
-                clean_key = self._clean_key(k)
-                if v not in (None, "", []):
-                    cleaned[clean_key] = v
+            cleaned = self._clean_item(item)
             
             if "CPU top" in cleaned:
                 current_section = "cpu"
@@ -1253,21 +1216,19 @@ class InxiParser:
         repo_name = ""
         for item in items:
             if isinstance(item, dict):
-                cleaned = {}
-                for k, v in item.items():
-                    clean_key = self._clean_key(k)
-                    if v not in (None, "", []):
-                        cleaned[clean_key] = v
+                cleaned = self._clean_item(item)
                 
                 # Packages info
                 if "Packages" in cleaned:
                     result["packages"]["total"] = str(cleaned.get("Packages", ""))
                 
-                # Package manager counts
-                if "pm" in cleaned:
-                    pm_name = cleaned.get("pm", "")
-                    pm_pkgs = cleaned.get("pkgs", 0)
-                    result["packages"][pm_name] = pm_pkgs
+                # Package manager counts: each "pm" is followed by its "pkgs".
+                pm_name = ""
+                for field, value in self._ordered_fields(item):
+                    if field == "pm":
+                        pm_name = value
+                    elif field == "pkgs" and pm_name:
+                        result["packages"][pm_name] = value
                 
                 # Repo server info
                 for key in cleaned:
@@ -1286,11 +1247,7 @@ class InxiParser:
         result = {"devices": [], "hubs": []}
         
         for item in items:
-            cleaned = {}
-            for k, v in item.items():
-                clean_key = self._clean_key(k)
-                if v not in (None, "", []):
-                    cleaned[clean_key] = v
+            cleaned = self._clean_item(item)
             
             # Hub entry
             if "Hub" in cleaned:

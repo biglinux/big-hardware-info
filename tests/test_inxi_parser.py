@@ -109,3 +109,54 @@ def test_battery_charge_is_percentage(charge: str, percent: float) -> None:
     # Forms from inxi's battery output (energy_now Wh, then energy_capacity %).
     parsed = InxiParser()._parse_battery_section([{"001#1#0#ID": "BAT0", "002#1#0#charge": charge}])
     assert parsed["charge"] == percent
+
+
+# Items from inxi 3.3.41 -v8 JSON; keys in a shuffled order, as Perl's hash
+# order gives them. Expected values are what inxi's own text output prints.
+OPENGL = {"001#0#2#v": "4.6.0", "000#1#1#API": "OpenGL", "004#0#3#v": "26.2.7-arch1.1",
+          "003#1#2#vendor": "mesa", "002#0#2#compat-v": "4.6"}
+VULKAN = {"001#0#2#v": "1.4.363", "000#1#1#API": "Vulkan", "002#0#2#layers": "14",
+          "007#0#4#v": "620.70.06", "003#1#2#device": "0"}
+REPOS = {"004#1#3#pkgs": 0, "007#1#2#pm": "pacman", "008#1#3#pkgs": 3326, "000#1#1#Packages": 3365,
+         "002#1#3#pkgs": 0, "015#1#3#pkgs": 33, "014#1#2#pm": "flatpak", "001#1#2#pm": "nix-default",
+         "003#1#2#pm": "nix-sys"}
+
+
+def test_api_versions_follow_print_order() -> None:
+    gpu = InxiParser()._parse_gpu_section([OPENGL, VULKAN])
+    assert gpu["opengl"]["version"] == "4.6.0"
+    assert gpu["vulkan"]["version"] == "1.4.363"
+
+
+def test_package_counts_per_manager() -> None:
+    packages = InxiParser()._parse_repos_section([REPOS])["packages"]
+    assert packages == {"total": "3365", "nix-default": 0, "nix-sys": 0, "pacman": 3326, "flatpak": 33}
+
+
+def test_hybrid_cpu_max_speed() -> None:
+    cpu = InxiParser()._parse_cpu_section([{"033#0#2#min/max": "800/4600:3300", "032#0#2#avg": 2461}])
+    assert (cpu["speed_min"], cpu["speed_max"]) == (800, 4600)
+
+
+def test_memory_percent_from_inxi() -> None:
+    memory = InxiParser()._parse_memory_section([
+        {"001#1#2#total": "8 GiB", "003#0#2#used": "812.5 MiB (10.4%)", "000#1#1#System RAM": ""},
+    ])
+    assert memory["used_percent"] == 10.4
+
+
+def test_sensor_strings_and_fans(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(inxi_parser.subprocess, "run", lambda *a, **k: subprocess.CompletedProcess(a, 1, "", ""))
+    sensors = InxiParser()._parse_sensors_section([
+        {"001#0#2#cpu": "32.0 C", "000#1#1#System Temperatures": "", "002#0#2#mobo": "37.0 C"},
+        {"005#0#2#fan-2": 864, "003#1#1#Fan Speeds (rpm)": "", "004#0#2#fan-1": 0},
+    ])
+    assert sensors["temps"] == [{"name": "CPU", "temp": 32.0}, {"name": "Motherboard", "temp": 37.0}]
+    assert sensors["fans"] == [{"name": "Fan 2", "speed": 864}]
+
+
+def test_compilers_from_info_item() -> None:
+    info = InxiParser()._parse_info_section([
+        {"019#1#1#Shell": "Bash", "015#1#1#Compilers": "", "017#0#2#gcc": "16.2.1", "016#0#2#clang": "23.1.5"},
+    ])
+    assert (info["gcc_version"], info["clang_version"]) == ("16.2.1", "23.1.5")
