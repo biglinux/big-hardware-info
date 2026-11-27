@@ -26,16 +26,9 @@ class MemorySectionView(HardwareSectionView):
     - Raw output (collapsible)
     """
 
-    def __init__(self, disk_data: Dict[str, Any] = None, **kwargs) -> None:
-        """
-        Initialize memory view.
-        
-        Args:
-            disk_data: Optional disk data containing swap information.
-            **kwargs: Additional arguments passed to parent.
-        """
+    def __init__(self, **kwargs) -> None:
         super().__init__(**kwargs)
-        self._disk_data = disk_data or {}
+        self._disk_data: Dict[str, Any] = {}
     
     def set_disk_data(self, disk_data: Dict[str, Any]) -> None:
         """
