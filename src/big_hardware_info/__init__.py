@@ -167,5 +167,8 @@ def run_report_command(save_path: str | None, upload: bool) -> int:
 
 
 def main() -> int:
+    # Started as "python3 -m", the program would be named __main__.py on the
+    # accessibility bus and in the window list.
+    GLib.set_prgname("big-hardware-info")
     app = BigHardwareInfoApplication()
     return app.run(sys.argv)
