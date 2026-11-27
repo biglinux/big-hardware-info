@@ -2,9 +2,9 @@
 Printers section renderer.
 """
 
-from typing import Dict
 
 import gi
+
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk
 
@@ -68,7 +68,7 @@ class PrintersRenderer(SectionRenderer):
         
         self.container.append(card)
     
-    def _render_printer_card(self, printer: Dict, default_printer: str) -> None:
+    def _render_printer_card(self, printer: dict, default_printer: str) -> None:
         """Render a single printer card."""
         card = ui.row(spacing=16)
         card.add_css_class("card")

@@ -6,9 +6,8 @@ Uses lsusb to gather information about USB devices.
 
 import logging
 import re
-from typing import List, Optional
-from .base_collector import BaseCollector
 
+from .base_collector import BaseCollector
 
 logger = logging.getLogger(__name__)
 
@@ -69,20 +68,19 @@ class UsbCollector(BaseCollector):
                 return first_half
         
         # Also check for leading duplicate word (e.g., "Lenovo Lenovo ...")
-        if len(words) >= 2:
-            if words[0].lower() == words[1].lower():
-                return " ".join(words[1:])
+        if len(words) >= 2 and words[0].lower() == words[1].lower():
+            return " ".join(words[1:])
         
         return name
     
-    def _get_device_list(self) -> List[dict]:
+    def _get_device_list(self) -> list[dict]:
         """
         Get list of USB devices with basic info.
         
         Returns:
             List of device dictionaries.
         """
-        success, stdout, stderr = self.run_command(["lsusb"])
+        success, stdout, _stderr = self.run_command(["lsusb"])
         
         if not success:
             return []
@@ -98,7 +96,7 @@ class UsbCollector(BaseCollector):
         
         return devices
     
-    def _parse_device_line(self, line: str) -> Optional[dict]:
+    def _parse_device_line(self, line: str) -> dict | None:
         """
         Parse a single lsusb output line.
         
@@ -111,37 +109,33 @@ class UsbCollector(BaseCollector):
         Returns:
             Dictionary with parsed device info, or None if parse fails.
         """
-        try:
-            # Pattern: Bus XXX Device XXX: ID XXXX:XXXX Name...
-            pattern = r"Bus\s+(\d+)\s+Device\s+(\d+):\s+ID\s+([0-9a-fA-F]{4}):([0-9a-fA-F]{4})\s*(.*)"
-            match = re.match(pattern, line)
+        # Pattern: Bus XXX Device XXX: ID XXXX:XXXX Name...
+        pattern = r"Bus\s+(\d+)\s+Device\s+(\d+):\s+ID\s+([0-9a-fA-F]{4}):([0-9a-fA-F]{4})\s*(.*)"
+        match = re.match(pattern, line)
             
-            if not match:
-                return None
-            
-            bus = match.group(1)
-            device_num = match.group(2)
-            vendor_id = match.group(3)
-            device_id = match.group(4)
-            raw_name = match.group(5).strip() or "Unknown Device"
-            
-            # Clean up duplicate vendor/product names
-            name = self._clean_duplicate_name(raw_name)
-            
-            
-            return {
-                "bus": bus,
-                "device": device_num,
-                "vendor_id": vendor_id,
-                "device_id": device_id,
-                "full_id": f"{vendor_id}:{device_id}",
-                "name": name,
-                "raw": line,
-            }
-            
-        except Exception as e:
-            logger.warning(f"Failed to parse USB line: {line}, error: {e}")
+        if not match:
             return None
+            
+        bus = match.group(1)
+        device_num = match.group(2)
+        vendor_id = match.group(3)
+        device_id = match.group(4)
+        raw_name = match.group(5).strip() or "Unknown Device"
+            
+        # Clean up duplicate vendor/product names
+        name = self._clean_duplicate_name(raw_name)
+            
+            
+        return {
+            "bus": bus,
+            "device": device_num,
+            "vendor_id": vendor_id,
+            "device_id": device_id,
+            "full_id": f"{vendor_id}:{device_id}",
+            "name": name,
+            "raw": line,
+        }
+            
     
     def _get_detailed_info(self) -> str:
         """
@@ -150,5 +144,5 @@ class UsbCollector(BaseCollector):
         Returns:
             Raw detailed output from lsusb -v.
         """
-        success, stdout, stderr = self.run_command(["lsusb", "-v"], timeout=60)
+        success, stdout, _stderr = self.run_command(["lsusb", "-v"], timeout=60)
         return stdout if success else ""

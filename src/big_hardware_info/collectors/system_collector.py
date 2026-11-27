@@ -4,11 +4,11 @@ System information collector.
 Gathers various system configuration and state information.
 """
 
-import os
 import logging
+import os
 import re
-from .base_collector import BaseCollector
 
+from .base_collector import BaseCollector
 
 logger = logging.getLogger(__name__)
 
@@ -85,6 +85,7 @@ class SystemCollector(BaseCollector):
                 try:
                     result[name] = future.result(timeout=10)
                 except Exception as e:
+                    logger.exception("System collector %s failed", name)
                     result[name] = {"error": str(e)}
         
         return result
@@ -163,8 +164,7 @@ class SystemCollector(BaseCollector):
         
         # Parse fstab entries
         entries = []
-        for line in content.split("\n"):
-            line = line.strip()
+        for line in map(str.strip, content.split("\n")):
             # Skip comments and empty lines
             if not line or line.startswith("#"):
                 continue
@@ -459,24 +459,21 @@ class SystemCollector(BaseCollector):
         Returns:
             Dictionary with install date estimate.
         """
-        try:
-            # Get oldest file in /etc
-            success, stdout, _ = self.run_command(["ls", "-lct", "/etc"])
+        # Get oldest file in /etc
+        success, stdout, _ = self.run_command(["ls", "-lct", "/etc"])
             
-            if success:
-                lines = stdout.split("\n")
-                if lines:
-                    # Last line is oldest
-                    oldest = lines[-1] if lines[-1].strip() else lines[-2] if len(lines) > 1 else ""
-                    parts = oldest.split()
-                    if len(parts) >= 8:
-                        date_str = " ".join(parts[5:8])
-                        return {
-                            "estimate": date_str,
-                            "method": "/etc oldest file",
-                        }
+        if success:
+            lines = stdout.split("\n")
+            if lines:
+                # Last line is oldest
+                oldest = lines[-1] if lines[-1].strip() else lines[-2] if len(lines) > 1 else ""
+                parts = oldest.split()
+                if len(parts) >= 8:
+                    date_str = " ".join(parts[5:8])
+                    return {
+                        "estimate": date_str,
+                        "method": "/etc oldest file",
+                    }
             
-            return {"error": "Could not determine install date"}
+        return {"error": "Could not determine install date"}
             
-        except Exception as e:
-            return {"error": str(e)}

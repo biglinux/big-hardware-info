@@ -3,8 +3,8 @@
 import json
 import logging
 import time
-from .base_collector import BaseCollector
 
+from .base_collector import BaseCollector
 
 logger = logging.getLogger(__name__)
 

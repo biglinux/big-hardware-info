@@ -12,9 +12,11 @@ import json
 import logging
 import os
 import threading
-from typing import Any, Callable, Dict, Optional, Tuple
+from collections.abc import Callable
+from typing import Any
 
 import gi
+
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 from gi.repository import Adw, GLib
@@ -27,7 +29,6 @@ from big_hardware_info.collectors.inxi_collector import (
 from big_hardware_info.collectors.inxi_parser import InxiParser
 from big_hardware_info.ui import builders as ui
 from big_hardware_info.utils.i18n import _
-
 
 logger = logging.getLogger(__name__)
 
@@ -59,7 +60,7 @@ class RootCollection(enum.Enum):
     FAILED = enum.auto()
 
 
-def collect_root_data() -> Tuple[RootCollection, Optional[Dict[str, Any]]]:
+def collect_root_data() -> tuple[RootCollection, dict[str, Any] | None]:
     """Run inxi as root and return its parsed data; call it off the main thread.
 
     No timeout: once inxi runs as root this process cannot kill it, and the
@@ -97,7 +98,7 @@ _UNKNOWN_VALUES = frozenset({"", "n/a"}) | _ROOT_MARKERS
 _ITEM_KEYS = ("slot", "id", "bus_id", "IF")
 
 
-def _item_key(item: Any) -> Optional[tuple]:
+def _item_key(item: Any) -> tuple | None:
     if isinstance(item, dict):
         for key in _ITEM_KEYS:
             if item.get(key):
@@ -149,7 +150,7 @@ class AdminDataController:
     def __init__(
         self,
         window,
-        on_complete: Callable[[Dict[str, Any]], None],
+        on_complete: Callable[[dict[str, Any]], None],
     ) -> None:
         """Initialize the controller.
 
@@ -196,7 +197,7 @@ class AdminDataController:
 
     def _finalize(
         self, button, progress: Adw.AlertDialog, hidden: threading.Event,
-        outcome: RootCollection, root_data: Optional[Dict[str, Any]],
+        outcome: RootCollection, root_data: dict[str, Any] | None,
     ) -> bool:
         if not hidden.is_set():
             progress.force_close()

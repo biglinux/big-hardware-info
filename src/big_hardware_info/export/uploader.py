@@ -4,18 +4,17 @@ File upload functionality.
 Provides upload to filebin.net for easy sharing of hardware reports.
 """
 
-import subprocess
-import logging
 import json
+import logging
 import os
-from typing import Tuple
+import subprocess
 
 from big_hardware_info.utils.i18n import _
 
 logger = logging.getLogger(__name__)
 
 
-def upload_to_filebin(file_path: str) -> Tuple[bool, str]:
+def upload_to_filebin(file_path: str) -> tuple[bool, str]:
     """
     Upload a file to filebin.net.
 
@@ -44,6 +43,7 @@ def upload_to_filebin(file_path: str) -> Tuple[bool, str]:
             capture_output=True,
             text=True,
             timeout=120,
+            check=False,
         )
     except subprocess.TimeoutExpired:
         return False, _create_friendly_error(

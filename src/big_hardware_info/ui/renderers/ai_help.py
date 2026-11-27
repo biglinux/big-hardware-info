@@ -10,6 +10,7 @@ UX:
 from __future__ import annotations
 
 import gi
+
 gi.require_version("Adw", "1")
 gi.require_version("Gtk", "4.0")
 from gi.repository import Adw, GLib, Gtk
@@ -62,7 +63,7 @@ class AiHelpRenderer(SectionRenderer):
 
     def _on_search_changed(
         self,
-        groups: dict[str, "Adw.PreferencesGroup"],
+        groups: dict[str, Adw.PreferencesGroup],
         expander: Gtk.Expander,
         query: str,
     ) -> None:

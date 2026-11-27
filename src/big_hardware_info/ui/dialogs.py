@@ -1,17 +1,18 @@
 """Export, share, and privacy dialogs for the hardware info app."""
 
+import logging
 import os
 import threading
-import logging
 from datetime import datetime
-from typing import Any, Optional
+from typing import Any
+
+import gi
 
 from big_hardware_info.utils.i18n import _
 
-import gi
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
-from gi.repository import Gtk, Adw, Gdk, GLib, Gio
+from gi.repository import Adw, Gdk, Gio, GLib, Gtk
 
 from big_hardware_info.ui import builders as ui
 from big_hardware_info.ui.admin_data import (
@@ -116,7 +117,7 @@ def show_export_file_dialog(
     dialog.set_title(_("Export Hardware Report"))
     dialog.set_modal(True)
 
-    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    timestamp = datetime.now().astimezone().strftime("%Y%m%d_%H%M%S")
     dialog.set_initial_name(f"big_hardware_info_{timestamp}.html")
 
     filter_html = Gtk.FileFilter()
@@ -167,7 +168,7 @@ def start_share_upload(
     def share_in_thread() -> None:
         import tempfile
 
-        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+        timestamp = datetime.now().astimezone().strftime("%Y%m%d_%H%M%S")
 
         try:
             from big_hardware_info.export.html_generator import write_html_report
@@ -211,7 +212,7 @@ def start_share_upload(
 
 def _resolve_export_data(
     window: Adw.ApplicationWindow, filter_sensitive: bool,
-) -> Optional[dict[str, Any]]:
+) -> dict[str, Any] | None:
     """Return the data to export: a filtered re-collection, or the root merge.
 
     Runs in a worker thread. None when the person dismissed the
@@ -358,7 +359,7 @@ def export_to_html(
     progress.connect("closed", lambda _dialog: cancelled.set())
     progress.present(window)
 
-    def finish(error: Optional[str]) -> bool:
+    def finish(error: str | None) -> bool:
         if not cancelled.is_set():
             cancelled.set()
             progress.close()
@@ -383,7 +384,7 @@ def export_to_html(
 def _on_export_complete(
     window: Adw.ApplicationWindow,
     file_path: str,
-    error: Optional[str] = None,
+    error: str | None = None,
 ) -> bool:
     if error:
         dialog = Adw.AlertDialog()

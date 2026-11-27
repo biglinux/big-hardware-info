@@ -2,17 +2,17 @@
 PCI section renderer.
 """
 
-from typing import Dict, List
 
 import gi
+
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk
 
+from big_hardware_info.linux_hardware import linux_hardware_url
 from big_hardware_info.ui import builders as ui
 from big_hardware_info.ui.renderers.base import SectionRenderer
 from big_hardware_info.utils.constants import PCI_INFRASTRUCTURE_KEYWORDS
 from big_hardware_info.utils.i18n import _, ngettext
-from big_hardware_info.linux_hardware import linux_hardware_url
 
 
 class PciRenderer(SectionRenderer):
@@ -70,7 +70,7 @@ class PciRenderer(SectionRenderer):
         lbl.set_margin_bottom(8)
         self.container.append(lbl)
     
-    def _render_device_card(self, device: Dict, inxi_lookup: Dict) -> None:
+    def _render_device_card(self, device: dict, inxi_lookup: dict) -> None:
         """Render a PCI device card."""
         slot = device.get("slot", "")
         inxi_device = inxi_lookup.get(slot, {})
@@ -137,7 +137,7 @@ class PciRenderer(SectionRenderer):
         
         self.container.append(card)
     
-    def _render_infrastructure_expander(self, devices: List[Dict], inxi_lookup: Dict) -> None:
+    def _render_infrastructure_expander(self, devices: list[dict], inxi_lookup: dict) -> None:
         """Render infrastructure devices in an expandable section."""
         expander = Gtk.Expander()
         expander.set_label(
@@ -162,7 +162,7 @@ class PciRenderer(SectionRenderer):
         expander.set_child(box)
         self.container.append(expander)
     
-    def _render_infrastructure_row(self, container: Gtk.Box, device: Dict, inxi_lookup: Dict) -> None:
+    def _render_infrastructure_row(self, container: Gtk.Box, device: dict, inxi_lookup: dict) -> None:
         """Render a single infrastructure device row."""
         slot = device.get("slot", "")
         inxi_device = inxi_lookup.get(slot, {})
@@ -228,7 +228,7 @@ class PciRenderer(SectionRenderer):
         
         container.append(row)
     
-    def _render_columns(self, left: List, right: List) -> Gtk.Box:
+    def _render_columns(self, left: list, right: list) -> Gtk.Box:
         """Render two-column layout."""
         columns = ui.row(spacing=0)
         

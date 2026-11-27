@@ -9,19 +9,23 @@ Architecture:
 - HardwareCollector: Orchestrates collection using both classes
 """
 
+import logging
 import threading
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
+from big_hardware_info.utils.ai_context import redact_identifiers
+
+from .ai_diagnostics_collector import AiDiagnosticsCollector
 from .base_collector import BaseCollector
 from .inxi_collector import InxiCollector
 from .inxi_parser import InxiParser
-from .pci_collector import PciCollector
-from .usb_collector import UsbCollector
-from .system_collector import SystemCollector
 from .logs_collector import LogsCollector
+from .pci_collector import PciCollector
+from .system_collector import SystemCollector
+from .usb_collector import UsbCollector
 from .webcam_collector import WebcamCollector
-from .ai_diagnostics_collector import AiDiagnosticsCollector
-from big_hardware_info.utils.ai_context import redact_identifiers
+
+logger = logging.getLogger(__name__)
 
 
 class HardwareCollector:
@@ -89,7 +93,7 @@ class HardwareCollector:
             progress_callback("inxi", 0.55)
         
         # Step 2: Parse the JSON data via InxiParser
-        if "data" in inxi_result and inxi_result["data"]:
+        if inxi_result.get("data"):
             parsed_data = self.inxi_parser.parse_full(inxi_result["data"], filter_sensitive)
             data.update(parsed_data)
         elif "error" in inxi_result:
@@ -126,6 +130,8 @@ class HardwareCollector:
                     else:
                         data[name] = result
                 except Exception as e:
+                    # One failing collector leaves the others' sections intact.
+                    logger.exception("Collector %s failed", name)
                     data[name] = {"error": str(e)}
                 
                 completed += 1
@@ -141,14 +147,14 @@ class HardwareCollector:
 
 
 __all__ = [
+    "AiDiagnosticsCollector",
     "BaseCollector",
+    "HardwareCollector",
     "InxiCollector",
     "InxiParser",
-    "PciCollector",
-    "UsbCollector",
-    "SystemCollector",
     "LogsCollector",
+    "PciCollector",
+    "SystemCollector",
+    "UsbCollector",
     "WebcamCollector",
-    "AiDiagnosticsCollector",
-    "HardwareCollector",
 ]

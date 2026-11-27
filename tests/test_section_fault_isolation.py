@@ -5,7 +5,7 @@ one renderer raises — that isolation is why the function exists. This
 test does NOT spin up GTK; it verifies the contract purely in Python.
 """
 
-from typing import List
+from typing import ClassVar
 
 from big_hardware_info.ui import sections
 
@@ -15,14 +15,14 @@ class _FakeWindow:
     sentinel object to pass around.
     """
 
-    hardware_data: dict = {}
+    hardware_data: ClassVar[dict] = {}
     content_container = None
 
 
 def test_render_all_isolates_a_raising_section() -> None:
     """One raising renderer does not abort the remaining sections."""
     window = _FakeWindow()
-    rendered: List[str] = []
+    rendered: list[str] = []
 
     def good(cat_id: str):
         def _fn(_window):

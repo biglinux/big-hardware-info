@@ -5,8 +5,8 @@ Gathers error and warning logs from dmesg and journald.
 """
 
 import logging
-from .base_collector import BaseCollector
 
+from .base_collector import BaseCollector
 
 logger = logging.getLogger(__name__)
 
@@ -60,8 +60,7 @@ class LogsCollector(BaseCollector):
         errors = []
         warnings = []
         
-        for line in stdout.split("\n"):
-            line = line.strip()
+        for line in map(str.strip, stdout.split("\n")):
             if not line:
                 continue
             

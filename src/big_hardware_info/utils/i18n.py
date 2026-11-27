@@ -1,11 +1,8 @@
-#!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-#
-# translation_utils.py - Utilities for translation support
-#
+"""Gettext setup for the application's translations."""
+
 import gettext
 import os
-from typing import Callable
+from collections.abc import Callable
 
 # Determine locale directory (works in AppImage and system install)
 locale_dir = "/usr/share/locale"  # Default for system install

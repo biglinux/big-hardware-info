@@ -11,7 +11,7 @@ section in its own ``try/except`` so a single failure can't blank the UI.
 from __future__ import annotations
 
 import logging
-from typing import Callable, Iterable, Tuple
+from collections.abc import Callable, Iterable
 
 from big_hardware_info.ui.renderers import (
     AiHelpRenderer,
@@ -35,7 +35,6 @@ from big_hardware_info.ui.views import (
     MemorySectionView,
     NetworkSectionView,
 )
-
 
 logger = logging.getLogger(__name__)
 
@@ -141,7 +140,7 @@ def _render_more_info(window) -> None:
 
 
 #: Declarative list of (category_id, renderer) tuples, in display order.
-SECTIONS: Tuple[Tuple[str, SectionRenderFn], ...] = (
+SECTIONS: tuple[tuple[str, SectionRenderFn], ...] = (
     ("summary", _render_summary),
     ("ai_help", _render_ai_help),
     ("cpu", _render_cpu),
@@ -166,7 +165,7 @@ SECTIONS: Tuple[Tuple[str, SectionRenderFn], ...] = (
 def render_all(
     window,
     add_section: Callable[[str, Callable[[], None]], None],
-    sections: Iterable[Tuple[str, SectionRenderFn]] = SECTIONS,
+    sections: Iterable[tuple[str, SectionRenderFn]] = SECTIONS,
 ) -> None:
     """Render every section, isolating exceptions per section.
 

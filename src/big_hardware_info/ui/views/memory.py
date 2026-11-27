@@ -4,14 +4,15 @@ Memory Section View for Hardware Reporter.
 Renders detailed memory/RAM information following GNOME HIG guidelines.
 """
 
-from typing import Dict, Any
+from typing import Any
 
 import gi
+
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk
 
-from big_hardware_info.ui.views.base import HardwareSectionView
 from big_hardware_info.ui import builders as ui
+from big_hardware_info.ui.views.base import HardwareSectionView
 from big_hardware_info.utils.i18n import _
 
 
@@ -28,9 +29,9 @@ class MemorySectionView(HardwareSectionView):
 
     def __init__(self, **kwargs) -> None:
         super().__init__(**kwargs)
-        self._disk_data: Dict[str, Any] = {}
+        self._disk_data: dict[str, Any] = {}
     
-    def set_disk_data(self, disk_data: Dict[str, Any]) -> None:
+    def set_disk_data(self, disk_data: dict[str, Any]) -> None:
         """
         Set disk data for swap information.
         
@@ -39,7 +40,7 @@ class MemorySectionView(HardwareSectionView):
         """
         self._disk_data = disk_data or {}
     
-    def render(self, data: Dict[str, Any]) -> None:
+    def render(self, data: dict[str, Any]) -> None:
         """
         Render memory information.
         
@@ -57,7 +58,7 @@ class MemorySectionView(HardwareSectionView):
         self._render_modules(data)
         self._render_swap_section()
     
-    def _render_hero_card(self, data: Dict[str, Any]) -> None:
+    def _render_hero_card(self, data: dict[str, Any]) -> None:
         """Render the main memory usage hero card."""
         hero_card = self.create_hero_card()
         
@@ -182,7 +183,7 @@ class MemorySectionView(HardwareSectionView):
 
         self.append(hero_card)
 
-    def _render_modules(self, data: Dict[str, Any]) -> None:
+    def _render_modules(self, data: dict[str, Any]) -> None:
         """Render memory modules (RAM sticks) section in a collapsible expander."""
         modules = data.get("modules", [])
 
@@ -206,7 +207,7 @@ class MemorySectionView(HardwareSectionView):
         expander.set_child(content)
         self.append(expander)
 
-    def _create_module_card(self, module: Dict[str, Any]) -> Gtk.Box:
+    def _create_module_card(self, module: dict[str, Any]) -> Gtk.Box:
         """
         Create a card for a memory module.
 
@@ -304,7 +305,7 @@ class MemorySectionView(HardwareSectionView):
         for swap in swap_entries:
             self._render_swap_entry(swap)
 
-    def _render_swap_kernel_settings(self, swap_kernel: Dict[str, Any]) -> None:
+    def _render_swap_kernel_settings(self, swap_kernel: dict[str, Any]) -> None:
         """Render swap kernel settings card."""
         settings_card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
         settings_card.add_css_class("card")
@@ -326,7 +327,7 @@ class MemorySectionView(HardwareSectionView):
         
         self.append(settings_card)
     
-    def _render_swap_entry(self, swap: Dict[str, Any]) -> None:
+    def _render_swap_entry(self, swap: dict[str, Any]) -> None:
         """Render a single swap entry card."""
         swap_card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
         swap_card.add_css_class("card")
@@ -405,7 +406,7 @@ class MemorySectionView(HardwareSectionView):
         
         self.append(swap_card)
     
-    def _copy_memory_data(self, data: Dict[str, Any]) -> None:
+    def _copy_memory_data(self, data: dict[str, Any]) -> None:
         """Copy memory data to clipboard as readable text."""
         lines = [
             _("=== Memory ==="),

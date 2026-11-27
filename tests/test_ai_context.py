@@ -6,7 +6,10 @@ from unittest.mock import patch
 import pytest
 
 from big_hardware_info.utils import ai_context
-from big_hardware_info.utils.ai_context import build_ai_support_context_text, redact_identifiers
+from big_hardware_info.utils.ai_context import (
+    build_ai_support_context_text,
+    redact_identifiers,
+)
 from big_hardware_info.utils.ai_prompts import build_prompts
 
 
@@ -79,7 +82,9 @@ def test_partuuid_redacted_for_ai() -> None:
 
 
 def test_prompts_hold_no_hostname() -> None:
-    from big_hardware_info.collectors.ai_diagnostics_collector import AiDiagnosticsCollector
+    from big_hardware_info.collectors.ai_diagnostics_collector import (
+        AiDiagnosticsCollector,
+    )
 
     outputs = {
         ("journalctl", "-b"): "Nov 27 14:16:00 desk-7 pipewire[9]: client bruno@desk-7 failed",
@@ -113,7 +118,10 @@ def test_context_lists_cpu_speed_and_disks() -> None:
 
 
 def test_full_check_prompt_bounded() -> None:
-    from big_hardware_info.utils.ai_prompts import FULL_CHECK_MAX_BYTES, build_full_check_prompt
+    from big_hardware_info.utils.ai_prompts import (
+        FULL_CHECK_MAX_BYTES,
+        build_full_check_prompt,
+    )
 
     data = {"ai_diag": {"rfkill": "0: phy0: Wireless LAN", "sensors": "y" * FULL_CHECK_MAX_BYTES,
                         "journal_err": "Nov 27 14:16:00 desk-7 kernel: oops"}}

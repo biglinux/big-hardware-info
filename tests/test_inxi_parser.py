@@ -13,7 +13,6 @@ import pytest
 from big_hardware_info.collectors import inxi_parser
 from big_hardware_info.collectors.inxi_parser import InxiParser
 
-
 BASELINE_KEYS = {
     "cpu", "gpu", "memory", "audio", "network",
     "disk", "machine", "system", "battery", "sensors", "bluetooth",

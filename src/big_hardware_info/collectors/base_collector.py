@@ -2,15 +2,13 @@
 Base class for hardware data collectors.
 """
 
+import logging
 import os
 import pty
-import subprocess
-import logging
 import shutil
+import subprocess
 import tempfile
-from typing import Optional, Tuple
 from abc import ABC, abstractmethod
-
 
 logger = logging.getLogger(__name__)
 
@@ -49,13 +47,12 @@ class BaseCollector(ABC):
         Returns:
             Dictionary containing the collected information.
         """
-        pass
     
     def run_command(
         self,
         command: list,
-        timeout: Optional[int] = 30,
-    ) -> Tuple[bool, str, str]:
+        timeout: int | None = 30,
+    ) -> tuple[bool, str, str]:
         """
         Run a command and return its output.
         
@@ -72,8 +69,8 @@ class BaseCollector(ABC):
     def run_command_status(
         self,
         command: list,
-        timeout: Optional[int] = 30,
-    ) -> Tuple[Optional[int], str, str]:
+        timeout: int | None = 30,
+    ) -> tuple[int | None, str, str]:
         """Run a command; return its exit status (None when it could not run or end), stdout and stderr."""
         try:
             # Use regular temporary files instead of stdout/stderr pipes.
@@ -90,6 +87,7 @@ class BaseCollector(ABC):
                 try:
                     result = subprocess.run(
                         command,
+                        check=False,
                         stdout=stdout_file,
                         stderr=stderr_file,
                         text=True,
@@ -115,7 +113,7 @@ class BaseCollector(ABC):
         except FileNotFoundError as e:
             logger.error(f"Command not found: {e}")
             return None, "", str(e)
-        except Exception as e:
+        except OSError as e:
             logger.error(f"Error running command {command}: {e}")
             return None, "", str(e)
     
@@ -131,7 +129,7 @@ class BaseCollector(ABC):
         """
         return shutil.which(command) is not None
     
-    def read_file(self, path: str) -> Optional[str]:
+    def read_file(self, path: str) -> str | None:
         """
         Read contents of a file.
         
@@ -142,9 +140,9 @@ class BaseCollector(ABC):
             File contents or None if file doesn't exist or can't be read.
         """
         try:
-            with open(path, "r", encoding="utf-8", errors="replace") as f:
+            with open(path, encoding="utf-8", errors="replace") as f:
                 return f.read().strip()
-        except (FileNotFoundError, PermissionError, IOError) as e:
+        except (OSError, FileNotFoundError, PermissionError) as e:
             logger.debug(f"Could not read {path}: {e}")
             return None
     

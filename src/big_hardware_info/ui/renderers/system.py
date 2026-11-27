@@ -2,9 +2,9 @@
 System information section renderer.
 """
 
-from typing import Dict, List, Tuple
 
 import gi
+
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk
 
@@ -52,13 +52,13 @@ class SystemRenderer(SectionRenderer):
         self._render_repos_section()
         
     
-    def _build_shell_display(self, data: Dict) -> str:
+    def _build_shell_display(self, data: dict) -> str:
         """Build shell display string."""
         shell = data.get("shell", "")
         version = data.get("shell_version", "")
         return f"{shell} v{version}" if version else shell
     
-    def _build_kernel_display(self, data: Dict) -> str:
+    def _build_kernel_display(self, data: dict) -> str:
         """Build kernel display string."""
         kernel = data.get("kernel", "")
         arch = data.get("kernel_arch", "")
@@ -70,7 +70,7 @@ class SystemRenderer(SectionRenderer):
             kernel += ")"
         return kernel
     
-    def _build_compilers_display(self, data: Dict) -> str:
+    def _build_compilers_display(self, data: dict) -> str:
         """Build compilers display string."""
         compilers = []
         if data.get("gcc_version"):
@@ -79,7 +79,7 @@ class SystemRenderer(SectionRenderer):
             compilers.append(f"clang: {data['clang_version']}")
         return ", ".join(compilers) if compilers else ""
     
-    def _render_os_card(self, data: Dict, kernel_display: str, shell_display: str) -> None:
+    def _render_os_card(self, data: dict, kernel_display: str, shell_display: str) -> None:
         """Render the main OS info card."""
         card = ui.card()
         
@@ -137,11 +137,11 @@ class SystemRenderer(SectionRenderer):
         
         self.container.append(card)
     
-    def _filter_items(self, items: List[Tuple]) -> List[Tuple]:
+    def _filter_items(self, items: list[tuple]) -> list[tuple]:
         """Filter out empty values."""
         return [(l, v) for l, v in items if v and v not in ("N/A", "Unknown", "?", "")]
     
-    def _render_columns(self, left: List[Tuple], right: List[Tuple]) -> Gtk.Box:
+    def _render_columns(self, left: list[tuple], right: list[tuple]) -> Gtk.Box:
         """Render two-column layout."""
         columns = ui.row(spacing=0)
         
@@ -194,7 +194,7 @@ class SystemRenderer(SectionRenderer):
         expander.set_child(box)
         self.container.append(expander)
     
-    def _render_process_list(self, container: Gtk.Box, title: str, processes: List[Dict], value_key: str) -> None:
+    def _render_process_list(self, container: Gtk.Box, title: str, processes: list[dict], value_key: str) -> None:
         """Render a list of processes."""
         title_lbl = ui.heading(title)
         title_lbl.set_halign(Gtk.Align.START)

@@ -2,9 +2,9 @@
 More Info section renderer.
 """
 
-from typing import Dict
 
 import gi
+
 gi.require_version("Gtk", "4.0")
 
 from big_hardware_info.ui.renderers.base import SectionRenderer
@@ -112,7 +112,7 @@ class MoreInfoRenderer(SectionRenderer):
         """Add a terminal-style text block."""
         self.window._add_terminal_block(title, content)
     
-    def _add_pci_block(self, pci_data: Dict) -> None:
+    def _add_pci_block(self, pci_data: dict) -> None:
         """Add PCI devices block."""
         pci_devices = pci_data.get("devices", []) if isinstance(pci_data, dict) else pci_data
         if pci_devices:
@@ -121,7 +121,7 @@ class MoreInfoRenderer(SectionRenderer):
                 pci_text = str(pci_devices)
             self._add_terminal_block("lspci -nn", pci_text)
     
-    def _add_usb_block(self, usb_data: Dict) -> None:
+    def _add_usb_block(self, usb_data: dict) -> None:
         """Add USB devices block."""
         usb_devices = usb_data.get("devices", []) if isinstance(usb_data, dict) else usb_data
         if usb_devices:
@@ -144,7 +144,7 @@ class MoreInfoRenderer(SectionRenderer):
             if v4l2_text:
                 self._add_terminal_block("v4l2-ctl --all", v4l2_text)
     
-    def _add_sdio_block(self, sdio_data: Dict) -> None:
+    def _add_sdio_block(self, sdio_data: dict) -> None:
         """Add SDIO devices block."""
         sdio_devices = []
         if isinstance(sdio_data, dict):
@@ -163,7 +163,7 @@ class MoreInfoRenderer(SectionRenderer):
             sdio_text = _("No SDIO devices detected")
         self._add_terminal_block(_("SDIO"), sdio_text)
     
-    def _add_acpi_block(self, acpi_data: Dict) -> None:
+    def _add_acpi_block(self, acpi_data: dict) -> None:
         """Add ACPI interrupts block."""
         if isinstance(acpi_data, dict):
             acpi_interrupts = acpi_data.get("interrupts", [])

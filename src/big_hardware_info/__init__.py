@@ -1,23 +1,23 @@
 """Big Hardware Info application package."""
 
+import logging
 import os
 import sys
-import logging
 import tempfile
+
 import gi
 
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 
-from gi.repository import Gtk, Adw, Gio, GLib  # noqa: E402
+from gi.repository import Adw, Gio, GLib, Gtk
 
-from big_hardware_info.collectors import HardwareCollector  # noqa: E402
-from big_hardware_info.export import upload_to_filebin, write_html_report  # noqa: E402
-from big_hardware_info.ui import MainWindow  # noqa: E402
-from big_hardware_info.utils.config import AppConfig  # noqa: E402
-from big_hardware_info.utils.i18n import _  # noqa: E402
-from big_hardware_info.utils.constants import AppInfo  # noqa: E402
-
+from big_hardware_info.collectors import HardwareCollector
+from big_hardware_info.export import upload_to_filebin, write_html_report
+from big_hardware_info.ui import MainWindow
+from big_hardware_info.utils.config import AppConfig
+from big_hardware_info.utils.constants import AppInfo
+from big_hardware_info.utils.i18n import _
 
 logging.basicConfig(
     level=logging.INFO,

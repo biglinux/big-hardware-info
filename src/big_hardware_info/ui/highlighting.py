@@ -3,10 +3,10 @@
 import re
 
 import gi
+
 gi.require_version("Adw", "1")
 gi.require_version("Gtk", "4.0")
 from gi.repository import Adw, Gtk
-
 
 # GNOME palette shades: the light set keeps 4.5:1 contrast on the light
 # terminal background (#f1f1f2), the dark set on the dark one.
@@ -61,9 +61,10 @@ def detect_content_type(text: str) -> str:
     
     # Check for fstab
     for line in lines[:10]:
-        if 'UUID=' in line or 'LABEL=' in line:
-            if any(fs in line for fs in ['ext4', 'btrfs', 'xfs', 'vfat', 'ntfs', 'swap', 'tmpfs']):
-                return 'fstab'
+        if ('UUID=' in line or 'LABEL=' in line) and any(
+            fs in line for fs in ['ext4', 'btrfs', 'xfs', 'vfat', 'ntfs', 'swap', 'tmpfs']
+        ):
+            return 'fstab'
         if line.strip().startswith('#') and 'fstab' in line.lower():
             return 'fstab'
     
@@ -88,9 +89,10 @@ def detect_content_type(text: str) -> str:
             return 'efibootmgr'
     
     # Check for ACPI interrupts (/proc/interrupts)
-    if any('CPU' in line for line in lines[:2]):
-        if any('IO-APIC' in line or 'PCI-MSI' in line for line in lines[:10]):
-            return 'interrupts'
+    if any('CPU' in line for line in lines[:2]) and any(
+        'IO-APIC' in line or 'PCI-MSI' in line for line in lines[:10]
+    ):
+        return 'interrupts'
     
     # Check for journalctl
     for line in lines[:5]:
@@ -525,8 +527,5 @@ def _highlight_generic(buffer: Gtk.TextBuffer, text: str) -> None:
     ]
     
     for pattern, tag in patterns:
-        try:
-            flags = re.MULTILINE | re.IGNORECASE if 'error' in pattern.lower() or 'enabled' in pattern.lower() else re.MULTILINE
-            _apply_pattern(buffer, text, pattern, tag, flags=flags)
-        except Exception:
-            pass
+        flags = re.MULTILINE | re.IGNORECASE if 'error' in pattern.lower() or 'enabled' in pattern.lower() else re.MULTILINE
+        _apply_pattern(buffer, text, pattern, tag, flags=flags)

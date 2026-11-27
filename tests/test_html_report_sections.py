@@ -49,12 +49,12 @@ def test_page_landmarks_for_assistive_tech() -> None:
 
 
 def test_repeated_log_messages_collapse() -> None:
-    journal = "\n".join([
-        "Nov 27 14:16:00 host pipewire[10]: spa.bluez5: no device",
-        "Nov 27 14:16:01 host kernel: usb 1-2: reset",
-        "Nov 27 14:16:05 host pipewire[11]: spa.bluez5: no device",
-        "Nov 27 14:16:09 host pipewire[12]: spa.bluez5: no device",
-    ])
+    journal = (
+        "Nov 27 14:16:00 host pipewire[10]: spa.bluez5: no device\n"
+        "Nov 27 14:16:01 host kernel: usb 1-2: reset\n"
+        "Nov 27 14:16:05 host pipewire[11]: spa.bluez5: no device\n"
+        "Nov 27 14:16:09 host pipewire[12]: spa.bluez5: no device"
+    )
     report = _report({"logs": {"journal_errors": {"raw": journal}}})
     assert "14:16:00 host pipewire[10]" not in report
     assert "14:16:09 host pipewire[12]: spa.bluez5: no device  (×3)" in report

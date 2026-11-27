@@ -2,9 +2,9 @@
 Battery section renderer.
 """
 
-from typing import Dict, List, Tuple
 
 import gi
+
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk
 
@@ -57,7 +57,7 @@ class BatteryRenderer(SectionRenderer):
             self._render_battery_card(battery)
         
     
-    def _render_battery_card(self, battery: Dict) -> None:
+    def _render_battery_card(self, battery: dict) -> None:
         """Render a single battery card."""
         # Parse charge
         charge = battery.get("charge", 0)
@@ -130,11 +130,11 @@ class BatteryRenderer(SectionRenderer):
         
         self.container.append(card)
     
-    def _filter_items(self, items: List[Tuple[str, str]]) -> List[Tuple[str, str]]:
+    def _filter_items(self, items: list[tuple[str, str]]) -> list[tuple[str, str]]:
         """Filter out empty/NA items."""
         return [(l, v) for l, v in items if v and v not in ("N/A", "Unknown", "?", "")]
     
-    def _render_columns(self, left: List[Tuple], right: List[Tuple]) -> Gtk.Box:
+    def _render_columns(self, left: list[tuple], right: list[tuple]) -> Gtk.Box:
         """Render two-column layout."""
         columns = ui.row(spacing=0)
         

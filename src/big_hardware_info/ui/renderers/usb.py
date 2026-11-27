@@ -2,25 +2,25 @@
 USB section renderer.
 """
 
-from typing import Dict, List
 
 import gi
+
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk
 
+from big_hardware_info.linux_hardware import linux_hardware_url
 from big_hardware_info.ui import builders as ui
 from big_hardware_info.ui.renderers.base import SectionRenderer
 from big_hardware_info.utils.i18n import _, ngettext
-from big_hardware_info.linux_hardware import linux_hardware_url
 
 
 class UsbRenderer(SectionRenderer):
     """Renderer for USB devices section."""
     
-    SYSTEM_KEYWORDS = [
+    SYSTEM_KEYWORDS = (
         "root hub", "linux foundation", "rate matching hub",
         "host controller", "usb controller"
-    ]
+    )
     
     def render(self) -> None:
         """Render USB device information."""
@@ -35,7 +35,7 @@ class UsbRenderer(SectionRenderer):
         else:
             self.show_no_data(_("No USB devices found"))
     
-    def _render_inxi_data(self, data: Dict) -> None:
+    def _render_inxi_data(self, data: dict) -> None:
         """Render USB data from inxi."""
         devices = data.get("devices", [])
         hubs = data.get("hubs", [])
@@ -48,7 +48,7 @@ class UsbRenderer(SectionRenderer):
         if hubs:
             self._render_hubs_expander(hubs)
     
-    def _render_lsusb_data(self, data: Dict) -> None:
+    def _render_lsusb_data(self, data: dict) -> None:
         """Render USB data from lsusb."""
         devices = data.get("devices", [])
         
@@ -80,7 +80,7 @@ class UsbRenderer(SectionRenderer):
         lbl.set_margin_bottom(8)
         self.container.append(lbl)
     
-    def _render_inxi_device_card(self, device: Dict) -> None:
+    def _render_inxi_device_card(self, device: dict) -> None:
         """Render a USB device card using inxi data."""
         name = device.get("name", "")
         info = device.get("info", name)
@@ -147,7 +147,7 @@ class UsbRenderer(SectionRenderer):
         
         self.container.append(card)
     
-    def _render_lsusb_device_card(self, device: Dict, container: Gtk.Box = None) -> None:
+    def _render_lsusb_device_card(self, device: dict, container: Gtk.Box = None) -> None:
         """Render a USB device card using lsusb data."""
         target = container or self.container
         
@@ -183,7 +183,7 @@ class UsbRenderer(SectionRenderer):
         card = ui.two_column_card(name, left_items, right_items, title_widgets)
         target.append(card)
     
-    def _render_hubs_expander(self, hubs: List[Dict]) -> None:
+    def _render_hubs_expander(self, hubs: list[dict]) -> None:
         """Render USB hubs in an expandable section."""
         expander = Gtk.Expander()
         expander.set_label(_("USB Hubs & Controllers") + f" ({len(hubs)})")
@@ -202,7 +202,7 @@ class UsbRenderer(SectionRenderer):
         expander.set_child(box)
         self.container.append(expander)
     
-    def _render_hub_row(self, container: Gtk.Box, hub: Dict) -> None:
+    def _render_hub_row(self, container: Gtk.Box, hub: dict) -> None:
         """Render a single hub row."""
         row = ui.row(spacing=12)
         
@@ -265,7 +265,7 @@ class UsbRenderer(SectionRenderer):
         
         container.append(row)
     
-    def _render_system_usb_expander(self, devices: List[Dict]) -> None:
+    def _render_system_usb_expander(self, devices: list[dict]) -> None:
         """Render system USB controllers in an expandable section."""
         expander = Gtk.Expander()
         expander.set_label(
@@ -287,7 +287,7 @@ class UsbRenderer(SectionRenderer):
         expander.set_child(box)
         self.container.append(expander)
     
-    def _render_columns(self, left: List, right: List) -> Gtk.Box:
+    def _render_columns(self, left: list, right: list) -> Gtk.Box:
         """Render two-column layout."""
         columns = ui.row(spacing=0)
         

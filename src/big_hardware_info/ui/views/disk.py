@@ -4,9 +4,10 @@ Disk/Storage Section View for Hardware Reporter.
 Renders detailed disk and partition information following GNOME HIG guidelines.
 """
 
-from typing import Dict, Any
+from typing import Any
 
 import gi
+
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk
 
@@ -24,7 +25,7 @@ class DiskSectionView(HardwareSectionView):
     - Mounted partitions with usage indicators
     """
 
-    def render(self, data: Dict[str, Any]) -> None:
+    def render(self, data: dict[str, Any]) -> None:
         """
         Render disk information.
         
@@ -50,7 +51,7 @@ class DiskSectionView(HardwareSectionView):
         if partitions:
             self._render_partitions(partitions)
     
-    def _render_storage_summary(self, data: Dict[str, Any]) -> None:
+    def _render_storage_summary(self, data: dict[str, Any]) -> None:
         """Render total storage summary card."""
         total_size = data.get("total_size", "")
         used = data.get("used", "")
@@ -114,7 +115,7 @@ class DiskSectionView(HardwareSectionView):
             card = self._create_drive_card(drive)
             self.append(card)
     
-    def _create_drive_card(self, drive: Dict[str, Any]) -> Gtk.Box:
+    def _create_drive_card(self, drive: dict[str, Any]) -> Gtk.Box:
         """Create a card for a storage drive."""
         model = drive.get("model", _("Unknown Drive"))
         
@@ -229,7 +230,7 @@ class DiskSectionView(HardwareSectionView):
             card = self._create_partition_card(part_info)
             self.append(card)
     
-    def _create_partition_card(self, part_info: Dict[str, Any]) -> Gtk.Box:
+    def _create_partition_card(self, part_info: dict[str, Any]) -> Gtk.Box:
         """Create a card for a partition."""
         card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
         card.add_css_class("card")
@@ -310,7 +311,7 @@ class DiskSectionView(HardwareSectionView):
         
         return card
     
-    def _create_copy_button(self, device: Dict[str, Any], name: str) -> Gtk.Button:
+    def _create_copy_button(self, device: dict[str, Any], name: str) -> Gtk.Button:
         """Create a copy button for device data."""
         btn = Gtk.Button()
         btn.set_icon_name("edit-copy-symbolic")
@@ -320,7 +321,7 @@ class DiskSectionView(HardwareSectionView):
         btn.connect("clicked", lambda b, d=device, n=name: self._copy_device_data(d, n))
         return btn
     
-    def _copy_device_data(self, device: Dict[str, Any], name: str) -> None:
+    def _copy_device_data(self, device: dict[str, Any], name: str) -> None:
         """Copy device data to clipboard."""
         lines = [f"=== {name} ===", ""]
         

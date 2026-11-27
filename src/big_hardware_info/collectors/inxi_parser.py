@@ -1,11 +1,12 @@
 """Parse inxi JSON output into structured hardware data (no command execution)."""
 
-import re
-import os
+import contextlib
 import json
-import subprocess
 import logging
-from typing import Dict, List, Any
+import os
+import re
+import subprocess
+from typing import Any
 
 logger = logging.getLogger(__name__)
 
@@ -18,7 +19,7 @@ class InxiParser:
             return key.split("#")[-1]
         return key
 
-    def _ordered_fields(self, item: Dict[str, Any]) -> List[tuple]:
+    def _ordered_fields(self, item: dict[str, Any]) -> list[tuple]:
         """Return (field, value) pairs of a non-empty inxi item in inxi's print order.
 
         inxi's JSON keys are "NNN#a#b#field": the NNN prefix is the print
@@ -32,23 +33,23 @@ class InxiParser:
             if value not in (None, "", [])
         ]
 
-    def _clean_item(self, item: Dict[str, Any]) -> Dict[str, Any]:
+    def _clean_item(self, item: dict[str, Any]) -> dict[str, Any]:
         """Map each field of an inxi item to its first printed value."""
-        cleaned: Dict[str, Any] = {}
+        cleaned: dict[str, Any] = {}
         for field, value in self._ordered_fields(item):
             cleaned.setdefault(field, value)
         return cleaned
 
     def parse_full(
-        self, data: List[Dict[str, Any]], filter_sensitive: bool = False,
-    ) -> Dict[str, Any]:
+        self, data: list[dict[str, Any]], filter_sensitive: bool = False,
+    ) -> dict[str, Any]:
         """Convert inxi's list-of-section dicts into category-keyed structures.
 
         With ``filter_sensitive``, the network section skips the interface,
         gateway and DNS addresses read from the system, so it holds no more
         than the ``inxi -z`` output it came from.
         """
-        result: Dict[str, Any] = {
+        result: dict[str, Any] = {
             "cpu": {},
             "gpu": {},
             "memory": {},
@@ -109,7 +110,7 @@ class InxiParser:
 
         return result
 
-    def _extract_pci_devices(self, parsed_data: Dict[str, Any]) -> Dict[str, Any]:
+    def _extract_pci_devices(self, parsed_data: dict[str, Any]) -> dict[str, Any]:
         """Consolidate PCI devices from GPU/Audio/Network (inxi has no PCI section)."""
         devices = []
         seen_bus_ids = set()
@@ -138,8 +139,7 @@ class InxiParser:
         for device in audio_devices:
             bus_id = device.get("bus_id", "")
             # Only include PCI devices (bus_id format like XX:XX.X)
-            if bus_id and ":" in bus_id and "-" not in bus_id:
-                if bus_id not in seen_bus_ids:
+            if bus_id and ":" in bus_id and "-" not in bus_id and bus_id not in seen_bus_ids:
                     seen_bus_ids.add(bus_id)
                     devices.append({
                         "name": device.get("name", ""),
@@ -159,8 +159,7 @@ class InxiParser:
         for device in network_devices:
             bus_id = device.get("bus_id", "")
             # Only include PCI devices
-            if bus_id and ":" in bus_id and "-" not in bus_id:
-                if bus_id not in seen_bus_ids:
+            if bus_id and ":" in bus_id and "-" not in bus_id and bus_id not in seen_bus_ids:
                     seen_bus_ids.add(bus_id)
                     devices.append({
                         "name": device.get("name", ""),
@@ -187,7 +186,7 @@ class InxiParser:
     # SECTION PARSERS - Parse specific hardware categories
     # =========================================================================
     
-    def _parse_cpu_section(self, items: List[Dict]) -> Dict[str, Any]:
+    def _parse_cpu_section(self, items: list[dict]) -> dict[str, Any]:
         """Parse CPU data from inxi JSON section."""
         result = {
             "model": "",
@@ -327,7 +326,7 @@ class InxiParser:
         
         return result
     
-    def _parse_gpu_section(self, items: List[Dict]) -> Dict[str, Any]:
+    def _parse_gpu_section(self, items: list[dict]) -> dict[str, Any]:
         """Parse GPU data from inxi JSON section."""
         result = {
             "devices": [],
@@ -453,7 +452,7 @@ class InxiParser:
         
         return result
     
-    def _parse_memory_section(self, items: List[Dict]) -> Dict[str, Any]:
+    def _parse_memory_section(self, items: list[dict]) -> dict[str, Any]:
         """Parse memory data from inxi JSON section."""
         result = {
             "total": "",
@@ -474,9 +473,8 @@ class InxiParser:
             # System RAM info (from "RAM: total" entry)
             if "total" in cleaned and "Device" not in cleaned:
                 total_str = str(cleaned.get("total", ""))
-                if "GiB" in total_str or "GB" in total_str:
-                    if not result["total"]:
-                        result["total"] = total_str
+                if ("GiB" in total_str or "GB" in total_str) and not result["total"]:
+                    result["total"] = total_str
             if "used" in cleaned and not result["used"]:
                 result["used"] = str(cleaned["used"])
             if "available" in cleaned and not result["available"]:
@@ -523,7 +521,7 @@ class InxiParser:
         
         return result
     
-    def _parse_audio_section(self, items: List[Dict]) -> Dict[str, Any]:
+    def _parse_audio_section(self, items: list[dict]) -> dict[str, Any]:
         """Parse audio data from inxi JSON section."""
         result = {"devices": []}
         
@@ -560,8 +558,8 @@ class InxiParser:
         return result
     
     def _parse_network_section(
-        self, items: List[Dict], filter_sensitive: bool,
-    ) -> Dict[str, Any]:
+        self, items: list[dict], filter_sensitive: bool,
+    ) -> dict[str, Any]:
         """Parse network data from inxi JSON section."""
         result = {"devices": [], "virtual_devices": []}
         
@@ -643,14 +641,15 @@ class InxiParser:
         
         return result
     
-    def _add_ip_addresses(self, devices: List[Dict[str, Any]]) -> None:
+    def _add_ip_addresses(self, devices: list[dict[str, Any]]) -> None:
         """Add IP addresses to network devices from system."""
         try:
             result = subprocess.run(
                 ["ip", "-j", "addr"],
                 capture_output=True,
                 text=True,
-                timeout=5
+                timeout=5,
+                check=False,
             )
             
             if result.returncode == 0:
@@ -679,10 +678,10 @@ class InxiParser:
                             device["ip"] = ip_map[ifname]["ipv4"]
                         if not device.get("ipv6"):
                             device["ipv6"] = ip_map[ifname]["ipv6"]
-        except Exception as e:
+        except (OSError, subprocess.SubprocessError, ValueError) as e:
             logger.debug(f"Failed to get IP addresses: {e}")
     
-    def _get_network_routing_info(self) -> Dict[str, Any]:
+    def _get_network_routing_info(self) -> dict[str, Any]:
         """Get network routing information (gateway, DNS)."""
         result = {"gateway": "", "dns_servers": [], "gateway_interface": ""}
         
@@ -692,7 +691,8 @@ class InxiParser:
                 ["ip", "route", "show", "default"],
                 capture_output=True,
                 text=True,
-                timeout=5
+                timeout=5,
+                check=False,
             )
             if gw_result.returncode == 0:
                 match = re.search(r"via\s+([\d.]+)(?:\s+dev\s+(\S+))?", gw_result.stdout)
@@ -708,7 +708,8 @@ class InxiParser:
                     ["resolvectl", "dns"],
                     capture_output=True,
                     text=True,
-                    timeout=5
+                    timeout=5,
+                    check=False,
                 )
                 if dns_result.returncode == 0:
                     # Parse resolvectl output: "Link 2 (enp3s0): 192.168.1.1"
@@ -719,16 +720,19 @@ class InxiParser:
                             ips = parts[-1].strip().split()
                             for ip in ips:
                                 # Validate it looks like an IP
-                                if re.match(r"^[\d.]+$|^[a-fA-F0-9:]+$", ip):
-                                    if ip not in result["dns_servers"] and ip != "127.0.0.53":
-                                        result["dns_servers"].append(ip)
-                                        dns_found = True
+                                if (
+                                    re.match(r"^[\d.]+$|^[a-fA-F0-9:]+$", ip)
+                                    and ip not in result["dns_servers"]
+                                    and ip != "127.0.0.53"
+                                ):
+                                    result["dns_servers"].append(ip)
+                                    dns_found = True
             except FileNotFoundError:
                 pass
             
             # Fallback to resolv.conf if resolvectl didn't work
             if not dns_found and os.path.exists("/etc/resolv.conf"):
-                with open("/etc/resolv.conf", "r") as f:
+                with open("/etc/resolv.conf") as f:
                     for line in f:
                         if line.strip().startswith("nameserver"):
                             parts = line.split()
@@ -737,12 +741,12 @@ class InxiParser:
                                 # Skip local resolver stub
                                 if dns_ip not in ("127.0.0.53", "127.0.0.1") and dns_ip not in result["dns_servers"]:
                                     result["dns_servers"].append(dns_ip)
-        except Exception as e:
+        except (OSError, subprocess.SubprocessError) as e:
             logger.debug(f"Failed to get routing info: {e}")
         
         return result
     
-    def _parse_disk_section(self, items: List[Dict], full_data: List[Dict]) -> Dict[str, Any]:
+    def _parse_disk_section(self, items: list[dict], full_data: list[dict]) -> dict[str, Any]:
         """Parse disk data from inxi JSON section."""
         result = {"drives": [], "partitions": [], "swap": [], "total_size": "", "used": "", "used_percent": 0}
         
@@ -849,7 +853,7 @@ class InxiParser:
         
         return result
     
-    def _parse_system_section(self, items: List[Dict]) -> Dict[str, Any]:
+    def _parse_system_section(self, items: list[dict]) -> dict[str, Any]:
         """Parse system data from inxi JSON section."""
         result = {
             "host": "",
@@ -900,59 +904,45 @@ class InxiParser:
         
         return result
     
-    def _collect_extra_system_info(self) -> Dict[str, str]:
+    def _collect_extra_system_info(self) -> dict[str, str]:
         """Collect additional system information from commands."""
         extra = {}
         
         # Uptime
-        try:
-            result = subprocess.run(["uptime", "-p"], capture_output=True, text=True, timeout=5)
+        with contextlib.suppress(OSError, subprocess.SubprocessError):
+            result = subprocess.run(["uptime", "-p"], capture_output=True, text=True, timeout=5, check=False)
             if result.returncode == 0:
                 extra["uptime"] = result.stdout.strip().replace("up ", "")
-        except Exception:
-            pass
         
         # Hostname
-        try:
-            result = subprocess.run(["hostname"], capture_output=True, text=True, timeout=5)
+        with contextlib.suppress(OSError, subprocess.SubprocessError):
+            result = subprocess.run(["hostname"], capture_output=True, text=True, timeout=5, check=False)
             if result.returncode == 0:
                 extra["hostname"] = result.stdout.strip()
-        except Exception:
-            pass
         
         extra["session_type"] = os.environ.get("XDG_SESSION_TYPE", "")
 
         # Shell
         shell_name = os.environ.get("SHELL", "").split("/")[-1]
         extra["shell"] = shell_name
-        try:
-            if shell_name:
-                result = subprocess.run([shell_name, "--version"], capture_output=True, text=True, timeout=5)
+        if shell_name:
+            with contextlib.suppress(OSError, subprocess.SubprocessError):
+                result = subprocess.run(
+                    [shell_name, "--version"], capture_output=True, text=True, timeout=5, check=False,
+                )
                 if result.returncode == 0:
                     first_line = result.stdout.strip().split('\n')[0]
                     extra["shell"] = first_line
-        except Exception:
-            pass
         
-        # Install date
-        try:
-            if os.path.exists("/var/log/pacman.log"):
-                result = subprocess.run(
-                    ["head", "-1", "/var/log/pacman.log"],
-                    capture_output=True,
-                    text=True,
-                    timeout=5
-                )
-                if result.returncode == 0:
-                    match = re.search(r"\[(\d{4}-\d{2}-\d{2})", result.stdout)
-                    if match:
-                        extra["install_date"] = match.group(1)
-        except Exception:
-            pass
+        # Install date: the first line pacman ever logged.
+        with contextlib.suppress(OSError), open("/var/log/pacman.log", encoding="utf-8", errors="replace") as log:
+            match = re.match(r"\[(\d{4}-\d{2}-\d{2})", log.readline())
+            if match:
+                extra["install_date"] = match.group(1)
         
         return extra
     
-    def _parse_machine_section(self, items: List[Dict]) -> Dict[str, Any]:
+    def _parse_machine_section(self, items: list[dict]) -> dict[str, Any]:
         """Parse machine data from inxi JSON section."""
         result = {
             "type": "",
@@ -1018,7 +1008,7 @@ class InxiParser:
         
         return result
     
-    def _parse_battery_section(self, items: List[Dict]) -> Dict[str, Any]:
+    def _parse_battery_section(self, items: list[dict]) -> dict[str, Any]:
         """Parse battery data from inxi JSON section."""
         result = {
             "present": False,
@@ -1085,7 +1075,7 @@ class InxiParser:
         
         return result
     
-    def _parse_sensors_section(self, items: List[Dict]) -> Dict[str, Any]:
+    def _parse_sensors_section(self, items: list[dict]) -> dict[str, Any]:
         """Parse sensors data from inxi JSON section."""
         result = {
             "temps": [],
@@ -1121,16 +1111,17 @@ class InxiParser:
                 ["sensors"],
                 capture_output=True,
                 text=True,
-                timeout=5
+                timeout=5,
+                check=False,
             )
             if sensors_output.returncode == 0:
                 result["sensors_cmd"] = sensors_output.stdout.strip()
-        except Exception as e:
+        except (OSError, subprocess.SubprocessError) as e:
             logger.debug(f"sensors command failed: {e}")
         
         return result
     
-    def _parse_info_section(self, items: List[Dict]) -> Dict[str, Any]:
+    def _parse_info_section(self, items: list[dict]) -> dict[str, Any]:
         """Parse Info section from inxi JSON."""
         result = {}
         
@@ -1171,7 +1162,7 @@ class InxiParser:
         
         return result
     
-    def _parse_bluetooth_section(self, items: List[Dict]) -> Dict[str, Any]:
+    def _parse_bluetooth_section(self, items: list[dict]) -> dict[str, Any]:
         """Parse Bluetooth section from inxi JSON."""
         result = {"devices": []}
         
@@ -1192,7 +1183,7 @@ class InxiParser:
         
         return result
     
-    def _parse_processes_section(self, items: List[Dict]) -> Dict[str, Any]:
+    def _parse_processes_section(self, items: list[dict]) -> dict[str, Any]:
         """Parse Processes section from inxi JSON."""
         result = {"cpu_top": [], "memory_top": []}
         
@@ -1219,7 +1210,7 @@ class InxiParser:
         
         return result
     
-    def _parse_repos_section(self, items) -> Dict[str, Any]:
+    def _parse_repos_section(self, items) -> dict[str, Any]:
         """Parse Repos section from inxi JSON."""
         result = {"packages": {}, "repos": []}
         
@@ -1256,7 +1247,7 @@ class InxiParser:
         
         return result
     
-    def _parse_usb_section(self, items: List[Dict]) -> Dict[str, Any]:
+    def _parse_usb_section(self, items: list[dict]) -> dict[str, Any]:
         """Parse USB section from inxi JSON."""
         result = {"devices": [], "hubs": []}
         

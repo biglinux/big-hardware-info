@@ -4,8 +4,8 @@ Hardware information data model.
 Main data structure for storing all collected hardware information.
 """
 
-from dataclasses import dataclass, field, asdict
-from typing import Dict, Any
+from dataclasses import asdict, dataclass, field
+from typing import Any
 
 
 @dataclass
@@ -17,55 +17,55 @@ class HardwareInfo:
     """
     
     # Inxi data (main hardware info)
-    cpu: Dict[str, Any] = field(default_factory=dict)
-    gpu: Dict[str, Any] = field(default_factory=dict)
-    machine: Dict[str, Any] = field(default_factory=dict)
-    memory: Dict[str, Any] = field(default_factory=dict)
-    audio: Dict[str, Any] = field(default_factory=dict)
-    network: Dict[str, Any] = field(default_factory=dict)
-    battery: Dict[str, Any] = field(default_factory=dict)
-    sensors: Dict[str, Any] = field(default_factory=dict)
-    bluetooth: Dict[str, Any] = field(default_factory=dict)
-    webcam: Dict[str, Any] = field(default_factory=dict)
+    cpu: dict[str, Any] = field(default_factory=dict)
+    gpu: dict[str, Any] = field(default_factory=dict)
+    machine: dict[str, Any] = field(default_factory=dict)
+    memory: dict[str, Any] = field(default_factory=dict)
+    audio: dict[str, Any] = field(default_factory=dict)
+    network: dict[str, Any] = field(default_factory=dict)
+    battery: dict[str, Any] = field(default_factory=dict)
+    sensors: dict[str, Any] = field(default_factory=dict)
+    bluetooth: dict[str, Any] = field(default_factory=dict)
+    webcam: dict[str, Any] = field(default_factory=dict)
     
     # Bus/Port Headers (Inxi data)
-    usb: Dict[str, Any] = field(default_factory=dict)
-    pci: Dict[str, Any] = field(default_factory=dict)
+    usb: dict[str, Any] = field(default_factory=dict)
+    pci: dict[str, Any] = field(default_factory=dict)
     
     # USB and PCI Inxi data (with driver info)
-    usb_inxi: Dict[str, Any] = field(default_factory=dict)
-    pci_inxi: Dict[str, Any] = field(default_factory=dict)
+    usb_inxi: dict[str, Any] = field(default_factory=dict)
+    pci_inxi: dict[str, Any] = field(default_factory=dict)
     
     # Storage
-    disk: Dict[str, Any] = field(default_factory=dict)
+    disk: dict[str, Any] = field(default_factory=dict)
     
     # System
-    system: Dict[str, Any] = field(default_factory=dict)
-    repos: Dict[str, Any] = field(default_factory=dict)
+    system: dict[str, Any] = field(default_factory=dict)
+    repos: dict[str, Any] = field(default_factory=dict)
     
     # Devices
-    sdio: Dict[str, Any] = field(default_factory=dict)
+    sdio: dict[str, Any] = field(default_factory=dict)
     
     # Configuration
-    kernel: Dict[str, Any] = field(default_factory=dict)
-    fstab: Dict[str, Any] = field(default_factory=dict)
-    cmdline: Dict[str, Any] = field(default_factory=dict)
-    modules: Dict[str, Any] = field(default_factory=dict)
-    mhwd: Dict[str, Any] = field(default_factory=dict)
-    efi: Dict[str, Any] = field(default_factory=dict)
-    acpi: Dict[str, Any] = field(default_factory=dict)
-    rfkill: Dict[str, Any] = field(default_factory=dict)
+    kernel: dict[str, Any] = field(default_factory=dict)
+    fstab: dict[str, Any] = field(default_factory=dict)
+    cmdline: dict[str, Any] = field(default_factory=dict)
+    modules: dict[str, Any] = field(default_factory=dict)
+    mhwd: dict[str, Any] = field(default_factory=dict)
+    efi: dict[str, Any] = field(default_factory=dict)
+    acpi: dict[str, Any] = field(default_factory=dict)
+    rfkill: dict[str, Any] = field(default_factory=dict)
     
     # Other
-    printer: Dict[str, Any] = field(default_factory=dict)
-    disk_usage: Dict[str, Any] = field(default_factory=dict)
-    install_date: Dict[str, Any] = field(default_factory=dict)
+    printer: dict[str, Any] = field(default_factory=dict)
+    disk_usage: dict[str, Any] = field(default_factory=dict)
+    install_date: dict[str, Any] = field(default_factory=dict)
     
     # Logs
-    logs: Dict[str, Any] = field(default_factory=dict)
+    logs: dict[str, Any] = field(default_factory=dict)
 
     # AI diagnostic command outputs (collected by AiDiagnosticsCollector)
-    ai_diag: Dict[str, Any] = field(default_factory=dict)
+    ai_diag: dict[str, Any] = field(default_factory=dict)
     
     def to_dict(self) -> dict:
         """Convert to dictionary."""

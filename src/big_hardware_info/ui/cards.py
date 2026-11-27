@@ -1,8 +1,8 @@
 """Card factory widgets used by hardware section views."""
 
-from typing import Optional
 
 import gi
+
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk
 
@@ -14,7 +14,7 @@ def create_info_card(
     title: str,
     subtitle: str = "",
     icon_name: str = "",
-    properties: Optional[list[tuple]] = None,
+    properties: list[tuple] | None = None,
 ) -> Gtk.Widget:
     """Create an Adwaita-style info card with optional properties list."""
     card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)

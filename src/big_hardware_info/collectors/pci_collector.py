@@ -6,9 +6,8 @@ Uses lspci to gather information about PCI devices.
 
 import logging
 import re
-from typing import List, Optional
-from .base_collector import BaseCollector
 
+from .base_collector import BaseCollector
 
 logger = logging.getLogger(__name__)
 
@@ -40,7 +39,7 @@ class PciCollector(BaseCollector):
             "count": len(devices),
         }
     
-    def _get_device_list(self) -> List[dict]:
+    def _get_device_list(self) -> list[dict]:
         """
         Get list of PCI devices with basic info.
         
@@ -48,7 +47,7 @@ class PciCollector(BaseCollector):
             List of device dictionaries.
         """
         # Use -nn to get both names and numeric IDs
-        success, stdout, stderr = self.run_command(["lspci", "-nn"])
+        success, stdout, _stderr = self.run_command(["lspci", "-nn"])
         
         if not success:
             return []
@@ -64,7 +63,7 @@ class PciCollector(BaseCollector):
         
         return devices
     
-    def _parse_device_line(self, line: str) -> Optional[dict]:
+    def _parse_device_line(self, line: str) -> dict | None:
         """
         Parse a single lspci -nn output line.
         
@@ -77,55 +76,51 @@ class PciCollector(BaseCollector):
         Returns:
             Dictionary with parsed device info, or None if parse fails.
         """
-        try:
-            # Split by first space to get slot
-            parts = line.split(" ", 1)
-            if len(parts) < 2:
-                return None
-            
-            slot = parts[0]
-            rest = parts[1]
-            
-            # Extract category (e.g., "Host bridge")
-            category_match = re.match(r"^([^[]+)", rest)
-            category = category_match.group(1).strip() if category_match else "Unknown"
-            
-            # Remove category from rest
-            rest = rest[len(category):] if category != "Unknown" else rest
-            
-            # Extract class ID [XXXX]
-            class_match = re.search(r"\[([0-9a-fA-F]{4})\]", rest)
-            class_id = class_match.group(1) if class_match else ""
-            
-            # Extract vendor and name
-            name_match = re.search(r":\s*(.+?)\s*\[[0-9a-fA-F]{4}:[0-9a-fA-F]{4}\]", rest)
-            name = name_match.group(1).strip() if name_match else category
-            
-            # Extract vendor:device ID [XXXX:XXXX]
-            id_match = re.search(r"\[([0-9a-fA-F]{4}):([0-9a-fA-F]{4})\]", rest)
-            vendor_id = id_match.group(1) if id_match else ""
-            device_id = id_match.group(2) if id_match else ""
-            
-            # Extract revision if present
-            rev_match = re.search(r"\(rev\s+([0-9a-fA-F]+)\)", rest)
-            revision = rev_match.group(1) if rev_match else ""
-            
-            
-            return {
-                "slot": slot,
-                "category": category,
-                "name": name,
-                "class_id": class_id,
-                "vendor_id": vendor_id,
-                "device_id": device_id,
-                "full_id": f"{vendor_id}:{device_id}" if vendor_id and device_id else "",
-                "revision": revision,
-                "raw": line,
-            }
-            
-        except Exception as e:
-            logger.warning(f"Failed to parse PCI line: {line}, error: {e}")
+        # Split by first space to get slot
+        parts = line.split(" ", 1)
+        if len(parts) < 2:
             return None
+            
+        slot = parts[0]
+        rest = parts[1]
+            
+        # Extract category (e.g., "Host bridge")
+        category_match = re.match(r"^([^[]+)", rest)
+        category = category_match.group(1).strip() if category_match else "Unknown"
+            
+        # Remove category from rest
+        rest = rest[len(category):] if category != "Unknown" else rest
+            
+        # Extract class ID [XXXX]
+        class_match = re.search(r"\[([0-9a-fA-F]{4})\]", rest)
+        class_id = class_match.group(1) if class_match else ""
+            
+        # Extract vendor and name
+        name_match = re.search(r":\s*(.+?)\s*\[[0-9a-fA-F]{4}:[0-9a-fA-F]{4}\]", rest)
+        name = name_match.group(1).strip() if name_match else category
+            
+        # Extract vendor:device ID [XXXX:XXXX]
+        id_match = re.search(r"\[([0-9a-fA-F]{4}):([0-9a-fA-F]{4})\]", rest)
+        vendor_id = id_match.group(1) if id_match else ""
+        device_id = id_match.group(2) if id_match else ""
+            
+        # Extract revision if present
+        rev_match = re.search(r"\(rev\s+([0-9a-fA-F]+)\)", rest)
+        revision = rev_match.group(1) if rev_match else ""
+            
+            
+        return {
+            "slot": slot,
+            "category": category,
+            "name": name,
+            "class_id": class_id,
+            "vendor_id": vendor_id,
+            "device_id": device_id,
+            "full_id": f"{vendor_id}:{device_id}" if vendor_id and device_id else "",
+            "revision": revision,
+            "raw": line,
+        }
+            
     
     def _get_detailed_info(self) -> str:
         """
@@ -134,5 +129,5 @@ class PciCollector(BaseCollector):
         Returns:
             Raw detailed output from lspci -vvv.
         """
-        success, stdout, stderr = self.run_command(["lspci", "-nvv"])
+        success, stdout, _stderr = self.run_command(["lspci", "-nvv"])
         return stdout if success else ""

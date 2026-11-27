@@ -1,5 +1,6 @@
 """HTML report generator that mirrors the GTK UI as a self-contained file."""
 
+import contextlib
 import functools
 import html as html_utils
 import logging
@@ -7,10 +8,10 @@ import re
 from collections import Counter
 from datetime import datetime
 from pathlib import Path
-from typing import Dict, Any
+from typing import Any
 
-from big_hardware_info.models.hardware_info import HardwareInfo, CATEGORIES
 from big_hardware_info.linux_hardware import linux_hardware_url
+from big_hardware_info.models.hardware_info import CATEGORIES, HardwareInfo
 from big_hardware_info.utils.i18n import _
 
 logger = logging.getLogger(__name__)
@@ -27,16 +28,16 @@ PCI_INFRASTRUCTURE_KEYWORDS = [
 class HtmlGenerator:
     """Render a HardwareInfo into a single HTML document."""
 
-    SECTION_ORDER = [
+    SECTION_ORDER = (
         "summary", "cpu", "gpu", "memory", "disk", "system",
         "machine", "audio", "network", "battery", "bluetooth",
         "usb", "pci", "webcam", "printer", "sensors", "more_info",
-    ]
+    )
 
     def __init__(self, hardware_info: HardwareInfo) -> None:
         # Collected text (USB product strings, printer messages, logs) is
         # markup-escaped once here and every section renders from this copy.
-        self.data: Dict[str, Any] = _escape_markup(hardware_info.to_dict())
+        self.data: dict[str, Any] = _escape_markup(hardware_info.to_dict())
 
     def generate(self) -> str:
         """Return the full HTML document as a string."""
@@ -53,7 +54,7 @@ class HtmlGenerator:
         subject = " — ".join(part for part in subject_parts if part)
         subject = f'<p class="report-subject">{subject}</p>' if subject else ""
         
-        timestamp = datetime.now().strftime("%Y-%m-%d %H:%M")
+        timestamp = datetime.now().astimezone().strftime("%Y-%m-%d %H:%M")
         title = _("Hardware Report")
         
         # Translatable strings for HTML
@@ -281,7 +282,7 @@ class HtmlGenerator:
         html = []
         
         # Helper to render a single item
-        def render_item(cid: str, cinfo: Dict[str, Any]) -> str:
+        def render_item(cid: str, cinfo: dict[str, Any]) -> str:
             lucide_icon = _LUCIDE_ICONS[cinfo["icon"]]
             # Translate the category name for the sidebar so exported HTML is localized
             name = _(cinfo.get("name", cid.title()))
@@ -360,7 +361,7 @@ class HtmlGenerator:
         <h2 id="{cat_id}-header" class="title-3"><span class="section-icon" aria-hidden="true">{icon}</span>{_(info["name"])}</h2>
         """
 
-    def _render_summary(self, data: Dict[str, Any]) -> str:
+    def _render_summary(self, data: dict[str, Any]) -> str:
         """Render summary section matching GTK layout."""
         html = []
         
@@ -379,13 +380,9 @@ class HtmlGenerator:
         ram_percent = memory.get("used_percent", 0)
         
         # Try to parse from string if not available
-        if not ram_percent:
-            try:
-                if "(" in ram_used_str and "%" in ram_used_str:
-                    pct = ram_used_str.split("(")[1].split("%")[0]
-                    ram_percent = float(pct)
-            except:
-                pass
+        if not ram_percent and "(" in ram_used_str and "%" in ram_used_str:
+            with contextlib.suppress(ValueError):
+                ram_percent = float(ram_used_str.split("(")[1].split("%")[0])
         
         # Generate RAM progress bar color
         ram_color_var = "--accent-bg-color"
@@ -399,11 +396,9 @@ class HtmlGenerator:
         part_free = disk_usage.get("available", "Unknown")
         part_percent_str = disk_usage.get("use_percent", "0%")
         part_percent = 0
-        try:
-            if part_percent_str:
+        if part_percent_str:
+            with contextlib.suppress(ValueError):
                 part_percent = float(str(part_percent_str).replace("%", "").strip())
-        except:
-            pass
         
         part_color_var = "--accent-bg-color"
         if part_percent > 90: part_color_var = "--error-color"
@@ -481,7 +476,7 @@ class HtmlGenerator:
         
         return "\n".join(html)
 
-    def _render_cpu(self, data: Dict[str, Any]) -> str:
+    def _render_cpu(self, data: dict[str, Any]) -> str:
         """Render CPU section with complete information matching GTK."""
         model = data.get("model", "Unknown")
         cores = data.get("cores", "?")
@@ -653,7 +648,7 @@ class HtmlGenerator:
         
         return "\n".join(html)
 
-    def _render_gpu(self, data: Dict[str, Any]) -> str:
+    def _render_gpu(self, data: dict[str, Any]) -> str:
         """Render GPU section with complete information matching GTK."""
         html = []
         devices = data.get("devices", [])
@@ -928,7 +923,7 @@ class HtmlGenerator:
         
         return "\n".join(html)
 
-    def _render_memory(self, data: Dict[str, Any]) -> str:
+    def _render_memory(self, data: dict[str, Any]) -> str:
         """Render Memory section matching GTK layout."""
         html = []
         
@@ -1039,7 +1034,7 @@ class HtmlGenerator:
             
         return "\n".join(html)
 
-    def _render_disk(self, data: Dict[str, Any]) -> str:
+    def _render_disk(self, data: dict[str, Any]) -> str:
         """Render Storage section with complete info matching GTK."""
         html = []
         drives = data.get("drives", [])
@@ -1174,7 +1169,7 @@ class HtmlGenerator:
             
         return "\n".join(html)
 
-    def _render_partition_item(self, part: Dict[str, Any]) -> str:
+    def _render_partition_item(self, part: dict[str, Any]) -> str:
         """Render a single partition item matching GTK format."""
         import re
         
@@ -1220,7 +1215,7 @@ class HtmlGenerator:
             if match:
                 try:
                     used_percent = float(match.group(1))
-                except:
+                except ValueError:
                     used_percent = 0
         
         # Clean used string for display
@@ -1268,7 +1263,7 @@ class HtmlGenerator:
         </div>
         """
 
-    def _render_system(self, data: Dict[str, Any]) -> str:
+    def _render_system(self, data: dict[str, Any]) -> str:
         """Render System section with complete info matching GTK."""
         html = []
         
@@ -1336,7 +1331,7 @@ class HtmlGenerator:
         
         return "\n".join(html)
 
-    def _render_machine(self, data: Dict[str, Any]) -> str:
+    def _render_machine(self, data: dict[str, Any]) -> str:
         """Render Motherboard/Machine section."""
         html = []
 
@@ -1368,7 +1363,7 @@ class HtmlGenerator:
         """)
         return "\n".join(html)
 
-    def _render_audio(self, data: Dict[str, Any]) -> str:
+    def _render_audio(self, data: dict[str, Any]) -> str:
         """Render Audio section."""
         html = []
         devices = data.get("devices", [])
@@ -1425,7 +1420,7 @@ class HtmlGenerator:
             """)
         return "\n".join(html)
 
-    def _render_network(self, data: Dict[str, Any]) -> str:
+    def _render_network(self, data: dict[str, Any]) -> str:
         """Render Network section."""
         html = []
         devices = data.get("devices", [])
@@ -1466,7 +1461,7 @@ class HtmlGenerator:
             
         return "\n".join(html)
 
-    def _render_network_card(self, device: Dict[str, Any]) -> str:
+    def _render_network_card(self, device: dict[str, Any]) -> str:
         """Helper to render a single network card with complete info."""
         state = device.get("state", "").lower()
         status_badge = ""
@@ -1548,7 +1543,7 @@ class HtmlGenerator:
         </div>
         """
         
-    def _render_battery(self, data: Dict[str, Any]) -> str:
+    def _render_battery(self, data: dict[str, Any]) -> str:
         """Render Battery section with two-column layout matching GTK."""
         html = []
         
@@ -1646,7 +1641,7 @@ class HtmlGenerator:
                 
         return "\n".join(html)
         
-    def _render_bluetooth(self, data: Dict[str, Any]) -> str:
+    def _render_bluetooth(self, data: dict[str, Any]) -> str:
         """Render Bluetooth section."""
         html = []
         devices = data.get("devices", [])
@@ -1683,7 +1678,7 @@ class HtmlGenerator:
             """)
         return "\n".join(html)
 
-    def _render_usb(self, data: Dict[str, Any]) -> str:
+    def _render_usb(self, data: dict[str, Any]) -> str:
         """Render USB section preferring inxi data."""
         html = []
         
@@ -1750,7 +1745,7 @@ class HtmlGenerator:
             
         return "\n".join(html)
 
-    def _render_usb_item(self, device: Dict[str, Any]) -> str:
+    def _render_usb_item(self, device: dict[str, Any]) -> str:
         """Render a single USB device card with two-column layout (same as GTK)."""
         name = device.get("name", "")
         info = device.get("info", name)
@@ -1804,7 +1799,7 @@ class HtmlGenerator:
         </div>
         """
 
-    def _render_pci(self, data: Dict[str, Any]) -> str:
+    def _render_pci(self, data: dict[str, Any]) -> str:
         """Render PCI section using lspci data enriched with pci_inxi (same as GTK)."""
         html = []
         
@@ -1861,7 +1856,7 @@ class HtmlGenerator:
              
         return "\n".join(html)
         
-    def _render_pci_item(self, device: Dict[str, Any], inxi_lookup: Dict[str, Any] = None) -> str:
+    def _render_pci_item(self, device: dict[str, Any], inxi_lookup: dict[str, Any] | None = None) -> str:
         """Render a single PCI device card with driver from inxi_lookup (same as GTK)."""
         if inxi_lookup is None:
             inxi_lookup = {}
@@ -1939,7 +1934,7 @@ class HtmlGenerator:
         </div>
         """
         
-    def _render_webcam(self, data: Dict[str, Any]) -> str:
+    def _render_webcam(self, data: dict[str, Any]) -> str:
         """Render Webcam section."""
         html = []
         devices = data.get("devices", [])
@@ -1994,7 +1989,7 @@ class HtmlGenerator:
             """)
         return "\n".join(html)
 
-    def _render_printer(self, data: Dict[str, Any]) -> str:
+    def _render_printer(self, data: dict[str, Any]) -> str:
         """Render Printers section with GTK-like display."""
         html = []
         queues = data.get("queues", [])
@@ -2031,7 +2026,7 @@ class HtmlGenerator:
 
         return "\n".join(html)
 
-    def _render_sensors(self, data: Dict[str, Any]) -> str:
+    def _render_sensors(self, data: dict[str, Any]) -> str:
         """Render Sensors section with complete info matching GTK."""
         html = []
         temps = data.get("temps", [])
@@ -2052,7 +2047,7 @@ class HtmlGenerator:
                 if isinstance(val, str):
                     try:
                         val = float(val.replace("°C", "").replace("C", "").strip())
-                    except:
+                    except ValueError:
                         val = 0
                 
                 color = "accent-color"
@@ -2095,7 +2090,7 @@ class HtmlGenerator:
             
         return "\n".join(html)
 
-    def _render_more_info(self, data: Dict[str, Any]) -> str:
+    def _render_more_info(self, data: dict[str, Any]) -> str:
         """Render More Info section with all raw outputs matching GTK."""
         html = []
         
@@ -2293,9 +2288,10 @@ class HtmlGenerator:
         
         # Check for fstab
         for line in lines[:10]:
-            if 'UUID=' in line or 'LABEL=' in line:
-                if any(fs in line for fs in ['ext4', 'btrfs', 'xfs', 'vfat', 'ntfs', 'swap', 'tmpfs']):
-                    return 'fstab'
+            if ('UUID=' in line or 'LABEL=' in line) and any(
+                fs in line for fs in ['ext4', 'btrfs', 'xfs', 'vfat', 'ntfs', 'swap', 'tmpfs']
+            ):
+                return 'fstab'
             if line.strip().startswith('#') and 'fstab' in line.lower():
                 return 'fstab'
         
@@ -2320,9 +2316,10 @@ class HtmlGenerator:
                 return 'efibootmgr'
         
         # Check for ACPI interrupts (/proc/interrupts)
-        if any('CPU' in line for line in lines[:2]):
-            if any('IO-APIC' in line or 'PCI-MSI' in line for line in lines[:10]):
-                return 'interrupts'
+        if any('CPU' in line for line in lines[:2]) and any(
+            'IO-APIC' in line or 'PCI-MSI' in line for line in lines[:10]
+        ):
+            return 'interrupts'
         
         # Check for journalctl
         for line in lines[:5]:
@@ -2895,7 +2892,7 @@ def _collapse_repeats(log: str) -> str:
     A looping service fills the journal with one message: on the measured
     host 1000 lines held 284 messages.
     """
-    latest: Dict[str, str] = {}
+    latest: dict[str, str] = {}
     counts: Counter = Counter()
     for line in log.splitlines():
         message = _LOG_PID_RE.sub("", _LOG_TIME_HOST_RE.sub("", line))
@@ -2919,7 +2916,7 @@ def _escape_markup(value: Any) -> Any:
     return value
 
 
-def write_html_report(hardware_data: Dict[str, Any], file_path: str) -> None:
+def write_html_report(hardware_data: dict[str, Any], file_path: str) -> None:
     """Render collected hardware data as the HTML report at ``file_path``."""
     html_content = HtmlGenerator(HardwareInfo.from_dict(hardware_data)).generate()
     with open(file_path, "w", encoding="utf-8") as f:

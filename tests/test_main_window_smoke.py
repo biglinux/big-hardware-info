@@ -11,7 +11,6 @@ from __future__ import annotations
 
 import pytest
 
-
 pytestmark = pytest.mark.gtk
 
 
@@ -22,11 +21,10 @@ def test_window_survives_broken_data(
     import gi
     gi.require_version("Gtk", "4.0")
     gi.require_version("Adw", "1")
-    from gi.repository import Adw, GLib, Gio
+    from gi.repository import Adw, Gio, GLib
 
     from big_hardware_info.collectors import HardwareCollector
-    from big_hardware_info.ui import MainWindow
-    from big_hardware_info.ui import sections
+    from big_hardware_info.ui import MainWindow, sections
     from big_hardware_info.utils.config import AppConfig
 
     # The window saves its size; keep that out of the runner's own settings.

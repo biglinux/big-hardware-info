@@ -4,9 +4,10 @@ CPU Section View for Hardware Reporter.
 Renders detailed CPU/Processor information following GNOME HIG guidelines.
 """
 
-from typing import Dict, Any
+from typing import Any
 
 import gi
+
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk
 
@@ -28,7 +29,7 @@ class CpuSectionView(HardwareSectionView):
     - Raw output (collapsible)
     """
 
-    def render(self, data: Dict[str, Any]) -> None:
+    def render(self, data: dict[str, Any]) -> None:
         """
         Render CPU information.
         
@@ -46,7 +47,7 @@ class CpuSectionView(HardwareSectionView):
         self._render_cache_section(data)
         self._render_advanced_info(data)
     
-    def _render_hero_card(self, data: Dict[str, Any]) -> None:
+    def _render_hero_card(self, data: dict[str, Any]) -> None:
         """Render the main CPU info hero card with modern two-column layout."""
         hero_card = self.create_hero_card()
         
@@ -133,7 +134,7 @@ class CpuSectionView(HardwareSectionView):
         self.append(hero_card)
     
     
-    def _build_speed_display(self, data: Dict[str, Any]) -> str:
+    def _build_speed_display(self, data: dict[str, Any]) -> str:
         """Build the CPU speed display string."""
         speed_max = data.get("speed_max", "")
         speed_min = data.get("speed_min", "")
@@ -149,7 +150,7 @@ class CpuSectionView(HardwareSectionView):
         
         return ""
     
-    def _render_cache_section(self, data: Dict[str, Any]) -> None:
+    def _render_cache_section(self, data: dict[str, Any]) -> None:
         """Render CPU cache information."""
         cache_l1 = data.get("cache_l1", "")
         cache_l2 = data.get("cache_l2", "")
@@ -186,7 +187,7 @@ class CpuSectionView(HardwareSectionView):
         
         self.append(cache_flow)
     
-    def _render_advanced_info(self, data: Dict[str, Any]) -> None:
+    def _render_advanced_info(self, data: dict[str, Any]) -> None:
         """Render advanced CPU information in a single collapsible section."""
         core_speeds = data.get("core_speeds", {})
         flags = data.get("flags", "")
@@ -327,7 +328,7 @@ class CpuSectionView(HardwareSectionView):
         expander.set_child(content_box)
         self.append(expander)
     
-    def _copy_cpu_data(self, data: Dict[str, Any]) -> None:
+    def _copy_cpu_data(self, data: dict[str, Any]) -> None:
         """Copy CPU data to clipboard as readable text."""
         cores = data.get("cores", 0)
         threads = data.get("threads", 0)

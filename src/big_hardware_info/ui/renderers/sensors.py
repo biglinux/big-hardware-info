@@ -3,16 +3,15 @@ Sensors section renderer.
 """
 
 import re
-from typing import Dict, List
 
 import gi
+
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk
 
 from big_hardware_info.ui import builders as ui
 from big_hardware_info.ui.renderers.base import SectionRenderer
 from big_hardware_info.utils.i18n import _
-
 
 _TEMPERATURE_RE = re.compile(r"([+-]?\d+(?:\.\d+)?)°C")
 _LIMIT_RE = re.compile(r"\b(high|crit)\s*=\s*([+-]?\d+(?:\.\d+)?)°C")
@@ -73,7 +72,7 @@ class SensorsRenderer(SectionRenderer):
         lbl.set_margin_bottom(8)
         self.container.append(lbl)
     
-    def _render_temps_flow(self, temps: List[Dict]) -> None:
+    def _render_temps_flow(self, temps: list[dict]) -> None:
         """Render temperature sensors in a flow box."""
         flow = ui.flow_box()
         
@@ -83,7 +82,7 @@ class SensorsRenderer(SectionRenderer):
         
         self.container.append(flow)
     
-    def _create_temp_card(self, temp: Dict) -> Gtk.Box:
+    def _create_temp_card(self, temp: dict) -> Gtk.Box:
         """Create a temperature sensor card."""
         card = ui.box(vertical=True, spacing=8)
         card.add_css_class("card")
@@ -123,7 +122,7 @@ class SensorsRenderer(SectionRenderer):
         
         return card
     
-    def _render_fans_flow(self, fans: List[Dict]) -> None:
+    def _render_fans_flow(self, fans: list[dict]) -> None:
         """Render fan speeds in a flow box."""
         flow = ui.flow_box()
         
@@ -133,7 +132,7 @@ class SensorsRenderer(SectionRenderer):
         
         self.container.append(flow)
     
-    def _create_fan_card(self, fan: Dict) -> Gtk.Box:
+    def _create_fan_card(self, fan: dict) -> Gtk.Box:
         """Create a fan speed card."""
         card = ui.box(vertical=True, spacing=8)
         card.add_css_class("card")

@@ -5,9 +5,11 @@ from __future__ import annotations
 import logging
 import subprocess
 import threading
-from typing import Any, Callable, Dict, Optional
+from collections.abc import Callable
+from typing import Any
 
 import gi
+
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 from gi.repository import Adw, Gdk, Gio, GLib, Gtk
@@ -29,7 +31,6 @@ from big_hardware_info.utils.constants import AppInfo
 from big_hardware_info.utils.i18n import _
 from big_hardware_info.utils.style_manager import StyleManager
 
-
 logger = logging.getLogger(__name__)
 
 
@@ -39,7 +40,7 @@ class MainWindow(Adw.ApplicationWindow):
     def __init__(
         self,
         application: Adw.Application,
-        config: Optional[AppConfig] = None,
+        config: AppConfig | None = None,
         **kwargs: Any,
     ) -> None:
         self.app = application
@@ -57,14 +58,14 @@ class MainWindow(Adw.ApplicationWindow):
         self.add_css_class("big-hardware-info")
 
         self.collector = HardwareCollector()
-        self.hardware_data: Dict[str, Any] = {}
-        self.section_widgets: Dict[str, Gtk.Widget] = {}
+        self.hardware_data: dict[str, Any] = {}
+        self.section_widgets: dict[str, Gtk.Widget] = {}
         self.search_handler = SearchHandler(self)
         # (section id, pixels into it) at the top of the view before a re-render.
-        self._scroll_anchor: Optional[tuple[str, float]] = None
+        self._scroll_anchor: tuple[str, float] | None = None
         self._collecting = False
         # The last root collection, merged again into every refreshed collection.
-        self._root_data: Dict[str, Any] = {}
+        self._root_data: dict[str, Any] = {}
         self._admin_controller = AdminDataController(
             self, on_complete=self._merge_admin_data,
         )
@@ -271,7 +272,7 @@ class MainWindow(Adw.ApplicationWindow):
             self.progress_label.set_text(f"{int(progress * 100)}%")
         return False
 
-    def _on_data_collected(self, data: Dict[str, object]) -> bool:
+    def _on_data_collected(self, data: dict[str, object]) -> bool:
         self._collecting = False
         self.hardware_data = merge_root_data(data, self._root_data)
         logger.info("Hardware data collection complete")
@@ -385,7 +386,7 @@ class MainWindow(Adw.ApplicationWindow):
     # ------------------------------------------------------------------
     # Signal handlers
     # ------------------------------------------------------------------
-    def _on_category_selected(self, _listbox, row: Optional[Gtk.ListBoxRow]) -> None:
+    def _on_category_selected(self, _listbox, row: Gtk.ListBoxRow | None) -> None:
         """Scroll to the selected section when the user clicks a category."""
         if row is None:
             return
@@ -424,7 +425,7 @@ class MainWindow(Adw.ApplicationWindow):
     def _on_share_clicked(self, _button) -> None:
         dialogs.show_privacy_export_dialog(self, is_upload=True)
 
-    def _merge_admin_data(self, admin_data: Dict[str, object]) -> None:
+    def _merge_admin_data(self, admin_data: dict[str, object]) -> None:
         """Fill the fields only root can read; a running collection merges them when it ends."""
         self._root_data = admin_data
         if self._collecting:

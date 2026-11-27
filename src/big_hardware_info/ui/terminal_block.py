@@ -4,16 +4,16 @@ Renders a monospace block with syntax highlighting, a copy button, and an
 expand/collapse toggle when the content exceeds a visible-lines threshold.
 """
 
-from typing import Callable, Optional
+from collections.abc import Callable
 
 import gi
+
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk
 
 from big_hardware_info.ui import builders as ui
 from big_hardware_info.ui import highlighting
 from big_hardware_info.utils.i18n import _, ngettext
-
 
 DEFAULT_MAX_LINES = 15
 LINE_HEIGHT_PX = 22
@@ -23,7 +23,7 @@ def create_terminal_block(
     title: str,
     text: str,
     max_lines: int = DEFAULT_MAX_LINES,
-    on_copy: Optional[Callable[[str, str], None]] = None,
+    on_copy: Callable[[str, str], None] | None = None,
 ) -> Gtk.Widget:
     """Build a terminal-style block widget.
 
@@ -62,7 +62,7 @@ def create_terminal_block(
 def _build_title_bar(
     title: str,
     text: str,
-    on_copy: Optional[Callable[[str, str], None]],
+    on_copy: Callable[[str, str], None] | None,
 ) -> Gtk.Box:
     bar = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
     bar.add_css_class("terminal-title")

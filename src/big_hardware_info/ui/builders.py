@@ -5,9 +5,11 @@ Factory functions for creating common GTK4 widgets with consistent styling.
 Reduces code duplication and ensures visual consistency.
 """
 
-from typing import Any, Callable, List, Tuple
+from collections.abc import Callable
+from typing import Any
 
 import gi
+
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 from gi.repository import Adw, Gtk
@@ -15,7 +17,7 @@ from gi.repository import Adw, Gtk
 from big_hardware_info.utils.i18n import _
 
 
-def card(vertical: bool = True, spacing: int = 12, css_classes: List[str] = None) -> Gtk.Box:
+def card(vertical: bool = True, spacing: int = 12, css_classes: list[str] | None = None) -> Gtk.Box:
     """Create a styled card container."""
     box = Gtk.Box(
         orientation=Gtk.Orientation.VERTICAL if vertical else Gtk.Orientation.HORIZONTAL,
@@ -37,11 +39,11 @@ def hero_card(spacing: int = 12) -> Gtk.Box:
 
 def label(
     text: str,
-    css_classes: List[str] = None,
+    css_classes: list[str] | None = None,
     halign: Gtk.Align = None,
     wrap: bool = False,
     selectable: bool = False,
-    xalign: float = None,
+    xalign: float | None = None,
     hexpand: bool = False
 ) -> Gtk.Label:
     """Create a styled label."""
@@ -101,7 +103,7 @@ def row(spacing: int = 12) -> Gtk.Box:
     return box(vertical=False, spacing=spacing)
 
 
-def icon(name: str, size: int = 24, css_class: str = None) -> Gtk.Image:
+def icon(name: str, size: int = 24, css_class: str | None = None) -> Gtk.Image:
     """Create an icon image using bundled icons."""
     from big_hardware_info.utils.icons import create_icon_image
     img = create_icon_image(name, size)
@@ -111,11 +113,11 @@ def icon(name: str, size: int = 24, css_class: str = None) -> Gtk.Image:
 
 
 def button(
-    label_text: str = None,
-    icon_name: str = None,
-    css_classes: List[str] = None,
-    tooltip: str = None,
-    on_click: Callable = None
+    label_text: str | None = None,
+    icon_name: str | None = None,
+    css_classes: list[str] | None = None,
+    tooltip: str | None = None,
+    on_click: Callable | None = None
 ) -> Gtk.Button:
     """Create a styled button."""
     if label_text:
@@ -139,16 +141,16 @@ def button(
 
 
 def flat_button(
-    label_text: str = None,
-    icon_name: str = None,
-    tooltip: str = None,
-    on_click: Callable = None
+    label_text: str | None = None,
+    icon_name: str | None = None,
+    tooltip: str | None = None,
+    on_click: Callable | None = None
 ) -> Gtk.Button:
     """Create a flat button."""
     return button(label_text, icon_name, ["flat"], tooltip, on_click)
 
 
-def copy_button(tooltip: str = None, on_click: Callable = None) -> Gtk.Button:
+def copy_button(tooltip: str | None = None, on_click: Callable | None = None) -> Gtk.Button:
     """Create a copy button with clipboard icon."""
     return flat_button(
         icon_name="edit-copy-symbolic",
@@ -157,7 +159,7 @@ def copy_button(tooltip: str = None, on_click: Callable = None) -> Gtk.Button:
     )
 
 
-def pill_button(label_text: str, suggested: bool = True, on_click: Callable = None) -> Gtk.Button:
+def pill_button(label_text: str, suggested: bool = True, on_click: Callable | None = None) -> Gtk.Button:
     """Create a pill-shaped action button."""
     classes = ["pill"]
     if suggested:
@@ -165,7 +167,7 @@ def pill_button(label_text: str, suggested: bool = True, on_click: Callable = No
     return button(label_text, css_classes=classes, on_click=on_click)
 
 
-def separator(vertical: bool = False, margins: Tuple[int, int] = None) -> Gtk.Separator:
+def separator(vertical: bool = False, margins: tuple[int, int] | None = None) -> Gtk.Separator:
     """Create a separator."""
     sep = Gtk.Separator(
         orientation=Gtk.Orientation.VERTICAL if vertical else Gtk.Orientation.HORIZONTAL
@@ -227,9 +229,9 @@ def grid(row_spacing: int = 4, col_spacing: int = 16) -> Gtk.Grid:
 
 def two_column_card(
     title_text: str,
-    left_items: List[Tuple[str, Any]],
-    right_items: List[Tuple[str, Any]],
-    title_row_widgets: List[Gtk.Widget] = None
+    left_items: list[tuple[str, Any]],
+    right_items: list[tuple[str, Any]],
+    title_row_widgets: list[Gtk.Widget] | None = None
 ) -> Gtk.Box:
     """
     Create a card with title and two-column layout.
@@ -322,7 +324,7 @@ def action_card(
     return card_box
 
 
-def badge(text: str, style: str = None) -> Gtk.Label:
+def badge(text: str, style: str | None = None) -> Gtk.Label:
     """Create a badge/pill label."""
     b = Gtk.Label(label=text.upper())
     b.add_css_class("device-badge")

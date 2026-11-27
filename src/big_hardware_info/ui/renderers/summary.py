@@ -2,9 +2,9 @@
 Summary section renderer.
 """
 
-from typing import Dict
 
 import gi
+
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk
 
@@ -68,7 +68,7 @@ class SummaryRenderer(SectionRenderer):
         
         self.container.append(overview_row)
     
-    def _render_usage_card(self, memory_data: Dict, disk_usage: Dict) -> Gtk.Box:
+    def _render_usage_card(self, memory_data: dict, disk_usage: dict) -> Gtk.Box:
         """Render the usage overview card (RAM + Partition)."""
         card = ui.card()
         
@@ -145,7 +145,7 @@ class SummaryRenderer(SectionRenderer):
         
         return card
     
-    def _render_system_info_card(self, gpu_data: Dict, system_data: Dict) -> Gtk.Box:
+    def _render_system_info_card(self, gpu_data: dict, system_data: dict) -> Gtk.Box:
         """Render the system info card (Distro, GPU, Install Date, Kernel)."""
         card = ui.card()
         
@@ -185,19 +185,19 @@ class SummaryRenderer(SectionRenderer):
         
         return card
     
-    def _get_kernel(self, system_data: Dict) -> str:
+    def _get_kernel(self, system_data: dict) -> str:
         """Get kernel version from data."""
         kernel_data = self.data.get("kernel", {})
         kernel = kernel_data.get("version", "") if isinstance(kernel_data, dict) else ""
         return kernel or system_data.get("kernel", "Unknown")
     
-    def _get_install_date(self, system_data: Dict) -> str:
+    def _get_install_date(self, system_data: dict) -> str:
         """Get install date from data."""
         install_data = self.data.get("install_date", {})
         date = install_data.get("estimate", "") if isinstance(install_data, dict) else ""
         return date or system_data.get("install_date", "")
     
-    def _format_usage_copy(self, memory: Dict, disk: Dict) -> str:
+    def _format_usage_copy(self, memory: dict, disk: dict) -> str:
         """Format usage data for clipboard."""
         return "\n".join([
             _("=== Usage Overview ==="),

@@ -2,16 +2,16 @@
 Webcams section renderer.
 """
 
-from typing import Dict, List, Tuple
 
 import gi
+
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk
 
+from big_hardware_info.linux_hardware import linux_hardware_url
 from big_hardware_info.ui import builders as ui
 from big_hardware_info.ui.renderers.base import SectionRenderer
 from big_hardware_info.utils.i18n import _
-from big_hardware_info.linux_hardware import linux_hardware_url
 
 
 class WebcamsRenderer(SectionRenderer):
@@ -37,7 +37,7 @@ class WebcamsRenderer(SectionRenderer):
         for webcam in webcams:
             self._render_webcam_card(webcam)
     
-    def _merge_webcam_data(self, v4l2: List[Dict], inxi: List[Dict]) -> List[Dict]:
+    def _merge_webcam_data(self, v4l2: list[dict], inxi: list[dict]) -> list[dict]:
         """Merge v4l2-ctl and inxi webcam data."""
         if v4l2:
             webcams = []
@@ -57,7 +57,7 @@ class WebcamsRenderer(SectionRenderer):
             return webcams
         return inxi  # Fallback to inxi only
     
-    def _render_webcam_card(self, webcam: Dict) -> None:
+    def _render_webcam_card(self, webcam: dict) -> None:
         """Render a single webcam card."""
         card = ui.hero_card()
         
@@ -137,6 +137,6 @@ class WebcamsRenderer(SectionRenderer):
         
         self.container.append(card)
     
-    def _filter_items(self, items: List[Tuple[str, str]]) -> List[Tuple[str, str]]:
+    def _filter_items(self, items: list[tuple[str, str]]) -> list[tuple[str, str]]:
         """Filter out empty items."""
         return [(l, v) for l, v in items if v]

@@ -11,12 +11,11 @@ import logging
 import os
 import re
 import shutil
+from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from typing import Callable
 
 from big_hardware_info.collectors.base_collector import BaseCollector
 from big_hardware_info.utils.ai_context import redact_sensitive
-
 
 logger = logging.getLogger(__name__)
 
@@ -117,8 +116,8 @@ class AiDiagnosticsCollector(BaseCollector):
                 name = futures[future]
                 try:
                     ok, output = future.result()
-                except Exception as exc:
-                    logger.debug("ai_diag %s failed: %s", name, exc)
+                except Exception:
+                    logger.exception("AI diagnostic %s failed", name)
                     continue
                 if not ok or not output:
                     continue

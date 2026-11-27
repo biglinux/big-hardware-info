@@ -3,9 +3,10 @@ Base renderer class for hardware sections.
 """
 
 from abc import ABC, abstractmethod
-from typing import Any, Dict
+from typing import Any
 
 import gi
+
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk
 
@@ -25,7 +26,7 @@ class SectionRenderer(ABC):
         self.window = window
     
     @property
-    def data(self) -> Dict[str, Any]:
+    def data(self) -> dict[str, Any]:
         """Get hardware data from window."""
         return self.window.hardware_data
     
@@ -37,7 +38,6 @@ class SectionRenderer(ABC):
     @abstractmethod
     def render(self) -> None:
         """Render the section content."""
-        pass
     
     def copy_to_clipboard(self, text: str, title: str = "") -> None:
         """Copy text to clipboard with feedback."""

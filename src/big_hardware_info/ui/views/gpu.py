@@ -4,15 +4,16 @@ GPU Section View for Hardware Reporter.
 Renders detailed GPU/Graphics information following GNOME HIG guidelines.
 """
 
-from typing import Dict, Any
+from typing import Any
 
 import gi
+
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk
 
+from big_hardware_info.linux_hardware import linux_hardware_url
 from big_hardware_info.ui.views.base import HardwareSectionView
 from big_hardware_info.utils.i18n import _
-from big_hardware_info.linux_hardware import linux_hardware_url
 
 
 class GpuSectionView(HardwareSectionView):
@@ -35,7 +36,7 @@ class GpuSectionView(HardwareSectionView):
         super().__init__(**kwargs)
         self._open_url_callback = open_url_callback
     
-    def render(self, data: Dict[str, Any]) -> None:
+    def render(self, data: dict[str, Any]) -> None:
         """
         Render GPU information.
         
@@ -67,7 +68,7 @@ class GpuSectionView(HardwareSectionView):
         # Advanced info (collapsible)
         self._render_advanced_info(data)
     
-    def _render_gpu_devices(self, data: Dict[str, Any], devices: list, opengl_memory: str) -> None:
+    def _render_gpu_devices(self, data: dict[str, Any], devices: list, opengl_memory: str) -> None:
         """Render GPU device hero cards."""
         opengl = data.get("opengl", {})
         vulkan = data.get("vulkan", {})
@@ -79,11 +80,11 @@ class GpuSectionView(HardwareSectionView):
     
     def _create_gpu_card(
         self, 
-        device: Dict[str, Any], 
+        device: dict[str, Any], 
         opengl_memory: str,
-        opengl: Dict[str, Any],
-        vulkan: Dict[str, Any],
-        egl: Dict[str, Any]
+        opengl: dict[str, Any],
+        vulkan: dict[str, Any],
+        egl: dict[str, Any]
     ) -> Gtk.Box:
         """Create a hero card for a GPU device."""
         card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
@@ -279,7 +280,7 @@ class GpuSectionView(HardwareSectionView):
             
             self.append(card)
     
-    def _render_advanced_info(self, data: Dict[str, Any]) -> None:
+    def _render_advanced_info(self, data: dict[str, Any]) -> None:
         """Render advanced GPU information in collapsible section."""
         display_info = data.get("display_info", {})
         opengl = data.get("opengl", {})
@@ -372,7 +373,7 @@ class GpuSectionView(HardwareSectionView):
         
         return section
     
-    def _create_copy_button(self, device: Dict[str, Any], name: str) -> Gtk.Button:
+    def _create_copy_button(self, device: dict[str, Any], name: str) -> Gtk.Button:
         """Create a copy button for device data."""
         btn = Gtk.Button()
         btn.set_icon_name("edit-copy-symbolic")
@@ -382,7 +383,7 @@ class GpuSectionView(HardwareSectionView):
         btn.connect("clicked", lambda b, d=device, n=name: self._copy_device_data(d, n))
         return btn
     
-    def _copy_device_data(self, device: Dict[str, Any], name: str) -> None:
+    def _copy_device_data(self, device: dict[str, Any], name: str) -> None:
         """Copy device data to clipboard."""
         lines = [
             f"=== {name} ===",

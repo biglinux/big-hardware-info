@@ -8,12 +8,12 @@ the user drags.
 from __future__ import annotations
 
 import logging
-from typing import Optional, Protocol
+from typing import Protocol
 
 import gi
+
 gi.require_version("Gtk", "4.0")
 from gi.repository import GLib, Gtk
-
 
 logger = logging.getLogger(__name__)
 
@@ -29,7 +29,7 @@ class _ConfigLike(Protocol):
     def update(self, values: dict) -> bool: ...
 
 
-def read_initial_geometry(config: Optional[_ConfigLike]) -> tuple[int, int, bool]:
+def read_initial_geometry(config: _ConfigLike | None) -> tuple[int, int, bool]:
     """Return (width, height, maximized) from config with fallback defaults."""
     if config is None:
         return DEFAULT_WIDTH, DEFAULT_HEIGHT, False
@@ -47,11 +47,11 @@ def read_initial_geometry(config: Optional[_ConfigLike]) -> tuple[int, int, bool
 class WindowStatePersister:
     """Persist size/maximize state for a ``Gtk.Window``."""
 
-    def __init__(self, window: Gtk.Window, config: Optional[_ConfigLike]) -> None:
+    def __init__(self, window: Gtk.Window, config: _ConfigLike | None) -> None:
         """Bind size/state signals on ``window`` and prepare debounced saves."""
         self._window = window
         self._config = config
-        self._save_timeout_id: Optional[int] = None
+        self._save_timeout_id: int | None = None
 
         if config is None:
             return

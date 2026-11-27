@@ -5,20 +5,20 @@ Contains component-based view classes for each hardware category,
 following a clean separation of concerns architecture.
 """
 
+from big_hardware_info.ui.views.audio import AudioSectionView
 from big_hardware_info.ui.views.base import HardwareSectionView
 from big_hardware_info.ui.views.cpu import CpuSectionView
-from big_hardware_info.ui.views.memory import MemorySectionView
-from big_hardware_info.ui.views.gpu import GpuSectionView
-from big_hardware_info.ui.views.network import NetworkSectionView
-from big_hardware_info.ui.views.audio import AudioSectionView
 from big_hardware_info.ui.views.disk import DiskSectionView
+from big_hardware_info.ui.views.gpu import GpuSectionView
+from big_hardware_info.ui.views.memory import MemorySectionView
+from big_hardware_info.ui.views.network import NetworkSectionView
 
 __all__ = [
-    "HardwareSectionView",
-    "CpuSectionView", 
-    "MemorySectionView",
-    "GpuSectionView",
-    "NetworkSectionView",
     "AudioSectionView",
+    "CpuSectionView",
     "DiskSectionView",
+    "GpuSectionView",
+    "HardwareSectionView",
+    "MemorySectionView",
+    "NetworkSectionView",
 ]

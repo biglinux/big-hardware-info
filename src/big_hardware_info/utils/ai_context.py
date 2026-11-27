@@ -12,8 +12,9 @@ import os
 import re
 import shutil
 import socket
+from collections.abc import Iterable
 from datetime import datetime
-from typing import Any, Iterable
+from typing import Any
 
 from big_hardware_info.utils.i18n import _
 
@@ -97,7 +98,7 @@ def build_ai_support_context_text(
 
     lines.append(_("=== AI Support Context ==="))
     lines.append(
-        f"{_('Generated:')} {datetime.now().strftime('%Y-%m-%d %H:%M')}"
+        f"{_('Generated:')} {datetime.now().astimezone().strftime('%Y-%m-%d %H:%M')}"
     )
     lines.append(_("Paste this below your problem description."))
     lines.append("")
@@ -471,8 +472,7 @@ def _parse_mhwd_names(raw: str) -> list[str]:
     if not raw:
         return []
     names: list[str] = []
-    for line in raw.splitlines():
-        line = line.strip()
+    for line in map(str.strip, raw.splitlines()):
         if not line or line.startswith(("NAME", "-", "=", ">", "Warning")):
             continue
         first = line.split()[0]

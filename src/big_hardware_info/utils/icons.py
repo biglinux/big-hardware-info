@@ -11,13 +11,12 @@ Icons are loaded from multiple possible locations:
 """
 
 from pathlib import Path
-from typing import Optional
+
 import gi
 
 gi.require_version('Gtk', '4.0')
 gi.require_version('Gio', '2.0')
-from gi.repository import Gtk, Gio
-
+from gi.repository import Gio, Gtk
 
 # Possible icon directory paths (checked in order)
 _ICON_PATHS = [
@@ -26,7 +25,7 @@ _ICON_PATHS = [
 ]
 
 
-def get_icon_path(icon_name: str) -> Optional[Path]:
+def get_icon_path(icon_name: str) -> Path | None:
     """
     Get the absolute path to a bundled icon file.
 

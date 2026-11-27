@@ -9,8 +9,9 @@ from __future__ import annotations
 
 import locale
 import os
+from collections.abc import Callable
 from dataclasses import dataclass, field
-from typing import Any, Callable
+from typing import Any
 
 from big_hardware_info.utils.ai_context import build_ai_support_context_text
 from big_hardware_info.utils.i18n import _

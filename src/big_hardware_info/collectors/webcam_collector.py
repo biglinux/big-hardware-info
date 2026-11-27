@@ -6,9 +6,8 @@ Uses v4l2-ctl to gather detailed webcam information.
 
 import logging
 import re
-from typing import List, Dict
-from .base_collector import BaseCollector
 
+from .base_collector import BaseCollector
 
 logger = logging.getLogger(__name__)
 
@@ -43,7 +42,7 @@ class WebcamCollector(BaseCollector):
             "v4l2_available": True,
         }
     
-    def _get_unique_webcams(self) -> List[Dict]:
+    def _get_unique_webcams(self) -> list[dict]:
         """
         Get list of unique webcams using v4l2-ctl -A.
         
@@ -58,8 +57,7 @@ class WebcamCollector(BaseCollector):
         webcams = []
         current_webcam = None
         
-        for line in stdout.split("\n"):
-            line = line.strip()
+        for line in map(str.strip, stdout.split("\n")):
             
             if not line:
                 continue
@@ -79,9 +77,8 @@ class WebcamCollector(BaseCollector):
                     }
             
             # Device path entries
-            elif line.startswith("/dev/"):
-                if current_webcam:
-                    current_webcam["devices"].append(line)
+            elif line.startswith("/dev/") and current_webcam:
+                current_webcam["devices"].append(line)
         
         # Don't forget the last one
         if current_webcam:
@@ -114,7 +111,7 @@ class WebcamCollector(BaseCollector):
         
         return webcams
     
-    def _get_usb_ids(self) -> Dict[str, str]:
+    def _get_usb_ids(self) -> dict[str, str]:
         """
         Get mapping of USB device names to their IDs.
         
@@ -140,7 +137,7 @@ class WebcamCollector(BaseCollector):
         
         return usb_ids
     
-    def _get_device_details(self, device_path: str) -> Dict:
+    def _get_device_details(self, device_path: str) -> dict:
         """
         Get detailed info for a specific video device.
         
@@ -161,8 +158,7 @@ class WebcamCollector(BaseCollector):
         if success:
             details["raw"] = stdout
             
-            for line in stdout.split("\n"):
-                line = line.strip()
+            for line in map(str.strip, stdout.split("\n")):
                 
                 if "Driver name" in line:
                     details["driver"] = self._extract_value(line)
@@ -217,8 +213,7 @@ class WebcamCollector(BaseCollector):
             match = re.search(r"\((\d+(?:\.\d+)?)\s*fps\)", line)
             if match:
                 fps = float(match.group(1))
-                if fps > max_fps:
-                    max_fps = fps
+                max_fps = max(max_fps, fps)
         
         if max_fps > 0:
             # Format nicely

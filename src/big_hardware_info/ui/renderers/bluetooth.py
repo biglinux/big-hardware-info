@@ -2,15 +2,15 @@
 Bluetooth section renderer.
 """
 
-from typing import Dict
 
 import gi
+
 gi.require_version("Gtk", "4.0")
 
+from big_hardware_info.linux_hardware import linux_hardware_url
 from big_hardware_info.ui import builders as ui
 from big_hardware_info.ui.renderers.base import SectionRenderer
 from big_hardware_info.utils.i18n import _
-from big_hardware_info.linux_hardware import linux_hardware_url
 
 
 class BluetoothRenderer(SectionRenderer):
@@ -28,7 +28,7 @@ class BluetoothRenderer(SectionRenderer):
         for device in devices:
             self._render_device_card(device)
     
-    def _render_device_card(self, device: Dict) -> None:
+    def _render_device_card(self, device: dict) -> None:
         """Render a Bluetooth device card."""
         name = device.get("name", _("Unknown Bluetooth Device"))
         vendor = device.get("vendor", "")

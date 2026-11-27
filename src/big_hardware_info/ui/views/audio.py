@@ -4,15 +4,17 @@ Audio Section View for Hardware Reporter.
 Renders detailed audio device information following GNOME HIG guidelines.
 """
 
-from typing import Dict, Any, Optional, Callable
+from collections.abc import Callable
+from typing import Any
 
 import gi
+
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk
 
+from big_hardware_info.linux_hardware import linux_hardware_url
 from big_hardware_info.ui.views.base import HardwareSectionView
 from big_hardware_info.utils.i18n import _
-from big_hardware_info.linux_hardware import linux_hardware_url
 
 
 class AudioSectionView(HardwareSectionView):
@@ -27,7 +29,7 @@ class AudioSectionView(HardwareSectionView):
 
     def __init__(
         self, 
-        open_url_callback: Optional[Callable[[str], None]] = None,
+        open_url_callback: Callable[[str], None] | None = None,
         **kwargs
     ) -> None:
         """Initialize the audio section view.
@@ -38,7 +40,7 @@ class AudioSectionView(HardwareSectionView):
         super().__init__(**kwargs)
         self._open_url_callback = open_url_callback
     
-    def render(self, data: Dict[str, Any]) -> None:
+    def render(self, data: dict[str, Any]) -> None:
         """
         Render audio information.
         
@@ -62,7 +64,7 @@ class AudioSectionView(HardwareSectionView):
             self.append(card)
         
     
-    def _create_audio_card(self, device: Dict[str, Any]) -> Gtk.Box:
+    def _create_audio_card(self, device: dict[str, Any]) -> Gtk.Box:
         """Create a card for an audio device."""
         name = device.get("name", _("Unknown Audio Device"))
         
@@ -169,7 +171,7 @@ class AudioSectionView(HardwareSectionView):
         
         return card
     
-    def _create_copy_button(self, device: Dict[str, Any], name: str) -> Gtk.Button:
+    def _create_copy_button(self, device: dict[str, Any], name: str) -> Gtk.Button:
         """Create a copy button for device data."""
         btn = Gtk.Button()
         btn.set_icon_name("edit-copy-symbolic")
@@ -179,7 +181,7 @@ class AudioSectionView(HardwareSectionView):
         btn.connect("clicked", lambda b, d=device, n=name: self._copy_device_data(d, n))
         return btn
     
-    def _copy_device_data(self, device: Dict[str, Any], name: str) -> None:
+    def _copy_device_data(self, device: dict[str, Any], name: str) -> None:
         """Copy device data to clipboard."""
         lines = [
             f"=== {name} ===",
