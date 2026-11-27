@@ -14,9 +14,10 @@ from .base_collector import BaseCollector
 
 logger = logging.getLogger(__name__)
 
-# CIFS takes credentials as mount options (password, password2 and the pass
-# alias) and writes a literal comma as ",,"; reports are shared publicly.
-_FSTAB_PASSWORD_RE = re.compile(r"((?:^|[,\s])(?:password2?|pass)=)(?:,,|[^,\s])*", re.MULTILINE)
+# CIFS takes credentials as mount options (password, password2 and their
+# aliases pass, pass2) and writes a literal comma as ",,"; reports are shared
+# publicly.
+_FSTAB_PASSWORD_RE = re.compile(r"((?:^|[,\s])(?:password2?|pass2?)=)(?:,,|[^,\s])*", re.MULTILINE)
 
 
 # lpstat runs under LC_ALL=C (BaseCollector), so its English wording is stable:

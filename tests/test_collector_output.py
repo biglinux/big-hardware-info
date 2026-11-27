@@ -7,13 +7,14 @@ from unittest.mock import patch
 from big_hardware_info.collectors.logs_collector import JOURNAL_MAX_LINES, LogsCollector
 from big_hardware_info.collectors.system_collector import SystemCollector
 
-# mount.cifs(8): password, password2 and the pass alias carry credentials,
+# mount.cifs(8): password, password2 and their aliases pass, pass2 carry credentials,
 # and a literal comma inside a value is written as ",,".
 FSTAB = (
     "# <file system> <dir> <type> <options> <dump> <pass>\n"
     "UUID=1234-ABCD /boot/efi vfat umask=0077 0 2\n"
     "//nas/share /mnt/nas cifs username=bob,password=hun,,ter2,uid=1000 0 0\n"
     "//nas/b /mnt/b cifs pass=s3cret,password2=other 0 0\n"
+    "//nas/c /mnt/c cifs pass2=second 0 0\n"
 )
 
 
@@ -23,7 +24,7 @@ def test_fstab_credentials_masked() -> None:
         fstab = collector.collect_fstab()
 
     published = fstab["raw"] + repr(fstab["entries"])
-    for secret in ("hun", "ter2", "s3cret", "other"):
+    for secret in ("hun", "ter2", "s3cret", "other", "second"):
         assert secret not in published
     assert "username=bob,password=<password>,uid=1000" in fstab["raw"]
     assert fstab["entries"][1]["options"] == "username=bob,password=<password>,uid=1000"
@@ -44,13 +45,18 @@ def test_mhwd_kernels_without_drivers() -> None:
 
 
 def test_journal_read_is_bounded() -> None:
+    # A coredump entry spans its whole stack trace: -n alone counts entries.
+    output = "\n".join(f"Nov 27 14:16:{n % 60:02} host app[1]: frame #{n}" for n in range(3 * JOURNAL_MAX_LINES))
     collector = LogsCollector()
     with patch.object(collector, "command_exists", return_value=True), \
-         patch.object(collector, "run_command", return_value=(True, "line", "")) as run:
-        collector.collect_journal_errors()
+         patch.object(collector, "run_command", return_value=(True, output, "")) as run:
+        journal = collector.collect_journal_errors()
 
     argv = run.call_args.args[0]
     assert argv[argv.index("-n") + 1] == str(JOURNAL_MAX_LINES)
+    assert "--truncate-newline" in argv
+    assert len(journal["raw"].splitlines()) == JOURNAL_MAX_LINES
+    assert journal["raw"].endswith(f"frame #{3 * JOURNAL_MAX_LINES - 1}")
 
 
 # lpstat output under LC_ALL=C, as BaseCollector runs it.

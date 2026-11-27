@@ -95,11 +95,16 @@ class LogsCollector(BaseCollector):
             return {"error": "journalctl command not found"}
         
         success, stdout, stderr = self.run_command(
-            ["journalctl", "-p", "err", "-b", "-n", str(JOURNAL_MAX_LINES), "--no-pager"],
+            [
+                "journalctl", "-p", "err", "-b", "-n", str(JOURNAL_MAX_LINES),
+                "--truncate-newline", "--no-pager",
+            ],
             timeout=60
         )
 
         if not success:
             return {"error": stderr or "journalctl command failed"}
 
-        return {"raw": stdout}
+        # -n counts entries, and one entry can hold a whole stack trace:
+        # --truncate-newline keeps its first line, the slice caps the rest.
+        return {"raw": "\n".join(stdout.splitlines()[-JOURNAL_MAX_LINES:])}
