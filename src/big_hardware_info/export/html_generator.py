@@ -3996,3 +3996,10 @@ class HtmlGenerator:
             return f'<a href="{url}" class="info-btn" target="_blank" title="View on Linux Hardware Database">info</a>'
         except ValueError:
             return ""
+
+
+def write_html_report(hardware_data: Dict[str, Any], file_path: str) -> None:
+    """Render collected hardware data as the HTML report at ``file_path``."""
+    html_content = HtmlGenerator(HardwareInfo.from_dict(hardware_data)).generate()
+    with open(file_path, "w", encoding="utf-8") as f:
+        f.write(html_content)

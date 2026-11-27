@@ -70,6 +70,11 @@ A modern GTK4/Adwaita application for viewing and sharing comprehensive hardware
   - Reports available for 7 days
   - Shareable URL for easy distribution
   - Perfect for forum support threads
+- **Command Line** - Create the report without opening the window, always
+  without serial numbers, MAC or IP addresses, and without asking for root
+  - `big-hardware-info --upload-report` prints the filebin.net link alone on stdout
+  - `big-hardware-info --save-report FILE` writes the HTML report to FILE
+  - Exit status 1 and the error message on stderr when either one fails
 
 ### 🔐 Elevated Access
 - **Root Data Collection** - Optionally collect restricted data

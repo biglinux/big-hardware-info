@@ -1,7 +1,9 @@
 """Big Hardware Info application package."""
 
+import os
 import sys
 import logging
+import tempfile
 import gi
 
 gi.require_version("Gtk", "4.0")
@@ -9,6 +11,8 @@ gi.require_version("Adw", "1")
 
 from gi.repository import Gtk, Adw, Gio, GLib  # noqa: E402
 
+from big_hardware_info.collectors import HardwareCollector  # noqa: E402
+from big_hardware_info.export import upload_to_filebin, write_html_report  # noqa: E402
 from big_hardware_info.ui import MainWindow  # noqa: E402
 from big_hardware_info.utils.config import AppConfig  # noqa: E402
 from big_hardware_info.utils.i18n import _  # noqa: E402
@@ -31,10 +35,31 @@ class BigHardwareInfoApplication(Adw.Application):
             flags=Gio.ApplicationFlags.FLAGS_NONE
         )
 
-        self.config = AppConfig()
         self.window: MainWindow | None = None
 
         GLib.set_application_name(AppInfo.NAME)
+
+        self.add_main_option(
+            "upload-report", 0, GLib.OptionFlags.NONE, GLib.OptionArg.NONE,
+            _("Upload the hardware report, without serial numbers, MAC or IP "
+              "addresses, to filebin.net and print its link"),
+            None,
+        )
+        self.add_main_option(
+            "save-report", 0, GLib.OptionFlags.NONE, GLib.OptionArg.FILENAME,
+            _("Save the hardware report, without serial numbers, MAC or IP "
+              "addresses, to FILE"),
+            _("FILE"),
+        )
+
+    def do_handle_local_options(self, options: GLib.VariantDict) -> int:
+        save_path = options.lookup_value("save-report", GLib.VariantType.new("ay"))
+        upload = options.contains("upload-report")
+        if save_path is None and not upload:
+            return -1
+        return run_report_command(
+            os.fsdecode(save_path.get_bytestring()) if save_path else None, upload,
+        )
 
     def do_startup(self) -> None:
         Adw.Application.do_startup(self)
@@ -42,7 +67,7 @@ class BigHardwareInfoApplication(Adw.Application):
 
     def do_activate(self) -> None:
         if not self.window:
-            self.window = MainWindow(application=self, config=self.config)
+            self.window = MainWindow(application=self, config=AppConfig())
 
         self.window.present()
 
@@ -113,6 +138,32 @@ class BigHardwareInfoApplication(Adw.Application):
 
     def _on_quit(self, _action: Gio.SimpleAction, _param: GLib.Variant | None) -> None:
         self.quit()
+
+
+def run_report_command(save_path: str | None, upload: bool) -> int:
+    """Write the privacy-filtered report to save_path, upload it, or both.
+
+    Prints the upload link alone on stdout; any failure goes to stderr with
+    exit status 1, so a caller can show either one as it is.
+    """
+    # Collector logs on stderr would bury the one message a caller shows.
+    logging.disable(logging.CRITICAL)
+    try:
+        data = HardwareCollector().collect_all(filter_sensitive=True)
+        with tempfile.TemporaryDirectory() as temp_dir:
+            if save_path is None:
+                report_path = os.path.join(temp_dir, "big_hardware_info.html")
+            else:
+                report_path = save_path
+            write_html_report(data, report_path)
+            if not upload:
+                return 0
+            uploaded, result = upload_to_filebin(report_path)
+    except Exception as err:  # noqa: BLE001 - escaping a PyGObject vfunc exits 0
+        print(err, file=sys.stderr)
+        return 1
+    print(result, file=sys.stdout if uploaded else sys.stderr)
+    return 0 if uploaded else 1
 
 
 def main() -> int:

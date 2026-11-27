@@ -281,20 +281,12 @@ def start_share_upload(
         temp_file = os.path.join(tempfile.gettempdir(), f"big_hardware_info_{timestamp}.html")
 
         try:
-            from big_hardware_info.export.html_generator import HtmlGenerator
+            from big_hardware_info.export.html_generator import write_html_report
 
             export_data = _resolve_export_data(
                 window, filter_sensitive, sensitive_data,
             )
-
-            from big_hardware_info.models.hardware_info import HardwareInfo
-            hw_info = HardwareInfo.from_dict(export_data)
-
-            generator = HtmlGenerator(hw_info)
-            html_content = generator.generate()
-
-            with open(temp_file, "w", encoding="utf-8") as f:
-                f.write(html_content)
+            write_html_report(export_data, temp_file)
 
             if window._share_canceled:
                 return
@@ -433,7 +425,7 @@ def export_to_html(
     pre_collected_data: Optional[dict[str, Any]] = None,
 ) -> None:
     """Generate the HTML report in a worker thread and notify on completion."""
-    from big_hardware_info.export.html_generator import HtmlGenerator
+    from big_hardware_info.export.html_generator import write_html_report
 
     window.set_cursor(Gdk.Cursor.new_from_name("wait", None))
 
@@ -442,15 +434,7 @@ def export_to_html(
             export_data = _resolve_export_data(
                 window, filter_sensitive, pre_collected_data,
             )
-
-            from big_hardware_info.models.hardware_info import HardwareInfo
-            hw_info = HardwareInfo.from_dict(export_data)
-
-            generator = HtmlGenerator(hw_info)
-            html_content = generator.generate()
-
-            with open(file_path, "w", encoding="utf-8") as f:
-                f.write(html_content)
+            write_html_report(export_data, file_path)
 
             GLib.idle_add(lambda p=file_path: _on_export_complete(window, p, None))
 
