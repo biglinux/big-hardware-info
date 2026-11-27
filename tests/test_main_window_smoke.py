@@ -15,7 +15,7 @@ import pytest
 pytestmark = pytest.mark.gtk
 
 
-def test_main_window_renders_every_section_despite_broken_data(
+def test_window_survives_broken_data(
     tmp_path, monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """With memory=None and a bare inxi_error, 17 sections still appear."""

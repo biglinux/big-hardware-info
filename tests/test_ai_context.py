@@ -71,7 +71,7 @@ def test_prompts_hold_no_hostname() -> None:
     assert not any("desk-7" in prompt.body for prompt in build_prompts(data))
 
 
-def test_cut_error_lines_keep_no_partial_mac() -> None:
+def test_cut_keeps_no_partial_mac() -> None:
     line = "r8169 eth0: link down " + "x" * 362 + " peer 9c:6b:00:3b:a0:ca"
     data = {"logs": {"dmesg_errors": {"errors": [line]}}}
     assert "9c:6b" not in build_ai_support_context_text(data)
