@@ -323,17 +323,19 @@ def _resolve_export_data(
     if filter_sensitive:
         from big_hardware_info.collectors.inxi_collector import InxiCollector
         from big_hardware_info.collectors.inxi_parser import InxiParser
+        from big_hardware_info.utils.ai_context import redact_identifiers
 
         collector = InxiCollector()
         filtered_inxi = collector.collect(filter_sensitive=True)
 
-        if "data" in filtered_inxi:
-            parser = InxiParser()
-            parsed_filtered = parser.parse_full(filtered_inxi["data"])
-            export_data = dict(window.hardware_data)
-            export_data.update(parsed_filtered)
-            return export_data
-        return window.hardware_data
+        if "data" not in filtered_inxi:
+            raise RuntimeError(filtered_inxi["error"])
+
+        parser = InxiParser()
+        parsed_filtered = parser.parse_full(filtered_inxi["data"], filter_sensitive=True)
+        export_data = dict(window.hardware_data)
+        export_data.update(parsed_filtered)
+        return redact_identifiers(export_data)
 
     if pre_collected:
         export_data = _merge_hardware_data(window.hardware_data, pre_collected)

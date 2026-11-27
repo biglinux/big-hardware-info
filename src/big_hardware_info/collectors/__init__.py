@@ -20,6 +20,7 @@ from .system_collector import SystemCollector
 from .logs_collector import LogsCollector
 from .webcam_collector import WebcamCollector
 from .ai_diagnostics_collector import AiDiagnosticsCollector
+from big_hardware_info.utils.ai_context import redact_identifiers
 
 
 class HardwareCollector:
@@ -41,7 +42,7 @@ class HardwareCollector:
         self.webcam = WebcamCollector()
         self.ai_diag = AiDiagnosticsCollector()
     
-    def collect_all(self, progress_callback=None) -> dict:
+    def collect_all(self, progress_callback=None, filter_sensitive: bool = False) -> dict:
         """
         Collect all hardware information efficiently.
         
@@ -49,6 +50,8 @@ class HardwareCollector:
         
         Args:
             progress_callback: Optional callback(category, progress) for progress updates.
+            filter_sensitive: Leave out serial numbers, MAC and IP addresses:
+                inxi runs with ``-z`` and the other collectors' text is redacted.
             
         Returns:
             Dictionary containing all collected hardware information.
@@ -76,7 +79,7 @@ class HardwareCollector:
 
         # Step 1: Execute inxi command ONCE via InxiCollector
         try:
-            inxi_result = self.inxi.collect(filter_sensitive=False)
+            inxi_result = self.inxi.collect(filter_sensitive=filter_sensitive)
         finally:
             stop_heartbeat.set()
             beat.join(timeout=1.0)
@@ -86,7 +89,7 @@ class HardwareCollector:
         
         # Step 2: Parse the JSON data via InxiParser
         if "data" in inxi_result and inxi_result["data"]:
-            parsed_data = self.inxi_parser.parse_full(inxi_result["data"])
+            parsed_data = self.inxi_parser.parse_full(inxi_result["data"], filter_sensitive)
             data.update(parsed_data)
         elif "error" in inxi_result:
             data["inxi_error"] = inxi_result["error"]
@@ -131,6 +134,8 @@ class HardwareCollector:
         if progress_callback:
             progress_callback("complete", 1.0)
 
+        if filter_sensitive:
+            return redact_identifiers(data)
         return data
 
 

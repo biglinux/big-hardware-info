@@ -18,8 +18,15 @@ class InxiParser:
             return key.split("#")[-1]
         return key
 
-    def parse_full(self, data: List[Dict[str, Any]]) -> Dict[str, Any]:
-        """Convert inxi's list-of-section dicts into category-keyed structures."""
+    def parse_full(
+        self, data: List[Dict[str, Any]], filter_sensitive: bool = False,
+    ) -> Dict[str, Any]:
+        """Convert inxi's list-of-section dicts into category-keyed structures.
+
+        With ``filter_sensitive``, the network section skips the interface,
+        gateway and DNS addresses read from the system, so it holds no more
+        than the ``inxi -z`` output it came from.
+        """
         result: Dict[str, Any] = {
             "cpu": {},
             "gpu": {},
@@ -52,7 +59,7 @@ class InxiParser:
                 elif "Audio" in section_name:
                     result["audio"] = self._parse_audio_section(value)
                 elif "Network" in section_name:
-                    result["network"] = self._parse_network_section(value)
+                    result["network"] = self._parse_network_section(value, filter_sensitive)
                 elif "Drives" in section_name:
                     result["disk"] = self._parse_disk_section(value, data)
                 elif "System" in section_name:
@@ -552,7 +559,9 @@ class InxiParser:
         
         return result
     
-    def _parse_network_section(self, items: List[Dict]) -> Dict[str, Any]:
+    def _parse_network_section(
+        self, items: List[Dict], filter_sensitive: bool,
+    ) -> Dict[str, Any]:
         """Parse network data from inxi JSON section."""
         result = {"devices": [], "virtual_devices": []}
         
@@ -625,7 +634,10 @@ class InxiParser:
         
         if current_device:
             result["devices"].append(current_device)
-        
+
+        if filter_sensitive:
+            return result
+
         # Add IP addresses from system (for devices and virtual)
         self._add_ip_addresses(result["devices"])
         self._add_ip_addresses(result["virtual_devices"])

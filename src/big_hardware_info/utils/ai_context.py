@@ -30,10 +30,23 @@ _PKG_MANAGERS: tuple[tuple[str, str], ...] = (
     ("nix-env", "nix"),
 )
 
-_MAC_RE = re.compile(r"\b[0-9a-f]{2}(?::[0-9a-f]{2}){5}\b", re.IGNORECASE)
+# The EFI form is efibootmgr's PXE device path, MAC(9c6b003ba0ca,0).
+_MAC_RE = re.compile(
+    r"\b[0-9a-f]{2}(?::[0-9a-f]{2}){5}\b|(?<=MAC\()[0-9a-f]{12}\b", re.IGNORECASE,
+)
 _IPV4_RE = re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b")
+# Eight groups, or "::" between groups: PCI addresses (0000:00:1f.3) and
+# C++ or Rust paths (std::thread) in logs stay readable.
 _IPV6_RE = re.compile(
-    r"(?=[0-9a-f:]*[a-f])\b[0-9a-f]{0,4}(?::[0-9a-f]{0,4}){2,7}\b",
+    r"(?<![\w:])(?:(?:[0-9a-f]{1,4}:){7}[0-9a-f]{1,4}"
+    r"|(?:[0-9a-f]{1,4}:){1,7}:(?:[0-9a-f]{1,4}(?::[0-9a-f]{1,4}){0,6})?)(?![\w:])",
+    re.IGNORECASE,
+)
+# Keeps the label: "iSerial 3 <serial>", "Serial Number: <serial>",
+# "ID_SERIAL=<serial>"; "Serial bus controller" has no value to match.
+_SERIAL_RE = re.compile(
+    r"(\b(?:i|ID_)?serial(?:[ _]?number|_short)?"
+    r"(?:[ \t]*[:=][ \t]*|[ \t]+\d+[ \t]+|(?<=number)[ \t]+))\S[^\n]*",
     re.IGNORECASE,
 )
 _UUID_RE = re.compile(
@@ -363,10 +376,22 @@ def _normalize_for_dedup(line: str) -> str:
     return text.lower().strip()
 
 
+def redact_identifiers(value: Any) -> Any:
+    """Replace MAC addresses, IP addresses and serial numbers in every string of value."""
+    if isinstance(value, str):
+        text = _MAC_RE.sub("<mac>", value)
+        text = _IPV4_RE.sub("<ipv4>", text)
+        text = _IPV6_RE.sub("<ipv6>", text)
+        return _SERIAL_RE.sub(r"\1<serial>", text)
+    if isinstance(value, dict):
+        return {key: redact_identifiers(item) for key, item in value.items()}
+    if isinstance(value, list):
+        return [redact_identifiers(item) for item in value]
+    return value
+
+
 def redact_sensitive(text: str) -> str:
-    text = _MAC_RE.sub("<mac>", text)
-    text = _IPV4_RE.sub("<ipv4>", text)
-    text = _IPV6_RE.sub("<ipv6>", text)
+    text = redact_identifiers(text)
     text = _UUID_RE.sub("<uuid>", text)
     text = _HOMEDIR_RE.sub("/home/<user>", text)
     return text
