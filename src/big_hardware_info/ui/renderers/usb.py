@@ -246,8 +246,13 @@ class UsbRenderer(SectionRenderer):
         class_id = hub.get("class_id", hub.get("class", ""))
 
         details = []
-        if hub.get("ports"):
-            details.append(str(hub["ports"]) + " " + _("ports"))
+        ports = str(hub.get("ports", ""))
+        if ports.isdigit():
+            details.append(
+                ngettext("{count} port", "{count} ports", int(ports)).format(
+                    count=int(ports)
+                )
+            )
         if hub.get("speed"):
             details.append(hub["speed"])
         if hub.get("mode"):
