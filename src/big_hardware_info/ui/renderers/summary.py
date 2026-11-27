@@ -90,7 +90,7 @@ class SummaryRenderer(SectionRenderer):
         ram_used = memory_data.get("used", "")
         ram_percent = memory_data.get("used_percent", 0)
         
-        ram_display = str(ram_total).replace("GiB", "GB") if "GiB" in str(ram_total) else str(ram_total)
+        ram_display = str(ram_total)
         ram_used_clean = str(ram_used).split("(")[0].strip() if "(" in str(ram_used) else ram_used
         
         ram_row = ui.row(spacing=8)
