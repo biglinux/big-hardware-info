@@ -5,11 +5,11 @@ Factory functions for creating common GTK4 widgets with consistent styling.
 Reduces code duplication and ensures visual consistency.
 """
 
-from typing import Any, Callable, Optional, List, Tuple
+from typing import Any, Callable, List, Tuple
 
 import gi
 gi.require_version("Gtk", "4.0")
-from gi.repository import Gtk, Gdk
+from gi.repository import Gtk
 
 from big_hardware_info.utils.i18n import _
 
@@ -216,23 +216,6 @@ def spec_item(label_text: str, value: str) -> Gtk.Box:
     return item
 
 
-def info_row(label_text: str, value: str) -> Gtk.Box:
-    """Create a horizontal label-value row."""
-    r = row(spacing=12)
-    r.add_css_class("info-row")
-    
-    lbl = dim_label(label_text)
-    lbl.set_width_chars(15)
-    lbl.set_xalign(0)
-    r.append(lbl)
-    
-    val = label(str(value), halign=Gtk.Align.END, hexpand=True, wrap=True, selectable=True)
-    val.set_xalign(1)
-    r.append(val)
-    
-    return r
-
-
 def grid(row_spacing: int = 4, col_spacing: int = 16) -> Gtk.Grid:
     """Create a configured grid."""
     g = Gtk.Grid()
@@ -395,9 +378,3 @@ def expander_with_text(title_text: str, content: str, expanded: bool = False) ->
     exp.set_child(scroll)
     
     return exp
-
-
-def copy_to_clipboard(text: str):
-    """Copy text to system clipboard."""
-    clipboard = Gdk.Display.get_default().get_clipboard()
-    clipboard.set(text)

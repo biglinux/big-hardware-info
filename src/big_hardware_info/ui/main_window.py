@@ -438,26 +438,7 @@ class MainWindow(Adw.ApplicationWindow):
         self, title: str, text: str, expanded: bool = False,
     ) -> None:
         """Append an expandable scrollable text section to the container."""
-        expander = Gtk.Expander(label=title)
-        expander.set_expanded(expanded)
-        expander.add_css_class("card")
-
-        scroll = Gtk.ScrolledWindow()
-        scroll.set_policy(Gtk.PolicyType.AUTOMATIC, Gtk.PolicyType.AUTOMATIC)
-        scroll.set_max_content_height(300)
-        scroll.set_propagate_natural_height(True)
-
-        text_view = Gtk.TextView()
-        text_view.set_editable(False)
-        text_view.set_cursor_visible(False)
-        text_view.set_monospace(True)
-        text_view.set_wrap_mode(Gtk.WrapMode.WORD_CHAR)
-        text_view.set_margin_top(8)
-        text_view.get_buffer().set_text(text)
-
-        scroll.set_child(text_view)
-        expander.set_child(scroll)
-        self.content_container.append(expander)
+        self.content_container.append(ui.expander_with_text(title, text, expanded))
 
     def _add_terminal_block(self, title: str, text: str, max_lines: int = 15) -> None:
         """Append a monospace terminal block widget to the container."""
