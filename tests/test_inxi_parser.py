@@ -8,6 +8,8 @@ keeps the section renderers from seeing ``None`` values.
 
 import subprocess
 
+import pytest
+
 from big_hardware_info.collectors import inxi_parser
 from big_hardware_info.collectors.inxi_parser import InxiParser
 
@@ -96,3 +98,14 @@ def test_parse_full_filter_sensitive_keeps_system_addresses_out(monkeypatch) -> 
     for address in ("192.0.2.10", "2001:db8::10", "192.0.2.1", "192.0.2.53"):
         assert address not in text
     assert network["devices"][0]["IF"] == "eth0"
+
+
+@pytest.mark.parametrize(("charge", "percent"), [
+    ("38.2 Wh (93.1%)", 93.1),
+    ("87%", 87.0),
+    ("38.2 Wh", 0),
+])
+def test_battery_charge_is_percentage(charge: str, percent: float) -> None:
+    # Forms from inxi's battery output (energy_now Wh, then energy_capacity %).
+    parsed = InxiParser()._parse_battery_section([{"001#1#0#ID": "BAT0", "002#1#0#charge": charge}])
+    assert parsed["charge"] == percent

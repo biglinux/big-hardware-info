@@ -1041,10 +1041,11 @@ class InxiParser:
             if "ID" in cleaned or "charge" in cleaned:
                 result["present"] = True
                 
+                # inxi writes "38.2 Wh (93.1%)" when it knows the energy, "93%"
+                # otherwise; a bare "38.2 Wh" carries no percentage.
                 charge = 0
                 if "charge" in cleaned:
-                    charge_str = str(cleaned["charge"])
-                    match = re.search(r"(\d+(?:\.\d+)?)", charge_str)
+                    match = re.search(r"(\d+(?:\.\d+)?)%", str(cleaned["charge"]))
                     if match:
                         charge = float(match.group(1))
                 
