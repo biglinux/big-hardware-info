@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-hardware-info\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 19:27-0300\n"
+"POT-Creation-Date: 2026-11-27 19:34-0300\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: is\n"
@@ -55,8 +55,63 @@ msgstr "Laust:"
 msgid "System Info"
 msgstr "Kerfisupplýsingar"
 
+msgid "Distro"
+msgstr "Dreifing"
+
+msgid "Video"
+msgstr "Skjákort"
+
+msgid "Install Date"
+msgstr "Uppsetningardagsetning"
+
+msgid "Kernel"
+msgstr "Kjarni"
+
+msgid "Cores"
+msgstr "Kjarnar"
+
+#, python-format
+msgid "%(cores)s cores, %(threads)s threads"
+msgstr "%(cores)s kjarnar, %(threads)s þræðir"
+
+msgid "Architecture"
+msgstr "Arkitektúr"
+
+msgid "Bits"
+msgstr "Bitar"
+
+msgid "Speed"
+msgstr "Hraði"
+
+msgid "Generation"
+msgstr "Kynslóð"
+
+msgid "Process"
+msgstr "Framleiðsluferli"
+
+msgid "Built"
+msgstr "Framleitt"
+
+msgid "Scaling"
+msgstr "Tíðnistýring"
+
 msgid "Cache"
 msgstr "Skyndiminni"
+
+msgid "Type"
+msgstr "Tegund"
+
+msgid "Family"
+msgstr "Fjölskylda"
+
+msgid "Model ID"
+msgstr "Auðkenni gerðar"
+
+msgid "Stepping"
+msgstr "Útgáfuþrep"
+
+msgid "Microcode"
+msgstr "Örkóði"
 
 msgid "Technical Details"
 msgstr "Tæknilegar upplýsingar"
@@ -82,11 +137,104 @@ msgstr "Engin grafíktæki fundust"
 msgid "Shared"
 msgstr "Samnýtt"
 
+msgid "Vendor"
+msgstr "Framleiðandi"
+
+msgid "Driver"
+msgstr "Rekill"
+
+msgid "Driver Version"
+msgstr "Útgáfa rekils"
+
+msgid "Video Memory"
+msgstr "Skjáminni"
+
+msgid "Bus ID"
+msgstr "Auðkenni gagnabrautar"
+
+msgid "Chip ID"
+msgstr "Auðkenni kubbs"
+
+msgid "Active Ports"
+msgstr "Virk tengi"
+
+msgid "Empty Ports"
+msgstr "Tóm tengi"
+
+msgid "Unknown GPU"
+msgstr "Óþekkt GPU"
+
 msgid "Monitors"
 msgstr "Skjáir"
 
+msgid "Monitor"
+msgstr "Skjár"
+
+msgid "Model"
+msgstr "Gerð"
+
+msgid "Resolution"
+msgstr "Upplausn"
+
+msgid "Refresh Rate"
+msgstr "Endurnýjunartíðni"
+
+msgid "Size"
+msgstr "Stærð"
+
+msgid "Diagonal"
+msgstr "Hornalína"
+
+msgid "Aspect Ratio"
+msgstr "Myndhlutfall"
+
+msgid "Gamma"
+msgstr "Gamma"
+
+msgid "Built Year"
+msgstr "Framleiðsluár"
+
+msgid "Max Resolution"
+msgstr "Hámarksupplausn"
+
+msgid "Min Resolution"
+msgstr "Lágmarksupplausn"
+
+msgid "Serial"
+msgstr "Raðnúmer"
+
+msgid "Mapped"
+msgstr "Úttak"
+
+msgid "Display"
+msgstr "Skjákerfi"
+
+msgid "With"
+msgstr "Með"
+
+msgid "Compositor"
+msgstr "Skjásamsetning"
+
+msgid "Driver Loaded"
+msgstr "Rekill hlaðinn"
+
 msgid "Display Server"
 msgstr "Skjáþjónn"
+
+msgid "Version"
+msgstr "Útgáfa"
+
+msgid "Compatibility"
+msgstr "Samhæfni"
+
+msgid "GLX Version"
+msgstr "GLX-útgáfa"
+
+msgid "Direct Render"
+msgstr "Bein myndgerð"
+
+msgid "Renderer"
+msgstr "Myndgerðarvél"
 
 msgid "OpenGL"
 msgstr "OpenGL"
@@ -100,6 +248,9 @@ msgstr "Vulkan"
 msgid "EGL"
 msgstr "EGL"
 
+msgid "N/A"
+msgstr "Ekki tiltækt"
+
 msgid "Memory Usage"
 msgstr "Minnisnotkun"
 
@@ -108,6 +259,27 @@ msgstr "Samtals:"
 
 msgid "General Information"
 msgstr "Almennar upplýsingar"
+
+msgid "Capacity"
+msgstr "Rúmtak"
+
+msgid "Modules"
+msgstr "Einingar"
+
+msgid "Max Module Size"
+msgstr "Hámarksstærð einingar"
+
+msgid "Slots"
+msgstr "Raufar"
+
+msgid "Slot"
+msgstr "Rauf"
+
+msgid "Volts"
+msgstr "Volt"
+
+msgid "Manufacturer"
+msgstr "Framleiðandi"
 
 msgid "Memory Modules"
 msgstr "Minniseiningar"
@@ -121,14 +293,83 @@ msgstr "Heildargeymslurými:"
 msgid "Storage Devices"
 msgstr "Geymslutæki"
 
+msgid "Unknown Drive"
+msgstr "Óþekkt drif"
+
+msgid "Lanes"
+msgstr "Rásir"
+
+msgid "Temp"
+msgstr "Hiti"
+
+msgid "Firmware"
+msgstr "Fastbúnaður"
+
 msgid "Disk Partitions"
 msgstr "Disksneiðar"
 
 msgid "Mounted on:"
 msgstr "Tengipunktur:"
 
+msgid "Hostname"
+msgstr "Vélarheiti"
+
+msgid "Desktop"
+msgstr "Skjáborð"
+
+msgid "Window Manager"
+msgstr "Gluggastjóri"
+
+msgid "Shell"
+msgstr "Skel"
+
+msgid "Terminal"
+msgstr "Skjáhermir"
+
+msgid "Init System"
+msgstr "Ræsikerfi"
+
+msgid "Session Type"
+msgstr "Tegund setu"
+
+msgid "Display Manager"
+msgstr "Innskráningarstjóri"
+
+msgid "Uptime"
+msgstr "Uppitími"
+
+msgid "Processes"
+msgstr "Ferli"
+
+msgid "Packages"
+msgstr "Pakkar"
+
+msgid "Locale"
+msgstr "Staðfærsla"
+
+msgid "Motherboard"
+msgstr "Móðurborð"
+
+msgid "Firmware Vendor"
+msgstr "Framleiðandi fastbúnaðar"
+
+msgid "Firmware Version"
+msgstr "Útgáfa fastbúnaðar"
+
+msgid "Date"
+msgstr "Dagsetning"
+
+msgid "Board Serial"
+msgstr "Raðnúmer móðurborðs"
+
 msgid "No audio devices found"
 msgstr "Engin hljóðtæki fundust"
+
+msgid "Unknown Audio Device"
+msgstr "Óþekkt hljóðtæki"
+
+msgid "Connection"
+msgstr "Tenging"
 
 msgid "No network interfaces found"
 msgstr "Engin netviðmót fundust"
@@ -136,11 +377,32 @@ msgstr "Engin netviðmót fundust"
 msgid "Virtual Networks"
 msgstr "Sýndarnet"
 
+msgid "Interface"
+msgstr "Viðmót"
+
+msgid "Battery"
+msgstr "Rafhlaða"
+
 msgid "No battery detected (Desktop system)"
 msgstr "Engin rafhlaða fannst (borðtölva)"
 
+msgid "Condition"
+msgstr "Ástand"
+
+msgid "Cycles"
+msgstr "Hleðslulotur"
+
+msgid "Voltage"
+msgstr "Spenna"
+
+msgid "Min Voltage"
+msgstr "Lágmarksspenna"
+
 msgid "No Bluetooth devices found"
 msgstr "Engin Bluetooth-tæki fundust"
+
+msgid "Unknown Device"
+msgstr "Óþekkt tæki"
 
 msgid "Connected Devices"
 msgstr "Tengd tæki"
@@ -154,6 +416,9 @@ msgstr "Engin USB-tæki fundust"
 msgid "USB Hubs"
 msgstr "USB-fjöltengi"
 
+msgid "Mode"
+msgstr "Hamur"
+
 msgid "No PCI devices found"
 msgstr "Engin PCI-tæki fundust"
 
@@ -163,8 +428,23 @@ msgid_plural "System Controllers & Bridges ({count} devices)"
 msgstr[0] "Kerfisstýringar og brýr ({count} tæki)"
 msgstr[1] "Kerfisstýringar og brýr ({count} tæki)"
 
+msgid "Category"
+msgstr "Flokkur"
+
+msgid "Class ID"
+msgstr "Auðkenni flokks"
+
 msgid "No webcams found"
 msgstr "Engar vefmyndavélar fundust"
+
+msgid "Format"
+msgstr "Snið"
+
+msgid "Colorspace"
+msgstr "Litrými"
+
+msgid "Max FPS"
+msgstr "Hámarks-FPS"
 
 msgid "No printers configured"
 msgstr "Engir prentarar uppsettir"
@@ -328,9 +608,6 @@ msgstr "Vefmyndavélar"
 msgid "Camera devices"
 msgstr "Myndavélatæki"
 
-msgid "Motherboard"
-msgstr "Móðurborð"
-
 msgid "Motherboard and BIOS information"
 msgstr "Upplýsingar um móðurborð og BIOS"
 
@@ -357,9 +634,6 @@ msgstr "Geymsla"
 
 msgid "Storage devices"
 msgstr "Geymslutæki"
-
-msgid "Battery"
-msgstr "Rafhlaða"
 
 msgid "Battery status"
 msgstr "Staða rafhlöðu"
@@ -432,9 +706,6 @@ msgstr "Í lagi"
 
 msgid "Copy to clipboard"
 msgstr "Afrita á klippispjald"
-
-msgid "N/A"
-msgstr "Ekki tiltækt"
 
 msgid "Share Report Online"
 msgstr "Deila skýrslu á netinu"
@@ -666,41 +937,11 @@ msgstr "Fullhlaðin"
 msgid "Not charging"
 msgstr "Ekki í hleðslu"
 
-msgid "Condition"
-msgstr "Ástand"
-
-msgid "Type"
-msgstr "Tegund"
-
-msgid "Cycles"
-msgstr "Hleðslulotur"
-
-msgid "Voltage"
-msgstr "Spenna"
-
-msgid "Min Voltage"
-msgstr "Lágmarksspenna"
-
-msgid "Serial"
-msgstr "Raðnúmer"
-
 msgid "No Bluetooth devices detected"
 msgstr "Engin Bluetooth-tæki fundust"
 
 msgid "Unknown Bluetooth Device"
 msgstr "Óþekkt Bluetooth-tæki"
-
-msgid "Vendor"
-msgstr "Framleiðandi"
-
-msgid "Chip ID"
-msgstr "Auðkenni kubbs"
-
-msgid "Bus ID"
-msgstr "Auðkenni gagnabrautar"
-
-msgid "Driver"
-msgstr "Rekill"
 
 msgid "info"
 msgstr "upplýsingar"
@@ -711,15 +952,6 @@ msgstr "Skoða upplýsingar um tækið í Linux Hardware Database"
 msgid "No motherboard information available"
 msgstr "Engar upplýsingar um móðurborð tiltækar"
 
-msgid "Manufacturer"
-msgstr "Framleiðandi"
-
-msgid "Firmware"
-msgstr "Fastbúnaður"
-
-msgid "Version"
-msgstr "Útgáfa"
-
 msgid "BIOS Vendor"
 msgstr "Framleiðandi BIOS"
 
@@ -729,9 +961,6 @@ msgstr "BIOS-útgáfa"
 msgid "BIOS Date"
 msgstr "BIOS-dagsetning"
 
-msgid "Board Serial"
-msgstr "Raðnúmer móðurborðs"
-
 msgid "UUID"
 msgstr "UUID"
 
@@ -740,12 +969,6 @@ msgstr "Engin PCI-tæki fundust"
 
 msgid "Hardware Devices"
 msgstr "Vélbúnaðartæki"
-
-msgid "Unknown Device"
-msgstr "Óþekkt tæki"
-
-msgid "Category"
-msgstr "Flokkur"
 
 msgid "Rev"
 msgstr "Útgáfa"
@@ -784,23 +1007,8 @@ msgstr ""
 msgid "Used"
 msgstr "Notað"
 
-msgid "Size"
-msgstr "Stærð"
-
 msgid "Free"
 msgstr "Laust"
-
-msgid "Distro"
-msgstr "Dreifing"
-
-msgid "Video"
-msgstr "Skjákort"
-
-msgid "Install Date"
-msgstr "Uppsetningardagsetning"
-
-msgid "Kernel"
-msgstr "Kjarni"
 
 msgid "=== Usage Overview ==="
 msgstr "=== Yfirlit yfir notkun ==="
@@ -844,45 +1052,6 @@ msgstr "Flatpak-pakkar"
 msgid "Linux"
 msgstr "Linux"
 
-msgid "Hostname"
-msgstr "Vélarheiti"
-
-msgid "Desktop"
-msgstr "Skjáborð"
-
-msgid "Shell"
-msgstr "Skel"
-
-msgid "Init System"
-msgstr "Ræsikerfi"
-
-msgid "Session Type"
-msgstr "Tegund setu"
-
-msgid "Uptime"
-msgstr "Uppitími"
-
-msgid "Window Manager"
-msgstr "Gluggastjóri"
-
-msgid "Terminal"
-msgstr "Skjáhermir"
-
-msgid "Display Manager"
-msgstr "Innskráningarstjóri"
-
-msgid "Compositor"
-msgstr "Skjásamsetning"
-
-msgid "Processes"
-msgstr "Ferli"
-
-msgid "Packages"
-msgstr "Pakkar"
-
-msgid "Locale"
-msgstr "Staðfærsla"
-
 msgid "Top Processes"
 msgstr "Frekustu ferli"
 
@@ -895,11 +1064,11 @@ msgstr "Pakkar og hugbúnaðarsöfn"
 msgid "Active Repositories"
 msgstr "Virk hugbúnaðarsöfn"
 
+msgid "Name"
+msgstr "Heiti"
+
 msgid "Class"
 msgstr "Flokkur"
-
-msgid "Speed"
-msgstr "Hraði"
 
 msgid "Ports"
 msgstr "Tengi"
@@ -919,9 +1088,6 @@ msgid_plural "{count} ports"
 msgstr[0] "{count} tengi"
 msgstr[1] "{count} tengi"
 
-msgid "Mode"
-msgstr "Hamur"
-
 #, python-brace-format
 msgid "System USB Controllers ({count} device)"
 msgid_plural "System USB Controllers ({count} devices)"
@@ -938,21 +1104,6 @@ msgstr ""
 "Skoða upplýsingar um tækið í Linux Hardware Database\n"
 "Sjá samhæfni rekla og ráð við bilanaleit"
 
-msgid "Resolution"
-msgstr "Upplausn"
-
-msgid "Format"
-msgstr "Snið"
-
-msgid "Colorspace"
-msgstr "Litrými"
-
-msgid "Max FPS"
-msgstr "Hámarks-FPS"
-
-msgid "Driver Version"
-msgstr "Útgáfa rekils"
-
 #, python-format
 msgid "Driver: %s"
 msgstr "Rekill: %s"
@@ -961,15 +1112,8 @@ msgstr "Rekill: %s"
 msgid "Search Results for \"%s\""
 msgstr "Leitarniðurstöður fyrir „%s“"
 
-#, python-format
-msgid "%(cores)s cores, %(threads)s threads"
-msgstr "%(cores)s kjarnar, %(threads)s þræðir"
-
 msgid "System Memory"
 msgstr "Kerfisminni"
-
-msgid "Slot"
-msgstr "Rauf"
 
 msgid "Part Number"
 msgstr "Hlutanúmer"
@@ -1022,17 +1166,11 @@ msgstr[1] "Sýni allar %d línurnar"
 msgid "No audio information available"
 msgstr "Engar hljóðupplýsingar tiltækar"
 
-msgid "Unknown Audio Device"
-msgstr "Óþekkt hljóðtæki"
-
 msgid "USB"
 msgstr "USB"
 
 msgid "PCIe"
 msgstr "PCIe"
-
-msgid "Class ID"
-msgstr "Auðkenni flokks"
 
 msgid "Copy device info"
 msgstr "Afrita upplýsingar um tæki"
@@ -1045,39 +1183,6 @@ msgstr "Engar CPU-upplýsingar tiltækar"
 
 msgid "Copy CPU info"
 msgstr "Afrita CPU-upplýsingar"
-
-msgid "Cores"
-msgstr "Kjarnar"
-
-msgid "Architecture"
-msgstr "Arkitektúr"
-
-msgid "Bits"
-msgstr "Bitar"
-
-msgid "Generation"
-msgstr "Kynslóð"
-
-msgid "Process"
-msgstr "Framleiðsluferli"
-
-msgid "Built"
-msgstr "Framleitt"
-
-msgid "Scaling"
-msgstr "Tíðnistýring"
-
-msgid "Family"
-msgstr "Fjölskylda"
-
-msgid "Model ID"
-msgstr "Auðkenni gerðar"
-
-msgid "Stepping"
-msgstr "Útgáfuþrep"
-
-msgid "Microcode"
-msgstr "Örkóði"
 
 msgid "Bogomips"
 msgstr "Bogomips"
@@ -1106,15 +1211,6 @@ msgstr "L3-skyndiminni:"
 msgid "No disk information available"
 msgstr "Engar upplýsingar um disk tiltækar"
 
-msgid "Unknown Drive"
-msgstr "Óþekkt drif"
-
-msgid "Lanes"
-msgstr "Rásir"
-
-msgid "Temp"
-msgstr "Hiti"
-
 msgid "Mounted Partitions"
 msgstr "Tengdar disksneiðar"
 
@@ -1127,74 +1223,11 @@ msgstr "Engar GPU-upplýsingar tiltækar"
 msgid "No GPU devices found"
 msgstr "Engin GPU-tæki fundust"
 
-msgid "Unknown GPU"
-msgstr "Óþekkt GPU"
-
-msgid "Video Memory"
-msgstr "Skjáminni"
-
-msgid "Active Ports"
-msgstr "Virk tengi"
-
-msgid "Empty Ports"
-msgstr "Tóm tengi"
-
-msgid "Monitor"
-msgstr "Skjár"
-
-msgid "Model"
-msgstr "Gerð"
-
-msgid "Refresh Rate"
-msgstr "Endurnýjunartíðni"
-
-msgid "Diagonal"
-msgstr "Hornalína"
-
-msgid "Aspect Ratio"
-msgstr "Myndhlutfall"
-
 msgid "DPI"
 msgstr "DPI"
 
-msgid "Gamma"
-msgstr "Gamma"
-
-msgid "Built Year"
-msgstr "Framleiðsluár"
-
-msgid "Max Resolution"
-msgstr "Hámarksupplausn"
-
-msgid "Min Resolution"
-msgstr "Lágmarksupplausn"
-
-msgid "Mapped"
-msgstr "Úttak"
-
-msgid "Display"
-msgstr "Skjákerfi"
-
-msgid "With"
-msgstr "Með"
-
-msgid "Driver Loaded"
-msgstr "Rekill hlaðinn"
-
 msgid "GPU"
 msgstr "GPU"
-
-msgid "Compatibility"
-msgstr "Samhæfni"
-
-msgid "GLX Version"
-msgstr "GLX-útgáfa"
-
-msgid "Direct Render"
-msgstr "Bein myndgerð"
-
-msgid "Renderer"
-msgstr "Myndgerðarvél"
 
 msgid "Device Type"
 msgstr "Tegund tækis"
@@ -1211,23 +1244,8 @@ msgstr "Afrita minnisupplýsingar"
 msgid "used"
 msgstr "notað"
 
-msgid "Capacity"
-msgstr "Rúmtak"
-
-msgid "Modules"
-msgstr "Einingar"
-
-msgid "Slots"
-msgstr "Raufar"
-
-msgid "Max Module Size"
-msgstr "Hámarksstærð einingar"
-
 msgid "ECC"
 msgstr "ECC"
-
-msgid "Volts"
-msgstr "Volt"
 
 msgid "Swap / ZRAM"
 msgstr "Skiptiminni / ZRAM"
@@ -1279,9 +1297,6 @@ msgstr "Engin nettæki fundust"
 
 msgid "Unknown Network Device"
 msgstr "Óþekkt nettæki"
-
-msgid "Interface"
-msgstr "Viðmót"
 
 msgid "MAC"
 msgstr "MAC"

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-hardware-info\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 19:27-0300\n"
+"POT-Creation-Date: 2026-11-27 19:34-0300\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: he\n"
@@ -56,8 +56,63 @@ msgstr "פנוי:"
 msgid "System Info"
 msgstr "מידע מערכת"
 
+msgid "Distro"
+msgstr "הפצה"
+
+msgid "Video"
+msgstr "וידאו"
+
+msgid "Install Date"
+msgstr "תאריך התקנה"
+
+msgid "Kernel"
+msgstr "קרנל"
+
+msgid "Cores"
+msgstr "ליבות"
+
+#, python-format
+msgid "%(cores)s cores, %(threads)s threads"
+msgstr "%(cores)s ליבות, %(threads)s תהליכונים"
+
+msgid "Architecture"
+msgstr "ארכיטקטורה"
+
+msgid "Bits"
+msgstr "ביטים"
+
+msgid "Speed"
+msgstr "מהירות"
+
+msgid "Generation"
+msgstr "דור"
+
+msgid "Process"
+msgstr "תהליך ייצור"
+
+msgid "Built"
+msgstr "ייצור"
+
+msgid "Scaling"
+msgstr "ויסות תדר"
+
 msgid "Cache"
 msgstr "מטמון"
+
+msgid "Type"
+msgstr "סוג"
+
+msgid "Family"
+msgstr "משפחה"
+
+msgid "Model ID"
+msgstr "מזהה מודל"
+
+msgid "Stepping"
+msgstr "Stepping"
+
+msgid "Microcode"
+msgstr "מיקרו קוד"
 
 msgid "Technical Details"
 msgstr "פרטים טכניים"
@@ -83,11 +138,104 @@ msgstr "לא נמצאו התקני גרפיקה"
 msgid "Shared"
 msgstr "משותף"
 
+msgid "Vendor"
+msgstr "ספק"
+
+msgid "Driver"
+msgstr "מנהל התקן"
+
+msgid "Driver Version"
+msgstr "גרסת מנהל התקן"
+
+msgid "Video Memory"
+msgstr "זיכרון וידאו"
+
+msgid "Bus ID"
+msgstr "מזהה אפיק"
+
+msgid "Chip ID"
+msgstr "מזהה שבב"
+
+msgid "Active Ports"
+msgstr "יציאות פעילות"
+
+msgid "Empty Ports"
+msgstr "יציאות ריקות"
+
+msgid "Unknown GPU"
+msgstr "כרטיס גרפי לא ידוע"
+
 msgid "Monitors"
 msgstr "מסכים"
 
+msgid "Monitor"
+msgstr "מסך"
+
+msgid "Model"
+msgstr "מודל"
+
+msgid "Resolution"
+msgstr "רזולוציה"
+
+msgid "Refresh Rate"
+msgstr "קצב רענון"
+
+msgid "Size"
+msgstr "גודל"
+
+msgid "Diagonal"
+msgstr "אלכסון"
+
+msgid "Aspect Ratio"
+msgstr "יחס גובה-רוחב"
+
+msgid "Gamma"
+msgstr "גמא"
+
+msgid "Built Year"
+msgstr "שנת ייצור"
+
+msgid "Max Resolution"
+msgstr "רזולוציה מקסימלית"
+
+msgid "Min Resolution"
+msgstr "רזולוציה מינימלית"
+
+msgid "Serial"
+msgstr "מספר סידורי"
+
+msgid "Mapped"
+msgstr "יציאה משויכת"
+
+msgid "Display"
+msgstr "תצוגה"
+
+msgid "With"
+msgstr "עם"
+
+msgid "Compositor"
+msgstr "קומפוזיטור"
+
+msgid "Driver Loaded"
+msgstr "מנהל התקן טעון"
+
 msgid "Display Server"
 msgstr "שרת תצוגה"
+
+msgid "Version"
+msgstr "גרסה"
+
+msgid "Compatibility"
+msgstr "תאימות"
+
+msgid "GLX Version"
+msgstr "גרסה של GLX"
+
+msgid "Direct Render"
+msgstr "רינדור ישיר"
+
+msgid "Renderer"
+msgstr "רנדרר"
 
 msgid "OpenGL"
 msgstr "OpenGL"
@@ -101,6 +249,9 @@ msgstr "Vulkan"
 msgid "EGL"
 msgstr "EGL"
 
+msgid "N/A"
+msgstr "לא זמין"
+
 msgid "Memory Usage"
 msgstr "שימוש בזיכרון"
 
@@ -109,6 +260,27 @@ msgstr "סך הכל:"
 
 msgid "General Information"
 msgstr "מידע כללי"
+
+msgid "Capacity"
+msgstr "קיבולת"
+
+msgid "Modules"
+msgstr "מודולים"
+
+msgid "Max Module Size"
+msgstr "גודל מודול מקסימלי"
+
+msgid "Slots"
+msgstr "חריצים"
+
+msgid "Slot"
+msgstr "חריץ"
+
+msgid "Volts"
+msgstr "וולט"
+
+msgid "Manufacturer"
+msgstr "יצרן"
 
 msgid "Memory Modules"
 msgstr "מודולי זיכרון"
@@ -122,14 +294,83 @@ msgstr "אחסון כולל:"
 msgid "Storage Devices"
 msgstr "התקני אחסון"
 
+msgid "Unknown Drive"
+msgstr "כונן לא ידוע"
+
+msgid "Lanes"
+msgstr "נתיבים"
+
+msgid "Temp"
+msgstr "טמפרטורה"
+
+msgid "Firmware"
+msgstr "קושחה"
+
 msgid "Disk Partitions"
 msgstr "מחיצות דיסק"
 
 msgid "Mounted on:"
 msgstr "נקודת עיגון:"
 
+msgid "Hostname"
+msgstr "שם המחשב"
+
+msgid "Desktop"
+msgstr "שולחן עבודה"
+
+msgid "Window Manager"
+msgstr "מנהל חלונות"
+
+msgid "Shell"
+msgstr "מעטפת"
+
+msgid "Terminal"
+msgstr "טרמינל"
+
+msgid "Init System"
+msgstr "מערכת אתחול (init)"
+
+msgid "Session Type"
+msgstr "סוג מפגש"
+
+msgid "Display Manager"
+msgstr "מנהל תצוגה"
+
+msgid "Uptime"
+msgstr "זמן פעולה"
+
+msgid "Processes"
+msgstr "תהליכים"
+
+msgid "Packages"
+msgstr "חבילות"
+
+msgid "Locale"
+msgstr "אזור ושפה"
+
+msgid "Motherboard"
+msgstr "לוח אם"
+
+msgid "Firmware Vendor"
+msgstr "ספק קושחה"
+
+msgid "Firmware Version"
+msgstr "גרסת קושחה"
+
+msgid "Date"
+msgstr "תאריך"
+
+msgid "Board Serial"
+msgstr "מספר סידורי של לוח האם"
+
 msgid "No audio devices found"
 msgstr "לא נמצאו התקני שמע"
+
+msgid "Unknown Audio Device"
+msgstr "מכשיר שמע לא ידוע"
+
+msgid "Connection"
+msgstr "חיבור"
 
 msgid "No network interfaces found"
 msgstr "לא נמצאו ממשקי רשת"
@@ -137,11 +378,32 @@ msgstr "לא נמצאו ממשקי רשת"
 msgid "Virtual Networks"
 msgstr "רשתות וירטואליות"
 
+msgid "Interface"
+msgstr "ממשק"
+
+msgid "Battery"
+msgstr "סוללה"
+
 msgid "No battery detected (Desktop system)"
 msgstr "לא זוהתה סוללה (מערכת שולחנית)"
 
+msgid "Condition"
+msgstr "תקינות"
+
+msgid "Cycles"
+msgstr "מחזורים"
+
+msgid "Voltage"
+msgstr "מתח"
+
+msgid "Min Voltage"
+msgstr "מתח מינימלי"
+
 msgid "No Bluetooth devices found"
 msgstr "לא נמצאו התקני בלוטות'"
+
+msgid "Unknown Device"
+msgstr "התקן לא ידוע"
 
 msgid "Connected Devices"
 msgstr "התקנים מחוברים"
@@ -155,6 +417,9 @@ msgstr "לא נמצאו התקני USB"
 msgid "USB Hubs"
 msgstr "רכזות USB"
 
+msgid "Mode"
+msgstr "מצב"
+
 msgid "No PCI devices found"
 msgstr "לא נמצאו התקני PCI"
 
@@ -166,8 +431,23 @@ msgstr[1] "בקרי מערכת וגשרים ({count} התקנים)"
 msgstr[2] "בקרי מערכת וגשרים ({count} התקנים)"
 msgstr[3] "בקרי מערכת וגשרים ({count} התקנים)"
 
+msgid "Category"
+msgstr "קטגוריה"
+
+msgid "Class ID"
+msgstr "מזהה מחלקה"
+
 msgid "No webcams found"
 msgstr "לא נמצאו מצלמות רשת"
+
+msgid "Format"
+msgstr "פורמט"
+
+msgid "Colorspace"
+msgstr "מרחב צבעים"
+
+msgid "Max FPS"
+msgstr "מקסימום FPS"
 
 msgid "No printers configured"
 msgstr "אין מדפסות מוגדרות"
@@ -329,9 +609,6 @@ msgstr "מצלמות רשת"
 msgid "Camera devices"
 msgstr "התקני מצלמה"
 
-msgid "Motherboard"
-msgstr "לוח אם"
-
 msgid "Motherboard and BIOS information"
 msgstr "מידע על לוח האם וה־BIOS"
 
@@ -358,9 +635,6 @@ msgstr "אחסון"
 
 msgid "Storage devices"
 msgstr "התקני אחסון"
-
-msgid "Battery"
-msgstr "סוללה"
 
 msgid "Battery status"
 msgstr "מצב הסוללה"
@@ -433,9 +707,6 @@ msgstr "אישור"
 
 msgid "Copy to clipboard"
 msgstr "העתק ללוח הגזרים"
-
-msgid "N/A"
-msgstr "לא זמין"
 
 msgid "Share Report Online"
 msgstr "שתף דוח באינטרנט"
@@ -664,41 +935,11 @@ msgstr "טעונה במלואה"
 msgid "Not charging"
 msgstr "לא בטעינה"
 
-msgid "Condition"
-msgstr "תקינות"
-
-msgid "Type"
-msgstr "סוג"
-
-msgid "Cycles"
-msgstr "מחזורים"
-
-msgid "Voltage"
-msgstr "מתח"
-
-msgid "Min Voltage"
-msgstr "מתח מינימלי"
-
-msgid "Serial"
-msgstr "מספר סידורי"
-
 msgid "No Bluetooth devices detected"
 msgstr "לא זוהו התקני בלוטות'"
 
 msgid "Unknown Bluetooth Device"
 msgstr "התקן בלוטות' לא ידוע"
-
-msgid "Vendor"
-msgstr "ספק"
-
-msgid "Chip ID"
-msgstr "מזהה שבב"
-
-msgid "Bus ID"
-msgstr "מזהה אפיק"
-
-msgid "Driver"
-msgstr "מנהל התקן"
 
 msgid "info"
 msgstr "מידע"
@@ -709,15 +950,6 @@ msgstr "צפה במידע על המכשיר במאגר החומרה של לינ�
 msgid "No motherboard information available"
 msgstr "אין מידע זמין על לוח האם"
 
-msgid "Manufacturer"
-msgstr "יצרן"
-
-msgid "Firmware"
-msgstr "קושחה"
-
-msgid "Version"
-msgstr "גרסה"
-
 msgid "BIOS Vendor"
 msgstr "ספק BIOS"
 
@@ -727,9 +959,6 @@ msgstr "גרסת BIOS"
 msgid "BIOS Date"
 msgstr "תאריך BIOS"
 
-msgid "Board Serial"
-msgstr "מספר סידורי של לוח האם"
-
 msgid "UUID"
 msgstr "UUID"
 
@@ -738,12 +967,6 @@ msgstr "לא זוהו מכשירי PCI"
 
 msgid "Hardware Devices"
 msgstr "התקני חומרה"
-
-msgid "Unknown Device"
-msgstr "התקן לא ידוע"
-
-msgid "Category"
-msgstr "קטגוריה"
 
 msgid "Rev"
 msgstr "מהדורה"
@@ -779,23 +1002,8 @@ msgstr ""
 msgid "Used"
 msgstr "בשימוש"
 
-msgid "Size"
-msgstr "גודל"
-
 msgid "Free"
 msgstr "פנוי"
-
-msgid "Distro"
-msgstr "הפצה"
-
-msgid "Video"
-msgstr "וידאו"
-
-msgid "Install Date"
-msgstr "תאריך התקנה"
-
-msgid "Kernel"
-msgstr "קרנל"
 
 msgid "=== Usage Overview ==="
 msgstr "=== סקירת שימוש ==="
@@ -839,45 +1047,6 @@ msgstr "חבילות Flatpak"
 msgid "Linux"
 msgstr "לינוקס"
 
-msgid "Hostname"
-msgstr "שם המחשב"
-
-msgid "Desktop"
-msgstr "שולחן עבודה"
-
-msgid "Shell"
-msgstr "מעטפת"
-
-msgid "Init System"
-msgstr "מערכת אתחול (init)"
-
-msgid "Session Type"
-msgstr "סוג מפגש"
-
-msgid "Uptime"
-msgstr "זמן פעולה"
-
-msgid "Window Manager"
-msgstr "מנהל חלונות"
-
-msgid "Terminal"
-msgstr "טרמינל"
-
-msgid "Display Manager"
-msgstr "מנהל תצוגה"
-
-msgid "Compositor"
-msgstr "קומפוזיטור"
-
-msgid "Processes"
-msgstr "תהליכים"
-
-msgid "Packages"
-msgstr "חבילות"
-
-msgid "Locale"
-msgstr "אזור ושפה"
-
 msgid "Top Processes"
 msgstr "התהליכים הכבדים ביותר"
 
@@ -890,11 +1059,11 @@ msgstr "חבילות ומאגרים"
 msgid "Active Repositories"
 msgstr "מאגרים פעילים"
 
+msgid "Name"
+msgstr "שם"
+
 msgid "Class"
 msgstr "מחלקה"
-
-msgid "Speed"
-msgstr "מהירות"
 
 msgid "Ports"
 msgstr "יציאות"
@@ -916,9 +1085,6 @@ msgstr[1] "{count} יציאות"
 msgstr[2] "{count} יציאות"
 msgstr[3] "{count} יציאות"
 
-msgid "Mode"
-msgstr "מצב"
-
 #, python-brace-format
 msgid "System USB Controllers ({count} device)"
 msgid_plural "System USB Controllers ({count} devices)"
@@ -937,21 +1103,6 @@ msgstr ""
 "צפה במידע על ההתקן במאגר החומרה של לינוקס\n"
 "ראה תאימות מנהלי התקנים וטיפים לפתרון בעיות"
 
-msgid "Resolution"
-msgstr "רזולוציה"
-
-msgid "Format"
-msgstr "פורמט"
-
-msgid "Colorspace"
-msgstr "מרחב צבעים"
-
-msgid "Max FPS"
-msgstr "מקסימום FPS"
-
-msgid "Driver Version"
-msgstr "גרסת מנהל התקן"
-
 #, python-format
 msgid "Driver: %s"
 msgstr "מנהל התקן: %s"
@@ -960,15 +1111,8 @@ msgstr "מנהל התקן: %s"
 msgid "Search Results for \"%s\""
 msgstr "תוצאות חיפוש עבור \"%s\""
 
-#, python-format
-msgid "%(cores)s cores, %(threads)s threads"
-msgstr "%(cores)s ליבות, %(threads)s תהליכונים"
-
 msgid "System Memory"
 msgstr "זיכרון המערכת"
-
-msgid "Slot"
-msgstr "חריץ"
 
 msgid "Part Number"
 msgstr "מספר חלק"
@@ -1025,17 +1169,11 @@ msgstr[3] "מוצגות כל %d השורות"
 msgid "No audio information available"
 msgstr "אין מידע אודיו זמין"
 
-msgid "Unknown Audio Device"
-msgstr "מכשיר שמע לא ידוע"
-
 msgid "USB"
 msgstr "USB"
 
 msgid "PCIe"
 msgstr "PCIe"
-
-msgid "Class ID"
-msgstr "מזהה מחלקה"
 
 msgid "Copy device info"
 msgstr "העתק מידע על ההתקן"
@@ -1048,39 +1186,6 @@ msgstr "אין מידע זמין על המעבד"
 
 msgid "Copy CPU info"
 msgstr "העתק מידע על המעבד"
-
-msgid "Cores"
-msgstr "ליבות"
-
-msgid "Architecture"
-msgstr "ארכיטקטורה"
-
-msgid "Bits"
-msgstr "ביטים"
-
-msgid "Generation"
-msgstr "דור"
-
-msgid "Process"
-msgstr "תהליך ייצור"
-
-msgid "Built"
-msgstr "ייצור"
-
-msgid "Scaling"
-msgstr "ויסות תדר"
-
-msgid "Family"
-msgstr "משפחה"
-
-msgid "Model ID"
-msgstr "מזהה מודל"
-
-msgid "Stepping"
-msgstr "Stepping"
-
-msgid "Microcode"
-msgstr "מיקרו קוד"
 
 msgid "Bogomips"
 msgstr "Bogomips"
@@ -1109,15 +1214,6 @@ msgstr "מטמון L3:"
 msgid "No disk information available"
 msgstr "אין מידע זמין על הדיסק"
 
-msgid "Unknown Drive"
-msgstr "כונן לא ידוע"
-
-msgid "Lanes"
-msgstr "נתיבים"
-
-msgid "Temp"
-msgstr "טמפרטורה"
-
 msgid "Mounted Partitions"
 msgstr "מחיצות מעוגנות"
 
@@ -1130,74 +1226,11 @@ msgstr "אין מידע זמין על ה־GPU"
 msgid "No GPU devices found"
 msgstr "לא נמצאו התקני GPU"
 
-msgid "Unknown GPU"
-msgstr "כרטיס גרפי לא ידוע"
-
-msgid "Video Memory"
-msgstr "זיכרון וידאו"
-
-msgid "Active Ports"
-msgstr "יציאות פעילות"
-
-msgid "Empty Ports"
-msgstr "יציאות ריקות"
-
-msgid "Monitor"
-msgstr "מסך"
-
-msgid "Model"
-msgstr "מודל"
-
-msgid "Refresh Rate"
-msgstr "קצב רענון"
-
-msgid "Diagonal"
-msgstr "אלכסון"
-
-msgid "Aspect Ratio"
-msgstr "יחס גובה-רוחב"
-
 msgid "DPI"
 msgstr "DPI"
 
-msgid "Gamma"
-msgstr "גמא"
-
-msgid "Built Year"
-msgstr "שנת ייצור"
-
-msgid "Max Resolution"
-msgstr "רזולוציה מקסימלית"
-
-msgid "Min Resolution"
-msgstr "רזולוציה מינימלית"
-
-msgid "Mapped"
-msgstr "יציאה משויכת"
-
-msgid "Display"
-msgstr "תצוגה"
-
-msgid "With"
-msgstr "עם"
-
-msgid "Driver Loaded"
-msgstr "מנהל התקן טעון"
-
 msgid "GPU"
 msgstr "כרטיס גרפי"
-
-msgid "Compatibility"
-msgstr "תאימות"
-
-msgid "GLX Version"
-msgstr "גרסה של GLX"
-
-msgid "Direct Render"
-msgstr "רינדור ישיר"
-
-msgid "Renderer"
-msgstr "רנדרר"
 
 msgid "Device Type"
 msgstr "סוג התקן"
@@ -1214,23 +1247,8 @@ msgstr "העתק מידע זיכרון"
 msgid "used"
 msgstr "בשימוש"
 
-msgid "Capacity"
-msgstr "קיבולת"
-
-msgid "Modules"
-msgstr "מודולים"
-
-msgid "Slots"
-msgstr "חריצים"
-
-msgid "Max Module Size"
-msgstr "גודל מודול מקסימלי"
-
 msgid "ECC"
 msgstr "ECC"
-
-msgid "Volts"
-msgstr "וולט"
 
 msgid "Swap / ZRAM"
 msgstr "שטח החלפה / ZRAM"
@@ -1282,9 +1300,6 @@ msgstr "לא נמצאו התקני רשת"
 
 msgid "Unknown Network Device"
 msgstr "התקן רשת לא ידוע"
-
-msgid "Interface"
-msgstr "ממשק"
 
 msgid "MAC"
 msgstr "MAC"

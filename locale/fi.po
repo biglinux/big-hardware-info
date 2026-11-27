@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-hardware-info\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 19:27-0300\n"
+"POT-Creation-Date: 2026-11-27 19:34-0300\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: fi\n"
@@ -55,8 +55,63 @@ msgstr "Vapaana:"
 msgid "System Info"
 msgstr "Järjestelmän tiedot"
 
+msgid "Distro"
+msgstr "Jakelu"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "Install Date"
+msgstr "Asennuspäivämäärä"
+
+msgid "Kernel"
+msgstr "Ydin"
+
+msgid "Cores"
+msgstr "Ytimet"
+
+#, python-format
+msgid "%(cores)s cores, %(threads)s threads"
+msgstr "%(cores)s ydintä, %(threads)s säiettä"
+
+msgid "Architecture"
+msgstr "Arkkitehtuuri"
+
+msgid "Bits"
+msgstr "Bitit"
+
+msgid "Speed"
+msgstr "Nopeus"
+
+msgid "Generation"
+msgstr "Sukupolvi"
+
+msgid "Process"
+msgstr "Valmistusprosessi"
+
+msgid "Built"
+msgstr "Valmistettu"
+
+msgid "Scaling"
+msgstr "Skaalaus"
+
 msgid "Cache"
 msgstr "Välimuisti"
+
+msgid "Type"
+msgstr "Tyyppi"
+
+msgid "Family"
+msgstr "Perhe"
+
+msgid "Model ID"
+msgstr "Mallin tunnus"
+
+msgid "Stepping"
+msgstr "Stepping"
+
+msgid "Microcode"
+msgstr "Mikrokoodi"
 
 msgid "Technical Details"
 msgstr "Tekniset tiedot"
@@ -82,11 +137,104 @@ msgstr "Ei grafiikkalaitteita löytynyt"
 msgid "Shared"
 msgstr "Jaettu"
 
+msgid "Vendor"
+msgstr "Toimittaja"
+
+msgid "Driver"
+msgstr "Ohjain"
+
+msgid "Driver Version"
+msgstr "Ohjaimen versio"
+
+msgid "Video Memory"
+msgstr "Videomuisti"
+
+msgid "Bus ID"
+msgstr "Väylän tunnus"
+
+msgid "Chip ID"
+msgstr "Sirun tunnus"
+
+msgid "Active Ports"
+msgstr "Aktiiviset portit"
+
+msgid "Empty Ports"
+msgstr "Tyhjät portit"
+
+msgid "Unknown GPU"
+msgstr "Tuntematon GPU"
+
 msgid "Monitors"
 msgstr "Näytöt"
 
+msgid "Monitor"
+msgstr "Näyttö"
+
+msgid "Model"
+msgstr "Malli"
+
+msgid "Resolution"
+msgstr "Resoluutio"
+
+msgid "Refresh Rate"
+msgstr "Päivitystaajuus"
+
+msgid "Size"
+msgstr "Koko"
+
+msgid "Diagonal"
+msgstr "Lävistäjä"
+
+msgid "Aspect Ratio"
+msgstr "Kuvasuhde"
+
+msgid "Gamma"
+msgstr "Gamma"
+
+msgid "Built Year"
+msgstr "Valmistusvuosi"
+
+msgid "Max Resolution"
+msgstr "Suurin resoluutio"
+
+msgid "Min Resolution"
+msgstr "Pienin resoluutio"
+
+msgid "Serial"
+msgstr "Sarjanumero"
+
+msgid "Mapped"
+msgstr "Ulostulo"
+
+msgid "Display"
+msgstr "Palvelin"
+
+msgid "With"
+msgstr "Rinnalla"
+
+msgid "Compositor"
+msgstr "Koostaja"
+
+msgid "Driver Loaded"
+msgstr "Ohjain ladattu"
+
 msgid "Display Server"
 msgstr "Näyttöpalvelin"
+
+msgid "Version"
+msgstr "Versio"
+
+msgid "Compatibility"
+msgstr "Yhteensopivuus"
+
+msgid "GLX Version"
+msgstr "GLX-versio"
+
+msgid "Direct Render"
+msgstr "Suora renderöinti"
+
+msgid "Renderer"
+msgstr "Renderöijä"
 
 msgid "OpenGL"
 msgstr "OpenGL"
@@ -100,6 +248,9 @@ msgstr "Vulkan"
 msgid "EGL"
 msgstr "EGL"
 
+msgid "N/A"
+msgstr "N/A"
+
 msgid "Memory Usage"
 msgstr "Muistin käyttö"
 
@@ -108,6 +259,27 @@ msgstr "Yhteensä:"
 
 msgid "General Information"
 msgstr "Yleiset tiedot"
+
+msgid "Capacity"
+msgstr "Kapasiteetti"
+
+msgid "Modules"
+msgstr "Moduulit"
+
+msgid "Max Module Size"
+msgstr "Suurin moduulikoko"
+
+msgid "Slots"
+msgstr "Paikat"
+
+msgid "Slot"
+msgstr "Paikka"
+
+msgid "Volts"
+msgstr "Voltit"
+
+msgid "Manufacturer"
+msgstr "Valmistaja"
 
 msgid "Memory Modules"
 msgstr "Muistimoduulit"
@@ -121,14 +293,83 @@ msgstr "Tallennustilaa yhteensä:"
 msgid "Storage Devices"
 msgstr "Tallennuslaitteet"
 
+msgid "Unknown Drive"
+msgstr "Tuntematon asema"
+
+msgid "Lanes"
+msgstr "Kaistat"
+
+msgid "Temp"
+msgstr "Lämpötila"
+
+msgid "Firmware"
+msgstr "Laiteohjelmisto"
+
 msgid "Disk Partitions"
 msgstr "Levyosiot"
 
 msgid "Mounted on:"
 msgstr "Liitospiste:"
 
+msgid "Hostname"
+msgstr "Isäntänimi"
+
+msgid "Desktop"
+msgstr "Työpöytä"
+
+msgid "Window Manager"
+msgstr "Ikkunanhallinta"
+
+msgid "Shell"
+msgstr "Kuori"
+
+msgid "Terminal"
+msgstr "Pääte"
+
+msgid "Init System"
+msgstr "Init-järjestelmä"
+
+msgid "Session Type"
+msgstr "Istuntotyyppi"
+
+msgid "Display Manager"
+msgstr "Näyttöhallinta"
+
+msgid "Uptime"
+msgstr "Käynnissäoloaika"
+
+msgid "Processes"
+msgstr "Prosessit"
+
+msgid "Packages"
+msgstr "Paketit"
+
+msgid "Locale"
+msgstr "Maa-asetus"
+
+msgid "Motherboard"
+msgstr "Emolevy"
+
+msgid "Firmware Vendor"
+msgstr "Laiteohjelmiston toimittaja"
+
+msgid "Firmware Version"
+msgstr "Laiteohjelmiston versio"
+
+msgid "Date"
+msgstr "Päivämäärä"
+
+msgid "Board Serial"
+msgstr "Emolevyn sarjanumero"
+
 msgid "No audio devices found"
 msgstr "Äänilaitteita ei löytynyt"
+
+msgid "Unknown Audio Device"
+msgstr "Tuntematon äänilaite"
+
+msgid "Connection"
+msgstr "Liitäntä"
 
 msgid "No network interfaces found"
 msgstr "Verkkoliitäntöjä ei löytynyt"
@@ -136,11 +377,32 @@ msgstr "Verkkoliitäntöjä ei löytynyt"
 msgid "Virtual Networks"
 msgstr "Virtuaaliverkot"
 
+msgid "Interface"
+msgstr "Liitäntä"
+
+msgid "Battery"
+msgstr "Akku"
+
 msgid "No battery detected (Desktop system)"
 msgstr "Akkua ei havaittu (pöytäkone)"
 
+msgid "Condition"
+msgstr "Kunto"
+
+msgid "Cycles"
+msgstr "Lataussyklit"
+
+msgid "Voltage"
+msgstr "Jännite"
+
+msgid "Min Voltage"
+msgstr "Vähimmäisjännite"
+
 msgid "No Bluetooth devices found"
 msgstr "Bluetooth-laitteita ei löytynyt"
+
+msgid "Unknown Device"
+msgstr "Tuntematon laite"
 
 msgid "Connected Devices"
 msgstr "Yhdistetyt laitteet"
@@ -154,6 +416,9 @@ msgstr "USB-laitteita ei löytynyt"
 msgid "USB Hubs"
 msgstr "USB-hubit"
 
+msgid "Mode"
+msgstr "Tila"
+
 msgid "No PCI devices found"
 msgstr "Ei PCI-laitteita löytynyt"
 
@@ -163,8 +428,23 @@ msgid_plural "System Controllers & Bridges ({count} devices)"
 msgstr[0] "Järjestelmäohjaimet ja sillat ({count} laite)"
 msgstr[1] "Järjestelmäohjaimet ja sillat ({count} laitetta)"
 
+msgid "Category"
+msgstr "Kategoria"
+
+msgid "Class ID"
+msgstr "Luokan tunnus"
+
 msgid "No webcams found"
 msgstr "Verkkokameroita ei löytynyt"
+
+msgid "Format"
+msgstr "Muoto"
+
+msgid "Colorspace"
+msgstr "Väriavaruus"
+
+msgid "Max FPS"
+msgstr "Suurin FPS"
 
 msgid "No printers configured"
 msgstr "Tulostimia ei ole määritetty"
@@ -332,9 +612,6 @@ msgstr "Verkkokamerat"
 msgid "Camera devices"
 msgstr "Kameralaitteet"
 
-msgid "Motherboard"
-msgstr "Emolevy"
-
 msgid "Motherboard and BIOS information"
 msgstr "Emolevyn ja BIOSin tiedot"
 
@@ -361,9 +638,6 @@ msgstr "Tallennustila"
 
 msgid "Storage devices"
 msgstr "Tallennuslaitteet"
-
-msgid "Battery"
-msgstr "Akku"
 
 msgid "Battery status"
 msgstr "Akun tila"
@@ -437,9 +711,6 @@ msgstr "OK"
 
 msgid "Copy to clipboard"
 msgstr "Kopioi leikepöydälle"
-
-msgid "N/A"
-msgstr "N/A"
 
 msgid "Share Report Online"
 msgstr "Jaa raportti verkossa"
@@ -673,41 +944,11 @@ msgstr "Täynnä"
 msgid "Not charging"
 msgstr "Ei lataudu"
 
-msgid "Condition"
-msgstr "Kunto"
-
-msgid "Type"
-msgstr "Tyyppi"
-
-msgid "Cycles"
-msgstr "Lataussyklit"
-
-msgid "Voltage"
-msgstr "Jännite"
-
-msgid "Min Voltage"
-msgstr "Vähimmäisjännite"
-
-msgid "Serial"
-msgstr "Sarjanumero"
-
 msgid "No Bluetooth devices detected"
 msgstr "Ei Bluetooth-laitteita havaittu"
 
 msgid "Unknown Bluetooth Device"
 msgstr "Tuntematon Bluetooth-laite"
-
-msgid "Vendor"
-msgstr "Toimittaja"
-
-msgid "Chip ID"
-msgstr "Sirun tunnus"
-
-msgid "Bus ID"
-msgstr "Väylän tunnus"
-
-msgid "Driver"
-msgstr "Ohjain"
 
 msgid "info"
 msgstr "tiedot"
@@ -718,15 +959,6 @@ msgstr "Näytä laitetiedot Linux-laitetietokannassa"
 msgid "No motherboard information available"
 msgstr "Emolevytietoja ei ole saatavilla."
 
-msgid "Manufacturer"
-msgstr "Valmistaja"
-
-msgid "Firmware"
-msgstr "Laiteohjelmisto"
-
-msgid "Version"
-msgstr "Versio"
-
 msgid "BIOS Vendor"
 msgstr "BIOS-toimittaja"
 
@@ -736,9 +968,6 @@ msgstr "BIOS-versio"
 msgid "BIOS Date"
 msgstr "BIOS-päivämäärä"
 
-msgid "Board Serial"
-msgstr "Emolevyn sarjanumero"
-
 msgid "UUID"
 msgstr "UUID"
 
@@ -747,12 +976,6 @@ msgstr "Ei PCI-laitteita havaittu"
 
 msgid "Hardware Devices"
 msgstr "Laitteet"
-
-msgid "Unknown Device"
-msgstr "Tuntematon laite"
-
-msgid "Category"
-msgstr "Kategoria"
 
 msgid "Rev"
 msgstr "Revisio"
@@ -791,23 +1014,8 @@ msgstr ""
 msgid "Used"
 msgstr "Käytetty"
 
-msgid "Size"
-msgstr "Koko"
-
 msgid "Free"
 msgstr "Vapaana"
-
-msgid "Distro"
-msgstr "Jakelu"
-
-msgid "Video"
-msgstr "Video"
-
-msgid "Install Date"
-msgstr "Asennuspäivämäärä"
-
-msgid "Kernel"
-msgstr "Ydin"
 
 msgid "=== Usage Overview ==="
 msgstr "=== Käyttöyhteenveto ==="
@@ -851,45 +1059,6 @@ msgstr "Flatpak-paketit"
 msgid "Linux"
 msgstr "Linux"
 
-msgid "Hostname"
-msgstr "Isäntänimi"
-
-msgid "Desktop"
-msgstr "Työpöytä"
-
-msgid "Shell"
-msgstr "Kuori"
-
-msgid "Init System"
-msgstr "Init-järjestelmä"
-
-msgid "Session Type"
-msgstr "Istuntotyyppi"
-
-msgid "Uptime"
-msgstr "Käynnissäoloaika"
-
-msgid "Window Manager"
-msgstr "Ikkunanhallinta"
-
-msgid "Terminal"
-msgstr "Pääte"
-
-msgid "Display Manager"
-msgstr "Näyttöhallinta"
-
-msgid "Compositor"
-msgstr "Koostaja"
-
-msgid "Processes"
-msgstr "Prosessit"
-
-msgid "Packages"
-msgstr "Paketit"
-
-msgid "Locale"
-msgstr "Maa-asetus"
-
 msgid "Top Processes"
 msgstr "Kuormittavimmat prosessit"
 
@@ -902,11 +1071,11 @@ msgstr "Paketit ja ohjelmistolähteet"
 msgid "Active Repositories"
 msgstr "Käytössä olevat ohjelmistolähteet"
 
+msgid "Name"
+msgstr "Nimi"
+
 msgid "Class"
 msgstr "Luokka"
-
-msgid "Speed"
-msgstr "Nopeus"
 
 msgid "Ports"
 msgstr "Portit"
@@ -926,9 +1095,6 @@ msgid_plural "{count} ports"
 msgstr[0] "{count} portti"
 msgstr[1] "{count} porttia"
 
-msgid "Mode"
-msgstr "Tila"
-
 #, python-brace-format
 msgid "System USB Controllers ({count} device)"
 msgid_plural "System USB Controllers ({count} devices)"
@@ -945,21 +1111,6 @@ msgstr ""
 "Näytä laitetiedot Linux-laitetietokannassa\n"
 "Katso ohjainten yhteensopivuus ja vianmääritysvinkit"
 
-msgid "Resolution"
-msgstr "Resoluutio"
-
-msgid "Format"
-msgstr "Muoto"
-
-msgid "Colorspace"
-msgstr "Väriavaruus"
-
-msgid "Max FPS"
-msgstr "Suurin FPS"
-
-msgid "Driver Version"
-msgstr "Ohjaimen versio"
-
 #, python-format
 msgid "Driver: %s"
 msgstr "Ohjain: %s"
@@ -968,15 +1119,8 @@ msgstr "Ohjain: %s"
 msgid "Search Results for \"%s\""
 msgstr "Hakutulokset haulle ”%s”"
 
-#, python-format
-msgid "%(cores)s cores, %(threads)s threads"
-msgstr "%(cores)s ydintä, %(threads)s säiettä"
-
 msgid "System Memory"
 msgstr "Järjestelmämuisti"
-
-msgid "Slot"
-msgstr "Paikka"
 
 msgid "Part Number"
 msgstr "Osanumero"
@@ -1029,17 +1173,11 @@ msgstr[1] "Näytetään kaikki %d riviä"
 msgid "No audio information available"
 msgstr "Äänitietoja ei ole saatavilla"
 
-msgid "Unknown Audio Device"
-msgstr "Tuntematon äänilaite"
-
 msgid "USB"
 msgstr "USB"
 
 msgid "PCIe"
 msgstr "PCIe"
-
-msgid "Class ID"
-msgstr "Luokan tunnus"
 
 msgid "Copy device info"
 msgstr "Kopioi laitetiedot"
@@ -1052,39 +1190,6 @@ msgstr "Ei CPU-tietoja saatavilla"
 
 msgid "Copy CPU info"
 msgstr "Kopioi CPU-tiedot"
-
-msgid "Cores"
-msgstr "Ytimet"
-
-msgid "Architecture"
-msgstr "Arkkitehtuuri"
-
-msgid "Bits"
-msgstr "Bitit"
-
-msgid "Generation"
-msgstr "Sukupolvi"
-
-msgid "Process"
-msgstr "Valmistusprosessi"
-
-msgid "Built"
-msgstr "Valmistettu"
-
-msgid "Scaling"
-msgstr "Skaalaus"
-
-msgid "Family"
-msgstr "Perhe"
-
-msgid "Model ID"
-msgstr "Mallin tunnus"
-
-msgid "Stepping"
-msgstr "Stepping"
-
-msgid "Microcode"
-msgstr "Mikrokoodi"
 
 msgid "Bogomips"
 msgstr "Bogomips"
@@ -1113,15 +1218,6 @@ msgstr "L3-välimuisti:"
 msgid "No disk information available"
 msgstr "Levytietoja ei ole saatavilla"
 
-msgid "Unknown Drive"
-msgstr "Tuntematon asema"
-
-msgid "Lanes"
-msgstr "Kaistat"
-
-msgid "Temp"
-msgstr "Lämpötila"
-
 msgid "Mounted Partitions"
 msgstr "Liitetyt osiot"
 
@@ -1134,74 +1230,11 @@ msgstr "Ei GPU-tietoja saatavilla"
 msgid "No GPU devices found"
 msgstr "GPU-laitteita ei löytynyt"
 
-msgid "Unknown GPU"
-msgstr "Tuntematon GPU"
-
-msgid "Video Memory"
-msgstr "Videomuisti"
-
-msgid "Active Ports"
-msgstr "Aktiiviset portit"
-
-msgid "Empty Ports"
-msgstr "Tyhjät portit"
-
-msgid "Monitor"
-msgstr "Näyttö"
-
-msgid "Model"
-msgstr "Malli"
-
-msgid "Refresh Rate"
-msgstr "Päivitystaajuus"
-
-msgid "Diagonal"
-msgstr "Lävistäjä"
-
-msgid "Aspect Ratio"
-msgstr "Kuvasuhde"
-
 msgid "DPI"
 msgstr "DPI"
 
-msgid "Gamma"
-msgstr "Gamma"
-
-msgid "Built Year"
-msgstr "Valmistusvuosi"
-
-msgid "Max Resolution"
-msgstr "Suurin resoluutio"
-
-msgid "Min Resolution"
-msgstr "Pienin resoluutio"
-
-msgid "Mapped"
-msgstr "Ulostulo"
-
-msgid "Display"
-msgstr "Palvelin"
-
-msgid "With"
-msgstr "Rinnalla"
-
-msgid "Driver Loaded"
-msgstr "Ohjain ladattu"
-
 msgid "GPU"
 msgstr "GPU"
-
-msgid "Compatibility"
-msgstr "Yhteensopivuus"
-
-msgid "GLX Version"
-msgstr "GLX-versio"
-
-msgid "Direct Render"
-msgstr "Suora renderöinti"
-
-msgid "Renderer"
-msgstr "Renderöijä"
 
 msgid "Device Type"
 msgstr "Laitetyyppi"
@@ -1218,23 +1251,8 @@ msgstr "Kopioi muistitiedot"
 msgid "used"
 msgstr "käytössä"
 
-msgid "Capacity"
-msgstr "Kapasiteetti"
-
-msgid "Modules"
-msgstr "Moduulit"
-
-msgid "Slots"
-msgstr "Paikat"
-
-msgid "Max Module Size"
-msgstr "Suurin moduulikoko"
-
 msgid "ECC"
 msgstr "ECC"
-
-msgid "Volts"
-msgstr "Voltit"
 
 msgid "Swap / ZRAM"
 msgstr "Sivutustila / ZRAM"
@@ -1286,9 +1304,6 @@ msgstr "Verkkolaitteita ei löytynyt"
 
 msgid "Unknown Network Device"
 msgstr "Tuntematon verkkolaite"
-
-msgid "Interface"
-msgstr "Liitäntä"
 
 msgid "MAC"
 msgstr "MAC"

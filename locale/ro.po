@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-hardware-info\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 19:27-0300\n"
+"POT-Creation-Date: 2026-11-27 19:34-0300\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: ro\n"
@@ -56,8 +56,63 @@ msgstr "Liber:"
 msgid "System Info"
 msgstr "Informații sistem"
 
+msgid "Distro"
+msgstr "Distribuție"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "Install Date"
+msgstr "Data instalării"
+
+msgid "Kernel"
+msgstr "Kernel"
+
+msgid "Cores"
+msgstr "Nuclee"
+
+#, python-format
+msgid "%(cores)s cores, %(threads)s threads"
+msgstr "Nuclee: %(cores)s, fire de execuție: %(threads)s"
+
+msgid "Architecture"
+msgstr "Arhitectură"
+
+msgid "Bits"
+msgstr "Biți"
+
+msgid "Speed"
+msgstr "Viteză"
+
+msgid "Generation"
+msgstr "Generație"
+
+msgid "Process"
+msgstr "Proces de fabricație"
+
+msgid "Built"
+msgstr "Fabricat"
+
+msgid "Scaling"
+msgstr "Scalarea frecvenței"
+
 msgid "Cache"
 msgstr "Cache"
+
+msgid "Type"
+msgstr "Tip"
+
+msgid "Family"
+msgstr "Familie"
+
+msgid "Model ID"
+msgstr "ID model"
+
+msgid "Stepping"
+msgstr "Stepping"
+
+msgid "Microcode"
+msgstr "Microcod"
 
 msgid "Technical Details"
 msgstr "Detalii tehnice"
@@ -83,11 +138,104 @@ msgstr "Nu au fost găsite dispozitive grafice"
 msgid "Shared"
 msgstr "Partajat"
 
+msgid "Vendor"
+msgstr "Furnizor"
+
+msgid "Driver"
+msgstr "Driver"
+
+msgid "Driver Version"
+msgstr "Versiune driver"
+
+msgid "Video Memory"
+msgstr "Memorie video"
+
+msgid "Bus ID"
+msgstr "ID magistrală"
+
+msgid "Chip ID"
+msgstr "ID cip"
+
+msgid "Active Ports"
+msgstr "Porturi active"
+
+msgid "Empty Ports"
+msgstr "Porturi goale"
+
+msgid "Unknown GPU"
+msgstr "GPU necunoscut"
+
 msgid "Monitors"
 msgstr "Monitoare"
 
+msgid "Monitor"
+msgstr "Monitor"
+
+msgid "Model"
+msgstr "Model"
+
+msgid "Resolution"
+msgstr "Rezoluție"
+
+msgid "Refresh Rate"
+msgstr "Rată de reîmprospătare"
+
+msgid "Size"
+msgstr "Dimensiune"
+
+msgid "Diagonal"
+msgstr "Diagonală"
+
+msgid "Aspect Ratio"
+msgstr "Raport de aspect"
+
+msgid "Gamma"
+msgstr "Gamma"
+
+msgid "Built Year"
+msgstr "Anul fabricației"
+
+msgid "Max Resolution"
+msgstr "Rezoluție maximă"
+
+msgid "Min Resolution"
+msgstr "Rezoluție minimă"
+
+msgid "Serial"
+msgstr "Număr de serie"
+
+msgid "Mapped"
+msgstr "Mapat"
+
+msgid "Display"
+msgstr "Afișaj"
+
+msgid "With"
+msgstr "Cu"
+
+msgid "Compositor"
+msgstr "Compozitor"
+
+msgid "Driver Loaded"
+msgstr "Driver încărcat"
+
 msgid "Display Server"
 msgstr "Server de afișare"
+
+msgid "Version"
+msgstr "Versiune"
+
+msgid "Compatibility"
+msgstr "Compatibilitate"
+
+msgid "GLX Version"
+msgstr "Versiunea GLX"
+
+msgid "Direct Render"
+msgstr "Randare directă"
+
+msgid "Renderer"
+msgstr "Motor de randare"
 
 msgid "OpenGL"
 msgstr "OpenGL"
@@ -101,6 +249,9 @@ msgstr "Vulkan"
 msgid "EGL"
 msgstr "EGL"
 
+msgid "N/A"
+msgstr "N/A"
+
 msgid "Memory Usage"
 msgstr "Utilizare memorie"
 
@@ -109,6 +260,27 @@ msgstr "Total:"
 
 msgid "General Information"
 msgstr "Informații generale"
+
+msgid "Capacity"
+msgstr "Capacitate"
+
+msgid "Modules"
+msgstr "Module"
+
+msgid "Max Module Size"
+msgstr "Dimensiunea maximă a modulului"
+
+msgid "Slots"
+msgstr "Sloturi"
+
+msgid "Slot"
+msgstr "Slot"
+
+msgid "Volts"
+msgstr "Volți"
+
+msgid "Manufacturer"
+msgstr "Producător"
 
 msgid "Memory Modules"
 msgstr "Module de memorie"
@@ -122,14 +294,83 @@ msgstr "Stocare totală:"
 msgid "Storage Devices"
 msgstr "Dispozitive de stocare"
 
+msgid "Unknown Drive"
+msgstr "Unitate necunoscută"
+
+msgid "Lanes"
+msgstr "Linii"
+
+msgid "Temp"
+msgstr "Temp"
+
+msgid "Firmware"
+msgstr "Firmware"
+
 msgid "Disk Partitions"
 msgstr "Partiții de disc"
 
 msgid "Mounted on:"
 msgstr "Montat în:"
 
+msgid "Hostname"
+msgstr "Nume gazdă"
+
+msgid "Desktop"
+msgstr "Desktop"
+
+msgid "Window Manager"
+msgstr "Manager de ferestre"
+
+msgid "Shell"
+msgstr "Shell"
+
+msgid "Terminal"
+msgstr "Terminal"
+
+msgid "Init System"
+msgstr "Sistem de inițializare"
+
+msgid "Session Type"
+msgstr "Tip sesiune"
+
+msgid "Display Manager"
+msgstr "Manager de afișare"
+
+msgid "Uptime"
+msgstr "Timp de funcționare"
+
+msgid "Processes"
+msgstr "Procese"
+
+msgid "Packages"
+msgstr "Pachete"
+
+msgid "Locale"
+msgstr "Setări regionale"
+
+msgid "Motherboard"
+msgstr "Placă de bază"
+
+msgid "Firmware Vendor"
+msgstr "Furnizor firmware"
+
+msgid "Firmware Version"
+msgstr "Versiune firmware"
+
+msgid "Date"
+msgstr "Data"
+
+msgid "Board Serial"
+msgstr "Număr de serie al plăcii de bază"
+
 msgid "No audio devices found"
 msgstr "Nu au fost găsite dispozitive audio"
+
+msgid "Unknown Audio Device"
+msgstr "Dispozitiv audio necunoscut"
+
+msgid "Connection"
+msgstr "Conexiune"
 
 msgid "No network interfaces found"
 msgstr "Nu au fost găsite interfețe de rețea"
@@ -137,11 +378,32 @@ msgstr "Nu au fost găsite interfețe de rețea"
 msgid "Virtual Networks"
 msgstr "Rețele virtuale"
 
+msgid "Interface"
+msgstr "Interfață"
+
+msgid "Battery"
+msgstr "Baterie"
+
 msgid "No battery detected (Desktop system)"
 msgstr "Nicio baterie detectată (sistem desktop)"
 
+msgid "Condition"
+msgstr "Condiție"
+
+msgid "Cycles"
+msgstr "Cicluri"
+
+msgid "Voltage"
+msgstr "Tensiune"
+
+msgid "Min Voltage"
+msgstr "Tensiune minimă"
+
 msgid "No Bluetooth devices found"
 msgstr "Nu au fost găsite dispozitive Bluetooth"
+
+msgid "Unknown Device"
+msgstr "Dispozitiv necunoscut"
 
 msgid "Connected Devices"
 msgstr "Dispozitive conectate"
@@ -155,6 +417,9 @@ msgstr "Nu au fost găsite dispozitive USB"
 msgid "USB Hubs"
 msgstr "Hub-uri USB"
 
+msgid "Mode"
+msgstr "Mod"
+
 msgid "No PCI devices found"
 msgstr "Nu au fost găsite dispozitive PCI"
 
@@ -165,8 +430,23 @@ msgstr[0] "Controlere de sistem și punți ({count} dispozitiv)"
 msgstr[1] "Controlere de sistem și punți ({count} dispozitive)"
 msgstr[2] "Controlere de sistem și punți ({count} de dispozitive)"
 
+msgid "Category"
+msgstr "Categorie"
+
+msgid "Class ID"
+msgstr "ID clasă"
+
 msgid "No webcams found"
 msgstr "Nu au fost găsite camere web"
+
+msgid "Format"
+msgstr "Format"
+
+msgid "Colorspace"
+msgstr "Spațiu de culori"
+
+msgid "Max FPS"
+msgstr "FPS maxim"
 
 msgid "No printers configured"
 msgstr "Nicio imprimantă configurată"
@@ -337,9 +617,6 @@ msgstr "Camere web"
 msgid "Camera devices"
 msgstr "Dispozitive de tip cameră"
 
-msgid "Motherboard"
-msgstr "Placă de bază"
-
 msgid "Motherboard and BIOS information"
 msgstr "Informații despre placa de bază și BIOS"
 
@@ -366,9 +643,6 @@ msgstr "Stocare"
 
 msgid "Storage devices"
 msgstr "Dispozitive de stocare"
-
-msgid "Battery"
-msgstr "Baterie"
 
 msgid "Battery status"
 msgstr "Starea bateriei"
@@ -442,9 +716,6 @@ msgstr "OK"
 
 msgid "Copy to clipboard"
 msgstr "Copiază în clipboard"
-
-msgid "N/A"
-msgstr "N/A"
 
 msgid "Share Report Online"
 msgstr "Partajează raportul online"
@@ -678,41 +949,11 @@ msgstr "Încărcată complet"
 msgid "Not charging"
 msgstr "Nu se încarcă"
 
-msgid "Condition"
-msgstr "Condiție"
-
-msgid "Type"
-msgstr "Tip"
-
-msgid "Cycles"
-msgstr "Cicluri"
-
-msgid "Voltage"
-msgstr "Tensiune"
-
-msgid "Min Voltage"
-msgstr "Tensiune minimă"
-
-msgid "Serial"
-msgstr "Număr de serie"
-
 msgid "No Bluetooth devices detected"
 msgstr "Nu au fost detectate dispozitive Bluetooth"
 
 msgid "Unknown Bluetooth Device"
 msgstr "Dispozitiv Bluetooth necunoscut"
-
-msgid "Vendor"
-msgstr "Furnizor"
-
-msgid "Chip ID"
-msgstr "ID cip"
-
-msgid "Bus ID"
-msgstr "ID magistrală"
-
-msgid "Driver"
-msgstr "Driver"
 
 msgid "info"
 msgstr "info"
@@ -723,15 +964,6 @@ msgstr "Vezi informațiile dispozitivului în Linux Hardware Database"
 msgid "No motherboard information available"
 msgstr "Informații despre placa de bază indisponibile"
 
-msgid "Manufacturer"
-msgstr "Producător"
-
-msgid "Firmware"
-msgstr "Firmware"
-
-msgid "Version"
-msgstr "Versiune"
-
 msgid "BIOS Vendor"
 msgstr "Furnizor BIOS"
 
@@ -741,9 +973,6 @@ msgstr "Versiune BIOS"
 msgid "BIOS Date"
 msgstr "Data BIOS"
 
-msgid "Board Serial"
-msgstr "Număr de serie al plăcii de bază"
-
 msgid "UUID"
 msgstr "UUID"
 
@@ -752,12 +981,6 @@ msgstr "Nu au fost detectate dispozitive PCI"
 
 msgid "Hardware Devices"
 msgstr "Dispozitive hardware"
-
-msgid "Unknown Device"
-msgstr "Dispozitiv necunoscut"
-
-msgid "Category"
-msgstr "Categorie"
 
 msgid "Rev"
 msgstr "Revizie"
@@ -796,23 +1019,8 @@ msgstr ""
 msgid "Used"
 msgstr "Utilizat"
 
-msgid "Size"
-msgstr "Dimensiune"
-
 msgid "Free"
 msgstr "Liber"
-
-msgid "Distro"
-msgstr "Distribuție"
-
-msgid "Video"
-msgstr "Video"
-
-msgid "Install Date"
-msgstr "Data instalării"
-
-msgid "Kernel"
-msgstr "Kernel"
 
 msgid "=== Usage Overview ==="
 msgstr "=== Prezentare generală a utilizării ==="
@@ -856,45 +1064,6 @@ msgstr "Pachete Flatpak"
 msgid "Linux"
 msgstr "Linux"
 
-msgid "Hostname"
-msgstr "Nume gazdă"
-
-msgid "Desktop"
-msgstr "Desktop"
-
-msgid "Shell"
-msgstr "Shell"
-
-msgid "Init System"
-msgstr "Sistem de inițializare"
-
-msgid "Session Type"
-msgstr "Tip sesiune"
-
-msgid "Uptime"
-msgstr "Timp de funcționare"
-
-msgid "Window Manager"
-msgstr "Manager de ferestre"
-
-msgid "Terminal"
-msgstr "Terminal"
-
-msgid "Display Manager"
-msgstr "Manager de afișare"
-
-msgid "Compositor"
-msgstr "Compozitor"
-
-msgid "Processes"
-msgstr "Procese"
-
-msgid "Packages"
-msgstr "Pachete"
-
-msgid "Locale"
-msgstr "Setări regionale"
-
 msgid "Top Processes"
 msgstr "Procese principale"
 
@@ -907,11 +1076,11 @@ msgstr "Pachete și depozite"
 msgid "Active Repositories"
 msgstr "Depozite active"
 
+msgid "Name"
+msgstr "Nume"
+
 msgid "Class"
 msgstr "Clasă"
-
-msgid "Speed"
-msgstr "Viteză"
 
 msgid "Ports"
 msgstr "Porturi"
@@ -932,9 +1101,6 @@ msgstr[0] "{count} port"
 msgstr[1] "{count} porturi"
 msgstr[2] "{count} de porturi"
 
-msgid "Mode"
-msgstr "Mod"
-
 #, python-brace-format
 msgid "System USB Controllers ({count} device)"
 msgid_plural "System USB Controllers ({count} devices)"
@@ -952,21 +1118,6 @@ msgstr ""
 "Vezi informațiile dispozitivului în Linux Hardware Database\n"
 "Consultă compatibilitatea driverelor și sfaturi de depanare"
 
-msgid "Resolution"
-msgstr "Rezoluție"
-
-msgid "Format"
-msgstr "Format"
-
-msgid "Colorspace"
-msgstr "Spațiu de culori"
-
-msgid "Max FPS"
-msgstr "FPS maxim"
-
-msgid "Driver Version"
-msgstr "Versiune driver"
-
 #, python-format
 msgid "Driver: %s"
 msgstr "Driver: %s"
@@ -975,15 +1126,8 @@ msgstr "Driver: %s"
 msgid "Search Results for \"%s\""
 msgstr "Rezultatele căutării pentru „%s”"
 
-#, python-format
-msgid "%(cores)s cores, %(threads)s threads"
-msgstr "Nuclee: %(cores)s, fire de execuție: %(threads)s"
-
 msgid "System Memory"
 msgstr "Memorie de sistem"
-
-msgid "Slot"
-msgstr "Slot"
 
 msgid "Part Number"
 msgstr "Cod piesă"
@@ -1038,17 +1182,11 @@ msgstr[2] "Se afișează toate cele %d de linii"
 msgid "No audio information available"
 msgstr "Informații audio indisponibile"
 
-msgid "Unknown Audio Device"
-msgstr "Dispozitiv audio necunoscut"
-
 msgid "USB"
 msgstr "USB"
 
 msgid "PCIe"
 msgstr "PCIe"
-
-msgid "Class ID"
-msgstr "ID clasă"
 
 msgid "Copy device info"
 msgstr "Copiază informațiile dispozitivului"
@@ -1061,39 +1199,6 @@ msgstr "Informații despre CPU indisponibile"
 
 msgid "Copy CPU info"
 msgstr "Copiază informațiile CPU"
-
-msgid "Cores"
-msgstr "Nuclee"
-
-msgid "Architecture"
-msgstr "Arhitectură"
-
-msgid "Bits"
-msgstr "Biți"
-
-msgid "Generation"
-msgstr "Generație"
-
-msgid "Process"
-msgstr "Proces de fabricație"
-
-msgid "Built"
-msgstr "Fabricat"
-
-msgid "Scaling"
-msgstr "Scalarea frecvenței"
-
-msgid "Family"
-msgstr "Familie"
-
-msgid "Model ID"
-msgstr "ID model"
-
-msgid "Stepping"
-msgstr "Stepping"
-
-msgid "Microcode"
-msgstr "Microcod"
 
 msgid "Bogomips"
 msgstr "Bogomips"
@@ -1122,15 +1227,6 @@ msgstr "Cache L3:"
 msgid "No disk information available"
 msgstr "Informații despre disc indisponibile"
 
-msgid "Unknown Drive"
-msgstr "Unitate necunoscută"
-
-msgid "Lanes"
-msgstr "Linii"
-
-msgid "Temp"
-msgstr "Temp"
-
 msgid "Mounted Partitions"
 msgstr "Partiții montate"
 
@@ -1143,74 +1239,11 @@ msgstr "Informații GPU indisponibile"
 msgid "No GPU devices found"
 msgstr "Nu au fost găsite dispozitive GPU"
 
-msgid "Unknown GPU"
-msgstr "GPU necunoscut"
-
-msgid "Video Memory"
-msgstr "Memorie video"
-
-msgid "Active Ports"
-msgstr "Porturi active"
-
-msgid "Empty Ports"
-msgstr "Porturi goale"
-
-msgid "Monitor"
-msgstr "Monitor"
-
-msgid "Model"
-msgstr "Model"
-
-msgid "Refresh Rate"
-msgstr "Rată de reîmprospătare"
-
-msgid "Diagonal"
-msgstr "Diagonală"
-
-msgid "Aspect Ratio"
-msgstr "Raport de aspect"
-
 msgid "DPI"
 msgstr "DPI"
 
-msgid "Gamma"
-msgstr "Gamma"
-
-msgid "Built Year"
-msgstr "Anul fabricației"
-
-msgid "Max Resolution"
-msgstr "Rezoluție maximă"
-
-msgid "Min Resolution"
-msgstr "Rezoluție minimă"
-
-msgid "Mapped"
-msgstr "Mapat"
-
-msgid "Display"
-msgstr "Afișaj"
-
-msgid "With"
-msgstr "Cu"
-
-msgid "Driver Loaded"
-msgstr "Driver încărcat"
-
 msgid "GPU"
 msgstr "GPU"
-
-msgid "Compatibility"
-msgstr "Compatibilitate"
-
-msgid "GLX Version"
-msgstr "Versiunea GLX"
-
-msgid "Direct Render"
-msgstr "Randare directă"
-
-msgid "Renderer"
-msgstr "Motor de randare"
 
 msgid "Device Type"
 msgstr "Tip de dispozitiv"
@@ -1227,23 +1260,8 @@ msgstr "Copiază informațiile despre memorie"
 msgid "used"
 msgstr "în uz"
 
-msgid "Capacity"
-msgstr "Capacitate"
-
-msgid "Modules"
-msgstr "Module"
-
-msgid "Slots"
-msgstr "Sloturi"
-
-msgid "Max Module Size"
-msgstr "Dimensiunea maximă a modulului"
-
 msgid "ECC"
 msgstr "ECC"
-
-msgid "Volts"
-msgstr "Volți"
 
 msgid "Swap / ZRAM"
 msgstr "Swap / ZRAM"
@@ -1295,9 +1313,6 @@ msgstr "Nu au fost găsite dispozitive de rețea"
 
 msgid "Unknown Network Device"
 msgstr "Dispozitiv de rețea necunoscut"
-
-msgid "Interface"
-msgstr "Interfață"
 
 msgid "MAC"
 msgstr "MAC"

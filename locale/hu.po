@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-hardware-info\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 19:27-0300\n"
+"POT-Creation-Date: 2026-11-27 19:34-0300\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: hu\n"
@@ -55,8 +55,63 @@ msgstr "Szabad:"
 msgid "System Info"
 msgstr "Rendszerinformáció"
 
+msgid "Distro"
+msgstr "Disztribúció"
+
+msgid "Video"
+msgstr "Videokártya"
+
+msgid "Install Date"
+msgstr "Telepítési dátum"
+
+msgid "Kernel"
+msgstr "Kernel"
+
+msgid "Cores"
+msgstr "Magok"
+
+#, python-format
+msgid "%(cores)s cores, %(threads)s threads"
+msgstr "%(cores)s mag, %(threads)s szál"
+
+msgid "Architecture"
+msgstr "Architektúra"
+
+msgid "Bits"
+msgstr "Bitek"
+
+msgid "Speed"
+msgstr "Sebesség"
+
+msgid "Generation"
+msgstr "Generáció"
+
+msgid "Process"
+msgstr "Gyártástechnológia"
+
+msgid "Built"
+msgstr "Gyártva"
+
+msgid "Scaling"
+msgstr "Frekvenciaskálázás"
+
 msgid "Cache"
 msgstr "Gyorsítótár"
+
+msgid "Type"
+msgstr "Típus"
+
+msgid "Family"
+msgstr "Család"
+
+msgid "Model ID"
+msgstr "Modellazonosító"
+
+msgid "Stepping"
+msgstr "Stepping"
+
+msgid "Microcode"
+msgstr "Mikrokód"
 
 msgid "Technical Details"
 msgstr "Műszaki részletek"
@@ -82,11 +137,104 @@ msgstr "Nem található grafikus eszköz"
 msgid "Shared"
 msgstr "Megosztott"
 
+msgid "Vendor"
+msgstr "Gyártó"
+
+msgid "Driver"
+msgstr "Illesztőprogram"
+
+msgid "Driver Version"
+msgstr "Illesztőprogram-verzió"
+
+msgid "Video Memory"
+msgstr "Videomemória"
+
+msgid "Bus ID"
+msgstr "Buszazonosító"
+
+msgid "Chip ID"
+msgstr "Chipazonosító"
+
+msgid "Active Ports"
+msgstr "Aktív portok"
+
+msgid "Empty Ports"
+msgstr "Üres portok"
+
+msgid "Unknown GPU"
+msgstr "Ismeretlen GPU"
+
 msgid "Monitors"
 msgstr "Képernyők"
 
+msgid "Monitor"
+msgstr "Képernyő"
+
+msgid "Model"
+msgstr "Modell"
+
+msgid "Resolution"
+msgstr "Felbontás"
+
+msgid "Refresh Rate"
+msgstr "Frissítési gyakoriság"
+
+msgid "Size"
+msgstr "Méret"
+
+msgid "Diagonal"
+msgstr "Képátló"
+
+msgid "Aspect Ratio"
+msgstr "Képarány"
+
+msgid "Gamma"
+msgstr "Gamma"
+
+msgid "Built Year"
+msgstr "Gyártási év"
+
+msgid "Max Resolution"
+msgstr "Maximális felbontás"
+
+msgid "Min Resolution"
+msgstr "Minimális felbontás"
+
+msgid "Serial"
+msgstr "Sorozatszám"
+
+msgid "Mapped"
+msgstr "Hozzárendelve"
+
+msgid "Display"
+msgstr "Megjelenítő"
+
+msgid "With"
+msgstr "Mellette"
+
+msgid "Compositor"
+msgstr "Kompozitor"
+
+msgid "Driver Loaded"
+msgstr "Illesztőprogram betöltve"
+
 msgid "Display Server"
 msgstr "Kijelzőkiszolgáló"
+
+msgid "Version"
+msgstr "Verzió"
+
+msgid "Compatibility"
+msgstr "Kompatibilitás"
+
+msgid "GLX Version"
+msgstr "GLX verzió"
+
+msgid "Direct Render"
+msgstr "Közvetlen renderelés"
+
+msgid "Renderer"
+msgstr "Renderelő"
 
 msgid "OpenGL"
 msgstr "OpenGL"
@@ -100,6 +248,9 @@ msgstr "Vulkan"
 msgid "EGL"
 msgstr "EGL"
 
+msgid "N/A"
+msgstr "Nem elérhető"
+
 msgid "Memory Usage"
 msgstr "Memóriahasználat"
 
@@ -108,6 +259,27 @@ msgstr "Összesen:"
 
 msgid "General Information"
 msgstr "Általános információk"
+
+msgid "Capacity"
+msgstr "Kapacitás"
+
+msgid "Modules"
+msgstr "Modulok"
+
+msgid "Max Module Size"
+msgstr "Max. modulméret"
+
+msgid "Slots"
+msgstr "Foglalatok"
+
+msgid "Slot"
+msgstr "Foglalat"
+
+msgid "Volts"
+msgstr "Volt"
+
+msgid "Manufacturer"
+msgstr "Gyártó"
 
 msgid "Memory Modules"
 msgstr "Memóriamodulok"
@@ -121,14 +293,83 @@ msgstr "Teljes tárhely:"
 msgid "Storage Devices"
 msgstr "Tárolóeszközök"
 
+msgid "Unknown Drive"
+msgstr "Ismeretlen meghajtó"
+
+msgid "Lanes"
+msgstr "Sávok"
+
+msgid "Temp"
+msgstr "Hőmérséklet"
+
+msgid "Firmware"
+msgstr "Firmware"
+
 msgid "Disk Partitions"
 msgstr "Lemezpartíciók"
 
 msgid "Mounted on:"
 msgstr "Csatolási pont:"
 
+msgid "Hostname"
+msgstr "Gépnév"
+
+msgid "Desktop"
+msgstr "Asztal"
+
+msgid "Window Manager"
+msgstr "Ablakkezelő"
+
+msgid "Shell"
+msgstr "Shell"
+
+msgid "Terminal"
+msgstr "Terminál"
+
+msgid "Init System"
+msgstr "Init rendszer"
+
+msgid "Session Type"
+msgstr "Munkamenet típusa"
+
+msgid "Display Manager"
+msgstr "Bejelentkezéskezelő"
+
+msgid "Uptime"
+msgstr "Üzemidő"
+
+msgid "Processes"
+msgstr "Folyamatok"
+
+msgid "Packages"
+msgstr "Csomagok"
+
+msgid "Locale"
+msgstr "Területi beállítás"
+
+msgid "Motherboard"
+msgstr "Alaplap"
+
+msgid "Firmware Vendor"
+msgstr "Firmware gyártója"
+
+msgid "Firmware Version"
+msgstr "Firmware-verzió"
+
+msgid "Date"
+msgstr "Dátum"
+
+msgid "Board Serial"
+msgstr "Alaplap sorozatszáma"
+
 msgid "No audio devices found"
 msgstr "Nem található hangeszköz"
+
+msgid "Unknown Audio Device"
+msgstr "Ismeretlen audioeszköz"
+
+msgid "Connection"
+msgstr "Csatlakozás"
 
 msgid "No network interfaces found"
 msgstr "Nem található hálózati interfész"
@@ -136,11 +377,32 @@ msgstr "Nem található hálózati interfész"
 msgid "Virtual Networks"
 msgstr "Virtuális hálózatok"
 
+msgid "Interface"
+msgstr "Interfész"
+
+msgid "Battery"
+msgstr "Akkumulátor"
+
 msgid "No battery detected (Desktop system)"
 msgstr "Nem észlelhető akkumulátor (asztali gép)"
 
+msgid "Condition"
+msgstr "Állapot"
+
+msgid "Cycles"
+msgstr "Ciklusok"
+
+msgid "Voltage"
+msgstr "Feszültség"
+
+msgid "Min Voltage"
+msgstr "Minimális feszültség"
+
 msgid "No Bluetooth devices found"
 msgstr "Nem található Bluetooth-eszköz"
+
+msgid "Unknown Device"
+msgstr "Ismeretlen eszköz"
 
 msgid "Connected Devices"
 msgstr "Csatlakoztatott eszközök"
@@ -154,6 +416,9 @@ msgstr "Nem található USB-eszköz"
 msgid "USB Hubs"
 msgstr "USB-elosztók"
 
+msgid "Mode"
+msgstr "Mód"
+
 msgid "No PCI devices found"
 msgstr "Nem található PCI-eszköz"
 
@@ -163,8 +428,23 @@ msgid_plural "System Controllers & Bridges ({count} devices)"
 msgstr[0] "Rendszervezérlők és hidak ({count} eszköz)"
 msgstr[1] "Rendszervezérlők és hidak ({count} eszköz)"
 
+msgid "Category"
+msgstr "Kategória"
+
+msgid "Class ID"
+msgstr "Osztályazonosító"
+
 msgid "No webcams found"
 msgstr "Nem található webkamera"
+
+msgid "Format"
+msgstr "Formátum"
+
+msgid "Colorspace"
+msgstr "Színtér"
+
+msgid "Max FPS"
+msgstr "Max. FPS"
 
 msgid "No printers configured"
 msgstr "Nincs beállított nyomtató"
@@ -336,9 +616,6 @@ msgstr "Webkamerák"
 msgid "Camera devices"
 msgstr "Kameraeszközök"
 
-msgid "Motherboard"
-msgstr "Alaplap"
-
 msgid "Motherboard and BIOS information"
 msgstr "Alaplap- és BIOS-információk"
 
@@ -365,9 +642,6 @@ msgstr "Tárhely"
 
 msgid "Storage devices"
 msgstr "Tárolóeszközök"
-
-msgid "Battery"
-msgstr "Akkumulátor"
 
 msgid "Battery status"
 msgstr "Akkumulátor állapota"
@@ -440,9 +714,6 @@ msgstr "Rendben"
 
 msgid "Copy to clipboard"
 msgstr "Másolás a vágólapra"
-
-msgid "N/A"
-msgstr "Nem elérhető"
 
 msgid "Share Report Online"
 msgstr "Jelentés megosztása online"
@@ -676,41 +947,11 @@ msgstr "Feltöltve"
 msgid "Not charging"
 msgstr "Nem tölt"
 
-msgid "Condition"
-msgstr "Állapot"
-
-msgid "Type"
-msgstr "Típus"
-
-msgid "Cycles"
-msgstr "Ciklusok"
-
-msgid "Voltage"
-msgstr "Feszültség"
-
-msgid "Min Voltage"
-msgstr "Minimális feszültség"
-
-msgid "Serial"
-msgstr "Sorozatszám"
-
 msgid "No Bluetooth devices detected"
 msgstr "Nincs Bluetooth-eszköz észlelve"
 
 msgid "Unknown Bluetooth Device"
 msgstr "Ismeretlen Bluetooth-eszköz"
-
-msgid "Vendor"
-msgstr "Gyártó"
-
-msgid "Chip ID"
-msgstr "Chipazonosító"
-
-msgid "Bus ID"
-msgstr "Buszazonosító"
-
-msgid "Driver"
-msgstr "Illesztőprogram"
 
 msgid "info"
 msgstr "információ"
@@ -721,15 +962,6 @@ msgstr "Eszközinformációk megtekintése a Linux Hardware Database oldalon"
 msgid "No motherboard information available"
 msgstr "Nincs elérhető alaplap-információ"
 
-msgid "Manufacturer"
-msgstr "Gyártó"
-
-msgid "Firmware"
-msgstr "Firmware"
-
-msgid "Version"
-msgstr "Verzió"
-
 msgid "BIOS Vendor"
 msgstr "BIOS gyártója"
 
@@ -739,9 +971,6 @@ msgstr "BIOS-verzió"
 msgid "BIOS Date"
 msgstr "BIOS-dátum"
 
-msgid "Board Serial"
-msgstr "Alaplap sorozatszáma"
-
 msgid "UUID"
 msgstr "UUID"
 
@@ -750,12 +979,6 @@ msgstr "Nem észlelhető PCI-eszköz"
 
 msgid "Hardware Devices"
 msgstr "Hardvereszközök"
-
-msgid "Unknown Device"
-msgstr "Ismeretlen eszköz"
-
-msgid "Category"
-msgstr "Kategória"
 
 msgid "Rev"
 msgstr "Revízió"
@@ -794,23 +1017,8 @@ msgstr ""
 msgid "Used"
 msgstr "Használt"
 
-msgid "Size"
-msgstr "Méret"
-
 msgid "Free"
 msgstr "Szabad"
-
-msgid "Distro"
-msgstr "Disztribúció"
-
-msgid "Video"
-msgstr "Videokártya"
-
-msgid "Install Date"
-msgstr "Telepítési dátum"
-
-msgid "Kernel"
-msgstr "Kernel"
 
 msgid "=== Usage Overview ==="
 msgstr "=== Használati áttekintés ==="
@@ -854,45 +1062,6 @@ msgstr "Flatpak-csomagok"
 msgid "Linux"
 msgstr "Linux"
 
-msgid "Hostname"
-msgstr "Gépnév"
-
-msgid "Desktop"
-msgstr "Asztal"
-
-msgid "Shell"
-msgstr "Shell"
-
-msgid "Init System"
-msgstr "Init rendszer"
-
-msgid "Session Type"
-msgstr "Munkamenet típusa"
-
-msgid "Uptime"
-msgstr "Üzemidő"
-
-msgid "Window Manager"
-msgstr "Ablakkezelő"
-
-msgid "Terminal"
-msgstr "Terminál"
-
-msgid "Display Manager"
-msgstr "Bejelentkezéskezelő"
-
-msgid "Compositor"
-msgstr "Kompozitor"
-
-msgid "Processes"
-msgstr "Folyamatok"
-
-msgid "Packages"
-msgstr "Csomagok"
-
-msgid "Locale"
-msgstr "Területi beállítás"
-
 msgid "Top Processes"
 msgstr "Legaktívabb folyamatok"
 
@@ -905,11 +1074,11 @@ msgstr "Csomagok és tárolók"
 msgid "Active Repositories"
 msgstr "Aktív tárolók"
 
+msgid "Name"
+msgstr "Név"
+
 msgid "Class"
 msgstr "Osztály"
-
-msgid "Speed"
-msgstr "Sebesség"
 
 msgid "Ports"
 msgstr "Portok"
@@ -929,9 +1098,6 @@ msgid_plural "{count} ports"
 msgstr[0] "{count} port"
 msgstr[1] "{count} port"
 
-msgid "Mode"
-msgstr "Mód"
-
 #, python-brace-format
 msgid "System USB Controllers ({count} device)"
 msgid_plural "System USB Controllers ({count} devices)"
@@ -948,21 +1114,6 @@ msgstr ""
 "Eszközinformációk megtekintése a Linux Hardware Database oldalon\n"
 "Illesztőprogram-kompatibilitás és hibaelhárítási tippek"
 
-msgid "Resolution"
-msgstr "Felbontás"
-
-msgid "Format"
-msgstr "Formátum"
-
-msgid "Colorspace"
-msgstr "Színtér"
-
-msgid "Max FPS"
-msgstr "Max. FPS"
-
-msgid "Driver Version"
-msgstr "Illesztőprogram-verzió"
-
 #, python-format
 msgid "Driver: %s"
 msgstr "Illesztőprogram: %s"
@@ -971,15 +1122,8 @@ msgstr "Illesztőprogram: %s"
 msgid "Search Results for \"%s\""
 msgstr "Találatok erre: „%s”"
 
-#, python-format
-msgid "%(cores)s cores, %(threads)s threads"
-msgstr "%(cores)s mag, %(threads)s szál"
-
 msgid "System Memory"
 msgstr "Rendszermemória"
-
-msgid "Slot"
-msgstr "Foglalat"
 
 msgid "Part Number"
 msgstr "Cikkszám"
@@ -1032,17 +1176,11 @@ msgstr[1] "Mind a(z) %d sor megjelenítve"
 msgid "No audio information available"
 msgstr "Nincs elérhető hanginformáció"
 
-msgid "Unknown Audio Device"
-msgstr "Ismeretlen audioeszköz"
-
 msgid "USB"
 msgstr "USB"
 
 msgid "PCIe"
 msgstr "PCIe"
-
-msgid "Class ID"
-msgstr "Osztályazonosító"
 
 msgid "Copy device info"
 msgstr "Eszközinformáció másolása"
@@ -1055,39 +1193,6 @@ msgstr "Nincs elérhető CPU-információ"
 
 msgid "Copy CPU info"
 msgstr "CPU-információk másolása"
-
-msgid "Cores"
-msgstr "Magok"
-
-msgid "Architecture"
-msgstr "Architektúra"
-
-msgid "Bits"
-msgstr "Bitek"
-
-msgid "Generation"
-msgstr "Generáció"
-
-msgid "Process"
-msgstr "Gyártástechnológia"
-
-msgid "Built"
-msgstr "Gyártva"
-
-msgid "Scaling"
-msgstr "Frekvenciaskálázás"
-
-msgid "Family"
-msgstr "Család"
-
-msgid "Model ID"
-msgstr "Modellazonosító"
-
-msgid "Stepping"
-msgstr "Stepping"
-
-msgid "Microcode"
-msgstr "Mikrokód"
 
 msgid "Bogomips"
 msgstr "Bogomips"
@@ -1116,15 +1221,6 @@ msgstr "L3 gyorsítótár:"
 msgid "No disk information available"
 msgstr "Nincs elérhető lemezinformáció"
 
-msgid "Unknown Drive"
-msgstr "Ismeretlen meghajtó"
-
-msgid "Lanes"
-msgstr "Sávok"
-
-msgid "Temp"
-msgstr "Hőmérséklet"
-
 msgid "Mounted Partitions"
 msgstr "Csatolt partíciók"
 
@@ -1137,74 +1233,11 @@ msgstr "Nincs elérhető GPU-információ"
 msgid "No GPU devices found"
 msgstr "Nem található GPU-eszköz"
 
-msgid "Unknown GPU"
-msgstr "Ismeretlen GPU"
-
-msgid "Video Memory"
-msgstr "Videomemória"
-
-msgid "Active Ports"
-msgstr "Aktív portok"
-
-msgid "Empty Ports"
-msgstr "Üres portok"
-
-msgid "Monitor"
-msgstr "Képernyő"
-
-msgid "Model"
-msgstr "Modell"
-
-msgid "Refresh Rate"
-msgstr "Frissítési gyakoriság"
-
-msgid "Diagonal"
-msgstr "Képátló"
-
-msgid "Aspect Ratio"
-msgstr "Képarány"
-
 msgid "DPI"
 msgstr "DPI"
 
-msgid "Gamma"
-msgstr "Gamma"
-
-msgid "Built Year"
-msgstr "Gyártási év"
-
-msgid "Max Resolution"
-msgstr "Maximális felbontás"
-
-msgid "Min Resolution"
-msgstr "Minimális felbontás"
-
-msgid "Mapped"
-msgstr "Hozzárendelve"
-
-msgid "Display"
-msgstr "Megjelenítő"
-
-msgid "With"
-msgstr "Mellette"
-
-msgid "Driver Loaded"
-msgstr "Illesztőprogram betöltve"
-
 msgid "GPU"
 msgstr "GPU"
-
-msgid "Compatibility"
-msgstr "Kompatibilitás"
-
-msgid "GLX Version"
-msgstr "GLX verzió"
-
-msgid "Direct Render"
-msgstr "Közvetlen renderelés"
-
-msgid "Renderer"
-msgstr "Renderelő"
 
 msgid "Device Type"
 msgstr "Eszköztípus"
@@ -1221,23 +1254,8 @@ msgstr "Memóriainformációk másolása"
 msgid "used"
 msgstr "használt"
 
-msgid "Capacity"
-msgstr "Kapacitás"
-
-msgid "Modules"
-msgstr "Modulok"
-
-msgid "Slots"
-msgstr "Foglalatok"
-
-msgid "Max Module Size"
-msgstr "Max. modulméret"
-
 msgid "ECC"
 msgstr "ECC"
-
-msgid "Volts"
-msgstr "Volt"
 
 msgid "Swap / ZRAM"
 msgstr "Cserehely / ZRAM"
@@ -1289,9 +1307,6 @@ msgstr "Nem található hálózati eszköz"
 
 msgid "Unknown Network Device"
 msgstr "Ismeretlen hálózati eszköz"
-
-msgid "Interface"
-msgstr "Interfész"
 
 msgid "MAC"
 msgstr "MAC"

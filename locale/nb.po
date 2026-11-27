@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-hardware-info\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 19:27-0300\n"
+"POT-Creation-Date: 2026-11-27 19:34-0300\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: nb\n"
@@ -55,8 +55,63 @@ msgstr "Ledig:"
 msgid "System Info"
 msgstr "Systeminformasjon"
 
+msgid "Distro"
+msgstr "Distribusjon"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "Install Date"
+msgstr "Installasjonsdato"
+
+msgid "Kernel"
+msgstr "Kjerne"
+
+msgid "Cores"
+msgstr "Kjerner"
+
+#, python-format
+msgid "%(cores)s cores, %(threads)s threads"
+msgstr "%(cores)s kjerner, %(threads)s tråder"
+
+msgid "Architecture"
+msgstr "Arkitektur"
+
+msgid "Bits"
+msgstr "Biter"
+
+msgid "Speed"
+msgstr "Hastighet"
+
+msgid "Generation"
+msgstr "Generasjon"
+
+msgid "Process"
+msgstr "Prosess"
+
+msgid "Built"
+msgstr "Bygget"
+
+msgid "Scaling"
+msgstr "Skalering"
+
 msgid "Cache"
 msgstr "Cache"
+
+msgid "Type"
+msgstr "Type"
+
+msgid "Family"
+msgstr "Familie"
+
+msgid "Model ID"
+msgstr "Modell-ID"
+
+msgid "Stepping"
+msgstr "Stepping"
+
+msgid "Microcode"
+msgstr "Mikrokode"
 
 msgid "Technical Details"
 msgstr "Tekniske detaljer"
@@ -82,11 +137,104 @@ msgstr "Ingen grafikkenheter funnet"
 msgid "Shared"
 msgstr "Delt"
 
+msgid "Vendor"
+msgstr "Leverandør"
+
+msgid "Driver"
+msgstr "Driver"
+
+msgid "Driver Version"
+msgstr "Driverversjon"
+
+msgid "Video Memory"
+msgstr "Videominne"
+
+msgid "Bus ID"
+msgstr "Buss-ID"
+
+msgid "Chip ID"
+msgstr "Brikke-ID"
+
+msgid "Active Ports"
+msgstr "Aktive porter"
+
+msgid "Empty Ports"
+msgstr "Tomme porter"
+
+msgid "Unknown GPU"
+msgstr "Ukjent GPU"
+
 msgid "Monitors"
 msgstr "Skjermer"
 
+msgid "Monitor"
+msgstr "Skjerm"
+
+msgid "Model"
+msgstr "Modell"
+
+msgid "Resolution"
+msgstr "Oppløsning"
+
+msgid "Refresh Rate"
+msgstr "Oppdateringsfrekvens"
+
+msgid "Size"
+msgstr "Størrelse"
+
+msgid "Diagonal"
+msgstr "Diagonal"
+
+msgid "Aspect Ratio"
+msgstr "Bildeforhold"
+
+msgid "Gamma"
+msgstr "Gamma"
+
+msgid "Built Year"
+msgstr "Byggeår"
+
+msgid "Max Resolution"
+msgstr "Maksimal oppløsning"
+
+msgid "Min Resolution"
+msgstr "Min. oppløsning"
+
+msgid "Serial"
+msgstr "Serienummer"
+
+msgid "Mapped"
+msgstr "Tilordnet"
+
+msgid "Display"
+msgstr "Visning"
+
+msgid "With"
+msgstr "Med"
+
+msgid "Compositor"
+msgstr "Kompositor"
+
+msgid "Driver Loaded"
+msgstr "Driver lastet inn"
+
 msgid "Display Server"
 msgstr "Visningsserver"
+
+msgid "Version"
+msgstr "Versjon"
+
+msgid "Compatibility"
+msgstr "Kompatibilitet"
+
+msgid "GLX Version"
+msgstr "GLX-versjon"
+
+msgid "Direct Render"
+msgstr "Direkte gjengivelse"
+
+msgid "Renderer"
+msgstr "Renderer"
 
 msgid "OpenGL"
 msgstr "OpenGL"
@@ -100,6 +248,9 @@ msgstr "Vulkan"
 msgid "EGL"
 msgstr "EGL"
 
+msgid "N/A"
+msgstr "N/A"
+
 msgid "Memory Usage"
 msgstr "Minnebruk"
 
@@ -108,6 +259,27 @@ msgstr "Totalt:"
 
 msgid "General Information"
 msgstr "Generell informasjon"
+
+msgid "Capacity"
+msgstr "Kapasitet"
+
+msgid "Modules"
+msgstr "Moduler"
+
+msgid "Max Module Size"
+msgstr "Maksimal modulstørrelse"
+
+msgid "Slots"
+msgstr "Spor"
+
+msgid "Slot"
+msgstr "Spor"
+
+msgid "Volts"
+msgstr "Volt"
+
+msgid "Manufacturer"
+msgstr "Produsent"
 
 msgid "Memory Modules"
 msgstr "Minnemoduler"
@@ -121,14 +293,83 @@ msgstr "Total lagringsplass:"
 msgid "Storage Devices"
 msgstr "Lagringsenheter"
 
+msgid "Unknown Drive"
+msgstr "Ukjent stasjon"
+
+msgid "Lanes"
+msgstr "Lanes"
+
+msgid "Temp"
+msgstr "Temp"
+
+msgid "Firmware"
+msgstr "Fastvare"
+
 msgid "Disk Partitions"
 msgstr "Diskpartisjoner"
 
 msgid "Mounted on:"
 msgstr "Montert på:"
 
+msgid "Hostname"
+msgstr "Vertsnavn"
+
+msgid "Desktop"
+msgstr "Skrivebord"
+
+msgid "Window Manager"
+msgstr "Vindusbehandler"
+
+msgid "Shell"
+msgstr "Skall"
+
+msgid "Terminal"
+msgstr "Terminal"
+
+msgid "Init System"
+msgstr "Init-system"
+
+msgid "Session Type"
+msgstr "Økttype"
+
+msgid "Display Manager"
+msgstr "Visningsbehandler"
+
+msgid "Uptime"
+msgstr "Oppetid"
+
+msgid "Processes"
+msgstr "Prosesser"
+
+msgid "Packages"
+msgstr "Pakker"
+
+msgid "Locale"
+msgstr "Lokalitet"
+
+msgid "Motherboard"
+msgstr "Hovedkort"
+
+msgid "Firmware Vendor"
+msgstr "Fastvareleverandør"
+
+msgid "Firmware Version"
+msgstr "Fastvareversjon"
+
+msgid "Date"
+msgstr "Dato"
+
+msgid "Board Serial"
+msgstr "Serienummer for hovedkort"
+
 msgid "No audio devices found"
 msgstr "Ingen lydenheter funnet"
+
+msgid "Unknown Audio Device"
+msgstr "Ukjent lydenhet"
+
+msgid "Connection"
+msgstr "Tilkobling"
 
 msgid "No network interfaces found"
 msgstr "Ingen nettverksgrensesnitt funnet"
@@ -136,11 +377,32 @@ msgstr "Ingen nettverksgrensesnitt funnet"
 msgid "Virtual Networks"
 msgstr "Virtuelle nettverk"
 
+msgid "Interface"
+msgstr "Grensesnitt"
+
+msgid "Battery"
+msgstr "Batteri"
+
 msgid "No battery detected (Desktop system)"
 msgstr "Ingen batteri oppdaget (stasjonær datamaskin)"
 
+msgid "Condition"
+msgstr "Tilstand"
+
+msgid "Cycles"
+msgstr "Sykluser"
+
+msgid "Voltage"
+msgstr "Spenning"
+
+msgid "Min Voltage"
+msgstr "Min. spenning"
+
 msgid "No Bluetooth devices found"
 msgstr "Ingen Bluetooth-enheter funnet"
+
+msgid "Unknown Device"
+msgstr "Ukjent enhet"
 
 msgid "Connected Devices"
 msgstr "Tilkoblede enheter"
@@ -154,6 +416,9 @@ msgstr "Ingen USB-enheter funnet"
 msgid "USB Hubs"
 msgstr "USB-huber"
 
+msgid "Mode"
+msgstr "Modus"
+
 msgid "No PCI devices found"
 msgstr "Ingen PCI-enheter funnet"
 
@@ -163,8 +428,23 @@ msgid_plural "System Controllers & Bridges ({count} devices)"
 msgstr[0] "Systemkontrollere og broer ({count} enhet)"
 msgstr[1] "Systemkontrollere og broer ({count} enheter)"
 
+msgid "Category"
+msgstr "Kategori"
+
+msgid "Class ID"
+msgstr "Klasse-ID"
+
 msgid "No webcams found"
 msgstr "Ingen webkameraer funnet"
+
+msgid "Format"
+msgstr "Format"
+
+msgid "Colorspace"
+msgstr "Fargerom"
+
+msgid "Max FPS"
+msgstr "Maks. FPS"
 
 msgid "No printers configured"
 msgstr "Ingen skrivere konfigurert"
@@ -330,9 +610,6 @@ msgstr "Webkameraer"
 msgid "Camera devices"
 msgstr "Kameraenheter"
 
-msgid "Motherboard"
-msgstr "Hovedkort"
-
 msgid "Motherboard and BIOS information"
 msgstr "Hovedkort- og BIOS-informasjon"
 
@@ -359,9 +636,6 @@ msgstr "Lagring"
 
 msgid "Storage devices"
 msgstr "Lagringsenheter"
-
-msgid "Battery"
-msgstr "Batteri"
 
 msgid "Battery status"
 msgstr "Batteristatus"
@@ -434,9 +708,6 @@ msgstr "OK"
 
 msgid "Copy to clipboard"
 msgstr "Kopier til utklippstavlen"
-
-msgid "N/A"
-msgstr "N/A"
 
 msgid "Share Report Online"
 msgstr "Del rapport online"
@@ -668,41 +939,11 @@ msgstr "Fulladet"
 msgid "Not charging"
 msgstr "Lader ikke"
 
-msgid "Condition"
-msgstr "Tilstand"
-
-msgid "Type"
-msgstr "Type"
-
-msgid "Cycles"
-msgstr "Sykluser"
-
-msgid "Voltage"
-msgstr "Spenning"
-
-msgid "Min Voltage"
-msgstr "Min. spenning"
-
-msgid "Serial"
-msgstr "Serienummer"
-
 msgid "No Bluetooth devices detected"
 msgstr "Ingen Bluetooth-enheter oppdaget"
 
 msgid "Unknown Bluetooth Device"
 msgstr "Ukjent Bluetooth-enhet"
-
-msgid "Vendor"
-msgstr "Leverandør"
-
-msgid "Chip ID"
-msgstr "Brikke-ID"
-
-msgid "Bus ID"
-msgstr "Buss-ID"
-
-msgid "Driver"
-msgstr "Driver"
 
 msgid "info"
 msgstr "info"
@@ -713,15 +954,6 @@ msgstr "Vis informasjon om enheten på Linux Hardware Database"
 msgid "No motherboard information available"
 msgstr "Ingen informasjon om hovedkort tilgjengelig"
 
-msgid "Manufacturer"
-msgstr "Produsent"
-
-msgid "Firmware"
-msgstr "Fastvare"
-
-msgid "Version"
-msgstr "Versjon"
-
 msgid "BIOS Vendor"
 msgstr "BIOS-leverandør"
 
@@ -731,9 +963,6 @@ msgstr "BIOS-versjon"
 msgid "BIOS Date"
 msgstr "BIOS-dato"
 
-msgid "Board Serial"
-msgstr "Serienummer for hovedkort"
-
 msgid "UUID"
 msgstr "UUID"
 
@@ -742,12 +971,6 @@ msgstr "Ingen PCI-enheter oppdaget"
 
 msgid "Hardware Devices"
 msgstr "Maskinvareenheter"
-
-msgid "Unknown Device"
-msgstr "Ukjent enhet"
-
-msgid "Category"
-msgstr "Kategori"
 
 msgid "Rev"
 msgstr "Rev"
@@ -786,23 +1009,8 @@ msgstr ""
 msgid "Used"
 msgstr "Brukt"
 
-msgid "Size"
-msgstr "Størrelse"
-
 msgid "Free"
 msgstr "Ledig"
-
-msgid "Distro"
-msgstr "Distribusjon"
-
-msgid "Video"
-msgstr "Video"
-
-msgid "Install Date"
-msgstr "Installasjonsdato"
-
-msgid "Kernel"
-msgstr "Kjerne"
 
 msgid "=== Usage Overview ==="
 msgstr "=== Bruksoversikt ==="
@@ -846,45 +1054,6 @@ msgstr "Flatpak-pakker"
 msgid "Linux"
 msgstr "Linux"
 
-msgid "Hostname"
-msgstr "Vertsnavn"
-
-msgid "Desktop"
-msgstr "Skrivebord"
-
-msgid "Shell"
-msgstr "Skall"
-
-msgid "Init System"
-msgstr "Init-system"
-
-msgid "Session Type"
-msgstr "Økttype"
-
-msgid "Uptime"
-msgstr "Oppetid"
-
-msgid "Window Manager"
-msgstr "Vindusbehandler"
-
-msgid "Terminal"
-msgstr "Terminal"
-
-msgid "Display Manager"
-msgstr "Visningsbehandler"
-
-msgid "Compositor"
-msgstr "Kompositor"
-
-msgid "Processes"
-msgstr "Prosesser"
-
-msgid "Packages"
-msgstr "Pakker"
-
-msgid "Locale"
-msgstr "Lokalitet"
-
 msgid "Top Processes"
 msgstr "Mest aktive prosesser"
 
@@ -897,11 +1066,11 @@ msgstr "Pakker og repositorier"
 msgid "Active Repositories"
 msgstr "Aktive repositorier"
 
+msgid "Name"
+msgstr "Navn"
+
 msgid "Class"
 msgstr "Klasse"
-
-msgid "Speed"
-msgstr "Hastighet"
 
 msgid "Ports"
 msgstr "Porter"
@@ -921,9 +1090,6 @@ msgid_plural "{count} ports"
 msgstr[0] "{count} port"
 msgstr[1] "{count} porter"
 
-msgid "Mode"
-msgstr "Modus"
-
 #, python-brace-format
 msgid "System USB Controllers ({count} device)"
 msgid_plural "System USB Controllers ({count} devices)"
@@ -940,21 +1106,6 @@ msgstr ""
 "Vis informasjon om enheten på Linux Hardware Database\n"
 "Se driverkompatibilitet og feilsøkingstips"
 
-msgid "Resolution"
-msgstr "Oppløsning"
-
-msgid "Format"
-msgstr "Format"
-
-msgid "Colorspace"
-msgstr "Fargerom"
-
-msgid "Max FPS"
-msgstr "Maks. FPS"
-
-msgid "Driver Version"
-msgstr "Driverversjon"
-
 #, python-format
 msgid "Driver: %s"
 msgstr "Driver: %s"
@@ -963,15 +1114,8 @@ msgstr "Driver: %s"
 msgid "Search Results for \"%s\""
 msgstr "Søkeresultater for «%s»"
 
-#, python-format
-msgid "%(cores)s cores, %(threads)s threads"
-msgstr "%(cores)s kjerner, %(threads)s tråder"
-
 msgid "System Memory"
 msgstr "Systemminne"
-
-msgid "Slot"
-msgstr "Spor"
 
 msgid "Part Number"
 msgstr "Delenummer"
@@ -1024,17 +1168,11 @@ msgstr[1] "Viser alle %d linjer"
 msgid "No audio information available"
 msgstr "Ingen lydinformasjon tilgjengelig"
 
-msgid "Unknown Audio Device"
-msgstr "Ukjent lydenhet"
-
 msgid "USB"
 msgstr "USB"
 
 msgid "PCIe"
 msgstr "PCIe"
-
-msgid "Class ID"
-msgstr "Klasse-ID"
 
 msgid "Copy device info"
 msgstr "Kopier enhetsinformasjon"
@@ -1047,39 +1185,6 @@ msgstr "Ingen CPU-informasjon tilgjengelig"
 
 msgid "Copy CPU info"
 msgstr "Kopier CPU-informasjon"
-
-msgid "Cores"
-msgstr "Kjerner"
-
-msgid "Architecture"
-msgstr "Arkitektur"
-
-msgid "Bits"
-msgstr "Biter"
-
-msgid "Generation"
-msgstr "Generasjon"
-
-msgid "Process"
-msgstr "Prosess"
-
-msgid "Built"
-msgstr "Bygget"
-
-msgid "Scaling"
-msgstr "Skalering"
-
-msgid "Family"
-msgstr "Familie"
-
-msgid "Model ID"
-msgstr "Modell-ID"
-
-msgid "Stepping"
-msgstr "Stepping"
-
-msgid "Microcode"
-msgstr "Mikrokode"
 
 msgid "Bogomips"
 msgstr "Bogomips"
@@ -1108,15 +1213,6 @@ msgstr "L3-cache:"
 msgid "No disk information available"
 msgstr "Ingen diskinformasjon tilgjengelig"
 
-msgid "Unknown Drive"
-msgstr "Ukjent stasjon"
-
-msgid "Lanes"
-msgstr "Lanes"
-
-msgid "Temp"
-msgstr "Temp"
-
 msgid "Mounted Partitions"
 msgstr "Monterte partisjoner"
 
@@ -1129,74 +1225,11 @@ msgstr "Ingen GPU-informasjon tilgjengelig"
 msgid "No GPU devices found"
 msgstr "Ingen GPU-enheter funnet"
 
-msgid "Unknown GPU"
-msgstr "Ukjent GPU"
-
-msgid "Video Memory"
-msgstr "Videominne"
-
-msgid "Active Ports"
-msgstr "Aktive porter"
-
-msgid "Empty Ports"
-msgstr "Tomme porter"
-
-msgid "Monitor"
-msgstr "Skjerm"
-
-msgid "Model"
-msgstr "Modell"
-
-msgid "Refresh Rate"
-msgstr "Oppdateringsfrekvens"
-
-msgid "Diagonal"
-msgstr "Diagonal"
-
-msgid "Aspect Ratio"
-msgstr "Bildeforhold"
-
 msgid "DPI"
 msgstr "DPI"
 
-msgid "Gamma"
-msgstr "Gamma"
-
-msgid "Built Year"
-msgstr "Byggeår"
-
-msgid "Max Resolution"
-msgstr "Maksimal oppløsning"
-
-msgid "Min Resolution"
-msgstr "Min. oppløsning"
-
-msgid "Mapped"
-msgstr "Tilordnet"
-
-msgid "Display"
-msgstr "Visning"
-
-msgid "With"
-msgstr "Med"
-
-msgid "Driver Loaded"
-msgstr "Driver lastet inn"
-
 msgid "GPU"
 msgstr "GPU"
-
-msgid "Compatibility"
-msgstr "Kompatibilitet"
-
-msgid "GLX Version"
-msgstr "GLX-versjon"
-
-msgid "Direct Render"
-msgstr "Direkte gjengivelse"
-
-msgid "Renderer"
-msgstr "Renderer"
 
 msgid "Device Type"
 msgstr "Enhetstype"
@@ -1213,23 +1246,8 @@ msgstr "Kopier minneinformasjon"
 msgid "used"
 msgstr "brukt"
 
-msgid "Capacity"
-msgstr "Kapasitet"
-
-msgid "Modules"
-msgstr "Moduler"
-
-msgid "Slots"
-msgstr "Spor"
-
-msgid "Max Module Size"
-msgstr "Maksimal modulstørrelse"
-
 msgid "ECC"
 msgstr "ECC"
-
-msgid "Volts"
-msgstr "Volt"
 
 msgid "Swap / ZRAM"
 msgstr "Swap / ZRAM"
@@ -1281,9 +1299,6 @@ msgstr "Ingen nettverksenheter funnet"
 
 msgid "Unknown Network Device"
 msgstr "Ukjent nettverksenhet"
-
-msgid "Interface"
-msgstr "Grensesnitt"
 
 msgid "MAC"
 msgstr "MAC"

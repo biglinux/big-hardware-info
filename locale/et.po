@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-hardware-info\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 19:27-0300\n"
+"POT-Creation-Date: 2026-11-27 19:34-0300\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: et\n"
@@ -55,8 +55,63 @@ msgstr "Vaba:"
 msgid "System Info"
 msgstr "Süsteemi teave"
 
+msgid "Distro"
+msgstr "Distro"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "Install Date"
+msgstr "Installimise kuupäev"
+
+msgid "Kernel"
+msgstr "Kernel"
+
+msgid "Cores"
+msgstr "Tuumad"
+
+#, python-format
+msgid "%(cores)s cores, %(threads)s threads"
+msgstr "Tuumad: %(cores)s, lõimed: %(threads)s"
+
+msgid "Architecture"
+msgstr "Arhitektuur"
+
+msgid "Bits"
+msgstr "Bitid"
+
+msgid "Speed"
+msgstr "Kiirus"
+
+msgid "Generation"
+msgstr "Põlvkond"
+
+msgid "Process"
+msgstr "Tootmisprotsess"
+
+msgid "Built"
+msgstr "Valmistatud"
+
+msgid "Scaling"
+msgstr "Sageduse skaleerimine"
+
 msgid "Cache"
 msgstr "Vahemälu"
+
+msgid "Type"
+msgstr "Tüüp"
+
+msgid "Family"
+msgstr "Perekond"
+
+msgid "Model ID"
+msgstr "Mudeli ID"
+
+msgid "Stepping"
+msgstr "Stepping"
+
+msgid "Microcode"
+msgstr "Mikrokood"
 
 msgid "Technical Details"
 msgstr "Tehnilised üksikasjad"
@@ -82,11 +137,104 @@ msgstr "Graafikaseadmeid ei leitud"
 msgid "Shared"
 msgstr "Jagatud"
 
+msgid "Vendor"
+msgstr "Tootja"
+
+msgid "Driver"
+msgstr "Draiver"
+
+msgid "Driver Version"
+msgstr "Draiveri versioon"
+
+msgid "Video Memory"
+msgstr "Videomälu"
+
+msgid "Bus ID"
+msgstr "Siini ID"
+
+msgid "Chip ID"
+msgstr "Kiibi ID"
+
+msgid "Active Ports"
+msgstr "Aktiivsed pordid"
+
+msgid "Empty Ports"
+msgstr "Tühjad pordid"
+
+msgid "Unknown GPU"
+msgstr "Tundmatu GPU"
+
 msgid "Monitors"
 msgstr "Monitorid"
 
+msgid "Monitor"
+msgstr "Monitor"
+
+msgid "Model"
+msgstr "Mudel"
+
+msgid "Resolution"
+msgstr "Eraldusvõime"
+
+msgid "Refresh Rate"
+msgstr "Värskendussagedus"
+
+msgid "Size"
+msgstr "Suurus"
+
+msgid "Diagonal"
+msgstr "Diagonaal"
+
+msgid "Aspect Ratio"
+msgstr "Kuvasuhe"
+
+msgid "Gamma"
+msgstr "Gamma"
+
+msgid "Built Year"
+msgstr "Valmistamisaasta"
+
+msgid "Max Resolution"
+msgstr "Maksimaalne eraldusvõime"
+
+msgid "Min Resolution"
+msgstr "Min eraldusvõime"
+
+msgid "Serial"
+msgstr "Seerianumber"
+
+msgid "Mapped"
+msgstr "Kaardistatud"
+
+msgid "Display"
+msgstr "Ekraan"
+
+msgid "With"
+msgstr "Koos"
+
+msgid "Compositor"
+msgstr "Komposiitor"
+
+msgid "Driver Loaded"
+msgstr "Laaditud draiver"
+
 msgid "Display Server"
 msgstr "Kuvaserver"
+
+msgid "Version"
+msgstr "Versioon"
+
+msgid "Compatibility"
+msgstr "Ühilduvus"
+
+msgid "GLX Version"
+msgstr "GLX versioon"
+
+msgid "Direct Render"
+msgstr "Otsene renderdus"
+
+msgid "Renderer"
+msgstr "Renderdaja"
 
 msgid "OpenGL"
 msgstr "OpenGL"
@@ -100,6 +248,9 @@ msgstr "Vulkan"
 msgid "EGL"
 msgstr "EGL"
 
+msgid "N/A"
+msgstr "N/A"
+
 msgid "Memory Usage"
 msgstr "Mälu kasutus"
 
@@ -108,6 +259,27 @@ msgstr "Kokku:"
 
 msgid "General Information"
 msgstr "Üldteave"
+
+msgid "Capacity"
+msgstr "Maht"
+
+msgid "Modules"
+msgstr "Moodulid"
+
+msgid "Max Module Size"
+msgstr "Maksimaalne mooduli suurus"
+
+msgid "Slots"
+msgstr "Pesad"
+
+msgid "Slot"
+msgstr "Pesa"
+
+msgid "Volts"
+msgstr "Voldid"
+
+msgid "Manufacturer"
+msgstr "Tootja"
 
 msgid "Memory Modules"
 msgstr "Mälumoodulid"
@@ -121,14 +293,83 @@ msgstr "Kogumaht:"
 msgid "Storage Devices"
 msgstr "Salvestusseadmed"
 
+msgid "Unknown Drive"
+msgstr "Tundmatu ketas"
+
+msgid "Lanes"
+msgstr "Liinid"
+
+msgid "Temp"
+msgstr "Temp"
+
+msgid "Firmware"
+msgstr "Püsivara"
+
 msgid "Disk Partitions"
 msgstr "Kettapartitsioonid"
 
 msgid "Mounted on:"
 msgstr "Haakepunkt:"
 
+msgid "Hostname"
+msgstr "Hostinimi"
+
+msgid "Desktop"
+msgstr "Töölaud"
+
+msgid "Window Manager"
+msgstr "Aknahaldur"
+
+msgid "Shell"
+msgstr "Kest"
+
+msgid "Terminal"
+msgstr "Terminal"
+
+msgid "Init System"
+msgstr "Init-süsteem"
+
+msgid "Session Type"
+msgstr "Seansi tüüp"
+
+msgid "Display Manager"
+msgstr "Kuvahaldur"
+
+msgid "Uptime"
+msgstr "Tööaeg"
+
+msgid "Processes"
+msgstr "Protsessid"
+
+msgid "Packages"
+msgstr "Paketid"
+
+msgid "Locale"
+msgstr "Lokaat"
+
+msgid "Motherboard"
+msgstr "Emaplaat"
+
+msgid "Firmware Vendor"
+msgstr "Püsivara tootja"
+
+msgid "Firmware Version"
+msgstr "Püsivara versioon"
+
+msgid "Date"
+msgstr "Kuupäev"
+
+msgid "Board Serial"
+msgstr "Emaplaadi seerianumber"
+
 msgid "No audio devices found"
 msgstr "Heliseadmeid ei leitud"
+
+msgid "Unknown Audio Device"
+msgstr "Tundmatu heliseade"
+
+msgid "Connection"
+msgstr "Ühendus"
 
 msgid "No network interfaces found"
 msgstr "Võrguliideseid ei leitud"
@@ -136,11 +377,32 @@ msgstr "Võrguliideseid ei leitud"
 msgid "Virtual Networks"
 msgstr "Virtuaalvõrgud"
 
+msgid "Interface"
+msgstr "Liides"
+
+msgid "Battery"
+msgstr "Aku"
+
 msgid "No battery detected (Desktop system)"
 msgstr "Akut ei tuvastatud (lauaarvuti)"
 
+msgid "Condition"
+msgstr "Seisund"
+
+msgid "Cycles"
+msgstr "Tsüklid"
+
+msgid "Voltage"
+msgstr "Pinge"
+
+msgid "Min Voltage"
+msgstr "Min pinge"
+
 msgid "No Bluetooth devices found"
 msgstr "Bluetooth-seadmeid ei leitud"
+
+msgid "Unknown Device"
+msgstr "Tundmatu seade"
 
 msgid "Connected Devices"
 msgstr "Ühendatud seadmed"
@@ -154,6 +416,9 @@ msgstr "USB-seadmeid ei leitud"
 msgid "USB Hubs"
 msgstr "USB-jaoturid"
 
+msgid "Mode"
+msgstr "Režiim"
+
 msgid "No PCI devices found"
 msgstr "PCI-seadmeid ei leitud"
 
@@ -163,8 +428,23 @@ msgid_plural "System Controllers & Bridges ({count} devices)"
 msgstr[0] "Süsteemikontrollerid ja sillad ({count} seade)"
 msgstr[1] "Süsteemikontrollerid ja sillad ({count} seadet)"
 
+msgid "Category"
+msgstr "Kategooria"
+
+msgid "Class ID"
+msgstr "Klassi ID"
+
 msgid "No webcams found"
 msgstr "Veebikaameraid ei leitud"
+
+msgid "Format"
+msgstr "Vorming"
+
+msgid "Colorspace"
+msgstr "Värviruum"
+
+msgid "Max FPS"
+msgstr "Maksimaalne FPS"
 
 msgid "No printers configured"
 msgstr "Printereid pole seadistatud"
@@ -334,9 +614,6 @@ msgstr "Veebikaamerad"
 msgid "Camera devices"
 msgstr "Kaameraseadmed"
 
-msgid "Motherboard"
-msgstr "Emaplaat"
-
 msgid "Motherboard and BIOS information"
 msgstr "Emaplaadi ja BIOS-i teave"
 
@@ -363,9 +640,6 @@ msgstr "Salvestus"
 
 msgid "Storage devices"
 msgstr "Salvestusseadmed"
-
-msgid "Battery"
-msgstr "Aku"
 
 msgid "Battery status"
 msgstr "Aku olek"
@@ -438,9 +712,6 @@ msgstr "OK"
 
 msgid "Copy to clipboard"
 msgstr "Kopeeri lõikelauale"
-
-msgid "N/A"
-msgstr "N/A"
 
 msgid "Share Report Online"
 msgstr "Jaga aruannet veebis"
@@ -671,41 +942,11 @@ msgstr "Täis"
 msgid "Not charging"
 msgstr "Ei laadi"
 
-msgid "Condition"
-msgstr "Seisund"
-
-msgid "Type"
-msgstr "Tüüp"
-
-msgid "Cycles"
-msgstr "Tsüklid"
-
-msgid "Voltage"
-msgstr "Pinge"
-
-msgid "Min Voltage"
-msgstr "Min pinge"
-
-msgid "Serial"
-msgstr "Seerianumber"
-
 msgid "No Bluetooth devices detected"
 msgstr "Bluetooth-seadmeid ei leitud"
 
 msgid "Unknown Bluetooth Device"
 msgstr "Tundmatu Bluetooth-seade"
-
-msgid "Vendor"
-msgstr "Tootja"
-
-msgid "Chip ID"
-msgstr "Kiibi ID"
-
-msgid "Bus ID"
-msgstr "Siini ID"
-
-msgid "Driver"
-msgstr "Draiver"
 
 msgid "info"
 msgstr "info"
@@ -716,15 +957,6 @@ msgstr "Vaata seadme teavet andmebaasis Linux Hardware Database"
 msgid "No motherboard information available"
 msgstr "Emaplaadi teavet pole saadaval"
 
-msgid "Manufacturer"
-msgstr "Tootja"
-
-msgid "Firmware"
-msgstr "Püsivara"
-
-msgid "Version"
-msgstr "Versioon"
-
 msgid "BIOS Vendor"
 msgstr "BIOS-i tootja"
 
@@ -734,9 +966,6 @@ msgstr "BIOS-i versioon"
 msgid "BIOS Date"
 msgstr "BIOS-i kuupäev"
 
-msgid "Board Serial"
-msgstr "Emaplaadi seerianumber"
-
 msgid "UUID"
 msgstr "UUID"
 
@@ -745,12 +974,6 @@ msgstr "PCI-seadmeid ei tuvastatud"
 
 msgid "Hardware Devices"
 msgstr "Riistvaraseadmed"
-
-msgid "Unknown Device"
-msgstr "Tundmatu seade"
-
-msgid "Category"
-msgstr "Kategooria"
 
 msgid "Rev"
 msgstr "Rev"
@@ -789,23 +1012,8 @@ msgstr ""
 msgid "Used"
 msgstr "Kasutatud"
 
-msgid "Size"
-msgstr "Suurus"
-
 msgid "Free"
 msgstr "Vaba"
-
-msgid "Distro"
-msgstr "Distro"
-
-msgid "Video"
-msgstr "Video"
-
-msgid "Install Date"
-msgstr "Installimise kuupäev"
-
-msgid "Kernel"
-msgstr "Kernel"
 
 msgid "=== Usage Overview ==="
 msgstr "=== Kasutuse ülevaade ==="
@@ -849,45 +1057,6 @@ msgstr "Flatpak paketid"
 msgid "Linux"
 msgstr "Linux"
 
-msgid "Hostname"
-msgstr "Hostinimi"
-
-msgid "Desktop"
-msgstr "Töölaud"
-
-msgid "Shell"
-msgstr "Kest"
-
-msgid "Init System"
-msgstr "Init-süsteem"
-
-msgid "Session Type"
-msgstr "Seansi tüüp"
-
-msgid "Uptime"
-msgstr "Tööaeg"
-
-msgid "Window Manager"
-msgstr "Aknahaldur"
-
-msgid "Terminal"
-msgstr "Terminal"
-
-msgid "Display Manager"
-msgstr "Kuvahaldur"
-
-msgid "Compositor"
-msgstr "Komposiitor"
-
-msgid "Processes"
-msgstr "Protsessid"
-
-msgid "Packages"
-msgstr "Paketid"
-
-msgid "Locale"
-msgstr "Lokaat"
-
 msgid "Top Processes"
 msgstr "Peamised protsessid"
 
@@ -900,11 +1069,11 @@ msgstr "Paketid ja hoidlad"
 msgid "Active Repositories"
 msgstr "Aktiivsed hoidlad"
 
+msgid "Name"
+msgstr "Nimi"
+
 msgid "Class"
 msgstr "Klass"
-
-msgid "Speed"
-msgstr "Kiirus"
 
 msgid "Ports"
 msgstr "Pordid"
@@ -924,9 +1093,6 @@ msgid_plural "{count} ports"
 msgstr[0] "{count} port"
 msgstr[1] "{count} porti"
 
-msgid "Mode"
-msgstr "Režiim"
-
 #, python-brace-format
 msgid "System USB Controllers ({count} device)"
 msgid_plural "System USB Controllers ({count} devices)"
@@ -943,21 +1109,6 @@ msgstr ""
 "Vaata seadme teavet andmebaasis Linux Hardware Database\n"
 "Vaata draiverite ühilduvust ja tõrkeotsingu näpunäiteid"
 
-msgid "Resolution"
-msgstr "Eraldusvõime"
-
-msgid "Format"
-msgstr "Vorming"
-
-msgid "Colorspace"
-msgstr "Värviruum"
-
-msgid "Max FPS"
-msgstr "Maksimaalne FPS"
-
-msgid "Driver Version"
-msgstr "Draiveri versioon"
-
 #, python-format
 msgid "Driver: %s"
 msgstr "Draiver: %s"
@@ -966,15 +1117,8 @@ msgstr "Draiver: %s"
 msgid "Search Results for \"%s\""
 msgstr "Otsingutulemused päringule „%s“"
 
-#, python-format
-msgid "%(cores)s cores, %(threads)s threads"
-msgstr "Tuumad: %(cores)s, lõimed: %(threads)s"
-
 msgid "System Memory"
 msgstr "Süsteemimälu"
-
-msgid "Slot"
-msgstr "Pesa"
 
 msgid "Part Number"
 msgstr "Osanumber"
@@ -1027,17 +1171,11 @@ msgstr[1] "Kuvatakse kõik %d rida"
 msgid "No audio information available"
 msgstr "Heliteave pole saadaval"
 
-msgid "Unknown Audio Device"
-msgstr "Tundmatu heliseade"
-
 msgid "USB"
 msgstr "USB"
 
 msgid "PCIe"
 msgstr "PCIe"
-
-msgid "Class ID"
-msgstr "Klassi ID"
 
 msgid "Copy device info"
 msgstr "Kopeeri seadme teave"
@@ -1050,39 +1188,6 @@ msgstr "CPU teave pole saadaval"
 
 msgid "Copy CPU info"
 msgstr "Kopeeri CPU teave"
-
-msgid "Cores"
-msgstr "Tuumad"
-
-msgid "Architecture"
-msgstr "Arhitektuur"
-
-msgid "Bits"
-msgstr "Bitid"
-
-msgid "Generation"
-msgstr "Põlvkond"
-
-msgid "Process"
-msgstr "Tootmisprotsess"
-
-msgid "Built"
-msgstr "Valmistatud"
-
-msgid "Scaling"
-msgstr "Sageduse skaleerimine"
-
-msgid "Family"
-msgstr "Perekond"
-
-msgid "Model ID"
-msgstr "Mudeli ID"
-
-msgid "Stepping"
-msgstr "Stepping"
-
-msgid "Microcode"
-msgstr "Mikrokood"
 
 msgid "Bogomips"
 msgstr "Bogomips"
@@ -1111,15 +1216,6 @@ msgstr "L3 vahemälu:"
 msgid "No disk information available"
 msgstr "Kettateave pole saadaval"
 
-msgid "Unknown Drive"
-msgstr "Tundmatu ketas"
-
-msgid "Lanes"
-msgstr "Liinid"
-
-msgid "Temp"
-msgstr "Temp"
-
 msgid "Mounted Partitions"
 msgstr "Haagitud partitsioonid"
 
@@ -1132,74 +1228,11 @@ msgstr "GPU teave pole saadaval"
 msgid "No GPU devices found"
 msgstr "GPU seadmeid ei leitud"
 
-msgid "Unknown GPU"
-msgstr "Tundmatu GPU"
-
-msgid "Video Memory"
-msgstr "Videomälu"
-
-msgid "Active Ports"
-msgstr "Aktiivsed pordid"
-
-msgid "Empty Ports"
-msgstr "Tühjad pordid"
-
-msgid "Monitor"
-msgstr "Monitor"
-
-msgid "Model"
-msgstr "Mudel"
-
-msgid "Refresh Rate"
-msgstr "Värskendussagedus"
-
-msgid "Diagonal"
-msgstr "Diagonaal"
-
-msgid "Aspect Ratio"
-msgstr "Kuvasuhe"
-
 msgid "DPI"
 msgstr "DPI"
 
-msgid "Gamma"
-msgstr "Gamma"
-
-msgid "Built Year"
-msgstr "Valmistamisaasta"
-
-msgid "Max Resolution"
-msgstr "Maksimaalne eraldusvõime"
-
-msgid "Min Resolution"
-msgstr "Min eraldusvõime"
-
-msgid "Mapped"
-msgstr "Kaardistatud"
-
-msgid "Display"
-msgstr "Ekraan"
-
-msgid "With"
-msgstr "Koos"
-
-msgid "Driver Loaded"
-msgstr "Laaditud draiver"
-
 msgid "GPU"
 msgstr "GPU"
-
-msgid "Compatibility"
-msgstr "Ühilduvus"
-
-msgid "GLX Version"
-msgstr "GLX versioon"
-
-msgid "Direct Render"
-msgstr "Otsene renderdus"
-
-msgid "Renderer"
-msgstr "Renderdaja"
 
 msgid "Device Type"
 msgstr "Seadme tüüp"
@@ -1216,23 +1249,8 @@ msgstr "Kopeeri mälu teave"
 msgid "used"
 msgstr "kasutatud"
 
-msgid "Capacity"
-msgstr "Maht"
-
-msgid "Modules"
-msgstr "Moodulid"
-
-msgid "Slots"
-msgstr "Pesad"
-
-msgid "Max Module Size"
-msgstr "Maksimaalne mooduli suurus"
-
 msgid "ECC"
 msgstr "ECC"
-
-msgid "Volts"
-msgstr "Voldid"
 
 msgid "Swap / ZRAM"
 msgstr "Saaleala / ZRAM"
@@ -1284,9 +1302,6 @@ msgstr "Võrguseadmeid ei leitud"
 
 msgid "Unknown Network Device"
 msgstr "Tundmatu võrguseade"
-
-msgid "Interface"
-msgstr "Liides"
 
 msgid "MAC"
 msgstr "MAC"

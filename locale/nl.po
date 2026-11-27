@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-hardware-info\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 19:27-0300\n"
+"POT-Creation-Date: 2026-11-27 19:34-0300\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: nl\n"
@@ -55,8 +55,63 @@ msgstr "Vrij:"
 msgid "System Info"
 msgstr "Systeeminformatie"
 
+msgid "Distro"
+msgstr "Distro"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "Install Date"
+msgstr "Installatiedatum"
+
+msgid "Kernel"
+msgstr "Kernel"
+
+msgid "Cores"
+msgstr "Kernen"
+
+#, python-format
+msgid "%(cores)s cores, %(threads)s threads"
+msgstr "%(cores)s kernen, %(threads)s threads"
+
+msgid "Architecture"
+msgstr "Architectuur"
+
+msgid "Bits"
+msgstr "Bits"
+
+msgid "Speed"
+msgstr "Snelheid"
+
+msgid "Generation"
+msgstr "Generatie"
+
+msgid "Process"
+msgstr "Proces"
+
+msgid "Built"
+msgstr "Gebouwd"
+
+msgid "Scaling"
+msgstr "Schaling"
+
 msgid "Cache"
 msgstr "Cache"
+
+msgid "Type"
+msgstr "Type"
+
+msgid "Family"
+msgstr "Familie"
+
+msgid "Model ID"
+msgstr "Model-ID"
+
+msgid "Stepping"
+msgstr "Stepping"
+
+msgid "Microcode"
+msgstr "Microcode"
 
 msgid "Technical Details"
 msgstr "Technische details"
@@ -82,11 +137,104 @@ msgstr "Geen grafische apparaten gevonden"
 msgid "Shared"
 msgstr "Gedeeld"
 
+msgid "Vendor"
+msgstr "Leverancier"
+
+msgid "Driver"
+msgstr "Stuurprogramma"
+
+msgid "Driver Version"
+msgstr "Stuurprogrammaversie"
+
+msgid "Video Memory"
+msgstr "Videogeheugen"
+
+msgid "Bus ID"
+msgstr "Bus-ID"
+
+msgid "Chip ID"
+msgstr "Chip-ID"
+
+msgid "Active Ports"
+msgstr "Actieve poorten"
+
+msgid "Empty Ports"
+msgstr "Lege poorten"
+
+msgid "Unknown GPU"
+msgstr "Onbekende GPU"
+
 msgid "Monitors"
 msgstr "Monitoren"
 
+msgid "Monitor"
+msgstr "Monitor"
+
+msgid "Model"
+msgstr "Model"
+
+msgid "Resolution"
+msgstr "Resolutie"
+
+msgid "Refresh Rate"
+msgstr "Verversingssnelheid"
+
+msgid "Size"
+msgstr "Grootte"
+
+msgid "Diagonal"
+msgstr "Diagonaal"
+
+msgid "Aspect Ratio"
+msgstr "Beeldverhouding"
+
+msgid "Gamma"
+msgstr "Gamma"
+
+msgid "Built Year"
+msgstr "Bouwjaar"
+
+msgid "Max Resolution"
+msgstr "Maximale resolutie"
+
+msgid "Min Resolution"
+msgstr "Min. resolutie"
+
+msgid "Serial"
+msgstr "Serienummer"
+
+msgid "Mapped"
+msgstr "Toegewezen"
+
+msgid "Display"
+msgstr "Weergave"
+
+msgid "With"
+msgstr "Met"
+
+msgid "Compositor"
+msgstr "Compositor"
+
+msgid "Driver Loaded"
+msgstr "Stuurprogramma geladen"
+
 msgid "Display Server"
 msgstr "Weergaveserver"
+
+msgid "Version"
+msgstr "Versie"
+
+msgid "Compatibility"
+msgstr "Compatibiliteit"
+
+msgid "GLX Version"
+msgstr "GLX-versie"
+
+msgid "Direct Render"
+msgstr "Directe rendering"
+
+msgid "Renderer"
+msgstr "Renderer"
 
 msgid "OpenGL"
 msgstr "OpenGL"
@@ -100,6 +248,9 @@ msgstr "Vulkan"
 msgid "EGL"
 msgstr "EGL"
 
+msgid "N/A"
+msgstr "N/B"
+
 msgid "Memory Usage"
 msgstr "Geheugengebruik"
 
@@ -108,6 +259,27 @@ msgstr "Totaal:"
 
 msgid "General Information"
 msgstr "Algemene informatie"
+
+msgid "Capacity"
+msgstr "Capaciteit"
+
+msgid "Modules"
+msgstr "Modules"
+
+msgid "Max Module Size"
+msgstr "Maximale modulegrootte"
+
+msgid "Slots"
+msgstr "Slots"
+
+msgid "Slot"
+msgstr "Slot"
+
+msgid "Volts"
+msgstr "Volt"
+
+msgid "Manufacturer"
+msgstr "Fabrikant"
 
 msgid "Memory Modules"
 msgstr "Geheugenmodules"
@@ -121,14 +293,83 @@ msgstr "Totale opslagruimte:"
 msgid "Storage Devices"
 msgstr "Opslagapparaten"
 
+msgid "Unknown Drive"
+msgstr "Onbekende schijf"
+
+msgid "Lanes"
+msgstr "Lanes"
+
+msgid "Temp"
+msgstr "Temp"
+
+msgid "Firmware"
+msgstr "Firmware"
+
 msgid "Disk Partitions"
 msgstr "Schijfpartities"
 
 msgid "Mounted on:"
 msgstr "Aangekoppeld op:"
 
+msgid "Hostname"
+msgstr "Hostnaam"
+
+msgid "Desktop"
+msgstr "Bureaublad"
+
+msgid "Window Manager"
+msgstr "Vensterbeheerder"
+
+msgid "Shell"
+msgstr "Shell"
+
+msgid "Terminal"
+msgstr "Terminal"
+
+msgid "Init System"
+msgstr "Init-systeem"
+
+msgid "Session Type"
+msgstr "Sessietype"
+
+msgid "Display Manager"
+msgstr "Weergavebeheerder"
+
+msgid "Uptime"
+msgstr "Uptime"
+
+msgid "Processes"
+msgstr "Processen"
+
+msgid "Packages"
+msgstr "Pakketten"
+
+msgid "Locale"
+msgstr "Locale"
+
+msgid "Motherboard"
+msgstr "Moederbord"
+
+msgid "Firmware Vendor"
+msgstr "Firmwareleverancier"
+
+msgid "Firmware Version"
+msgstr "Firmwareversie"
+
+msgid "Date"
+msgstr "Datum"
+
+msgid "Board Serial"
+msgstr "Serienummer moederbord"
+
 msgid "No audio devices found"
 msgstr "Geen audioapparaten gevonden"
+
+msgid "Unknown Audio Device"
+msgstr "Onbekend audioapparaat"
+
+msgid "Connection"
+msgstr "Aansluiting"
 
 msgid "No network interfaces found"
 msgstr "Geen netwerkinterfaces gevonden"
@@ -136,11 +377,32 @@ msgstr "Geen netwerkinterfaces gevonden"
 msgid "Virtual Networks"
 msgstr "Virtuele netwerken"
 
+msgid "Interface"
+msgstr "Interface"
+
+msgid "Battery"
+msgstr "Batterij"
+
 msgid "No battery detected (Desktop system)"
 msgstr "Geen batterij gedetecteerd (desktopsysteem)"
 
+msgid "Condition"
+msgstr "Toestand"
+
+msgid "Cycles"
+msgstr "Cycli"
+
+msgid "Voltage"
+msgstr "Spanning"
+
+msgid "Min Voltage"
+msgstr "Min. spanning"
+
 msgid "No Bluetooth devices found"
 msgstr "Geen Bluetooth-apparaten gevonden"
+
+msgid "Unknown Device"
+msgstr "Onbekend apparaat"
 
 msgid "Connected Devices"
 msgstr "Verbonden apparaten"
@@ -154,6 +416,9 @@ msgstr "Geen USB-apparaten gevonden"
 msgid "USB Hubs"
 msgstr "USB-hubs"
 
+msgid "Mode"
+msgstr "Modus"
+
 msgid "No PCI devices found"
 msgstr "Geen PCI-apparaten gevonden"
 
@@ -163,8 +428,23 @@ msgid_plural "System Controllers & Bridges ({count} devices)"
 msgstr[0] "Systeemcontrollers en -bruggen ({count} apparaat)"
 msgstr[1] "Systeemcontrollers en -bruggen ({count} apparaten)"
 
+msgid "Category"
+msgstr "Categorie"
+
+msgid "Class ID"
+msgstr "Klasse-ID"
+
 msgid "No webcams found"
 msgstr "Geen webcams gevonden"
+
+msgid "Format"
+msgstr "Indeling"
+
+msgid "Colorspace"
+msgstr "Kleurruimte"
+
+msgid "Max FPS"
+msgstr "Max FPS"
 
 msgid "No printers configured"
 msgstr "Geen printers geconfigureerd"
@@ -333,9 +613,6 @@ msgstr "Webcams"
 msgid "Camera devices"
 msgstr "Camera-apparaten"
 
-msgid "Motherboard"
-msgstr "Moederbord"
-
 msgid "Motherboard and BIOS information"
 msgstr "Moederbord- en BIOS-informatie"
 
@@ -362,9 +639,6 @@ msgstr "Opslag"
 
 msgid "Storage devices"
 msgstr "Opslagapparaten"
-
-msgid "Battery"
-msgstr "Batterij"
 
 msgid "Battery status"
 msgstr "Batterijstatus"
@@ -437,9 +711,6 @@ msgstr "OK"
 
 msgid "Copy to clipboard"
 msgstr "Kopiëren naar klembord"
-
-msgid "N/A"
-msgstr "N/B"
 
 msgid "Share Report Online"
 msgstr "Rapport online delen"
@@ -671,41 +942,11 @@ msgstr "Vol"
 msgid "Not charging"
 msgstr "Laadt niet op"
 
-msgid "Condition"
-msgstr "Toestand"
-
-msgid "Type"
-msgstr "Type"
-
-msgid "Cycles"
-msgstr "Cycli"
-
-msgid "Voltage"
-msgstr "Spanning"
-
-msgid "Min Voltage"
-msgstr "Min. spanning"
-
-msgid "Serial"
-msgstr "Serienummer"
-
 msgid "No Bluetooth devices detected"
 msgstr "Geen Bluetooth-apparaten gedetecteerd"
 
 msgid "Unknown Bluetooth Device"
 msgstr "Onbekend Bluetooth-apparaat"
-
-msgid "Vendor"
-msgstr "Leverancier"
-
-msgid "Chip ID"
-msgstr "Chip-ID"
-
-msgid "Bus ID"
-msgstr "Bus-ID"
-
-msgid "Driver"
-msgstr "Stuurprogramma"
 
 msgid "info"
 msgstr "info"
@@ -716,15 +957,6 @@ msgstr "Bekijk apparaatinformatie op de Linux Hardware Database"
 msgid "No motherboard information available"
 msgstr "Geen moederbordinformatie beschikbaar"
 
-msgid "Manufacturer"
-msgstr "Fabrikant"
-
-msgid "Firmware"
-msgstr "Firmware"
-
-msgid "Version"
-msgstr "Versie"
-
 msgid "BIOS Vendor"
 msgstr "BIOS-leverancier"
 
@@ -734,9 +966,6 @@ msgstr "BIOS-versie"
 msgid "BIOS Date"
 msgstr "BIOS-datum"
 
-msgid "Board Serial"
-msgstr "Serienummer moederbord"
-
 msgid "UUID"
 msgstr "UUID"
 
@@ -745,12 +974,6 @@ msgstr "Geen PCI-apparaten gedetecteerd"
 
 msgid "Hardware Devices"
 msgstr "Hardware-apparaten"
-
-msgid "Unknown Device"
-msgstr "Onbekend apparaat"
-
-msgid "Category"
-msgstr "Categorie"
 
 msgid "Rev"
 msgstr "Rev"
@@ -789,23 +1012,8 @@ msgstr ""
 msgid "Used"
 msgstr "Gebruikt"
 
-msgid "Size"
-msgstr "Grootte"
-
 msgid "Free"
 msgstr "Vrij"
-
-msgid "Distro"
-msgstr "Distro"
-
-msgid "Video"
-msgstr "Video"
-
-msgid "Install Date"
-msgstr "Installatiedatum"
-
-msgid "Kernel"
-msgstr "Kernel"
 
 msgid "=== Usage Overview ==="
 msgstr "=== Gebruiksoverzicht ==="
@@ -849,45 +1057,6 @@ msgstr "Flatpak-pakketten"
 msgid "Linux"
 msgstr "Linux"
 
-msgid "Hostname"
-msgstr "Hostnaam"
-
-msgid "Desktop"
-msgstr "Bureaublad"
-
-msgid "Shell"
-msgstr "Shell"
-
-msgid "Init System"
-msgstr "Init-systeem"
-
-msgid "Session Type"
-msgstr "Sessietype"
-
-msgid "Uptime"
-msgstr "Uptime"
-
-msgid "Window Manager"
-msgstr "Vensterbeheerder"
-
-msgid "Terminal"
-msgstr "Terminal"
-
-msgid "Display Manager"
-msgstr "Weergavebeheerder"
-
-msgid "Compositor"
-msgstr "Compositor"
-
-msgid "Processes"
-msgstr "Processen"
-
-msgid "Packages"
-msgstr "Pakketten"
-
-msgid "Locale"
-msgstr "Locale"
-
 msgid "Top Processes"
 msgstr "Topprocessen"
 
@@ -900,11 +1069,11 @@ msgstr "Pakketten & softwarebronnen"
 msgid "Active Repositories"
 msgstr "Actieve softwarebronnen"
 
+msgid "Name"
+msgstr "Naam"
+
 msgid "Class"
 msgstr "Klasse"
-
-msgid "Speed"
-msgstr "Snelheid"
 
 msgid "Ports"
 msgstr "Poorten"
@@ -924,9 +1093,6 @@ msgid_plural "{count} ports"
 msgstr[0] "{count} poort"
 msgstr[1] "{count} poorten"
 
-msgid "Mode"
-msgstr "Modus"
-
 #, python-brace-format
 msgid "System USB Controllers ({count} device)"
 msgid_plural "System USB Controllers ({count} devices)"
@@ -943,21 +1109,6 @@ msgstr ""
 "Bekijk apparaatinformatie op de Linux Hardware Database\n"
 "Bekijk de compatibiliteit van stuurprogramma's en tips voor probleemoplossing"
 
-msgid "Resolution"
-msgstr "Resolutie"
-
-msgid "Format"
-msgstr "Indeling"
-
-msgid "Colorspace"
-msgstr "Kleurruimte"
-
-msgid "Max FPS"
-msgstr "Max FPS"
-
-msgid "Driver Version"
-msgstr "Stuurprogrammaversie"
-
 #, python-format
 msgid "Driver: %s"
 msgstr "Stuurprogramma: %s"
@@ -966,15 +1117,8 @@ msgstr "Stuurprogramma: %s"
 msgid "Search Results for \"%s\""
 msgstr "Zoekresultaten voor ‘%s’"
 
-#, python-format
-msgid "%(cores)s cores, %(threads)s threads"
-msgstr "%(cores)s kernen, %(threads)s threads"
-
 msgid "System Memory"
 msgstr "Systeemgeheugen"
-
-msgid "Slot"
-msgstr "Slot"
 
 msgid "Part Number"
 msgstr "Onderdeelnummer"
@@ -1027,17 +1171,11 @@ msgstr[1] "Alle %d regels weergegeven"
 msgid "No audio information available"
 msgstr "Geen audio-informatie beschikbaar"
 
-msgid "Unknown Audio Device"
-msgstr "Onbekend audioapparaat"
-
 msgid "USB"
 msgstr "USB"
 
 msgid "PCIe"
 msgstr "PCIe"
-
-msgid "Class ID"
-msgstr "Klasse-ID"
 
 msgid "Copy device info"
 msgstr "Kopieer apparaatgegevens"
@@ -1050,39 +1188,6 @@ msgstr "Geen CPU-informatie beschikbaar"
 
 msgid "Copy CPU info"
 msgstr "Kopieer CPU-informatie"
-
-msgid "Cores"
-msgstr "Kernen"
-
-msgid "Architecture"
-msgstr "Architectuur"
-
-msgid "Bits"
-msgstr "Bits"
-
-msgid "Generation"
-msgstr "Generatie"
-
-msgid "Process"
-msgstr "Proces"
-
-msgid "Built"
-msgstr "Gebouwd"
-
-msgid "Scaling"
-msgstr "Schaling"
-
-msgid "Family"
-msgstr "Familie"
-
-msgid "Model ID"
-msgstr "Model-ID"
-
-msgid "Stepping"
-msgstr "Stepping"
-
-msgid "Microcode"
-msgstr "Microcode"
 
 msgid "Bogomips"
 msgstr "Bogomips"
@@ -1111,15 +1216,6 @@ msgstr "L3-cache:"
 msgid "No disk information available"
 msgstr "Geen schijfinformatie beschikbaar"
 
-msgid "Unknown Drive"
-msgstr "Onbekende schijf"
-
-msgid "Lanes"
-msgstr "Lanes"
-
-msgid "Temp"
-msgstr "Temp"
-
 msgid "Mounted Partitions"
 msgstr "Aangekoppelde partities"
 
@@ -1132,74 +1228,11 @@ msgstr "Geen GPU-informatie beschikbaar"
 msgid "No GPU devices found"
 msgstr "Geen GPU-apparaten gevonden"
 
-msgid "Unknown GPU"
-msgstr "Onbekende GPU"
-
-msgid "Video Memory"
-msgstr "Videogeheugen"
-
-msgid "Active Ports"
-msgstr "Actieve poorten"
-
-msgid "Empty Ports"
-msgstr "Lege poorten"
-
-msgid "Monitor"
-msgstr "Monitor"
-
-msgid "Model"
-msgstr "Model"
-
-msgid "Refresh Rate"
-msgstr "Verversingssnelheid"
-
-msgid "Diagonal"
-msgstr "Diagonaal"
-
-msgid "Aspect Ratio"
-msgstr "Beeldverhouding"
-
 msgid "DPI"
 msgstr "DPI"
 
-msgid "Gamma"
-msgstr "Gamma"
-
-msgid "Built Year"
-msgstr "Bouwjaar"
-
-msgid "Max Resolution"
-msgstr "Maximale resolutie"
-
-msgid "Min Resolution"
-msgstr "Min. resolutie"
-
-msgid "Mapped"
-msgstr "Toegewezen"
-
-msgid "Display"
-msgstr "Weergave"
-
-msgid "With"
-msgstr "Met"
-
-msgid "Driver Loaded"
-msgstr "Stuurprogramma geladen"
-
 msgid "GPU"
 msgstr "GPU"
-
-msgid "Compatibility"
-msgstr "Compatibiliteit"
-
-msgid "GLX Version"
-msgstr "GLX-versie"
-
-msgid "Direct Render"
-msgstr "Directe rendering"
-
-msgid "Renderer"
-msgstr "Renderer"
 
 msgid "Device Type"
 msgstr "Apparaattype"
@@ -1216,23 +1249,8 @@ msgstr "Geheugeninformatie kopiëren"
 msgid "used"
 msgstr "gebruikt"
 
-msgid "Capacity"
-msgstr "Capaciteit"
-
-msgid "Modules"
-msgstr "Modules"
-
-msgid "Slots"
-msgstr "Slots"
-
-msgid "Max Module Size"
-msgstr "Maximale modulegrootte"
-
 msgid "ECC"
 msgstr "ECC"
-
-msgid "Volts"
-msgstr "Volt"
 
 msgid "Swap / ZRAM"
 msgstr "Swap / ZRAM"
@@ -1284,9 +1302,6 @@ msgstr "Geen netwerkapparaten gevonden"
 
 msgid "Unknown Network Device"
 msgstr "Onbekend netwerkapparaat"
-
-msgid "Interface"
-msgstr "Interface"
 
 msgid "MAC"
 msgstr "MAC"

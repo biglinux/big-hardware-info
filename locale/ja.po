@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-hardware-info\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 19:27-0300\n"
+"POT-Creation-Date: 2026-11-27 19:34-0300\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: ja\n"
@@ -55,8 +55,63 @@ msgstr "空き:"
 msgid "System Info"
 msgstr "システム情報"
 
+msgid "Distro"
+msgstr "ディストリビューション"
+
+msgid "Video"
+msgstr "ビデオ"
+
+msgid "Install Date"
+msgstr "インストール日"
+
+msgid "Kernel"
+msgstr "カーネル"
+
+msgid "Cores"
+msgstr "コア"
+
+#, python-format
+msgid "%(cores)s cores, %(threads)s threads"
+msgstr "%(cores)s コア、%(threads)s スレッド"
+
+msgid "Architecture"
+msgstr "アーキテクチャ"
+
+msgid "Bits"
+msgstr "ビット"
+
+msgid "Speed"
+msgstr "速度"
+
+msgid "Generation"
+msgstr "世代"
+
+msgid "Process"
+msgstr "製造プロセス"
+
+msgid "Built"
+msgstr "製造年"
+
+msgid "Scaling"
+msgstr "スケーリング"
+
 msgid "Cache"
 msgstr "キャッシュ"
+
+msgid "Type"
+msgstr "タイプ"
+
+msgid "Family"
+msgstr "ファミリー"
+
+msgid "Model ID"
+msgstr "モデルID"
+
+msgid "Stepping"
+msgstr "ステッピング"
+
+msgid "Microcode"
+msgstr "マイクロコード"
 
 msgid "Technical Details"
 msgstr "技術的な詳細"
@@ -82,11 +137,104 @@ msgstr "グラフィックデバイスが見つかりませんでした"
 msgid "Shared"
 msgstr "共有"
 
+msgid "Vendor"
+msgstr "ベンダー"
+
+msgid "Driver"
+msgstr "ドライバー"
+
+msgid "Driver Version"
+msgstr "ドライバーバージョン"
+
+msgid "Video Memory"
+msgstr "ビデオメモリ"
+
+msgid "Bus ID"
+msgstr "バスID"
+
+msgid "Chip ID"
+msgstr "チップID"
+
+msgid "Active Ports"
+msgstr "アクティブポート"
+
+msgid "Empty Ports"
+msgstr "未使用ポート"
+
+msgid "Unknown GPU"
+msgstr "不明なGPU"
+
 msgid "Monitors"
 msgstr "モニター"
 
+msgid "Monitor"
+msgstr "モニター"
+
+msgid "Model"
+msgstr "モデル"
+
+msgid "Resolution"
+msgstr "解像度"
+
+msgid "Refresh Rate"
+msgstr "リフレッシュレート"
+
+msgid "Size"
+msgstr "サイズ"
+
+msgid "Diagonal"
+msgstr "対角サイズ"
+
+msgid "Aspect Ratio"
+msgstr "アスペクト比"
+
+msgid "Gamma"
+msgstr "ガンマ"
+
+msgid "Built Year"
+msgstr "製造年"
+
+msgid "Max Resolution"
+msgstr "最大解像度"
+
+msgid "Min Resolution"
+msgstr "最小解像度"
+
+msgid "Serial"
+msgstr "シリアル番号"
+
+msgid "Mapped"
+msgstr "割り当て先"
+
+msgid "Display"
+msgstr "ディスプレイ"
+
+msgid "With"
+msgstr "併用"
+
+msgid "Compositor"
+msgstr "コンポジター"
+
+msgid "Driver Loaded"
+msgstr "ドライバーが読み込まれました"
+
 msgid "Display Server"
 msgstr "ディスプレイサーバー"
+
+msgid "Version"
+msgstr "バージョン"
+
+msgid "Compatibility"
+msgstr "互換性"
+
+msgid "GLX Version"
+msgstr "GLX バージョン"
+
+msgid "Direct Render"
+msgstr "直接レンダリング"
+
+msgid "Renderer"
+msgstr "レンダラー"
 
 msgid "OpenGL"
 msgstr "OpenGL"
@@ -100,6 +248,9 @@ msgstr "Vulkan"
 msgid "EGL"
 msgstr "EGL"
 
+msgid "N/A"
+msgstr "N/A"
+
 msgid "Memory Usage"
 msgstr "メモリ使用量"
 
@@ -108,6 +259,27 @@ msgstr "合計:"
 
 msgid "General Information"
 msgstr "一般情報"
+
+msgid "Capacity"
+msgstr "容量"
+
+msgid "Modules"
+msgstr "モジュール"
+
+msgid "Max Module Size"
+msgstr "最大モジュールサイズ"
+
+msgid "Slots"
+msgstr "スロット"
+
+msgid "Slot"
+msgstr "スロット"
+
+msgid "Volts"
+msgstr "ボルト"
+
+msgid "Manufacturer"
+msgstr "製造者"
 
 msgid "Memory Modules"
 msgstr "メモリモジュール"
@@ -121,14 +293,83 @@ msgstr "合計ストレージ:"
 msgid "Storage Devices"
 msgstr "ストレージデバイス"
 
+msgid "Unknown Drive"
+msgstr "不明なドライブ"
+
+msgid "Lanes"
+msgstr "レーン"
+
+msgid "Temp"
+msgstr "温度"
+
+msgid "Firmware"
+msgstr "ファームウェア"
+
 msgid "Disk Partitions"
 msgstr "ディスクパーティション"
 
 msgid "Mounted on:"
 msgstr "マウント先:"
 
+msgid "Hostname"
+msgstr "ホスト名"
+
+msgid "Desktop"
+msgstr "デスクトップ"
+
+msgid "Window Manager"
+msgstr "ウィンドウマネージャー"
+
+msgid "Shell"
+msgstr "シェル"
+
+msgid "Terminal"
+msgstr "ターミナル"
+
+msgid "Init System"
+msgstr "initシステム"
+
+msgid "Session Type"
+msgstr "セッションタイプ"
+
+msgid "Display Manager"
+msgstr "ディスプレイマネージャー"
+
+msgid "Uptime"
+msgstr "稼働時間"
+
+msgid "Processes"
+msgstr "プロセス"
+
+msgid "Packages"
+msgstr "パッケージ"
+
+msgid "Locale"
+msgstr "ロケール"
+
+msgid "Motherboard"
+msgstr "マザーボード"
+
+msgid "Firmware Vendor"
+msgstr "ファームウェアベンダー"
+
+msgid "Firmware Version"
+msgstr "ファームウェアバージョン"
+
+msgid "Date"
+msgstr "日付"
+
+msgid "Board Serial"
+msgstr "ボードのシリアル番号"
+
 msgid "No audio devices found"
 msgstr "オーディオデバイスが見つかりませんでした"
+
+msgid "Unknown Audio Device"
+msgstr "不明なオーディオデバイス"
+
+msgid "Connection"
+msgstr "接続"
 
 msgid "No network interfaces found"
 msgstr "ネットワークインターフェースが見つかりませんでした"
@@ -136,11 +377,32 @@ msgstr "ネットワークインターフェースが見つかりませんでし
 msgid "Virtual Networks"
 msgstr "仮想ネットワーク"
 
+msgid "Interface"
+msgstr "インターフェース"
+
+msgid "Battery"
+msgstr "バッテリー"
+
 msgid "No battery detected (Desktop system)"
 msgstr "バッテリーが検出されません（デスクトップシステム）"
 
+msgid "Condition"
+msgstr "コンディション"
+
+msgid "Cycles"
+msgstr "サイクル"
+
+msgid "Voltage"
+msgstr "電圧"
+
+msgid "Min Voltage"
+msgstr "最小電圧"
+
 msgid "No Bluetooth devices found"
 msgstr "Bluetoothデバイスが見つかりませんでした"
+
+msgid "Unknown Device"
+msgstr "不明なデバイス"
 
 msgid "Connected Devices"
 msgstr "接続されたデバイス"
@@ -154,6 +416,9 @@ msgstr "USBデバイスが見つかりませんでした"
 msgid "USB Hubs"
 msgstr "USBハブ"
 
+msgid "Mode"
+msgstr "モード"
+
 msgid "No PCI devices found"
 msgstr "PCIデバイスが見つかりませんでした"
 
@@ -162,8 +427,23 @@ msgid "System Controllers & Bridges ({count} device)"
 msgid_plural "System Controllers & Bridges ({count} devices)"
 msgstr[0] "システムコントローラーとブリッジ ({count} 個のデバイス)"
 
+msgid "Category"
+msgstr "カテゴリ"
+
+msgid "Class ID"
+msgstr "クラスID"
+
 msgid "No webcams found"
 msgstr "ウェブカメラが見つかりませんでした"
+
+msgid "Format"
+msgstr "フォーマット"
+
+msgid "Colorspace"
+msgstr "カラースペース"
+
+msgid "Max FPS"
+msgstr "最大FPS"
 
 msgid "No printers configured"
 msgstr "プリンターが設定されていません"
@@ -331,9 +611,6 @@ msgstr "ウェブカメラ"
 msgid "Camera devices"
 msgstr "カメラデバイス"
 
-msgid "Motherboard"
-msgstr "マザーボード"
-
 msgid "Motherboard and BIOS information"
 msgstr "マザーボードとBIOSの情報"
 
@@ -360,9 +637,6 @@ msgstr "ストレージ"
 
 msgid "Storage devices"
 msgstr "ストレージデバイス"
-
-msgid "Battery"
-msgstr "バッテリー"
 
 msgid "Battery status"
 msgstr "バッテリーの状態"
@@ -435,9 +709,6 @@ msgstr "OK"
 
 msgid "Copy to clipboard"
 msgstr "クリップボードにコピー"
-
-msgid "N/A"
-msgstr "N/A"
 
 msgid "Share Report Online"
 msgstr "オンラインでレポートを共有"
@@ -671,41 +942,11 @@ msgstr "満充電"
 msgid "Not charging"
 msgstr "充電していません"
 
-msgid "Condition"
-msgstr "コンディション"
-
-msgid "Type"
-msgstr "タイプ"
-
-msgid "Cycles"
-msgstr "サイクル"
-
-msgid "Voltage"
-msgstr "電圧"
-
-msgid "Min Voltage"
-msgstr "最小電圧"
-
-msgid "Serial"
-msgstr "シリアル番号"
-
 msgid "No Bluetooth devices detected"
 msgstr "Bluetoothデバイスが検出されませんでした"
 
 msgid "Unknown Bluetooth Device"
 msgstr "不明なBluetoothデバイス"
-
-msgid "Vendor"
-msgstr "ベンダー"
-
-msgid "Chip ID"
-msgstr "チップID"
-
-msgid "Bus ID"
-msgstr "バスID"
-
-msgid "Driver"
-msgstr "ドライバー"
 
 msgid "info"
 msgstr "情報"
@@ -716,15 +957,6 @@ msgstr "Linuxハードウェアデータベースでデバイス情報を表示"
 msgid "No motherboard information available"
 msgstr "マザーボード情報はありません"
 
-msgid "Manufacturer"
-msgstr "製造者"
-
-msgid "Firmware"
-msgstr "ファームウェア"
-
-msgid "Version"
-msgstr "バージョン"
-
 msgid "BIOS Vendor"
 msgstr "BIOSベンダー"
 
@@ -734,9 +966,6 @@ msgstr "BIOSバージョン"
 msgid "BIOS Date"
 msgstr "BIOS日付"
 
-msgid "Board Serial"
-msgstr "ボードのシリアル番号"
-
 msgid "UUID"
 msgstr "UUID"
 
@@ -745,12 +974,6 @@ msgstr "PCIデバイスが検出されませんでした"
 
 msgid "Hardware Devices"
 msgstr "ハードウェアデバイス"
-
-msgid "Unknown Device"
-msgstr "不明なデバイス"
-
-msgid "Category"
-msgstr "カテゴリ"
 
 msgid "Rev"
 msgstr "リビジョン"
@@ -789,23 +1012,8 @@ msgstr ""
 msgid "Used"
 msgstr "使用済み"
 
-msgid "Size"
-msgstr "サイズ"
-
 msgid "Free"
 msgstr "空き"
-
-msgid "Distro"
-msgstr "ディストリビューション"
-
-msgid "Video"
-msgstr "ビデオ"
-
-msgid "Install Date"
-msgstr "インストール日"
-
-msgid "Kernel"
-msgstr "カーネル"
 
 msgid "=== Usage Overview ==="
 msgstr "=== 使用概要 ==="
@@ -849,45 +1057,6 @@ msgstr "Flatpakパッケージ"
 msgid "Linux"
 msgstr "Linux"
 
-msgid "Hostname"
-msgstr "ホスト名"
-
-msgid "Desktop"
-msgstr "デスクトップ"
-
-msgid "Shell"
-msgstr "シェル"
-
-msgid "Init System"
-msgstr "initシステム"
-
-msgid "Session Type"
-msgstr "セッションタイプ"
-
-msgid "Uptime"
-msgstr "稼働時間"
-
-msgid "Window Manager"
-msgstr "ウィンドウマネージャー"
-
-msgid "Terminal"
-msgstr "ターミナル"
-
-msgid "Display Manager"
-msgstr "ディスプレイマネージャー"
-
-msgid "Compositor"
-msgstr "コンポジター"
-
-msgid "Processes"
-msgstr "プロセス"
-
-msgid "Packages"
-msgstr "パッケージ"
-
-msgid "Locale"
-msgstr "ロケール"
-
 msgid "Top Processes"
 msgstr "上位のプロセス"
 
@@ -900,11 +1069,11 @@ msgstr "パッケージとリポジトリ"
 msgid "Active Repositories"
 msgstr "アクティブリポジトリ"
 
+msgid "Name"
+msgstr "名前"
+
 msgid "Class"
 msgstr "クラス"
-
-msgid "Speed"
-msgstr "速度"
 
 msgid "Ports"
 msgstr "ポート"
@@ -923,9 +1092,6 @@ msgid "{count} port"
 msgid_plural "{count} ports"
 msgstr[0] "{count} ポート"
 
-msgid "Mode"
-msgstr "モード"
-
 #, python-brace-format
 msgid "System USB Controllers ({count} device)"
 msgid_plural "System USB Controllers ({count} devices)"
@@ -941,21 +1107,6 @@ msgstr ""
 "Linuxハードウェアデータベースでデバイス情報を表示\n"
 "ドライバーの互換性とトラブルシューティングのヒントを参照してください"
 
-msgid "Resolution"
-msgstr "解像度"
-
-msgid "Format"
-msgstr "フォーマット"
-
-msgid "Colorspace"
-msgstr "カラースペース"
-
-msgid "Max FPS"
-msgstr "最大FPS"
-
-msgid "Driver Version"
-msgstr "ドライバーバージョン"
-
 #, python-format
 msgid "Driver: %s"
 msgstr "ドライバー: %s"
@@ -964,15 +1115,8 @@ msgstr "ドライバー: %s"
 msgid "Search Results for \"%s\""
 msgstr "「%s」の検索結果"
 
-#, python-format
-msgid "%(cores)s cores, %(threads)s threads"
-msgstr "%(cores)s コア、%(threads)s スレッド"
-
 msgid "System Memory"
 msgstr "システムメモリ"
-
-msgid "Slot"
-msgstr "スロット"
 
 msgid "Part Number"
 msgstr "部品番号"
@@ -1023,17 +1167,11 @@ msgstr[0] "全 %d 行を表示中"
 msgid "No audio information available"
 msgstr "オーディオ情報はありません"
 
-msgid "Unknown Audio Device"
-msgstr "不明なオーディオデバイス"
-
 msgid "USB"
 msgstr "USB"
 
 msgid "PCIe"
 msgstr "PCIe"
-
-msgid "Class ID"
-msgstr "クラスID"
 
 msgid "Copy device info"
 msgstr "デバイス情報をコピー"
@@ -1046,39 +1184,6 @@ msgstr "CPU情報はありません"
 
 msgid "Copy CPU info"
 msgstr "CPU情報をコピー"
-
-msgid "Cores"
-msgstr "コア"
-
-msgid "Architecture"
-msgstr "アーキテクチャ"
-
-msgid "Bits"
-msgstr "ビット"
-
-msgid "Generation"
-msgstr "世代"
-
-msgid "Process"
-msgstr "製造プロセス"
-
-msgid "Built"
-msgstr "製造年"
-
-msgid "Scaling"
-msgstr "スケーリング"
-
-msgid "Family"
-msgstr "ファミリー"
-
-msgid "Model ID"
-msgstr "モデルID"
-
-msgid "Stepping"
-msgstr "ステッピング"
-
-msgid "Microcode"
-msgstr "マイクロコード"
 
 msgid "Bogomips"
 msgstr "BogoMIPS"
@@ -1107,15 +1212,6 @@ msgstr "L3キャッシュ:"
 msgid "No disk information available"
 msgstr "ディスク情報はありません"
 
-msgid "Unknown Drive"
-msgstr "不明なドライブ"
-
-msgid "Lanes"
-msgstr "レーン"
-
-msgid "Temp"
-msgstr "温度"
-
 msgid "Mounted Partitions"
 msgstr "マウントされたパーティション"
 
@@ -1128,74 +1224,11 @@ msgstr "GPU情報はありません"
 msgid "No GPU devices found"
 msgstr "GPUデバイスが見つかりませんでした"
 
-msgid "Unknown GPU"
-msgstr "不明なGPU"
-
-msgid "Video Memory"
-msgstr "ビデオメモリ"
-
-msgid "Active Ports"
-msgstr "アクティブポート"
-
-msgid "Empty Ports"
-msgstr "未使用ポート"
-
-msgid "Monitor"
-msgstr "モニター"
-
-msgid "Model"
-msgstr "モデル"
-
-msgid "Refresh Rate"
-msgstr "リフレッシュレート"
-
-msgid "Diagonal"
-msgstr "対角サイズ"
-
-msgid "Aspect Ratio"
-msgstr "アスペクト比"
-
 msgid "DPI"
 msgstr "DPI"
 
-msgid "Gamma"
-msgstr "ガンマ"
-
-msgid "Built Year"
-msgstr "製造年"
-
-msgid "Max Resolution"
-msgstr "最大解像度"
-
-msgid "Min Resolution"
-msgstr "最小解像度"
-
-msgid "Mapped"
-msgstr "割り当て先"
-
-msgid "Display"
-msgstr "ディスプレイ"
-
-msgid "With"
-msgstr "併用"
-
-msgid "Driver Loaded"
-msgstr "ドライバーが読み込まれました"
-
 msgid "GPU"
 msgstr "GPU"
-
-msgid "Compatibility"
-msgstr "互換性"
-
-msgid "GLX Version"
-msgstr "GLX バージョン"
-
-msgid "Direct Render"
-msgstr "直接レンダリング"
-
-msgid "Renderer"
-msgstr "レンダラー"
 
 msgid "Device Type"
 msgstr "デバイスタイプ"
@@ -1212,23 +1245,8 @@ msgstr "メモリ情報をコピー"
 msgid "used"
 msgstr "使用済み"
 
-msgid "Capacity"
-msgstr "容量"
-
-msgid "Modules"
-msgstr "モジュール"
-
-msgid "Slots"
-msgstr "スロット"
-
-msgid "Max Module Size"
-msgstr "最大モジュールサイズ"
-
 msgid "ECC"
 msgstr "ECC"
-
-msgid "Volts"
-msgstr "ボルト"
 
 msgid "Swap / ZRAM"
 msgstr "スワップ / ZRAM"
@@ -1280,9 +1298,6 @@ msgstr "ネットワークデバイスが見つかりませんでした"
 
 msgid "Unknown Network Device"
 msgstr "不明なネットワークデバイス"
-
-msgid "Interface"
-msgstr "インターフェース"
 
 msgid "MAC"
 msgstr "MAC"

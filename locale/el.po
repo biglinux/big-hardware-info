@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-hardware-info\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 19:27-0300\n"
+"POT-Creation-Date: 2026-11-27 19:34-0300\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: el\n"
@@ -55,8 +55,63 @@ msgstr "Ελεύθερο:"
 msgid "System Info"
 msgstr "Πληροφορίες συστήματος"
 
+msgid "Distro"
+msgstr "Διανομή"
+
+msgid "Video"
+msgstr "Βίντεο"
+
+msgid "Install Date"
+msgstr "Ημερομηνία εγκατάστασης"
+
+msgid "Kernel"
+msgstr "Πυρήνας"
+
+msgid "Cores"
+msgstr "Πυρήνες"
+
+#, python-format
+msgid "%(cores)s cores, %(threads)s threads"
+msgstr "%(cores)s πυρήνες, %(threads)s νήματα"
+
+msgid "Architecture"
+msgstr "Αρχιτεκτονική"
+
+msgid "Bits"
+msgstr "Bit"
+
+msgid "Speed"
+msgstr "Ταχύτητα"
+
+msgid "Generation"
+msgstr "Γενιά"
+
+msgid "Process"
+msgstr "Τεχνολογία κατασκευής"
+
+msgid "Built"
+msgstr "Κατασκευή"
+
+msgid "Scaling"
+msgstr "Κλιμάκωση"
+
 msgid "Cache"
 msgstr "Κρυφή μνήμη"
+
+msgid "Type"
+msgstr "Τύπος"
+
+msgid "Family"
+msgstr "Οικογένεια"
+
+msgid "Model ID"
+msgstr "Αναγνωριστικό μοντέλου"
+
+msgid "Stepping"
+msgstr "Stepping"
+
+msgid "Microcode"
+msgstr "Μικροκώδικας"
 
 msgid "Technical Details"
 msgstr "Τεχνικές λεπτομέρειες"
@@ -82,11 +137,104 @@ msgstr "Δεν βρέθηκαν συσκευές γραφικών"
 msgid "Shared"
 msgstr "Κοινόχρηστη"
 
+msgid "Vendor"
+msgstr "Προμηθευτής"
+
+msgid "Driver"
+msgstr "Πρόγραμμα οδήγησης"
+
+msgid "Driver Version"
+msgstr "Έκδοση προγράμματος οδήγησης"
+
+msgid "Video Memory"
+msgstr "Μνήμη βίντεο"
+
+msgid "Bus ID"
+msgstr "Αναγνωριστικό διαύλου"
+
+msgid "Chip ID"
+msgstr "Αναγνωριστικό chip"
+
+msgid "Active Ports"
+msgstr "Ενεργές θύρες"
+
+msgid "Empty Ports"
+msgstr "Κενές θύρες"
+
+msgid "Unknown GPU"
+msgstr "Άγνωστη GPU"
+
 msgid "Monitors"
 msgstr "Οθόνες"
 
+msgid "Monitor"
+msgstr "Οθόνη"
+
+msgid "Model"
+msgstr "Μοντέλο"
+
+msgid "Resolution"
+msgstr "Ανάλυση"
+
+msgid "Refresh Rate"
+msgstr "Ρυθμός ανανέωσης"
+
+msgid "Size"
+msgstr "Μέγεθος"
+
+msgid "Diagonal"
+msgstr "Διαγώνιος"
+
+msgid "Aspect Ratio"
+msgstr "Αναλογία διαστάσεων"
+
+msgid "Gamma"
+msgstr "Γάμμα"
+
+msgid "Built Year"
+msgstr "Έτος κατασκευής"
+
+msgid "Max Resolution"
+msgstr "Μέγιστη ανάλυση"
+
+msgid "Min Resolution"
+msgstr "Ελάχιστη ανάλυση"
+
+msgid "Serial"
+msgstr "Σειριακός αριθμός"
+
+msgid "Mapped"
+msgstr "Αντιστοιχισμένο"
+
+msgid "Display"
+msgstr "Απεικόνιση"
+
+msgid "With"
+msgstr "Με"
+
+msgid "Compositor"
+msgstr "Συνθέτης"
+
+msgid "Driver Loaded"
+msgstr "Φορτωμένο πρόγραμμα οδήγησης"
+
 msgid "Display Server"
 msgstr "Διακομιστής απεικόνισης"
+
+msgid "Version"
+msgstr "Έκδοση"
+
+msgid "Compatibility"
+msgstr "Συμβατότητα"
+
+msgid "GLX Version"
+msgstr "Έκδοση GLX"
+
+msgid "Direct Render"
+msgstr "Άμεση απόδοση"
+
+msgid "Renderer"
+msgstr "Μηχανή απόδοσης"
 
 msgid "OpenGL"
 msgstr "OpenGL"
@@ -100,6 +248,9 @@ msgstr "Vulkan"
 msgid "EGL"
 msgstr "EGL"
 
+msgid "N/A"
+msgstr "N/A"
+
 msgid "Memory Usage"
 msgstr "Χρήση μνήμης"
 
@@ -108,6 +259,27 @@ msgstr "Σύνολο:"
 
 msgid "General Information"
 msgstr "Γενικές πληροφορίες"
+
+msgid "Capacity"
+msgstr "Χωρητικότητα"
+
+msgid "Modules"
+msgstr "Μονάδες"
+
+msgid "Max Module Size"
+msgstr "Μέγιστο μέγεθος μονάδας"
+
+msgid "Slots"
+msgstr "Θέσεις"
+
+msgid "Slot"
+msgstr "Θέση"
+
+msgid "Volts"
+msgstr "Βολτ"
+
+msgid "Manufacturer"
+msgstr "Κατασκευαστής"
 
 msgid "Memory Modules"
 msgstr "Μονάδες μνήμης"
@@ -121,14 +293,83 @@ msgstr "Συνολικός αποθηκευτικός χώρος:"
 msgid "Storage Devices"
 msgstr "Συσκευές αποθήκευσης"
 
+msgid "Unknown Drive"
+msgstr "Άγνωστος δίσκος"
+
+msgid "Lanes"
+msgstr "Λωρίδες"
+
+msgid "Temp"
+msgstr "Θερμοκρασία"
+
+msgid "Firmware"
+msgstr "Υλικολογισμικό"
+
 msgid "Disk Partitions"
 msgstr "Διαμερίσματα δίσκου"
 
 msgid "Mounted on:"
 msgstr "Προσαρτημένο σε:"
 
+msgid "Hostname"
+msgstr "Όνομα υπολογιστή"
+
+msgid "Desktop"
+msgstr "Περιβάλλον εργασίας"
+
+msgid "Window Manager"
+msgstr "Διαχειριστής παραθύρων"
+
+msgid "Shell"
+msgstr "Κέλυφος"
+
+msgid "Terminal"
+msgstr "Τερματικό"
+
+msgid "Init System"
+msgstr "Σύστημα αρχικοποίησης"
+
+msgid "Session Type"
+msgstr "Τύπος συνεδρίας"
+
+msgid "Display Manager"
+msgstr "Διαχειριστής οθόνης"
+
+msgid "Uptime"
+msgstr "Χρόνος λειτουργίας"
+
+msgid "Processes"
+msgstr "Διεργασίες"
+
+msgid "Packages"
+msgstr "Πακέτα"
+
+msgid "Locale"
+msgstr "Τοπικές ρυθμίσεις"
+
+msgid "Motherboard"
+msgstr "Μητρική πλακέτα"
+
+msgid "Firmware Vendor"
+msgstr "Προμηθευτής υλικολογισμικού"
+
+msgid "Firmware Version"
+msgstr "Έκδοση υλικολογισμικού"
+
+msgid "Date"
+msgstr "Ημερομηνία"
+
+msgid "Board Serial"
+msgstr "Σειριακός αριθμός μητρικής"
+
 msgid "No audio devices found"
 msgstr "Δεν βρέθηκαν ηχητικές συσκευές"
+
+msgid "Unknown Audio Device"
+msgstr "Άγνωστη συσκευή ήχου"
+
+msgid "Connection"
+msgstr "Σύνδεση"
 
 msgid "No network interfaces found"
 msgstr "Δεν βρέθηκαν διεπαφές δικτύου"
@@ -136,11 +377,32 @@ msgstr "Δεν βρέθηκαν διεπαφές δικτύου"
 msgid "Virtual Networks"
 msgstr "Εικονικά δίκτυα"
 
+msgid "Interface"
+msgstr "Διεπαφή"
+
+msgid "Battery"
+msgstr "Μπαταρία"
+
 msgid "No battery detected (Desktop system)"
 msgstr "Δεν ανιχνεύθηκε μπαταρία (επιτραπέζιο σύστημα)"
 
+msgid "Condition"
+msgstr "Κατάσταση"
+
+msgid "Cycles"
+msgstr "Κύκλοι"
+
+msgid "Voltage"
+msgstr "Τάση"
+
+msgid "Min Voltage"
+msgstr "Ελάχιστη τάση"
+
 msgid "No Bluetooth devices found"
 msgstr "Δεν βρέθηκαν συσκευές Bluetooth"
+
+msgid "Unknown Device"
+msgstr "Άγνωστη συσκευή"
 
 msgid "Connected Devices"
 msgstr "Συνδεδεμένες συσκευές"
@@ -154,6 +416,9 @@ msgstr "Δεν βρέθηκαν συσκευές USB"
 msgid "USB Hubs"
 msgstr "Διανομείς USB"
 
+msgid "Mode"
+msgstr "Λειτουργία"
+
 msgid "No PCI devices found"
 msgstr "Δεν βρέθηκαν συσκευές PCI"
 
@@ -163,8 +428,23 @@ msgid_plural "System Controllers & Bridges ({count} devices)"
 msgstr[0] "Ελεγκτές συστήματος και γέφυρες ({count} συσκευή)"
 msgstr[1] "Ελεγκτές συστήματος και γέφυρες ({count} συσκευές)"
 
+msgid "Category"
+msgstr "Κατηγορία"
+
+msgid "Class ID"
+msgstr "Αναγνωριστικό κλάσης"
+
 msgid "No webcams found"
 msgstr "Δεν βρέθηκαν κάμερες web"
+
+msgid "Format"
+msgstr "Μορφή"
+
+msgid "Colorspace"
+msgstr "Χώρος χρωμάτων"
+
+msgid "Max FPS"
+msgstr "Μέγιστο FPS"
 
 msgid "No printers configured"
 msgstr "Δεν έχουν ρυθμιστεί εκτυπωτές"
@@ -334,9 +614,6 @@ msgstr "Κάμερες web"
 msgid "Camera devices"
 msgstr "Συσκευές κάμερας"
 
-msgid "Motherboard"
-msgstr "Μητρική πλακέτα"
-
 msgid "Motherboard and BIOS information"
 msgstr "Πληροφορίες μητρικής πλακέτας και BIOS"
 
@@ -363,9 +640,6 @@ msgstr "Αποθήκευση"
 
 msgid "Storage devices"
 msgstr "Συσκευές αποθήκευσης"
-
-msgid "Battery"
-msgstr "Μπαταρία"
 
 msgid "Battery status"
 msgstr "Κατάσταση μπαταρίας"
@@ -438,9 +712,6 @@ msgstr "Εντάξει"
 
 msgid "Copy to clipboard"
 msgstr "Αντιγραφή στο πρόχειρο"
-
-msgid "N/A"
-msgstr "N/A"
 
 msgid "Share Report Online"
 msgstr "Κοινοποίηση αναφοράς στο διαδίκτυο"
@@ -678,41 +949,11 @@ msgstr "Πλήρως φορτισμένη"
 msgid "Not charging"
 msgstr "Δεν φορτίζει"
 
-msgid "Condition"
-msgstr "Κατάσταση"
-
-msgid "Type"
-msgstr "Τύπος"
-
-msgid "Cycles"
-msgstr "Κύκλοι"
-
-msgid "Voltage"
-msgstr "Τάση"
-
-msgid "Min Voltage"
-msgstr "Ελάχιστη τάση"
-
-msgid "Serial"
-msgstr "Σειριακός αριθμός"
-
 msgid "No Bluetooth devices detected"
 msgstr "Δεν ανιχνεύθηκαν συσκευές Bluetooth"
 
 msgid "Unknown Bluetooth Device"
 msgstr "Άγνωστη συσκευή Bluetooth"
-
-msgid "Vendor"
-msgstr "Προμηθευτής"
-
-msgid "Chip ID"
-msgstr "Αναγνωριστικό chip"
-
-msgid "Bus ID"
-msgstr "Αναγνωριστικό διαύλου"
-
-msgid "Driver"
-msgstr "Πρόγραμμα οδήγησης"
 
 msgid "info"
 msgstr "πληροφορίες"
@@ -723,15 +964,6 @@ msgstr "Δείτε πληροφορίες συσκευής στη Βάση Δε�
 msgid "No motherboard information available"
 msgstr "Δεν είναι διαθέσιμες πληροφορίες για τη μητρική πλακέτα"
 
-msgid "Manufacturer"
-msgstr "Κατασκευαστής"
-
-msgid "Firmware"
-msgstr "Υλικολογισμικό"
-
-msgid "Version"
-msgstr "Έκδοση"
-
 msgid "BIOS Vendor"
 msgstr "Προμηθευτής BIOS"
 
@@ -741,9 +973,6 @@ msgstr "Έκδοση BIOS"
 msgid "BIOS Date"
 msgstr "Ημερομηνία BIOS"
 
-msgid "Board Serial"
-msgstr "Σειριακός αριθμός μητρικής"
-
 msgid "UUID"
 msgstr "UUID"
 
@@ -752,12 +981,6 @@ msgstr "Δεν ανιχνεύθηκαν συσκευές PCI"
 
 msgid "Hardware Devices"
 msgstr "Συσκευές υλικού"
-
-msgid "Unknown Device"
-msgstr "Άγνωστη συσκευή"
-
-msgid "Category"
-msgstr "Κατηγορία"
 
 msgid "Rev"
 msgstr "Rev"
@@ -796,23 +1019,8 @@ msgstr ""
 msgid "Used"
 msgstr "Σε χρήση"
 
-msgid "Size"
-msgstr "Μέγεθος"
-
 msgid "Free"
 msgstr "Ελεύθερο"
-
-msgid "Distro"
-msgstr "Διανομή"
-
-msgid "Video"
-msgstr "Βίντεο"
-
-msgid "Install Date"
-msgstr "Ημερομηνία εγκατάστασης"
-
-msgid "Kernel"
-msgstr "Πυρήνας"
 
 msgid "=== Usage Overview ==="
 msgstr "=== Επισκόπηση χρήσης ==="
@@ -856,45 +1064,6 @@ msgstr "Πακέτα Flatpak"
 msgid "Linux"
 msgstr "Linux"
 
-msgid "Hostname"
-msgstr "Όνομα υπολογιστή"
-
-msgid "Desktop"
-msgstr "Περιβάλλον εργασίας"
-
-msgid "Shell"
-msgstr "Κέλυφος"
-
-msgid "Init System"
-msgstr "Σύστημα αρχικοποίησης"
-
-msgid "Session Type"
-msgstr "Τύπος συνεδρίας"
-
-msgid "Uptime"
-msgstr "Χρόνος λειτουργίας"
-
-msgid "Window Manager"
-msgstr "Διαχειριστής παραθύρων"
-
-msgid "Terminal"
-msgstr "Τερματικό"
-
-msgid "Display Manager"
-msgstr "Διαχειριστής οθόνης"
-
-msgid "Compositor"
-msgstr "Συνθέτης"
-
-msgid "Processes"
-msgstr "Διεργασίες"
-
-msgid "Packages"
-msgstr "Πακέτα"
-
-msgid "Locale"
-msgstr "Τοπικές ρυθμίσεις"
-
 msgid "Top Processes"
 msgstr "Κορυφαίες διεργασίες"
 
@@ -907,11 +1076,11 @@ msgstr "Πακέτα και αποθετήρια"
 msgid "Active Repositories"
 msgstr "Ενεργά αποθετήρια"
 
+msgid "Name"
+msgstr "Όνομα"
+
 msgid "Class"
 msgstr "Κλάση"
-
-msgid "Speed"
-msgstr "Ταχύτητα"
 
 msgid "Ports"
 msgstr "Θύρες"
@@ -931,9 +1100,6 @@ msgid_plural "{count} ports"
 msgstr[0] "{count} θύρα"
 msgstr[1] "{count} θύρες"
 
-msgid "Mode"
-msgstr "Λειτουργία"
-
 #, python-brace-format
 msgid "System USB Controllers ({count} device)"
 msgid_plural "System USB Controllers ({count} devices)"
@@ -951,21 +1117,6 @@ msgstr ""
 "Δείτε τη συμβατότητα προγραμμάτων οδήγησης και συμβουλές για την επίλυση "
 "προβλημάτων"
 
-msgid "Resolution"
-msgstr "Ανάλυση"
-
-msgid "Format"
-msgstr "Μορφή"
-
-msgid "Colorspace"
-msgstr "Χώρος χρωμάτων"
-
-msgid "Max FPS"
-msgstr "Μέγιστο FPS"
-
-msgid "Driver Version"
-msgstr "Έκδοση προγράμματος οδήγησης"
-
 #, python-format
 msgid "Driver: %s"
 msgstr "Πρόγραμμα οδήγησης: %s"
@@ -974,15 +1125,8 @@ msgstr "Πρόγραμμα οδήγησης: %s"
 msgid "Search Results for \"%s\""
 msgstr "Αποτελέσματα αναζήτησης για «%s»"
 
-#, python-format
-msgid "%(cores)s cores, %(threads)s threads"
-msgstr "%(cores)s πυρήνες, %(threads)s νήματα"
-
 msgid "System Memory"
 msgstr "Μνήμη συστήματος"
-
-msgid "Slot"
-msgstr "Θέση"
 
 msgid "Part Number"
 msgstr "Αριθμός μέρους"
@@ -1035,17 +1179,11 @@ msgstr[1] "Εμφανίζονται και οι %d γραμμές"
 msgid "No audio information available"
 msgstr "Δεν είναι διαθέσιμες πληροφορίες ήχου"
 
-msgid "Unknown Audio Device"
-msgstr "Άγνωστη συσκευή ήχου"
-
 msgid "USB"
 msgstr "USB"
 
 msgid "PCIe"
 msgstr "PCIe"
-
-msgid "Class ID"
-msgstr "Αναγνωριστικό κλάσης"
 
 msgid "Copy device info"
 msgstr "Αντιγραφή πληροφοριών συσκευής"
@@ -1058,39 +1196,6 @@ msgstr "Δεν είναι διαθέσιμες πληροφορίες CPU"
 
 msgid "Copy CPU info"
 msgstr "Αντιγραφή πληροφοριών CPU"
-
-msgid "Cores"
-msgstr "Πυρήνες"
-
-msgid "Architecture"
-msgstr "Αρχιτεκτονική"
-
-msgid "Bits"
-msgstr "Bit"
-
-msgid "Generation"
-msgstr "Γενιά"
-
-msgid "Process"
-msgstr "Τεχνολογία κατασκευής"
-
-msgid "Built"
-msgstr "Κατασκευή"
-
-msgid "Scaling"
-msgstr "Κλιμάκωση"
-
-msgid "Family"
-msgstr "Οικογένεια"
-
-msgid "Model ID"
-msgstr "Αναγνωριστικό μοντέλου"
-
-msgid "Stepping"
-msgstr "Stepping"
-
-msgid "Microcode"
-msgstr "Μικροκώδικας"
 
 msgid "Bogomips"
 msgstr "Bogomips"
@@ -1119,15 +1224,6 @@ msgstr "Κρυφή μνήμη L3:"
 msgid "No disk information available"
 msgstr "Δεν είναι διαθέσιμες πληροφορίες δίσκου"
 
-msgid "Unknown Drive"
-msgstr "Άγνωστος δίσκος"
-
-msgid "Lanes"
-msgstr "Λωρίδες"
-
-msgid "Temp"
-msgstr "Θερμοκρασία"
-
 msgid "Mounted Partitions"
 msgstr "Προσαρτημένα διαμερίσματα"
 
@@ -1140,74 +1236,11 @@ msgstr "Δεν είναι διαθέσιμες πληροφορίες GPU"
 msgid "No GPU devices found"
 msgstr "Δεν βρέθηκαν συσκευές GPU"
 
-msgid "Unknown GPU"
-msgstr "Άγνωστη GPU"
-
-msgid "Video Memory"
-msgstr "Μνήμη βίντεο"
-
-msgid "Active Ports"
-msgstr "Ενεργές θύρες"
-
-msgid "Empty Ports"
-msgstr "Κενές θύρες"
-
-msgid "Monitor"
-msgstr "Οθόνη"
-
-msgid "Model"
-msgstr "Μοντέλο"
-
-msgid "Refresh Rate"
-msgstr "Ρυθμός ανανέωσης"
-
-msgid "Diagonal"
-msgstr "Διαγώνιος"
-
-msgid "Aspect Ratio"
-msgstr "Αναλογία διαστάσεων"
-
 msgid "DPI"
 msgstr "DPI"
 
-msgid "Gamma"
-msgstr "Γάμμα"
-
-msgid "Built Year"
-msgstr "Έτος κατασκευής"
-
-msgid "Max Resolution"
-msgstr "Μέγιστη ανάλυση"
-
-msgid "Min Resolution"
-msgstr "Ελάχιστη ανάλυση"
-
-msgid "Mapped"
-msgstr "Αντιστοιχισμένο"
-
-msgid "Display"
-msgstr "Απεικόνιση"
-
-msgid "With"
-msgstr "Με"
-
-msgid "Driver Loaded"
-msgstr "Φορτωμένο πρόγραμμα οδήγησης"
-
 msgid "GPU"
 msgstr "GPU"
-
-msgid "Compatibility"
-msgstr "Συμβατότητα"
-
-msgid "GLX Version"
-msgstr "Έκδοση GLX"
-
-msgid "Direct Render"
-msgstr "Άμεση απόδοση"
-
-msgid "Renderer"
-msgstr "Μηχανή απόδοσης"
 
 msgid "Device Type"
 msgstr "Τύπος συσκευής"
@@ -1224,23 +1257,8 @@ msgstr "Αντιγραφή πληροφοριών μνήμης"
 msgid "used"
 msgstr "σε χρήση"
 
-msgid "Capacity"
-msgstr "Χωρητικότητα"
-
-msgid "Modules"
-msgstr "Μονάδες"
-
-msgid "Slots"
-msgstr "Θέσεις"
-
-msgid "Max Module Size"
-msgstr "Μέγιστο μέγεθος μονάδας"
-
 msgid "ECC"
 msgstr "ECC"
-
-msgid "Volts"
-msgstr "Βολτ"
 
 msgid "Swap / ZRAM"
 msgstr "Swap / ZRAM"
@@ -1292,9 +1310,6 @@ msgstr "Δεν βρέθηκαν συσκευές δικτύου"
 
 msgid "Unknown Network Device"
 msgstr "Άγνωστη συσκευή δικτύου"
-
-msgid "Interface"
-msgstr "Διεπαφή"
 
 msgid "MAC"
 msgstr "MAC"

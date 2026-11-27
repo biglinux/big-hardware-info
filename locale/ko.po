@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-hardware-info\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 19:27-0300\n"
+"POT-Creation-Date: 2026-11-27 19:34-0300\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: ko\n"
@@ -55,8 +55,63 @@ msgstr "여유:"
 msgid "System Info"
 msgstr "시스템 정보"
 
+msgid "Distro"
+msgstr "배포판"
+
+msgid "Video"
+msgstr "비디오"
+
+msgid "Install Date"
+msgstr "설치 날짜"
+
+msgid "Kernel"
+msgstr "커널"
+
+msgid "Cores"
+msgstr "코어"
+
+#, python-format
+msgid "%(cores)s cores, %(threads)s threads"
+msgstr "코어 %(cores)s개, 스레드 %(threads)s개"
+
+msgid "Architecture"
+msgstr "아키텍처"
+
+msgid "Bits"
+msgstr "비트"
+
+msgid "Speed"
+msgstr "속도"
+
+msgid "Generation"
+msgstr "세대"
+
+msgid "Process"
+msgstr "제조 공정"
+
+msgid "Built"
+msgstr "제조 시기"
+
+msgid "Scaling"
+msgstr "스케일링"
+
 msgid "Cache"
 msgstr "캐시"
+
+msgid "Type"
+msgstr "유형"
+
+msgid "Family"
+msgstr "패밀리"
+
+msgid "Model ID"
+msgstr "모델 ID"
+
+msgid "Stepping"
+msgstr "스테핑"
+
+msgid "Microcode"
+msgstr "마이크로코드"
 
 msgid "Technical Details"
 msgstr "기술 세부정보"
@@ -82,11 +137,104 @@ msgstr "그래픽 장치를 찾을 수 없습니다"
 msgid "Shared"
 msgstr "공유됨"
 
+msgid "Vendor"
+msgstr "공급업체"
+
+msgid "Driver"
+msgstr "드라이버"
+
+msgid "Driver Version"
+msgstr "드라이버 버전"
+
+msgid "Video Memory"
+msgstr "비디오 메모리"
+
+msgid "Bus ID"
+msgstr "버스 ID"
+
+msgid "Chip ID"
+msgstr "칩 ID"
+
+msgid "Active Ports"
+msgstr "활성 포트"
+
+msgid "Empty Ports"
+msgstr "빈 포트"
+
+msgid "Unknown GPU"
+msgstr "알 수 없는 GPU"
+
 msgid "Monitors"
 msgstr "모니터"
 
+msgid "Monitor"
+msgstr "모니터"
+
+msgid "Model"
+msgstr "모델"
+
+msgid "Resolution"
+msgstr "해상도"
+
+msgid "Refresh Rate"
+msgstr "새로 고침 빈도"
+
+msgid "Size"
+msgstr "크기"
+
+msgid "Diagonal"
+msgstr "대각 크기"
+
+msgid "Aspect Ratio"
+msgstr "종횡비"
+
+msgid "Gamma"
+msgstr "감마"
+
+msgid "Built Year"
+msgstr "제작 연도"
+
+msgid "Max Resolution"
+msgstr "최대 해상도"
+
+msgid "Min Resolution"
+msgstr "최소 해상도"
+
+msgid "Serial"
+msgstr "일련번호"
+
+msgid "Mapped"
+msgstr "매핑됨"
+
+msgid "Display"
+msgstr "디스플레이"
+
+msgid "With"
+msgstr "함께 사용"
+
+msgid "Compositor"
+msgstr "컴포지터"
+
+msgid "Driver Loaded"
+msgstr "드라이버 로드됨"
+
 msgid "Display Server"
 msgstr "디스플레이 서버"
+
+msgid "Version"
+msgstr "버전"
+
+msgid "Compatibility"
+msgstr "호환성"
+
+msgid "GLX Version"
+msgstr "GLX 버전"
+
+msgid "Direct Render"
+msgstr "직접 렌더링"
+
+msgid "Renderer"
+msgstr "렌더러"
 
 msgid "OpenGL"
 msgstr "OpenGL"
@@ -100,6 +248,9 @@ msgstr "Vulkan"
 msgid "EGL"
 msgstr "EGL"
 
+msgid "N/A"
+msgstr "N/A"
+
 msgid "Memory Usage"
 msgstr "메모리 사용량"
 
@@ -108,6 +259,27 @@ msgstr "합계:"
 
 msgid "General Information"
 msgstr "일반 정보"
+
+msgid "Capacity"
+msgstr "용량"
+
+msgid "Modules"
+msgstr "모듈"
+
+msgid "Max Module Size"
+msgstr "최대 모듈 크기"
+
+msgid "Slots"
+msgstr "슬롯"
+
+msgid "Slot"
+msgstr "슬롯"
+
+msgid "Volts"
+msgstr "볼트"
+
+msgid "Manufacturer"
+msgstr "제조업체"
 
 msgid "Memory Modules"
 msgstr "메모리 모듈"
@@ -121,14 +293,83 @@ msgstr "총 저장 용량:"
 msgid "Storage Devices"
 msgstr "저장 장치"
 
+msgid "Unknown Drive"
+msgstr "알 수 없는 드라이브"
+
+msgid "Lanes"
+msgstr "레인"
+
+msgid "Temp"
+msgstr "온도"
+
+msgid "Firmware"
+msgstr "펌웨어"
+
 msgid "Disk Partitions"
 msgstr "디스크 파티션"
 
 msgid "Mounted on:"
 msgstr "마운트 위치:"
 
+msgid "Hostname"
+msgstr "호스트 이름"
+
+msgid "Desktop"
+msgstr "데스크톱"
+
+msgid "Window Manager"
+msgstr "창 관리자"
+
+msgid "Shell"
+msgstr "셸"
+
+msgid "Terminal"
+msgstr "터미널"
+
+msgid "Init System"
+msgstr "init 시스템"
+
+msgid "Session Type"
+msgstr "세션 유형"
+
+msgid "Display Manager"
+msgstr "디스플레이 관리자"
+
+msgid "Uptime"
+msgstr "가동 시간"
+
+msgid "Processes"
+msgstr "프로세스"
+
+msgid "Packages"
+msgstr "패키지"
+
+msgid "Locale"
+msgstr "로케일"
+
+msgid "Motherboard"
+msgstr "메인보드"
+
+msgid "Firmware Vendor"
+msgstr "펌웨어 공급업체"
+
+msgid "Firmware Version"
+msgstr "펌웨어 버전"
+
+msgid "Date"
+msgstr "날짜"
+
+msgid "Board Serial"
+msgstr "보드 일련번호"
+
 msgid "No audio devices found"
 msgstr "오디오 장치를 찾을 수 없습니다"
+
+msgid "Unknown Audio Device"
+msgstr "알 수 없는 오디오 장치"
+
+msgid "Connection"
+msgstr "연결"
 
 msgid "No network interfaces found"
 msgstr "네트워크 인터페이스를 찾을 수 없습니다"
@@ -136,11 +377,32 @@ msgstr "네트워크 인터페이스를 찾을 수 없습니다"
 msgid "Virtual Networks"
 msgstr "가상 네트워크"
 
+msgid "Interface"
+msgstr "인터페이스"
+
+msgid "Battery"
+msgstr "배터리"
+
 msgid "No battery detected (Desktop system)"
 msgstr "배터리가 감지되지 않음 (데스크톱 시스템)"
 
+msgid "Condition"
+msgstr "성능 상태"
+
+msgid "Cycles"
+msgstr "충전 횟수"
+
+msgid "Voltage"
+msgstr "전압"
+
+msgid "Min Voltage"
+msgstr "최소 전압"
+
 msgid "No Bluetooth devices found"
 msgstr "블루투스 장치를 찾을 수 없습니다"
+
+msgid "Unknown Device"
+msgstr "알 수 없는 장치"
 
 msgid "Connected Devices"
 msgstr "연결된 장치"
@@ -154,6 +416,9 @@ msgstr "USB 장치를 찾을 수 없습니다"
 msgid "USB Hubs"
 msgstr "USB 허브"
 
+msgid "Mode"
+msgstr "모드"
+
 msgid "No PCI devices found"
 msgstr "PCI 장치를 찾을 수 없습니다"
 
@@ -162,8 +427,23 @@ msgid "System Controllers & Bridges ({count} device)"
 msgid_plural "System Controllers & Bridges ({count} devices)"
 msgstr[0] "시스템 컨트롤러 및 브리지 (장치 {count}개)"
 
+msgid "Category"
+msgstr "카테고리"
+
+msgid "Class ID"
+msgstr "클래스 ID"
+
 msgid "No webcams found"
 msgstr "웹캠을 찾을 수 없습니다"
+
+msgid "Format"
+msgstr "형식"
+
+msgid "Colorspace"
+msgstr "색공간"
+
+msgid "Max FPS"
+msgstr "최대 FPS"
 
 msgid "No printers configured"
 msgstr "구성된 프린터가 없습니다"
@@ -327,9 +607,6 @@ msgstr "웹캠"
 msgid "Camera devices"
 msgstr "카메라 장치"
 
-msgid "Motherboard"
-msgstr "메인보드"
-
 msgid "Motherboard and BIOS information"
 msgstr "메인보드 및 BIOS 정보"
 
@@ -356,9 +633,6 @@ msgstr "저장소"
 
 msgid "Storage devices"
 msgstr "저장 장치"
-
-msgid "Battery"
-msgstr "배터리"
 
 msgid "Battery status"
 msgstr "배터리 상태"
@@ -431,9 +705,6 @@ msgstr "확인"
 
 msgid "Copy to clipboard"
 msgstr "클립보드에 복사"
-
-msgid "N/A"
-msgstr "N/A"
 
 msgid "Share Report Online"
 msgstr "보고서 온라인 공유"
@@ -664,41 +935,11 @@ msgstr "완충됨"
 msgid "Not charging"
 msgstr "충전 안 함"
 
-msgid "Condition"
-msgstr "성능 상태"
-
-msgid "Type"
-msgstr "유형"
-
-msgid "Cycles"
-msgstr "충전 횟수"
-
-msgid "Voltage"
-msgstr "전압"
-
-msgid "Min Voltage"
-msgstr "최소 전압"
-
-msgid "Serial"
-msgstr "일련번호"
-
 msgid "No Bluetooth devices detected"
 msgstr "블루투스 장치가 감지되지 않았습니다"
 
 msgid "Unknown Bluetooth Device"
 msgstr "알 수 없는 블루투스 장치"
-
-msgid "Vendor"
-msgstr "공급업체"
-
-msgid "Chip ID"
-msgstr "칩 ID"
-
-msgid "Bus ID"
-msgstr "버스 ID"
-
-msgid "Driver"
-msgstr "드라이버"
 
 msgid "info"
 msgstr "정보"
@@ -709,15 +950,6 @@ msgstr "Linux 하드웨어 데이터베이스에서 장치 정보 보기"
 msgid "No motherboard information available"
 msgstr "메인보드 정보가 없습니다"
 
-msgid "Manufacturer"
-msgstr "제조업체"
-
-msgid "Firmware"
-msgstr "펌웨어"
-
-msgid "Version"
-msgstr "버전"
-
 msgid "BIOS Vendor"
 msgstr "BIOS 공급업체"
 
@@ -727,9 +959,6 @@ msgstr "BIOS 버전"
 msgid "BIOS Date"
 msgstr "BIOS 날짜"
 
-msgid "Board Serial"
-msgstr "보드 일련번호"
-
 msgid "UUID"
 msgstr "UUID"
 
@@ -738,12 +967,6 @@ msgstr "PCI 장치가 감지되지 않았습니다"
 
 msgid "Hardware Devices"
 msgstr "하드웨어 장치"
-
-msgid "Unknown Device"
-msgstr "알 수 없는 장치"
-
-msgid "Category"
-msgstr "카테고리"
 
 msgid "Rev"
 msgstr "리비전"
@@ -782,23 +1005,8 @@ msgstr ""
 msgid "Used"
 msgstr "사용됨"
 
-msgid "Size"
-msgstr "크기"
-
 msgid "Free"
 msgstr "여유 공간"
-
-msgid "Distro"
-msgstr "배포판"
-
-msgid "Video"
-msgstr "비디오"
-
-msgid "Install Date"
-msgstr "설치 날짜"
-
-msgid "Kernel"
-msgstr "커널"
 
 msgid "=== Usage Overview ==="
 msgstr "=== 사용량 개요 ==="
@@ -842,45 +1050,6 @@ msgstr "Flatpak 패키지"
 msgid "Linux"
 msgstr "Linux"
 
-msgid "Hostname"
-msgstr "호스트 이름"
-
-msgid "Desktop"
-msgstr "데스크톱"
-
-msgid "Shell"
-msgstr "셸"
-
-msgid "Init System"
-msgstr "init 시스템"
-
-msgid "Session Type"
-msgstr "세션 유형"
-
-msgid "Uptime"
-msgstr "가동 시간"
-
-msgid "Window Manager"
-msgstr "창 관리자"
-
-msgid "Terminal"
-msgstr "터미널"
-
-msgid "Display Manager"
-msgstr "디스플레이 관리자"
-
-msgid "Compositor"
-msgstr "컴포지터"
-
-msgid "Processes"
-msgstr "프로세스"
-
-msgid "Packages"
-msgstr "패키지"
-
-msgid "Locale"
-msgstr "로케일"
-
 msgid "Top Processes"
 msgstr "상위 프로세스"
 
@@ -893,11 +1062,11 @@ msgstr "패키지 및 리포지토리"
 msgid "Active Repositories"
 msgstr "활성 리포지토리"
 
+msgid "Name"
+msgstr "이름"
+
 msgid "Class"
 msgstr "클래스"
-
-msgid "Speed"
-msgstr "속도"
 
 msgid "Ports"
 msgstr "포트"
@@ -916,9 +1085,6 @@ msgid "{count} port"
 msgid_plural "{count} ports"
 msgstr[0] "포트 {count}개"
 
-msgid "Mode"
-msgstr "모드"
-
 #, python-brace-format
 msgid "System USB Controllers ({count} device)"
 msgid_plural "System USB Controllers ({count} devices)"
@@ -934,21 +1100,6 @@ msgstr ""
 "Linux 하드웨어 데이터베이스에서 장치 정보 보기\n"
 "드라이버 호환성 및 문제 해결 팁 보기"
 
-msgid "Resolution"
-msgstr "해상도"
-
-msgid "Format"
-msgstr "형식"
-
-msgid "Colorspace"
-msgstr "색공간"
-
-msgid "Max FPS"
-msgstr "최대 FPS"
-
-msgid "Driver Version"
-msgstr "드라이버 버전"
-
 #, python-format
 msgid "Driver: %s"
 msgstr "드라이버: %s"
@@ -957,15 +1108,8 @@ msgstr "드라이버: %s"
 msgid "Search Results for \"%s\""
 msgstr "\"%s\" 검색 결과"
 
-#, python-format
-msgid "%(cores)s cores, %(threads)s threads"
-msgstr "코어 %(cores)s개, 스레드 %(threads)s개"
-
 msgid "System Memory"
 msgstr "시스템 메모리"
-
-msgid "Slot"
-msgstr "슬롯"
 
 msgid "Part Number"
 msgstr "부품 번호"
@@ -1016,17 +1160,11 @@ msgstr[0] "전체 %d줄 표시 중"
 msgid "No audio information available"
 msgstr "오디오 정보가 없습니다"
 
-msgid "Unknown Audio Device"
-msgstr "알 수 없는 오디오 장치"
-
 msgid "USB"
 msgstr "USB"
 
 msgid "PCIe"
 msgstr "PCIe"
-
-msgid "Class ID"
-msgstr "클래스 ID"
 
 msgid "Copy device info"
 msgstr "장치 정보 복사"
@@ -1039,39 +1177,6 @@ msgstr "CPU 정보가 없습니다"
 
 msgid "Copy CPU info"
 msgstr "CPU 정보 복사"
-
-msgid "Cores"
-msgstr "코어"
-
-msgid "Architecture"
-msgstr "아키텍처"
-
-msgid "Bits"
-msgstr "비트"
-
-msgid "Generation"
-msgstr "세대"
-
-msgid "Process"
-msgstr "제조 공정"
-
-msgid "Built"
-msgstr "제조 시기"
-
-msgid "Scaling"
-msgstr "스케일링"
-
-msgid "Family"
-msgstr "패밀리"
-
-msgid "Model ID"
-msgstr "모델 ID"
-
-msgid "Stepping"
-msgstr "스테핑"
-
-msgid "Microcode"
-msgstr "마이크로코드"
 
 msgid "Bogomips"
 msgstr "BogoMIPS"
@@ -1100,15 +1205,6 @@ msgstr "L3 캐시:"
 msgid "No disk information available"
 msgstr "디스크 정보가 없습니다"
 
-msgid "Unknown Drive"
-msgstr "알 수 없는 드라이브"
-
-msgid "Lanes"
-msgstr "레인"
-
-msgid "Temp"
-msgstr "온도"
-
 msgid "Mounted Partitions"
 msgstr "마운트된 파티션"
 
@@ -1121,74 +1217,11 @@ msgstr "GPU 정보가 없습니다"
 msgid "No GPU devices found"
 msgstr "GPU 장치를 찾을 수 없습니다"
 
-msgid "Unknown GPU"
-msgstr "알 수 없는 GPU"
-
-msgid "Video Memory"
-msgstr "비디오 메모리"
-
-msgid "Active Ports"
-msgstr "활성 포트"
-
-msgid "Empty Ports"
-msgstr "빈 포트"
-
-msgid "Monitor"
-msgstr "모니터"
-
-msgid "Model"
-msgstr "모델"
-
-msgid "Refresh Rate"
-msgstr "새로 고침 빈도"
-
-msgid "Diagonal"
-msgstr "대각 크기"
-
-msgid "Aspect Ratio"
-msgstr "종횡비"
-
 msgid "DPI"
 msgstr "DPI"
 
-msgid "Gamma"
-msgstr "감마"
-
-msgid "Built Year"
-msgstr "제작 연도"
-
-msgid "Max Resolution"
-msgstr "최대 해상도"
-
-msgid "Min Resolution"
-msgstr "최소 해상도"
-
-msgid "Mapped"
-msgstr "매핑됨"
-
-msgid "Display"
-msgstr "디스플레이"
-
-msgid "With"
-msgstr "함께 사용"
-
-msgid "Driver Loaded"
-msgstr "드라이버 로드됨"
-
 msgid "GPU"
 msgstr "GPU"
-
-msgid "Compatibility"
-msgstr "호환성"
-
-msgid "GLX Version"
-msgstr "GLX 버전"
-
-msgid "Direct Render"
-msgstr "직접 렌더링"
-
-msgid "Renderer"
-msgstr "렌더러"
 
 msgid "Device Type"
 msgstr "장치 유형"
@@ -1205,23 +1238,8 @@ msgstr "메모리 정보 복사"
 msgid "used"
 msgstr "사용됨"
 
-msgid "Capacity"
-msgstr "용량"
-
-msgid "Modules"
-msgstr "모듈"
-
-msgid "Slots"
-msgstr "슬롯"
-
-msgid "Max Module Size"
-msgstr "최대 모듈 크기"
-
 msgid "ECC"
 msgstr "ECC"
-
-msgid "Volts"
-msgstr "볼트"
 
 msgid "Swap / ZRAM"
 msgstr "스왑 / ZRAM"
@@ -1273,9 +1291,6 @@ msgstr "네트워크 장치를 찾을 수 없습니다"
 
 msgid "Unknown Network Device"
 msgstr "알 수 없는 네트워크 장치"
-
-msgid "Interface"
-msgstr "인터페이스"
 
 msgid "MAC"
 msgstr "MAC"

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-hardware-info\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 19:27-0300\n"
+"POT-Creation-Date: 2026-11-27 19:34-0300\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: zh_TW\n"
@@ -55,8 +55,63 @@ msgstr "可用："
 msgid "System Info"
 msgstr "系統資訊"
 
+msgid "Distro"
+msgstr "發行版"
+
+msgid "Video"
+msgstr "顯示卡"
+
+msgid "Install Date"
+msgstr "安裝日期"
+
+msgid "Kernel"
+msgstr "核心"
+
+msgid "Cores"
+msgstr "核心"
+
+#, python-format
+msgid "%(cores)s cores, %(threads)s threads"
+msgstr "%(cores)s 核心，%(threads)s 執行緒"
+
+msgid "Architecture"
+msgstr "架構"
+
+msgid "Bits"
+msgstr "位元"
+
+msgid "Speed"
+msgstr "速度"
+
+msgid "Generation"
+msgstr "世代"
+
+msgid "Process"
+msgstr "製程"
+
+msgid "Built"
+msgstr "推出年份"
+
+msgid "Scaling"
+msgstr "頻率調節"
+
 msgid "Cache"
 msgstr "快取"
+
+msgid "Type"
+msgstr "類型"
+
+msgid "Family"
+msgstr "家族"
+
+msgid "Model ID"
+msgstr "型號 ID"
+
+msgid "Stepping"
+msgstr "步進"
+
+msgid "Microcode"
+msgstr "微碼"
 
 msgid "Technical Details"
 msgstr "技術細節"
@@ -82,11 +137,104 @@ msgstr "找不到圖形裝置"
 msgid "Shared"
 msgstr "共用"
 
+msgid "Vendor"
+msgstr "廠商"
+
+msgid "Driver"
+msgstr "驅動程式"
+
+msgid "Driver Version"
+msgstr "驅動程式版本"
+
+msgid "Video Memory"
+msgstr "顯示記憶體"
+
+msgid "Bus ID"
+msgstr "匯流排 ID"
+
+msgid "Chip ID"
+msgstr "晶片 ID"
+
+msgid "Active Ports"
+msgstr "使用中的連接埠"
+
+msgid "Empty Ports"
+msgstr "未使用的連接埠"
+
+msgid "Unknown GPU"
+msgstr "未知 GPU"
+
 msgid "Monitors"
 msgstr "螢幕"
 
+msgid "Monitor"
+msgstr "螢幕"
+
+msgid "Model"
+msgstr "型號"
+
+msgid "Resolution"
+msgstr "解析度"
+
+msgid "Refresh Rate"
+msgstr "更新率"
+
+msgid "Size"
+msgstr "大小"
+
+msgid "Diagonal"
+msgstr "對角線"
+
+msgid "Aspect Ratio"
+msgstr "長寬比"
+
+msgid "Gamma"
+msgstr "Gamma"
+
+msgid "Built Year"
+msgstr "製造年份"
+
+msgid "Max Resolution"
+msgstr "最大解析度"
+
+msgid "Min Resolution"
+msgstr "最小解析度"
+
+msgid "Serial"
+msgstr "序號"
+
+msgid "Mapped"
+msgstr "對應"
+
+msgid "Display"
+msgstr "顯示"
+
+msgid "With"
+msgstr "搭配"
+
+msgid "Compositor"
+msgstr "合成器"
+
+msgid "Driver Loaded"
+msgstr "驅動程式已載入"
+
 msgid "Display Server"
 msgstr "顯示伺服器"
+
+msgid "Version"
+msgstr "版本"
+
+msgid "Compatibility"
+msgstr "相容性"
+
+msgid "GLX Version"
+msgstr "GLX 版本"
+
+msgid "Direct Render"
+msgstr "直接渲染"
+
+msgid "Renderer"
+msgstr "渲染器"
 
 msgid "OpenGL"
 msgstr "OpenGL"
@@ -100,6 +248,9 @@ msgstr "Vulkan"
 msgid "EGL"
 msgstr "EGL"
 
+msgid "N/A"
+msgstr "N/A"
+
 msgid "Memory Usage"
 msgstr "記憶體使用量"
 
@@ -108,6 +259,27 @@ msgstr "總計："
 
 msgid "General Information"
 msgstr "基本資訊"
+
+msgid "Capacity"
+msgstr "容量"
+
+msgid "Modules"
+msgstr "模組"
+
+msgid "Max Module Size"
+msgstr "最大模組大小"
+
+msgid "Slots"
+msgstr "插槽"
+
+msgid "Slot"
+msgstr "插槽"
+
+msgid "Volts"
+msgstr "伏特"
+
+msgid "Manufacturer"
+msgstr "製造商"
 
 msgid "Memory Modules"
 msgstr "記憶體模組"
@@ -121,14 +293,83 @@ msgstr "總儲存空間："
 msgid "Storage Devices"
 msgstr "儲存裝置"
 
+msgid "Unknown Drive"
+msgstr "未知磁碟機"
+
+msgid "Lanes"
+msgstr "通道"
+
+msgid "Temp"
+msgstr "溫度"
+
+msgid "Firmware"
+msgstr "韌體"
+
 msgid "Disk Partitions"
 msgstr "磁碟分割區"
 
 msgid "Mounted on:"
 msgstr "掛載於："
 
+msgid "Hostname"
+msgstr "主機名稱"
+
+msgid "Desktop"
+msgstr "桌面"
+
+msgid "Window Manager"
+msgstr "視窗管理器"
+
+msgid "Shell"
+msgstr "Shell"
+
+msgid "Terminal"
+msgstr "終端機"
+
+msgid "Init System"
+msgstr "初始化系統"
+
+msgid "Session Type"
+msgstr "工作階段類型"
+
+msgid "Display Manager"
+msgstr "顯示管理器"
+
+msgid "Uptime"
+msgstr "運作時間"
+
+msgid "Processes"
+msgstr "處理程序"
+
+msgid "Packages"
+msgstr "套件"
+
+msgid "Locale"
+msgstr "區域設定"
+
+msgid "Motherboard"
+msgstr "主機板"
+
+msgid "Firmware Vendor"
+msgstr "韌體廠商"
+
+msgid "Firmware Version"
+msgstr "韌體版本"
+
+msgid "Date"
+msgstr "日期"
+
+msgid "Board Serial"
+msgstr "主機板序號"
+
 msgid "No audio devices found"
 msgstr "找不到音訊裝置"
+
+msgid "Unknown Audio Device"
+msgstr "未知音訊裝置"
+
+msgid "Connection"
+msgstr "連接"
 
 msgid "No network interfaces found"
 msgstr "找不到網路介面"
@@ -136,11 +377,32 @@ msgstr "找不到網路介面"
 msgid "Virtual Networks"
 msgstr "虛擬網路"
 
+msgid "Interface"
+msgstr "介面"
+
+msgid "Battery"
+msgstr "電池"
+
 msgid "No battery detected (Desktop system)"
 msgstr "未偵測到電池（桌上型電腦）"
 
+msgid "Condition"
+msgstr "狀況"
+
+msgid "Cycles"
+msgstr "循環次數"
+
+msgid "Voltage"
+msgstr "電壓"
+
+msgid "Min Voltage"
+msgstr "最小電壓"
+
 msgid "No Bluetooth devices found"
 msgstr "找不到藍牙裝置"
+
+msgid "Unknown Device"
+msgstr "未知裝置"
 
 msgid "Connected Devices"
 msgstr "已連線的裝置"
@@ -154,6 +416,9 @@ msgstr "找不到 USB 裝置"
 msgid "USB Hubs"
 msgstr "USB 集線器"
 
+msgid "Mode"
+msgstr "模式"
+
 msgid "No PCI devices found"
 msgstr "找不到 PCI 裝置"
 
@@ -162,8 +427,23 @@ msgid "System Controllers & Bridges ({count} device)"
 msgid_plural "System Controllers & Bridges ({count} devices)"
 msgstr[0] "系統控制器與橋接器（{count} 個裝置）"
 
+msgid "Category"
+msgstr "類別"
+
+msgid "Class ID"
+msgstr "類別 ID"
+
 msgid "No webcams found"
 msgstr "找不到網路攝影機"
+
+msgid "Format"
+msgstr "格式"
+
+msgid "Colorspace"
+msgstr "色彩空間"
+
+msgid "Max FPS"
+msgstr "最大影格率"
 
 msgid "No printers configured"
 msgstr "尚未設定印表機"
@@ -318,9 +598,6 @@ msgstr "網路攝影機"
 msgid "Camera devices"
 msgstr "攝影機裝置"
 
-msgid "Motherboard"
-msgstr "主機板"
-
 msgid "Motherboard and BIOS information"
 msgstr "主機板與 BIOS 資訊"
 
@@ -347,9 +624,6 @@ msgstr "儲存"
 
 msgid "Storage devices"
 msgstr "儲存裝置"
-
-msgid "Battery"
-msgstr "電池"
 
 msgid "Battery status"
 msgstr "電池狀態"
@@ -422,9 +696,6 @@ msgstr "確定"
 
 msgid "Copy to clipboard"
 msgstr "複製到剪貼簿"
-
-msgid "N/A"
-msgstr "N/A"
 
 msgid "Share Report Online"
 msgstr "線上分享報告"
@@ -649,41 +920,11 @@ msgstr "已充飽"
 msgid "Not charging"
 msgstr "未充電"
 
-msgid "Condition"
-msgstr "狀況"
-
-msgid "Type"
-msgstr "類型"
-
-msgid "Cycles"
-msgstr "循環次數"
-
-msgid "Voltage"
-msgstr "電壓"
-
-msgid "Min Voltage"
-msgstr "最小電壓"
-
-msgid "Serial"
-msgstr "序號"
-
 msgid "No Bluetooth devices detected"
 msgstr "未偵測到藍牙裝置"
 
 msgid "Unknown Bluetooth Device"
 msgstr "未知的藍牙裝置"
-
-msgid "Vendor"
-msgstr "廠商"
-
-msgid "Chip ID"
-msgstr "晶片 ID"
-
-msgid "Bus ID"
-msgstr "匯流排 ID"
-
-msgid "Driver"
-msgstr "驅動程式"
 
 msgid "info"
 msgstr "資訊"
@@ -694,15 +935,6 @@ msgstr "在 Linux 硬體資料庫中檢視裝置資訊"
 msgid "No motherboard information available"
 msgstr "沒有可用的主機板資訊"
 
-msgid "Manufacturer"
-msgstr "製造商"
-
-msgid "Firmware"
-msgstr "韌體"
-
-msgid "Version"
-msgstr "版本"
-
 msgid "BIOS Vendor"
 msgstr "BIOS 廠商"
 
@@ -712,9 +944,6 @@ msgstr "BIOS 版本"
 msgid "BIOS Date"
 msgstr "BIOS 日期"
 
-msgid "Board Serial"
-msgstr "主機板序號"
-
 msgid "UUID"
 msgstr "UUID"
 
@@ -723,12 +952,6 @@ msgstr "未偵測到 PCI 裝置"
 
 msgid "Hardware Devices"
 msgstr "硬體裝置"
-
-msgid "Unknown Device"
-msgstr "未知裝置"
-
-msgid "Category"
-msgstr "類別"
 
 msgid "Rev"
 msgstr "修訂版"
@@ -763,23 +986,8 @@ msgstr "上傳硬體報告以取得可分享的連結，用於論壇或支援請
 msgid "Used"
 msgstr "已使用"
 
-msgid "Size"
-msgstr "大小"
-
 msgid "Free"
 msgstr "可用"
-
-msgid "Distro"
-msgstr "發行版"
-
-msgid "Video"
-msgstr "顯示卡"
-
-msgid "Install Date"
-msgstr "安裝日期"
-
-msgid "Kernel"
-msgstr "核心"
 
 msgid "=== Usage Overview ==="
 msgstr "=== 使用量概覽 ==="
@@ -823,45 +1031,6 @@ msgstr "Flatpak 套件"
 msgid "Linux"
 msgstr "Linux"
 
-msgid "Hostname"
-msgstr "主機名稱"
-
-msgid "Desktop"
-msgstr "桌面"
-
-msgid "Shell"
-msgstr "Shell"
-
-msgid "Init System"
-msgstr "初始化系統"
-
-msgid "Session Type"
-msgstr "工作階段類型"
-
-msgid "Uptime"
-msgstr "運作時間"
-
-msgid "Window Manager"
-msgstr "視窗管理器"
-
-msgid "Terminal"
-msgstr "終端機"
-
-msgid "Display Manager"
-msgstr "顯示管理器"
-
-msgid "Compositor"
-msgstr "合成器"
-
-msgid "Processes"
-msgstr "處理程序"
-
-msgid "Packages"
-msgstr "套件"
-
-msgid "Locale"
-msgstr "區域設定"
-
 msgid "Top Processes"
 msgstr "最耗資源的處理程序"
 
@@ -874,11 +1043,11 @@ msgstr "套件與軟體庫"
 msgid "Active Repositories"
 msgstr "已啟用的軟體庫"
 
+msgid "Name"
+msgstr "名稱"
+
 msgid "Class"
 msgstr "類別"
-
-msgid "Speed"
-msgstr "速度"
 
 msgid "Ports"
 msgstr "連接埠"
@@ -897,9 +1066,6 @@ msgid "{count} port"
 msgid_plural "{count} ports"
 msgstr[0] "{count} 個連接埠"
 
-msgid "Mode"
-msgstr "模式"
-
 #, python-brace-format
 msgid "System USB Controllers ({count} device)"
 msgid_plural "System USB Controllers ({count} devices)"
@@ -915,21 +1081,6 @@ msgstr ""
 "在 Linux 硬體資料庫中檢視裝置資訊\n"
 "查看驅動程式相容性與疑難排解提示"
 
-msgid "Resolution"
-msgstr "解析度"
-
-msgid "Format"
-msgstr "格式"
-
-msgid "Colorspace"
-msgstr "色彩空間"
-
-msgid "Max FPS"
-msgstr "最大影格率"
-
-msgid "Driver Version"
-msgstr "驅動程式版本"
-
 #, python-format
 msgid "Driver: %s"
 msgstr "驅動程式：%s"
@@ -938,15 +1089,8 @@ msgstr "驅動程式：%s"
 msgid "Search Results for \"%s\""
 msgstr "「%s」的搜尋結果"
 
-#, python-format
-msgid "%(cores)s cores, %(threads)s threads"
-msgstr "%(cores)s 核心，%(threads)s 執行緒"
-
 msgid "System Memory"
 msgstr "系統記憶體"
-
-msgid "Slot"
-msgstr "插槽"
 
 msgid "Part Number"
 msgstr "零件編號"
@@ -997,17 +1141,11 @@ msgstr[0] "顯示全部 %d 行"
 msgid "No audio information available"
 msgstr "沒有可用的音訊資訊"
 
-msgid "Unknown Audio Device"
-msgstr "未知音訊裝置"
-
 msgid "USB"
 msgstr "USB"
 
 msgid "PCIe"
 msgstr "PCIe"
-
-msgid "Class ID"
-msgstr "類別 ID"
 
 msgid "Copy device info"
 msgstr "複製裝置資訊"
@@ -1020,39 +1158,6 @@ msgstr "沒有可用的 CPU 資訊"
 
 msgid "Copy CPU info"
 msgstr "複製 CPU 資訊"
-
-msgid "Cores"
-msgstr "核心"
-
-msgid "Architecture"
-msgstr "架構"
-
-msgid "Bits"
-msgstr "位元"
-
-msgid "Generation"
-msgstr "世代"
-
-msgid "Process"
-msgstr "製程"
-
-msgid "Built"
-msgstr "推出年份"
-
-msgid "Scaling"
-msgstr "頻率調節"
-
-msgid "Family"
-msgstr "家族"
-
-msgid "Model ID"
-msgstr "型號 ID"
-
-msgid "Stepping"
-msgstr "步進"
-
-msgid "Microcode"
-msgstr "微碼"
 
 msgid "Bogomips"
 msgstr "BogoMIPS"
@@ -1081,15 +1186,6 @@ msgstr "L3 快取："
 msgid "No disk information available"
 msgstr "沒有可用的磁碟資訊"
 
-msgid "Unknown Drive"
-msgstr "未知磁碟機"
-
-msgid "Lanes"
-msgstr "通道"
-
-msgid "Temp"
-msgstr "溫度"
-
 msgid "Mounted Partitions"
 msgstr "已掛載的分割區"
 
@@ -1102,74 +1198,11 @@ msgstr "沒有可用的 GPU 資訊"
 msgid "No GPU devices found"
 msgstr "找不到 GPU 裝置"
 
-msgid "Unknown GPU"
-msgstr "未知 GPU"
-
-msgid "Video Memory"
-msgstr "顯示記憶體"
-
-msgid "Active Ports"
-msgstr "使用中的連接埠"
-
-msgid "Empty Ports"
-msgstr "未使用的連接埠"
-
-msgid "Monitor"
-msgstr "螢幕"
-
-msgid "Model"
-msgstr "型號"
-
-msgid "Refresh Rate"
-msgstr "更新率"
-
-msgid "Diagonal"
-msgstr "對角線"
-
-msgid "Aspect Ratio"
-msgstr "長寬比"
-
 msgid "DPI"
 msgstr "DPI"
 
-msgid "Gamma"
-msgstr "Gamma"
-
-msgid "Built Year"
-msgstr "製造年份"
-
-msgid "Max Resolution"
-msgstr "最大解析度"
-
-msgid "Min Resolution"
-msgstr "最小解析度"
-
-msgid "Mapped"
-msgstr "對應"
-
-msgid "Display"
-msgstr "顯示"
-
-msgid "With"
-msgstr "搭配"
-
-msgid "Driver Loaded"
-msgstr "驅動程式已載入"
-
 msgid "GPU"
 msgstr "GPU"
-
-msgid "Compatibility"
-msgstr "相容性"
-
-msgid "GLX Version"
-msgstr "GLX 版本"
-
-msgid "Direct Render"
-msgstr "直接渲染"
-
-msgid "Renderer"
-msgstr "渲染器"
 
 msgid "Device Type"
 msgstr "裝置類型"
@@ -1186,23 +1219,8 @@ msgstr "複製記憶體資訊"
 msgid "used"
 msgstr "已使用"
 
-msgid "Capacity"
-msgstr "容量"
-
-msgid "Modules"
-msgstr "模組"
-
-msgid "Slots"
-msgstr "插槽"
-
-msgid "Max Module Size"
-msgstr "最大模組大小"
-
 msgid "ECC"
 msgstr "ECC"
-
-msgid "Volts"
-msgstr "伏特"
 
 msgid "Swap / ZRAM"
 msgstr "交換空間 / ZRAM"
@@ -1254,9 +1272,6 @@ msgstr "找不到網路裝置"
 
 msgid "Unknown Network Device"
 msgstr "未知網路裝置"
-
-msgid "Interface"
-msgstr "介面"
 
 msgid "MAC"
 msgstr "MAC"

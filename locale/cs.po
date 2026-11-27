@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-hardware-info\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 19:27-0300\n"
+"POT-Creation-Date: 2026-11-27 19:34-0300\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: cs\n"
@@ -55,8 +55,63 @@ msgstr "Volné:"
 msgid "System Info"
 msgstr "Informace o systému"
 
+msgid "Distro"
+msgstr "Distribuce"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "Install Date"
+msgstr "Datum instalace"
+
+msgid "Kernel"
+msgstr "Jádro"
+
+msgid "Cores"
+msgstr "Jádra"
+
+#, python-format
+msgid "%(cores)s cores, %(threads)s threads"
+msgstr "Jádra: %(cores)s, vlákna: %(threads)s"
+
+msgid "Architecture"
+msgstr "Architektura"
+
+msgid "Bits"
+msgstr "Bity"
+
+msgid "Speed"
+msgstr "Rychlost"
+
+msgid "Generation"
+msgstr "Generace"
+
+msgid "Process"
+msgstr "Výrobní proces"
+
+msgid "Built"
+msgstr "Vyrobeno"
+
+msgid "Scaling"
+msgstr "Škálování"
+
 msgid "Cache"
 msgstr "Mezipaměť"
+
+msgid "Type"
+msgstr "Typ"
+
+msgid "Family"
+msgstr "Rodina"
+
+msgid "Model ID"
+msgstr "ID modelu"
+
+msgid "Stepping"
+msgstr "Stepping"
+
+msgid "Microcode"
+msgstr "Mikrokód"
 
 msgid "Technical Details"
 msgstr "Technické podrobnosti"
@@ -82,11 +137,104 @@ msgstr "Žádná grafická zařízení nebyla nalezena"
 msgid "Shared"
 msgstr "Sdílená"
 
+msgid "Vendor"
+msgstr "Dodavatel"
+
+msgid "Driver"
+msgstr "Ovladač"
+
+msgid "Driver Version"
+msgstr "Verze ovladače"
+
+msgid "Video Memory"
+msgstr "Videopaměť"
+
+msgid "Bus ID"
+msgstr "ID sběrnice"
+
+msgid "Chip ID"
+msgstr "ID čipu"
+
+msgid "Active Ports"
+msgstr "Aktivní porty"
+
+msgid "Empty Ports"
+msgstr "Prázdné porty"
+
+msgid "Unknown GPU"
+msgstr "Neznámá GPU"
+
 msgid "Monitors"
 msgstr "Monitory"
 
+msgid "Monitor"
+msgstr "Monitor"
+
+msgid "Model"
+msgstr "Model"
+
+msgid "Resolution"
+msgstr "Rozlišení"
+
+msgid "Refresh Rate"
+msgstr "Frekvence obnovení"
+
+msgid "Size"
+msgstr "Velikost"
+
+msgid "Diagonal"
+msgstr "Úhlopříčka"
+
+msgid "Aspect Ratio"
+msgstr "Poměr stran"
+
+msgid "Gamma"
+msgstr "Gamma"
+
+msgid "Built Year"
+msgstr "Rok výroby"
+
+msgid "Max Resolution"
+msgstr "Maximální rozlišení"
+
+msgid "Min Resolution"
+msgstr "Minimální rozlišení"
+
+msgid "Serial"
+msgstr "Sériové číslo"
+
+msgid "Mapped"
+msgstr "Namapováno"
+
+msgid "Display"
+msgstr "Zobrazení"
+
+msgid "With"
+msgstr "S použitím"
+
+msgid "Compositor"
+msgstr "Kompozitor"
+
+msgid "Driver Loaded"
+msgstr "Načtený ovladač"
+
 msgid "Display Server"
 msgstr "Zobrazovací server"
+
+msgid "Version"
+msgstr "Verze"
+
+msgid "Compatibility"
+msgstr "Kompatibilita"
+
+msgid "GLX Version"
+msgstr "Verze GLX"
+
+msgid "Direct Render"
+msgstr "Přímé vykreslování"
+
+msgid "Renderer"
+msgstr "Renderer"
 
 msgid "OpenGL"
 msgstr "OpenGL"
@@ -100,6 +248,9 @@ msgstr "Vulkan"
 msgid "EGL"
 msgstr "EGL"
 
+msgid "N/A"
+msgstr "N/A"
+
 msgid "Memory Usage"
 msgstr "Využití paměti"
 
@@ -108,6 +259,27 @@ msgstr "Celkem:"
 
 msgid "General Information"
 msgstr "Obecné informace"
+
+msgid "Capacity"
+msgstr "Kapacita"
+
+msgid "Modules"
+msgstr "Moduly"
+
+msgid "Max Module Size"
+msgstr "Maximální velikost modulu"
+
+msgid "Slots"
+msgstr "Sloty"
+
+msgid "Slot"
+msgstr "Slot"
+
+msgid "Volts"
+msgstr "Volty"
+
+msgid "Manufacturer"
+msgstr "Výrobce"
 
 msgid "Memory Modules"
 msgstr "Paměťové moduly"
@@ -121,14 +293,83 @@ msgstr "Celková kapacita úložiště:"
 msgid "Storage Devices"
 msgstr "Úložná zařízení"
 
+msgid "Unknown Drive"
+msgstr "Neznámý disk"
+
+msgid "Lanes"
+msgstr "Linky"
+
+msgid "Temp"
+msgstr "Teplota"
+
+msgid "Firmware"
+msgstr "Firmware"
+
 msgid "Disk Partitions"
 msgstr "Diskové oddíly"
 
 msgid "Mounted on:"
 msgstr "Připojeno do:"
 
+msgid "Hostname"
+msgstr "Název hostitele"
+
+msgid "Desktop"
+msgstr "Pracovní prostředí"
+
+msgid "Window Manager"
+msgstr "Správce oken"
+
+msgid "Shell"
+msgstr "Shell"
+
+msgid "Terminal"
+msgstr "Terminál"
+
+msgid "Init System"
+msgstr "Inicializační systém"
+
+msgid "Session Type"
+msgstr "Typ relace"
+
+msgid "Display Manager"
+msgstr "Správce zobrazení"
+
+msgid "Uptime"
+msgstr "Doba běhu"
+
+msgid "Processes"
+msgstr "Procesy"
+
+msgid "Packages"
+msgstr "Balíčky"
+
+msgid "Locale"
+msgstr "Národní prostředí"
+
+msgid "Motherboard"
+msgstr "Základní deska"
+
+msgid "Firmware Vendor"
+msgstr "Dodavatel firmwaru"
+
+msgid "Firmware Version"
+msgstr "Verze firmwaru"
+
+msgid "Date"
+msgstr "Datum"
+
+msgid "Board Serial"
+msgstr "Sériové číslo základní desky"
+
 msgid "No audio devices found"
 msgstr "Žádná audio zařízení nebyla nalezena"
+
+msgid "Unknown Audio Device"
+msgstr "Neznámé audio zařízení"
+
+msgid "Connection"
+msgstr "Připojení"
 
 msgid "No network interfaces found"
 msgstr "Nebyla nalezena žádná síťová rozhraní"
@@ -136,11 +377,32 @@ msgstr "Nebyla nalezena žádná síťová rozhraní"
 msgid "Virtual Networks"
 msgstr "Virtuální sítě"
 
+msgid "Interface"
+msgstr "Rozhraní"
+
+msgid "Battery"
+msgstr "Baterie"
+
 msgid "No battery detected (Desktop system)"
 msgstr "Žádná baterie nebyla detekována (desktopový systém)"
 
+msgid "Condition"
+msgstr "Stav"
+
+msgid "Cycles"
+msgstr "Cykly"
+
+msgid "Voltage"
+msgstr "Napětí"
+
+msgid "Min Voltage"
+msgstr "Minimální napětí"
+
 msgid "No Bluetooth devices found"
 msgstr "Žádná zařízení Bluetooth nebyla nalezena"
+
+msgid "Unknown Device"
+msgstr "Neznámé zařízení"
 
 msgid "Connected Devices"
 msgstr "Připojená zařízení"
@@ -154,6 +416,9 @@ msgstr "Žádná USB zařízení nebyla nalezena"
 msgid "USB Hubs"
 msgstr "USB rozbočovače"
 
+msgid "Mode"
+msgstr "Režim"
+
 msgid "No PCI devices found"
 msgstr "Žádná PCI zařízení nebyla nalezena"
 
@@ -164,8 +429,23 @@ msgstr[0] "Systémové řadiče a můstky ({count} zařízení)"
 msgstr[1] "Systémové řadiče a můstky ({count} zařízení)"
 msgstr[2] "Systémové řadiče a můstky ({count} zařízení)"
 
+msgid "Category"
+msgstr "Kategorie"
+
+msgid "Class ID"
+msgstr "ID třídy"
+
 msgid "No webcams found"
 msgstr "Žádné webkamery nenalezeny"
+
+msgid "Format"
+msgstr "Formát"
+
+msgid "Colorspace"
+msgstr "Barevný prostor"
+
+msgid "Max FPS"
+msgstr "Max FPS"
 
 msgid "No printers configured"
 msgstr "Žádné tiskárny nejsou nakonfigurovány"
@@ -332,9 +612,6 @@ msgstr "Webkamery"
 msgid "Camera devices"
 msgstr "Kamerová zařízení"
 
-msgid "Motherboard"
-msgstr "Základní deska"
-
 msgid "Motherboard and BIOS information"
 msgstr "Informace o základní desce a BIOSu"
 
@@ -361,9 +638,6 @@ msgstr "Úložiště"
 
 msgid "Storage devices"
 msgstr "Úložná zařízení"
-
-msgid "Battery"
-msgstr "Baterie"
 
 msgid "Battery status"
 msgstr "Stav baterie"
@@ -436,9 +710,6 @@ msgstr "OK"
 
 msgid "Copy to clipboard"
 msgstr "Kopírovat do schránky"
-
-msgid "N/A"
-msgstr "N/A"
 
 msgid "Share Report Online"
 msgstr "Sdílet zprávu online"
@@ -671,41 +942,11 @@ msgstr "Nabito"
 msgid "Not charging"
 msgstr "Nenabíjí se"
 
-msgid "Condition"
-msgstr "Stav"
-
-msgid "Type"
-msgstr "Typ"
-
-msgid "Cycles"
-msgstr "Cykly"
-
-msgid "Voltage"
-msgstr "Napětí"
-
-msgid "Min Voltage"
-msgstr "Minimální napětí"
-
-msgid "Serial"
-msgstr "Sériové číslo"
-
 msgid "No Bluetooth devices detected"
 msgstr "Žádná Bluetooth zařízení nebyla nalezena"
 
 msgid "Unknown Bluetooth Device"
 msgstr "Neznámé zařízení Bluetooth"
-
-msgid "Vendor"
-msgstr "Dodavatel"
-
-msgid "Chip ID"
-msgstr "ID čipu"
-
-msgid "Bus ID"
-msgstr "ID sběrnice"
-
-msgid "Driver"
-msgstr "Ovladač"
 
 msgid "info"
 msgstr "info"
@@ -716,15 +957,6 @@ msgstr "Zobrazit informace o zařízení v databázi hardwaru Linuxu"
 msgid "No motherboard information available"
 msgstr "Žádné informace o základní desce nejsou k dispozici"
 
-msgid "Manufacturer"
-msgstr "Výrobce"
-
-msgid "Firmware"
-msgstr "Firmware"
-
-msgid "Version"
-msgstr "Verze"
-
 msgid "BIOS Vendor"
 msgstr "Dodavatel BIOSu"
 
@@ -734,9 +966,6 @@ msgstr "Verze BIOSu"
 msgid "BIOS Date"
 msgstr "Datum BIOSu"
 
-msgid "Board Serial"
-msgstr "Sériové číslo základní desky"
-
 msgid "UUID"
 msgstr "UUID"
 
@@ -745,12 +974,6 @@ msgstr "Žádná PCI zařízení nebyla detekována"
 
 msgid "Hardware Devices"
 msgstr "Hardwarová zařízení"
-
-msgid "Unknown Device"
-msgstr "Neznámé zařízení"
-
-msgid "Category"
-msgstr "Kategorie"
 
 msgid "Rev"
 msgstr "Rev"
@@ -789,23 +1012,8 @@ msgstr ""
 msgid "Used"
 msgstr "Použito"
 
-msgid "Size"
-msgstr "Velikost"
-
 msgid "Free"
 msgstr "Volné"
-
-msgid "Distro"
-msgstr "Distribuce"
-
-msgid "Video"
-msgstr "Video"
-
-msgid "Install Date"
-msgstr "Datum instalace"
-
-msgid "Kernel"
-msgstr "Jádro"
 
 msgid "=== Usage Overview ==="
 msgstr "=== Přehled použití ==="
@@ -849,45 +1057,6 @@ msgstr "Balíčky Flatpak"
 msgid "Linux"
 msgstr "Linux"
 
-msgid "Hostname"
-msgstr "Název hostitele"
-
-msgid "Desktop"
-msgstr "Pracovní prostředí"
-
-msgid "Shell"
-msgstr "Shell"
-
-msgid "Init System"
-msgstr "Inicializační systém"
-
-msgid "Session Type"
-msgstr "Typ relace"
-
-msgid "Uptime"
-msgstr "Doba běhu"
-
-msgid "Window Manager"
-msgstr "Správce oken"
-
-msgid "Terminal"
-msgstr "Terminál"
-
-msgid "Display Manager"
-msgstr "Správce zobrazení"
-
-msgid "Compositor"
-msgstr "Kompozitor"
-
-msgid "Processes"
-msgstr "Procesy"
-
-msgid "Packages"
-msgstr "Balíčky"
-
-msgid "Locale"
-msgstr "Národní prostředí"
-
 msgid "Top Processes"
 msgstr "Hlavní procesy"
 
@@ -900,11 +1069,11 @@ msgstr "Balíčky a repozitáře"
 msgid "Active Repositories"
 msgstr "Aktivní repozitáře"
 
+msgid "Name"
+msgstr "Název"
+
 msgid "Class"
 msgstr "Třída"
-
-msgid "Speed"
-msgstr "Rychlost"
 
 msgid "Ports"
 msgstr "Porty"
@@ -925,9 +1094,6 @@ msgstr[0] "{count} port"
 msgstr[1] "{count} porty"
 msgstr[2] "{count} portů"
 
-msgid "Mode"
-msgstr "Režim"
-
 #, python-brace-format
 msgid "System USB Controllers ({count} device)"
 msgid_plural "System USB Controllers ({count} devices)"
@@ -945,21 +1111,6 @@ msgstr ""
 "Zobrazit informace o zařízení v databázi hardwaru Linuxu\n"
 "Zobrazit kompatibilitu ovladačů a tipy pro řešení problémů"
 
-msgid "Resolution"
-msgstr "Rozlišení"
-
-msgid "Format"
-msgstr "Formát"
-
-msgid "Colorspace"
-msgstr "Barevný prostor"
-
-msgid "Max FPS"
-msgstr "Max FPS"
-
-msgid "Driver Version"
-msgstr "Verze ovladače"
-
 #, python-format
 msgid "Driver: %s"
 msgstr "Ovladač: %s"
@@ -968,15 +1119,8 @@ msgstr "Ovladač: %s"
 msgid "Search Results for \"%s\""
 msgstr "Výsledky hledání pro „%s“"
 
-#, python-format
-msgid "%(cores)s cores, %(threads)s threads"
-msgstr "Jádra: %(cores)s, vlákna: %(threads)s"
-
 msgid "System Memory"
 msgstr "Systémová paměť"
-
-msgid "Slot"
-msgstr "Slot"
 
 msgid "Part Number"
 msgstr "Číslo dílu"
@@ -1031,17 +1175,11 @@ msgstr[2] "Zobrazeno všech %d řádků"
 msgid "No audio information available"
 msgstr "Žádné zvukové informace nejsou k dispozici"
 
-msgid "Unknown Audio Device"
-msgstr "Neznámé audio zařízení"
-
 msgid "USB"
 msgstr "USB"
 
 msgid "PCIe"
 msgstr "PCIe"
-
-msgid "Class ID"
-msgstr "ID třídy"
 
 msgid "Copy device info"
 msgstr "Kopírovat informace o zařízení"
@@ -1054,39 +1192,6 @@ msgstr "Žádné informace o CPU nejsou k dispozici"
 
 msgid "Copy CPU info"
 msgstr "Kopírovat informace o CPU"
-
-msgid "Cores"
-msgstr "Jádra"
-
-msgid "Architecture"
-msgstr "Architektura"
-
-msgid "Bits"
-msgstr "Bity"
-
-msgid "Generation"
-msgstr "Generace"
-
-msgid "Process"
-msgstr "Výrobní proces"
-
-msgid "Built"
-msgstr "Vyrobeno"
-
-msgid "Scaling"
-msgstr "Škálování"
-
-msgid "Family"
-msgstr "Rodina"
-
-msgid "Model ID"
-msgstr "ID modelu"
-
-msgid "Stepping"
-msgstr "Stepping"
-
-msgid "Microcode"
-msgstr "Mikrokód"
 
 msgid "Bogomips"
 msgstr "Bogomips"
@@ -1115,15 +1220,6 @@ msgstr "Mezipaměť L3:"
 msgid "No disk information available"
 msgstr "Žádné informace o disku nejsou k dispozici"
 
-msgid "Unknown Drive"
-msgstr "Neznámý disk"
-
-msgid "Lanes"
-msgstr "Linky"
-
-msgid "Temp"
-msgstr "Teplota"
-
 msgid "Mounted Partitions"
 msgstr "Připojené oddíly"
 
@@ -1136,74 +1232,11 @@ msgstr "Žádné informace o GPU nejsou k dispozici"
 msgid "No GPU devices found"
 msgstr "Žádná GPU zařízení nebyla nalezena"
 
-msgid "Unknown GPU"
-msgstr "Neznámá GPU"
-
-msgid "Video Memory"
-msgstr "Videopaměť"
-
-msgid "Active Ports"
-msgstr "Aktivní porty"
-
-msgid "Empty Ports"
-msgstr "Prázdné porty"
-
-msgid "Monitor"
-msgstr "Monitor"
-
-msgid "Model"
-msgstr "Model"
-
-msgid "Refresh Rate"
-msgstr "Frekvence obnovení"
-
-msgid "Diagonal"
-msgstr "Úhlopříčka"
-
-msgid "Aspect Ratio"
-msgstr "Poměr stran"
-
 msgid "DPI"
 msgstr "DPI"
 
-msgid "Gamma"
-msgstr "Gamma"
-
-msgid "Built Year"
-msgstr "Rok výroby"
-
-msgid "Max Resolution"
-msgstr "Maximální rozlišení"
-
-msgid "Min Resolution"
-msgstr "Minimální rozlišení"
-
-msgid "Mapped"
-msgstr "Namapováno"
-
-msgid "Display"
-msgstr "Zobrazení"
-
-msgid "With"
-msgstr "S použitím"
-
-msgid "Driver Loaded"
-msgstr "Načtený ovladač"
-
 msgid "GPU"
 msgstr "GPU"
-
-msgid "Compatibility"
-msgstr "Kompatibilita"
-
-msgid "GLX Version"
-msgstr "Verze GLX"
-
-msgid "Direct Render"
-msgstr "Přímé vykreslování"
-
-msgid "Renderer"
-msgstr "Renderer"
 
 msgid "Device Type"
 msgstr "Typ zařízení"
@@ -1220,23 +1253,8 @@ msgstr "Kopírovat informace o paměti"
 msgid "used"
 msgstr "použito"
 
-msgid "Capacity"
-msgstr "Kapacita"
-
-msgid "Modules"
-msgstr "Moduly"
-
-msgid "Slots"
-msgstr "Sloty"
-
-msgid "Max Module Size"
-msgstr "Maximální velikost modulu"
-
 msgid "ECC"
 msgstr "ECC"
-
-msgid "Volts"
-msgstr "Volty"
 
 msgid "Swap / ZRAM"
 msgstr "Swap / ZRAM"
@@ -1288,9 +1306,6 @@ msgstr "Nebyla nalezena žádná síťová zařízení"
 
 msgid "Unknown Network Device"
 msgstr "Neznámé síťové zařízení"
-
-msgid "Interface"
-msgstr "Rozhraní"
 
 msgid "MAC"
 msgstr "MAC"

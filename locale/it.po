@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-hardware-info\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 19:27-0300\n"
+"POT-Creation-Date: 2026-11-27 19:34-0300\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: it\n"
@@ -55,8 +55,63 @@ msgstr "Libero:"
 msgid "System Info"
 msgstr "Informazioni di sistema"
 
+msgid "Distro"
+msgstr "Distribuzione"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "Install Date"
+msgstr "Data di installazione"
+
+msgid "Kernel"
+msgstr "Kernel"
+
+msgid "Cores"
+msgstr "Core"
+
+#, python-format
+msgid "%(cores)s cores, %(threads)s threads"
+msgstr "%(cores)s core, %(threads)s thread"
+
+msgid "Architecture"
+msgstr "Architettura"
+
+msgid "Bits"
+msgstr "Bit"
+
+msgid "Speed"
+msgstr "Velocità"
+
+msgid "Generation"
+msgstr "Generazione"
+
+msgid "Process"
+msgstr "Processo produttivo"
+
+msgid "Built"
+msgstr "Produzione"
+
+msgid "Scaling"
+msgstr "Scalatura della frequenza"
+
 msgid "Cache"
 msgstr "Cache"
+
+msgid "Type"
+msgstr "Tipo"
+
+msgid "Family"
+msgstr "Famiglia"
+
+msgid "Model ID"
+msgstr "ID modello"
+
+msgid "Stepping"
+msgstr "Stepping"
+
+msgid "Microcode"
+msgstr "Microcodice"
 
 msgid "Technical Details"
 msgstr "Dettagli tecnici"
@@ -82,11 +137,104 @@ msgstr "Nessun dispositivo grafico trovato"
 msgid "Shared"
 msgstr "Condiviso"
 
+msgid "Vendor"
+msgstr "Fornitore"
+
+msgid "Driver"
+msgstr "Driver"
+
+msgid "Driver Version"
+msgstr "Versione del driver"
+
+msgid "Video Memory"
+msgstr "Memoria video"
+
+msgid "Bus ID"
+msgstr "ID del bus"
+
+msgid "Chip ID"
+msgstr "ID chip"
+
+msgid "Active Ports"
+msgstr "Porte attive"
+
+msgid "Empty Ports"
+msgstr "Porte vuote"
+
+msgid "Unknown GPU"
+msgstr "GPU sconosciuta"
+
 msgid "Monitors"
 msgstr "Monitor"
 
+msgid "Monitor"
+msgstr "Monitor"
+
+msgid "Model"
+msgstr "Modello"
+
+msgid "Resolution"
+msgstr "Risoluzione"
+
+msgid "Refresh Rate"
+msgstr "Frequenza di aggiornamento"
+
+msgid "Size"
+msgstr "Dimensione"
+
+msgid "Diagonal"
+msgstr "Diagonale"
+
+msgid "Aspect Ratio"
+msgstr "Rapporto d'aspetto"
+
+msgid "Gamma"
+msgstr "Gamma"
+
+msgid "Built Year"
+msgstr "Anno di produzione"
+
+msgid "Max Resolution"
+msgstr "Risoluzione massima"
+
+msgid "Min Resolution"
+msgstr "Risoluzione minima"
+
+msgid "Serial"
+msgstr "Numero di serie"
+
+msgid "Mapped"
+msgstr "Uscita"
+
+msgid "Display"
+msgstr "Display"
+
+msgid "With"
+msgstr "Con"
+
+msgid "Compositor"
+msgstr "Compositore"
+
+msgid "Driver Loaded"
+msgstr "Driver caricato"
+
 msgid "Display Server"
 msgstr "Server di visualizzazione"
+
+msgid "Version"
+msgstr "Versione"
+
+msgid "Compatibility"
+msgstr "Compatibilità"
+
+msgid "GLX Version"
+msgstr "Versione GLX"
+
+msgid "Direct Render"
+msgstr "Rendering diretto"
+
+msgid "Renderer"
+msgstr "Renderer"
 
 msgid "OpenGL"
 msgstr "OpenGL"
@@ -100,6 +248,9 @@ msgstr "Vulkan"
 msgid "EGL"
 msgstr "EGL"
 
+msgid "N/A"
+msgstr "N/D"
+
 msgid "Memory Usage"
 msgstr "Utilizzo della memoria"
 
@@ -108,6 +259,27 @@ msgstr "Totale:"
 
 msgid "General Information"
 msgstr "Informazioni generali"
+
+msgid "Capacity"
+msgstr "Capacità"
+
+msgid "Modules"
+msgstr "Moduli"
+
+msgid "Max Module Size"
+msgstr "Dimensione massima del modulo"
+
+msgid "Slots"
+msgstr "Slot"
+
+msgid "Slot"
+msgstr "Slot"
+
+msgid "Volts"
+msgstr "Volt"
+
+msgid "Manufacturer"
+msgstr "Produttore"
 
 msgid "Memory Modules"
 msgstr "Moduli di memoria"
@@ -121,14 +293,83 @@ msgstr "Spazio di archiviazione totale:"
 msgid "Storage Devices"
 msgstr "Dispositivi di archiviazione"
 
+msgid "Unknown Drive"
+msgstr "Unità sconosciuta"
+
+msgid "Lanes"
+msgstr "Linee"
+
+msgid "Temp"
+msgstr "Temp"
+
+msgid "Firmware"
+msgstr "Firmware"
+
 msgid "Disk Partitions"
 msgstr "Partizioni del disco"
 
 msgid "Mounted on:"
 msgstr "Montato su:"
 
+msgid "Hostname"
+msgstr "Nome host"
+
+msgid "Desktop"
+msgstr "Desktop"
+
+msgid "Window Manager"
+msgstr "Gestore delle finestre"
+
+msgid "Shell"
+msgstr "Shell"
+
+msgid "Terminal"
+msgstr "Terminale"
+
+msgid "Init System"
+msgstr "Sistema di init"
+
+msgid "Session Type"
+msgstr "Tipo di sessione"
+
+msgid "Display Manager"
+msgstr "Display manager"
+
+msgid "Uptime"
+msgstr "Tempo di attività"
+
+msgid "Processes"
+msgstr "Processi"
+
+msgid "Packages"
+msgstr "Pacchetti"
+
+msgid "Locale"
+msgstr "Impostazioni locali"
+
+msgid "Motherboard"
+msgstr "Scheda madre"
+
+msgid "Firmware Vendor"
+msgstr "Fornitore firmware"
+
+msgid "Firmware Version"
+msgstr "Versione firmware"
+
+msgid "Date"
+msgstr "Data"
+
+msgid "Board Serial"
+msgstr "Numero di serie della scheda madre"
+
 msgid "No audio devices found"
 msgstr "Nessun dispositivo audio trovato"
+
+msgid "Unknown Audio Device"
+msgstr "Dispositivo audio sconosciuto"
+
+msgid "Connection"
+msgstr "Connessione"
 
 msgid "No network interfaces found"
 msgstr "Nessuna interfaccia di rete trovata"
@@ -136,11 +377,32 @@ msgstr "Nessuna interfaccia di rete trovata"
 msgid "Virtual Networks"
 msgstr "Reti virtuali"
 
+msgid "Interface"
+msgstr "Interfaccia"
+
+msgid "Battery"
+msgstr "Batteria"
+
 msgid "No battery detected (Desktop system)"
 msgstr "Nessuna batteria rilevata (sistema desktop)"
 
+msgid "Condition"
+msgstr "Condizione"
+
+msgid "Cycles"
+msgstr "Cicli"
+
+msgid "Voltage"
+msgstr "Tensione"
+
+msgid "Min Voltage"
+msgstr "Tensione minima"
+
 msgid "No Bluetooth devices found"
 msgstr "Nessun dispositivo Bluetooth trovato"
+
+msgid "Unknown Device"
+msgstr "Dispositivo sconosciuto"
 
 msgid "Connected Devices"
 msgstr "Dispositivi Connessi"
@@ -154,6 +416,9 @@ msgstr "Nessun dispositivo USB trovato"
 msgid "USB Hubs"
 msgstr "Hub USB"
 
+msgid "Mode"
+msgstr "Modalità"
+
 msgid "No PCI devices found"
 msgstr "Nessun dispositivo PCI trovato"
 
@@ -163,8 +428,23 @@ msgid_plural "System Controllers & Bridges ({count} devices)"
 msgstr[0] "Controller e bridge di sistema ({count} dispositivo)"
 msgstr[1] "Controller e bridge di sistema ({count} dispositivi)"
 
+msgid "Category"
+msgstr "Categoria"
+
+msgid "Class ID"
+msgstr "ID classe"
+
 msgid "No webcams found"
 msgstr "Nessuna webcam trovata"
+
+msgid "Format"
+msgstr "Formato"
+
+msgid "Colorspace"
+msgstr "Spazio colore"
+
+msgid "Max FPS"
+msgstr "FPS massimi"
 
 msgid "No printers configured"
 msgstr "Nessuna stampante configurata"
@@ -334,9 +614,6 @@ msgstr "Webcam"
 msgid "Camera devices"
 msgstr "Videocamere"
 
-msgid "Motherboard"
-msgstr "Scheda madre"
-
 msgid "Motherboard and BIOS information"
 msgstr "Informazioni su scheda madre e BIOS"
 
@@ -363,9 +640,6 @@ msgstr "Archiviazione"
 
 msgid "Storage devices"
 msgstr "Dispositivi di archiviazione"
-
-msgid "Battery"
-msgstr "Batteria"
 
 msgid "Battery status"
 msgstr "Stato della batteria"
@@ -438,9 +712,6 @@ msgstr "OK"
 
 msgid "Copy to clipboard"
 msgstr "Copia negli appunti"
-
-msgid "N/A"
-msgstr "N/D"
 
 msgid "Share Report Online"
 msgstr "Condividi rapporto online"
@@ -673,41 +944,11 @@ msgstr "Carica completa"
 msgid "Not charging"
 msgstr "Non in carica"
 
-msgid "Condition"
-msgstr "Condizione"
-
-msgid "Type"
-msgstr "Tipo"
-
-msgid "Cycles"
-msgstr "Cicli"
-
-msgid "Voltage"
-msgstr "Tensione"
-
-msgid "Min Voltage"
-msgstr "Tensione minima"
-
-msgid "Serial"
-msgstr "Numero di serie"
-
 msgid "No Bluetooth devices detected"
 msgstr "Nessun dispositivo Bluetooth rilevato"
 
 msgid "Unknown Bluetooth Device"
 msgstr "Dispositivo Bluetooth sconosciuto"
-
-msgid "Vendor"
-msgstr "Fornitore"
-
-msgid "Chip ID"
-msgstr "ID chip"
-
-msgid "Bus ID"
-msgstr "ID del bus"
-
-msgid "Driver"
-msgstr "Driver"
 
 msgid "info"
 msgstr "informazioni"
@@ -718,15 +959,6 @@ msgstr "Visualizza le informazioni sul dispositivo su Linux Hardware Database"
 msgid "No motherboard information available"
 msgstr "Nessuna informazione sulla scheda madre disponibile"
 
-msgid "Manufacturer"
-msgstr "Produttore"
-
-msgid "Firmware"
-msgstr "Firmware"
-
-msgid "Version"
-msgstr "Versione"
-
 msgid "BIOS Vendor"
 msgstr "Fornitore BIOS"
 
@@ -736,9 +968,6 @@ msgstr "Versione BIOS"
 msgid "BIOS Date"
 msgstr "Data del BIOS"
 
-msgid "Board Serial"
-msgstr "Numero di serie della scheda madre"
-
 msgid "UUID"
 msgstr "UUID"
 
@@ -747,12 +976,6 @@ msgstr "Nessun dispositivo PCI rilevato"
 
 msgid "Hardware Devices"
 msgstr "Dispositivi hardware"
-
-msgid "Unknown Device"
-msgstr "Dispositivo sconosciuto"
-
-msgid "Category"
-msgstr "Categoria"
 
 msgid "Rev"
 msgstr "Revisione"
@@ -791,23 +1014,8 @@ msgstr ""
 msgid "Used"
 msgstr "Usato"
 
-msgid "Size"
-msgstr "Dimensione"
-
 msgid "Free"
 msgstr "Libero"
-
-msgid "Distro"
-msgstr "Distribuzione"
-
-msgid "Video"
-msgstr "Video"
-
-msgid "Install Date"
-msgstr "Data di installazione"
-
-msgid "Kernel"
-msgstr "Kernel"
 
 msgid "=== Usage Overview ==="
 msgstr "=== Panoramica dell'uso ==="
@@ -851,45 +1059,6 @@ msgstr "Pacchetti Flatpak"
 msgid "Linux"
 msgstr "Linux"
 
-msgid "Hostname"
-msgstr "Nome host"
-
-msgid "Desktop"
-msgstr "Desktop"
-
-msgid "Shell"
-msgstr "Shell"
-
-msgid "Init System"
-msgstr "Sistema di init"
-
-msgid "Session Type"
-msgstr "Tipo di sessione"
-
-msgid "Uptime"
-msgstr "Tempo di attività"
-
-msgid "Window Manager"
-msgstr "Gestore delle finestre"
-
-msgid "Terminal"
-msgstr "Terminale"
-
-msgid "Display Manager"
-msgstr "Display manager"
-
-msgid "Compositor"
-msgstr "Compositore"
-
-msgid "Processes"
-msgstr "Processi"
-
-msgid "Packages"
-msgstr "Pacchetti"
-
-msgid "Locale"
-msgstr "Impostazioni locali"
-
 msgid "Top Processes"
 msgstr "Processi più attivi"
 
@@ -902,11 +1071,11 @@ msgstr "Pacchetti e repository"
 msgid "Active Repositories"
 msgstr "Repository attivi"
 
+msgid "Name"
+msgstr "Nome"
+
 msgid "Class"
 msgstr "Classe"
-
-msgid "Speed"
-msgstr "Velocità"
 
 msgid "Ports"
 msgstr "Porte"
@@ -926,9 +1095,6 @@ msgid_plural "{count} ports"
 msgstr[0] "{count} porta"
 msgstr[1] "{count} porte"
 
-msgid "Mode"
-msgstr "Modalità"
-
 #, python-brace-format
 msgid "System USB Controllers ({count} device)"
 msgid_plural "System USB Controllers ({count} devices)"
@@ -946,21 +1112,6 @@ msgstr ""
 "Consulta la compatibilità dei driver e i suggerimenti per la risoluzione dei "
 "problemi"
 
-msgid "Resolution"
-msgstr "Risoluzione"
-
-msgid "Format"
-msgstr "Formato"
-
-msgid "Colorspace"
-msgstr "Spazio colore"
-
-msgid "Max FPS"
-msgstr "FPS massimi"
-
-msgid "Driver Version"
-msgstr "Versione del driver"
-
 #, python-format
 msgid "Driver: %s"
 msgstr "Driver: %s"
@@ -969,15 +1120,8 @@ msgstr "Driver: %s"
 msgid "Search Results for \"%s\""
 msgstr "Risultati della ricerca per «%s»"
 
-#, python-format
-msgid "%(cores)s cores, %(threads)s threads"
-msgstr "%(cores)s core, %(threads)s thread"
-
 msgid "System Memory"
 msgstr "Memoria di sistema"
-
-msgid "Slot"
-msgstr "Slot"
 
 msgid "Part Number"
 msgstr "Codice articolo"
@@ -1030,17 +1174,11 @@ msgstr[1] "Visualizzazione di tutte le %d righe"
 msgid "No audio information available"
 msgstr "Nessuna informazione audio disponibile"
 
-msgid "Unknown Audio Device"
-msgstr "Dispositivo audio sconosciuto"
-
 msgid "USB"
 msgstr "USB"
 
 msgid "PCIe"
 msgstr "PCIe"
-
-msgid "Class ID"
-msgstr "ID classe"
 
 msgid "Copy device info"
 msgstr "Copia informazioni dispositivo"
@@ -1053,39 +1191,6 @@ msgstr "Nessuna informazione sulla CPU disponibile"
 
 msgid "Copy CPU info"
 msgstr "Copia informazioni CPU"
-
-msgid "Cores"
-msgstr "Core"
-
-msgid "Architecture"
-msgstr "Architettura"
-
-msgid "Bits"
-msgstr "Bit"
-
-msgid "Generation"
-msgstr "Generazione"
-
-msgid "Process"
-msgstr "Processo produttivo"
-
-msgid "Built"
-msgstr "Produzione"
-
-msgid "Scaling"
-msgstr "Scalatura della frequenza"
-
-msgid "Family"
-msgstr "Famiglia"
-
-msgid "Model ID"
-msgstr "ID modello"
-
-msgid "Stepping"
-msgstr "Stepping"
-
-msgid "Microcode"
-msgstr "Microcodice"
 
 msgid "Bogomips"
 msgstr "Bogomips"
@@ -1114,15 +1219,6 @@ msgstr "Cache L3:"
 msgid "No disk information available"
 msgstr "Nessuna informazione sul disco disponibile"
 
-msgid "Unknown Drive"
-msgstr "Unità sconosciuta"
-
-msgid "Lanes"
-msgstr "Linee"
-
-msgid "Temp"
-msgstr "Temp"
-
 msgid "Mounted Partitions"
 msgstr "Partizioni montate"
 
@@ -1135,74 +1231,11 @@ msgstr "Nessuna informazione GPU disponibile"
 msgid "No GPU devices found"
 msgstr "Nessun dispositivo GPU trovato"
 
-msgid "Unknown GPU"
-msgstr "GPU sconosciuta"
-
-msgid "Video Memory"
-msgstr "Memoria video"
-
-msgid "Active Ports"
-msgstr "Porte attive"
-
-msgid "Empty Ports"
-msgstr "Porte vuote"
-
-msgid "Monitor"
-msgstr "Monitor"
-
-msgid "Model"
-msgstr "Modello"
-
-msgid "Refresh Rate"
-msgstr "Frequenza di aggiornamento"
-
-msgid "Diagonal"
-msgstr "Diagonale"
-
-msgid "Aspect Ratio"
-msgstr "Rapporto d'aspetto"
-
 msgid "DPI"
 msgstr "DPI"
 
-msgid "Gamma"
-msgstr "Gamma"
-
-msgid "Built Year"
-msgstr "Anno di produzione"
-
-msgid "Max Resolution"
-msgstr "Risoluzione massima"
-
-msgid "Min Resolution"
-msgstr "Risoluzione minima"
-
-msgid "Mapped"
-msgstr "Uscita"
-
-msgid "Display"
-msgstr "Display"
-
-msgid "With"
-msgstr "Con"
-
-msgid "Driver Loaded"
-msgstr "Driver caricato"
-
 msgid "GPU"
 msgstr "GPU"
-
-msgid "Compatibility"
-msgstr "Compatibilità"
-
-msgid "GLX Version"
-msgstr "Versione GLX"
-
-msgid "Direct Render"
-msgstr "Rendering diretto"
-
-msgid "Renderer"
-msgstr "Renderer"
 
 msgid "Device Type"
 msgstr "Tipo di dispositivo"
@@ -1219,23 +1252,8 @@ msgstr "Copia informazioni sulla memoria"
 msgid "used"
 msgstr "utilizzato"
 
-msgid "Capacity"
-msgstr "Capacità"
-
-msgid "Modules"
-msgstr "Moduli"
-
-msgid "Slots"
-msgstr "Slot"
-
-msgid "Max Module Size"
-msgstr "Dimensione massima del modulo"
-
 msgid "ECC"
 msgstr "ECC"
-
-msgid "Volts"
-msgstr "Volt"
 
 msgid "Swap / ZRAM"
 msgstr "Swap / ZRAM"
@@ -1287,9 +1305,6 @@ msgstr "Nessun dispositivo di rete trovato"
 
 msgid "Unknown Network Device"
 msgstr "Dispositivo di rete sconosciuto"
-
-msgid "Interface"
-msgstr "Interfaccia"
 
 msgid "MAC"
 msgstr "MAC"

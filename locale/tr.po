@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-hardware-info\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 19:27-0300\n"
+"POT-Creation-Date: 2026-11-27 19:34-0300\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: tr\n"
@@ -55,8 +55,63 @@ msgstr "Boş:"
 msgid "System Info"
 msgstr "Sistem Bilgisi"
 
+msgid "Distro"
+msgstr "Dağıtım"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "Install Date"
+msgstr "Kurulum Tarihi"
+
+msgid "Kernel"
+msgstr "Çekirdek"
+
+msgid "Cores"
+msgstr "Çekirdekler"
+
+#, python-format
+msgid "%(cores)s cores, %(threads)s threads"
+msgstr "%(cores)s çekirdek, %(threads)s iş parçacığı"
+
+msgid "Architecture"
+msgstr "Mimari"
+
+msgid "Bits"
+msgstr "Bit"
+
+msgid "Speed"
+msgstr "Hız"
+
+msgid "Generation"
+msgstr "Nesil"
+
+msgid "Process"
+msgstr "Üretim Süreci"
+
+msgid "Built"
+msgstr "Üretim"
+
+msgid "Scaling"
+msgstr "Ölçekleme"
+
 msgid "Cache"
 msgstr "Önbellek"
+
+msgid "Type"
+msgstr "Tür"
+
+msgid "Family"
+msgstr "Aile"
+
+msgid "Model ID"
+msgstr "Model Kimliği"
+
+msgid "Stepping"
+msgstr "Stepping"
+
+msgid "Microcode"
+msgstr "Mikrokod"
 
 msgid "Technical Details"
 msgstr "Teknik Detaylar"
@@ -82,11 +137,104 @@ msgstr "Grafik aygıtı bulunamadı"
 msgid "Shared"
 msgstr "Paylaşımlı"
 
+msgid "Vendor"
+msgstr "Tedarikçi"
+
+msgid "Driver"
+msgstr "Sürücü"
+
+msgid "Driver Version"
+msgstr "Sürücü Sürümü"
+
+msgid "Video Memory"
+msgstr "Video Belleği"
+
+msgid "Bus ID"
+msgstr "Veriyolu Kimliği"
+
+msgid "Chip ID"
+msgstr "Çip Kimliği"
+
+msgid "Active Ports"
+msgstr "Etkin Portlar"
+
+msgid "Empty Ports"
+msgstr "Boş Portlar"
+
+msgid "Unknown GPU"
+msgstr "Bilinmeyen GPU"
+
 msgid "Monitors"
 msgstr "Monitörler"
 
+msgid "Monitor"
+msgstr "Monitör"
+
+msgid "Model"
+msgstr "Model"
+
+msgid "Resolution"
+msgstr "Çözünürlük"
+
+msgid "Refresh Rate"
+msgstr "Yenileme Hızı"
+
+msgid "Size"
+msgstr "Boyut"
+
+msgid "Diagonal"
+msgstr "Köşegen"
+
+msgid "Aspect Ratio"
+msgstr "En-Boy Oranı"
+
+msgid "Gamma"
+msgstr "Gamma"
+
+msgid "Built Year"
+msgstr "Yapım Yılı"
+
+msgid "Max Resolution"
+msgstr "Maksimum Çözünürlük"
+
+msgid "Min Resolution"
+msgstr "Minimum Çözünürlük"
+
+msgid "Serial"
+msgstr "Seri numarası"
+
+msgid "Mapped"
+msgstr "Çıkış"
+
+msgid "Display"
+msgstr "Görüntü Sunucusu"
+
+msgid "With"
+msgstr "İle"
+
+msgid "Compositor"
+msgstr "Kompozitör"
+
+msgid "Driver Loaded"
+msgstr "Yüklü Sürücü"
+
 msgid "Display Server"
 msgstr "Görüntü Sunucusu"
+
+msgid "Version"
+msgstr "Sürüm"
+
+msgid "Compatibility"
+msgstr "Uyumluluk"
+
+msgid "GLX Version"
+msgstr "GLX Sürümü"
+
+msgid "Direct Render"
+msgstr "Doğrudan İşleme"
+
+msgid "Renderer"
+msgstr "İşleyici"
 
 msgid "OpenGL"
 msgstr "OpenGL"
@@ -100,6 +248,9 @@ msgstr "Vulkan"
 msgid "EGL"
 msgstr "EGL"
 
+msgid "N/A"
+msgstr "Yok"
+
 msgid "Memory Usage"
 msgstr "Bellek Kullanımı"
 
@@ -108,6 +259,27 @@ msgstr "Toplam:"
 
 msgid "General Information"
 msgstr "Genel Bilgiler"
+
+msgid "Capacity"
+msgstr "Kapasite"
+
+msgid "Modules"
+msgstr "Modüller"
+
+msgid "Max Module Size"
+msgstr "Maksimum Modül Boyutu"
+
+msgid "Slots"
+msgstr "Yuvalar"
+
+msgid "Slot"
+msgstr "Yuva"
+
+msgid "Volts"
+msgstr "Volt"
+
+msgid "Manufacturer"
+msgstr "Üretici"
 
 msgid "Memory Modules"
 msgstr "Bellek Modülleri"
@@ -121,14 +293,83 @@ msgstr "Toplam Depolama:"
 msgid "Storage Devices"
 msgstr "Depolama Aygıtları"
 
+msgid "Unknown Drive"
+msgstr "Bilinmeyen Sürücü"
+
+msgid "Lanes"
+msgstr "Hatlar"
+
+msgid "Temp"
+msgstr "Sıcaklık"
+
+msgid "Firmware"
+msgstr "Donanım yazılımı"
+
 msgid "Disk Partitions"
 msgstr "Disk Bölümleri"
 
 msgid "Mounted on:"
 msgstr "Bağlama noktası:"
 
+msgid "Hostname"
+msgstr "Ana bilgisayar adı"
+
+msgid "Desktop"
+msgstr "Masaüstü"
+
+msgid "Window Manager"
+msgstr "Pencere Yöneticisi"
+
+msgid "Shell"
+msgstr "Kabuk"
+
+msgid "Terminal"
+msgstr "Terminal"
+
+msgid "Init System"
+msgstr "Init Sistemi"
+
+msgid "Session Type"
+msgstr "Oturum Türü"
+
+msgid "Display Manager"
+msgstr "Ekran Yöneticisi"
+
+msgid "Uptime"
+msgstr "Çalışma Süresi"
+
+msgid "Processes"
+msgstr "Süreçler"
+
+msgid "Packages"
+msgstr "Paketler"
+
+msgid "Locale"
+msgstr "Yerel ayar"
+
+msgid "Motherboard"
+msgstr "Anakart"
+
+msgid "Firmware Vendor"
+msgstr "Donanım Yazılımı Tedarikçisi"
+
+msgid "Firmware Version"
+msgstr "Donanım Yazılımı Sürümü"
+
+msgid "Date"
+msgstr "Tarih"
+
+msgid "Board Serial"
+msgstr "Anakart Seri Numarası"
+
 msgid "No audio devices found"
 msgstr "Ses aygıtı bulunamadı"
+
+msgid "Unknown Audio Device"
+msgstr "Bilinmeyen Ses Aygıtı"
+
+msgid "Connection"
+msgstr "Bağlantı"
 
 msgid "No network interfaces found"
 msgstr "Ağ arayüzü bulunamadı"
@@ -136,11 +377,32 @@ msgstr "Ağ arayüzü bulunamadı"
 msgid "Virtual Networks"
 msgstr "Sanal Ağlar"
 
+msgid "Interface"
+msgstr "Arayüz"
+
+msgid "Battery"
+msgstr "Pil"
+
 msgid "No battery detected (Desktop system)"
 msgstr "Pil bulunamadı (Masaüstü sistemi)"
 
+msgid "Condition"
+msgstr "Sağlık"
+
+msgid "Cycles"
+msgstr "Döngü Sayısı"
+
+msgid "Voltage"
+msgstr "Gerilim"
+
+msgid "Min Voltage"
+msgstr "Min Gerilim"
+
 msgid "No Bluetooth devices found"
 msgstr "Bluetooth aygıtı bulunamadı"
+
+msgid "Unknown Device"
+msgstr "Bilinmeyen Aygıt"
 
 msgid "Connected Devices"
 msgstr "Bağlı Aygıtlar"
@@ -154,6 +416,9 @@ msgstr "USB aygıtı bulunamadı"
 msgid "USB Hubs"
 msgstr "USB Hub'ları"
 
+msgid "Mode"
+msgstr "Mod"
+
 msgid "No PCI devices found"
 msgstr "PCI aygıtı bulunamadı"
 
@@ -162,8 +427,23 @@ msgid "System Controllers & Bridges ({count} device)"
 msgid_plural "System Controllers & Bridges ({count} devices)"
 msgstr[0] "Sistem Denetleyicileri ve Köprüler ({count} aygıt)"
 
+msgid "Category"
+msgstr "Kategori"
+
+msgid "Class ID"
+msgstr "Sınıf Kimliği"
+
 msgid "No webcams found"
 msgstr "Web kamerası bulunamadı"
+
+msgid "Format"
+msgstr "Biçim"
+
+msgid "Colorspace"
+msgstr "Renk alanı"
+
+msgid "Max FPS"
+msgstr "Maks FPS"
 
 msgid "No printers configured"
 msgstr "Yapılandırılmış yazıcı yok"
@@ -331,9 +611,6 @@ msgstr "Web Kameraları"
 msgid "Camera devices"
 msgstr "Kamera aygıtları"
 
-msgid "Motherboard"
-msgstr "Anakart"
-
 msgid "Motherboard and BIOS information"
 msgstr "Anakart ve BIOS bilgileri"
 
@@ -360,9 +637,6 @@ msgstr "Depolama"
 
 msgid "Storage devices"
 msgstr "Depolama aygıtları"
-
-msgid "Battery"
-msgstr "Pil"
 
 msgid "Battery status"
 msgstr "Pil durumu"
@@ -435,9 +709,6 @@ msgstr "Tamam"
 
 msgid "Copy to clipboard"
 msgstr "Panoya kopyala"
-
-msgid "N/A"
-msgstr "Yok"
 
 msgid "Share Report Online"
 msgstr "Raporu Çevrimiçi Paylaş"
@@ -670,41 +941,11 @@ msgstr "Dolu"
 msgid "Not charging"
 msgstr "Şarj olmuyor"
 
-msgid "Condition"
-msgstr "Sağlık"
-
-msgid "Type"
-msgstr "Tür"
-
-msgid "Cycles"
-msgstr "Döngü Sayısı"
-
-msgid "Voltage"
-msgstr "Gerilim"
-
-msgid "Min Voltage"
-msgstr "Min Gerilim"
-
-msgid "Serial"
-msgstr "Seri numarası"
-
 msgid "No Bluetooth devices detected"
 msgstr "Bluetooth aygıtı algılanmadı"
 
 msgid "Unknown Bluetooth Device"
 msgstr "Bilinmeyen Bluetooth Aygıtı"
-
-msgid "Vendor"
-msgstr "Tedarikçi"
-
-msgid "Chip ID"
-msgstr "Çip Kimliği"
-
-msgid "Bus ID"
-msgstr "Veriyolu Kimliği"
-
-msgid "Driver"
-msgstr "Sürücü"
 
 msgid "info"
 msgstr "bilgi"
@@ -715,15 +956,6 @@ msgstr "Linux Donanım Veritabanında aygıt bilgilerini görüntüle"
 msgid "No motherboard information available"
 msgstr "Anakart bilgisi mevcut değil"
 
-msgid "Manufacturer"
-msgstr "Üretici"
-
-msgid "Firmware"
-msgstr "Donanım yazılımı"
-
-msgid "Version"
-msgstr "Sürüm"
-
 msgid "BIOS Vendor"
 msgstr "BIOS Tedarikçisi"
 
@@ -733,9 +965,6 @@ msgstr "BIOS Sürümü"
 msgid "BIOS Date"
 msgstr "BIOS Tarihi"
 
-msgid "Board Serial"
-msgstr "Anakart Seri Numarası"
-
 msgid "UUID"
 msgstr "UUID"
 
@@ -744,12 +973,6 @@ msgstr "PCI aygıtı algılanmadı"
 
 msgid "Hardware Devices"
 msgstr "Donanım Aygıtları"
-
-msgid "Unknown Device"
-msgstr "Bilinmeyen Aygıt"
-
-msgid "Category"
-msgstr "Kategori"
 
 msgid "Rev"
 msgstr "Revizyon"
@@ -788,23 +1011,8 @@ msgstr ""
 msgid "Used"
 msgstr "Kullanılan"
 
-msgid "Size"
-msgstr "Boyut"
-
 msgid "Free"
 msgstr "Boş"
-
-msgid "Distro"
-msgstr "Dağıtım"
-
-msgid "Video"
-msgstr "Video"
-
-msgid "Install Date"
-msgstr "Kurulum Tarihi"
-
-msgid "Kernel"
-msgstr "Çekirdek"
 
 msgid "=== Usage Overview ==="
 msgstr "=== Kullanıma Genel Bakış ==="
@@ -848,45 +1056,6 @@ msgstr "Flatpak Paketleri"
 msgid "Linux"
 msgstr "Linux"
 
-msgid "Hostname"
-msgstr "Ana bilgisayar adı"
-
-msgid "Desktop"
-msgstr "Masaüstü"
-
-msgid "Shell"
-msgstr "Kabuk"
-
-msgid "Init System"
-msgstr "Init Sistemi"
-
-msgid "Session Type"
-msgstr "Oturum Türü"
-
-msgid "Uptime"
-msgstr "Çalışma Süresi"
-
-msgid "Window Manager"
-msgstr "Pencere Yöneticisi"
-
-msgid "Terminal"
-msgstr "Terminal"
-
-msgid "Display Manager"
-msgstr "Ekran Yöneticisi"
-
-msgid "Compositor"
-msgstr "Kompozitör"
-
-msgid "Processes"
-msgstr "Süreçler"
-
-msgid "Packages"
-msgstr "Paketler"
-
-msgid "Locale"
-msgstr "Yerel ayar"
-
 msgid "Top Processes"
 msgstr "En Yoğun Süreçler"
 
@@ -899,11 +1068,11 @@ msgstr "Paketler ve Depolar"
 msgid "Active Repositories"
 msgstr "Aktif Depolar"
 
+msgid "Name"
+msgstr "Ad"
+
 msgid "Class"
 msgstr "Sınıf"
-
-msgid "Speed"
-msgstr "Hız"
 
 msgid "Ports"
 msgstr "Portlar"
@@ -922,9 +1091,6 @@ msgid "{count} port"
 msgid_plural "{count} ports"
 msgstr[0] "{count} port"
 
-msgid "Mode"
-msgstr "Mod"
-
 #, python-brace-format
 msgid "System USB Controllers ({count} device)"
 msgid_plural "System USB Controllers ({count} devices)"
@@ -940,21 +1106,6 @@ msgstr ""
 "Linux Donanım Veritabanında aygıt bilgilerini görüntüle\n"
 "Sürücü uyumluluğunu ve sorun giderme ipuçlarını görün"
 
-msgid "Resolution"
-msgstr "Çözünürlük"
-
-msgid "Format"
-msgstr "Biçim"
-
-msgid "Colorspace"
-msgstr "Renk alanı"
-
-msgid "Max FPS"
-msgstr "Maks FPS"
-
-msgid "Driver Version"
-msgstr "Sürücü Sürümü"
-
 #, python-format
 msgid "Driver: %s"
 msgstr "Sürücü: %s"
@@ -963,15 +1114,8 @@ msgstr "Sürücü: %s"
 msgid "Search Results for \"%s\""
 msgstr "“%s” İçin Arama Sonuçları"
 
-#, python-format
-msgid "%(cores)s cores, %(threads)s threads"
-msgstr "%(cores)s çekirdek, %(threads)s iş parçacığı"
-
 msgid "System Memory"
 msgstr "Sistem Belleği"
-
-msgid "Slot"
-msgstr "Yuva"
 
 msgid "Part Number"
 msgstr "Parça Numarası"
@@ -1022,17 +1166,11 @@ msgstr[0] "%d satırın tümü gösteriliyor"
 msgid "No audio information available"
 msgstr "Ses bilgisi mevcut değil"
 
-msgid "Unknown Audio Device"
-msgstr "Bilinmeyen Ses Aygıtı"
-
 msgid "USB"
 msgstr "USB"
 
 msgid "PCIe"
 msgstr "PCIe"
-
-msgid "Class ID"
-msgstr "Sınıf Kimliği"
 
 msgid "Copy device info"
 msgstr "Aygıt bilgilerini kopyala"
@@ -1045,39 +1183,6 @@ msgstr "CPU bilgisi mevcut değil"
 
 msgid "Copy CPU info"
 msgstr "CPU bilgilerini kopyala"
-
-msgid "Cores"
-msgstr "Çekirdekler"
-
-msgid "Architecture"
-msgstr "Mimari"
-
-msgid "Bits"
-msgstr "Bit"
-
-msgid "Generation"
-msgstr "Nesil"
-
-msgid "Process"
-msgstr "Üretim Süreci"
-
-msgid "Built"
-msgstr "Üretim"
-
-msgid "Scaling"
-msgstr "Ölçekleme"
-
-msgid "Family"
-msgstr "Aile"
-
-msgid "Model ID"
-msgstr "Model Kimliği"
-
-msgid "Stepping"
-msgstr "Stepping"
-
-msgid "Microcode"
-msgstr "Mikrokod"
 
 msgid "Bogomips"
 msgstr "Bogomips"
@@ -1106,15 +1211,6 @@ msgstr "L3 Önbellek:"
 msgid "No disk information available"
 msgstr "Disk bilgisi mevcut değil"
 
-msgid "Unknown Drive"
-msgstr "Bilinmeyen Sürücü"
-
-msgid "Lanes"
-msgstr "Hatlar"
-
-msgid "Temp"
-msgstr "Sıcaklık"
-
 msgid "Mounted Partitions"
 msgstr "Bağlı Bölümler"
 
@@ -1127,74 +1223,11 @@ msgstr "GPU bilgisi mevcut değil"
 msgid "No GPU devices found"
 msgstr "GPU aygıtı bulunamadı"
 
-msgid "Unknown GPU"
-msgstr "Bilinmeyen GPU"
-
-msgid "Video Memory"
-msgstr "Video Belleği"
-
-msgid "Active Ports"
-msgstr "Etkin Portlar"
-
-msgid "Empty Ports"
-msgstr "Boş Portlar"
-
-msgid "Monitor"
-msgstr "Monitör"
-
-msgid "Model"
-msgstr "Model"
-
-msgid "Refresh Rate"
-msgstr "Yenileme Hızı"
-
-msgid "Diagonal"
-msgstr "Köşegen"
-
-msgid "Aspect Ratio"
-msgstr "En-Boy Oranı"
-
 msgid "DPI"
 msgstr "DPI"
 
-msgid "Gamma"
-msgstr "Gamma"
-
-msgid "Built Year"
-msgstr "Yapım Yılı"
-
-msgid "Max Resolution"
-msgstr "Maksimum Çözünürlük"
-
-msgid "Min Resolution"
-msgstr "Minimum Çözünürlük"
-
-msgid "Mapped"
-msgstr "Çıkış"
-
-msgid "Display"
-msgstr "Görüntü Sunucusu"
-
-msgid "With"
-msgstr "İle"
-
-msgid "Driver Loaded"
-msgstr "Yüklü Sürücü"
-
 msgid "GPU"
 msgstr "GPU"
-
-msgid "Compatibility"
-msgstr "Uyumluluk"
-
-msgid "GLX Version"
-msgstr "GLX Sürümü"
-
-msgid "Direct Render"
-msgstr "Doğrudan İşleme"
-
-msgid "Renderer"
-msgstr "İşleyici"
 
 msgid "Device Type"
 msgstr "Aygıt Türü"
@@ -1211,23 +1244,8 @@ msgstr "Bellek bilgilerini kopyala"
 msgid "used"
 msgstr "kullanımda"
 
-msgid "Capacity"
-msgstr "Kapasite"
-
-msgid "Modules"
-msgstr "Modüller"
-
-msgid "Slots"
-msgstr "Yuvalar"
-
-msgid "Max Module Size"
-msgstr "Maksimum Modül Boyutu"
-
 msgid "ECC"
 msgstr "ECC"
-
-msgid "Volts"
-msgstr "Volt"
 
 msgid "Swap / ZRAM"
 msgstr "Takas / ZRAM"
@@ -1279,9 +1297,6 @@ msgstr "Ağ aygıtı bulunamadı"
 
 msgid "Unknown Network Device"
 msgstr "Bilinmeyen Ağ Aygıtı"
-
-msgid "Interface"
-msgstr "Arayüz"
 
 msgid "MAC"
 msgstr "MAC"
