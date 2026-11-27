@@ -30,6 +30,19 @@ def test_fstab_credentials_masked() -> None:
     assert fstab["entries"][0]["options"] == "umask=0077"
 
 
+def test_mhwd_kernels_without_drivers() -> None:
+    collector = SystemCollector()
+    replies = {
+        ("mhwd", "-li"): (False, "", "error"),
+        ("mhwd-kernel", "-li"): (True, "\x1b[1m* linux612\x1b[0m", ""),
+    }
+    with patch.object(collector, "command_exists", return_value=True), \
+         patch.object(collector, "run_command", side_effect=lambda cmd, **_: replies[tuple(cmd)]):
+        mhwd = collector.collect_mhwd()
+
+    assert mhwd["installed_kernels"] == "* linux612"
+
+
 def test_journal_read_is_bounded() -> None:
     collector = LogsCollector()
     with patch.object(collector, "command_exists", return_value=True), \

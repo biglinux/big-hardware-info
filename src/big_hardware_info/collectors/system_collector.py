@@ -182,7 +182,6 @@ class SystemCollector(BaseCollector):
         success, stdout, _ = self.run_command(["mhwd", "-li"])
         if success:
             # Remove ANSI escape codes
-            import re
             clean = re.sub(r'\x1B\[[0-9;]*[mG]', '', stdout)
             result["installed_drivers"] = clean
         
