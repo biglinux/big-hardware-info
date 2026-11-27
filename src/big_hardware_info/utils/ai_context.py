@@ -53,6 +53,10 @@ _UUID_RE = re.compile(
     r"\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b",
     re.IGNORECASE,
 )
+# Parsed fields hold bare values ("S4EWNX0R123456") no label pattern can
+# recognize; inxi -z writes the same marker for what it filters.
+_IDENTIFIER_KEYS = frozenset({"serial", "mac", "ip", "ipv6"})
+_FILTERED = "<filter>"
 _HOMEDIR_RE = re.compile(r"/home/[^/\s]+")
 _HEX_ADDR_RE = re.compile(r"\b0x[0-9a-f]{4,}\b", re.IGNORECASE)
 _PID_RE = re.compile(r"\[\d+\]")
@@ -384,7 +388,11 @@ def redact_identifiers(value: Any) -> Any:
         text = _IPV6_RE.sub("<ipv6>", text)
         return _SERIAL_RE.sub(r"\1<serial>", text)
     if isinstance(value, dict):
-        return {key: redact_identifiers(item) for key, item in value.items()}
+        return {
+            key: _FILTERED if key in _IDENTIFIER_KEYS and item and isinstance(item, str)
+            else redact_identifiers(item)
+            for key, item in value.items()
+        }
     if isinstance(value, list):
         return [redact_identifiers(item) for item in value]
     return value

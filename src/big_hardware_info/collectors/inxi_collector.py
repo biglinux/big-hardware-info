@@ -28,7 +28,6 @@ def _build_inxi_command(report_args: list[str], filter_sensitive: bool = False) 
 # the command surface small.
 INXI_COMMAND = _build_inxi_command(["-Fxxx", "-v8"])
 INXI_COMMAND_FILTERED = _build_inxi_command(["-Fxxx", "-v8"], filter_sensitive=True)
-INXI_COMMAND_FALLBACK = _build_inxi_command(["-Fxxx"])
 
 
 INXI_SECTION_FALLBACKS = (
@@ -120,7 +119,9 @@ class InxiCollector(BaseCollector):
                 )
 
         logger.info("Trying fallback inxi command with simpler options")
-        success, stdout, stderr = self.run_command(INXI_COMMAND_FALLBACK, timeout=30)
+        success, stdout, stderr = self.run_command(
+            _build_inxi_command(["-Fxxx"], filter_sensitive), timeout=30,
+        )
 
         if success and stdout and not _looks_like_inxi_failure(stdout):
             try:
