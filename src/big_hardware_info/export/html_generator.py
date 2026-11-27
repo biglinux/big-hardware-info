@@ -1586,11 +1586,11 @@ class HtmlGenerator:
                 
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
                     <div class="box-vertical">
-                        <div class="caption dim-label">Vendor</div>
+                        <div class="caption dim-label">{_("Vendor")}</div>
                         <div>{device.get("vendor", "")}</div>
                     </div>
                     <div class="box-vertical">
-                        <div class="caption dim-label">Driver</div>
+                        <div class="caption dim-label">{_("Driver")}</div>
                         <div>{device.get("driver", _("N/A"))}</div>
                     </div>
                     {self._create_spec_item(_("Bus ID"), device.get("bus_id", ""))}
@@ -3398,7 +3398,13 @@ class HtmlGenerator:
         url = linux_hardware_url(dev_type, chip_id)
         if not url:
             return ""
-        return f'<a href="{url}" class="info-btn" target="_blank" title="View on Linux Hardware Database">info</a>'
+        hint = html_utils.escape(
+            _(
+                "View device info on Linux Hardware Database\n"
+                "See driver compatibility and troubleshooting tips"
+            )
+        )
+        return f'<a href="{url}" class="info-btn" target="_blank" title="{hint}">{_("info")}</a>'
 
 
 # Template indentation before a tag; command output arrives escaped, so a
