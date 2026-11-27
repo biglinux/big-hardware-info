@@ -108,6 +108,9 @@ def show_privacy_export_dialog(
     switch_box.append(switch_label)
 
     sensitive_switch = Gtk.Switch()
+    sensitive_switch.update_property(
+        [Gtk.AccessibleProperty.LABEL], [switch_label.get_label()],
+    )
     sensitive_switch.set_active(False)
     sensitive_switch.set_valign(Gtk.Align.CENTER)
     switch_box.append(sensitive_switch)
