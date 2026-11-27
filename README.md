@@ -99,7 +99,6 @@ A modern GTK4/Adwaita application for viewing and sharing comprehensive hardware
 - **[libadwaita](https://gnome.pages.gitlab.gnome.org/libadwaita/)** - GNOME design patterns
 - **[inxi](https://github.com/smxi/inxi)** - System information backend
 - **[Python 3](https://python.org/)** - Programming language
-- **[Cairo](https://cairographics.org/)** - 2D graphics library for charts
 
 ## 📋 Requirements
 
