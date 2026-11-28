@@ -1,10 +1,7 @@
-"""End-to-end smoke test for MainWindow with partial/dirty data.
+"""MainWindow renders every section from partial or corrupt data.
 
-This is the regression test for the "no items appear at startup" bug. It
-spins up the real MainWindow (GTK), feeds it deliberately corrupt data
-(``memory=None``, missing inxi sections), and asserts that every section
-in the registry still produced a widget. Before the fault isolation fix
-the count was near zero.
+The real window gets ``memory=None`` and missing inxi sections, and every
+section in the registry must still produce a widget.
 """
 
 from __future__ import annotations
@@ -26,13 +23,13 @@ def test_window_survives_broken_data(
     from gi.repository import Adw, Gio, GLib
 
     from big_hardware_info.collectors import HardwareCollector
+    from big_hardware_info.config import AppConfig
     from big_hardware_info.ui import MainWindow, sections
-    from big_hardware_info.utils.config import AppConfig
 
     # The window saves its size; keep that out of the runner's own settings.
     monkeypatch.setattr("gi.repository.GLib.get_user_config_dir", lambda: str(tmp_path))
 
-    # Stub the collector — we don't want real hardware calls during tests.
+    # No real hardware calls during tests.
     def fake_collect(self, progress_callback=None):
         return {
             "inxi_error": "simulated",

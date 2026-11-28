@@ -1,4 +1,4 @@
-"""Hardware Reporter export package."""
+"""The HTML report and its upload."""
 
 from .html_generator import HtmlGenerator, write_html_report
 from .uploader import upload_to_filebin

@@ -1,10 +1,8 @@
-"""AI Help section: searchable, grouped list of ready-made chatbot prompts.
+"""AI Help section: a searchable list of ready-made chatbot prompts.
 
-UX:
-    [ Heading + didactic intro ]
-    [ Search bar — filters rows by title/keyword/category ]
-    [ PreferencesGroup per category, ActionRow per prompt ]
-    Row click → dialog with editable text, language hint, Copy / Reset / Close.
+An intro, a search entry that filters by title, keyword and category, and
+one preferences group per category; a row opens an editor to adjust and
+copy the prompt.
 """
 
 from __future__ import annotations
@@ -15,16 +13,16 @@ gi.require_version("Adw", "1")
 gi.require_version("Gtk", "4.0")
 from gi.repository import Adw, GLib, Gtk
 
-from big_hardware_info.ui import builders as ui
-from big_hardware_info.ui.renderers.base import SectionRenderer
-from big_hardware_info.utils.ai_prompts import (
+from big_hardware_info.ai_prompts import (
     CATEGORIES,
     Prompt,
     build_full_check_prompt,
     build_prompts,
     detect_reply_language,
 )
-from big_hardware_info.utils.i18n import _
+from big_hardware_info.i18n import _
+from big_hardware_info.ui import builders as ui
+from big_hardware_info.ui.renderers.base import SectionRenderer
 
 
 class AiHelpRenderer(SectionRenderer):
@@ -72,7 +70,7 @@ class AiHelpRenderer(SectionRenderer):
         if query.strip():
             expander.set_expanded(True)
 
-    # ---------------- intro -------------------------------------------------
+    # intro
 
     def _build_intro(self, lang: str, count: int) -> Gtk.Widget:
         wrapper = ui.box(vertical=True, spacing=8)
@@ -106,7 +104,7 @@ class AiHelpRenderer(SectionRenderer):
         )
         return entry
 
-    # ---------------- groups ------------------------------------------------
+    # groups
 
     def _build_groups(
         self,
@@ -138,18 +136,16 @@ class AiHelpRenderer(SectionRenderer):
 
     def _build_row(self, prompt: Prompt) -> Adw.ActionRow:
         row = Adw.ActionRow()
+        row.set_use_markup(False)
         row.set_title(prompt.title)
         row.set_subtitle(prompt.summary)
         row.set_activatable(True)
 
-        copy_btn = Gtk.Button.new_from_icon_name("edit-copy-symbolic")
-        copy_btn.set_tooltip_text(_("Copy prompt to clipboard"))
-        copy_btn.set_valign(Gtk.Align.CENTER)
-        copy_btn.add_css_class("flat")
-        copy_btn.connect(
-            "clicked",
-            lambda _b, p=prompt: self.copy_to_clipboard(p.body, p.title),
+        copy_btn = ui.copy_button(
+            tooltip=_("Copy prompt to clipboard"),
+            on_click=lambda _b, p=prompt: self.copy_to_clipboard(p.body),
         )
+        copy_btn.set_valign(Gtk.Align.CENTER)
         row.add_suffix(copy_btn)
 
         edit_btn = Gtk.Button.new_from_icon_name("document-edit-symbolic")
@@ -167,7 +163,7 @@ class AiHelpRenderer(SectionRenderer):
         row._prompt_search_text = self._prompt_search_text(prompt)  # type: ignore[attr-defined]
         return row
 
-    # ---------------- search ------------------------------------------------
+    # search
 
     def _prompt_search_text(self, prompt: Prompt) -> str:
         return " ".join(
@@ -205,7 +201,7 @@ class AiHelpRenderer(SectionRenderer):
                 stack.append(child)
                 child = child.get_next_sibling()
 
-    # ---------------- dialog ------------------------------------------------
+    # dialog
 
     def _open_dialog(self, prompt: Prompt) -> None:
         dialog = Adw.Dialog()
@@ -269,10 +265,12 @@ class AiHelpRenderer(SectionRenderer):
 
         copy_btn = Gtk.Button.new_with_label(_("Copy"))
         copy_btn.add_css_class("suggested-action")
-        copy_btn.connect(
-            "clicked",
-            lambda _b, b=buffer, t=prompt.title: self._copy_buffer(b, t),
-        )
+
+        def copy_and_confirm(button: Gtk.Button, b=buffer) -> None:
+            self._copy_buffer(b)
+            button.set_label(_("Copied to clipboard"))
+
+        copy_btn.connect("clicked", copy_and_confirm)
         action_row.append(copy_btn)
         body_box.append(action_row)
 
@@ -281,7 +279,7 @@ class AiHelpRenderer(SectionRenderer):
 
         dialog.present(self.window)
 
-    def _copy_buffer(self, buffer: Gtk.TextBuffer, title: str) -> None:
+    def _copy_buffer(self, buffer: Gtk.TextBuffer) -> None:
         start, end = buffer.get_bounds()
         text = buffer.get_text(start, end, True)
-        self.copy_to_clipboard(text, title)
+        self.copy_to_clipboard(text)

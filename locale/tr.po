@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-hardware-info\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 19:34-0300\n"
+"POT-Creation-Date: 2026-11-27 22:59-0300\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: tr\n"
@@ -16,1385 +16,74 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: attranslate\n"
 
-msgid "Skip to content"
-msgstr "İçeriğe geç"
-
-msgid "Hardware Report"
-msgstr "Donanım Raporu"
-
-msgid "Search sections..."
-msgstr "Bölümleri ara..."
-
-msgid "Generated:"
-msgstr "Oluşturulma:"
-
-msgid "Visit BigLinux website"
-msgstr "BigLinux web sitesini ziyaret edin"
-
-msgid "Main Navigation"
-msgstr "Ana Gezinme"
-
-msgid "Usage Overview"
-msgstr "Kullanıma Genel Bakış"
-
-msgid "Memory RAM:"
-msgstr "RAM Bellek:"
-
-msgid "Used:"
-msgstr "Kullanılan:"
-
-msgid "Root Partition:"
-msgstr "Kök Bölümü:"
-
-msgid "Size:"
-msgstr "Boyut:"
-
-msgid "Free:"
-msgstr "Boş:"
-
-msgid "System Info"
-msgstr "Sistem Bilgisi"
-
-msgid "Distro"
-msgstr "Dağıtım"
-
-msgid "Video"
-msgstr "Video"
-
-msgid "Install Date"
-msgstr "Kurulum Tarihi"
-
-msgid "Kernel"
-msgstr "Çekirdek"
-
-msgid "Cores"
-msgstr "Çekirdekler"
-
-#, python-format
-msgid "%(cores)s cores, %(threads)s threads"
-msgstr "%(cores)s çekirdek, %(threads)s iş parçacığı"
-
-msgid "Architecture"
-msgstr "Mimari"
-
-msgid "Bits"
-msgstr "Bit"
-
-msgid "Speed"
-msgstr "Hız"
-
-msgid "Generation"
-msgstr "Nesil"
-
-msgid "Process"
-msgstr "Üretim Süreci"
-
-msgid "Built"
-msgstr "Üretim"
-
-msgid "Scaling"
-msgstr "Ölçekleme"
-
-msgid "Cache"
-msgstr "Önbellek"
-
-msgid "Type"
-msgstr "Tür"
-
-msgid "Family"
-msgstr "Aile"
-
-msgid "Model ID"
-msgstr "Model Kimliği"
-
-msgid "Stepping"
-msgstr "Stepping"
-
-msgid "Microcode"
-msgstr "Mikrokod"
-
-msgid "Technical Details"
-msgstr "Teknik Detaylar"
-
-msgid "Thread"
-msgstr "İş Parçacığı"
-
-msgid "Thread Speeds"
-msgstr "İş Parçacığı Hızları"
-
-msgid "CPU Flags"
-msgstr "CPU Bayrakları"
-
-msgid "CPU Vulnerabilities"
-msgstr "CPU Güvenlik Açıkları"
-
-msgid "Advanced Information"
-msgstr "Gelişmiş Bilgiler"
-
-msgid "No graphics devices found"
-msgstr "Grafik aygıtı bulunamadı"
-
-msgid "Shared"
-msgstr "Paylaşımlı"
-
-msgid "Vendor"
-msgstr "Tedarikçi"
-
-msgid "Driver"
-msgstr "Sürücü"
-
-msgid "Driver Version"
-msgstr "Sürücü Sürümü"
-
-msgid "Video Memory"
-msgstr "Video Belleği"
-
-msgid "Bus ID"
-msgstr "Veriyolu Kimliği"
-
-msgid "Chip ID"
-msgstr "Çip Kimliği"
-
-msgid "Active Ports"
-msgstr "Etkin Portlar"
-
-msgid "Empty Ports"
-msgstr "Boş Portlar"
-
-msgid "Unknown GPU"
-msgstr "Bilinmeyen GPU"
-
-msgid "Monitors"
-msgstr "Monitörler"
-
-msgid "Monitor"
-msgstr "Monitör"
-
-msgid "Model"
-msgstr "Model"
-
-msgid "Resolution"
-msgstr "Çözünürlük"
-
-msgid "Refresh Rate"
-msgstr "Yenileme Hızı"
-
-msgid "Size"
-msgstr "Boyut"
-
-msgid "Diagonal"
-msgstr "Köşegen"
-
-msgid "Aspect Ratio"
-msgstr "En-Boy Oranı"
-
-msgid "Gamma"
-msgstr "Gamma"
-
-msgid "Built Year"
-msgstr "Yapım Yılı"
-
-msgid "Max Resolution"
-msgstr "Maksimum Çözünürlük"
-
-msgid "Min Resolution"
-msgstr "Minimum Çözünürlük"
-
-msgid "Serial"
-msgstr "Seri numarası"
-
-msgid "Mapped"
-msgstr "Çıkış"
-
-msgid "Display"
-msgstr "Görüntü Sunucusu"
-
-msgid "With"
-msgstr "İle"
-
-msgid "Compositor"
-msgstr "Kompozitör"
-
-msgid "Driver Loaded"
-msgstr "Yüklü Sürücü"
-
-msgid "Display Server"
-msgstr "Görüntü Sunucusu"
-
-msgid "Version"
-msgstr "Sürüm"
-
-msgid "Compatibility"
-msgstr "Uyumluluk"
-
-msgid "GLX Version"
-msgstr "GLX Sürümü"
-
-msgid "Direct Render"
-msgstr "Doğrudan İşleme"
-
-msgid "Renderer"
-msgstr "İşleyici"
-
-msgid "OpenGL"
-msgstr "OpenGL"
-
-msgid "Device"
-msgstr "Aygıt"
-
-msgid "Vulkan"
-msgstr "Vulkan"
-
-msgid "EGL"
-msgstr "EGL"
-
-msgid "N/A"
-msgstr "Yok"
-
-msgid "Memory Usage"
-msgstr "Bellek Kullanımı"
-
-msgid "Total:"
-msgstr "Toplam:"
-
-msgid "General Information"
-msgstr "Genel Bilgiler"
-
-msgid "Capacity"
-msgstr "Kapasite"
-
-msgid "Modules"
-msgstr "Modüller"
-
-msgid "Max Module Size"
-msgstr "Maksimum Modül Boyutu"
-
-msgid "Slots"
-msgstr "Yuvalar"
-
-msgid "Slot"
-msgstr "Yuva"
-
-msgid "Volts"
-msgstr "Volt"
-
-msgid "Manufacturer"
-msgstr "Üretici"
-
-msgid "Memory Modules"
-msgstr "Bellek Modülleri"
-
-msgid "No storage drives found"
-msgstr "Depolama sürücüsü bulunamadı"
-
-msgid "Total Storage:"
-msgstr "Toplam Depolama:"
-
-msgid "Storage Devices"
-msgstr "Depolama Aygıtları"
-
-msgid "Unknown Drive"
-msgstr "Bilinmeyen Sürücü"
-
-msgid "Lanes"
-msgstr "Hatlar"
-
-msgid "Temp"
-msgstr "Sıcaklık"
-
-msgid "Firmware"
-msgstr "Donanım yazılımı"
-
-msgid "Disk Partitions"
-msgstr "Disk Bölümleri"
-
-msgid "Mounted on:"
-msgstr "Bağlama noktası:"
-
-msgid "Hostname"
-msgstr "Ana bilgisayar adı"
-
-msgid "Desktop"
-msgstr "Masaüstü"
-
-msgid "Window Manager"
-msgstr "Pencere Yöneticisi"
-
-msgid "Shell"
-msgstr "Kabuk"
-
-msgid "Terminal"
-msgstr "Terminal"
-
-msgid "Init System"
-msgstr "Init Sistemi"
-
-msgid "Session Type"
-msgstr "Oturum Türü"
-
-msgid "Display Manager"
-msgstr "Ekran Yöneticisi"
-
-msgid "Uptime"
-msgstr "Çalışma Süresi"
-
-msgid "Processes"
-msgstr "Süreçler"
-
-msgid "Packages"
-msgstr "Paketler"
-
-msgid "Locale"
-msgstr "Yerel ayar"
-
-msgid "Motherboard"
-msgstr "Anakart"
-
-msgid "Firmware Vendor"
-msgstr "Donanım Yazılımı Tedarikçisi"
-
-msgid "Firmware Version"
-msgstr "Donanım Yazılımı Sürümü"
-
-msgid "Date"
-msgstr "Tarih"
-
-msgid "Board Serial"
-msgstr "Anakart Seri Numarası"
-
-msgid "No audio devices found"
-msgstr "Ses aygıtı bulunamadı"
-
-msgid "Unknown Audio Device"
-msgstr "Bilinmeyen Ses Aygıtı"
-
-msgid "Connection"
-msgstr "Bağlantı"
-
-msgid "No network interfaces found"
-msgstr "Ağ arayüzü bulunamadı"
-
-msgid "Virtual Networks"
-msgstr "Sanal Ağlar"
-
-msgid "Interface"
-msgstr "Arayüz"
-
-msgid "Battery"
-msgstr "Pil"
-
-msgid "No battery detected (Desktop system)"
-msgstr "Pil bulunamadı (Masaüstü sistemi)"
-
-msgid "Condition"
-msgstr "Sağlık"
-
-msgid "Cycles"
-msgstr "Döngü Sayısı"
-
-msgid "Voltage"
-msgstr "Gerilim"
-
-msgid "Min Voltage"
-msgstr "Min Gerilim"
-
-msgid "No Bluetooth devices found"
-msgstr "Bluetooth aygıtı bulunamadı"
-
-msgid "Unknown Device"
-msgstr "Bilinmeyen Aygıt"
-
-msgid "Connected Devices"
-msgstr "Bağlı Aygıtlar"
-
-msgid "USB Hubs & Controllers"
-msgstr "USB Hub'ları ve Denetleyiciler"
-
-msgid "No USB devices found"
-msgstr "USB aygıtı bulunamadı"
-
-msgid "USB Hubs"
-msgstr "USB Hub'ları"
-
-msgid "Mode"
-msgstr "Mod"
-
-msgid "No PCI devices found"
-msgstr "PCI aygıtı bulunamadı"
-
-#, python-brace-format
-msgid "System Controllers & Bridges ({count} device)"
-msgid_plural "System Controllers & Bridges ({count} devices)"
-msgstr[0] "Sistem Denetleyicileri ve Köprüler ({count} aygıt)"
-
-msgid "Category"
-msgstr "Kategori"
-
-msgid "Class ID"
-msgstr "Sınıf Kimliği"
-
-msgid "No webcams found"
-msgstr "Web kamerası bulunamadı"
-
-msgid "Format"
-msgstr "Biçim"
-
-msgid "Colorspace"
-msgstr "Renk alanı"
-
-msgid "Max FPS"
-msgstr "Maks FPS"
-
-msgid "No printers configured"
-msgstr "Yapılandırılmış yazıcı yok"
-
-msgid "Printing"
-msgstr "Yazdırıyor"
-
-msgid "Disabled"
-msgstr "Devre Dışı"
-
-msgid "Idle"
-msgstr "Boşta"
-
-msgid "Default"
-msgstr "Varsayılan"
-
-msgid "Printer Details"
-msgstr "Yazıcı Ayrıntıları"
-
-msgid "No sensors detected"
-msgstr "Sensör algılanmadı"
-
-msgid "System Temperatures"
-msgstr "Sistem Sıcaklıkları"
-
-msgid "Fan Speeds"
-msgstr "Fan Hızları"
-
-msgid "Detailed Sensor Data (sensors)"
-msgstr "Ayrıntılı Sensör Verileri (sensors)"
-
-msgid "No SDIO devices detected"
-msgstr "SDIO aygıtı algılanmadı"
-
-msgid "SDIO"
-msgstr "SDIO"
-
-msgid "Mhwd driver"
-msgstr "Mhwd sürücüsü"
-
-msgid "Mhwd kernel"
-msgstr "Mhwd çekirdeği"
-
-msgid "Cmdline"
-msgstr "Çekirdek Komut Satırı"
-
-msgid "ACPI Interrupts"
-msgstr "ACPI Kesmeleri"
-
-msgid "dmesg (errors)"
-msgstr "dmesg (hatalar)"
-
-msgid "journalctl (errors)"
-msgstr "journalctl (hatalar)"
-
-msgid "No additional information available"
-msgstr "Ek bilgi yok"
-
-msgid "Upload timed out. Please check your internet connection and try again."
-msgstr ""
-"Yükleme süresi doldu. Lütfen internet bağlantınızı kontrol edin ve tekrar "
-"deneyin."
-
-msgid "The curl command was not found. Please install curl."
-msgstr "curl komutu bulunamadı. Lütfen curl paketini kurun."
-
-msgid "Failed to upload the file. Please check your internet connection."
-msgstr "Dosya yüklenemedi. Lütfen internet bağlantınızı kontrol edin."
-
-msgid "The server did not return a valid URL. Please try again."
-msgstr "Sunucu geçerli bir URL döndürmedi. Lütfen tekrar deneyin."
-
-msgid ""
-"The filebin.net service is temporarily under maintenance. Please try again "
-"in a few minutes or use the HTML export option."
-msgstr ""
-"filebin.net hizmeti geçici olarak bakımda. Lütfen birkaç dakika içinde "
-"tekrar deneyin veya HTML dışa aktarma seçeneğini kullanın."
-
-msgid ""
-"The filebin.net server is temporarily unavailable. Please try again later or "
-"use the HTML export option."
-msgstr ""
-"filebin.net sunucusu geçici olarak kullanılamıyor. Lütfen daha sonra tekrar "
-"deneyin veya HTML dışa aktarma seçeneğini kullanın."
-
-msgid ""
-"The filebin.net server returned an unexpected response. Please try again "
-"later or use the HTML export option."
-msgstr ""
-"filebin.net sunucusu beklenmedik bir yanıt döndürdü. Lütfen daha sonra "
-"tekrar deneyin veya HTML dışa aktarma seçeneğini kullanın."
-
-msgid ""
-"Upload the hardware report, without serial numbers, MAC or IP addresses, to "
-"filebin.net and print its link"
-msgstr ""
-"Donanım raporunu seri numaraları, MAC ve IP adresleri olmadan filebin.net'e "
-"yükle ve bağlantısını yazdır"
-
-msgid ""
-"Save the hardware report, without serial numbers, MAC or IP addresses, to "
-"FILE"
-msgstr ""
-"Donanım raporunu seri numaraları, MAC ve IP adresleri olmadan DOSYA konumuna "
-"kaydet"
-
-msgid "FILE"
-msgstr "DOSYA"
-
-msgid ""
-"View detailed hardware information and share diagnostic reports.\n"
-"\n"
-"Collect comprehensive system data including CPU, GPU, memory, storage, "
-"network, and more. Export reports to HTML or share online."
-msgstr ""
-"Ayrıntılı donanım bilgilerini görüntüleyin ve tanı raporlarını paylaşın.\n"
-"\n"
-"CPU, GPU, bellek, depolama, ağ ve daha fazlasını içeren kapsamlı sistem "
-"verilerini toplayın. Raporları HTML formatında dışa aktarın veya çevrimiçi "
-"paylaşın."
-
-msgid "Special Thanks"
-msgstr "Özel Teşekkürler"
-
-#, python-brace-format
-msgid ""
-"<p>Big Hardware Info {version} - Complete Rewrite:</p><ul><li>Comprehensive "
-"hardware detection</li><li>Export to HTML with modern design</li><li>Online "
-"sharing via filebin.net</li><li>Syntax highlighting for system files</"
-"li><li>USB/PCIe device distinction</li></ul>"
-msgstr ""
-"<p>Big Hardware Info {version} - Baştan Yeniden Yazıldı:</p><ul><li>Kapsamlı "
-"donanım algılama</li><li>Modern tasarımla HTML'ye aktarma</"
-"li><li>filebin.net üzerinden çevrimiçi paylaşım</li><li>Sistem dosyaları "
-"için sözdizimi vurgulama</li><li>USB/PCIe aygıt ayrımı</li></ul>"
-
-msgid "Summary"
-msgstr "Özet"
-
-msgid "Overview of main hardware"
-msgstr "Ana donanıma genel bakış"
-
-msgid "AI Help"
-msgstr "AI Yardımı"
-
-msgid "Pre-built prompts to ask an AI chatbot for help"
-msgstr "Bir yapay zekâ sohbet botundan yardım istemek için hazır istemler"
-
-msgid "Processor"
-msgstr "İşlemci"
-
-msgid "CPU information"
-msgstr "CPU bilgileri"
-
-msgid "Graphics"
-msgstr "Grafik"
-
-msgid "Video card information"
-msgstr "Ekran kartı bilgileri"
-
-msgid "Webcams"
-msgstr "Web Kameraları"
-
-msgid "Camera devices"
-msgstr "Kamera aygıtları"
-
-msgid "Motherboard and BIOS information"
-msgstr "Anakart ve BIOS bilgileri"
-
-msgid "Memory"
-msgstr "Bellek"
-
-msgid "RAM information"
-msgstr "RAM bilgileri"
-
-msgid "Audio"
-msgstr "Ses"
-
-msgid "Sound devices"
-msgstr "Ses aygıtları"
-
-msgid "Network"
-msgstr "Ağ"
-
-msgid "Network devices and connections"
-msgstr "Ağ aygıtları ve bağlantıları"
-
-msgid "Storage"
-msgstr "Depolama"
-
-msgid "Storage devices"
-msgstr "Depolama aygıtları"
-
-msgid "Battery status"
-msgstr "Pil durumu"
-
-msgid "Bluetooth"
-msgstr "Bluetooth"
-
-msgid "Bluetooth devices"
-msgstr "Bluetooth aygıtları"
-
-msgid "USB Components"
-msgstr "USB Bileşenleri"
-
-msgid "USB devices"
-msgstr "USB aygıtları"
-
-msgid "PCI Devices"
-msgstr "PCI Aygıtları"
-
-msgid "PCI devices"
-msgstr "PCI aygıtları"
-
-msgid "System"
-msgstr "Sistem"
-
-msgid "System information"
-msgstr "Sistem bilgileri"
-
-msgid "Printers"
-msgstr "Yazıcılar"
-
-msgid "Printer devices"
-msgstr "Yazıcı aygıtları"
-
-msgid "Sensors"
-msgstr "Sensörler"
-
-msgid "Temperature and fan sensors"
-msgstr "Sıcaklık ve fan sensörleri"
-
-msgid "More Info"
-msgstr "Daha Fazla Bilgi"
-
-msgid "Raw system data and logs"
-msgstr "Ham sistem verileri ve günlükler"
-
-msgid "Collecting Administrator Data"
-msgstr "Yönetici Verileri Toplanıyor"
-
-msgid "Reading the hardware details only the administrator can see..."
-msgstr "Yalnızca yöneticinin görebildiği donanım ayrıntıları okunuyor..."
-
-msgid "Hide"
-msgstr "Gizle"
-
-msgid "Admin data collected successfully"
-msgstr "Yönetici verileri başarıyla toplandı"
-
-msgid "Failed to collect admin data"
-msgstr "Yönetici verileri toplanamadı"
-
-msgid "Admin Access Unavailable"
-msgstr "Yönetici Erişimi Kullanılamıyor"
-
-msgid "The pkexec command is not available on this system."
-msgstr "pkexec komutu bu sistemde mevcut değil."
-
-msgid "OK"
-msgstr "Tamam"
-
-msgid "Copy to clipboard"
-msgstr "Panoya kopyala"
-
-msgid "Share Report Online"
-msgstr "Raporu Çevrimiçi Paylaş"
-
-msgid ""
-"Your hardware report will be uploaded to filebin.net, a public file hosting "
-"service.\n"
-"\n"
-"The generated link will be publicly accessible for 7 days."
-msgstr ""
-"Donanım raporunuz filebin.net'e, halka açık bir dosya barındırma hizmetine "
-"yüklenecektir.\n"
-"\n"
-"Oluşturulan bağlantı 7 gün boyunca herkese açık olarak erişilebilir "
-"olacaktır."
-
-msgid "Export Hardware Report"
-msgstr "Donanım Raporunu Dışa Aktar"
-
-msgid "Your hardware report will be saved as an HTML file."
-msgstr "Donanım raporunuz bir HTML dosyası olarak kaydedilecektir."
-
-msgid ""
-"Sensitive data (serial numbers, MAC addresses) can be included. For privacy, "
-"it's recommended to exclude them when sharing."
-msgstr ""
-"Hassas veriler (seri numaraları, MAC adresleri) dahil edilebilir. Gizlilik "
-"için, paylaşırken bunların hariç tutulması önerilir."
-
-msgid "Include sensitive information"
-msgstr "Hassas bilgileri dahil et"
-
-msgid "Cancel"
-msgstr "İptal"
-
-msgid "Share"
-msgstr "Paylaş"
-
-msgid "Export"
-msgstr "Dışa Aktar"
-
-msgid "HTML files"
-msgstr "HTML dosyaları"
-
-msgid "Uploading Report"
-msgstr "Rapor Yükleniyor"
-
-msgid "Generating and uploading your hardware report..."
-msgstr "Donanım raporunuz oluşturuluyor ve yükleniyor..."
-
-msgid "Could not collect the data that needs administrator access."
-msgstr "Yönetici erişimi gerektiren veriler toplanamadı."
-
-msgid "Nothing Was Shared"
-msgstr "Hiçbir Şey Paylaşılmadı"
-
-msgid "Close"
-msgstr "Kapat"
-
-msgid "Report Uploaded Successfully"
-msgstr "Rapor Başarıyla Yüklendi"
-
-msgid "Your report has been uploaded. The link is available for 7 days."
-msgstr "Raporunuz yüklendi. Bağlantı 7 gün boyunca kullanılabilir."
-
-msgid "Copy URL to clipboard"
-msgstr "URL'yi panoya kopyala"
-
-msgid "Tip: Click the copy button or select the URL to copy it."
-msgstr "İpucu: Kopyala düğmesine tıklayın veya URL'yi seçerek kopyalayın."
-
-msgid "Open in Browser"
-msgstr "Tarayıcıda Aç"
-
-msgid "Upload Failed"
-msgstr "Yükleme Başarısız"
-
-msgid ""
-"Could not upload the report:\n"
-"\n"
-msgstr ""
-"Rapor yüklenemedi:\n"
-"\n"
-
-msgid "Exporting Report"
-msgstr "Rapor Dışa Aktarılıyor"
-
-msgid "Collecting the hardware data and writing the report..."
-msgstr "Donanım verileri toplanıyor ve rapor yazılıyor..."
-
-msgid "Export Failed"
-msgstr "Dışa Aktarma Başarısız"
-
-msgid ""
-"Could not export the report:\n"
-"\n"
-msgstr ""
-"Rapor dışa aktarılamadı:\n"
-"\n"
-
-msgid "Report Exported"
-msgstr "Rapor Dışa Aktarıldı"
-
-msgid ""
-"Report saved successfully to:\n"
-"\n"
-msgstr ""
-"Rapor başarıyla kaydedildi:\n"
-"\n"
-
-msgid "Failed to open browser"
-msgstr "Tarayıcı açılamadı"
-
-msgid "About"
-msgstr "Hakkında"
-
-msgid "Categories"
-msgstr "Kategoriler"
-
-msgid "Refresh hardware information (Ctrl+R)"
-msgstr "Donanım bilgilerini yenile (Ctrl+R)"
-
-msgid "Collect restricted data (requires admin)"
-msgstr "Kısıtlı verileri topla (yönetici gerektirir)"
-
-msgid "Search..."
-msgstr "Ara..."
-
-msgid "Export Report"
-msgstr "Raporu Dışa Aktar"
-
-msgid "Share Online"
-msgstr "Çevrimiçi Paylaş"
-
-msgid "Main Menu"
-msgstr "Ana Menü"
-
-msgid "Collecting hardware information..."
-msgstr "Donanım bilgileri toplanıyor..."
-
-msgid "Opening in browser..."
-msgstr "Tarayıcıda açılıyor..."
-
-msgid "Copied:"
-msgstr "Kopyalandı:"
-
-msgid "Copied to clipboard"
-msgstr "Panoya kopyalandı"
-
-msgid "Requires Administrator"
-msgstr "Yönetici Yetkisi Gerektirir"
-
-#, python-brace-format
-msgid "Click to run as administrator and show {field}"
-msgstr "Yönetici olarak çalıştırıp {field} bilgisini göstermek için tıklayın"
-
-msgid "Administrator Access Required"
-msgstr "Yönetici Erişimi Gerekiyor"
-
-msgid ""
-"Some hardware information requires administrator privileges to access. Do "
-"you want to reload with elevated access?"
-msgstr ""
-"Bazı donanım bilgilerine erişmek için yönetici ayrıcalıkları gereklidir. "
-"Yükseltilmiş erişimle yeniden yüklemek ister misiniz?"
-
-msgid "Reload as Admin"
-msgstr "Yönetici Olarak Yeniden Yükle"
-
-msgid "Copy category data to clipboard"
-msgstr "Kategori verilerini panoya kopyala"
-
-msgid "No data to copy"
-msgstr "Kopyalanacak veri yok"
-
-msgid "Data copied to clipboard"
-msgstr "Veri panoya kopyalandı"
-
-#, python-format
-msgid "Show prompt list (%d available)"
-msgstr "İstem listesini göster (%d mevcut)"
-
-msgid "AI Help — Ready Prompts"
-msgstr "AI Yardımı — Hazır İstemler"
-
-#, python-format
-msgid ""
-"%(n)d ready prompts for common Linux desktop issues (Wi-Fi, suspend, GPU, "
-"audio, updates…). Click a row to review and copy. Replies in %(lang)s; "
-"sensitive data (MAC, IP, serial) is removed before sharing."
-msgstr ""
-"Yaygın Linux masaüstü sorunları için %(n)d hazır istem (Wi-Fi, askıya alma, "
-"GPU, ses, güncellemeler…). İncelemek ve kopyalamak için bir satıra tıklayın. "
-"Yanıtlar %(lang)s dilinde istenir; hassas veriler (MAC, IP, seri numarası) "
-"paylaşılmadan önce kaldırılır."
-
-msgid "Filter prompts (e.g. wifi, suspend, nvidia, pacman)…"
-msgstr "İstemleri filtrele (örn. wifi, askıya alma, nvidia, pacman)…"
-
-msgid "Copy prompt to clipboard"
-msgstr "İstemi panoya kopyala"
-
-msgid "Open editor / preview"
-msgstr "Düzenleyiciyi / önizlemeyi aç"
-
-#, python-format
-msgid "Edit the <fill in> placeholders, then press Copy. Reply in %(lang)s."
-msgstr ""
-"<fill in> yer tutucularını düzenleyin, ardından Kopyala'ya basın. Yanıt "
-"dili: %(lang)s."
-
-msgid "Reset"
-msgstr "Sıfırla"
-
-msgid "Restore the original template"
-msgstr "Orijinal şablonu geri yükle"
-
-msgid "Copy"
-msgstr "Kopyala"
-
-msgid "Charging"
-msgstr "Şarj oluyor"
-
-msgid "Discharging"
-msgstr "Boşalıyor"
-
-msgid "Full"
-msgstr "Dolu"
-
-msgid "Not charging"
-msgstr "Şarj olmuyor"
-
-msgid "No Bluetooth devices detected"
-msgstr "Bluetooth aygıtı algılanmadı"
-
-msgid "Unknown Bluetooth Device"
-msgstr "Bilinmeyen Bluetooth Aygıtı"
-
-msgid "info"
-msgstr "bilgi"
-
-msgid "View device info on Linux Hardware Database"
-msgstr "Linux Donanım Veritabanında aygıt bilgilerini görüntüle"
-
-msgid "No motherboard information available"
-msgstr "Anakart bilgisi mevcut değil"
-
-msgid "BIOS Vendor"
-msgstr "BIOS Tedarikçisi"
-
-msgid "BIOS Version"
-msgstr "BIOS Sürümü"
-
-msgid "BIOS Date"
-msgstr "BIOS Tarihi"
-
-msgid "UUID"
-msgstr "UUID"
-
-msgid "No PCI devices detected"
-msgstr "PCI aygıtı algılanmadı"
-
-msgid "Hardware Devices"
-msgstr "Donanım Aygıtları"
-
-msgid "Rev"
-msgstr "Revizyon"
-
-msgid "Kernel Module"
-msgstr "Çekirdek Modülü"
-
-#, python-format
-msgid "Bus: %s"
-msgstr "Veriyolu: %s"
-
-#, python-format
-msgid "Class: %s"
-msgstr "Sınıf: %s"
-
-msgid "Configure printers in System Settings"
-msgstr "Sistem Ayarlarında yazıcıları yapılandırın"
-
-msgid "No sensor data available"
-msgstr "Sensör verisi mevcut değil"
-
-msgid ""
-"Save a complete HTML report of your hardware to share with support or keep "
-"for reference."
-msgstr ""
-"Destek ekibiyle paylaşmak veya başvuru için saklamak üzere donanımınızın "
-"eksiksiz HTML raporunu kaydedin."
-
-msgid ""
-"Upload your hardware report to get a shareable link for forums or support "
-"tickets."
-msgstr ""
-"Donanım raporunuzu yükleyerek forumlar veya destek talepleri için "
-"paylaşılabilir bir bağlantı alın."
-
-msgid "Used"
-msgstr "Kullanılan"
-
-msgid "Free"
-msgstr "Boş"
-
-msgid "=== Usage Overview ==="
-msgstr "=== Kullanıma Genel Bakış ==="
-
-msgid "  Used:"
-msgstr "  Kullanılan:"
-
-msgid "  Usage:"
-msgstr "  Kullanım:"
-
-msgid "  Size:"
-msgstr "  Boyut:"
-
-msgid "  Free:"
-msgstr "  Boş:"
-
-msgid "=== System Info ==="
-msgstr "=== Sistem Bilgisi ==="
-
-msgid "Distro:"
-msgstr "Dağıtım:"
-
-msgid "Video:"
-msgstr "Video:"
-
-msgid "Install Date:"
-msgstr "Kurulum Tarihi:"
-
-msgid "Kernel:"
-msgstr "Çekirdek:"
-
-msgid "No system information available"
-msgstr "Sistem bilgisi mevcut değil"
-
-msgid "Compilers"
-msgstr "Derleyiciler"
-
-msgid "Flatpak Packages"
-msgstr "Flatpak Paketleri"
-
-msgid "Linux"
-msgstr "Linux"
-
-msgid "Top Processes"
-msgstr "En Yoğun Süreçler"
-
-msgid "CPU Usage"
-msgstr "CPU Kullanımı"
-
-msgid "Packages & Repositories"
-msgstr "Paketler ve Depolar"
-
-msgid "Active Repositories"
-msgstr "Aktif Depolar"
-
-msgid "Name"
-msgstr "Ad"
-
-msgid "Class"
-msgstr "Sınıf"
-
-msgid "Ports"
-msgstr "Portlar"
-
-msgid "Device ID"
-msgstr "Aygıt Kimliği"
-
-msgid "Bus"
-msgstr "Veriyolu"
-
-msgid "Hub"
-msgstr "Hub"
-
-#, python-brace-format
-msgid "{count} port"
-msgid_plural "{count} ports"
-msgstr[0] "{count} port"
-
-#, python-brace-format
-msgid "System USB Controllers ({count} device)"
-msgid_plural "System USB Controllers ({count} devices)"
-msgstr[0] "Sistem USB Denetleyicileri ({count} aygıt)"
-
-msgid "No webcams detected"
-msgstr "Web kamerası algılanmadı"
-
-msgid ""
-"View device info on Linux Hardware Database\n"
-"See driver compatibility and troubleshooting tips"
-msgstr ""
-"Linux Donanım Veritabanında aygıt bilgilerini görüntüle\n"
-"Sürücü uyumluluğunu ve sorun giderme ipuçlarını görün"
-
-#, python-format
-msgid "Driver: %s"
-msgstr "Sürücü: %s"
-
-#, python-format
-msgid "Search Results for \"%s\""
-msgstr "“%s” İçin Arama Sonuçları"
-
-msgid "System Memory"
-msgstr "Sistem Belleği"
-
-msgid "Part Number"
-msgstr "Parça Numarası"
-
-msgid "System Information"
-msgstr "Sistem Bilgisi"
-
-#, python-format
-msgid "Interface: %s"
-msgstr "Arayüz: %s"
-
-#, python-format
-msgid "Size: %s"
-msgstr "Boyut: %s"
-
-msgid "Distribution"
-msgstr "Dağıtım"
-
-#, python-format
-msgid "Kernel: %s"
-msgstr "Çekirdek: %s"
-
-msgid "No results found"
-msgstr "Sonuç bulunamadı"
-
-msgid "Try a different search term"
-msgstr "Farklı bir arama terimi deneyin"
-
-msgid "Copy content to clipboard"
-msgstr "İçeriği panoya kopyala"
-
-#, python-format
-msgid "... %d more line hidden"
-msgid_plural "... %d more lines hidden"
-msgstr[0] "... %d satır daha gizlendi"
-
-msgid "Show all"
-msgstr "Tümünü göster"
-
-msgid "Show less"
-msgstr "Daha az göster"
-
-#, python-format
-msgid "Showing all %d line"
-msgid_plural "Showing all %d lines"
-msgstr[0] "%d satırın tümü gösteriliyor"
-
-msgid "No audio information available"
-msgstr "Ses bilgisi mevcut değil"
-
-msgid "USB"
-msgstr "USB"
-
-msgid "PCIe"
-msgstr "PCIe"
-
-msgid "Copy device info"
-msgstr "Aygıt bilgilerini kopyala"
-
-msgid "No data available"
-msgstr "Veri mevcut değil"
-
-msgid "No CPU information available"
-msgstr "CPU bilgisi mevcut değil"
-
-msgid "Copy CPU info"
-msgstr "CPU bilgilerini kopyala"
-
-msgid "Bogomips"
-msgstr "Bogomips"
-
-msgid "=== Processor ==="
-msgstr "=== İşlemci ==="
-
-msgid "Model:"
-msgstr "Model:"
-
-msgid "Cores/Threads:"
-msgstr "Çekirdekler/İş parçacıkları:"
-
-msgid "Architecture:"
-msgstr "Mimari:"
-
-msgid "Bits:"
-msgstr "Bit:"
-
-msgid "Max Speed:"
-msgstr "Maks Hız:"
-
-msgid "L3 Cache:"
-msgstr "L3 Önbellek:"
-
-msgid "No disk information available"
-msgstr "Disk bilgisi mevcut değil"
-
-msgid "Mounted Partitions"
-msgstr "Bağlı Bölümler"
-
-msgid "Mounted at"
-msgstr "Bağlama Noktası"
-
-msgid "No GPU information available"
-msgstr "GPU bilgisi mevcut değil"
-
-msgid "No GPU devices found"
-msgstr "GPU aygıtı bulunamadı"
-
-msgid "DPI"
-msgstr "DPI"
-
-msgid "GPU"
-msgstr "GPU"
-
-msgid "Device Type"
-msgstr "Aygıt Türü"
-
-msgid "No memory information available"
-msgstr "Bellek bilgisi mevcut değil"
-
-msgid "Total Memory:"
-msgstr "Toplam Bellek:"
-
-msgid "Copy memory info"
-msgstr "Bellek bilgilerini kopyala"
-
-msgid "used"
-msgstr "kullanımda"
-
-msgid "ECC"
-msgstr "ECC"
-
-msgid "Swap / ZRAM"
-msgstr "Takas / ZRAM"
-
-msgid "Kernel Settings"
-msgstr "Çekirdek Ayarları"
-
-msgid "Swappiness"
-msgstr "Swappiness"
-
-msgid "Cache Pressure"
-msgstr "Önbellek Baskısı"
-
-msgid "ZSwap"
-msgstr "ZSwap"
-
-msgid "Compressor"
-msgstr "Sıkıştırıcı"
-
-msgid "Priority:"
-msgstr "Öncelik:"
-
-msgid "Compression:"
-msgstr "Sıkıştırma:"
-
-msgid "Device:"
-msgstr "Aygıt:"
-
-msgid "=== Memory ==="
-msgstr "=== Bellek ==="
-
-msgid "Usage:"
-msgstr "Kullanım:"
-
-msgid "Capacity:"
-msgstr "Kapasite:"
-
-msgid "Modules:"
-msgstr "Modüller:"
-
-msgid "Slots:"
-msgstr "Yuvalar:"
-
-msgid "No network information available"
-msgstr "Ağ bilgisi mevcut değil"
-
-msgid "No network devices found"
-msgstr "Ağ aygıtı bulunamadı"
-
-msgid "Unknown Network Device"
-msgstr "Bilinmeyen Ağ Aygıtı"
-
-msgid "MAC"
-msgstr "MAC"
-
-msgid "IPv4"
-msgstr "IPv4"
-
-msgid "IPv6"
-msgstr "IPv6"
-
-#, python-brace-format
-msgid "Virtual Networks ({count})"
-msgstr "Sanal Ağlar ({count})"
-
-msgid "Virtual"
-msgstr "Sanal"
-
-msgid "Type:"
-msgstr "Tür:"
-
-msgid "Driver:"
-msgstr "Sürücü:"
-
-msgid "MAC:"
-msgstr "MAC:"
-
-msgid "IPv4:"
-msgstr "IPv4:"
-
-msgid "IPv6:"
-msgstr "IPv6:"
-
-msgid "Speed:"
-msgstr "Hız:"
-
-msgid "Bus ID:"
-msgstr "Veriyolu Kimliği:"
-
 msgid "=== AI Support Context ==="
 msgstr "=== AI Destek Bağlamı ==="
+
+msgid "Generated"
+msgstr "Oluşturulma"
 
 msgid "Paste this below your problem description."
 msgstr "Sorun tanımınızın altına bunu yapıştırın."
 
-msgid "[System]"
-msgstr "[Sistem]"
+msgid "System"
+msgstr "Sistem"
 
-msgid "Desktop:"
-msgstr "Masaüstü:"
+msgid "Distro"
+msgstr "Dağıtım"
 
-msgid "Package Manager:"
-msgstr "Paket Yöneticisi:"
+msgid "Kernel"
+msgstr "Çekirdek"
 
-msgid "Uptime:"
-msgstr "Çalışma Süresi:"
+msgid "Desktop"
+msgstr "Masaüstü"
 
-msgid "[Hardware]"
-msgstr "[Donanım]"
+msgid "Package Manager"
+msgstr "Paket Yöneticisi"
 
-msgid "CPU:"
-msgstr "CPU:"
+msgid "Install Date"
+msgstr "Kurulum Tarihi"
 
-msgid "RAM:"
-msgstr "RAM:"
+msgid "Uptime"
+msgstr "Çalışma Süresi"
 
-msgid "GPU:"
-msgstr "GPU:"
+msgid "Hardware"
+msgstr "Donanım"
 
-#, python-format
-msgid "GPU#%d:"
-msgstr "GPU#%d:"
+msgid "CPU"
+msgstr "CPU"
 
-msgid "Display:"
-msgstr "Görüntü Sunucusu:"
+msgid "RAM"
+msgstr "RAM"
 
-msgid "OpenGL:"
-msgstr "OpenGL:"
+msgid "GPU"
+msgstr "GPU"
 
-msgid "Disk:"
-msgstr "Disk:"
+msgid "Display"
+msgstr "Görüntü Sunucusu"
 
-msgid "Root:"
-msgstr "Kök Bölümü:"
+msgid "OpenGL"
+msgstr "OpenGL"
 
-msgid "Audio Server:"
-msgstr "Ses Sunucusu:"
+msgid "Disk"
+msgstr "Disk"
 
-msgid "Battery:"
-msgstr "Pil:"
+msgid "Root Partition"
+msgstr "Kök Bölümü"
 
-msgid "Machine:"
-msgstr "Bilgisayar:"
+msgid "Audio Server"
+msgstr "Ses Sunucusu"
 
-msgid "[Network & Bluetooth]"
-msgstr "[Ağ ve Bluetooth]"
+msgid "Battery"
+msgstr "Pil"
 
-msgid "Bluetooth:"
-msgstr "Bluetooth:"
+msgid "Machine"
+msgstr "Bilgisayar"
+
+msgid "Network & Bluetooth"
+msgstr "Ağ ve Bluetooth"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
@@ -1402,14 +91,17 @@ msgstr "Wi-Fi"
 msgid "Ethernet"
 msgstr "Ethernet"
 
-msgid "[Drivers]"
-msgstr "[Sürücüler]"
+msgid "Network"
+msgstr "Ağ"
+
+msgid "Drivers"
+msgstr "Sürücüler"
 
 msgid "mhwd:"
 msgstr "mhwd:"
 
-msgid "Kernels:"
-msgstr "Çekirdekler:"
+msgid "Kernels"
+msgstr "Çekirdekler"
 
 msgid "[PCI Bus — lspci]"
 msgstr "[PCI Veriyolu — lspci]"
@@ -1423,9 +115,6 @@ msgstr "[Son Hatalar — dmesg]"
 msgid "[Recent Errors — journal]"
 msgstr "[Son Hatalar — günlük]"
 
-msgid "Network & Bluetooth"
-msgstr "Ağ ve Bluetooth"
-
 msgid "Wi-Fi, Ethernet, Bluetooth pairing/audio."
 msgstr "Wi-Fi, Ethernet, Bluetooth eşleştirme/ses."
 
@@ -1434,6 +123,9 @@ msgstr "Grafik ve Ekran"
 
 msgid "GPU drivers, hybrid graphics, scaling, multi-monitor."
 msgstr "GPU sürücüleri, hibrit grafikler, ölçekleme, çoklu monitör."
+
+msgid "Audio"
+msgstr "Ses"
 
 msgid "Sound, microphone, PipeWire/PulseAudio."
 msgstr "Ses, mikrofon, PipeWire/PulseAudio."
@@ -1659,3 +351,1044 @@ msgstr "Genel sorun (tam sistem dökümü)"
 
 msgid "Anything not covered — includes full report"
 msgstr "Kapsam dışındaki her şey - tam raporu içerir"
+
+msgid "Skip to content"
+msgstr "İçeriğe geç"
+
+msgid "Hardware Report"
+msgstr "Donanım Raporu"
+
+msgid "Search sections..."
+msgstr "Bölümleri ara..."
+
+msgid "Visit BigLinux website"
+msgstr "BigLinux web sitesini ziyaret edin"
+
+msgid "Main Navigation"
+msgstr "Ana Gezinme"
+
+msgid "This section could not be shown."
+msgstr "Bu bölüm gösterilemedi."
+
+msgid ""
+"View device info on Linux Hardware Database\n"
+"See driver compatibility and troubleshooting tips"
+msgstr ""
+"Linux Donanım Veritabanında aygıt bilgilerini görüntüle\n"
+"Sürücü uyumluluğunu ve sorun giderme ipuçlarını görün"
+
+msgid "info"
+msgstr "bilgi"
+
+msgid "Usage Overview"
+msgstr "Kullanıma Genel Bakış"
+
+msgid "Memory RAM"
+msgstr "RAM Bellek"
+
+msgid "Used"
+msgstr "Kullanılan"
+
+msgid "Size"
+msgstr "Boyut"
+
+msgid "Free"
+msgstr "Boş"
+
+msgid "System Info"
+msgstr "Sistem Bilgisi"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "Cache"
+msgstr "Önbellek"
+
+msgid "Technical Details"
+msgstr "Teknik Detaylar"
+
+msgid "Thread"
+msgstr "İş Parçacığı"
+
+msgid "Thread Speeds"
+msgstr "İş Parçacığı Hızları"
+
+msgid "CPU Flags"
+msgstr "CPU Bayrakları"
+
+msgid "CPU Vulnerabilities"
+msgstr "CPU Güvenlik Açıkları"
+
+msgid "Advanced Information"
+msgstr "Gelişmiş Bilgiler"
+
+msgid "No GPU devices found"
+msgstr "GPU aygıtı bulunamadı"
+
+msgid "Unknown GPU"
+msgstr "Bilinmeyen GPU"
+
+msgid "Monitors"
+msgstr "Monitörler"
+
+msgid "N/A"
+msgstr "Yok"
+
+msgid "Memory Usage"
+msgstr "Bellek Kullanımı"
+
+msgid "Total"
+msgstr "Toplam"
+
+msgid "General Information"
+msgstr "Genel Bilgiler"
+
+msgid "Memory Modules"
+msgstr "Bellek Modülleri"
+
+msgid "Swap / ZRAM"
+msgstr "Takas / ZRAM"
+
+msgid "Kernel Settings"
+msgstr "Çekirdek Ayarları"
+
+msgid "No storage drives found"
+msgstr "Depolama sürücüsü bulunamadı"
+
+msgid "Total Storage"
+msgstr "Toplam Depolama"
+
+msgid "Storage Devices"
+msgstr "Depolama Aygıtları"
+
+msgid "Unknown Drive"
+msgstr "Bilinmeyen Sürücü"
+
+msgid "Mounted Partitions"
+msgstr "Bağlı Bölümler"
+
+msgid "Compilers"
+msgstr "Derleyiciler"
+
+msgid "Top Processes"
+msgstr "En Yoğun Süreçler"
+
+msgid "Active Repositories"
+msgstr "Aktif Depolar"
+
+msgid "Packages & Repositories"
+msgstr "Paketler ve Depolar"
+
+msgid "No audio devices found"
+msgstr "Ses aygıtı bulunamadı"
+
+msgid "No network devices found"
+msgstr "Ağ aygıtı bulunamadı"
+
+#, python-brace-format
+msgid "Virtual Networks ({count})"
+msgstr "Sanal Ağlar ({count})"
+
+msgid "No battery detected (Desktop system)"
+msgstr "Pil bulunamadı (Masaüstü sistemi)"
+
+msgid "No Bluetooth devices detected"
+msgstr "Bluetooth aygıtı algılanmadı"
+
+msgid "Connected Devices"
+msgstr "Bağlı Aygıtlar"
+
+msgid "USB Hubs & Controllers"
+msgstr "USB Hub'ları ve Denetleyiciler"
+
+msgid "No USB devices found"
+msgstr "USB aygıtı bulunamadı"
+
+#, python-brace-format
+msgid "System USB Controllers ({count} device)"
+msgid_plural "System USB Controllers ({count} devices)"
+msgstr[0] "Sistem USB Denetleyicileri ({count} aygıt)"
+
+msgid "No PCI devices detected"
+msgstr "PCI aygıtı algılanmadı"
+
+#, python-brace-format
+msgid "System Controllers & Bridges ({count} device)"
+msgid_plural "System Controllers & Bridges ({count} devices)"
+msgstr[0] "Sistem Denetleyicileri ve Köprüler ({count} aygıt)"
+
+msgid "No webcams detected"
+msgstr "Web kamerası algılanmadı"
+
+msgid "No printers configured"
+msgstr "Yapılandırılmış yazıcı yok"
+
+msgid "Printing"
+msgstr "Yazdırıyor"
+
+msgid "Disabled"
+msgstr "Devre Dışı"
+
+msgid "Idle"
+msgstr "Boşta"
+
+msgid "Default"
+msgstr "Varsayılan"
+
+msgid "Printer Details"
+msgstr "Yazıcı Ayrıntıları"
+
+msgid "No sensor data available"
+msgstr "Sensör verisi mevcut değil"
+
+msgid "System Temperatures"
+msgstr "Sistem Sıcaklıkları"
+
+msgid "Fan Speeds"
+msgstr "Fan Hızları"
+
+msgid "Detailed Sensor Data (sensors)"
+msgstr "Ayrıntılı Sensör Verileri (sensors)"
+
+msgid "No additional information available"
+msgstr "Ek bilgi yok"
+
+msgid "Mounted on"
+msgstr "Bağlama noktası"
+
+msgid "Upload timed out. Please check your internet connection and try again."
+msgstr ""
+"Yükleme süresi doldu. Lütfen internet bağlantınızı kontrol edin ve tekrar "
+"deneyin."
+
+msgid "The curl command was not found. Please install curl."
+msgstr "curl komutu bulunamadı. Lütfen curl paketini kurun."
+
+msgid "Failed to upload the file. Please check your internet connection."
+msgstr "Dosya yüklenemedi. Lütfen internet bağlantınızı kontrol edin."
+
+msgid "The server did not return a valid URL. Please try again."
+msgstr "Sunucu geçerli bir URL döndürmedi. Lütfen tekrar deneyin."
+
+msgid ""
+"The filebin.net service is temporarily under maintenance. Please try again "
+"in a few minutes or use the HTML export option."
+msgstr ""
+"filebin.net hizmeti geçici olarak bakımda. Lütfen birkaç dakika içinde "
+"tekrar deneyin veya HTML dışa aktarma seçeneğini kullanın."
+
+msgid ""
+"The filebin.net server is temporarily unavailable. Please try again later or "
+"use the HTML export option."
+msgstr ""
+"filebin.net sunucusu geçici olarak kullanılamıyor. Lütfen daha sonra tekrar "
+"deneyin veya HTML dışa aktarma seçeneğini kullanın."
+
+msgid ""
+"The filebin.net server returned an unexpected response. Please try again "
+"later or use the HTML export option."
+msgstr ""
+"filebin.net sunucusu beklenmedik bir yanıt döndürdü. Lütfen daha sonra "
+"tekrar deneyin veya HTML dışa aktarma seçeneğini kullanın."
+
+#, python-brace-format
+msgid "{label}:"
+msgstr "{label}:"
+
+msgid ""
+"Upload the hardware report, without serial numbers, MAC or IP addresses, to "
+"filebin.net and print its link"
+msgstr ""
+"Donanım raporunu seri numaraları, MAC ve IP adresleri olmadan filebin.net'e "
+"yükle ve bağlantısını yazdır"
+
+msgid ""
+"Save the hardware report, without serial numbers, MAC or IP addresses, to "
+"FILE"
+msgstr ""
+"Donanım raporunu seri numaraları, MAC ve IP adresleri olmadan DOSYA konumuna "
+"kaydet"
+
+msgid "FILE"
+msgstr "DOSYA"
+
+msgid ""
+"View detailed hardware information and share diagnostic reports.\n"
+"\n"
+"Collect comprehensive system data including CPU, GPU, memory, storage, "
+"network, and more. Export reports to HTML or share online."
+msgstr ""
+"Ayrıntılı donanım bilgilerini görüntüleyin ve tanı raporlarını paylaşın.\n"
+"\n"
+"CPU, GPU, bellek, depolama, ağ ve daha fazlasını içeren kapsamlı sistem "
+"verilerini toplayın. Raporları HTML formatında dışa aktarın veya çevrimiçi "
+"paylaşın."
+
+msgid "Special Thanks"
+msgstr "Özel Teşekkürler"
+
+#, python-brace-format
+msgid ""
+"<p>Big Hardware Info {version} - Complete Rewrite:</p><ul><li>Comprehensive "
+"hardware detection</li><li>Export to HTML with modern design</li><li>Online "
+"sharing via filebin.net</li><li>Syntax highlighting for system files</"
+"li><li>USB/PCIe device distinction</li></ul>"
+msgstr ""
+"<p>Big Hardware Info {version} - Baştan Yeniden Yazıldı:</p><ul><li>Kapsamlı "
+"donanım algılama</li><li>Modern tasarımla HTML'ye aktarma</"
+"li><li>filebin.net üzerinden çevrimiçi paylaşım</li><li>Sistem dosyaları "
+"için sözdizimi vurgulama</li><li>USB/PCIe aygıt ayrımı</li></ul>"
+
+msgid "Summary"
+msgstr "Özet"
+
+msgid "AI Help"
+msgstr "AI Yardımı"
+
+msgid "Processor"
+msgstr "İşlemci"
+
+msgid "Graphics"
+msgstr "Grafik"
+
+msgid "Webcams"
+msgstr "Web Kameraları"
+
+msgid "Motherboard"
+msgstr "Anakart"
+
+msgid "Memory"
+msgstr "Bellek"
+
+msgid "Storage"
+msgstr "Depolama"
+
+msgid "USB Components"
+msgstr "USB Bileşenleri"
+
+msgid "PCI Devices"
+msgstr "PCI Aygıtları"
+
+msgid "Printers"
+msgstr "Yazıcılar"
+
+msgid "Sensors"
+msgstr "Sensörler"
+
+msgid "More Info"
+msgstr "Daha Fazla Bilgi"
+
+msgid "Unknown Device"
+msgstr "Bilinmeyen Aygıt"
+
+msgid "Category"
+msgstr "Kategori"
+
+msgid "Driver"
+msgstr "Sürücü"
+
+msgid "Kernel Module"
+msgstr "Çekirdek Modülü"
+
+msgid "Class ID"
+msgstr "Sınıf Kimliği"
+
+msgid "Bus ID"
+msgstr "Veriyolu Kimliği"
+
+msgid "Chip ID"
+msgstr "Çip Kimliği"
+
+msgid "Rev"
+msgstr "Revizyon"
+
+#, python-format
+msgid "%(cores)s cores, %(threads)s threads"
+msgstr "%(cores)s çekirdek, %(threads)s iş parçacığı"
+
+#, python-format
+msgid "%(base)s/%(boost)s MHz (base/boost)"
+msgstr "%(base)s/%(boost)s MHz (temel/boost)"
+
+#, python-format
+msgid "Max: %s MHz"
+msgstr "Maks: %s MHz"
+
+msgid "Cores"
+msgstr "Çekirdekler"
+
+msgid "Architecture"
+msgstr "Mimari"
+
+msgid "Bits"
+msgstr "Bit"
+
+msgid "Speed"
+msgstr "Hız"
+
+msgid "Generation"
+msgstr "Nesil"
+
+msgid "Process"
+msgstr "Üretim Süreci"
+
+msgid "Built"
+msgstr "Üretim"
+
+msgid "Scaling"
+msgstr "Ölçekleme"
+
+msgid "Type"
+msgstr "Tür"
+
+msgid "Family"
+msgstr "Aile"
+
+msgid "Model ID"
+msgstr "Model Kimliği"
+
+msgid "Stepping"
+msgstr "Stepping"
+
+msgid "Microcode"
+msgstr "Mikrokod"
+
+msgid "Shared"
+msgstr "Paylaşımlı"
+
+msgid "Vendor"
+msgstr "Tedarikçi"
+
+msgid "Driver Version"
+msgstr "Sürücü Sürümü"
+
+msgid "Video Memory"
+msgstr "Video Belleği"
+
+msgid "Active Ports"
+msgstr "Etkin Portlar"
+
+msgid "Empty Ports"
+msgstr "Boş Portlar"
+
+msgid "Monitor"
+msgstr "Monitör"
+
+msgid "Model"
+msgstr "Model"
+
+msgid "Resolution"
+msgstr "Çözünürlük"
+
+msgid "Refresh Rate"
+msgstr "Yenileme Hızı"
+
+msgid "Diagonal"
+msgstr "Köşegen"
+
+msgid "Aspect Ratio"
+msgstr "En-Boy Oranı"
+
+msgid "Gamma"
+msgstr "Gamma"
+
+msgid "Built Year"
+msgstr "Yapım Yılı"
+
+msgid "Max Resolution"
+msgstr "Maksimum Çözünürlük"
+
+msgid "Min Resolution"
+msgstr "Minimum Çözünürlük"
+
+msgid "Serial"
+msgstr "Seri numarası"
+
+msgid "Mapped"
+msgstr "Çıkış"
+
+msgid "Version"
+msgstr "Sürüm"
+
+msgid "Layers"
+msgstr "Katmanlar"
+
+msgid "Device"
+msgstr "Aygıt"
+
+msgid "Device Type"
+msgstr "Aygıt Türü"
+
+msgid "Display Server"
+msgstr "Görüntü Sunucusu"
+
+msgid "With"
+msgstr "İle"
+
+msgid "Compositor"
+msgstr "Kompozitör"
+
+msgid "Driver Loaded"
+msgstr "Yüklü Sürücü"
+
+msgid "Compatibility"
+msgstr "Uyumluluk"
+
+msgid "GLX Version"
+msgstr "GLX Sürümü"
+
+msgid "Direct Render"
+msgstr "Doğrudan İşleme"
+
+msgid "Renderer"
+msgstr "İşleyici"
+
+msgid "Platforms"
+msgstr "Platformlar"
+
+msgid "Capacity"
+msgstr "Kapasite"
+
+msgid "Modules"
+msgstr "Modüller"
+
+msgid "Slots"
+msgstr "Yuvalar"
+
+msgid "Max Module Size"
+msgstr "Maksimum Modül Boyutu"
+
+#, python-format
+msgid "%(actual)s (Spec: %(spec)s)"
+msgstr "%(actual)s (Spesifikasyon: %(spec)s)"
+
+msgid "Unknown"
+msgstr "Bilinmiyor"
+
+msgid "Slot"
+msgstr "Yuva"
+
+msgid "Volts"
+msgstr "Volt"
+
+msgid "Manufacturer"
+msgstr "Üretici"
+
+msgid "Part Number"
+msgstr "Parça Numarası"
+
+msgid "Swappiness"
+msgstr "Swappiness"
+
+msgid "Cache Pressure"
+msgstr "Önbellek Baskısı"
+
+msgid "ZSwap"
+msgstr "ZSwap"
+
+msgid "Compressor"
+msgstr "Sıkıştırıcı"
+
+msgid "Swap"
+msgstr "Takas"
+
+msgid "Priority"
+msgstr "Öncelik"
+
+msgid "Compression"
+msgstr "Sıkıştırma"
+
+msgid "Lanes"
+msgstr "Hatlar"
+
+msgid "Temp"
+msgstr "Sıcaklık"
+
+msgid "Firmware"
+msgstr "Donanım yazılımı"
+
+msgid "Hostname"
+msgstr "Ana bilgisayar adı"
+
+msgid "Window Manager"
+msgstr "Pencere Yöneticisi"
+
+msgid "Shell"
+msgstr "Kabuk"
+
+msgid "Init System"
+msgstr "Init Sistemi"
+
+msgid "Session Type"
+msgstr "Oturum Türü"
+
+msgid "Display Manager"
+msgstr "Ekran Yöneticisi"
+
+msgid "Processes"
+msgstr "Süreçler"
+
+msgid "Packages"
+msgstr "Paketler"
+
+msgid "CPU Usage"
+msgstr "CPU Kullanımı"
+
+msgid "BIOS Vendor"
+msgstr "BIOS Tedarikçisi"
+
+msgid "BIOS Version"
+msgstr "BIOS Sürümü"
+
+msgid "BIOS Date"
+msgstr "BIOS Tarihi"
+
+msgid "Board Serial"
+msgstr "Anakart Seri Numarası"
+
+msgid "Charging"
+msgstr "Şarj oluyor"
+
+msgid "Discharging"
+msgstr "Boşalıyor"
+
+msgid "Full"
+msgstr "Dolu"
+
+msgid "Not charging"
+msgstr "Şarj olmuyor"
+
+msgid "Condition"
+msgstr "Sağlık"
+
+msgid "Cycles"
+msgstr "Döngü Sayısı"
+
+msgid "Voltage"
+msgstr "Gerilim"
+
+msgid "Min Voltage"
+msgstr "Min Gerilim"
+
+msgid "Unknown Audio Device"
+msgstr "Bilinmeyen Ses Aygıtı"
+
+msgid "Unknown Network Device"
+msgstr "Bilinmeyen Ağ Aygıtı"
+
+msgid "Interface"
+msgstr "Arayüz"
+
+msgid "Unknown Bluetooth Device"
+msgstr "Bilinmeyen Bluetooth Aygıtı"
+
+msgid "Class"
+msgstr "Sınıf"
+
+msgid "Mode"
+msgstr "Mod"
+
+msgid "Ports"
+msgstr "Portlar"
+
+msgid "Power"
+msgstr "Güç"
+
+msgid "Device ID"
+msgstr "Aygıt Kimliği"
+
+msgid "Bus"
+msgstr "Veriyolu"
+
+msgid "Format"
+msgstr "Biçim"
+
+msgid "Colorspace"
+msgstr "Renk alanı"
+
+msgid "Max FPS"
+msgstr "Maks FPS"
+
+msgid "No SDIO devices detected"
+msgstr "SDIO aygıtı algılanmadı"
+
+msgid "SDIO"
+msgstr "SDIO"
+
+msgid "Mhwd driver"
+msgstr "Mhwd sürücüsü"
+
+msgid "Mhwd kernel"
+msgstr "Mhwd çekirdeği"
+
+msgid "Cmdline"
+msgstr "Çekirdek Komut Satırı"
+
+msgid "ACPI Interrupts"
+msgstr "ACPI Kesmeleri"
+
+msgid "dmesg (errors)"
+msgstr "dmesg (hatalar)"
+
+msgid "journalctl (errors)"
+msgstr "journalctl (hatalar)"
+
+msgid "Collecting Administrator Data"
+msgstr "Yönetici Verileri Toplanıyor"
+
+msgid "Reading the hardware details only the administrator can see..."
+msgstr "Yalnızca yöneticinin görebildiği donanım ayrıntıları okunuyor..."
+
+msgid "Hide"
+msgstr "Gizle"
+
+msgid "Failed to collect admin data"
+msgstr "Yönetici verileri toplanamadı"
+
+msgid "Could not collect the data that needs administrator access."
+msgstr "Yönetici erişimi gerektiren veriler toplanamadı."
+
+msgid "Close"
+msgstr "Kapat"
+
+msgid "Admin Access Unavailable"
+msgstr "Yönetici Erişimi Kullanılamıyor"
+
+msgid "The pkexec command is not available on this system."
+msgstr "pkexec komutu bu sistemde mevcut değil."
+
+msgid "OK"
+msgstr "Tamam"
+
+msgid "Copy to clipboard"
+msgstr "Panoya kopyala"
+
+msgid "Copied to clipboard"
+msgstr "Panoya kopyalandı"
+
+msgid "Copy device info"
+msgstr "Aygıt bilgilerini kopyala"
+
+msgid "Share Report Online"
+msgstr "Raporu Çevrimiçi Paylaş"
+
+msgid ""
+"Your hardware report will be uploaded to filebin.net, a public file hosting "
+"service.\n"
+"\n"
+"The generated link will be publicly accessible for 6 days."
+msgstr ""
+"Donanım raporunuz filebin.net'e, halka açık bir dosya barındırma hizmetine "
+"yüklenecektir.\n"
+"\n"
+"Oluşturulan bağlantı 6 gün boyunca herkese açık olarak erişilebilir "
+"olacaktır."
+
+msgid "Export Hardware Report"
+msgstr "Donanım Raporunu Dışa Aktar"
+
+msgid "Your hardware report will be saved as an HTML file."
+msgstr "Donanım raporunuz bir HTML dosyası olarak kaydedilecektir."
+
+msgid ""
+"Sensitive data (serial numbers, MAC addresses) can be included. For privacy, "
+"it's recommended to exclude them when sharing."
+msgstr ""
+"Hassas veriler (seri numaraları, MAC adresleri) dahil edilebilir. Gizlilik "
+"için, paylaşırken bunların hariç tutulması önerilir."
+
+msgid "Include sensitive information"
+msgstr "Hassas bilgileri dahil et"
+
+msgid "Cancel"
+msgstr "İptal"
+
+msgid "Share"
+msgstr "Paylaş"
+
+msgid "Export"
+msgstr "Dışa Aktar"
+
+msgid "HTML files"
+msgstr "HTML dosyaları"
+
+msgid "Uploading Report"
+msgstr "Rapor Yükleniyor"
+
+msgid "Generating and uploading your hardware report..."
+msgstr "Donanım raporunuz oluşturuluyor ve yükleniyor..."
+
+msgid "Nothing Was Shared"
+msgstr "Hiçbir Şey Paylaşılmadı"
+
+msgid "Report Uploaded Successfully"
+msgstr "Rapor Başarıyla Yüklendi"
+
+msgid "Your report has been uploaded. The link is available for 6 days."
+msgstr "Raporunuz yüklendi. Bağlantı 6 gün boyunca kullanılabilir."
+
+msgid "Copy URL to clipboard"
+msgstr "URL'yi panoya kopyala"
+
+msgid "Tip: Click the copy button or select the URL to copy it."
+msgstr "İpucu: Kopyala düğmesine tıklayın veya URL'yi seçerek kopyalayın."
+
+msgid "Open in Browser"
+msgstr "Tarayıcıda Aç"
+
+msgid "Upload Failed"
+msgstr "Yükleme Başarısız"
+
+msgid ""
+"Could not upload the report:\n"
+"\n"
+msgstr ""
+"Rapor yüklenemedi:\n"
+"\n"
+
+msgid "Exporting Report"
+msgstr "Rapor Dışa Aktarılıyor"
+
+msgid "Collecting the hardware data and writing the report..."
+msgstr "Donanım verileri toplanıyor ve rapor yazılıyor..."
+
+msgid "Export Failed"
+msgstr "Dışa Aktarma Başarısız"
+
+msgid ""
+"Could not export the report:\n"
+"\n"
+msgstr ""
+"Rapor dışa aktarılamadı:\n"
+"\n"
+
+msgid "Report Exported"
+msgstr "Rapor Dışa Aktarıldı"
+
+msgid ""
+"Report saved successfully to:\n"
+"\n"
+msgstr ""
+"Rapor başarıyla kaydedildi:\n"
+"\n"
+
+#, python-format
+msgid "About %s"
+msgstr "%s Hakkında"
+
+msgid "Categories"
+msgstr "Kategoriler"
+
+msgid "Refresh hardware information (Ctrl+R)"
+msgstr "Donanım bilgilerini yenile (Ctrl+R)"
+
+msgid "Collect restricted data (requires admin)"
+msgstr "Kısıtlı verileri topla (yönetici gerektirir)"
+
+msgid "Search..."
+msgstr "Ara..."
+
+msgid "Export Report"
+msgstr "Raporu Dışa Aktar"
+
+msgid "Share Online"
+msgstr "Çevrimiçi Paylaş"
+
+msgid "About"
+msgstr "Hakkında"
+
+msgid "Main Menu"
+msgstr "Ana Menü"
+
+msgid "Collecting hardware information..."
+msgstr "Donanım bilgileri toplanıyor..."
+
+msgid "Could not collect hardware information"
+msgstr "Donanım bilgileri toplanamadı"
+
+msgid "Failed to open browser"
+msgstr "Tarayıcı açılamadı"
+
+msgid "Requires Administrator"
+msgstr "Yönetici Yetkisi Gerektirir"
+
+#, python-brace-format
+msgid "Click to run as administrator and show {field}"
+msgstr "Yönetici olarak çalıştırıp {field} bilgisini göstermek için tıklayın"
+
+msgid "Administrator Access Required"
+msgstr "Yönetici Erişimi Gerekiyor"
+
+msgid ""
+"Some hardware information requires administrator privileges to access. Do "
+"you want to reload with elevated access?"
+msgstr ""
+"Bazı donanım bilgilerine erişmek için yönetici ayrıcalıkları gereklidir. "
+"Yükseltilmiş erişimle yeniden yüklemek ister misiniz?"
+
+msgid "Reload as Admin"
+msgstr "Yönetici Olarak Yeniden Yükle"
+
+msgid "Copy category data to clipboard"
+msgstr "Kategori verilerini panoya kopyala"
+
+#, python-format
+msgid "Show prompt list (%d available)"
+msgstr "İstem listesini göster (%d mevcut)"
+
+msgid "AI Help — Ready Prompts"
+msgstr "AI Yardımı — Hazır İstemler"
+
+#, python-format
+msgid ""
+"%(n)d ready prompts for common Linux desktop issues (Wi-Fi, suspend, GPU, "
+"audio, updates…). Click a row to review and copy. Replies in %(lang)s; "
+"sensitive data (MAC, IP, serial) is removed before sharing."
+msgstr ""
+"Yaygın Linux masaüstü sorunları için %(n)d hazır istem (Wi-Fi, askıya alma, "
+"GPU, ses, güncellemeler…). İncelemek ve kopyalamak için bir satıra tıklayın. "
+"Yanıtlar %(lang)s dilinde istenir; hassas veriler (MAC, IP, seri numarası) "
+"paylaşılmadan önce kaldırılır."
+
+msgid "Filter prompts (e.g. wifi, suspend, nvidia, pacman)…"
+msgstr "İstemleri filtrele (örn. wifi, askıya alma, nvidia, pacman)…"
+
+msgid "Copy prompt to clipboard"
+msgstr "İstemi panoya kopyala"
+
+msgid "Open editor / preview"
+msgstr "Düzenleyiciyi / önizlemeyi aç"
+
+#, python-format
+msgid "Edit the <fill in> placeholders, then press Copy. Reply in %(lang)s."
+msgstr ""
+"<fill in> yer tutucularını düzenleyin, ardından Kopyala'ya basın. Yanıt "
+"dili: %(lang)s."
+
+msgid "Reset"
+msgstr "Sıfırla"
+
+msgid "Restore the original template"
+msgstr "Orijinal şablonu geri yükle"
+
+msgid "Copy"
+msgstr "Kopyala"
+
+msgid "No motherboard information available"
+msgstr "Anakart bilgisi mevcut değil"
+
+msgid "Hardware Devices"
+msgstr "Donanım Aygıtları"
+
+msgid "Configure printers in System Settings"
+msgstr "Sistem Ayarlarında yazıcıları yapılandırın"
+
+msgid ""
+"Save a complete HTML report of your hardware to share with support or keep "
+"for reference."
+msgstr ""
+"Destek ekibiyle paylaşmak veya başvuru için saklamak üzere donanımınızın "
+"eksiksiz HTML raporunu kaydedin."
+
+msgid ""
+"Upload your hardware report to get a shareable link for forums or support "
+"tickets."
+msgstr ""
+"Donanım raporunuzu yükleyerek forumlar veya destek talepleri için "
+"paylaşılabilir bir bağlantı alın."
+
+msgid "Usage"
+msgstr "Kullanım"
+
+msgid "No system information available"
+msgstr "Sistem bilgisi mevcut değil"
+
+#, python-brace-format
+msgid "{count} port"
+msgid_plural "{count} ports"
+msgstr[0] "{count} port"
+
+#, python-format
+msgid "Driver: %s"
+msgstr "Sürücü: %s"
+
+#, python-format
+msgid "Search Results for \"%s\""
+msgstr "“%s” İçin Arama Sonuçları"
+
+msgid "System Memory"
+msgstr "Sistem Belleği"
+
+msgid "System Information"
+msgstr "Sistem Bilgisi"
+
+#, python-format
+msgid "Interface: %s"
+msgstr "Arayüz: %s"
+
+#, python-format
+msgid "Size: %s"
+msgstr "Boyut: %s"
+
+msgid "Distribution"
+msgstr "Dağıtım"
+
+#, python-format
+msgid "Kernel: %s"
+msgstr "Çekirdek: %s"
+
+msgid "No results found"
+msgstr "Sonuç bulunamadı"
+
+msgid "Try a different search term"
+msgstr "Farklı bir arama terimi deneyin"
+
+msgid "Copy content to clipboard"
+msgstr "İçeriği panoya kopyala"
+
+#, python-format
+msgid "... %d more line hidden"
+msgid_plural "... %d more lines hidden"
+msgstr[0] "... %d satır daha gizlendi"
+
+msgid "Show all"
+msgstr "Tümünü göster"
+
+msgid "Show less"
+msgstr "Daha az göster"
+
+#, python-format
+msgid "Showing all %d line"
+msgid_plural "Showing all %d lines"
+msgstr[0] "%d satırın tümü gösteriliyor"
+
+msgid "No audio information available"
+msgstr "Ses bilgisi mevcut değil"
+
+msgid "No CPU information available"
+msgstr "CPU bilgisi mevcut değil"
+
+msgid "Copy CPU info"
+msgstr "CPU bilgilerini kopyala"
+
+msgid "No disk information available"
+msgstr "Disk bilgisi mevcut değil"
+
+msgid "No GPU information available"
+msgstr "GPU bilgisi mevcut değil"
+
+msgid "No memory information available"
+msgstr "Bellek bilgisi mevcut değil"
+
+msgid "Total Memory"
+msgstr "Toplam Bellek"
+
+msgid "Copy memory info"
+msgstr "Bellek bilgilerini kopyala"
+
+#, python-brace-format
+msgid "{percent}% in use"
+msgstr "%{percent} kullanımda"
+
+msgid "No network information available"
+msgstr "Ağ bilgisi mevcut değil"

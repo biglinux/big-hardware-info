@@ -1,16 +1,16 @@
-"""Tests for InxiParser.parse_full.
+"""The shape of InxiParser.parse_full's output.
 
-These tests pin the shape of the parser's output so renderers can rely on
-stable keys. The parser must always return a dict with baseline category
-keys even when the input is malformed or empty — that invariant is what
-keeps the section renderers from seeing ``None`` values.
+The parser returns every baseline category key, also for empty or malformed
+input, so the renderers never read None.
 """
-
-import subprocess
 
 import pytest
 
 from big_hardware_info.collectors import inxi_parser
+from big_hardware_info.collectors.host_details import (
+    HostDetailsCollector,
+    add_host_details,
+)
 from big_hardware_info.collectors.inxi_parser import InxiParser
 
 BASELINE_KEYS = {
@@ -67,7 +67,7 @@ def test_parse_full_populates_cpu_section() -> None:
     assert result["cpu"]["cores"] == 4
 
 
-def test_parse_full_returns_pci_inxi_even_without_devices() -> None:
+def test_pci_inxi_always_present() -> None:
     result = InxiParser().parse_full([])
     assert "pci_inxi" in result
     assert result["pci_inxi"]["count"] == 0
@@ -90,32 +90,34 @@ def _fake_system_network(monkeypatch) -> None:
         '{"family": "inet", "local": "192.0.2.10"},'
         '{"family": "inet6", "local": "2001:db8::10"}]}]',
         "ip route show default": "default via 192.0.2.1 dev eth0",
-        "resolvectl dns": "Link 2 (eth0): 192.0.2.53",
+        "resolvectl dns": "Global:\nLink 2 (eth0): 192.0.2.53 2001:db8::53",
     }
 
-    def fake_run(argv, **_kwargs):
-        return subprocess.CompletedProcess(argv, 0, outputs.get(" ".join(argv), ""), "")
+    def fake_run(_self, argv, timeout=30):
+        output = outputs.get(" ".join(argv))
+        return output is not None, output or "", ""
 
-    monkeypatch.setattr(inxi_parser.subprocess, "run", fake_run)
+    monkeypatch.setattr(HostDetailsCollector, "run_command", fake_run)
 
 
-def test_parse_full_adds_system_addresses_to_network(monkeypatch) -> None:
+def test_network_gets_system_addresses(monkeypatch) -> None:
     _fake_system_network(monkeypatch)
-    network = InxiParser().parse_full(NETWORK_FILTERED_BY_INXI)["network"]
+    parsed = InxiParser().parse_full(NETWORK_FILTERED_BY_INXI)
+    add_host_details(parsed, filter_sensitive=False)
+    network = parsed["network"]
     assert network["devices"][0]["ip"] == "192.0.2.10"
     assert network["gateway"] == "192.0.2.1"
+    assert network["dns_servers"] == ["192.0.2.53", "2001:db8::53"]
 
 
-def test_parse_full_filter_sensitive_keeps_system_addresses_out(monkeypatch) -> None:
+def test_filtered_omits_system_addresses(monkeypatch) -> None:
     _fake_system_network(monkeypatch)
-    parser = InxiParser()
-    network = parser.parse_full(NETWORK_FILTERED_BY_INXI, filter_sensitive=True)[
-        "network"
-    ]
-    text = repr(network)
+    parsed = InxiParser().parse_full(NETWORK_FILTERED_BY_INXI)
+    add_host_details(parsed, filter_sensitive=True)
+    text = repr(parsed["network"])
     for address in ("192.0.2.10", "2001:db8::10", "192.0.2.1", "192.0.2.53"):
         assert address not in text
-    assert network["devices"][0]["IF"] == "eth0"
+    assert parsed["network"]["devices"][0]["IF"] == "eth0"
 
 
 @pytest.mark.parametrize(
@@ -131,7 +133,23 @@ def test_battery_charge_is_percentage(charge: str, percent: float) -> None:
     parsed = InxiParser()._parse_battery_section(
         [{"001#1#0#ID": "BAT0", "002#1#0#charge": charge}]
     )
-    assert parsed["charge"] == percent
+    assert parsed["batteries"][0]["charge"] == percent
+
+
+def test_peripheral_battery_not_system(monkeypatch: pytest.MonkeyPatch) -> None:
+    # inxi 3.3.41 -Bxxx on a desktop with a Logitech G903: the mouse is an ID
+    # row; with upower, peripherals are Device rows.
+    monkeypatch.setattr(
+        inxi_parser, "is_device_battery", lambda name: name == "hidpp_battery_0"
+    )
+    parsed = InxiParser()._parse_battery_section(
+        [
+            {"000#1#1#ID": "hidpp_battery_0", "001#1#2#charge": "43%"},
+            {"000#1#1#Device": "hidpp_battery_1", "001#0#2#charge": "55%"},
+            {"000#1#1#ID": "BAT0", "001#1#2#charge": "87%"},
+        ]
+    )
+    assert [battery["id"] for battery in parsed["batteries"]] == ["BAT0"]
 
 
 # Items from inxi 3.3.41 -v8 JSON; keys in a shuffled order, as Perl's hash
@@ -187,6 +205,12 @@ def test_hybrid_cpu_max_speed() -> None:
     assert (cpu["speed_min"], cpu["speed_max"]) == (800, 4600)
 
 
+def test_cpu_base_boost_speed() -> None:
+    # inxi -a prints the DMI base and maximum speeds as "base/boost".
+    cpu = InxiParser()._parse_cpu_section([{"035#0#2#base/boost": "3700/4800"}])
+    assert (cpu["speed_base"], cpu["speed_boost"]) == ("3700", "4800")
+
+
 def test_memory_percent_from_inxi() -> None:
     memory = InxiParser()._parse_memory_section(
         [
@@ -200,12 +224,7 @@ def test_memory_percent_from_inxi() -> None:
     assert memory["used_percent"] == 10.4
 
 
-def test_sensor_strings_and_fans(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(
-        inxi_parser.subprocess,
-        "run",
-        lambda *a, **k: subprocess.CompletedProcess(a, 1, "", ""),
-    )
+def test_sensor_strings_and_fans() -> None:
     sensors = InxiParser()._parse_sensors_section(
         [
             {
@@ -261,6 +280,55 @@ def test_vulkan_device_driver_version() -> None:
     ]
 
 
+@pytest.mark.parametrize(
+    ("item", "expected"),
+    [
+        # inxi 3.3.41 -Gxxx on a 27" DisplayPort monitor.
+        (
+            {
+                "008#1#2#Monitor": "DP-1",
+                "009#0#3#model": "SFPCB27180QHD",
+                "010#0#3#serial": "1234",
+                "011#1#3#res": "2560x1440",
+                "012#0#3#dpi": 108,
+                "015#1#3#modes": "",
+                "016#0#4#max": "2560x1440",
+                "017#0#4#min": "640x480",
+            },
+            {
+                "serial": "1234",
+                "resolution": "2560x1440",
+                "hz": "",
+                "modes_max": "2560x1440",
+                "modes_min": "640x480",
+            },
+        ),
+        # A scaled output: inxi leaves "res" empty and puts mode and hz under it.
+        (
+            {
+                "008#1#2#Monitor": "eDP-1",
+                "009#0#3#built": "2020",
+                "010#1#3#res": "",
+                "011#0#4#mode": "1920x1080",
+                "012#0#4#hz": 60,
+            },
+            {"built": "2020", "resolution": "1920x1080", "hz": 60},
+        ),
+        # inxi -a prints every mode instead of max and min.
+        (
+            {
+                "009#1#2#Monitor": "DP-1",
+                "032#0#3#modes": "2560x1440, 1920x1080, 640x480",
+            },
+            {"modes_max": "2560x1440", "modes_min": "640x480"},
+        ),
+    ],
+)
+def test_monitor_fields(item: dict, expected: dict) -> None:
+    monitor = InxiParser()._parse_gpu_section([item])["monitors"][0]
+    assert {key: monitor[key] for key in expected} == expected
+
+
 def test_machine_serials_by_owner() -> None:
     # Rows as inxi -Mxxx prints them; the chassis row repeats "serial".
     machine = InxiParser()._parse_machine_section(
@@ -287,3 +355,18 @@ def test_machine_serials_by_owner() -> None:
         "L1HF1",
         "<superuser required>",
     )
+
+
+def test_nix_channel_line_names_repo() -> None:
+    repos = InxiParser()._parse_repos_section(
+        [
+            {"000#1#1#Active nix channels for user": "bruno"},
+            ["https://nixos.org/channels/nixpkgs-unstable"],
+        ]
+    )["repos"]
+    assert repos == [
+        {
+            "name": "Active nix channels for user",
+            "url": "https://nixos.org/channels/nixpkgs-unstable",
+        }
+    ]

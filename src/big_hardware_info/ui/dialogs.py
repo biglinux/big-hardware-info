@@ -8,7 +8,7 @@ from typing import Any
 
 import gi
 
-from big_hardware_info.utils.i18n import _
+from big_hardware_info.i18n import _
 
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
@@ -38,7 +38,7 @@ def show_privacy_export_dialog(
             _(
                 "Your hardware report will be uploaded to filebin.net, "
                 "a public file hosting service.\n\n"
-                "The generated link will be publicly accessible for 7 days."
+                "The generated link will be publicly accessible for 6 days."
             )
         )
     else:
@@ -137,11 +137,11 @@ def show_export_file_dialog(
         try:
             file = dlg.save_finish(result)
         except GLib.Error as exc:
-            if exc.code != Gtk.DialogError.DISMISSED:
+            if not exc.matches(Gtk.DialogError.quark(), Gtk.DialogError.DISMISSED):
                 logger.error("Export error: %s", exc)
             return
         if file:
-            export_to_html(window, file.get_path(), filter_sensitive=filter_sensitive)
+            export_to_html(window, file, filter_sensitive=filter_sensitive)
 
     dialog.save(window, None, on_response)
 
@@ -187,7 +187,7 @@ def start_share_upload(
                 temp_file = os.path.join(
                     temp_dir, f"big_hardware_info_{timestamp}.html"
                 )
-                write_html_report(export_data, temp_file)
+                write_html_report(export_data, Gio.File.new_for_path(temp_file))
 
                 if cancelled.is_set():
                     return
@@ -233,9 +233,10 @@ def _resolve_export_data(
     administrator prompt, which cancels the export or share.
     """
     if filter_sensitive:
+        from big_hardware_info.ai_context import redact_identifiers
+        from big_hardware_info.collectors.host_details import add_host_details
         from big_hardware_info.collectors.inxi_collector import InxiCollector
         from big_hardware_info.collectors.inxi_parser import InxiParser
-        from big_hardware_info.utils.ai_context import redact_identifiers
 
         collector = InxiCollector()
         filtered_inxi = collector.collect(filter_sensitive=True)
@@ -244,9 +245,8 @@ def _resolve_export_data(
             raise RuntimeError(filtered_inxi["error"])
 
         parser = InxiParser()
-        parsed_filtered = parser.parse_full(
-            filtered_inxi["data"], filter_sensitive=True
-        )
+        parsed_filtered = parser.parse_full(filtered_inxi["data"])
+        add_host_details(parsed_filtered, filter_sensitive=True)
         export_data = dict(window.hardware_data)
         export_data.update(parsed_filtered)
         return redact_identifiers(export_data)
@@ -304,7 +304,7 @@ def _show_share_success_dialog(window: Adw.ApplicationWindow, url: str) -> None:
     dialog = Adw.AlertDialog()
     dialog.set_heading(_("Report Uploaded Successfully"))
     dialog.set_body(
-        _("Your report has been uploaded. The link is available for 7 days.")
+        _("Your report has been uploaded. The link is available for 6 days.")
     )
 
     content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
@@ -320,23 +320,10 @@ def _show_share_success_dialog(window: Adw.ApplicationWindow, url: str) -> None:
     url_entry.add_css_class("monospace")
     url_box.append(url_entry)
 
-    copy_btn = Gtk.Button(icon_name="edit-copy-symbolic")
-    copy_btn.set_tooltip_text(_("Copy URL to clipboard"))
-    copy_btn.add_css_class("flat")
-
-    def on_copy_clicked(btn: Gtk.Button) -> None:
-        Gdk.Display.get_default().get_clipboard().set(url)
-        btn.set_icon_name("emblem-ok-symbolic")
-        btn.add_css_class("success")
-        GLib.timeout_add(
-            1500,
-            lambda: (
-                btn.set_icon_name("edit-copy-symbolic"),
-                btn.remove_css_class("success"),
-            ),
-        )
-
-    copy_btn.connect("clicked", on_copy_clicked)
+    copy_btn = ui.copy_button(
+        tooltip=_("Copy URL to clipboard"),
+        on_click=lambda _button: Gdk.Display.get_default().get_clipboard().set(url),
+    )
     url_box.append(copy_btn)
 
     content.append(url_box)
@@ -355,12 +342,10 @@ def _show_share_success_dialog(window: Adw.ApplicationWindow, url: str) -> None:
     dialog.set_response_appearance("open", Adw.ResponseAppearance.SUGGESTED)
     dialog.set_default_response("close")
 
-    window._shared_url = url
-
     def on_response(dlg: Adw.AlertDialog, response: str) -> None:
         dlg.close()
-        if response == "open" and hasattr(window, "_shared_url"):
-            window._open_url(window._shared_url)
+        if response == "open":
+            window._open_url(url)
 
     dialog.connect("response", on_response)
     dialog.present(window)
@@ -376,7 +361,7 @@ def show_share_error(window: Adw.ApplicationWindow, error_message: str) -> None:
 
 def export_to_html(
     window: Adw.ApplicationWindow,
-    file_path: str,
+    destination: Gio.File,
     filter_sensitive: bool = True,
 ) -> None:
     """Generate the HTML report in a worker thread and notify on completion."""
@@ -396,7 +381,7 @@ def export_to_html(
         if not cancelled.is_set():
             cancelled.set()
             progress.close()
-            _on_export_complete(window, file_path, error)
+            _on_export_complete(window, destination, error)
         return GLib.SOURCE_REMOVE
 
     def generate_html() -> None:
@@ -405,8 +390,11 @@ def export_to_html(
             if export_data is None or cancelled.is_set():
                 GLib.idle_add(_close_progress, progress, cancelled)
                 return
-            write_html_report(export_data, file_path)
+            write_html_report(export_data, destination)
             GLib.idle_add(finish, None)
+        except GLib.Error as err:
+            logger.exception("Export error")
+            GLib.idle_add(finish, err.message)
         except Exception as err:
             logger.exception("Export error")
             GLib.idle_add(finish, str(err))
@@ -416,7 +404,7 @@ def export_to_html(
 
 def _on_export_complete(
     window: Adw.ApplicationWindow,
-    file_path: str,
+    destination: Gio.File,
     error: str | None = None,
 ) -> bool:
     if error:
@@ -430,7 +418,7 @@ def _on_export_complete(
     dialog = Adw.AlertDialog()
     dialog.set_heading(_("Report Exported"))
     dialog.set_body(
-        _("Report saved successfully to:\n\n") + os.path.basename(file_path)
+        _("Report saved successfully to:\n\n") + destination.get_parse_name()
     )
 
     dialog.add_response("close", _("Close"))
@@ -441,18 +429,8 @@ def _on_export_complete(
 
     def on_response(dlg: Adw.AlertDialog, response: str) -> None:
         dlg.close()
-        if response != "open":
-            return
-        import subprocess
-
-        try:
-            subprocess.Popen(["xdg-open", file_path])
-        except OSError as exc:
-            logger.error("Failed to open browser: %s", exc)
-            error_toast = Adw.Toast.new(_("Failed to open browser"))
-            error_toast.set_timeout(3)
-            if hasattr(window, "toast_overlay"):
-                window.toast_overlay.add_toast(error_toast)
+        if response == "open":
+            window._open_file(destination)
 
     dialog.connect("response", on_response)
     dialog.present(window)

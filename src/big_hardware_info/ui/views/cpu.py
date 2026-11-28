@@ -1,7 +1,5 @@
 """
-CPU Section View for Hardware Reporter.
-
-Renders detailed CPU/Processor information following GNOME HIG guidelines.
+CPU section of the window: CPU/Processor information.
 """
 
 from typing import Any
@@ -11,8 +9,10 @@ import gi
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk
 
+from big_hardware_info.i18n import _
+from big_hardware_info.section_fields import copy_text, cpu_overview, cpu_technical
+from big_hardware_info.ui import builders as ui
 from big_hardware_info.ui.views.base import HardwareSectionView
-from big_hardware_info.utils.i18n import _
 
 
 class CpuSectionView(HardwareSectionView):
@@ -49,121 +49,31 @@ class CpuSectionView(HardwareSectionView):
 
     def _render_hero_card(self, data: dict[str, Any]) -> None:
         """Render the main CPU info hero card with modern two-column layout."""
-        hero_card = self.create_hero_card()
+        hero_card = ui.hero_card(spacing=16)
 
         # Model name row with copy button
         model_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
 
-        model = data.get("model", "Unknown Processor")
+        model = data.get("model") or _("Processor")
         model_label = Gtk.Label(label=model)
-        model_label.add_css_class("heading")
+        model_label.add_css_class("hero-title")
         model_label.set_halign(Gtk.Align.START)
         model_label.set_wrap(True)
         model_label.set_hexpand(True)
         model_row.append(model_label)
 
         # Copy button for CPU info
-        copy_btn = Gtk.Button()
-        copy_btn.set_icon_name("edit-copy-symbolic")
-        copy_btn.add_css_class("flat")
-        copy_btn.set_tooltip_text(_("Copy CPU info"))
+        copy_btn = ui.copy_button(
+            tooltip=_("Copy CPU info"),
+            on_click=lambda b, d=data: self._copy_cpu_data(d),
+        )
         copy_btn.set_valign(Gtk.Align.CENTER)
-        copy_btn.connect("clicked", lambda b, d=data: self._copy_cpu_data(d))
         model_row.append(copy_btn)
 
         hero_card.append(model_row)
 
-        # Build info items
-        cores = data.get("cores", 0)
-        threads = data.get("threads", 0)
-        if cores and threads:
-            cores_threads = _("%(cores)s cores, %(threads)s threads") % {
-                "cores": cores,
-                "threads": threads,
-            }
-        elif cores:
-            cores_threads = str(cores)
-        else:
-            cores_threads = "?"
-
-        # Build speed display
-        speed_display = self._build_speed_display(data)
-
-        # Split into two balanced columns
-        left_items = [
-            (_("Cores"), cores_threads),
-            (_("Architecture"), data.get("arch", "")),
-            (_("Bits"), f"{data.get('bits', '')} bit" if data.get("bits") else ""),
-            (_("Speed"), speed_display),
-        ]
-
-        right_items = [
-            (_("Generation"), data.get("gen", "")),
-            (_("Process"), data.get("process", "")),
-            (_("Built"), data.get("built", "")),
-            (
-                _("Scaling"),
-                f"{data.get('scaling_driver', '')} / {data.get('scaling_governor', '')}"
-                if data.get("scaling_driver")
-                else "",
-            ),
-        ]
-
-        # Filter out empty values
-        left_items = [
-            (l, v)
-            for l, v in left_items
-            if v and v not in ("N/A", "? MHz", "Unknown", "?", " MHz", " bit", " / ")
-        ]
-        right_items = [
-            (l, v)
-            for l, v in right_items
-            if v and v not in ("N/A", "? MHz", "Unknown", "?", " MHz", " bit", " / ")
-        ]
-
-        # Modern two-column layout with separator
-        columns_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=0)
-
-        # Left column
-        left_col = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
-        left_col.set_hexpand(True)
-        for label, value in left_items:
-            item = self._create_spec_item(label, value)
-            left_col.append(item)
-        columns_box.append(left_col)
-
-        # Visual separator
-        separator = Gtk.Separator(orientation=Gtk.Orientation.VERTICAL)
-        separator.set_margin_start(24)
-        separator.set_margin_end(24)
-        columns_box.append(separator)
-
-        # Right column
-        right_col = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
-        right_col.set_hexpand(True)
-        for label, value in right_items:
-            item = self._create_spec_item(label, value)
-            right_col.append(item)
-        columns_box.append(right_col)
-
-        hero_card.append(columns_box)
+        hero_card.append(ui.columns(*cpu_overview(data)))
         self.append(hero_card)
-
-    def _build_speed_display(self, data: dict[str, Any]) -> str:
-        """Build the CPU speed display string."""
-        speed_max = data.get("speed_max", "")
-        speed_min = data.get("speed_min", "")
-        speed_base = data.get("speed_base", "")
-        speed_boost = data.get("speed_boost", "")
-
-        if speed_base and speed_boost:
-            return f"{speed_base}/{speed_boost} MHz (base/boost)"
-        elif speed_min and speed_max:
-            return f"{speed_min}-{speed_max} MHz"
-        elif speed_max:
-            return f"Max: {speed_max} MHz"
-
-        return ""
 
     def _render_cache_section(self, data: dict[str, Any]) -> None:
         """Render CPU cache information."""
@@ -179,7 +89,7 @@ class CpuSectionView(HardwareSectionView):
         self.append(title)
 
         # Cache cards in flow box
-        cache_flow = self.create_flow_box(max_per_line=3, min_per_line=3)
+        cache_flow = ui.flow_box(max_per_line=3, min_per_line=3)
 
         for cache_name, cache_val in [
             ("L1", cache_l1),
@@ -192,12 +102,13 @@ class CpuSectionView(HardwareSectionView):
                 cache_card.add_css_class("stat-card")
 
                 name_label = Gtk.Label(label=cache_name)
-                name_label.add_css_class("caption")
-                name_label.add_css_class("dimmed")
+                name_label.add_css_class("stat-label")
                 cache_card.append(name_label)
 
                 value_label = Gtk.Label(label=cache_val)
-                value_label.add_css_class("heading")
+                value_label.add_css_class(
+                    "heading"
+                )  # Normal bold font instead of large stat-value
                 cache_card.append(value_label)
 
                 cache_flow.append(cache_card)
@@ -210,19 +121,7 @@ class CpuSectionView(HardwareSectionView):
         flags = data.get("flags", "")
         vulnerabilities = data.get("vulnerabilities", [])
 
-        # Build technical details items
-        tech_items = [
-            (_("Type"), data.get("type", "")),
-            (_("Family"), data.get("family", "")),
-            (_("Model ID"), data.get("model_id", "")),
-            (_("Stepping"), data.get("stepping", "")),
-            (_("Microcode"), data.get("microcode", "")),
-            (
-                _("Bogomips"),
-                str(data.get("bogomips", "")) if data.get("bogomips") else "",
-            ),
-        ]
-        tech_items = [(k, v) for k, v in tech_items if v]
+        tech_items = cpu_technical(data)
 
         # Only render if there's any content
         if not core_speeds and not flags and not vulnerabilities and not tech_items:
@@ -233,7 +132,7 @@ class CpuSectionView(HardwareSectionView):
         expander.add_css_class("card")
 
         content_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16)
-        content_box.set_margin_top(12)
+        content_box.set_margin_top(8)
 
         # Technical Details Section
         if tech_items:
@@ -259,20 +158,18 @@ class CpuSectionView(HardwareSectionView):
             speeds_title.set_halign(Gtk.Align.START)
             speeds_section.append(speeds_title)
 
-            cores_flow = self.create_flow_box(max_per_line=8, min_per_line=4)
+            cores_flow = ui.flow_box(max_per_line=8, min_per_line=4)
 
             for core_num, speed in sorted(core_speeds.items()):
                 core_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
+                core_box.add_css_class("core-box")
 
                 core_label = Gtk.Label(label=_("Thread") + " " + str(core_num))
-                core_label.add_css_class("caption")
-                core_label.add_css_class("dimmed")
+                core_label.add_css_class("core-label")
                 core_box.append(core_label)
 
                 speed_label = Gtk.Label(label=f"{speed} MHz")
-                speed_label.add_css_class("heading")
-                speed_label.add_css_class("numeric")
-                speed_label.add_css_class("accent")
+                speed_label.add_css_class("core-speed")
                 core_box.append(speed_label)
 
                 cores_flow.insert(core_box, -1)
@@ -295,7 +192,7 @@ class CpuSectionView(HardwareSectionView):
             flags_text = Gtk.Label(label=flags)
             flags_text.set_wrap(True)
             flags_text.set_xalign(0)
-            flags_text.add_css_class("dimmed")
+            flags_text.add_css_class("dim-label")
             flags_text.add_css_class("monospace")
             flags_text.set_selectable(True)
 
@@ -321,6 +218,7 @@ class CpuSectionView(HardwareSectionView):
                 vuln_mitigation = vuln.get("mitigation", "")
 
                 type_label = Gtk.Label(label=vuln_type)
+                type_label.add_css_class("info-value")
                 type_label.set_halign(Gtk.Align.START)
                 type_label.set_width_chars(25)
                 type_label.set_xalign(0)
@@ -348,31 +246,8 @@ class CpuSectionView(HardwareSectionView):
 
     def _copy_cpu_data(self, data: dict[str, Any]) -> None:
         """Copy CPU data to clipboard as readable text."""
-        cores = data.get("cores", 0)
-        threads = data.get("threads", 0)
-        cores_threads = (
-            _("%(cores)s cores, %(threads)s threads")
-            % {"cores": cores, "threads": threads}
-            if cores and threads
-            else ""
+        left, right = cpu_overview(data)
+        fields = (
+            [(_("Model"), data.get("model", ""))] + left + right + cpu_technical(data)
         )
-
-        lines = [
-            _("=== Processor ==="),
-            "",
-            _("Model:") + " " + str(data.get("model", "Unknown")),
-        ]
-
-        if cores_threads:
-            lines.append(_("Cores/Threads:") + " " + str(cores_threads))
-        if data.get("arch"):
-            lines.append(_("Architecture:") + " " + str(data.get("arch")))
-        if data.get("bits"):
-            lines.append(_("Bits:") + " " + str(data.get("bits")))
-        if data.get("speed_max"):
-            lines.append(_("Max Speed:") + " " + str(data.get("speed_max")) + " MHz")
-        if data.get("cache_l3"):
-            lines.append(_("L3 Cache:") + " " + str(data.get("cache_l3")))
-
-        text = "\n".join(lines)
-        self._copy_text_callback(text, "")
+        self._copy_text_callback(copy_text(_("Processor"), fields))

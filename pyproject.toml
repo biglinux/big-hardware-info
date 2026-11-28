@@ -14,7 +14,7 @@ authors = [
 license = "GPL-3.0-or-later"
 license-files = ["LICENSE"]
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dependencies = [
     "PyGObject",
 ]
@@ -29,16 +29,6 @@ Issues = "https://github.com/biglinux/big-hardware-info/issues"
 [build-system]
 requires = ["uv_build"]
 build-backend = "uv_build"
-
-[tool.uv-build]
-package-dir = "src"
-
-[tool.uv-build.package-data]
-big_hardware_info = ["icons/*.svg"]
-
-[tool.setuptools.packages.find]
-where = ["src"]
-include = ["big_hardware_info", "big_hardware_info.*"]
 
 [tool.ruff.lint]
 extend-select = [

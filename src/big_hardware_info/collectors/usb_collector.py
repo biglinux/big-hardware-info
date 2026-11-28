@@ -29,7 +29,7 @@ class UsbCollector(BaseCollector):
         if not self.command_exists("lsusb"):
             return {"error": "lsusb command not found"}
 
-        devices = self._get_device_list()
+        devices = self.parse_command_lines(["lsusb"], self._parse_device_line)
         detailed = self._get_detailed_info()
 
         return {
@@ -71,29 +71,6 @@ class UsbCollector(BaseCollector):
             return " ".join(words[1:])
 
         return name
-
-    def _get_device_list(self) -> list[dict]:
-        """
-        Get list of USB devices with basic info.
-
-        Returns:
-            List of device dictionaries.
-        """
-        success, stdout, _stderr = self.run_command(["lsusb"])
-
-        if not success:
-            return []
-
-        devices = []
-        for line in stdout.split("\n"):
-            if not line.strip():
-                continue
-
-            device = self._parse_device_line(line)
-            if device:
-                devices.append(device)
-
-        return devices
 
     def _parse_device_line(self, line: str) -> dict | None:
         """

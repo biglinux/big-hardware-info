@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-hardware-info\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 19:34-0300\n"
+"POT-Creation-Date: 2026-11-27 22:59-0300\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: cs\n"
@@ -16,1394 +16,74 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
 "X-Generator: attranslate\n"
 
-msgid "Skip to content"
-msgstr "Přeskočit na obsah"
-
-msgid "Hardware Report"
-msgstr "Zpráva o hardwaru"
-
-msgid "Search sections..."
-msgstr "Hledat sekce..."
-
-msgid "Generated:"
-msgstr "Vygenerováno:"
-
-msgid "Visit BigLinux website"
-msgstr "Navštivte webové stránky BigLinux"
-
-msgid "Main Navigation"
-msgstr "Hlavní navigace"
-
-msgid "Usage Overview"
-msgstr "Přehled použití"
-
-msgid "Memory RAM:"
-msgstr "Paměť RAM:"
-
-msgid "Used:"
-msgstr "Použito:"
-
-msgid "Root Partition:"
-msgstr "Kořenový oddíl:"
-
-msgid "Size:"
-msgstr "Velikost:"
-
-msgid "Free:"
-msgstr "Volné:"
-
-msgid "System Info"
-msgstr "Informace o systému"
-
-msgid "Distro"
-msgstr "Distribuce"
-
-msgid "Video"
-msgstr "Video"
-
-msgid "Install Date"
-msgstr "Datum instalace"
-
-msgid "Kernel"
-msgstr "Jádro"
-
-msgid "Cores"
-msgstr "Jádra"
-
-#, python-format
-msgid "%(cores)s cores, %(threads)s threads"
-msgstr "Jádra: %(cores)s, vlákna: %(threads)s"
-
-msgid "Architecture"
-msgstr "Architektura"
-
-msgid "Bits"
-msgstr "Bity"
-
-msgid "Speed"
-msgstr "Rychlost"
-
-msgid "Generation"
-msgstr "Generace"
-
-msgid "Process"
-msgstr "Výrobní proces"
-
-msgid "Built"
-msgstr "Vyrobeno"
-
-msgid "Scaling"
-msgstr "Škálování"
-
-msgid "Cache"
-msgstr "Mezipaměť"
-
-msgid "Type"
-msgstr "Typ"
-
-msgid "Family"
-msgstr "Rodina"
-
-msgid "Model ID"
-msgstr "ID modelu"
-
-msgid "Stepping"
-msgstr "Stepping"
-
-msgid "Microcode"
-msgstr "Mikrokód"
-
-msgid "Technical Details"
-msgstr "Technické podrobnosti"
-
-msgid "Thread"
-msgstr "Vlákno"
-
-msgid "Thread Speeds"
-msgstr "Rychlosti vláken"
-
-msgid "CPU Flags"
-msgstr "Příznaky CPU"
-
-msgid "CPU Vulnerabilities"
-msgstr "Zranitelnosti CPU"
-
-msgid "Advanced Information"
-msgstr "Pokročilé informace"
-
-msgid "No graphics devices found"
-msgstr "Žádná grafická zařízení nebyla nalezena"
-
-msgid "Shared"
-msgstr "Sdílená"
-
-msgid "Vendor"
-msgstr "Dodavatel"
-
-msgid "Driver"
-msgstr "Ovladač"
-
-msgid "Driver Version"
-msgstr "Verze ovladače"
-
-msgid "Video Memory"
-msgstr "Videopaměť"
-
-msgid "Bus ID"
-msgstr "ID sběrnice"
-
-msgid "Chip ID"
-msgstr "ID čipu"
-
-msgid "Active Ports"
-msgstr "Aktivní porty"
-
-msgid "Empty Ports"
-msgstr "Prázdné porty"
-
-msgid "Unknown GPU"
-msgstr "Neznámá GPU"
-
-msgid "Monitors"
-msgstr "Monitory"
-
-msgid "Monitor"
-msgstr "Monitor"
-
-msgid "Model"
-msgstr "Model"
-
-msgid "Resolution"
-msgstr "Rozlišení"
-
-msgid "Refresh Rate"
-msgstr "Frekvence obnovení"
-
-msgid "Size"
-msgstr "Velikost"
-
-msgid "Diagonal"
-msgstr "Úhlopříčka"
-
-msgid "Aspect Ratio"
-msgstr "Poměr stran"
-
-msgid "Gamma"
-msgstr "Gamma"
-
-msgid "Built Year"
-msgstr "Rok výroby"
-
-msgid "Max Resolution"
-msgstr "Maximální rozlišení"
-
-msgid "Min Resolution"
-msgstr "Minimální rozlišení"
-
-msgid "Serial"
-msgstr "Sériové číslo"
-
-msgid "Mapped"
-msgstr "Namapováno"
-
-msgid "Display"
-msgstr "Zobrazení"
-
-msgid "With"
-msgstr "S použitím"
-
-msgid "Compositor"
-msgstr "Kompozitor"
-
-msgid "Driver Loaded"
-msgstr "Načtený ovladač"
-
-msgid "Display Server"
-msgstr "Zobrazovací server"
-
-msgid "Version"
-msgstr "Verze"
-
-msgid "Compatibility"
-msgstr "Kompatibilita"
-
-msgid "GLX Version"
-msgstr "Verze GLX"
-
-msgid "Direct Render"
-msgstr "Přímé vykreslování"
-
-msgid "Renderer"
-msgstr "Renderer"
-
-msgid "OpenGL"
-msgstr "OpenGL"
-
-msgid "Device"
-msgstr "Zařízení"
-
-msgid "Vulkan"
-msgstr "Vulkan"
-
-msgid "EGL"
-msgstr "EGL"
-
-msgid "N/A"
-msgstr "N/A"
-
-msgid "Memory Usage"
-msgstr "Využití paměti"
-
-msgid "Total:"
-msgstr "Celkem:"
-
-msgid "General Information"
-msgstr "Obecné informace"
-
-msgid "Capacity"
-msgstr "Kapacita"
-
-msgid "Modules"
-msgstr "Moduly"
-
-msgid "Max Module Size"
-msgstr "Maximální velikost modulu"
-
-msgid "Slots"
-msgstr "Sloty"
-
-msgid "Slot"
-msgstr "Slot"
-
-msgid "Volts"
-msgstr "Volty"
-
-msgid "Manufacturer"
-msgstr "Výrobce"
-
-msgid "Memory Modules"
-msgstr "Paměťové moduly"
-
-msgid "No storage drives found"
-msgstr "Nebyly nalezeny žádné úložné disky"
-
-msgid "Total Storage:"
-msgstr "Celková kapacita úložiště:"
-
-msgid "Storage Devices"
-msgstr "Úložná zařízení"
-
-msgid "Unknown Drive"
-msgstr "Neznámý disk"
-
-msgid "Lanes"
-msgstr "Linky"
-
-msgid "Temp"
-msgstr "Teplota"
-
-msgid "Firmware"
-msgstr "Firmware"
-
-msgid "Disk Partitions"
-msgstr "Diskové oddíly"
-
-msgid "Mounted on:"
-msgstr "Připojeno do:"
-
-msgid "Hostname"
-msgstr "Název hostitele"
-
-msgid "Desktop"
-msgstr "Pracovní prostředí"
-
-msgid "Window Manager"
-msgstr "Správce oken"
-
-msgid "Shell"
-msgstr "Shell"
-
-msgid "Terminal"
-msgstr "Terminál"
-
-msgid "Init System"
-msgstr "Inicializační systém"
-
-msgid "Session Type"
-msgstr "Typ relace"
-
-msgid "Display Manager"
-msgstr "Správce zobrazení"
-
-msgid "Uptime"
-msgstr "Doba běhu"
-
-msgid "Processes"
-msgstr "Procesy"
-
-msgid "Packages"
-msgstr "Balíčky"
-
-msgid "Locale"
-msgstr "Národní prostředí"
-
-msgid "Motherboard"
-msgstr "Základní deska"
-
-msgid "Firmware Vendor"
-msgstr "Dodavatel firmwaru"
-
-msgid "Firmware Version"
-msgstr "Verze firmwaru"
-
-msgid "Date"
-msgstr "Datum"
-
-msgid "Board Serial"
-msgstr "Sériové číslo základní desky"
-
-msgid "No audio devices found"
-msgstr "Žádná audio zařízení nebyla nalezena"
-
-msgid "Unknown Audio Device"
-msgstr "Neznámé audio zařízení"
-
-msgid "Connection"
-msgstr "Připojení"
-
-msgid "No network interfaces found"
-msgstr "Nebyla nalezena žádná síťová rozhraní"
-
-msgid "Virtual Networks"
-msgstr "Virtuální sítě"
-
-msgid "Interface"
-msgstr "Rozhraní"
-
-msgid "Battery"
-msgstr "Baterie"
-
-msgid "No battery detected (Desktop system)"
-msgstr "Žádná baterie nebyla detekována (desktopový systém)"
-
-msgid "Condition"
-msgstr "Stav"
-
-msgid "Cycles"
-msgstr "Cykly"
-
-msgid "Voltage"
-msgstr "Napětí"
-
-msgid "Min Voltage"
-msgstr "Minimální napětí"
-
-msgid "No Bluetooth devices found"
-msgstr "Žádná zařízení Bluetooth nebyla nalezena"
-
-msgid "Unknown Device"
-msgstr "Neznámé zařízení"
-
-msgid "Connected Devices"
-msgstr "Připojená zařízení"
-
-msgid "USB Hubs & Controllers"
-msgstr "USB rozbočovače a řadiče"
-
-msgid "No USB devices found"
-msgstr "Žádná USB zařízení nebyla nalezena"
-
-msgid "USB Hubs"
-msgstr "USB rozbočovače"
-
-msgid "Mode"
-msgstr "Režim"
-
-msgid "No PCI devices found"
-msgstr "Žádná PCI zařízení nebyla nalezena"
-
-#, python-brace-format
-msgid "System Controllers & Bridges ({count} device)"
-msgid_plural "System Controllers & Bridges ({count} devices)"
-msgstr[0] "Systémové řadiče a můstky ({count} zařízení)"
-msgstr[1] "Systémové řadiče a můstky ({count} zařízení)"
-msgstr[2] "Systémové řadiče a můstky ({count} zařízení)"
-
-msgid "Category"
-msgstr "Kategorie"
-
-msgid "Class ID"
-msgstr "ID třídy"
-
-msgid "No webcams found"
-msgstr "Žádné webkamery nenalezeny"
-
-msgid "Format"
-msgstr "Formát"
-
-msgid "Colorspace"
-msgstr "Barevný prostor"
-
-msgid "Max FPS"
-msgstr "Max FPS"
-
-msgid "No printers configured"
-msgstr "Žádné tiskárny nejsou nakonfigurovány"
-
-msgid "Printing"
-msgstr "Tiskne"
-
-msgid "Disabled"
-msgstr "Zakázána"
-
-msgid "Idle"
-msgstr "Nečinná"
-
-msgid "Default"
-msgstr "Výchozí"
-
-msgid "Printer Details"
-msgstr "Podrobnosti o tiskárně"
-
-msgid "No sensors detected"
-msgstr "Žádné senzory nebyly detekovány"
-
-msgid "System Temperatures"
-msgstr "Teploty systému"
-
-msgid "Fan Speeds"
-msgstr "Rychlosti ventilátorů"
-
-msgid "Detailed Sensor Data (sensors)"
-msgstr "Podrobné údaje ze senzorů (sensors)"
-
-msgid "No SDIO devices detected"
-msgstr "Žádná SDIO zařízení nebyla detekována"
-
-msgid "SDIO"
-msgstr "SDIO"
-
-msgid "Mhwd driver"
-msgstr "Ovladač Mhwd"
-
-msgid "Mhwd kernel"
-msgstr "Jádro Mhwd"
-
-msgid "Cmdline"
-msgstr "Příkazový řádek"
-
-msgid "ACPI Interrupts"
-msgstr "ACPI přerušení"
-
-msgid "dmesg (errors)"
-msgstr "dmesg (chyby)"
-
-msgid "journalctl (errors)"
-msgstr "journalctl (chyby)"
-
-msgid "No additional information available"
-msgstr "Žádné další informace nejsou k dispozici"
-
-msgid "Upload timed out. Please check your internet connection and try again."
-msgstr ""
-"Čas nahrávání vypršel. Zkontrolujte své internetové připojení a zkuste to "
-"znovu."
-
-msgid "The curl command was not found. Please install curl."
-msgstr "Příkaz curl nebyl nalezen. Prosím, nainstalujte curl."
-
-msgid "Failed to upload the file. Please check your internet connection."
-msgstr "Nahrání souboru se nezdařilo. Zkontrolujte své internetové připojení."
-
-msgid "The server did not return a valid URL. Please try again."
-msgstr "Server nevrátil platnou URL. Zkuste to prosím znovu."
-
-msgid ""
-"The filebin.net service is temporarily under maintenance. Please try again "
-"in a few minutes or use the HTML export option."
-msgstr ""
-"Služba filebin.net je dočasně v údržbě. Zkuste to prosím znovu za několik "
-"minut nebo použijte možnost exportu do HTML."
-
-msgid ""
-"The filebin.net server is temporarily unavailable. Please try again later or "
-"use the HTML export option."
-msgstr ""
-"Server filebin.net je dočasně nedostupný. Zkuste to prosím později nebo "
-"použijte možnost exportu do HTML."
-
-msgid ""
-"The filebin.net server returned an unexpected response. Please try again "
-"later or use the HTML export option."
-msgstr ""
-"Server filebin.net vrátil neočekávanou odpověď. Zkuste to prosím znovu "
-"později nebo použijte možnost exportu HTML."
-
-msgid ""
-"Upload the hardware report, without serial numbers, MAC or IP addresses, to "
-"filebin.net and print its link"
-msgstr ""
-"Nahrát hardwarovou zprávu bez sériových čísel, adres MAC a IP na filebin.net "
-"a vypsat odkaz na ni"
-
-msgid ""
-"Save the hardware report, without serial numbers, MAC or IP addresses, to "
-"FILE"
-msgstr ""
-"Uložit hardwarovou zprávu bez sériových čísel, adres MAC a IP do souboru "
-"SOUBOR"
-
-msgid "FILE"
-msgstr "SOUBOR"
-
-msgid ""
-"View detailed hardware information and share diagnostic reports.\n"
-"\n"
-"Collect comprehensive system data including CPU, GPU, memory, storage, "
-"network, and more. Export reports to HTML or share online."
-msgstr ""
-"Zobrazit podrobné informace o hardwaru a sdílet diagnostické zprávy.\n"
-"\n"
-"Shromáždit komplexní systémová data včetně CPU, GPU, paměti, úložiště, sítě "
-"a dalšího. Exportovat zprávy do HTML nebo sdílet online."
-
-msgid "Special Thanks"
-msgstr "Speciální poděkování"
-
-#, python-brace-format
-msgid ""
-"<p>Big Hardware Info {version} - Complete Rewrite:</p><ul><li>Comprehensive "
-"hardware detection</li><li>Export to HTML with modern design</li><li>Online "
-"sharing via filebin.net</li><li>Syntax highlighting for system files</"
-"li><li>USB/PCIe device distinction</li></ul>"
-msgstr ""
-"<p>Big Hardware Info {version} - Kompletní přepis:</p><ul><li>Komplexní "
-"detekce hardwaru</li><li>Export do HTML s moderním designem</li><li>Online "
-"sdílení přes filebin.net</li><li>Zvýraznění syntaxe pro systémové soubory</"
-"li><li>Rozlišení zařízení USB/PCIe</li></ul>"
-
-msgid "Summary"
-msgstr "Souhrn"
-
-msgid "Overview of main hardware"
-msgstr "Přehled hlavního hardwaru"
-
-msgid "AI Help"
-msgstr "Pomoc od AI"
-
-msgid "Pre-built prompts to ask an AI chatbot for help"
-msgstr "Připravené výzvy, se kterými požádáte AI chatbota o pomoc"
-
-msgid "Processor"
-msgstr "Procesor"
-
-msgid "CPU information"
-msgstr "Informace o procesoru"
-
-msgid "Graphics"
-msgstr "Grafika"
-
-msgid "Video card information"
-msgstr "Informace o grafické kartě"
-
-msgid "Webcams"
-msgstr "Webkamery"
-
-msgid "Camera devices"
-msgstr "Kamerová zařízení"
-
-msgid "Motherboard and BIOS information"
-msgstr "Informace o základní desce a BIOSu"
-
-msgid "Memory"
-msgstr "Paměť"
-
-msgid "RAM information"
-msgstr "Informace o paměti RAM"
-
-msgid "Audio"
-msgstr "Zvuk"
-
-msgid "Sound devices"
-msgstr "Zvuková zařízení"
-
-msgid "Network"
-msgstr "Síť"
-
-msgid "Network devices and connections"
-msgstr "Síťová zařízení a připojení"
-
-msgid "Storage"
-msgstr "Úložiště"
-
-msgid "Storage devices"
-msgstr "Úložná zařízení"
-
-msgid "Battery status"
-msgstr "Stav baterie"
-
-msgid "Bluetooth"
-msgstr "Bluetooth"
-
-msgid "Bluetooth devices"
-msgstr "Zařízení Bluetooth"
-
-msgid "USB Components"
-msgstr "Součásti USB"
-
-msgid "USB devices"
-msgstr "Zařízení USB"
-
-msgid "PCI Devices"
-msgstr "Zařízení PCI"
-
-msgid "PCI devices"
-msgstr "Zařízení PCI"
-
-msgid "System"
-msgstr "Systém"
-
-msgid "System information"
-msgstr "Informace o systému"
-
-msgid "Printers"
-msgstr "Tiskárny"
-
-msgid "Printer devices"
-msgstr "Tisková zařízení"
-
-msgid "Sensors"
-msgstr "Senzory"
-
-msgid "Temperature and fan sensors"
-msgstr "Senzory teploty a ventilátorů"
-
-msgid "More Info"
-msgstr "Další informace"
-
-msgid "Raw system data and logs"
-msgstr "Nezpracovaná systémová data a protokoly"
-
-msgid "Collecting Administrator Data"
-msgstr "Shromažďování dat s oprávněním správce"
-
-msgid "Reading the hardware details only the administrator can see..."
-msgstr "Načítají se údaje o hardwaru, které vidí jen správce..."
-
-msgid "Hide"
-msgstr "Skrýt"
-
-msgid "Admin data collected successfully"
-msgstr "Data správce byla úspěšně shromážděna"
-
-msgid "Failed to collect admin data"
-msgstr "Nepodařilo se shromáždit data správce"
-
-msgid "Admin Access Unavailable"
-msgstr "Přístup správce není k dispozici"
-
-msgid "The pkexec command is not available on this system."
-msgstr "Příkaz pkexec není na tomto systému k dispozici."
-
-msgid "OK"
-msgstr "OK"
-
-msgid "Copy to clipboard"
-msgstr "Kopírovat do schránky"
-
-msgid "Share Report Online"
-msgstr "Sdílet zprávu online"
-
-msgid ""
-"Your hardware report will be uploaded to filebin.net, a public file hosting "
-"service.\n"
-"\n"
-"The generated link will be publicly accessible for 7 days."
-msgstr ""
-"Vaše zpráva o hardwaru bude nahrána na filebin.net, veřejnou službu pro "
-"hostování souborů.\n"
-"\n"
-"Vygenerovaný odkaz bude veřejně přístupný po dobu 7 dnů."
-
-msgid "Export Hardware Report"
-msgstr "Exportovat zprávu o hardwaru"
-
-msgid "Your hardware report will be saved as an HTML file."
-msgstr "Vaše zpráva o hardwaru bude uložena jako soubor HTML."
-
-msgid ""
-"Sensitive data (serial numbers, MAC addresses) can be included. For privacy, "
-"it's recommended to exclude them when sharing."
-msgstr ""
-"Citlivá data (sériová čísla, MAC adresy) mohou být zahrnuta. Pro ochranu "
-"soukromí se doporučuje je vyloučit při sdílení."
-
-msgid "Include sensitive information"
-msgstr "Zahrnout citlivé informace"
-
-msgid "Cancel"
-msgstr "Zrušit"
-
-msgid "Share"
-msgstr "Sdílet"
-
-msgid "Export"
-msgstr "Exportovat"
-
-msgid "HTML files"
-msgstr "HTML soubory"
-
-msgid "Uploading Report"
-msgstr "Nahrávání zprávy"
-
-msgid "Generating and uploading your hardware report..."
-msgstr "Generování a nahrávání vaší zprávy o hardwaru..."
-
-msgid "Could not collect the data that needs administrator access."
-msgstr "Data vyžadující přístup správce se nepodařilo shromáždit."
-
-msgid "Nothing Was Shared"
-msgstr "Nic nebylo sdíleno"
-
-msgid "Close"
-msgstr "Zavřít"
-
-msgid "Report Uploaded Successfully"
-msgstr "Zpráva byla úspěšně nahrána"
-
-msgid "Your report has been uploaded. The link is available for 7 days."
-msgstr "Vaše zpráva byla nahrána. Odkaz je k dispozici po dobu 7 dnů."
-
-msgid "Copy URL to clipboard"
-msgstr "Kopírovat URL do schránky"
-
-msgid "Tip: Click the copy button or select the URL to copy it."
-msgstr ""
-"Tip: Klikněte na tlačítko kopírovat nebo vyberte URL pro jeho zkopírování."
-
-msgid "Open in Browser"
-msgstr "Otevřít v prohlížeči"
-
-msgid "Upload Failed"
-msgstr "Nahrání se nezdařilo"
-
-msgid ""
-"Could not upload the report:\n"
-"\n"
-msgstr ""
-"Nelze nahrát zprávu:\n"
-"\n"
-
-msgid "Exporting Report"
-msgstr "Exportování zprávy"
-
-msgid "Collecting the hardware data and writing the report..."
-msgstr "Shromažďují se údaje o hardwaru a zapisuje se zpráva..."
-
-msgid "Export Failed"
-msgstr "Export se nezdařil"
-
-msgid ""
-"Could not export the report:\n"
-"\n"
-msgstr ""
-"Nelze exportovat zprávu:\n"
-"\n"
-
-msgid "Report Exported"
-msgstr "Zpráva exportována"
-
-msgid ""
-"Report saved successfully to:\n"
-"\n"
-msgstr ""
-"Zpráva byla úspěšně uložena do:\n"
-"\n"
-
-msgid "Failed to open browser"
-msgstr "Nepodařilo se otevřít prohlížeč"
-
-msgid "About"
-msgstr "O aplikaci"
-
-msgid "Categories"
-msgstr "Kategorie"
-
-msgid "Refresh hardware information (Ctrl+R)"
-msgstr "Obnovit informace o hardwaru (Ctrl+R)"
-
-msgid "Collect restricted data (requires admin)"
-msgstr "Shromáždit omezená data (vyžaduje oprávnění správce)"
-
-msgid "Search..."
-msgstr "Hledat..."
-
-msgid "Export Report"
-msgstr "Exportovat zprávu"
-
-msgid "Share Online"
-msgstr "Sdílet online"
-
-msgid "Main Menu"
-msgstr "Hlavní nabídka"
-
-msgid "Collecting hardware information..."
-msgstr "Shromažďování informací o hardwaru..."
-
-msgid "Opening in browser..."
-msgstr "Otevírání v prohlížeči..."
-
-msgid "Copied:"
-msgstr "Zkopírováno:"
-
-msgid "Copied to clipboard"
-msgstr "Zkopírováno do schránky"
-
-msgid "Requires Administrator"
-msgstr "Vyžaduje oprávnění správce"
-
-#, python-brace-format
-msgid "Click to run as administrator and show {field}"
-msgstr "Kliknutím spustíte jako správce a zobrazíte {field}"
-
-msgid "Administrator Access Required"
-msgstr "Vyžaduje se přístup správce"
-
-msgid ""
-"Some hardware information requires administrator privileges to access. Do "
-"you want to reload with elevated access?"
-msgstr ""
-"Některé informace o hardwaru vyžadují oprávnění správce pro přístup. Chcete "
-"znovu načíst s vyššími oprávněními?"
-
-msgid "Reload as Admin"
-msgstr "Znovu načíst jako správce"
-
-msgid "Copy category data to clipboard"
-msgstr "Kopírovat data kategorie do schránky"
-
-msgid "No data to copy"
-msgstr "Žádná data ke zkopírování"
-
-msgid "Data copied to clipboard"
-msgstr "Data zkopírována do schránky"
-
-#, python-format
-msgid "Show prompt list (%d available)"
-msgstr "Zobrazit seznam výzev (%d k dispozici)"
-
-msgid "AI Help — Ready Prompts"
-msgstr "Pomoc od AI — připravené výzvy"
-
-#, python-format
-msgid ""
-"%(n)d ready prompts for common Linux desktop issues (Wi-Fi, suspend, GPU, "
-"audio, updates…). Click a row to review and copy. Replies in %(lang)s; "
-"sensitive data (MAC, IP, serial) is removed before sharing."
-msgstr ""
-"%(n)d připravených výzev pro běžné problémy s Linuxem na desktopu (Wi-Fi, "
-"uspání, GPU, zvuk, aktualizace…). Kliknutím na řádek výzvu zkontrolujete a "
-"zkopírujete. Odpovědi v jazyce %(lang)s; citlivá data (MAC, IP, sériové "
-"číslo) se před sdílením odstraní."
-
-msgid "Filter prompts (e.g. wifi, suspend, nvidia, pacman)…"
-msgstr "Filtrovat výzvy (např. wifi, uspání, nvidia, pacman)…"
-
-msgid "Copy prompt to clipboard"
-msgstr "Zkopírovat výzvu do schránky"
-
-msgid "Open editor / preview"
-msgstr "Otevřít editor / náhled"
-
-#, python-format
-msgid "Edit the <fill in> placeholders, then press Copy. Reply in %(lang)s."
-msgstr ""
-"Upravte zástupné texty <fill in> a stiskněte Kopírovat. Jazyk odpovědi: "
-"%(lang)s."
-
-msgid "Reset"
-msgstr "Obnovit"
-
-msgid "Restore the original template"
-msgstr "Obnovit původní šablonu"
-
-msgid "Copy"
-msgstr "Kopírovat"
-
-msgid "Charging"
-msgstr "Nabíjí se"
-
-msgid "Discharging"
-msgstr "Vybíjí se"
-
-msgid "Full"
-msgstr "Nabito"
-
-msgid "Not charging"
-msgstr "Nenabíjí se"
-
-msgid "No Bluetooth devices detected"
-msgstr "Žádná Bluetooth zařízení nebyla nalezena"
-
-msgid "Unknown Bluetooth Device"
-msgstr "Neznámé zařízení Bluetooth"
-
-msgid "info"
-msgstr "info"
-
-msgid "View device info on Linux Hardware Database"
-msgstr "Zobrazit informace o zařízení v databázi hardwaru Linuxu"
-
-msgid "No motherboard information available"
-msgstr "Žádné informace o základní desce nejsou k dispozici"
-
-msgid "BIOS Vendor"
-msgstr "Dodavatel BIOSu"
-
-msgid "BIOS Version"
-msgstr "Verze BIOSu"
-
-msgid "BIOS Date"
-msgstr "Datum BIOSu"
-
-msgid "UUID"
-msgstr "UUID"
-
-msgid "No PCI devices detected"
-msgstr "Žádná PCI zařízení nebyla detekována"
-
-msgid "Hardware Devices"
-msgstr "Hardwarová zařízení"
-
-msgid "Rev"
-msgstr "Rev"
-
-msgid "Kernel Module"
-msgstr "Jádrový modul"
-
-#, python-format
-msgid "Bus: %s"
-msgstr "Sběrnice: %s"
-
-#, python-format
-msgid "Class: %s"
-msgstr "Třída: %s"
-
-msgid "Configure printers in System Settings"
-msgstr "Nastavte tiskárny v systémových nastaveních"
-
-msgid "No sensor data available"
-msgstr "Žádná data senzoru nejsou k dispozici"
-
-msgid ""
-"Save a complete HTML report of your hardware to share with support or keep "
-"for reference."
-msgstr ""
-"Uložte kompletní HTML zprávu o vašem hardwaru, kterou můžete sdílet s "
-"podporou nebo si ji uchovat pro pozdější použití."
-
-msgid ""
-"Upload your hardware report to get a shareable link for forums or support "
-"tickets."
-msgstr ""
-"Nahrajte svou zprávu o hardwaru a získejte odkaz ke sdílení na fórech nebo v "
-"požadavcích na podporu."
-
-msgid "Used"
-msgstr "Použito"
-
-msgid "Free"
-msgstr "Volné"
-
-msgid "=== Usage Overview ==="
-msgstr "=== Přehled použití ==="
-
-msgid "  Used:"
-msgstr "  Použito:"
-
-msgid "  Usage:"
-msgstr "  Využití:"
-
-msgid "  Size:"
-msgstr "  Velikost:"
-
-msgid "  Free:"
-msgstr "  Volné:"
-
-msgid "=== System Info ==="
-msgstr "=== Informace o systému ==="
-
-msgid "Distro:"
-msgstr "Distribuce:"
-
-msgid "Video:"
-msgstr "Video:"
-
-msgid "Install Date:"
-msgstr "Datum instalace:"
-
-msgid "Kernel:"
-msgstr "Jádro:"
-
-msgid "No system information available"
-msgstr "Žádné informace o systému nejsou k dispozici"
-
-msgid "Compilers"
-msgstr "Kompilátory"
-
-msgid "Flatpak Packages"
-msgstr "Balíčky Flatpak"
-
-msgid "Linux"
-msgstr "Linux"
-
-msgid "Top Processes"
-msgstr "Hlavní procesy"
-
-msgid "CPU Usage"
-msgstr "Využití CPU"
-
-msgid "Packages & Repositories"
-msgstr "Balíčky a repozitáře"
-
-msgid "Active Repositories"
-msgstr "Aktivní repozitáře"
-
-msgid "Name"
-msgstr "Název"
-
-msgid "Class"
-msgstr "Třída"
-
-msgid "Ports"
-msgstr "Porty"
-
-msgid "Device ID"
-msgstr "ID zařízení"
-
-msgid "Bus"
-msgstr "Sběrnice"
-
-msgid "Hub"
-msgstr "Rozbočovač"
-
-#, python-brace-format
-msgid "{count} port"
-msgid_plural "{count} ports"
-msgstr[0] "{count} port"
-msgstr[1] "{count} porty"
-msgstr[2] "{count} portů"
-
-#, python-brace-format
-msgid "System USB Controllers ({count} device)"
-msgid_plural "System USB Controllers ({count} devices)"
-msgstr[0] "Systémové řadiče USB ({count} zařízení)"
-msgstr[1] "Systémové řadiče USB ({count} zařízení)"
-msgstr[2] "Systémové řadiče USB ({count} zařízení)"
-
-msgid "No webcams detected"
-msgstr "Žádné webkamery nebyly detekovány"
-
-msgid ""
-"View device info on Linux Hardware Database\n"
-"See driver compatibility and troubleshooting tips"
-msgstr ""
-"Zobrazit informace o zařízení v databázi hardwaru Linuxu\n"
-"Zobrazit kompatibilitu ovladačů a tipy pro řešení problémů"
-
-#, python-format
-msgid "Driver: %s"
-msgstr "Ovladač: %s"
-
-#, python-format
-msgid "Search Results for \"%s\""
-msgstr "Výsledky hledání pro „%s“"
-
-msgid "System Memory"
-msgstr "Systémová paměť"
-
-msgid "Part Number"
-msgstr "Číslo dílu"
-
-msgid "System Information"
-msgstr "Informace o systému"
-
-#, python-format
-msgid "Interface: %s"
-msgstr "Rozhraní: %s"
-
-#, python-format
-msgid "Size: %s"
-msgstr "Velikost: %s"
-
-msgid "Distribution"
-msgstr "Distribuce"
-
-#, python-format
-msgid "Kernel: %s"
-msgstr "Jádro: %s"
-
-msgid "No results found"
-msgstr "Žádné výsledky nenalezeny"
-
-msgid "Try a different search term"
-msgstr "Zkuste jiný vyhledávací termín"
-
-msgid "Copy content to clipboard"
-msgstr "Kopírovat obsah do schránky"
-
-#, python-format
-msgid "... %d more line hidden"
-msgid_plural "... %d more lines hidden"
-msgstr[0] "... %d další skrytý řádek"
-msgstr[1] "... %d další skryté řádky"
-msgstr[2] "... %d dalších skrytých řádků"
-
-msgid "Show all"
-msgstr "Zobrazit vše"
-
-msgid "Show less"
-msgstr "Zobrazit méně"
-
-#, python-format
-msgid "Showing all %d line"
-msgid_plural "Showing all %d lines"
-msgstr[0] "Zobrazen %d řádek"
-msgstr[1] "Zobrazeny všechny %d řádky"
-msgstr[2] "Zobrazeno všech %d řádků"
-
-msgid "No audio information available"
-msgstr "Žádné zvukové informace nejsou k dispozici"
-
-msgid "USB"
-msgstr "USB"
-
-msgid "PCIe"
-msgstr "PCIe"
-
-msgid "Copy device info"
-msgstr "Kopírovat informace o zařízení"
-
-msgid "No data available"
-msgstr "Žádná data nejsou k dispozici"
-
-msgid "No CPU information available"
-msgstr "Žádné informace o CPU nejsou k dispozici"
-
-msgid "Copy CPU info"
-msgstr "Kopírovat informace o CPU"
-
-msgid "Bogomips"
-msgstr "Bogomips"
-
-msgid "=== Processor ==="
-msgstr "=== Procesor ==="
-
-msgid "Model:"
-msgstr "Model:"
-
-msgid "Cores/Threads:"
-msgstr "Jádra/vlákna:"
-
-msgid "Architecture:"
-msgstr "Architektura:"
-
-msgid "Bits:"
-msgstr "Bity:"
-
-msgid "Max Speed:"
-msgstr "Maximální rychlost:"
-
-msgid "L3 Cache:"
-msgstr "Mezipaměť L3:"
-
-msgid "No disk information available"
-msgstr "Žádné informace o disku nejsou k dispozici"
-
-msgid "Mounted Partitions"
-msgstr "Připojené oddíly"
-
-msgid "Mounted at"
-msgstr "Připojeno na"
-
-msgid "No GPU information available"
-msgstr "Žádné informace o GPU nejsou k dispozici"
-
-msgid "No GPU devices found"
-msgstr "Žádná GPU zařízení nebyla nalezena"
-
-msgid "DPI"
-msgstr "DPI"
-
-msgid "GPU"
-msgstr "GPU"
-
-msgid "Device Type"
-msgstr "Typ zařízení"
-
-msgid "No memory information available"
-msgstr "Žádné informace o paměti nejsou k dispozici"
-
-msgid "Total Memory:"
-msgstr "Celková paměť:"
-
-msgid "Copy memory info"
-msgstr "Kopírovat informace o paměti"
-
-msgid "used"
-msgstr "použito"
-
-msgid "ECC"
-msgstr "ECC"
-
-msgid "Swap / ZRAM"
-msgstr "Swap / ZRAM"
-
-msgid "Kernel Settings"
-msgstr "Nastavení jádra"
-
-msgid "Swappiness"
-msgstr "Swappiness"
-
-msgid "Cache Pressure"
-msgstr "Tlak na mezipaměť"
-
-msgid "ZSwap"
-msgstr "ZSwap"
-
-msgid "Compressor"
-msgstr "Kompresor"
-
-msgid "Priority:"
-msgstr "Priorita:"
-
-msgid "Compression:"
-msgstr "Komprese:"
-
-msgid "Device:"
-msgstr "Zařízení:"
-
-msgid "=== Memory ==="
-msgstr "=== Paměť ==="
-
-msgid "Usage:"
-msgstr "Využití:"
-
-msgid "Capacity:"
-msgstr "Kapacita:"
-
-msgid "Modules:"
-msgstr "Moduly:"
-
-msgid "Slots:"
-msgstr "Sloty:"
-
-msgid "No network information available"
-msgstr "Žádné informace o síti nejsou k dispozici"
-
-msgid "No network devices found"
-msgstr "Nebyla nalezena žádná síťová zařízení"
-
-msgid "Unknown Network Device"
-msgstr "Neznámé síťové zařízení"
-
-msgid "MAC"
-msgstr "MAC"
-
-msgid "IPv4"
-msgstr "IPv4"
-
-msgid "IPv6"
-msgstr "IPv6"
-
-#, python-brace-format
-msgid "Virtual Networks ({count})"
-msgstr "Virtuální sítě ({count})"
-
-msgid "Virtual"
-msgstr "Virtuální"
-
-msgid "Type:"
-msgstr "Typ:"
-
-msgid "Driver:"
-msgstr "Ovladač:"
-
-msgid "MAC:"
-msgstr "MAC:"
-
-msgid "IPv4:"
-msgstr "IPv4:"
-
-msgid "IPv6:"
-msgstr "IPv6:"
-
-msgid "Speed:"
-msgstr "Rychlost:"
-
-msgid "Bus ID:"
-msgstr "ID sběrnice:"
-
 msgid "=== AI Support Context ==="
 msgstr "=== Kontext AI podpory ==="
+
+msgid "Generated"
+msgstr "Vygenerováno"
 
 msgid "Paste this below your problem description."
 msgstr "Vložte to pod popis vašeho problému."
 
-msgid "[System]"
-msgstr "[Systém]"
+msgid "System"
+msgstr "Systém"
 
-msgid "Desktop:"
-msgstr "Pracovní prostředí:"
+msgid "Distro"
+msgstr "Distribuce"
 
-msgid "Package Manager:"
-msgstr "Správce balíčků:"
+msgid "Kernel"
+msgstr "Jádro"
 
-msgid "Uptime:"
-msgstr "Doba běhu:"
+msgid "Desktop"
+msgstr "Pracovní prostředí"
 
-msgid "[Hardware]"
-msgstr "[Hardware]"
+msgid "Package Manager"
+msgstr "Správce balíčků"
 
-msgid "CPU:"
-msgstr "CPU:"
+msgid "Install Date"
+msgstr "Datum instalace"
 
-msgid "RAM:"
-msgstr "RAM:"
+msgid "Uptime"
+msgstr "Doba běhu"
 
-msgid "GPU:"
-msgstr "GPU:"
+msgid "Hardware"
+msgstr "Hardware"
 
-#, python-format
-msgid "GPU#%d:"
-msgstr "GPU#%d:"
+msgid "CPU"
+msgstr "CPU"
 
-msgid "Display:"
-msgstr "Displej:"
+msgid "RAM"
+msgstr "RAM"
 
-msgid "OpenGL:"
-msgstr "OpenGL:"
+msgid "GPU"
+msgstr "GPU"
 
-msgid "Disk:"
-msgstr "Disk:"
+msgid "Display"
+msgstr "Zobrazení"
 
-msgid "Root:"
-msgstr "Kořenový oddíl:"
+msgid "OpenGL"
+msgstr "OpenGL"
 
-msgid "Audio Server:"
-msgstr "Zvukový server:"
+msgid "Disk"
+msgstr "Disk"
 
-msgid "Battery:"
-msgstr "Baterie:"
+msgid "Root Partition"
+msgstr "Kořenový oddíl"
 
-msgid "Machine:"
-msgstr "Počítač:"
+msgid "Audio Server"
+msgstr "Zvukový server"
 
-msgid "[Network & Bluetooth]"
-msgstr "[Síť a Bluetooth]"
+msgid "Battery"
+msgstr "Baterie"
 
-msgid "Bluetooth:"
-msgstr "Bluetooth:"
+msgid "Machine"
+msgstr "Počítač"
+
+msgid "Network & Bluetooth"
+msgstr "Síť a Bluetooth"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
@@ -1411,14 +91,17 @@ msgstr "Wi-Fi"
 msgid "Ethernet"
 msgstr "Ethernet"
 
-msgid "[Drivers]"
-msgstr "[Ovladače]"
+msgid "Network"
+msgstr "Síť"
+
+msgid "Drivers"
+msgstr "Ovladače"
 
 msgid "mhwd:"
 msgstr "mhwd:"
 
-msgid "Kernels:"
-msgstr "Jádra:"
+msgid "Kernels"
+msgstr "Jádra"
 
 msgid "[PCI Bus — lspci]"
 msgstr "[PCI sběrnice — lspci]"
@@ -1432,9 +115,6 @@ msgstr "[Poslední chyby — dmesg]"
 msgid "[Recent Errors — journal]"
 msgstr "[Poslední chyby — deník]"
 
-msgid "Network & Bluetooth"
-msgstr "Síť a Bluetooth"
-
 msgid "Wi-Fi, Ethernet, Bluetooth pairing/audio."
 msgstr "Wi-Fi, Ethernet, párování Bluetooth/audio."
 
@@ -1443,6 +123,9 @@ msgstr "Grafika a zobrazení"
 
 msgid "GPU drivers, hybrid graphics, scaling, multi-monitor."
 msgstr "Ovladače GPU, hybridní grafika, škálování, více monitorů."
+
+msgid "Audio"
+msgstr "Zvuk"
 
 msgid "Sound, microphone, PipeWire/PulseAudio."
 msgstr "Zvuk, mikrofon, PipeWire/PulseAudio."
@@ -1668,3 +351,1053 @@ msgstr "Obecný problém (úplný snímek)"
 
 msgid "Anything not covered — includes full report"
 msgstr "Cokoli, co není pokryto — zahrnuje úplnou zprávu"
+
+msgid "Skip to content"
+msgstr "Přeskočit na obsah"
+
+msgid "Hardware Report"
+msgstr "Zpráva o hardwaru"
+
+msgid "Search sections..."
+msgstr "Hledat sekce..."
+
+msgid "Visit BigLinux website"
+msgstr "Navštivte webové stránky BigLinux"
+
+msgid "Main Navigation"
+msgstr "Hlavní navigace"
+
+msgid "This section could not be shown."
+msgstr "Tuto sekci nelze zobrazit."
+
+msgid ""
+"View device info on Linux Hardware Database\n"
+"See driver compatibility and troubleshooting tips"
+msgstr ""
+"Zobrazit informace o zařízení v databázi hardwaru Linuxu\n"
+"Zobrazit kompatibilitu ovladačů a tipy pro řešení problémů"
+
+msgid "info"
+msgstr "info"
+
+msgid "Usage Overview"
+msgstr "Přehled použití"
+
+msgid "Memory RAM"
+msgstr "Paměť RAM"
+
+msgid "Used"
+msgstr "Použito"
+
+msgid "Size"
+msgstr "Velikost"
+
+msgid "Free"
+msgstr "Volné"
+
+msgid "System Info"
+msgstr "Informace o systému"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "Cache"
+msgstr "Mezipaměť"
+
+msgid "Technical Details"
+msgstr "Technické podrobnosti"
+
+msgid "Thread"
+msgstr "Vlákno"
+
+msgid "Thread Speeds"
+msgstr "Rychlosti vláken"
+
+msgid "CPU Flags"
+msgstr "Příznaky CPU"
+
+msgid "CPU Vulnerabilities"
+msgstr "Zranitelnosti CPU"
+
+msgid "Advanced Information"
+msgstr "Pokročilé informace"
+
+msgid "No GPU devices found"
+msgstr "Žádná GPU zařízení nebyla nalezena"
+
+msgid "Unknown GPU"
+msgstr "Neznámá GPU"
+
+msgid "Monitors"
+msgstr "Monitory"
+
+msgid "N/A"
+msgstr "N/A"
+
+msgid "Memory Usage"
+msgstr "Využití paměti"
+
+msgid "Total"
+msgstr "Celkem"
+
+msgid "General Information"
+msgstr "Obecné informace"
+
+msgid "Memory Modules"
+msgstr "Paměťové moduly"
+
+msgid "Swap / ZRAM"
+msgstr "Swap / ZRAM"
+
+msgid "Kernel Settings"
+msgstr "Nastavení jádra"
+
+msgid "No storage drives found"
+msgstr "Nebyly nalezeny žádné úložné disky"
+
+msgid "Total Storage"
+msgstr "Celková kapacita úložiště"
+
+msgid "Storage Devices"
+msgstr "Úložná zařízení"
+
+msgid "Unknown Drive"
+msgstr "Neznámý disk"
+
+msgid "Mounted Partitions"
+msgstr "Připojené oddíly"
+
+msgid "Compilers"
+msgstr "Kompilátory"
+
+msgid "Top Processes"
+msgstr "Hlavní procesy"
+
+msgid "Active Repositories"
+msgstr "Aktivní repozitáře"
+
+msgid "Packages & Repositories"
+msgstr "Balíčky a repozitáře"
+
+msgid "No audio devices found"
+msgstr "Žádná audio zařízení nebyla nalezena"
+
+msgid "No network devices found"
+msgstr "Nebyla nalezena žádná síťová zařízení"
+
+#, python-brace-format
+msgid "Virtual Networks ({count})"
+msgstr "Virtuální sítě ({count})"
+
+msgid "No battery detected (Desktop system)"
+msgstr "Žádná baterie nebyla detekována (desktopový systém)"
+
+msgid "No Bluetooth devices detected"
+msgstr "Žádná Bluetooth zařízení nebyla nalezena"
+
+msgid "Connected Devices"
+msgstr "Připojená zařízení"
+
+msgid "USB Hubs & Controllers"
+msgstr "USB rozbočovače a řadiče"
+
+msgid "No USB devices found"
+msgstr "Žádná USB zařízení nebyla nalezena"
+
+#, python-brace-format
+msgid "System USB Controllers ({count} device)"
+msgid_plural "System USB Controllers ({count} devices)"
+msgstr[0] "Systémové řadiče USB ({count} zařízení)"
+msgstr[1] "Systémové řadiče USB ({count} zařízení)"
+msgstr[2] "Systémové řadiče USB ({count} zařízení)"
+
+msgid "No PCI devices detected"
+msgstr "Žádná PCI zařízení nebyla detekována"
+
+#, python-brace-format
+msgid "System Controllers & Bridges ({count} device)"
+msgid_plural "System Controllers & Bridges ({count} devices)"
+msgstr[0] "Systémové řadiče a můstky ({count} zařízení)"
+msgstr[1] "Systémové řadiče a můstky ({count} zařízení)"
+msgstr[2] "Systémové řadiče a můstky ({count} zařízení)"
+
+msgid "No webcams detected"
+msgstr "Žádné webkamery nebyly detekovány"
+
+msgid "No printers configured"
+msgstr "Žádné tiskárny nejsou nakonfigurovány"
+
+msgid "Printing"
+msgstr "Tiskne"
+
+msgid "Disabled"
+msgstr "Zakázána"
+
+msgid "Idle"
+msgstr "Nečinná"
+
+msgid "Default"
+msgstr "Výchozí"
+
+msgid "Printer Details"
+msgstr "Podrobnosti o tiskárně"
+
+msgid "No sensor data available"
+msgstr "Žádná data senzoru nejsou k dispozici"
+
+msgid "System Temperatures"
+msgstr "Teploty systému"
+
+msgid "Fan Speeds"
+msgstr "Rychlosti ventilátorů"
+
+msgid "Detailed Sensor Data (sensors)"
+msgstr "Podrobné údaje ze senzorů (sensors)"
+
+msgid "No additional information available"
+msgstr "Žádné další informace nejsou k dispozici"
+
+msgid "Mounted on"
+msgstr "Připojeno do"
+
+msgid "Upload timed out. Please check your internet connection and try again."
+msgstr ""
+"Čas nahrávání vypršel. Zkontrolujte své internetové připojení a zkuste to "
+"znovu."
+
+msgid "The curl command was not found. Please install curl."
+msgstr "Příkaz curl nebyl nalezen. Prosím, nainstalujte curl."
+
+msgid "Failed to upload the file. Please check your internet connection."
+msgstr "Nahrání souboru se nezdařilo. Zkontrolujte své internetové připojení."
+
+msgid "The server did not return a valid URL. Please try again."
+msgstr "Server nevrátil platnou URL. Zkuste to prosím znovu."
+
+msgid ""
+"The filebin.net service is temporarily under maintenance. Please try again "
+"in a few minutes or use the HTML export option."
+msgstr ""
+"Služba filebin.net je dočasně v údržbě. Zkuste to prosím znovu za několik "
+"minut nebo použijte možnost exportu do HTML."
+
+msgid ""
+"The filebin.net server is temporarily unavailable. Please try again later or "
+"use the HTML export option."
+msgstr ""
+"Server filebin.net je dočasně nedostupný. Zkuste to prosím později nebo "
+"použijte možnost exportu do HTML."
+
+msgid ""
+"The filebin.net server returned an unexpected response. Please try again "
+"later or use the HTML export option."
+msgstr ""
+"Server filebin.net vrátil neočekávanou odpověď. Zkuste to prosím znovu "
+"později nebo použijte možnost exportu HTML."
+
+#, python-brace-format
+msgid "{label}:"
+msgstr "{label}:"
+
+msgid ""
+"Upload the hardware report, without serial numbers, MAC or IP addresses, to "
+"filebin.net and print its link"
+msgstr ""
+"Nahrát hardwarovou zprávu bez sériových čísel, adres MAC a IP na filebin.net "
+"a vypsat odkaz na ni"
+
+msgid ""
+"Save the hardware report, without serial numbers, MAC or IP addresses, to "
+"FILE"
+msgstr ""
+"Uložit hardwarovou zprávu bez sériových čísel, adres MAC a IP do souboru "
+"SOUBOR"
+
+msgid "FILE"
+msgstr "SOUBOR"
+
+msgid ""
+"View detailed hardware information and share diagnostic reports.\n"
+"\n"
+"Collect comprehensive system data including CPU, GPU, memory, storage, "
+"network, and more. Export reports to HTML or share online."
+msgstr ""
+"Zobrazit podrobné informace o hardwaru a sdílet diagnostické zprávy.\n"
+"\n"
+"Shromáždit komplexní systémová data včetně CPU, GPU, paměti, úložiště, sítě "
+"a dalšího. Exportovat zprávy do HTML nebo sdílet online."
+
+msgid "Special Thanks"
+msgstr "Speciální poděkování"
+
+#, python-brace-format
+msgid ""
+"<p>Big Hardware Info {version} - Complete Rewrite:</p><ul><li>Comprehensive "
+"hardware detection</li><li>Export to HTML with modern design</li><li>Online "
+"sharing via filebin.net</li><li>Syntax highlighting for system files</"
+"li><li>USB/PCIe device distinction</li></ul>"
+msgstr ""
+"<p>Big Hardware Info {version} - Kompletní přepis:</p><ul><li>Komplexní "
+"detekce hardwaru</li><li>Export do HTML s moderním designem</li><li>Online "
+"sdílení přes filebin.net</li><li>Zvýraznění syntaxe pro systémové soubory</"
+"li><li>Rozlišení zařízení USB/PCIe</li></ul>"
+
+msgid "Summary"
+msgstr "Souhrn"
+
+msgid "AI Help"
+msgstr "Pomoc od AI"
+
+msgid "Processor"
+msgstr "Procesor"
+
+msgid "Graphics"
+msgstr "Grafika"
+
+msgid "Webcams"
+msgstr "Webkamery"
+
+msgid "Motherboard"
+msgstr "Základní deska"
+
+msgid "Memory"
+msgstr "Paměť"
+
+msgid "Storage"
+msgstr "Úložiště"
+
+msgid "USB Components"
+msgstr "Součásti USB"
+
+msgid "PCI Devices"
+msgstr "Zařízení PCI"
+
+msgid "Printers"
+msgstr "Tiskárny"
+
+msgid "Sensors"
+msgstr "Senzory"
+
+msgid "More Info"
+msgstr "Další informace"
+
+msgid "Unknown Device"
+msgstr "Neznámé zařízení"
+
+msgid "Category"
+msgstr "Kategorie"
+
+msgid "Driver"
+msgstr "Ovladač"
+
+msgid "Kernel Module"
+msgstr "Jádrový modul"
+
+msgid "Class ID"
+msgstr "ID třídy"
+
+msgid "Bus ID"
+msgstr "ID sběrnice"
+
+msgid "Chip ID"
+msgstr "ID čipu"
+
+msgid "Rev"
+msgstr "Rev"
+
+#, python-format
+msgid "%(cores)s cores, %(threads)s threads"
+msgstr "Jádra: %(cores)s, vlákna: %(threads)s"
+
+#, python-format
+msgid "%(base)s/%(boost)s MHz (base/boost)"
+msgstr "%(base)s/%(boost)s MHz (základní/turbo)"
+
+#, python-format
+msgid "Max: %s MHz"
+msgstr "Max.: %s MHz"
+
+msgid "Cores"
+msgstr "Jádra"
+
+msgid "Architecture"
+msgstr "Architektura"
+
+msgid "Bits"
+msgstr "Bity"
+
+msgid "Speed"
+msgstr "Rychlost"
+
+msgid "Generation"
+msgstr "Generace"
+
+msgid "Process"
+msgstr "Výrobní proces"
+
+msgid "Built"
+msgstr "Vyrobeno"
+
+msgid "Scaling"
+msgstr "Škálování"
+
+msgid "Type"
+msgstr "Typ"
+
+msgid "Family"
+msgstr "Rodina"
+
+msgid "Model ID"
+msgstr "ID modelu"
+
+msgid "Stepping"
+msgstr "Stepping"
+
+msgid "Microcode"
+msgstr "Mikrokód"
+
+msgid "Shared"
+msgstr "Sdílená"
+
+msgid "Vendor"
+msgstr "Dodavatel"
+
+msgid "Driver Version"
+msgstr "Verze ovladače"
+
+msgid "Video Memory"
+msgstr "Videopaměť"
+
+msgid "Active Ports"
+msgstr "Aktivní porty"
+
+msgid "Empty Ports"
+msgstr "Prázdné porty"
+
+msgid "Monitor"
+msgstr "Monitor"
+
+msgid "Model"
+msgstr "Model"
+
+msgid "Resolution"
+msgstr "Rozlišení"
+
+msgid "Refresh Rate"
+msgstr "Frekvence obnovení"
+
+msgid "Diagonal"
+msgstr "Úhlopříčka"
+
+msgid "Aspect Ratio"
+msgstr "Poměr stran"
+
+msgid "Gamma"
+msgstr "Gamma"
+
+msgid "Built Year"
+msgstr "Rok výroby"
+
+msgid "Max Resolution"
+msgstr "Maximální rozlišení"
+
+msgid "Min Resolution"
+msgstr "Minimální rozlišení"
+
+msgid "Serial"
+msgstr "Sériové číslo"
+
+msgid "Mapped"
+msgstr "Namapováno"
+
+msgid "Version"
+msgstr "Verze"
+
+msgid "Layers"
+msgstr "Vrstvy"
+
+msgid "Device"
+msgstr "Zařízení"
+
+msgid "Device Type"
+msgstr "Typ zařízení"
+
+msgid "Display Server"
+msgstr "Zobrazovací server"
+
+msgid "With"
+msgstr "S použitím"
+
+msgid "Compositor"
+msgstr "Kompozitor"
+
+msgid "Driver Loaded"
+msgstr "Načtený ovladač"
+
+msgid "Compatibility"
+msgstr "Kompatibilita"
+
+msgid "GLX Version"
+msgstr "Verze GLX"
+
+msgid "Direct Render"
+msgstr "Přímé vykreslování"
+
+msgid "Renderer"
+msgstr "Renderer"
+
+msgid "Platforms"
+msgstr "Platformy"
+
+msgid "Capacity"
+msgstr "Kapacita"
+
+msgid "Modules"
+msgstr "Moduly"
+
+msgid "Slots"
+msgstr "Sloty"
+
+msgid "Max Module Size"
+msgstr "Maximální velikost modulu"
+
+#, python-format
+msgid "%(actual)s (Spec: %(spec)s)"
+msgstr "%(actual)s (specifikace: %(spec)s)"
+
+msgid "Unknown"
+msgstr "Neznámé"
+
+msgid "Slot"
+msgstr "Slot"
+
+msgid "Volts"
+msgstr "Volty"
+
+msgid "Manufacturer"
+msgstr "Výrobce"
+
+msgid "Part Number"
+msgstr "Číslo dílu"
+
+msgid "Swappiness"
+msgstr "Swappiness"
+
+msgid "Cache Pressure"
+msgstr "Tlak na mezipaměť"
+
+msgid "ZSwap"
+msgstr "ZSwap"
+
+msgid "Compressor"
+msgstr "Kompresor"
+
+msgid "Swap"
+msgstr "Swap"
+
+msgid "Priority"
+msgstr "Priorita"
+
+msgid "Compression"
+msgstr "Komprese"
+
+msgid "Lanes"
+msgstr "Linky"
+
+msgid "Temp"
+msgstr "Teplota"
+
+msgid "Firmware"
+msgstr "Firmware"
+
+msgid "Hostname"
+msgstr "Název hostitele"
+
+msgid "Window Manager"
+msgstr "Správce oken"
+
+msgid "Shell"
+msgstr "Shell"
+
+msgid "Init System"
+msgstr "Inicializační systém"
+
+msgid "Session Type"
+msgstr "Typ relace"
+
+msgid "Display Manager"
+msgstr "Správce zobrazení"
+
+msgid "Processes"
+msgstr "Procesy"
+
+msgid "Packages"
+msgstr "Balíčky"
+
+msgid "CPU Usage"
+msgstr "Využití CPU"
+
+msgid "BIOS Vendor"
+msgstr "Dodavatel BIOSu"
+
+msgid "BIOS Version"
+msgstr "Verze BIOSu"
+
+msgid "BIOS Date"
+msgstr "Datum BIOSu"
+
+msgid "Board Serial"
+msgstr "Sériové číslo základní desky"
+
+msgid "Charging"
+msgstr "Nabíjí se"
+
+msgid "Discharging"
+msgstr "Vybíjí se"
+
+msgid "Full"
+msgstr "Nabito"
+
+msgid "Not charging"
+msgstr "Nenabíjí se"
+
+msgid "Condition"
+msgstr "Stav"
+
+msgid "Cycles"
+msgstr "Cykly"
+
+msgid "Voltage"
+msgstr "Napětí"
+
+msgid "Min Voltage"
+msgstr "Minimální napětí"
+
+msgid "Unknown Audio Device"
+msgstr "Neznámé audio zařízení"
+
+msgid "Unknown Network Device"
+msgstr "Neznámé síťové zařízení"
+
+msgid "Interface"
+msgstr "Rozhraní"
+
+msgid "Unknown Bluetooth Device"
+msgstr "Neznámé zařízení Bluetooth"
+
+msgid "Class"
+msgstr "Třída"
+
+msgid "Mode"
+msgstr "Režim"
+
+msgid "Ports"
+msgstr "Porty"
+
+msgid "Power"
+msgstr "Příkon"
+
+msgid "Device ID"
+msgstr "ID zařízení"
+
+msgid "Bus"
+msgstr "Sběrnice"
+
+msgid "Format"
+msgstr "Formát"
+
+msgid "Colorspace"
+msgstr "Barevný prostor"
+
+msgid "Max FPS"
+msgstr "Max FPS"
+
+msgid "No SDIO devices detected"
+msgstr "Žádná SDIO zařízení nebyla detekována"
+
+msgid "SDIO"
+msgstr "SDIO"
+
+msgid "Mhwd driver"
+msgstr "Ovladač Mhwd"
+
+msgid "Mhwd kernel"
+msgstr "Jádro Mhwd"
+
+msgid "Cmdline"
+msgstr "Příkazový řádek"
+
+msgid "ACPI Interrupts"
+msgstr "ACPI přerušení"
+
+msgid "dmesg (errors)"
+msgstr "dmesg (chyby)"
+
+msgid "journalctl (errors)"
+msgstr "journalctl (chyby)"
+
+msgid "Collecting Administrator Data"
+msgstr "Shromažďování dat s oprávněním správce"
+
+msgid "Reading the hardware details only the administrator can see..."
+msgstr "Načítají se údaje o hardwaru, které vidí jen správce..."
+
+msgid "Hide"
+msgstr "Skrýt"
+
+msgid "Failed to collect admin data"
+msgstr "Nepodařilo se shromáždit data správce"
+
+msgid "Could not collect the data that needs administrator access."
+msgstr "Data vyžadující přístup správce se nepodařilo shromáždit."
+
+msgid "Close"
+msgstr "Zavřít"
+
+msgid "Admin Access Unavailable"
+msgstr "Přístup správce není k dispozici"
+
+msgid "The pkexec command is not available on this system."
+msgstr "Příkaz pkexec není na tomto systému k dispozici."
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Copy to clipboard"
+msgstr "Kopírovat do schránky"
+
+msgid "Copied to clipboard"
+msgstr "Zkopírováno do schránky"
+
+msgid "Copy device info"
+msgstr "Kopírovat informace o zařízení"
+
+msgid "Share Report Online"
+msgstr "Sdílet zprávu online"
+
+msgid ""
+"Your hardware report will be uploaded to filebin.net, a public file hosting "
+"service.\n"
+"\n"
+"The generated link will be publicly accessible for 6 days."
+msgstr ""
+"Vaše zpráva o hardwaru bude nahrána na filebin.net, veřejnou službu pro "
+"hostování souborů.\n"
+"\n"
+"Vygenerovaný odkaz bude veřejně přístupný po dobu 6 dnů."
+
+msgid "Export Hardware Report"
+msgstr "Exportovat zprávu o hardwaru"
+
+msgid "Your hardware report will be saved as an HTML file."
+msgstr "Vaše zpráva o hardwaru bude uložena jako soubor HTML."
+
+msgid ""
+"Sensitive data (serial numbers, MAC addresses) can be included. For privacy, "
+"it's recommended to exclude them when sharing."
+msgstr ""
+"Citlivá data (sériová čísla, MAC adresy) mohou být zahrnuta. Pro ochranu "
+"soukromí se doporučuje je vyloučit při sdílení."
+
+msgid "Include sensitive information"
+msgstr "Zahrnout citlivé informace"
+
+msgid "Cancel"
+msgstr "Zrušit"
+
+msgid "Share"
+msgstr "Sdílet"
+
+msgid "Export"
+msgstr "Exportovat"
+
+msgid "HTML files"
+msgstr "HTML soubory"
+
+msgid "Uploading Report"
+msgstr "Nahrávání zprávy"
+
+msgid "Generating and uploading your hardware report..."
+msgstr "Generování a nahrávání vaší zprávy o hardwaru..."
+
+msgid "Nothing Was Shared"
+msgstr "Nic nebylo sdíleno"
+
+msgid "Report Uploaded Successfully"
+msgstr "Zpráva byla úspěšně nahrána"
+
+msgid "Your report has been uploaded. The link is available for 6 days."
+msgstr "Vaše zpráva byla nahrána. Odkaz je k dispozici po dobu 6 dnů."
+
+msgid "Copy URL to clipboard"
+msgstr "Kopírovat URL do schránky"
+
+msgid "Tip: Click the copy button or select the URL to copy it."
+msgstr ""
+"Tip: Klikněte na tlačítko kopírovat nebo vyberte URL pro jeho zkopírování."
+
+msgid "Open in Browser"
+msgstr "Otevřít v prohlížeči"
+
+msgid "Upload Failed"
+msgstr "Nahrání se nezdařilo"
+
+msgid ""
+"Could not upload the report:\n"
+"\n"
+msgstr ""
+"Nelze nahrát zprávu:\n"
+"\n"
+
+msgid "Exporting Report"
+msgstr "Exportování zprávy"
+
+msgid "Collecting the hardware data and writing the report..."
+msgstr "Shromažďují se údaje o hardwaru a zapisuje se zpráva..."
+
+msgid "Export Failed"
+msgstr "Export se nezdařil"
+
+msgid ""
+"Could not export the report:\n"
+"\n"
+msgstr ""
+"Nelze exportovat zprávu:\n"
+"\n"
+
+msgid "Report Exported"
+msgstr "Zpráva exportována"
+
+msgid ""
+"Report saved successfully to:\n"
+"\n"
+msgstr ""
+"Zpráva byla úspěšně uložena do:\n"
+"\n"
+
+#, python-format
+msgid "About %s"
+msgstr "O aplikaci %s"
+
+msgid "Categories"
+msgstr "Kategorie"
+
+msgid "Refresh hardware information (Ctrl+R)"
+msgstr "Obnovit informace o hardwaru (Ctrl+R)"
+
+msgid "Collect restricted data (requires admin)"
+msgstr "Shromáždit omezená data (vyžaduje oprávnění správce)"
+
+msgid "Search..."
+msgstr "Hledat..."
+
+msgid "Export Report"
+msgstr "Exportovat zprávu"
+
+msgid "Share Online"
+msgstr "Sdílet online"
+
+msgid "About"
+msgstr "O aplikaci"
+
+msgid "Main Menu"
+msgstr "Hlavní nabídka"
+
+msgid "Collecting hardware information..."
+msgstr "Shromažďování informací o hardwaru..."
+
+msgid "Could not collect hardware information"
+msgstr "Informace o hardwaru se nepodařilo shromáždit"
+
+msgid "Failed to open browser"
+msgstr "Nepodařilo se otevřít prohlížeč"
+
+msgid "Requires Administrator"
+msgstr "Vyžaduje oprávnění správce"
+
+#, python-brace-format
+msgid "Click to run as administrator and show {field}"
+msgstr "Kliknutím spustíte jako správce a zobrazíte {field}"
+
+msgid "Administrator Access Required"
+msgstr "Vyžaduje se přístup správce"
+
+msgid ""
+"Some hardware information requires administrator privileges to access. Do "
+"you want to reload with elevated access?"
+msgstr ""
+"Některé informace o hardwaru vyžadují oprávnění správce pro přístup. Chcete "
+"znovu načíst s vyššími oprávněními?"
+
+msgid "Reload as Admin"
+msgstr "Znovu načíst jako správce"
+
+msgid "Copy category data to clipboard"
+msgstr "Kopírovat data kategorie do schránky"
+
+#, python-format
+msgid "Show prompt list (%d available)"
+msgstr "Zobrazit seznam výzev (%d k dispozici)"
+
+msgid "AI Help — Ready Prompts"
+msgstr "Pomoc od AI — připravené výzvy"
+
+#, python-format
+msgid ""
+"%(n)d ready prompts for common Linux desktop issues (Wi-Fi, suspend, GPU, "
+"audio, updates…). Click a row to review and copy. Replies in %(lang)s; "
+"sensitive data (MAC, IP, serial) is removed before sharing."
+msgstr ""
+"%(n)d připravených výzev pro běžné problémy s Linuxem na desktopu (Wi-Fi, "
+"uspání, GPU, zvuk, aktualizace…). Kliknutím na řádek výzvu zkontrolujete a "
+"zkopírujete. Odpovědi v jazyce %(lang)s; citlivá data (MAC, IP, sériové "
+"číslo) se před sdílením odstraní."
+
+msgid "Filter prompts (e.g. wifi, suspend, nvidia, pacman)…"
+msgstr "Filtrovat výzvy (např. wifi, uspání, nvidia, pacman)…"
+
+msgid "Copy prompt to clipboard"
+msgstr "Zkopírovat výzvu do schránky"
+
+msgid "Open editor / preview"
+msgstr "Otevřít editor / náhled"
+
+#, python-format
+msgid "Edit the <fill in> placeholders, then press Copy. Reply in %(lang)s."
+msgstr ""
+"Upravte zástupné texty <fill in> a stiskněte Kopírovat. Jazyk odpovědi: "
+"%(lang)s."
+
+msgid "Reset"
+msgstr "Obnovit"
+
+msgid "Restore the original template"
+msgstr "Obnovit původní šablonu"
+
+msgid "Copy"
+msgstr "Kopírovat"
+
+msgid "No motherboard information available"
+msgstr "Žádné informace o základní desce nejsou k dispozici"
+
+msgid "Hardware Devices"
+msgstr "Hardwarová zařízení"
+
+msgid "Configure printers in System Settings"
+msgstr "Nastavte tiskárny v systémových nastaveních"
+
+msgid ""
+"Save a complete HTML report of your hardware to share with support or keep "
+"for reference."
+msgstr ""
+"Uložte kompletní HTML zprávu o vašem hardwaru, kterou můžete sdílet s "
+"podporou nebo si ji uchovat pro pozdější použití."
+
+msgid ""
+"Upload your hardware report to get a shareable link for forums or support "
+"tickets."
+msgstr ""
+"Nahrajte svou zprávu o hardwaru a získejte odkaz ke sdílení na fórech nebo v "
+"požadavcích na podporu."
+
+msgid "Usage"
+msgstr "Využití"
+
+msgid "No system information available"
+msgstr "Žádné informace o systému nejsou k dispozici"
+
+#, python-brace-format
+msgid "{count} port"
+msgid_plural "{count} ports"
+msgstr[0] "{count} port"
+msgstr[1] "{count} porty"
+msgstr[2] "{count} portů"
+
+#, python-format
+msgid "Driver: %s"
+msgstr "Ovladač: %s"
+
+#, python-format
+msgid "Search Results for \"%s\""
+msgstr "Výsledky hledání pro „%s“"
+
+msgid "System Memory"
+msgstr "Systémová paměť"
+
+msgid "System Information"
+msgstr "Informace o systému"
+
+#, python-format
+msgid "Interface: %s"
+msgstr "Rozhraní: %s"
+
+#, python-format
+msgid "Size: %s"
+msgstr "Velikost: %s"
+
+msgid "Distribution"
+msgstr "Distribuce"
+
+#, python-format
+msgid "Kernel: %s"
+msgstr "Jádro: %s"
+
+msgid "No results found"
+msgstr "Žádné výsledky nenalezeny"
+
+msgid "Try a different search term"
+msgstr "Zkuste jiný vyhledávací termín"
+
+msgid "Copy content to clipboard"
+msgstr "Kopírovat obsah do schránky"
+
+#, python-format
+msgid "... %d more line hidden"
+msgid_plural "... %d more lines hidden"
+msgstr[0] "... %d další skrytý řádek"
+msgstr[1] "... %d další skryté řádky"
+msgstr[2] "... %d dalších skrytých řádků"
+
+msgid "Show all"
+msgstr "Zobrazit vše"
+
+msgid "Show less"
+msgstr "Zobrazit méně"
+
+#, python-format
+msgid "Showing all %d line"
+msgid_plural "Showing all %d lines"
+msgstr[0] "Zobrazen %d řádek"
+msgstr[1] "Zobrazeny všechny %d řádky"
+msgstr[2] "Zobrazeno všech %d řádků"
+
+msgid "No audio information available"
+msgstr "Žádné zvukové informace nejsou k dispozici"
+
+msgid "No CPU information available"
+msgstr "Žádné informace o CPU nejsou k dispozici"
+
+msgid "Copy CPU info"
+msgstr "Kopírovat informace o CPU"
+
+msgid "No disk information available"
+msgstr "Žádné informace o disku nejsou k dispozici"
+
+msgid "No GPU information available"
+msgstr "Žádné informace o GPU nejsou k dispozici"
+
+msgid "No memory information available"
+msgstr "Žádné informace o paměti nejsou k dispozici"
+
+msgid "Total Memory"
+msgstr "Celková paměť"
+
+msgid "Copy memory info"
+msgstr "Kopírovat informace o paměti"
+
+#, python-brace-format
+msgid "{percent}% in use"
+msgstr "Využito {percent} %"
+
+msgid "No network information available"
+msgstr "Žádné informace o síti nejsou k dispozici"

@@ -1,14 +1,99 @@
 """Parse inxi JSON output into structured hardware data (no command execution)."""
 
-import contextlib
-import json
 import logging
-import os
 import re
-import subprocess
+from pathlib import Path
 from typing import Any
 
 logger = logging.getLogger(__name__)
+
+
+# inxi's CPU keys copied as printed.
+_CPU_FIELDS = (
+    ("model", "model"),
+    ("type", "type"),
+    ("bits", "bits"),
+    ("arch", "arch"),
+    ("gen", "gen"),
+    ("built", "built"),
+    ("process", "process"),
+    ("family", "family"),
+    ("model-id", "model_id"),
+    ("stepping", "stepping"),
+    ("microcode", "microcode"),
+    ("L1", "cache_l1"),
+    ("L2", "cache_l2"),
+    ("L3", "cache_l3"),
+)
+
+_CPU_SPEED_FIELDS = (
+    ("avg", "speed_current"),
+    ("bogomips", "bogomips"),
+    ("driver", "scaling_driver"),
+    ("governor", "scaling_governor"),
+)
+
+
+# inxi lists cameras among graphics devices; these names and drivers tell them apart.
+_CAMERA_NAMES = (
+    "webcam",
+    "camera",
+    "cam",
+    "usb2.0",
+    "hd pro",
+    "facetime",
+    "isight",
+    "brio",
+    "c920",
+    "c922",
+    "c925",
+    "streamcam",
+    "kiyo",
+    "uvc",
+    "integrated_webcam",
+)
+_GPU_NAMES = (
+    "vga",
+    "nvidia",
+    "amd",
+    "radeon",
+    "geforce",
+    "intel hd",
+    "intel uhd",
+    "intel iris",
+    "matrox",
+    "quadro",
+    "firepro",
+    "arc ",
+    "display",
+    "graphics",
+    "gpu",
+    "rtx",
+    "gtx",
+)
+_GPU_DRIVERS = ("nvidia", "amdgpu", "radeon", "i915", "nouveau")
+
+
+def _is_camera(cleaned: dict[str, Any]) -> bool:
+    name = cleaned.get("Device", "").lower()
+    driver = cleaned.get("driver", "").lower()
+    camera = any(word in name for word in _CAMERA_NAMES) or "uvcvideo" in driver
+    graphics = any(word in name for word in _GPU_NAMES) or any(
+        known in driver for known in _GPU_DRIVERS
+    )
+    return camera and not graphics
+
+
+def is_device_battery(power_supply: str) -> bool:
+    """Whether the kernel scopes this power supply to a peripheral, not the system.
+
+    Only peripherals (mice, keyboards, gamepads) set scope; a laptop battery has none.
+    """
+    scope = Path("/sys/class/power_supply", power_supply, "scope")
+    try:
+        return scope.read_text(encoding="utf-8").strip() == "Device"
+    except OSError:
+        return False
 
 
 class InxiParser:
@@ -40,17 +125,8 @@ class InxiParser:
             cleaned.setdefault(field, value)
         return cleaned
 
-    def parse_full(
-        self,
-        data: list[dict[str, Any]],
-        filter_sensitive: bool = False,
-    ) -> dict[str, Any]:
-        """Convert inxi's list-of-section dicts into category-keyed structures.
-
-        With ``filter_sensitive``, the network section skips the interface,
-        gateway and DNS addresses read from the system, so it holds no more
-        than the ``inxi -z`` output it came from.
-        """
+    def parse_full(self, data: list[dict[str, Any]]) -> dict[str, Any]:
+        """Convert inxi's list-of-section dicts into category-keyed structures."""
         result: dict[str, Any] = {
             "cpu": {},
             "gpu": {},
@@ -83,9 +159,7 @@ class InxiParser:
                 elif "Audio" in section_name:
                     result["audio"] = self._parse_audio_section(value)
                 elif "Network" in section_name:
-                    result["network"] = self._parse_network_section(
-                        value, filter_sensitive
-                    )
+                    result["network"] = self._parse_network_section(value)
                 elif "Drives" in section_name:
                     result["disk"] = self._parse_disk_section(value, data)
                 elif "System" in section_name:
@@ -118,12 +192,21 @@ class InxiParser:
         """Consolidate PCI devices from GPU/Audio/Network (inxi has no PCI section)."""
         devices = []
         seen_bus_ids = set()
-
-        # Extract from GPU section
-        gpu_devices = parsed_data.get("gpu", {}).get("devices", [])
-        for device in gpu_devices:
-            bus_id = device.get("bus_id", "")
-            if bus_id and bus_id not in seen_bus_ids:
+        for section, class_id, category in (
+            ("gpu", "0300", "Graphics"),
+            ("audio", "0403", "Audio"),
+            ("network", "0200", "Network"),
+        ):
+            for device in parsed_data.get(section, {}).get("devices", []):
+                bus_id = device.get("bus_id", "")
+                # PCI bus IDs read 00:1f.3; USB ones 1-2:3.
+                if (
+                    not bus_id
+                    or ":" not in bus_id
+                    or "-" in bus_id
+                    or bus_id in seen_bus_ids
+                ):
+                    continue
                 seen_bus_ids.add(bus_id)
                 devices.append(
                     {
@@ -132,62 +215,8 @@ class InxiParser:
                         "driver": device.get("driver", ""),
                         "bus_id": bus_id,
                         "chip_id": device.get("chip_id", ""),
-                        "class_id": device.get("class_id", "0300"),  # VGA
-                        "category": "Graphics",
-                        "pcie_gen": device.get("pcie_gen", ""),
-                        "pcie_speed": device.get("pcie_speed", ""),
-                        "pcie_lanes": device.get("pcie_lanes", ""),
-                    }
-                )
-
-        # Extract from Audio section
-        audio_devices = parsed_data.get("audio", {}).get("devices", [])
-        for device in audio_devices:
-            bus_id = device.get("bus_id", "")
-            # Only include PCI devices (bus_id format like XX:XX.X)
-            if (
-                bus_id
-                and ":" in bus_id
-                and "-" not in bus_id
-                and bus_id not in seen_bus_ids
-            ):
-                seen_bus_ids.add(bus_id)
-                devices.append(
-                    {
-                        "name": device.get("name", ""),
-                        "vendor": device.get("vendor", ""),
-                        "driver": device.get("driver", ""),
-                        "bus_id": bus_id,
-                        "chip_id": device.get("chip_id", ""),
-                        "class_id": device.get("class_id", "0403"),  # Audio
-                        "category": "Audio",
-                        "pcie_gen": device.get("pcie_gen", ""),
-                        "pcie_speed": device.get("pcie_speed", ""),
-                        "pcie_lanes": device.get("pcie_lanes", ""),
-                    }
-                )
-
-        # Extract from Network section
-        network_devices = parsed_data.get("network", {}).get("devices", [])
-        for device in network_devices:
-            bus_id = device.get("bus_id", "")
-            # Only include PCI devices
-            if (
-                bus_id
-                and ":" in bus_id
-                and "-" not in bus_id
-                and bus_id not in seen_bus_ids
-            ):
-                seen_bus_ids.add(bus_id)
-                devices.append(
-                    {
-                        "name": device.get("name", ""),
-                        "vendor": device.get("vendor", ""),
-                        "driver": device.get("driver", ""),
-                        "bus_id": bus_id,
-                        "chip_id": device.get("chip_id", ""),
-                        "class_id": device.get("class_id", "0200"),  # Network
-                        "category": "Network",
+                        "class_id": device.get("class_id", class_id),
+                        "category": category,
                         "pcie_gen": device.get("pcie_gen", ""),
                         "pcie_speed": device.get("pcie_speed", ""),
                         "pcie_lanes": device.get("pcie_lanes", ""),
@@ -202,9 +231,7 @@ class InxiParser:
             "count": len(devices),
         }
 
-    # =========================================================================
     # SECTION PARSERS - Parse specific hardware categories
-    # =========================================================================
 
     def _parse_cpu_section(self, items: list[dict]) -> dict[str, Any]:
         """Parse CPU data from inxi JSON section."""
@@ -239,37 +266,9 @@ class InxiParser:
         for item in items:
             cleaned = self._clean_item(item)
 
-            # CPU Info
-            if "model" in cleaned:
-                result["model"] = cleaned["model"]
-            if "type" in cleaned:
-                result["type"] = cleaned["type"]
-            if "bits" in cleaned:
-                result["bits"] = cleaned["bits"]
-            if "arch" in cleaned:
-                result["arch"] = cleaned["arch"]
-            if "gen" in cleaned:
-                result["gen"] = cleaned["gen"]
-            if "built" in cleaned:
-                result["built"] = cleaned["built"]
-            if "process" in cleaned:
-                result["process"] = cleaned["process"]
-            if "family" in cleaned:
-                result["family"] = cleaned["family"]
-            if "model-id" in cleaned:
-                result["model_id"] = cleaned["model-id"]
-            if "stepping" in cleaned:
-                result["stepping"] = cleaned["stepping"]
-            if "microcode" in cleaned:
-                result["microcode"] = cleaned["microcode"]
-
-            # Cache info
-            if "L1" in cleaned:
-                result["cache_l1"] = cleaned["L1"]
-            if "L2" in cleaned:
-                result["cache_l2"] = cleaned["L2"]
-            if "L3" in cleaned:
-                result["cache_l3"] = cleaned["L3"]
+            for inxi_key, key in _CPU_FIELDS:
+                if inxi_key in cleaned:
+                    result[key] = cleaned[inxi_key]
 
             # Parse Info for cores
             info = cleaned.get("Info", "")
@@ -304,8 +303,6 @@ class InxiParser:
                     result["core_speeds"][int(k)] = v
 
             # Speed info
-            if "avg" in cleaned:
-                result["speed_current"] = cleaned["avg"]
             if "min/max" in cleaned:
                 # Hybrid CPUs list one maximum per core type: "800/4600:3300".
                 minmax = str(cleaned["min/max"]).split("/")
@@ -315,12 +312,12 @@ class InxiParser:
                         result["speed_max"] = max(int(v) for v in minmax[1].split(":"))
                     except ValueError:
                         pass
-            if "bogomips" in cleaned:
-                result["bogomips"] = cleaned["bogomips"]
-            if "driver" in cleaned:
-                result["scaling_driver"] = cleaned["driver"]
-            if "governor" in cleaned:
-                result["scaling_governor"] = cleaned["governor"]
+            if "base/boost" in cleaned:
+                base, _sep, boost = str(cleaned["base/boost"]).partition("/")
+                result["speed_base"], result["speed_boost"] = base, boost
+            for inxi_key, key in _CPU_SPEED_FIELDS:
+                if inxi_key in cleaned:
+                    result[key] = cleaned[inxi_key]
 
             # CPU Flags - check both possible key names
             if "Flags" in cleaned:
@@ -348,6 +345,29 @@ class InxiParser:
 
         return result
 
+    def _vulkan(self, item: dict, cleaned: dict[str, Any]) -> dict[str, Any]:
+        """inxi's Vulkan line; each "device" opens a device whose "v" is its driver version."""
+        vulkan = {
+            "version": cleaned.get("v", ""),
+            "layers": cleaned.get("layers", ""),
+            "devices": [],
+        }
+        device = None
+        for field, value in self._ordered_fields(item):
+            if field == "device":
+                device = {"device": value}
+                vulkan["devices"].append(device)
+            elif device is not None and field in (
+                "type",
+                "name",
+                "driver",
+                "device-ID",
+            ):
+                device[field.replace("-", "_").lower()] = value
+            elif device is not None and field == "v":
+                device["driver_version"] = value
+        return vulkan
+
     def _parse_gpu_section(self, items: list[dict]) -> dict[str, Any]:
         """Parse GPU data from inxi JSON section."""
         result = {
@@ -361,62 +381,12 @@ class InxiParser:
             "monitors": [],
         }
 
-        webcam_keywords = [
-            "webcam",
-            "camera",
-            "cam",
-            "usb2.0",
-            "hd pro",
-            "facetime",
-            "isight",
-            "brio",
-            "c920",
-            "c922",
-            "c925",
-            "streamcam",
-            "kiyo",
-            "uvc",
-            "integrated_webcam",
-        ]
-
-        gpu_keywords = [
-            "vga",
-            "nvidia",
-            "amd",
-            "radeon",
-            "geforce",
-            "intel hd",
-            "intel uhd",
-            "intel iris",
-            "matrox",
-            "quadro",
-            "firepro",
-            "arc ",
-            "display",
-            "graphics",
-            "gpu",
-            "rtx",
-            "gtx",
-        ]
-
         for item in items:
             cleaned = self._clean_item(item)
 
             # GPU Devices
             if "Device" in cleaned:
-                device_name = cleaned.get("Device", "").lower()
-                driver = cleaned.get("driver", "").lower()
-
-                is_webcam = (
-                    any(kw in device_name for kw in webcam_keywords)
-                    or "uvcvideo" in driver
-                )
-                is_gpu = any(kw in device_name for kw in gpu_keywords) or any(
-                    kw in driver
-                    for kw in ["nvidia", "amdgpu", "radeon", "i915", "nouveau"]
-                )
-
-                if is_webcam and not is_gpu:
+                if _is_camera(cleaned):
                     result["webcams"].append(
                         {
                             "name": cleaned.get("Device", ""),
@@ -429,7 +399,7 @@ class InxiParser:
                             "mode": cleaned.get("mode", ""),
                         }
                     )
-                elif not is_webcam or is_gpu:
+                else:
                     result["devices"].append(
                         {
                             "name": cleaned.get("Device", ""),
@@ -458,16 +428,27 @@ class InxiParser:
 
             # Monitor info
             elif "Monitor" in cleaned:
+                # inxi -a lists every mode, largest first; otherwise max and min.
+                modes = [
+                    mode for mode in str(cleaned.get("modes", "")).split(", ") if mode
+                ]
                 result["monitors"].append(
                     {
                         "name": cleaned.get("Monitor", ""),
+                        "mapped": cleaned.get("mapped", ""),
                         "model": cleaned.get("model", ""),
-                        "resolution": cleaned.get("res", ""),
+                        "serial": cleaned.get("serial", ""),
+                        "built": cleaned.get("built", ""),
+                        # A scaled output has an empty "res" and a "mode" under it.
+                        "resolution": cleaned.get("res") or cleaned.get("mode", ""),
+                        "hz": cleaned.get("hz", ""),
                         "size": cleaned.get("size", ""),
                         "diagonal": cleaned.get("diag", ""),
                         "dpi": cleaned.get("dpi", ""),
                         "gamma": cleaned.get("gamma", ""),
                         "ratio": cleaned.get("ratio", ""),
+                        "modes_max": cleaned.get("max") or (modes[0] if modes else ""),
+                        "modes_min": cleaned.get("min") or (modes[-1] if modes else ""),
                     }
                 )
 
@@ -485,26 +466,7 @@ class InxiParser:
 
             # Vulkan info
             elif "API" in cleaned and cleaned.get("API") == "Vulkan":
-                result["vulkan"] = {
-                    "version": cleaned.get("v", ""),
-                    "layers": cleaned.get("layers", ""),
-                    "devices": [],
-                }
-                # Each "device" opens a device; its "v" is the driver version.
-                device = None
-                for field, value in self._ordered_fields(item):
-                    if field == "device":
-                        device = {"device": value}
-                        result["vulkan"]["devices"].append(device)
-                    elif device is not None and field in (
-                        "type",
-                        "name",
-                        "driver",
-                        "device-ID",
-                    ):
-                        device[field.replace("-", "_").lower()] = value
-                    elif device is not None and field == "v":
-                        device["driver_version"] = value
+                result["vulkan"] = self._vulkan(item, cleaned)
 
             # EGL info
             elif "API" in cleaned and cleaned.get("API") == "EGL":
@@ -599,35 +561,44 @@ class InxiParser:
                 is_usb = device_type == "USB"
 
                 device = {
-                    "name": cleaned.get("Device", ""),
-                    "vendor": cleaned.get("vendor", ""),
-                    "driver": cleaned.get("driver", ""),
-                    "bus_id": cleaned.get("bus-ID", ""),
-                    "chip_id": cleaned.get("chip-ID", ""),
-                    "class_id": cleaned.get("class-ID", ""),
+                    **self._device_identity(cleaned),
                     "type": device_type if device_type else "PCI",
                     "serial": cleaned.get("serial", ""),
                 }
 
-                # USB devices have different speed/lanes than PCIe
-                if is_usb:
-                    device["usb_speed"] = cleaned.get("speed", "")
-                    device["usb_rev"] = cleaned.get("rev", "")
-                else:
-                    # PCIe devices
-                    device["pcie_gen"] = cleaned.get("gen", "")
-                    device["pcie_speed"] = cleaned.get("speed", "")
-                    device["pcie_lanes"] = cleaned.get("lanes", "")
+                device.update(self._bus_link(cleaned, is_usb))
 
                 result["devices"].append(device)
 
         return result
 
-    def _parse_network_section(
-        self,
-        items: list[dict],
-        filter_sensitive: bool,
-    ) -> dict[str, Any]:
+    @staticmethod
+    def _device_identity(cleaned: dict[str, Any]) -> dict[str, Any]:
+        """The fields inxi prints on every device line (audio, network, Bluetooth)."""
+        return {
+            "name": cleaned.get("Device", ""),
+            "vendor": cleaned.get("vendor", ""),
+            "driver": cleaned.get("driver", ""),
+            "bus_id": cleaned.get("bus-ID", ""),
+            "chip_id": cleaned.get("chip-ID", ""),
+            "class_id": cleaned.get("class-ID", ""),
+        }
+
+    @staticmethod
+    def _bus_link(cleaned: dict[str, Any], is_usb: bool) -> dict[str, Any]:
+        """inxi's speed fields: a USB revision and speed, or a PCIe generation and lanes."""
+        if is_usb:
+            return {
+                "usb_speed": cleaned.get("speed", ""),
+                "usb_rev": cleaned.get("rev", ""),
+            }
+        return {
+            "pcie_gen": cleaned.get("gen", ""),
+            "pcie_speed": cleaned.get("speed", ""),
+            "pcie_lanes": cleaned.get("lanes", ""),
+        }
+
+    def _parse_network_section(self, items: list[dict]) -> dict[str, Any]:
         """Parse network data from inxi JSON section."""
         result = {"devices": [], "virtual_devices": []}
 
@@ -645,26 +616,13 @@ class InxiParser:
                 is_usb = device_type == "USB"
 
                 current_device = {
-                    "name": cleaned.get("Device", ""),
-                    "vendor": cleaned.get("vendor", ""),
-                    "driver": cleaned.get("driver", ""),
-                    "bus_id": cleaned.get("bus-ID", ""),
-                    "chip_id": cleaned.get("chip-ID", ""),
-                    "class_id": cleaned.get("class-ID", ""),
+                    **self._device_identity(cleaned),
                     "port": cleaned.get("port", ""),
                     "mac": cleaned.get("mac", ""),
                     "type": device_type if device_type else "PCI",
                 }
 
-                # USB devices have different speed/lanes than PCIe
-                if is_usb:
-                    current_device["usb_speed"] = cleaned.get("speed", "")
-                    current_device["usb_rev"] = cleaned.get("rev", "")
-                else:
-                    # PCIe devices
-                    current_device["pcie_gen"] = cleaned.get("gen", "")
-                    current_device["pcie_speed"] = cleaned.get("speed", "")
-                    current_device["pcie_lanes"] = cleaned.get("lanes", "")
+                current_device.update(self._bus_link(cleaned, is_usb))
 
             # Interface entry
             elif "IF" in cleaned or "IF-ID" in cleaned:
@@ -696,126 +654,6 @@ class InxiParser:
 
         if current_device:
             result["devices"].append(current_device)
-
-        if filter_sensitive:
-            return result
-
-        # Add IP addresses from system (for devices and virtual)
-        self._add_ip_addresses(result["devices"])
-        self._add_ip_addresses(result["virtual_devices"])
-
-        # Add routing info
-        result.update(self._get_network_routing_info())
-
-        return result
-
-    def _add_ip_addresses(self, devices: list[dict[str, Any]]) -> None:
-        """Add IP addresses to network devices from system."""
-        try:
-            result = subprocess.run(
-                ["ip", "-j", "addr"],
-                capture_output=True,
-                text=True,
-                timeout=5,
-                check=False,
-            )
-
-            if result.returncode == 0:
-                data = json.loads(result.stdout)
-                ip_map = {}
-
-                for iface in data:
-                    ifname = iface.get("ifname", "")
-                    addrs = iface.get("addr_info", [])
-
-                    ipv4 = ""
-                    ipv6 = ""
-                    for addr in addrs:
-                        if addr.get("family") == "inet" and not ipv4:
-                            ipv4 = addr.get("local", "")
-                        elif addr.get("family") == "inet6" and not ipv6:
-                            ipv6 = addr.get("local", "")
-
-                    if ipv4 or ipv6:
-                        ip_map[ifname] = {"ipv4": ipv4, "ipv6": ipv6}
-
-                for device in devices:
-                    ifname = device.get("IF", device.get("name", ""))
-                    if ifname and ifname in ip_map:
-                        if not device.get("ip"):
-                            device["ip"] = ip_map[ifname]["ipv4"]
-                        if not device.get("ipv6"):
-                            device["ipv6"] = ip_map[ifname]["ipv6"]
-        except (OSError, subprocess.SubprocessError, ValueError) as e:
-            logger.debug(f"Failed to get IP addresses: {e}")
-
-    def _get_network_routing_info(self) -> dict[str, Any]:
-        """Get network routing information (gateway, DNS)."""
-        result = {"gateway": "", "dns_servers": [], "gateway_interface": ""}
-
-        try:
-            # Gateway with interface
-            gw_result = subprocess.run(
-                ["ip", "route", "show", "default"],
-                capture_output=True,
-                text=True,
-                timeout=5,
-                check=False,
-            )
-            if gw_result.returncode == 0:
-                match = re.search(
-                    r"via\s+([\d.]+)(?:\s+dev\s+(\S+))?", gw_result.stdout
-                )
-                if match:
-                    result["gateway"] = match.group(1)
-                    if match.group(2):
-                        result["gateway_interface"] = match.group(2)
-
-            # DNS - Try resolvectl first (systemd-resolved)
-            dns_found = False
-            try:
-                dns_result = subprocess.run(
-                    ["resolvectl", "dns"],
-                    capture_output=True,
-                    text=True,
-                    timeout=5,
-                    check=False,
-                )
-                if dns_result.returncode == 0:
-                    # Parse resolvectl output: "Link 2 (enp3s0): 192.168.1.1"
-                    for line in dns_result.stdout.strip().split("\n"):
-                        # Extract IPs from each line
-                        parts = line.split(":")
-                        if len(parts) >= 2:
-                            ips = parts[-1].strip().split()
-                            for ip in ips:
-                                # Validate it looks like an IP
-                                if (
-                                    re.match(r"^[\d.]+$|^[a-fA-F0-9:]+$", ip)
-                                    and ip not in result["dns_servers"]
-                                    and ip != "127.0.0.53"
-                                ):
-                                    result["dns_servers"].append(ip)
-                                    dns_found = True
-            except FileNotFoundError:
-                pass
-
-            # Fallback to resolv.conf if resolvectl didn't work
-            if not dns_found and os.path.exists("/etc/resolv.conf"):
-                with open("/etc/resolv.conf") as f:
-                    for line in f:
-                        if line.strip().startswith("nameserver"):
-                            parts = line.split()
-                            if len(parts) >= 2:
-                                dns_ip = parts[1]
-                                # Skip local resolver stub
-                                if (
-                                    dns_ip not in ("127.0.0.53", "127.0.0.1")
-                                    and dns_ip not in result["dns_servers"]
-                                ):
-                                    result["dns_servers"].append(dns_ip)
-        except (OSError, subprocess.SubprocessError) as e:
-            logger.debug(f"Failed to get routing info: {e}")
 
         return result
 
@@ -989,59 +827,7 @@ class InxiParser:
             if "Init" in cleaned:
                 result["init"] = cleaned["Init"]
 
-        # Collect additional system info
-        result.update(self._collect_extra_system_info())
-
         return result
-
-    def _collect_extra_system_info(self) -> dict[str, str]:
-        """Collect additional system information from commands."""
-        extra = {}
-
-        # Uptime
-        with contextlib.suppress(OSError, subprocess.SubprocessError):
-            result = subprocess.run(
-                ["uptime", "-p"], capture_output=True, text=True, timeout=5, check=False
-            )
-            if result.returncode == 0:
-                extra["uptime"] = result.stdout.strip().replace("up ", "")
-
-        # Hostname
-        with contextlib.suppress(OSError, subprocess.SubprocessError):
-            result = subprocess.run(
-                ["hostname"], capture_output=True, text=True, timeout=5, check=False
-            )
-            if result.returncode == 0:
-                extra["hostname"] = result.stdout.strip()
-
-        extra["session_type"] = os.environ.get("XDG_SESSION_TYPE", "")
-
-        # Shell
-        shell_name = os.environ.get("SHELL", "").split("/")[-1]
-        extra["shell"] = shell_name
-        if shell_name:
-            with contextlib.suppress(OSError, subprocess.SubprocessError):
-                result = subprocess.run(
-                    [shell_name, "--version"],
-                    capture_output=True,
-                    text=True,
-                    timeout=5,
-                    check=False,
-                )
-                if result.returncode == 0:
-                    first_line = result.stdout.strip().split("\n")[0]
-                    extra["shell"] = first_line
-
-        # Install date: the first line pacman ever logged.
-        with (
-            contextlib.suppress(OSError),
-            open("/var/log/pacman.log", encoding="utf-8", errors="replace") as log,
-        ):
-            match = re.match(r"\[(\d{4}-\d{2}-\d{2})", log.readline())
-            if match:
-                extra["install_date"] = match.group(1)
-
-        return extra
 
     def _parse_machine_section(self, items: list[dict]) -> dict[str, Any]:
         """Parse machine data from inxi JSON section."""
@@ -1116,17 +902,14 @@ class InxiParser:
 
     def _parse_battery_section(self, items: list[dict]) -> dict[str, Any]:
         """Parse battery data from inxi JSON section."""
-        result = {
-            "present": False,
-            "batteries": [],
-        }
+        result = {"batteries": []}
 
         for item in items:
             cleaned = self._clean_item(item)
 
-            if "ID" in cleaned or "charge" in cleaned:
-                result["present"] = True
-
+            # inxi lists a wireless mouse's or gamepad's battery as an "ID" row
+            # like the system's own, or as a "Device" row when upower answers.
+            if "ID" in cleaned and not is_device_battery(str(cleaned["ID"])):
                 # inxi writes "38.2 Wh (93.1%)" when it knows the energy, "93%"
                 # otherwise; a bare "38.2 Wh" carries no percentage.
                 charge = 0
@@ -1157,27 +940,6 @@ class InxiParser:
                     "cycles": cleaned.get("cycles", ""),
                 }
                 result["batteries"].append(battery)
-
-        # Backwards compatibility
-        if result["batteries"]:
-            first = result["batteries"][0]
-            result["charge"] = first["charge"]
-            result["status"] = first["status"]
-            result["condition"] = first["condition"]
-            result["model"] = first["model"]
-            result["volts"] = first["volts"]
-            result["serial"] = first["serial"]
-            result["type"] = first["type"]
-            result["cycles"] = first["cycles"]
-        else:
-            result["charge"] = 0
-            result["status"] = ""
-            result["condition"] = ""
-            result["model"] = ""
-            result["volts"] = ""
-            result["serial"] = ""
-            result["type"] = ""
-            result["cycles"] = ""
 
         return result
 
@@ -1220,20 +982,6 @@ class InxiParser:
                     result["fans"].append(
                         {"name": key.replace("fan-", "Fan "), "speed": speed}
                     )
-
-        # Run sensors command
-        try:
-            sensors_output = subprocess.run(
-                ["sensors"],
-                capture_output=True,
-                text=True,
-                timeout=5,
-                check=False,
-            )
-            if sensors_output.returncode == 0:
-                result["sensors_cmd"] = sensors_output.stdout.strip()
-        except (OSError, subprocess.SubprocessError) as e:
-            logger.debug(f"sensors command failed: {e}")
 
         return result
 
@@ -1288,12 +1036,7 @@ class InxiParser:
             if "Device" in cleaned:
                 result["devices"].append(
                     {
-                        "name": cleaned.get("Device", ""),
-                        "vendor": cleaned.get("vendor", ""),
-                        "driver": cleaned.get("driver", ""),
-                        "bus_id": cleaned.get("bus-ID", ""),
-                        "chip_id": cleaned.get("chip-ID", ""),
-                        "class_id": cleaned.get("class-ID", ""),
+                        **self._device_identity(cleaned),
                         "state": cleaned.get("state", ""),
                         "bt_version": cleaned.get("bt-v", ""),
                     }
@@ -1356,7 +1099,8 @@ class InxiParser:
                 # Repo server info
                 for key in cleaned:
                     if "repo" in key.lower() or "Active" in key:
-                        repo_name = cleaned[key]
+                        # "Active nix channels for user" holds the login, not a name.
+                        repo_name = key if key.endswith("for user") else cleaned[key]
             elif isinstance(item, list):
                 # This is a list of repo URLs
                 for url in item:
@@ -1364,6 +1108,21 @@ class InxiParser:
                         result["repos"].append({"name": repo_name, "url": url})
 
         return result
+
+    @staticmethod
+    def _usb_link(cleaned: dict[str, Any]) -> dict[str, Any]:
+        """The fields inxi prints for both USB hubs and USB devices."""
+        return {
+            key: cleaned.get(inxi_key, "")
+            for key, inxi_key in (
+                ("rev", "rev"),
+                ("speed", "speed"),
+                ("lanes", "lanes"),
+                ("mode", "mode"),
+                ("chip_id", "chip-ID"),
+                ("class_id", "class-ID"),
+            )
+        }
 
     def _parse_usb_section(self, items: list[dict]) -> dict[str, Any]:
         """Parse USB section from inxi JSON."""
@@ -1378,12 +1137,7 @@ class InxiParser:
                     "name": cleaned.get("Hub", ""),
                     "info": cleaned.get("info", ""),
                     "ports": cleaned.get("ports", ""),
-                    "rev": cleaned.get("rev", ""),
-                    "speed": cleaned.get("speed", ""),
-                    "lanes": cleaned.get("lanes", ""),
-                    "mode": cleaned.get("mode", ""),
-                    "chip_id": cleaned.get("chip-ID", ""),
-                    "class_id": cleaned.get("class-ID", ""),
+                    **self._usb_link(cleaned),
                 }
                 result["hubs"].append(hub)
 
@@ -1395,14 +1149,9 @@ class InxiParser:
                     "type": cleaned.get("type", ""),
                     "driver": cleaned.get("driver", ""),
                     "interfaces": cleaned.get("interfaces", ""),
-                    "rev": cleaned.get("rev", ""),
-                    "speed": cleaned.get("speed", ""),
-                    "lanes": cleaned.get("lanes", ""),
-                    "mode": cleaned.get("mode", ""),
                     "power": cleaned.get("power", ""),
-                    "chip_id": cleaned.get("chip-ID", ""),
-                    "class_id": cleaned.get("class-ID", ""),
                     "serial": cleaned.get("serial", ""),
+                    **self._usb_link(cleaned),
                 }
                 result["devices"].append(device)
 

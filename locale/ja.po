@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-hardware-info\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 19:34-0300\n"
+"POT-Creation-Date: 2026-11-27 22:59-0300\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: ja\n"
@@ -16,1386 +16,74 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: attranslate\n"
 
-msgid "Skip to content"
-msgstr "コンテンツへスキップ"
-
-msgid "Hardware Report"
-msgstr "ハードウェアレポート"
-
-msgid "Search sections..."
-msgstr "セクションを検索..."
-
-msgid "Generated:"
-msgstr "生成日時:"
-
-msgid "Visit BigLinux website"
-msgstr "BigLinuxのウェブサイトを開く"
-
-msgid "Main Navigation"
-msgstr "メインナビゲーション"
-
-msgid "Usage Overview"
-msgstr "使用状況の概要"
-
-msgid "Memory RAM:"
-msgstr "メモリRAM:"
-
-msgid "Used:"
-msgstr "使用済み:"
-
-msgid "Root Partition:"
-msgstr "ルートパーティション:"
-
-msgid "Size:"
-msgstr "サイズ:"
-
-msgid "Free:"
-msgstr "空き:"
-
-msgid "System Info"
-msgstr "システム情報"
-
-msgid "Distro"
-msgstr "ディストリビューション"
-
-msgid "Video"
-msgstr "ビデオ"
-
-msgid "Install Date"
-msgstr "インストール日"
-
-msgid "Kernel"
-msgstr "カーネル"
-
-msgid "Cores"
-msgstr "コア"
-
-#, python-format
-msgid "%(cores)s cores, %(threads)s threads"
-msgstr "%(cores)s コア、%(threads)s スレッド"
-
-msgid "Architecture"
-msgstr "アーキテクチャ"
-
-msgid "Bits"
-msgstr "ビット"
-
-msgid "Speed"
-msgstr "速度"
-
-msgid "Generation"
-msgstr "世代"
-
-msgid "Process"
-msgstr "製造プロセス"
-
-msgid "Built"
-msgstr "製造年"
-
-msgid "Scaling"
-msgstr "スケーリング"
-
-msgid "Cache"
-msgstr "キャッシュ"
-
-msgid "Type"
-msgstr "タイプ"
-
-msgid "Family"
-msgstr "ファミリー"
-
-msgid "Model ID"
-msgstr "モデルID"
-
-msgid "Stepping"
-msgstr "ステッピング"
-
-msgid "Microcode"
-msgstr "マイクロコード"
-
-msgid "Technical Details"
-msgstr "技術的な詳細"
-
-msgid "Thread"
-msgstr "スレッド"
-
-msgid "Thread Speeds"
-msgstr "スレッド速度"
-
-msgid "CPU Flags"
-msgstr "CPUフラグ"
-
-msgid "CPU Vulnerabilities"
-msgstr "CPUの脆弱性"
-
-msgid "Advanced Information"
-msgstr "高度な情報"
-
-msgid "No graphics devices found"
-msgstr "グラフィックデバイスが見つかりませんでした"
-
-msgid "Shared"
-msgstr "共有"
-
-msgid "Vendor"
-msgstr "ベンダー"
-
-msgid "Driver"
-msgstr "ドライバー"
-
-msgid "Driver Version"
-msgstr "ドライバーバージョン"
-
-msgid "Video Memory"
-msgstr "ビデオメモリ"
-
-msgid "Bus ID"
-msgstr "バスID"
-
-msgid "Chip ID"
-msgstr "チップID"
-
-msgid "Active Ports"
-msgstr "アクティブポート"
-
-msgid "Empty Ports"
-msgstr "未使用ポート"
-
-msgid "Unknown GPU"
-msgstr "不明なGPU"
-
-msgid "Monitors"
-msgstr "モニター"
-
-msgid "Monitor"
-msgstr "モニター"
-
-msgid "Model"
-msgstr "モデル"
-
-msgid "Resolution"
-msgstr "解像度"
-
-msgid "Refresh Rate"
-msgstr "リフレッシュレート"
-
-msgid "Size"
-msgstr "サイズ"
-
-msgid "Diagonal"
-msgstr "対角サイズ"
-
-msgid "Aspect Ratio"
-msgstr "アスペクト比"
-
-msgid "Gamma"
-msgstr "ガンマ"
-
-msgid "Built Year"
-msgstr "製造年"
-
-msgid "Max Resolution"
-msgstr "最大解像度"
-
-msgid "Min Resolution"
-msgstr "最小解像度"
-
-msgid "Serial"
-msgstr "シリアル番号"
-
-msgid "Mapped"
-msgstr "割り当て先"
-
-msgid "Display"
-msgstr "ディスプレイ"
-
-msgid "With"
-msgstr "併用"
-
-msgid "Compositor"
-msgstr "コンポジター"
-
-msgid "Driver Loaded"
-msgstr "ドライバーが読み込まれました"
-
-msgid "Display Server"
-msgstr "ディスプレイサーバー"
-
-msgid "Version"
-msgstr "バージョン"
-
-msgid "Compatibility"
-msgstr "互換性"
-
-msgid "GLX Version"
-msgstr "GLX バージョン"
-
-msgid "Direct Render"
-msgstr "直接レンダリング"
-
-msgid "Renderer"
-msgstr "レンダラー"
-
-msgid "OpenGL"
-msgstr "OpenGL"
-
-msgid "Device"
-msgstr "デバイス"
-
-msgid "Vulkan"
-msgstr "Vulkan"
-
-msgid "EGL"
-msgstr "EGL"
-
-msgid "N/A"
-msgstr "N/A"
-
-msgid "Memory Usage"
-msgstr "メモリ使用量"
-
-msgid "Total:"
-msgstr "合計:"
-
-msgid "General Information"
-msgstr "一般情報"
-
-msgid "Capacity"
-msgstr "容量"
-
-msgid "Modules"
-msgstr "モジュール"
-
-msgid "Max Module Size"
-msgstr "最大モジュールサイズ"
-
-msgid "Slots"
-msgstr "スロット"
-
-msgid "Slot"
-msgstr "スロット"
-
-msgid "Volts"
-msgstr "ボルト"
-
-msgid "Manufacturer"
-msgstr "製造者"
-
-msgid "Memory Modules"
-msgstr "メモリモジュール"
-
-msgid "No storage drives found"
-msgstr "ストレージドライブが見つかりませんでした"
-
-msgid "Total Storage:"
-msgstr "合計ストレージ:"
-
-msgid "Storage Devices"
-msgstr "ストレージデバイス"
-
-msgid "Unknown Drive"
-msgstr "不明なドライブ"
-
-msgid "Lanes"
-msgstr "レーン"
-
-msgid "Temp"
-msgstr "温度"
-
-msgid "Firmware"
-msgstr "ファームウェア"
-
-msgid "Disk Partitions"
-msgstr "ディスクパーティション"
-
-msgid "Mounted on:"
-msgstr "マウント先:"
-
-msgid "Hostname"
-msgstr "ホスト名"
-
-msgid "Desktop"
-msgstr "デスクトップ"
-
-msgid "Window Manager"
-msgstr "ウィンドウマネージャー"
-
-msgid "Shell"
-msgstr "シェル"
-
-msgid "Terminal"
-msgstr "ターミナル"
-
-msgid "Init System"
-msgstr "initシステム"
-
-msgid "Session Type"
-msgstr "セッションタイプ"
-
-msgid "Display Manager"
-msgstr "ディスプレイマネージャー"
-
-msgid "Uptime"
-msgstr "稼働時間"
-
-msgid "Processes"
-msgstr "プロセス"
-
-msgid "Packages"
-msgstr "パッケージ"
-
-msgid "Locale"
-msgstr "ロケール"
-
-msgid "Motherboard"
-msgstr "マザーボード"
-
-msgid "Firmware Vendor"
-msgstr "ファームウェアベンダー"
-
-msgid "Firmware Version"
-msgstr "ファームウェアバージョン"
-
-msgid "Date"
-msgstr "日付"
-
-msgid "Board Serial"
-msgstr "ボードのシリアル番号"
-
-msgid "No audio devices found"
-msgstr "オーディオデバイスが見つかりませんでした"
-
-msgid "Unknown Audio Device"
-msgstr "不明なオーディオデバイス"
-
-msgid "Connection"
-msgstr "接続"
-
-msgid "No network interfaces found"
-msgstr "ネットワークインターフェースが見つかりませんでした"
-
-msgid "Virtual Networks"
-msgstr "仮想ネットワーク"
-
-msgid "Interface"
-msgstr "インターフェース"
-
-msgid "Battery"
-msgstr "バッテリー"
-
-msgid "No battery detected (Desktop system)"
-msgstr "バッテリーが検出されません（デスクトップシステム）"
-
-msgid "Condition"
-msgstr "コンディション"
-
-msgid "Cycles"
-msgstr "サイクル"
-
-msgid "Voltage"
-msgstr "電圧"
-
-msgid "Min Voltage"
-msgstr "最小電圧"
-
-msgid "No Bluetooth devices found"
-msgstr "Bluetoothデバイスが見つかりませんでした"
-
-msgid "Unknown Device"
-msgstr "不明なデバイス"
-
-msgid "Connected Devices"
-msgstr "接続されたデバイス"
-
-msgid "USB Hubs & Controllers"
-msgstr "USBハブとコントローラー"
-
-msgid "No USB devices found"
-msgstr "USBデバイスが見つかりませんでした"
-
-msgid "USB Hubs"
-msgstr "USBハブ"
-
-msgid "Mode"
-msgstr "モード"
-
-msgid "No PCI devices found"
-msgstr "PCIデバイスが見つかりませんでした"
-
-#, python-brace-format
-msgid "System Controllers & Bridges ({count} device)"
-msgid_plural "System Controllers & Bridges ({count} devices)"
-msgstr[0] "システムコントローラーとブリッジ ({count} 個のデバイス)"
-
-msgid "Category"
-msgstr "カテゴリ"
-
-msgid "Class ID"
-msgstr "クラスID"
-
-msgid "No webcams found"
-msgstr "ウェブカメラが見つかりませんでした"
-
-msgid "Format"
-msgstr "フォーマット"
-
-msgid "Colorspace"
-msgstr "カラースペース"
-
-msgid "Max FPS"
-msgstr "最大FPS"
-
-msgid "No printers configured"
-msgstr "プリンターが設定されていません"
-
-msgid "Printing"
-msgstr "印刷中"
-
-msgid "Disabled"
-msgstr "無効"
-
-msgid "Idle"
-msgstr "アイドル"
-
-msgid "Default"
-msgstr "既定"
-
-msgid "Printer Details"
-msgstr "プリンターの詳細"
-
-msgid "No sensors detected"
-msgstr "センサーが検出されませんでした"
-
-msgid "System Temperatures"
-msgstr "システム温度"
-
-msgid "Fan Speeds"
-msgstr "ファン速度"
-
-msgid "Detailed Sensor Data (sensors)"
-msgstr "詳細なセンサーデータ (sensors)"
-
-msgid "No SDIO devices detected"
-msgstr "SDIOデバイスが検出されませんでした"
-
-msgid "SDIO"
-msgstr "SDIO"
-
-msgid "Mhwd driver"
-msgstr "Mhwdドライバー"
-
-msgid "Mhwd kernel"
-msgstr "Mhwdカーネル"
-
-msgid "Cmdline"
-msgstr "コマンドライン"
-
-msgid "ACPI Interrupts"
-msgstr "ACPI割り込み"
-
-msgid "dmesg (errors)"
-msgstr "dmesg（エラー）"
-
-msgid "journalctl (errors)"
-msgstr "journalctl（エラー）"
-
-msgid "No additional information available"
-msgstr "追加情報はありません"
-
-msgid "Upload timed out. Please check your internet connection and try again."
-msgstr ""
-"アップロードがタイムアウトしました。インターネット接続を確認し、再試行してく"
-"ださい。"
-
-msgid "The curl command was not found. Please install curl."
-msgstr "curlコマンドが見つかりませんでした。curlをインストールしてください。"
-
-msgid "Failed to upload the file. Please check your internet connection."
-msgstr ""
-"ファイルのアップロードに失敗しました。インターネット接続を確認してください。"
-
-msgid "The server did not return a valid URL. Please try again."
-msgstr "サーバーが有効なURLを返しませんでした。もう一度お試しください。"
-
-msgid ""
-"The filebin.net service is temporarily under maintenance. Please try again "
-"in a few minutes or use the HTML export option."
-msgstr ""
-"filebin.netサービスは一時的にメンテナンス中です。数分後に再試行するか、HTMLエ"
-"クスポートオプションを使用してください。"
-
-msgid ""
-"The filebin.net server is temporarily unavailable. Please try again later or "
-"use the HTML export option."
-msgstr ""
-"filebin.netサーバーは一時的に利用できません。後でもう一度お試しいただくか、"
-"HTMLエクスポートオプションをご利用ください。"
-
-msgid ""
-"The filebin.net server returned an unexpected response. Please try again "
-"later or use the HTML export option."
-msgstr ""
-"filebin.netサーバーが予期しない応答を返しました。後でもう一度お試しいただく"
-"か、HTMLエクスポートオプションを使用してください。"
-
-msgid ""
-"Upload the hardware report, without serial numbers, MAC or IP addresses, to "
-"filebin.net and print its link"
-msgstr ""
-"シリアル番号、MACアドレス、IPアドレスを除いたハードウェアレポートを"
-"filebin.netにアップロードし、そのリンクを表示します"
-
-msgid ""
-"Save the hardware report, without serial numbers, MAC or IP addresses, to "
-"FILE"
-msgstr ""
-"シリアル番号、MACアドレス、IPアドレスを除いたハードウェアレポートをファイルに"
-"保存します"
-
-msgid "FILE"
-msgstr "ファイル"
-
-msgid ""
-"View detailed hardware information and share diagnostic reports.\n"
-"\n"
-"Collect comprehensive system data including CPU, GPU, memory, storage, "
-"network, and more. Export reports to HTML or share online."
-msgstr ""
-"詳細なハードウェア情報を表示し、診断レポートを共有します。\n"
-"\n"
-"CPU、GPU、メモリ、ストレージ、ネットワークなどを含む包括的なシステムデータを"
-"収集します。レポートをHTML形式でエクスポートするか、オンラインで共有します。"
-
-msgid "Special Thanks"
-msgstr "謝辞"
-
-#, python-brace-format
-msgid ""
-"<p>Big Hardware Info {version} - Complete Rewrite:</p><ul><li>Comprehensive "
-"hardware detection</li><li>Export to HTML with modern design</li><li>Online "
-"sharing via filebin.net</li><li>Syntax highlighting for system files</"
-"li><li>USB/PCIe device distinction</li></ul>"
-msgstr ""
-"<p>Big Hardware Info {version} - 完全な書き換え:</p><ul><li>包括的なハード"
-"ウェア検出</li><li>モダンデザインのHTMLへのエクスポート</li><li>filebin.netを"
-"介したオンライン共有</li><li>システムファイルの構文ハイライト</li><li>USB/"
-"PCIeデバイスの区別</li></ul>"
-
-msgid "Summary"
-msgstr "概要"
-
-msgid "Overview of main hardware"
-msgstr "主要なハードウェアの概要"
-
-msgid "AI Help"
-msgstr "AIヘルプ"
-
-msgid "Pre-built prompts to ask an AI chatbot for help"
-msgstr "AIチャットボットに助けを求めるための定型プロンプト"
-
-msgid "Processor"
-msgstr "プロセッサ"
-
-msgid "CPU information"
-msgstr "CPU情報"
-
-msgid "Graphics"
-msgstr "グラフィックス"
-
-msgid "Video card information"
-msgstr "ビデオカード情報"
-
-msgid "Webcams"
-msgstr "ウェブカメラ"
-
-msgid "Camera devices"
-msgstr "カメラデバイス"
-
-msgid "Motherboard and BIOS information"
-msgstr "マザーボードとBIOSの情報"
-
-msgid "Memory"
-msgstr "メモリ"
-
-msgid "RAM information"
-msgstr "RAM情報"
-
-msgid "Audio"
-msgstr "オーディオ"
-
-msgid "Sound devices"
-msgstr "サウンドデバイス"
-
-msgid "Network"
-msgstr "ネットワーク"
-
-msgid "Network devices and connections"
-msgstr "ネットワークデバイスと接続"
-
-msgid "Storage"
-msgstr "ストレージ"
-
-msgid "Storage devices"
-msgstr "ストレージデバイス"
-
-msgid "Battery status"
-msgstr "バッテリーの状態"
-
-msgid "Bluetooth"
-msgstr "Bluetooth"
-
-msgid "Bluetooth devices"
-msgstr "Bluetoothデバイス"
-
-msgid "USB Components"
-msgstr "USBコンポーネント"
-
-msgid "USB devices"
-msgstr "USBデバイス"
-
-msgid "PCI Devices"
-msgstr "PCIデバイス"
-
-msgid "PCI devices"
-msgstr "PCIデバイス"
-
-msgid "System"
-msgstr "システム"
-
-msgid "System information"
-msgstr "システム情報"
-
-msgid "Printers"
-msgstr "プリンター"
-
-msgid "Printer devices"
-msgstr "プリンターデバイス"
-
-msgid "Sensors"
-msgstr "センサー"
-
-msgid "Temperature and fan sensors"
-msgstr "温度センサーとファンセンサー"
-
-msgid "More Info"
-msgstr "詳細情報"
-
-msgid "Raw system data and logs"
-msgstr "システムの生データとログ"
-
-msgid "Collecting Administrator Data"
-msgstr "管理者権限のデータを収集中"
-
-msgid "Reading the hardware details only the administrator can see..."
-msgstr "管理者だけが参照できるハードウェア情報を読み取っています..."
-
-msgid "Hide"
-msgstr "非表示"
-
-msgid "Admin data collected successfully"
-msgstr "管理者データを収集しました"
-
-msgid "Failed to collect admin data"
-msgstr "管理者データの収集に失敗しました"
-
-msgid "Admin Access Unavailable"
-msgstr "管理者アクセスを利用できません"
-
-msgid "The pkexec command is not available on this system."
-msgstr "このシステムにはpkexecコマンドがありません。"
-
-msgid "OK"
-msgstr "OK"
-
-msgid "Copy to clipboard"
-msgstr "クリップボードにコピー"
-
-msgid "Share Report Online"
-msgstr "オンラインでレポートを共有"
-
-msgid ""
-"Your hardware report will be uploaded to filebin.net, a public file hosting "
-"service.\n"
-"\n"
-"The generated link will be publicly accessible for 7 days."
-msgstr ""
-"ハードウェアレポートは、パブリックファイルホスティングサービスである"
-"filebin.netにアップロードされます。\n"
-"\n"
-"生成されたリンクは、7日間公開でアクセス可能です。"
-
-msgid "Export Hardware Report"
-msgstr "ハードウェアレポートをエクスポート"
-
-msgid "Your hardware report will be saved as an HTML file."
-msgstr "ハードウェアレポートはHTMLファイルとして保存されます。"
-
-msgid ""
-"Sensitive data (serial numbers, MAC addresses) can be included. For privacy, "
-"it's recommended to exclude them when sharing."
-msgstr ""
-"機密データ（シリアル番号、MACアドレス）を含めることができます。プライバシーの"
-"ため、共有する際は除外することをお勧めします。"
-
-msgid "Include sensitive information"
-msgstr "機密情報を含める"
-
-msgid "Cancel"
-msgstr "キャンセル"
-
-msgid "Share"
-msgstr "共有"
-
-msgid "Export"
-msgstr "エクスポート"
-
-msgid "HTML files"
-msgstr "HTMLファイル"
-
-msgid "Uploading Report"
-msgstr "レポートをアップロード中"
-
-msgid "Generating and uploading your hardware report..."
-msgstr "ハードウェアレポートを生成してアップロードしています..."
-
-msgid "Could not collect the data that needs administrator access."
-msgstr "管理者権限が必要なデータを収集できませんでした。"
-
-msgid "Nothing Was Shared"
-msgstr "何も共有されませんでした"
-
-msgid "Close"
-msgstr "閉じる"
-
-msgid "Report Uploaded Successfully"
-msgstr "レポートをアップロードしました"
-
-msgid "Your report has been uploaded. The link is available for 7 days."
-msgstr "レポートがアップロードされました。リンクは7日間利用可能です。"
-
-msgid "Copy URL to clipboard"
-msgstr "クリップボードにURLをコピー"
-
-msgid "Tip: Click the copy button or select the URL to copy it."
-msgstr ""
-"ヒント: コピーボタンをクリックするか、URLを選択してコピーしてください。"
-
-msgid "Open in Browser"
-msgstr "ブラウザで開く"
-
-msgid "Upload Failed"
-msgstr "アップロードに失敗しました"
-
-msgid ""
-"Could not upload the report:\n"
-"\n"
-msgstr ""
-"レポートをアップロードできませんでした:\n"
-"\n"
-
-msgid "Exporting Report"
-msgstr "レポートをエクスポート中"
-
-msgid "Collecting the hardware data and writing the report..."
-msgstr "ハードウェアデータを収集してレポートを作成しています..."
-
-msgid "Export Failed"
-msgstr "エクスポートに失敗しました"
-
-msgid ""
-"Could not export the report:\n"
-"\n"
-msgstr ""
-"レポートをエクスポートできませんでした:\n"
-"\n"
-
-msgid "Report Exported"
-msgstr "レポートがエクスポートされました"
-
-msgid ""
-"Report saved successfully to:\n"
-"\n"
-msgstr ""
-"レポートを次の場所に保存しました:\n"
-"\n"
-
-msgid "Failed to open browser"
-msgstr "ブラウザを開けませんでした"
-
-msgid "About"
-msgstr "このアプリについて"
-
-msgid "Categories"
-msgstr "カテゴリ"
-
-msgid "Refresh hardware information (Ctrl+R)"
-msgstr "ハードウェア情報を更新 (Ctrl+R)"
-
-msgid "Collect restricted data (requires admin)"
-msgstr "制限されたデータを収集 (管理者権限が必要)"
-
-msgid "Search..."
-msgstr "検索..."
-
-msgid "Export Report"
-msgstr "レポートをエクスポート"
-
-msgid "Share Online"
-msgstr "オンライン共有"
-
-msgid "Main Menu"
-msgstr "メインメニュー"
-
-msgid "Collecting hardware information..."
-msgstr "ハードウェア情報を収集しています..."
-
-msgid "Opening in browser..."
-msgstr "ブラウザで開いています..."
-
-msgid "Copied:"
-msgstr "コピーしました:"
-
-msgid "Copied to clipboard"
-msgstr "クリップボードにコピーされました"
-
-msgid "Requires Administrator"
-msgstr "管理者権限が必要"
-
-#, python-brace-format
-msgid "Click to run as administrator and show {field}"
-msgstr "クリックすると管理者として実行し、次の項目を表示します: {field}"
-
-msgid "Administrator Access Required"
-msgstr "管理者アクセスが必要です"
-
-msgid ""
-"Some hardware information requires administrator privileges to access. Do "
-"you want to reload with elevated access?"
-msgstr ""
-"一部のハードウェア情報にアクセスするには管理者権限が必要です。昇格したアクセ"
-"スで再読み込みしますか？"
-
-msgid "Reload as Admin"
-msgstr "管理者として再読み込み"
-
-msgid "Copy category data to clipboard"
-msgstr "カテゴリーデータをクリップボードにコピー"
-
-msgid "No data to copy"
-msgstr "コピーするデータがありません"
-
-msgid "Data copied to clipboard"
-msgstr "クリップボードにデータをコピーしました"
-
-#, python-format
-msgid "Show prompt list (%d available)"
-msgstr "プロンプト一覧を表示 (%d 件)"
-
-msgid "AI Help — Ready Prompts"
-msgstr "AIヘルプ — 定型プロンプト"
-
-#, python-format
-msgid ""
-"%(n)d ready prompts for common Linux desktop issues (Wi-Fi, suspend, GPU, "
-"audio, updates…). Click a row to review and copy. Replies in %(lang)s; "
-"sensitive data (MAC, IP, serial) is removed before sharing."
-msgstr ""
-"一般的なLinuxデスクトップの問題（Wi-Fi、サスペンド、GPU、オーディオ、アップ"
-"デートなど）向けの定型プロンプトが%(n)d件あります。行をクリックすると内容を確"
-"認してコピーできます。回答は%(lang)sで求めます。機密データ（MAC、IP、シリアル"
-"番号）は共有前に削除されます。"
-
-msgid "Filter prompts (e.g. wifi, suspend, nvidia, pacman)…"
-msgstr ""
-"プロンプトをフィルタリングする（例：wifi、サスペンド、nvidia、pacman）…"
-
-msgid "Copy prompt to clipboard"
-msgstr "クリップボードにプロンプトをコピー"
-
-msgid "Open editor / preview"
-msgstr "エディタ / プレビューを開く"
-
-#, python-format
-msgid "Edit the <fill in> placeholders, then press Copy. Reply in %(lang)s."
-msgstr ""
-"<fill in> の箇所を編集してから「コピー」を押してください。プロンプトでは "
-"%(lang)s での回答を求めます。"
-
-msgid "Reset"
-msgstr "リセット"
-
-msgid "Restore the original template"
-msgstr "元のテンプレートを復元する"
-
-msgid "Copy"
-msgstr "コピー"
-
-msgid "Charging"
-msgstr "充電中"
-
-msgid "Discharging"
-msgstr "放電中"
-
-msgid "Full"
-msgstr "満充電"
-
-msgid "Not charging"
-msgstr "充電していません"
-
-msgid "No Bluetooth devices detected"
-msgstr "Bluetoothデバイスが検出されませんでした"
-
-msgid "Unknown Bluetooth Device"
-msgstr "不明なBluetoothデバイス"
-
-msgid "info"
-msgstr "情報"
-
-msgid "View device info on Linux Hardware Database"
-msgstr "Linuxハードウェアデータベースでデバイス情報を表示"
-
-msgid "No motherboard information available"
-msgstr "マザーボード情報はありません"
-
-msgid "BIOS Vendor"
-msgstr "BIOSベンダー"
-
-msgid "BIOS Version"
-msgstr "BIOSバージョン"
-
-msgid "BIOS Date"
-msgstr "BIOS日付"
-
-msgid "UUID"
-msgstr "UUID"
-
-msgid "No PCI devices detected"
-msgstr "PCIデバイスが検出されませんでした"
-
-msgid "Hardware Devices"
-msgstr "ハードウェアデバイス"
-
-msgid "Rev"
-msgstr "リビジョン"
-
-msgid "Kernel Module"
-msgstr "カーネルモジュール"
-
-#, python-format
-msgid "Bus: %s"
-msgstr "バス: %s"
-
-#, python-format
-msgid "Class: %s"
-msgstr "クラス: %s"
-
-msgid "Configure printers in System Settings"
-msgstr "システム設定でプリンターを構成する"
-
-msgid "No sensor data available"
-msgstr "センサーデータはありません"
-
-msgid ""
-"Save a complete HTML report of your hardware to share with support or keep "
-"for reference."
-msgstr ""
-"ハードウェアの完全なHTMLレポートを保存して、サポートと共有するか、参照用に保"
-"管してください。"
-
-msgid ""
-"Upload your hardware report to get a shareable link for forums or support "
-"tickets."
-msgstr ""
-"ハードウェアレポートをアップロードして、フォーラムやサポートチケット用の共有"
-"リンクを取得してください。"
-
-msgid "Used"
-msgstr "使用済み"
-
-msgid "Free"
-msgstr "空き"
-
-msgid "=== Usage Overview ==="
-msgstr "=== 使用概要 ==="
-
-msgid "  Used:"
-msgstr "  使用済み:"
-
-msgid "  Usage:"
-msgstr "  使用率:"
-
-msgid "  Size:"
-msgstr "  サイズ:"
-
-msgid "  Free:"
-msgstr "  空き:"
-
-msgid "=== System Info ==="
-msgstr "=== システム情報 ==="
-
-msgid "Distro:"
-msgstr "ディストリビューション:"
-
-msgid "Video:"
-msgstr "ビデオ:"
-
-msgid "Install Date:"
-msgstr "インストール日:"
-
-msgid "Kernel:"
-msgstr "カーネル:"
-
-msgid "No system information available"
-msgstr "システム情報はありません"
-
-msgid "Compilers"
-msgstr "コンパイラ"
-
-msgid "Flatpak Packages"
-msgstr "Flatpakパッケージ"
-
-msgid "Linux"
-msgstr "Linux"
-
-msgid "Top Processes"
-msgstr "上位のプロセス"
-
-msgid "CPU Usage"
-msgstr "CPU使用率"
-
-msgid "Packages & Repositories"
-msgstr "パッケージとリポジトリ"
-
-msgid "Active Repositories"
-msgstr "アクティブリポジトリ"
-
-msgid "Name"
-msgstr "名前"
-
-msgid "Class"
-msgstr "クラス"
-
-msgid "Ports"
-msgstr "ポート"
-
-msgid "Device ID"
-msgstr "デバイスID"
-
-msgid "Bus"
-msgstr "バス"
-
-msgid "Hub"
-msgstr "ハブ"
-
-#, python-brace-format
-msgid "{count} port"
-msgid_plural "{count} ports"
-msgstr[0] "{count} ポート"
-
-#, python-brace-format
-msgid "System USB Controllers ({count} device)"
-msgid_plural "System USB Controllers ({count} devices)"
-msgstr[0] "システムUSBコントローラー ({count} 個のデバイス)"
-
-msgid "No webcams detected"
-msgstr "ウェブカメラが検出されません"
-
-msgid ""
-"View device info on Linux Hardware Database\n"
-"See driver compatibility and troubleshooting tips"
-msgstr ""
-"Linuxハードウェアデータベースでデバイス情報を表示\n"
-"ドライバーの互換性とトラブルシューティングのヒントを参照してください"
-
-#, python-format
-msgid "Driver: %s"
-msgstr "ドライバー: %s"
-
-#, python-format
-msgid "Search Results for \"%s\""
-msgstr "「%s」の検索結果"
-
-msgid "System Memory"
-msgstr "システムメモリ"
-
-msgid "Part Number"
-msgstr "部品番号"
-
-msgid "System Information"
-msgstr "システム情報"
-
-#, python-format
-msgid "Interface: %s"
-msgstr "インターフェース: %s"
-
-#, python-format
-msgid "Size: %s"
-msgstr "サイズ: %s"
-
-msgid "Distribution"
-msgstr "ディストリビューション"
-
-#, python-format
-msgid "Kernel: %s"
-msgstr "カーネル: %s"
-
-msgid "No results found"
-msgstr "結果が見つかりませんでした"
-
-msgid "Try a different search term"
-msgstr "別の検索語を試してください"
-
-msgid "Copy content to clipboard"
-msgstr "クリップボードに内容をコピー"
-
-#, python-format
-msgid "... %d more line hidden"
-msgid_plural "... %d more lines hidden"
-msgstr[0] "... ほかに %d 行が非表示"
-
-msgid "Show all"
-msgstr "すべて表示"
-
-msgid "Show less"
-msgstr "一部のみ表示"
-
-#, python-format
-msgid "Showing all %d line"
-msgid_plural "Showing all %d lines"
-msgstr[0] "全 %d 行を表示中"
-
-msgid "No audio information available"
-msgstr "オーディオ情報はありません"
-
-msgid "USB"
-msgstr "USB"
-
-msgid "PCIe"
-msgstr "PCIe"
-
-msgid "Copy device info"
-msgstr "デバイス情報をコピー"
-
-msgid "No data available"
-msgstr "データが利用できません"
-
-msgid "No CPU information available"
-msgstr "CPU情報はありません"
-
-msgid "Copy CPU info"
-msgstr "CPU情報をコピー"
-
-msgid "Bogomips"
-msgstr "BogoMIPS"
-
-msgid "=== Processor ==="
-msgstr "=== プロセッサ ==="
-
-msgid "Model:"
-msgstr "モデル:"
-
-msgid "Cores/Threads:"
-msgstr "コア/スレッド:"
-
-msgid "Architecture:"
-msgstr "アーキテクチャ:"
-
-msgid "Bits:"
-msgstr "ビット:"
-
-msgid "Max Speed:"
-msgstr "最大速度:"
-
-msgid "L3 Cache:"
-msgstr "L3キャッシュ:"
-
-msgid "No disk information available"
-msgstr "ディスク情報はありません"
-
-msgid "Mounted Partitions"
-msgstr "マウントされたパーティション"
-
-msgid "Mounted at"
-msgstr "マウント先"
-
-msgid "No GPU information available"
-msgstr "GPU情報はありません"
-
-msgid "No GPU devices found"
-msgstr "GPUデバイスが見つかりませんでした"
-
-msgid "DPI"
-msgstr "DPI"
-
-msgid "GPU"
-msgstr "GPU"
-
-msgid "Device Type"
-msgstr "デバイスタイプ"
-
-msgid "No memory information available"
-msgstr "メモリ情報はありません"
-
-msgid "Total Memory:"
-msgstr "合計メモリ:"
-
-msgid "Copy memory info"
-msgstr "メモリ情報をコピー"
-
-msgid "used"
-msgstr "使用済み"
-
-msgid "ECC"
-msgstr "ECC"
-
-msgid "Swap / ZRAM"
-msgstr "スワップ / ZRAM"
-
-msgid "Kernel Settings"
-msgstr "カーネル設定"
-
-msgid "Swappiness"
-msgstr "Swappiness"
-
-msgid "Cache Pressure"
-msgstr "キャッシュ圧力"
-
-msgid "ZSwap"
-msgstr "ZSwap"
-
-msgid "Compressor"
-msgstr "圧縮アルゴリズム"
-
-msgid "Priority:"
-msgstr "優先度:"
-
-msgid "Compression:"
-msgstr "圧縮:"
-
-msgid "Device:"
-msgstr "デバイス:"
-
-msgid "=== Memory ==="
-msgstr "=== メモリ ==="
-
-msgid "Usage:"
-msgstr "使用率:"
-
-msgid "Capacity:"
-msgstr "容量:"
-
-msgid "Modules:"
-msgstr "モジュール:"
-
-msgid "Slots:"
-msgstr "スロット:"
-
-msgid "No network information available"
-msgstr "ネットワーク情報は利用できません"
-
-msgid "No network devices found"
-msgstr "ネットワークデバイスが見つかりませんでした"
-
-msgid "Unknown Network Device"
-msgstr "不明なネットワークデバイス"
-
-msgid "MAC"
-msgstr "MAC"
-
-msgid "IPv4"
-msgstr "IPv4"
-
-msgid "IPv6"
-msgstr "IPv6"
-
-#, python-brace-format
-msgid "Virtual Networks ({count})"
-msgstr "仮想ネットワーク ({count})"
-
-msgid "Virtual"
-msgstr "仮想"
-
-msgid "Type:"
-msgstr "タイプ:"
-
-msgid "Driver:"
-msgstr "ドライバー:"
-
-msgid "MAC:"
-msgstr "MAC:"
-
-msgid "IPv4:"
-msgstr "IPv4:"
-
-msgid "IPv6:"
-msgstr "IPv6:"
-
-msgid "Speed:"
-msgstr "速度:"
-
-msgid "Bus ID:"
-msgstr "バスID:"
-
 msgid "=== AI Support Context ==="
 msgstr "=== AIサポートコンテキスト ==="
+
+msgid "Generated"
+msgstr "生成日時"
 
 msgid "Paste this below your problem description."
 msgstr "問題の説明の下にこれを貼り付けてください。"
 
-msgid "[System]"
-msgstr "[システム]"
+msgid "System"
+msgstr "システム"
 
-msgid "Desktop:"
-msgstr "デスクトップ:"
+msgid "Distro"
+msgstr "ディストリビューション"
 
-msgid "Package Manager:"
-msgstr "パッケージマネージャー:"
+msgid "Kernel"
+msgstr "カーネル"
 
-msgid "Uptime:"
-msgstr "稼働時間:"
+msgid "Desktop"
+msgstr "デスクトップ"
 
-msgid "[Hardware]"
-msgstr "[ハードウェア]"
+msgid "Package Manager"
+msgstr "パッケージマネージャー"
 
-msgid "CPU:"
-msgstr "CPU:"
+msgid "Install Date"
+msgstr "インストール日"
 
-msgid "RAM:"
-msgstr "RAM:"
+msgid "Uptime"
+msgstr "稼働時間"
 
-msgid "GPU:"
-msgstr "GPU:"
+msgid "Hardware"
+msgstr "ハードウェア"
 
-#, python-format
-msgid "GPU#%d:"
-msgstr "GPU#%d:"
+msgid "CPU"
+msgstr "CPU"
 
-msgid "Display:"
-msgstr "ディスプレイ:"
+msgid "RAM"
+msgstr "RAM"
 
-msgid "OpenGL:"
-msgstr "OpenGL:"
+msgid "GPU"
+msgstr "GPU"
 
-msgid "Disk:"
-msgstr "ディスク:"
+msgid "Display"
+msgstr "ディスプレイ"
 
-msgid "Root:"
-msgstr "ルート:"
+msgid "OpenGL"
+msgstr "OpenGL"
 
-msgid "Audio Server:"
-msgstr "オーディオサーバー:"
+msgid "Disk"
+msgstr "ディスク"
 
-msgid "Battery:"
-msgstr "バッテリー:"
+msgid "Root Partition"
+msgstr "ルートパーティション"
 
-msgid "Machine:"
-msgstr "マシン:"
+msgid "Audio Server"
+msgstr "オーディオサーバー"
 
-msgid "[Network & Bluetooth]"
-msgstr "[ネットワークとBluetooth]"
+msgid "Battery"
+msgstr "バッテリー"
 
-msgid "Bluetooth:"
-msgstr "Bluetooth:"
+msgid "Machine"
+msgstr "マシン"
+
+msgid "Network & Bluetooth"
+msgstr "ネットワークとBluetooth"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
@@ -1403,14 +91,17 @@ msgstr "Wi-Fi"
 msgid "Ethernet"
 msgstr "イーサネット"
 
-msgid "[Drivers]"
-msgstr "[ドライバー]"
+msgid "Network"
+msgstr "ネットワーク"
+
+msgid "Drivers"
+msgstr "ドライバー"
 
 msgid "mhwd:"
 msgstr "mhwd:"
 
-msgid "Kernels:"
-msgstr "カーネル:"
+msgid "Kernels"
+msgstr "カーネル"
 
 msgid "[PCI Bus — lspci]"
 msgstr "[PCIバス — lspci]"
@@ -1424,9 +115,6 @@ msgstr "[最近のエラー — dmesg]"
 msgid "[Recent Errors — journal]"
 msgstr "[最近のエラー — ジャーナル]"
 
-msgid "Network & Bluetooth"
-msgstr "ネットワークとBluetooth"
-
 msgid "Wi-Fi, Ethernet, Bluetooth pairing/audio."
 msgstr "Wi-Fi、Ethernet、Bluetoothペアリング/オーディオ。"
 
@@ -1436,6 +124,9 @@ msgstr "グラフィックスとディスプレイ"
 msgid "GPU drivers, hybrid graphics, scaling, multi-monitor."
 msgstr ""
 "GPUドライバー、ハイブリッドグラフィックス、スケーリング、マルチモニター。"
+
+msgid "Audio"
+msgstr "オーディオ"
 
 msgid "Sound, microphone, PipeWire/PulseAudio."
 msgstr "サウンド、マイク、PipeWire/PulseAudio。"
@@ -1667,3 +358,1045 @@ msgstr "一般的な問題（フルスナップショット）"
 
 msgid "Anything not covered — includes full report"
 msgstr "上記以外の問題 — 完全なレポートを含む"
+
+msgid "Skip to content"
+msgstr "コンテンツへスキップ"
+
+msgid "Hardware Report"
+msgstr "ハードウェアレポート"
+
+msgid "Search sections..."
+msgstr "セクションを検索..."
+
+msgid "Visit BigLinux website"
+msgstr "BigLinuxのウェブサイトを開く"
+
+msgid "Main Navigation"
+msgstr "メインナビゲーション"
+
+msgid "This section could not be shown."
+msgstr "このセクションを表示できませんでした。"
+
+msgid ""
+"View device info on Linux Hardware Database\n"
+"See driver compatibility and troubleshooting tips"
+msgstr ""
+"Linuxハードウェアデータベースでデバイス情報を表示\n"
+"ドライバーの互換性とトラブルシューティングのヒントを参照してください"
+
+msgid "info"
+msgstr "情報"
+
+msgid "Usage Overview"
+msgstr "使用状況の概要"
+
+msgid "Memory RAM"
+msgstr "メモリRAM"
+
+msgid "Used"
+msgstr "使用済み"
+
+msgid "Size"
+msgstr "サイズ"
+
+msgid "Free"
+msgstr "空き"
+
+msgid "System Info"
+msgstr "システム情報"
+
+msgid "Video"
+msgstr "ビデオ"
+
+msgid "Cache"
+msgstr "キャッシュ"
+
+msgid "Technical Details"
+msgstr "技術的な詳細"
+
+msgid "Thread"
+msgstr "スレッド"
+
+msgid "Thread Speeds"
+msgstr "スレッド速度"
+
+msgid "CPU Flags"
+msgstr "CPUフラグ"
+
+msgid "CPU Vulnerabilities"
+msgstr "CPUの脆弱性"
+
+msgid "Advanced Information"
+msgstr "高度な情報"
+
+msgid "No GPU devices found"
+msgstr "GPUデバイスが見つかりませんでした"
+
+msgid "Unknown GPU"
+msgstr "不明なGPU"
+
+msgid "Monitors"
+msgstr "モニター"
+
+msgid "N/A"
+msgstr "N/A"
+
+msgid "Memory Usage"
+msgstr "メモリ使用量"
+
+msgid "Total"
+msgstr "合計"
+
+msgid "General Information"
+msgstr "一般情報"
+
+msgid "Memory Modules"
+msgstr "メモリモジュール"
+
+msgid "Swap / ZRAM"
+msgstr "スワップ / ZRAM"
+
+msgid "Kernel Settings"
+msgstr "カーネル設定"
+
+msgid "No storage drives found"
+msgstr "ストレージドライブが見つかりませんでした"
+
+msgid "Total Storage"
+msgstr "合計ストレージ"
+
+msgid "Storage Devices"
+msgstr "ストレージデバイス"
+
+msgid "Unknown Drive"
+msgstr "不明なドライブ"
+
+msgid "Mounted Partitions"
+msgstr "マウントされたパーティション"
+
+msgid "Compilers"
+msgstr "コンパイラ"
+
+msgid "Top Processes"
+msgstr "上位のプロセス"
+
+msgid "Active Repositories"
+msgstr "アクティブリポジトリ"
+
+msgid "Packages & Repositories"
+msgstr "パッケージとリポジトリ"
+
+msgid "No audio devices found"
+msgstr "オーディオデバイスが見つかりませんでした"
+
+msgid "No network devices found"
+msgstr "ネットワークデバイスが見つかりませんでした"
+
+#, python-brace-format
+msgid "Virtual Networks ({count})"
+msgstr "仮想ネットワーク ({count})"
+
+msgid "No battery detected (Desktop system)"
+msgstr "バッテリーが検出されません（デスクトップシステム）"
+
+msgid "No Bluetooth devices detected"
+msgstr "Bluetoothデバイスが検出されませんでした"
+
+msgid "Connected Devices"
+msgstr "接続されたデバイス"
+
+msgid "USB Hubs & Controllers"
+msgstr "USBハブとコントローラー"
+
+msgid "No USB devices found"
+msgstr "USBデバイスが見つかりませんでした"
+
+#, python-brace-format
+msgid "System USB Controllers ({count} device)"
+msgid_plural "System USB Controllers ({count} devices)"
+msgstr[0] "システムUSBコントローラー ({count} 個のデバイス)"
+
+msgid "No PCI devices detected"
+msgstr "PCIデバイスが検出されませんでした"
+
+#, python-brace-format
+msgid "System Controllers & Bridges ({count} device)"
+msgid_plural "System Controllers & Bridges ({count} devices)"
+msgstr[0] "システムコントローラーとブリッジ ({count} 個のデバイス)"
+
+msgid "No webcams detected"
+msgstr "ウェブカメラが検出されません"
+
+msgid "No printers configured"
+msgstr "プリンターが設定されていません"
+
+msgid "Printing"
+msgstr "印刷中"
+
+msgid "Disabled"
+msgstr "無効"
+
+msgid "Idle"
+msgstr "アイドル"
+
+msgid "Default"
+msgstr "既定"
+
+msgid "Printer Details"
+msgstr "プリンターの詳細"
+
+msgid "No sensor data available"
+msgstr "センサーデータはありません"
+
+msgid "System Temperatures"
+msgstr "システム温度"
+
+msgid "Fan Speeds"
+msgstr "ファン速度"
+
+msgid "Detailed Sensor Data (sensors)"
+msgstr "詳細なセンサーデータ (sensors)"
+
+msgid "No additional information available"
+msgstr "追加情報はありません"
+
+msgid "Mounted on"
+msgstr "マウント先"
+
+msgid "Upload timed out. Please check your internet connection and try again."
+msgstr ""
+"アップロードがタイムアウトしました。インターネット接続を確認し、再試行してく"
+"ださい。"
+
+msgid "The curl command was not found. Please install curl."
+msgstr "curlコマンドが見つかりませんでした。curlをインストールしてください。"
+
+msgid "Failed to upload the file. Please check your internet connection."
+msgstr ""
+"ファイルのアップロードに失敗しました。インターネット接続を確認してください。"
+
+msgid "The server did not return a valid URL. Please try again."
+msgstr "サーバーが有効なURLを返しませんでした。もう一度お試しください。"
+
+msgid ""
+"The filebin.net service is temporarily under maintenance. Please try again "
+"in a few minutes or use the HTML export option."
+msgstr ""
+"filebin.netサービスは一時的にメンテナンス中です。数分後に再試行するか、HTMLエ"
+"クスポートオプションを使用してください。"
+
+msgid ""
+"The filebin.net server is temporarily unavailable. Please try again later or "
+"use the HTML export option."
+msgstr ""
+"filebin.netサーバーは一時的に利用できません。後でもう一度お試しいただくか、"
+"HTMLエクスポートオプションをご利用ください。"
+
+msgid ""
+"The filebin.net server returned an unexpected response. Please try again "
+"later or use the HTML export option."
+msgstr ""
+"filebin.netサーバーが予期しない応答を返しました。後でもう一度お試しいただく"
+"か、HTMLエクスポートオプションを使用してください。"
+
+#, python-brace-format
+msgid "{label}:"
+msgstr "{label}:"
+
+msgid ""
+"Upload the hardware report, without serial numbers, MAC or IP addresses, to "
+"filebin.net and print its link"
+msgstr ""
+"シリアル番号、MACアドレス、IPアドレスを除いたハードウェアレポートを"
+"filebin.netにアップロードし、そのリンクを表示します"
+
+msgid ""
+"Save the hardware report, without serial numbers, MAC or IP addresses, to "
+"FILE"
+msgstr ""
+"シリアル番号、MACアドレス、IPアドレスを除いたハードウェアレポートをファイルに"
+"保存します"
+
+msgid "FILE"
+msgstr "ファイル"
+
+msgid ""
+"View detailed hardware information and share diagnostic reports.\n"
+"\n"
+"Collect comprehensive system data including CPU, GPU, memory, storage, "
+"network, and more. Export reports to HTML or share online."
+msgstr ""
+"詳細なハードウェア情報を表示し、診断レポートを共有します。\n"
+"\n"
+"CPU、GPU、メモリ、ストレージ、ネットワークなどを含む包括的なシステムデータを"
+"収集します。レポートをHTML形式でエクスポートするか、オンラインで共有します。"
+
+msgid "Special Thanks"
+msgstr "謝辞"
+
+#, python-brace-format
+msgid ""
+"<p>Big Hardware Info {version} - Complete Rewrite:</p><ul><li>Comprehensive "
+"hardware detection</li><li>Export to HTML with modern design</li><li>Online "
+"sharing via filebin.net</li><li>Syntax highlighting for system files</"
+"li><li>USB/PCIe device distinction</li></ul>"
+msgstr ""
+"<p>Big Hardware Info {version} - 完全な書き換え:</p><ul><li>包括的なハード"
+"ウェア検出</li><li>モダンデザインのHTMLへのエクスポート</li><li>filebin.netを"
+"介したオンライン共有</li><li>システムファイルの構文ハイライト</li><li>USB/"
+"PCIeデバイスの区別</li></ul>"
+
+msgid "Summary"
+msgstr "概要"
+
+msgid "AI Help"
+msgstr "AIヘルプ"
+
+msgid "Processor"
+msgstr "プロセッサ"
+
+msgid "Graphics"
+msgstr "グラフィックス"
+
+msgid "Webcams"
+msgstr "ウェブカメラ"
+
+msgid "Motherboard"
+msgstr "マザーボード"
+
+msgid "Memory"
+msgstr "メモリ"
+
+msgid "Storage"
+msgstr "ストレージ"
+
+msgid "USB Components"
+msgstr "USBコンポーネント"
+
+msgid "PCI Devices"
+msgstr "PCIデバイス"
+
+msgid "Printers"
+msgstr "プリンター"
+
+msgid "Sensors"
+msgstr "センサー"
+
+msgid "More Info"
+msgstr "詳細情報"
+
+msgid "Unknown Device"
+msgstr "不明なデバイス"
+
+msgid "Category"
+msgstr "カテゴリ"
+
+msgid "Driver"
+msgstr "ドライバー"
+
+msgid "Kernel Module"
+msgstr "カーネルモジュール"
+
+msgid "Class ID"
+msgstr "クラスID"
+
+msgid "Bus ID"
+msgstr "バスID"
+
+msgid "Chip ID"
+msgstr "チップID"
+
+msgid "Rev"
+msgstr "リビジョン"
+
+#, python-format
+msgid "%(cores)s cores, %(threads)s threads"
+msgstr "%(cores)s コア、%(threads)s スレッド"
+
+#, python-format
+msgid "%(base)s/%(boost)s MHz (base/boost)"
+msgstr "%(base)s/%(boost)s MHz (ベース/ブースト)"
+
+#, python-format
+msgid "Max: %s MHz"
+msgstr "最大: %s MHz"
+
+msgid "Cores"
+msgstr "コア"
+
+msgid "Architecture"
+msgstr "アーキテクチャ"
+
+msgid "Bits"
+msgstr "ビット"
+
+msgid "Speed"
+msgstr "速度"
+
+msgid "Generation"
+msgstr "世代"
+
+msgid "Process"
+msgstr "製造プロセス"
+
+msgid "Built"
+msgstr "製造年"
+
+msgid "Scaling"
+msgstr "スケーリング"
+
+msgid "Type"
+msgstr "タイプ"
+
+msgid "Family"
+msgstr "ファミリー"
+
+msgid "Model ID"
+msgstr "モデルID"
+
+msgid "Stepping"
+msgstr "ステッピング"
+
+msgid "Microcode"
+msgstr "マイクロコード"
+
+msgid "Shared"
+msgstr "共有"
+
+msgid "Vendor"
+msgstr "ベンダー"
+
+msgid "Driver Version"
+msgstr "ドライバーバージョン"
+
+msgid "Video Memory"
+msgstr "ビデオメモリ"
+
+msgid "Active Ports"
+msgstr "アクティブポート"
+
+msgid "Empty Ports"
+msgstr "未使用ポート"
+
+msgid "Monitor"
+msgstr "モニター"
+
+msgid "Model"
+msgstr "モデル"
+
+msgid "Resolution"
+msgstr "解像度"
+
+msgid "Refresh Rate"
+msgstr "リフレッシュレート"
+
+msgid "Diagonal"
+msgstr "対角サイズ"
+
+msgid "Aspect Ratio"
+msgstr "アスペクト比"
+
+msgid "Gamma"
+msgstr "ガンマ"
+
+msgid "Built Year"
+msgstr "製造年"
+
+msgid "Max Resolution"
+msgstr "最大解像度"
+
+msgid "Min Resolution"
+msgstr "最小解像度"
+
+msgid "Serial"
+msgstr "シリアル番号"
+
+msgid "Mapped"
+msgstr "割り当て先"
+
+msgid "Version"
+msgstr "バージョン"
+
+msgid "Layers"
+msgstr "レイヤー"
+
+msgid "Device"
+msgstr "デバイス"
+
+msgid "Device Type"
+msgstr "デバイスタイプ"
+
+msgid "Display Server"
+msgstr "ディスプレイサーバー"
+
+msgid "With"
+msgstr "併用"
+
+msgid "Compositor"
+msgstr "コンポジター"
+
+msgid "Driver Loaded"
+msgstr "ドライバーが読み込まれました"
+
+msgid "Compatibility"
+msgstr "互換性"
+
+msgid "GLX Version"
+msgstr "GLX バージョン"
+
+msgid "Direct Render"
+msgstr "直接レンダリング"
+
+msgid "Renderer"
+msgstr "レンダラー"
+
+msgid "Platforms"
+msgstr "プラットフォーム"
+
+msgid "Capacity"
+msgstr "容量"
+
+msgid "Modules"
+msgstr "モジュール"
+
+msgid "Slots"
+msgstr "スロット"
+
+msgid "Max Module Size"
+msgstr "最大モジュールサイズ"
+
+#, python-format
+msgid "%(actual)s (Spec: %(spec)s)"
+msgstr "%(actual)s (仕様: %(spec)s)"
+
+msgid "Unknown"
+msgstr "不明"
+
+msgid "Slot"
+msgstr "スロット"
+
+msgid "Volts"
+msgstr "ボルト"
+
+msgid "Manufacturer"
+msgstr "製造者"
+
+msgid "Part Number"
+msgstr "部品番号"
+
+msgid "Swappiness"
+msgstr "Swappiness"
+
+msgid "Cache Pressure"
+msgstr "キャッシュ圧力"
+
+msgid "ZSwap"
+msgstr "ZSwap"
+
+msgid "Compressor"
+msgstr "圧縮アルゴリズム"
+
+msgid "Swap"
+msgstr "スワップ"
+
+msgid "Priority"
+msgstr "優先度"
+
+msgid "Compression"
+msgstr "圧縮"
+
+msgid "Lanes"
+msgstr "レーン"
+
+msgid "Temp"
+msgstr "温度"
+
+msgid "Firmware"
+msgstr "ファームウェア"
+
+msgid "Hostname"
+msgstr "ホスト名"
+
+msgid "Window Manager"
+msgstr "ウィンドウマネージャー"
+
+msgid "Shell"
+msgstr "シェル"
+
+msgid "Init System"
+msgstr "initシステム"
+
+msgid "Session Type"
+msgstr "セッションタイプ"
+
+msgid "Display Manager"
+msgstr "ディスプレイマネージャー"
+
+msgid "Processes"
+msgstr "プロセス"
+
+msgid "Packages"
+msgstr "パッケージ"
+
+msgid "CPU Usage"
+msgstr "CPU使用率"
+
+msgid "BIOS Vendor"
+msgstr "BIOSベンダー"
+
+msgid "BIOS Version"
+msgstr "BIOSバージョン"
+
+msgid "BIOS Date"
+msgstr "BIOS日付"
+
+msgid "Board Serial"
+msgstr "ボードのシリアル番号"
+
+msgid "Charging"
+msgstr "充電中"
+
+msgid "Discharging"
+msgstr "放電中"
+
+msgid "Full"
+msgstr "満充電"
+
+msgid "Not charging"
+msgstr "充電していません"
+
+msgid "Condition"
+msgstr "コンディション"
+
+msgid "Cycles"
+msgstr "サイクル"
+
+msgid "Voltage"
+msgstr "電圧"
+
+msgid "Min Voltage"
+msgstr "最小電圧"
+
+msgid "Unknown Audio Device"
+msgstr "不明なオーディオデバイス"
+
+msgid "Unknown Network Device"
+msgstr "不明なネットワークデバイス"
+
+msgid "Interface"
+msgstr "インターフェース"
+
+msgid "Unknown Bluetooth Device"
+msgstr "不明なBluetoothデバイス"
+
+msgid "Class"
+msgstr "クラス"
+
+msgid "Mode"
+msgstr "モード"
+
+msgid "Ports"
+msgstr "ポート"
+
+msgid "Power"
+msgstr "消費電力"
+
+msgid "Device ID"
+msgstr "デバイスID"
+
+msgid "Bus"
+msgstr "バス"
+
+msgid "Format"
+msgstr "フォーマット"
+
+msgid "Colorspace"
+msgstr "カラースペース"
+
+msgid "Max FPS"
+msgstr "最大FPS"
+
+msgid "No SDIO devices detected"
+msgstr "SDIOデバイスが検出されませんでした"
+
+msgid "SDIO"
+msgstr "SDIO"
+
+msgid "Mhwd driver"
+msgstr "Mhwdドライバー"
+
+msgid "Mhwd kernel"
+msgstr "Mhwdカーネル"
+
+msgid "Cmdline"
+msgstr "コマンドライン"
+
+msgid "ACPI Interrupts"
+msgstr "ACPI割り込み"
+
+msgid "dmesg (errors)"
+msgstr "dmesg（エラー）"
+
+msgid "journalctl (errors)"
+msgstr "journalctl（エラー）"
+
+msgid "Collecting Administrator Data"
+msgstr "管理者権限のデータを収集中"
+
+msgid "Reading the hardware details only the administrator can see..."
+msgstr "管理者だけが参照できるハードウェア情報を読み取っています..."
+
+msgid "Hide"
+msgstr "非表示"
+
+msgid "Failed to collect admin data"
+msgstr "管理者データの収集に失敗しました"
+
+msgid "Could not collect the data that needs administrator access."
+msgstr "管理者権限が必要なデータを収集できませんでした。"
+
+msgid "Close"
+msgstr "閉じる"
+
+msgid "Admin Access Unavailable"
+msgstr "管理者アクセスを利用できません"
+
+msgid "The pkexec command is not available on this system."
+msgstr "このシステムにはpkexecコマンドがありません。"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Copy to clipboard"
+msgstr "クリップボードにコピー"
+
+msgid "Copied to clipboard"
+msgstr "クリップボードにコピーされました"
+
+msgid "Copy device info"
+msgstr "デバイス情報をコピー"
+
+msgid "Share Report Online"
+msgstr "オンラインでレポートを共有"
+
+msgid ""
+"Your hardware report will be uploaded to filebin.net, a public file hosting "
+"service.\n"
+"\n"
+"The generated link will be publicly accessible for 6 days."
+msgstr ""
+"ハードウェアレポートは、パブリックファイルホスティングサービスである"
+"filebin.netにアップロードされます。\n"
+"\n"
+"生成されたリンクは、6日間公開でアクセス可能です。"
+
+msgid "Export Hardware Report"
+msgstr "ハードウェアレポートをエクスポート"
+
+msgid "Your hardware report will be saved as an HTML file."
+msgstr "ハードウェアレポートはHTMLファイルとして保存されます。"
+
+msgid ""
+"Sensitive data (serial numbers, MAC addresses) can be included. For privacy, "
+"it's recommended to exclude them when sharing."
+msgstr ""
+"機密データ（シリアル番号、MACアドレス）を含めることができます。プライバシーの"
+"ため、共有する際は除外することをお勧めします。"
+
+msgid "Include sensitive information"
+msgstr "機密情報を含める"
+
+msgid "Cancel"
+msgstr "キャンセル"
+
+msgid "Share"
+msgstr "共有"
+
+msgid "Export"
+msgstr "エクスポート"
+
+msgid "HTML files"
+msgstr "HTMLファイル"
+
+msgid "Uploading Report"
+msgstr "レポートをアップロード中"
+
+msgid "Generating and uploading your hardware report..."
+msgstr "ハードウェアレポートを生成してアップロードしています..."
+
+msgid "Nothing Was Shared"
+msgstr "何も共有されませんでした"
+
+msgid "Report Uploaded Successfully"
+msgstr "レポートをアップロードしました"
+
+msgid "Your report has been uploaded. The link is available for 6 days."
+msgstr "レポートがアップロードされました。リンクは6日間利用可能です。"
+
+msgid "Copy URL to clipboard"
+msgstr "クリップボードにURLをコピー"
+
+msgid "Tip: Click the copy button or select the URL to copy it."
+msgstr ""
+"ヒント: コピーボタンをクリックするか、URLを選択してコピーしてください。"
+
+msgid "Open in Browser"
+msgstr "ブラウザで開く"
+
+msgid "Upload Failed"
+msgstr "アップロードに失敗しました"
+
+msgid ""
+"Could not upload the report:\n"
+"\n"
+msgstr ""
+"レポートをアップロードできませんでした:\n"
+"\n"
+
+msgid "Exporting Report"
+msgstr "レポートをエクスポート中"
+
+msgid "Collecting the hardware data and writing the report..."
+msgstr "ハードウェアデータを収集してレポートを作成しています..."
+
+msgid "Export Failed"
+msgstr "エクスポートに失敗しました"
+
+msgid ""
+"Could not export the report:\n"
+"\n"
+msgstr ""
+"レポートをエクスポートできませんでした:\n"
+"\n"
+
+msgid "Report Exported"
+msgstr "レポートがエクスポートされました"
+
+msgid ""
+"Report saved successfully to:\n"
+"\n"
+msgstr ""
+"レポートを次の場所に保存しました:\n"
+"\n"
+
+#, python-format
+msgid "About %s"
+msgstr "%s について"
+
+msgid "Categories"
+msgstr "カテゴリ"
+
+msgid "Refresh hardware information (Ctrl+R)"
+msgstr "ハードウェア情報を更新 (Ctrl+R)"
+
+msgid "Collect restricted data (requires admin)"
+msgstr "制限されたデータを収集 (管理者権限が必要)"
+
+msgid "Search..."
+msgstr "検索..."
+
+msgid "Export Report"
+msgstr "レポートをエクスポート"
+
+msgid "Share Online"
+msgstr "オンライン共有"
+
+msgid "About"
+msgstr "このアプリについて"
+
+msgid "Main Menu"
+msgstr "メインメニュー"
+
+msgid "Collecting hardware information..."
+msgstr "ハードウェア情報を収集しています..."
+
+msgid "Could not collect hardware information"
+msgstr "ハードウェア情報を収集できませんでした"
+
+msgid "Failed to open browser"
+msgstr "ブラウザを開けませんでした"
+
+msgid "Requires Administrator"
+msgstr "管理者権限が必要"
+
+#, python-brace-format
+msgid "Click to run as administrator and show {field}"
+msgstr "クリックすると管理者として実行し、次の項目を表示します: {field}"
+
+msgid "Administrator Access Required"
+msgstr "管理者アクセスが必要です"
+
+msgid ""
+"Some hardware information requires administrator privileges to access. Do "
+"you want to reload with elevated access?"
+msgstr ""
+"一部のハードウェア情報にアクセスするには管理者権限が必要です。昇格したアクセ"
+"スで再読み込みしますか？"
+
+msgid "Reload as Admin"
+msgstr "管理者として再読み込み"
+
+msgid "Copy category data to clipboard"
+msgstr "カテゴリーデータをクリップボードにコピー"
+
+#, python-format
+msgid "Show prompt list (%d available)"
+msgstr "プロンプト一覧を表示 (%d 件)"
+
+msgid "AI Help — Ready Prompts"
+msgstr "AIヘルプ — 定型プロンプト"
+
+#, python-format
+msgid ""
+"%(n)d ready prompts for common Linux desktop issues (Wi-Fi, suspend, GPU, "
+"audio, updates…). Click a row to review and copy. Replies in %(lang)s; "
+"sensitive data (MAC, IP, serial) is removed before sharing."
+msgstr ""
+"一般的なLinuxデスクトップの問題（Wi-Fi、サスペンド、GPU、オーディオ、アップ"
+"デートなど）向けの定型プロンプトが%(n)d件あります。行をクリックすると内容を確"
+"認してコピーできます。回答は%(lang)sで求めます。機密データ（MAC、IP、シリアル"
+"番号）は共有前に削除されます。"
+
+msgid "Filter prompts (e.g. wifi, suspend, nvidia, pacman)…"
+msgstr ""
+"プロンプトをフィルタリングする（例：wifi、サスペンド、nvidia、pacman）…"
+
+msgid "Copy prompt to clipboard"
+msgstr "クリップボードにプロンプトをコピー"
+
+msgid "Open editor / preview"
+msgstr "エディタ / プレビューを開く"
+
+#, python-format
+msgid "Edit the <fill in> placeholders, then press Copy. Reply in %(lang)s."
+msgstr ""
+"<fill in> の箇所を編集してから「コピー」を押してください。プロンプトでは "
+"%(lang)s での回答を求めます。"
+
+msgid "Reset"
+msgstr "リセット"
+
+msgid "Restore the original template"
+msgstr "元のテンプレートを復元する"
+
+msgid "Copy"
+msgstr "コピー"
+
+msgid "No motherboard information available"
+msgstr "マザーボード情報はありません"
+
+msgid "Hardware Devices"
+msgstr "ハードウェアデバイス"
+
+msgid "Configure printers in System Settings"
+msgstr "システム設定でプリンターを構成する"
+
+msgid ""
+"Save a complete HTML report of your hardware to share with support or keep "
+"for reference."
+msgstr ""
+"ハードウェアの完全なHTMLレポートを保存して、サポートと共有するか、参照用に保"
+"管してください。"
+
+msgid ""
+"Upload your hardware report to get a shareable link for forums or support "
+"tickets."
+msgstr ""
+"ハードウェアレポートをアップロードして、フォーラムやサポートチケット用の共有"
+"リンクを取得してください。"
+
+msgid "Usage"
+msgstr "使用率"
+
+msgid "No system information available"
+msgstr "システム情報はありません"
+
+#, python-brace-format
+msgid "{count} port"
+msgid_plural "{count} ports"
+msgstr[0] "{count} ポート"
+
+#, python-format
+msgid "Driver: %s"
+msgstr "ドライバー: %s"
+
+#, python-format
+msgid "Search Results for \"%s\""
+msgstr "「%s」の検索結果"
+
+msgid "System Memory"
+msgstr "システムメモリ"
+
+msgid "System Information"
+msgstr "システム情報"
+
+#, python-format
+msgid "Interface: %s"
+msgstr "インターフェース: %s"
+
+#, python-format
+msgid "Size: %s"
+msgstr "サイズ: %s"
+
+msgid "Distribution"
+msgstr "ディストリビューション"
+
+#, python-format
+msgid "Kernel: %s"
+msgstr "カーネル: %s"
+
+msgid "No results found"
+msgstr "結果が見つかりませんでした"
+
+msgid "Try a different search term"
+msgstr "別の検索語を試してください"
+
+msgid "Copy content to clipboard"
+msgstr "クリップボードに内容をコピー"
+
+#, python-format
+msgid "... %d more line hidden"
+msgid_plural "... %d more lines hidden"
+msgstr[0] "... ほかに %d 行が非表示"
+
+msgid "Show all"
+msgstr "すべて表示"
+
+msgid "Show less"
+msgstr "一部のみ表示"
+
+#, python-format
+msgid "Showing all %d line"
+msgid_plural "Showing all %d lines"
+msgstr[0] "全 %d 行を表示中"
+
+msgid "No audio information available"
+msgstr "オーディオ情報はありません"
+
+msgid "No CPU information available"
+msgstr "CPU情報はありません"
+
+msgid "Copy CPU info"
+msgstr "CPU情報をコピー"
+
+msgid "No disk information available"
+msgstr "ディスク情報はありません"
+
+msgid "No GPU information available"
+msgstr "GPU情報はありません"
+
+msgid "No memory information available"
+msgstr "メモリ情報はありません"
+
+msgid "Total Memory"
+msgstr "合計メモリ"
+
+msgid "Copy memory info"
+msgstr "メモリ情報をコピー"
+
+#, python-brace-format
+msgid "{percent}% in use"
+msgstr "{percent}% 使用中"
+
+msgid "No network information available"
+msgstr "ネットワーク情報は利用できません"

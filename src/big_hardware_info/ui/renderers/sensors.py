@@ -9,12 +9,14 @@ import gi
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk
 
+from big_hardware_info.i18n import _
 from big_hardware_info.ui import builders as ui
 from big_hardware_info.ui.renderers.base import SectionRenderer
-from big_hardware_info.utils.i18n import _
 
-_TEMPERATURE_RE = re.compile(r"([+-]?\d+(?:\.\d+)?)°C")
-_LIMIT_RE = re.compile(r"\b(high|crit)\s*=\s*([+-]?\d+(?:\.\d+)?)°C")
+# The collectors run sensors(1) under LC_ALL=C, which writes "+43.2 C"; a
+# UTF-8 locale writes "+43.2°C".
+_TEMPERATURE_RE = re.compile(r"([+-]?\d+(?:\.\d+)?)(?:°| )C\b")
+_LIMIT_RE = re.compile(r"\b(high|crit)\s*=\s*([+-]?\d+(?:\.\d+)?)(?:°| )C\b")
 
 
 def _temperature_level(reading: str) -> str:
@@ -42,8 +44,8 @@ class SensorsRenderer(SectionRenderer):
 
         if not sensors_data or (
             not sensors_data.get("temps")
+            and not sensors_data.get("fans")
             and not sensors_data.get("sensors_cmd")
-            and not sensors_data.get("raw")
         ):
             self.show_no_data(_("No sensor data available"))
             return
@@ -51,28 +53,20 @@ class SensorsRenderer(SectionRenderer):
         # Temperature sensors from inxi
         temps = sensors_data.get("temps", [])
         if temps:
-            self._add_section_title(_("System Temperatures"))
+            self.section_title(_("System Temperatures"))
             self._render_temps_flow(temps)
 
         # Fan speeds
         fans = sensors_data.get("fans", [])
         if fans:
-            self._add_section_title(_("Fan Speeds"))
+            self.section_title(_("Fan Speeds"))
             self._render_fans_flow(fans)
 
         # Sensors command output (detailed)
         sensors_cmd = sensors_data.get("sensors_cmd", "")
         if sensors_cmd:
-            self._add_section_title(_("Detailed Sensor Data (sensors)"))
+            self.section_title(_("Detailed Sensor Data (sensors)"))
             self._render_sensors_cmd(sensors_cmd)
-
-    def _add_section_title(self, title: str) -> None:
-        """Add a section title."""
-        lbl = Gtk.Label(label=title)
-        lbl.add_css_class("heading")
-        lbl.set_halign(Gtk.Align.START)
-        lbl.set_margin_top(8)
-        self.container.append(lbl)
 
     def _render_temps_flow(self, temps: list[dict]) -> None:
         """Render temperature sensors in a flow box."""
@@ -112,8 +106,7 @@ class SensorsRenderer(SectionRenderer):
 
         # Value
         value_lbl = Gtk.Label(label=temp_str)
-        value_lbl.add_css_class("title-2")
-        value_lbl.add_css_class("numeric")
+        value_lbl.add_css_class("stat-value")
         card.append(value_lbl)
 
         # Name
@@ -121,8 +114,7 @@ class SensorsRenderer(SectionRenderer):
         # words; a sensor chip's name is not in the catalog and passes through.
         name = _(temp.get("name", temp.get("device", "Sensor")))
         name_lbl = Gtk.Label(label=name)
-        name_lbl.add_css_class("caption")
-        name_lbl.add_css_class("dimmed")
+        name_lbl.add_css_class("stat-label")
         name_lbl.set_wrap(True)
         card.append(name_lbl)
 
@@ -151,15 +143,13 @@ class SensorsRenderer(SectionRenderer):
         speed = fan.get("speed", fan.get("value", _("N/A")))
         speed_str = f"{speed} RPM" if isinstance(speed, (int, float)) else str(speed)
         speed_lbl = Gtk.Label(label=speed_str)
-        speed_lbl.add_css_class("title-2")
-        speed_lbl.add_css_class("numeric")
+        speed_lbl.add_css_class("stat-value")
         card.append(speed_lbl)
 
         # Name
         name = fan.get("name", "Fan")
         name_lbl = Gtk.Label(label=name)
-        name_lbl.add_css_class("caption")
-        name_lbl.add_css_class("dimmed")
+        name_lbl.add_css_class("stat-label")
         card.append(name_lbl)
 
         return card
@@ -185,7 +175,7 @@ class SensorsRenderer(SectionRenderer):
                 current_box = ui.box(vertical=True, spacing=8)
 
                 adapter_lbl = Gtk.Label(label=current_adapter)
-                adapter_lbl.add_css_class("heading")
+                adapter_lbl.add_css_class("device-title")
                 adapter_lbl.set_halign(Gtk.Align.START)
                 current_box.append(adapter_lbl)
 
@@ -193,8 +183,7 @@ class SensorsRenderer(SectionRenderer):
             elif line.startswith("Adapter:") and current_box:
                 adapter_type = line.replace("Adapter:", "").strip()
                 type_lbl = Gtk.Label(label=adapter_type)
-                type_lbl.add_css_class("caption")
-                type_lbl.add_css_class("dimmed")
+                type_lbl.add_css_class("device-subtitle")
                 type_lbl.set_halign(Gtk.Align.START)
                 current_box.append(type_lbl)
 
@@ -211,13 +200,14 @@ class SensorsRenderer(SectionRenderer):
                     row = ui.row(spacing=12)
 
                     name_lbl = Gtk.Label(label=sensor_name)
-                    name_lbl.add_css_class("dimmed")
+                    name_lbl.add_css_class("info-label")
                     name_lbl.set_halign(Gtk.Align.START)
                     name_lbl.set_width_chars(20)
                     name_lbl.set_xalign(0)
                     row.append(name_lbl)
 
                     value_lbl = Gtk.Label(label=sensor_value)
+                    value_lbl.add_css_class("info-value")
                     value_lbl.set_halign(Gtk.Align.START)
                     value_lbl.set_selectable(True)
 

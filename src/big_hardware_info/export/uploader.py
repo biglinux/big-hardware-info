@@ -9,7 +9,7 @@ import logging
 import os
 import subprocess
 
-from big_hardware_info.utils.i18n import _
+from big_hardware_info.i18n import _
 
 logger = logging.getLogger(__name__)
 
@@ -64,7 +64,12 @@ def upload_to_filebin(file_path: str) -> tuple[bool, str]:
             _("Failed to upload the file. Please check your internet connection."),
         )
 
-    body, _newline, status = result.stdout.rpartition("\n")
+    return _read_response(result.stdout)
+
+
+def _read_response(stdout: str) -> tuple[bool, str]:
+    """The bin's URL, or a friendly error, from curl's body and HTTP status."""
+    body, _newline, status = stdout.rpartition("\n")
 
     if status.startswith("2"):
         try:

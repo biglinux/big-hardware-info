@@ -1,22 +1,20 @@
-"""
-Hardware data collectors package.
+"""Hardware data collectors.
 
-This module provides unified access to all hardware information collectors.
-Architecture:
-- InxiCollector: Executes inxi command ONCE and returns raw JSON
-- InxiParser: Parses JSON data into structured dictionaries, adding what
-  inxi lacks (addresses, uptime, shell, sensors) from its own commands
-- HardwareCollector: Orchestrates collection using both classes
+InxiCollector runs inxi once and returns its JSON, InxiParser turns that
+into categories, host_details adds what inxi leaves out (addresses, routes,
+uptime, shell, sensors output), and HardwareCollector runs them with the
+other collectors.
 """
 
 import logging
 import threading
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
-from big_hardware_info.utils.ai_context import redact_identifiers
+from big_hardware_info.ai_context import redact_identifiers
 
 from .ai_diagnostics_collector import AiDiagnosticsCollector
 from .base_collector import BaseCollector
+from .host_details import add_host_details
 from .inxi_collector import InxiCollector
 from .inxi_parser import InxiParser
 from .logs_collector import LogsCollector
@@ -32,7 +30,7 @@ class HardwareCollector:
     """
     Unified hardware information collector.
 
-    Uses InxiCollector for a SINGLE inxi call, then InxiParser to
+    Uses InxiCollector for one inxi call, then InxiParser to
     parse the JSON into structured data.
     """
 
@@ -53,7 +51,7 @@ class HardwareCollector:
         """
         Collect all hardware information efficiently.
 
-        Uses a SINGLE inxi command call for best performance.
+        Runs inxi once and parses its JSON.
 
         Args:
             progress_callback: Optional callback(category, progress) for progress updates.
@@ -84,7 +82,6 @@ class HardwareCollector:
         beat = threading.Thread(target=_heartbeat, daemon=True)
         beat.start()
 
-        # Step 1: Execute inxi command ONCE via InxiCollector
         try:
             inxi_result = self.inxi.collect(filter_sensitive=filter_sensitive)
         finally:
@@ -94,11 +91,9 @@ class HardwareCollector:
         if progress_callback:
             progress_callback("inxi", 0.55)
 
-        # Step 2: Parse the JSON data via InxiParser
         if inxi_result.get("data"):
-            parsed_data = self.inxi_parser.parse_full(
-                inxi_result["data"], filter_sensitive
-            )
+            parsed_data = self.inxi_parser.parse_full(inxi_result["data"])
+            add_host_details(parsed_data, filter_sensitive)
             data.update(parsed_data)
         elif "error" in inxi_result:
             data["inxi_error"] = inxi_result["error"]

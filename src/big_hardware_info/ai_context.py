@@ -8,6 +8,7 @@ their problem description plus this report.
 from __future__ import annotations
 
 import functools
+import getpass
 import os
 import re
 import shutil
@@ -16,7 +17,7 @@ from collections.abc import Iterable
 from datetime import datetime
 from typing import Any
 
-from big_hardware_info.utils.i18n import _
+from big_hardware_info.i18n import _, labeled
 
 MAX_BYTES = 50_000
 MAX_ERROR_LINES = 30
@@ -41,7 +42,16 @@ _MAC_RE = re.compile(
     r"|(?<=MAC\()[0-9a-f]{12}\b",
     re.IGNORECASE,
 )
-_IPV4_RE = re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b")
+# A four-part version reads like an address; inxi writes versions after
+# "v: " (X.org v: 21.1.16.1), tools after "version" or "firmware:", and the
+# support context after "v".
+_OCTET = r"(?:25[0-5]|2[0-4]\d|1?\d?\d)"
+_IPV4_RE = re.compile(
+    r"(?<!(?i:v): )(?<!(?i:version) )(?<!(?i:version): )(?<!(?i:firmware): )"
+    rf"\b(?:{_OCTET}\.){{3}}{_OCTET}\b"
+)
+# inxi's Repos line names the login: "No nix channels found for user: <login>".
+_NIX_USER_RE = re.compile(r"(nix channels (?:found )?for user:?[ \t]*)[^\s,]+")
 # Eight groups, or "::" between groups: PCI addresses (0000:00:1f.3) and
 # C++ or Rust paths (std::thread) in logs stay readable.
 _IPV6_RE = re.compile(
@@ -53,9 +63,14 @@ _IPV6_RE = re.compile(
 # "ID_SERIAL=<serial>"; "Serial bus controller" has no value to match.
 _SERIAL_RE = re.compile(
     r"(\b(?:i|ID_)?serial(?:[ _]?number|_short)?"
-    r"(?:[ \t]*[:=][ \t]*|[ \t]+\d+[ \t]+|(?<=number)[ \t]+))\S[^\n]*",
+    r"(?:[ \t]*[:=][ \t]*|[ \t]+\d+[ \t]+|(?<=number)[ \t]+))(\S[^\n]*)",
     re.IGNORECASE,
 )
+# A labeled serial can repeat unlabeled in the same output: wlroots names an
+# output "make model serial (connector)" above its "Serial:" line. Shorter
+# values ("0", "N/A") and words ("Unknown", "Not Specified") would also hit
+# ordinary text, so only values with a digit echo; a "<filter>" marker stays.
+_SERIAL_ECHO_MIN_LEN = 6
 _UUID_RE = re.compile(
     r"\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b",
     re.IGNORECASE,
@@ -68,8 +83,9 @@ _DISK_ID_RE = re.compile(
     r"((?:by-id/|by\\x2did-)(?:ata|nvme|usb|scsi|mmc|memstick|ieee1394|virtio|wwn)(?:-|\\x2d))"
     r"[^\s/,]+",
 )
-# An MBR partition id, PARTUUID=0a1b2c3d-02, is no RFC 4122 UUID.
-_PARTUUID_RE = re.compile(r"(PARTUUID=)[0-9a-f]{8}-[0-9a-f]{2}\b", re.IGNORECASE)
+# fstab, the kernel command line and blkid name ids no RFC 4122 pattern covers:
+# FAT's UUID=94F0-AA39, NTFS's 16 digits, an MBR PARTUUID=0a1b2c3d-02.
+_UUID_ASSIGNMENT_RE = re.compile(r'\b((?:PART)?UUID="?)[0-9a-f-]+', re.IGNORECASE)
 # The host column of journal lines: "Nov 27 14:16:00 <host> unit[pid]: ...".
 _JOURNAL_HOST_RE = re.compile(
     r"^([A-Z][a-z]{2}\s+\d{1,2}\s+\d{2}:\d{2}:\d{2}\s+)\S+",
@@ -108,7 +124,7 @@ def build_ai_support_context_text(
 
     lines.append(_("=== AI Support Context ==="))
     lines.append(
-        f"{_('Generated:')} {datetime.now().astimezone().strftime('%Y-%m-%d %H:%M')}"
+        f"{labeled(_('Generated'))} {datetime.now().astimezone().strftime('%Y-%m-%d %H:%M')}"
     )
     lines.append(_("Paste this below your problem description."))
     lines.append("")
@@ -121,7 +137,7 @@ def build_ai_support_context_text(
     _errors_block(lines, data, "dmesg")
     _errors_block(lines, data, "journal")
 
-    text = redact_sensitive("\n".join(lines).strip()) + "\n"
+    text = redact_identifiers("\n".join(lines).strip()) + "\n"
     return _truncate(text, max_bytes)
 
 
@@ -138,20 +154,20 @@ def _system_block(lines: list[str], data: dict[str, Any]) -> None:
     uptime = _str(system.get("uptime"))
     pkg_mgr = _detect_pkg_manager()
 
-    lines.append(_("[System]"))
+    lines.append("[" + _("System") + "]")
     if distro:
-        lines.append(f"{_('Distro:')} {distro}")
+        lines.append(f"{labeled(_('Distro'))} {distro}")
     if kernel_version:
-        lines.append(f"{_('Kernel:')} {kernel_version}")
+        lines.append(f"{labeled(_('Kernel'))} {kernel_version}")
     if desktop:
         de_line = desktop + (f" ({session})" if session else "")
-        lines.append(f"{_('Desktop:')} {de_line}")
+        lines.append(f"{labeled(_('Desktop'))} {de_line}")
     if pkg_mgr:
-        lines.append(f"{_('Package Manager:')} {pkg_mgr}")
+        lines.append(f"{labeled(_('Package Manager'))} {pkg_mgr}")
     if install_date:
-        lines.append(f"{_('Install Date:')} {install_date}")
+        lines.append(f"{labeled(_('Install Date'))} {install_date}")
     if uptime:
-        lines.append(f"{_('Uptime:')} {uptime}")
+        lines.append(f"{labeled(_('Uptime'))} {uptime}")
     lines.append("")
 
 
@@ -162,10 +178,10 @@ def _hardware_block(lines: list[str], data: dict[str, Any]) -> None:
     disk_usage = data.get("disk_usage") or {}
     disk = data.get("disk") or {}
     audio = data.get("audio") or {}
-    battery = data.get("battery") or {}
+    battery = ((data.get("battery") or {}).get("batteries") or [{}])[0]
     machine = data.get("machine") or {}
 
-    lines.append(_("[Hardware]"))
+    lines.append("[" + _("Hardware") + "]")
 
     cpu_model = _str(cpu.get("model"))
     cores = cpu.get("cores")
@@ -178,7 +194,7 @@ def _hardware_block(lines: list[str], data: dict[str, Any]) -> None:
             bits.append(f"{cores or '?'}c/{threads or '?'}t")
         if speed:
             bits.append(f"@ {speed}")
-        lines.append(f"{_('CPU:')} {' '.join(bits)}")
+        lines.append(f"{labeled(_('CPU'))} {' '.join(bits)}")
 
     mem_total = _str(memory.get("total"))
     mem_used_pct = memory.get("used_percent")
@@ -188,14 +204,14 @@ def _hardware_block(lines: list[str], data: dict[str, Any]) -> None:
             if isinstance(mem_used_pct, (int, float))
             else ""
         )
-        lines.append(f"{_('RAM:')} {mem_total}{usage}")
+        lines.append(f"{labeled(_('RAM'))} {mem_total}{usage}")
 
     gpu_devices = list(_iter_devices(gpu, "devices"))
     for idx, dev in enumerate(gpu_devices, 1):
         rendered = _format_device_line(dev)
         if not rendered:
             continue
-        label = _("GPU:") if len(gpu_devices) == 1 else _("GPU#%d:") % idx
+        label = labeled(_("GPU")) if len(gpu_devices) == 1 else labeled(f"GPU#{idx}")
         lines.append(f"{label} {rendered}")
 
     display_info = gpu.get("display_info") or {}
@@ -207,20 +223,20 @@ def _hardware_block(lines: list[str], data: dict[str, Any]) -> None:
     if server or active_gpu:
         bits = []
         if server:
-            bits.append(f"{server} {server_v}".strip())
+            bits.append(f"{server} v{server_v}" if server_v else server)
         if compositor:
             bits.append(f"compositor={compositor}")
         if driver_loaded:
             bits.append(f"loaded={driver_loaded}")
         if active_gpu:
             bits.append(f"active={active_gpu}")
-        lines.append(f"{_('Display:')} {', '.join(bits)}")
+        lines.append(f"{labeled(_('Display'))} {', '.join(bits)}")
 
     opengl = gpu.get("opengl") or {}
     renderer = _str(opengl.get("renderer"))
     if renderer:
         gl_v = _str(opengl.get("version"))
-        lines.append(f"{_('OpenGL:')} {gl_v} — {renderer}".rstrip(" —"))
+        lines.append(f"{labeled(_('OpenGL'))} {gl_v} — {renderer}".rstrip(" —"))
 
     disk_devices = list(_iter_devices(disk, "drives"))[:4]
     for dev in disk_devices:
@@ -228,34 +244,36 @@ def _hardware_block(lines: list[str], data: dict[str, Any]) -> None:
         size = _str(dev.get("size"))
         if not name and not size:
             continue
-        lines.append(f"{_('Disk:')} {name} {size}".rstrip())
+        lines.append(f"{labeled(_('Disk'))} {name} {size}".rstrip())
 
     if disk_usage.get("size"):
         device = _str(disk_usage.get("mount_point") or "/")
         lines.append(
-            f"{_('Root:')} {device} "
+            f"{labeled(_('Root Partition'))} {device} "
             f"{_str(disk_usage.get('size'))} "
             f"({_str(disk_usage.get('use_percent'))} used)"
         )
 
     audio_servers = _str(audio.get("server")) or _str(audio.get("api"))
     if audio_servers:
-        lines.append(f"{_('Audio Server:')} {audio_servers}")
+        lines.append(f"{labeled(_('Audio Server'))} {audio_servers}")
     for dev in _iter_devices(audio, "devices"):
         rendered = _format_device_line(dev)
         if rendered:
             lines.append(f"  - {rendered}")
 
-    bat_status = _str(battery.get("status")) or _str(battery.get("state"))
-    bat_charge = _str(battery.get("charge")) or _str(battery.get("capacity"))
+    bat_status = _str(battery.get("status"))
+    bat_charge = _str(battery.get("charge"))
     if bat_status or bat_charge:
         bits = [b for b in (bat_charge, bat_status) if b]
-        lines.append(f"{_('Battery:')} {' '.join(bits)}")
+        lines.append(f"{labeled(_('Battery'))} {' '.join(bits)}")
 
-    product = _str(machine.get("product")) or _str(machine.get("model"))
-    vendor = _str(machine.get("vendor"))
+    product = _str(machine.get("product"))
+    vendor = _str(machine.get("system"))
     if product or vendor:
-        lines.append(f"{_('Machine:')} {' '.join(b for b in (vendor, product) if b)}")
+        lines.append(
+            f"{labeled(_('Machine'))} {' '.join(b for b in (vendor, product) if b)}"
+        )
 
     lines.append("")
 
@@ -269,7 +287,7 @@ def _network_bt_block(lines: list[str], data: dict[str, Any]) -> None:
     if not net_devices and not bt_devices:
         return
 
-    lines.append(_("[Network & Bluetooth]"))
+    lines.append("[" + _("Network & Bluetooth") + "]")
     for dev in net_devices:
         rendered = _format_device_line(dev)
         if not rendered:
@@ -289,7 +307,7 @@ def _network_bt_block(lines: list[str], data: dict[str, Any]) -> None:
         bt_v = _str(dev.get("bt_version"))
         extras = [b for b in (state, f"bt v{bt_v}" if bt_v else "") if b]
         suffix = f" ({', '.join(extras)})" if extras else ""
-        lines.append(f"{_('Bluetooth:')} {rendered}{suffix}")
+        lines.append(f"{labeled(_('Bluetooth'))} {rendered}{suffix}")
     lines.append("")
 
 
@@ -339,11 +357,11 @@ def _drivers_block(lines: list[str], data: dict[str, Any]) -> None:
     if not drivers and not kernels:
         return
 
-    lines.append(_("[Drivers]"))
+    lines.append("[" + _("Drivers") + "]")
     if drivers:
         lines.append(f"{_('mhwd:')} {', '.join(drivers)}")
     if kernels:
-        lines.append(f"{_('Kernels:')} {', '.join(kernels)}")
+        lines.append(f"{labeled(_('Kernels'))} {', '.join(kernels)}")
     lines.append("")
 
 
@@ -401,7 +419,7 @@ def _dedupe_errors(raw_lines: Iterable[str], limit: int) -> list[str]:
         if not stripped or stripped.startswith("--"):
             continue
         # Redacted before the cut, which could leave half an address behind.
-        line = redact_sensitive(stripped)
+        line = redact_identifiers(stripped)
         if len(line) > MAX_LINE_LEN:
             line = line[:MAX_LINE_LEN] + "…"
         key = _normalize_for_dedup(line)
@@ -433,37 +451,66 @@ def _login_re() -> re.Pattern[str] | None:
     return re.compile(rf"[\w.-]+@{re.escape(hostname)}\b")
 
 
+# Logins that are also ordinary words, or the distribution's name a live
+# session may use (it fills repository addresses): matched only as a path component.
+_WORD_LOGINS = frozenset(
+    {"admin", "biglinux", "guest", "linux", "live", "manjaro", "root", "test", "user"}
+)
+
+
+def _login_word_re() -> re.Pattern[str] | None:
+    """Match this account's login name: as a whole word (fstab username=, journal
+    "for user ..."), or only as a path component when it is short or a common word."""
+    try:
+        login = getpass.getuser()
+    except (OSError, KeyError):
+        return None
+    if len(login) < 3 or login.lower() in _WORD_LOGINS:
+        return re.compile(rf"(?<=/){re.escape(login)}(?![\w.-])")
+    return re.compile(rf"(?<![\w.-]){re.escape(login)}(?![\w-])")
+
+
 def redact_identifiers(value: Any) -> Any:
-    """Replace MAC addresses, IP addresses, serial numbers and the hostname in every string of value."""
+    """Replace MAC and IP addresses, serial numbers, UUIDs, the login and the hostname in every string of value."""
     if isinstance(value, str):
         text = _MAC_RE.sub("<mac>", value)
         text = _MAC_IFNAME_RE.sub(r"\1x<mac>", text)
         text = _DISK_ID_RE.sub(r"\1<serial>", text)
+        text = _UUID_ASSIGNMENT_RE.sub(r"\1<uuid>", text)
+        text = _UUID_RE.sub("<uuid>", text)
         text = _JOURNAL_HOST_RE.sub(r"\1<hostname>", text)
         login = _login_re()
         if login is not None:
             text = login.sub("<user>@<hostname>", text)
+        text = _NIX_USER_RE.sub(r"\1<user>", text)
+        text = _HOMEDIR_RE.sub("/home/<user>", text)
+        login_word = _login_word_re()
+        if login_word is not None:
+            text = login_word.sub("<user>", text)
         text = _IPV4_RE.sub("<ipv4>", text)
         text = _IPV6_RE.sub("<ipv6>", text)
+        for serial in {match.group(2).strip() for match in _SERIAL_RE.finditer(text)}:
+            if (
+                len(serial) >= _SERIAL_ECHO_MIN_LEN
+                and not serial.startswith("<")
+                and any(char.isdigit() for char in serial)
+            ):
+                text = text.replace(serial, "<serial>")
         return _SERIAL_RE.sub(r"\1<serial>", text)
     if isinstance(value, dict):
-        return {
-            key: _FILTERED
-            if key in _IDENTIFIER_KEYS and item and isinstance(item, str)
-            else redact_identifiers(item)
-            for key, item in value.items()
-        }
+        redacted = {}
+        for key, item in value.items():
+            if key in _IDENTIFIER_KEYS and item not in (None, "", [], {}):
+                redacted[key] = _FILTERED
+            elif key == "v" or str(key).endswith("version"):
+                # A version field holds no identifier; "1.14.0.0" is no address.
+                redacted[key] = item
+            else:
+                redacted[key] = redact_identifiers(item)
+        return redacted
     if isinstance(value, list):
         return [redact_identifiers(item) for item in value]
     return value
-
-
-def redact_sensitive(text: str) -> str:
-    text = redact_identifiers(text)
-    text = _UUID_RE.sub("<uuid>", text)
-    text = _PARTUUID_RE.sub(r"\1<uuid>", text)
-    text = _HOMEDIR_RE.sub("/home/<user>", text)
-    return text
 
 
 def _truncate(text: str, max_bytes: int) -> str:

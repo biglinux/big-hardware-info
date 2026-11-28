@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-hardware-info\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 19:34-0300\n"
+"POT-Creation-Date: 2026-11-27 22:59-0300\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: el\n"
@@ -16,1398 +16,74 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: attranslate\n"
 
-msgid "Skip to content"
-msgstr "Μετάβαση στο περιεχόμενο"
-
-msgid "Hardware Report"
-msgstr "Αναφορά υλικού"
-
-msgid "Search sections..."
-msgstr "Αναζήτηση τμημάτων..."
-
-msgid "Generated:"
-msgstr "Δημιουργήθηκε:"
-
-msgid "Visit BigLinux website"
-msgstr "Επισκεφθείτε την ιστοσελίδα του BigLinux"
-
-msgid "Main Navigation"
-msgstr "Κύρια πλοήγηση"
-
-msgid "Usage Overview"
-msgstr "Επισκόπηση χρήσης"
-
-msgid "Memory RAM:"
-msgstr "Μνήμη RAM:"
-
-msgid "Used:"
-msgstr "Σε χρήση:"
-
-msgid "Root Partition:"
-msgstr "Ριζικό διαμέρισμα:"
-
-msgid "Size:"
-msgstr "Μέγεθος:"
-
-msgid "Free:"
-msgstr "Ελεύθερο:"
-
-msgid "System Info"
-msgstr "Πληροφορίες συστήματος"
-
-msgid "Distro"
-msgstr "Διανομή"
-
-msgid "Video"
-msgstr "Βίντεο"
-
-msgid "Install Date"
-msgstr "Ημερομηνία εγκατάστασης"
-
-msgid "Kernel"
-msgstr "Πυρήνας"
-
-msgid "Cores"
-msgstr "Πυρήνες"
-
-#, python-format
-msgid "%(cores)s cores, %(threads)s threads"
-msgstr "%(cores)s πυρήνες, %(threads)s νήματα"
-
-msgid "Architecture"
-msgstr "Αρχιτεκτονική"
-
-msgid "Bits"
-msgstr "Bit"
-
-msgid "Speed"
-msgstr "Ταχύτητα"
-
-msgid "Generation"
-msgstr "Γενιά"
-
-msgid "Process"
-msgstr "Τεχνολογία κατασκευής"
-
-msgid "Built"
-msgstr "Κατασκευή"
-
-msgid "Scaling"
-msgstr "Κλιμάκωση"
-
-msgid "Cache"
-msgstr "Κρυφή μνήμη"
-
-msgid "Type"
-msgstr "Τύπος"
-
-msgid "Family"
-msgstr "Οικογένεια"
-
-msgid "Model ID"
-msgstr "Αναγνωριστικό μοντέλου"
-
-msgid "Stepping"
-msgstr "Stepping"
-
-msgid "Microcode"
-msgstr "Μικροκώδικας"
-
-msgid "Technical Details"
-msgstr "Τεχνικές λεπτομέρειες"
-
-msgid "Thread"
-msgstr "Νήμα"
-
-msgid "Thread Speeds"
-msgstr "Ταχύτητες νημάτων"
-
-msgid "CPU Flags"
-msgstr "Σημαίες CPU"
-
-msgid "CPU Vulnerabilities"
-msgstr "Ευπάθειες CPU"
-
-msgid "Advanced Information"
-msgstr "Προηγμένες πληροφορίες"
-
-msgid "No graphics devices found"
-msgstr "Δεν βρέθηκαν συσκευές γραφικών"
-
-msgid "Shared"
-msgstr "Κοινόχρηστη"
-
-msgid "Vendor"
-msgstr "Προμηθευτής"
-
-msgid "Driver"
-msgstr "Πρόγραμμα οδήγησης"
-
-msgid "Driver Version"
-msgstr "Έκδοση προγράμματος οδήγησης"
-
-msgid "Video Memory"
-msgstr "Μνήμη βίντεο"
-
-msgid "Bus ID"
-msgstr "Αναγνωριστικό διαύλου"
-
-msgid "Chip ID"
-msgstr "Αναγνωριστικό chip"
-
-msgid "Active Ports"
-msgstr "Ενεργές θύρες"
-
-msgid "Empty Ports"
-msgstr "Κενές θύρες"
-
-msgid "Unknown GPU"
-msgstr "Άγνωστη GPU"
-
-msgid "Monitors"
-msgstr "Οθόνες"
-
-msgid "Monitor"
-msgstr "Οθόνη"
-
-msgid "Model"
-msgstr "Μοντέλο"
-
-msgid "Resolution"
-msgstr "Ανάλυση"
-
-msgid "Refresh Rate"
-msgstr "Ρυθμός ανανέωσης"
-
-msgid "Size"
-msgstr "Μέγεθος"
-
-msgid "Diagonal"
-msgstr "Διαγώνιος"
-
-msgid "Aspect Ratio"
-msgstr "Αναλογία διαστάσεων"
-
-msgid "Gamma"
-msgstr "Γάμμα"
-
-msgid "Built Year"
-msgstr "Έτος κατασκευής"
-
-msgid "Max Resolution"
-msgstr "Μέγιστη ανάλυση"
-
-msgid "Min Resolution"
-msgstr "Ελάχιστη ανάλυση"
-
-msgid "Serial"
-msgstr "Σειριακός αριθμός"
-
-msgid "Mapped"
-msgstr "Αντιστοιχισμένο"
-
-msgid "Display"
-msgstr "Απεικόνιση"
-
-msgid "With"
-msgstr "Με"
-
-msgid "Compositor"
-msgstr "Συνθέτης"
-
-msgid "Driver Loaded"
-msgstr "Φορτωμένο πρόγραμμα οδήγησης"
-
-msgid "Display Server"
-msgstr "Διακομιστής απεικόνισης"
-
-msgid "Version"
-msgstr "Έκδοση"
-
-msgid "Compatibility"
-msgstr "Συμβατότητα"
-
-msgid "GLX Version"
-msgstr "Έκδοση GLX"
-
-msgid "Direct Render"
-msgstr "Άμεση απόδοση"
-
-msgid "Renderer"
-msgstr "Μηχανή απόδοσης"
-
-msgid "OpenGL"
-msgstr "OpenGL"
-
-msgid "Device"
-msgstr "Συσκευή"
-
-msgid "Vulkan"
-msgstr "Vulkan"
-
-msgid "EGL"
-msgstr "EGL"
-
-msgid "N/A"
-msgstr "N/A"
-
-msgid "Memory Usage"
-msgstr "Χρήση μνήμης"
-
-msgid "Total:"
-msgstr "Σύνολο:"
-
-msgid "General Information"
-msgstr "Γενικές πληροφορίες"
-
-msgid "Capacity"
-msgstr "Χωρητικότητα"
-
-msgid "Modules"
-msgstr "Μονάδες"
-
-msgid "Max Module Size"
-msgstr "Μέγιστο μέγεθος μονάδας"
-
-msgid "Slots"
-msgstr "Θέσεις"
-
-msgid "Slot"
-msgstr "Θέση"
-
-msgid "Volts"
-msgstr "Βολτ"
-
-msgid "Manufacturer"
-msgstr "Κατασκευαστής"
-
-msgid "Memory Modules"
-msgstr "Μονάδες μνήμης"
-
-msgid "No storage drives found"
-msgstr "Δεν βρέθηκαν δίσκοι αποθήκευσης"
-
-msgid "Total Storage:"
-msgstr "Συνολικός αποθηκευτικός χώρος:"
-
-msgid "Storage Devices"
-msgstr "Συσκευές αποθήκευσης"
-
-msgid "Unknown Drive"
-msgstr "Άγνωστος δίσκος"
-
-msgid "Lanes"
-msgstr "Λωρίδες"
-
-msgid "Temp"
-msgstr "Θερμοκρασία"
-
-msgid "Firmware"
-msgstr "Υλικολογισμικό"
-
-msgid "Disk Partitions"
-msgstr "Διαμερίσματα δίσκου"
-
-msgid "Mounted on:"
-msgstr "Προσαρτημένο σε:"
-
-msgid "Hostname"
-msgstr "Όνομα υπολογιστή"
-
-msgid "Desktop"
-msgstr "Περιβάλλον εργασίας"
-
-msgid "Window Manager"
-msgstr "Διαχειριστής παραθύρων"
-
-msgid "Shell"
-msgstr "Κέλυφος"
-
-msgid "Terminal"
-msgstr "Τερματικό"
-
-msgid "Init System"
-msgstr "Σύστημα αρχικοποίησης"
-
-msgid "Session Type"
-msgstr "Τύπος συνεδρίας"
-
-msgid "Display Manager"
-msgstr "Διαχειριστής οθόνης"
-
-msgid "Uptime"
-msgstr "Χρόνος λειτουργίας"
-
-msgid "Processes"
-msgstr "Διεργασίες"
-
-msgid "Packages"
-msgstr "Πακέτα"
-
-msgid "Locale"
-msgstr "Τοπικές ρυθμίσεις"
-
-msgid "Motherboard"
-msgstr "Μητρική πλακέτα"
-
-msgid "Firmware Vendor"
-msgstr "Προμηθευτής υλικολογισμικού"
-
-msgid "Firmware Version"
-msgstr "Έκδοση υλικολογισμικού"
-
-msgid "Date"
-msgstr "Ημερομηνία"
-
-msgid "Board Serial"
-msgstr "Σειριακός αριθμός μητρικής"
-
-msgid "No audio devices found"
-msgstr "Δεν βρέθηκαν ηχητικές συσκευές"
-
-msgid "Unknown Audio Device"
-msgstr "Άγνωστη συσκευή ήχου"
-
-msgid "Connection"
-msgstr "Σύνδεση"
-
-msgid "No network interfaces found"
-msgstr "Δεν βρέθηκαν διεπαφές δικτύου"
-
-msgid "Virtual Networks"
-msgstr "Εικονικά δίκτυα"
-
-msgid "Interface"
-msgstr "Διεπαφή"
-
-msgid "Battery"
-msgstr "Μπαταρία"
-
-msgid "No battery detected (Desktop system)"
-msgstr "Δεν ανιχνεύθηκε μπαταρία (επιτραπέζιο σύστημα)"
-
-msgid "Condition"
-msgstr "Κατάσταση"
-
-msgid "Cycles"
-msgstr "Κύκλοι"
-
-msgid "Voltage"
-msgstr "Τάση"
-
-msgid "Min Voltage"
-msgstr "Ελάχιστη τάση"
-
-msgid "No Bluetooth devices found"
-msgstr "Δεν βρέθηκαν συσκευές Bluetooth"
-
-msgid "Unknown Device"
-msgstr "Άγνωστη συσκευή"
-
-msgid "Connected Devices"
-msgstr "Συνδεδεμένες συσκευές"
-
-msgid "USB Hubs & Controllers"
-msgstr "Διανομείς και ελεγκτές USB"
-
-msgid "No USB devices found"
-msgstr "Δεν βρέθηκαν συσκευές USB"
-
-msgid "USB Hubs"
-msgstr "Διανομείς USB"
-
-msgid "Mode"
-msgstr "Λειτουργία"
-
-msgid "No PCI devices found"
-msgstr "Δεν βρέθηκαν συσκευές PCI"
-
-#, python-brace-format
-msgid "System Controllers & Bridges ({count} device)"
-msgid_plural "System Controllers & Bridges ({count} devices)"
-msgstr[0] "Ελεγκτές συστήματος και γέφυρες ({count} συσκευή)"
-msgstr[1] "Ελεγκτές συστήματος και γέφυρες ({count} συσκευές)"
-
-msgid "Category"
-msgstr "Κατηγορία"
-
-msgid "Class ID"
-msgstr "Αναγνωριστικό κλάσης"
-
-msgid "No webcams found"
-msgstr "Δεν βρέθηκαν κάμερες web"
-
-msgid "Format"
-msgstr "Μορφή"
-
-msgid "Colorspace"
-msgstr "Χώρος χρωμάτων"
-
-msgid "Max FPS"
-msgstr "Μέγιστο FPS"
-
-msgid "No printers configured"
-msgstr "Δεν έχουν ρυθμιστεί εκτυπωτές"
-
-msgid "Printing"
-msgstr "Εκτύπωση"
-
-msgid "Disabled"
-msgstr "Απενεργοποιημένο"
-
-msgid "Idle"
-msgstr "Αδρανής"
-
-msgid "Default"
-msgstr "Προεπιλογή"
-
-msgid "Printer Details"
-msgstr "Λεπτομέρειες εκτυπωτή"
-
-msgid "No sensors detected"
-msgstr "Δεν ανιχνεύθηκαν αισθητήρες"
-
-msgid "System Temperatures"
-msgstr "Θερμοκρασίες συστήματος"
-
-msgid "Fan Speeds"
-msgstr "Ταχύτητες ανεμιστήρα"
-
-msgid "Detailed Sensor Data (sensors)"
-msgstr "Αναλυτικά δεδομένα αισθητήρων (sensors)"
-
-msgid "No SDIO devices detected"
-msgstr "Δεν ανιχνεύθηκαν συσκευές SDIO"
-
-msgid "SDIO"
-msgstr "SDIO"
-
-msgid "Mhwd driver"
-msgstr "Πρόγραμμα οδήγησης Mhwd"
-
-msgid "Mhwd kernel"
-msgstr "Πυρήνας Mhwd"
-
-msgid "Cmdline"
-msgstr "Γραμμή εντολών"
-
-msgid "ACPI Interrupts"
-msgstr "Διακοπές ACPI"
-
-msgid "dmesg (errors)"
-msgstr "dmesg (σφάλματα)"
-
-msgid "journalctl (errors)"
-msgstr "journalctl (σφάλματα)"
-
-msgid "No additional information available"
-msgstr "Δεν είναι διαθέσιμες επιπλέον πληροφορίες"
-
-msgid "Upload timed out. Please check your internet connection and try again."
-msgstr ""
-"Λήξη χρονικού ορίου μεταφόρτωσης. Παρακαλώ ελέγξτε τη σύνδεσή σας στο "
-"διαδίκτυο και δοκιμάστε ξανά."
-
-msgid "The curl command was not found. Please install curl."
-msgstr "Η εντολή curl δεν βρέθηκε. Παρακαλώ εγκαταστήστε το curl."
-
-msgid "Failed to upload the file. Please check your internet connection."
-msgstr ""
-"Αποτυχία μεταφόρτωσης του αρχείου. Ελέγξτε τη σύνδεσή σας στο διαδίκτυο."
-
-msgid "The server did not return a valid URL. Please try again."
-msgstr ""
-"Ο διακομιστής δεν επέστρεψε έγκυρη διεύθυνση URL. Παρακαλώ δοκιμάστε ξανά."
-
-msgid ""
-"The filebin.net service is temporarily under maintenance. Please try again "
-"in a few minutes or use the HTML export option."
-msgstr ""
-"Η υπηρεσία filebin.net βρίσκεται προσωρινά σε συντήρηση. Παρακαλώ δοκιμάστε "
-"ξανά σε λίγα λεπτά ή χρησιμοποιήστε την επιλογή εξαγωγής HTML."
-
-msgid ""
-"The filebin.net server is temporarily unavailable. Please try again later or "
-"use the HTML export option."
-msgstr ""
-"Ο διακομιστής filebin.net είναι προσωρινά μη διαθέσιμος. Παρακαλώ δοκιμάστε "
-"ξανά αργότερα ή χρησιμοποιήστε την επιλογή εξαγωγής HTML."
-
-msgid ""
-"The filebin.net server returned an unexpected response. Please try again "
-"later or use the HTML export option."
-msgstr ""
-"Ο διακομιστής filebin.net επέστρεψε μια απροσδόκητη απάντηση. Παρακαλώ "
-"δοκιμάστε ξανά αργότερα ή χρησιμοποιήστε την επιλογή εξαγωγής HTML."
-
-msgid ""
-"Upload the hardware report, without serial numbers, MAC or IP addresses, to "
-"filebin.net and print its link"
-msgstr ""
-"Μεταφόρτωση της αναφοράς υλικού, χωρίς σειριακούς αριθμούς και διευθύνσεις "
-"MAC ή IP, στο filebin.net και εμφάνιση του συνδέσμου της"
-
-msgid ""
-"Save the hardware report, without serial numbers, MAC or IP addresses, to "
-"FILE"
-msgstr ""
-"Αποθήκευση της αναφοράς υλικού, χωρίς σειριακούς αριθμούς και διευθύνσεις "
-"MAC ή IP, στο ΑΡΧΕΙΟ"
-
-msgid "FILE"
-msgstr "ΑΡΧΕΙΟ"
-
-msgid ""
-"View detailed hardware information and share diagnostic reports.\n"
-"\n"
-"Collect comprehensive system data including CPU, GPU, memory, storage, "
-"network, and more. Export reports to HTML or share online."
-msgstr ""
-"Δείτε λεπτομερείς πληροφορίες υλικού και μοιραστείτε αναφορές διαγνωστικών.\n"
-"\n"
-"Συλλέξτε ολοκληρωμένα δεδομένα συστήματος, συμπεριλαμβανομένων CPU, GPU, "
-"μνήμης, αποθήκευσης, δικτύου και άλλων. Εξαγάγετε αναφορές σε HTML ή "
-"μοιραστείτε online."
-
-msgid "Special Thanks"
-msgstr "Ειδικές ευχαριστίες"
-
-#, python-brace-format
-msgid ""
-"<p>Big Hardware Info {version} - Complete Rewrite:</p><ul><li>Comprehensive "
-"hardware detection</li><li>Export to HTML with modern design</li><li>Online "
-"sharing via filebin.net</li><li>Syntax highlighting for system files</"
-"li><li>USB/PCIe device distinction</li></ul>"
-msgstr ""
-"<p>Big Hardware Info {version} - Πλήρης επανεγγραφή:</p><ul><li>Ολοκληρωμένη "
-"ανίχνευση υλικού</li><li>Εξαγωγή σε HTML με σύγχρονο σχεδιασμό</"
-"li><li>Κοινοποίηση στο διαδίκτυο μέσω του filebin.net</li><li>Επισήμανση "
-"σύνταξης για αρχεία συστήματος</li><li>Διάκριση συσκευών USB/PCIe</li></ul>"
-
-msgid "Summary"
-msgstr "Σύνοψη"
-
-msgid "Overview of main hardware"
-msgstr "Επισκόπηση του κύριου υλικού"
-
-msgid "AI Help"
-msgstr "Βοήθεια AI"
-
-msgid "Pre-built prompts to ask an AI chatbot for help"
-msgstr "Έτοιμες προτροπές για να ζητήσετε βοήθεια από ένα chatbot AI"
-
-msgid "Processor"
-msgstr "Επεξεργαστής"
-
-msgid "CPU information"
-msgstr "Πληροφορίες CPU"
-
-msgid "Graphics"
-msgstr "Γραφικά"
-
-msgid "Video card information"
-msgstr "Πληροφορίες κάρτας γραφικών"
-
-msgid "Webcams"
-msgstr "Κάμερες web"
-
-msgid "Camera devices"
-msgstr "Συσκευές κάμερας"
-
-msgid "Motherboard and BIOS information"
-msgstr "Πληροφορίες μητρικής πλακέτας και BIOS"
-
-msgid "Memory"
-msgstr "Μνήμη"
-
-msgid "RAM information"
-msgstr "Πληροφορίες RAM"
-
-msgid "Audio"
-msgstr "Ήχος"
-
-msgid "Sound devices"
-msgstr "Συσκευές ήχου"
-
-msgid "Network"
-msgstr "Δίκτυο"
-
-msgid "Network devices and connections"
-msgstr "Συσκευές και συνδέσεις δικτύου"
-
-msgid "Storage"
-msgstr "Αποθήκευση"
-
-msgid "Storage devices"
-msgstr "Συσκευές αποθήκευσης"
-
-msgid "Battery status"
-msgstr "Κατάσταση μπαταρίας"
-
-msgid "Bluetooth"
-msgstr "Bluetooth"
-
-msgid "Bluetooth devices"
-msgstr "Συσκευές Bluetooth"
-
-msgid "USB Components"
-msgstr "Εξαρτήματα USB"
-
-msgid "USB devices"
-msgstr "Συσκευές USB"
-
-msgid "PCI Devices"
-msgstr "Συσκευές PCI"
-
-msgid "PCI devices"
-msgstr "Συσκευές PCI"
-
-msgid "System"
-msgstr "Σύστημα"
-
-msgid "System information"
-msgstr "Πληροφορίες συστήματος"
-
-msgid "Printers"
-msgstr "Εκτυπωτές"
-
-msgid "Printer devices"
-msgstr "Συσκευές εκτύπωσης"
-
-msgid "Sensors"
-msgstr "Αισθητήρες"
-
-msgid "Temperature and fan sensors"
-msgstr "Αισθητήρες θερμοκρασίας και ανεμιστήρων"
-
-msgid "More Info"
-msgstr "Περισσότερες πληροφορίες"
-
-msgid "Raw system data and logs"
-msgstr "Ανεπεξέργαστα δεδομένα συστήματος και αρχεία καταγραφής"
-
-msgid "Collecting Administrator Data"
-msgstr "Συλλογή δεδομένων διαχειριστή"
-
-msgid "Reading the hardware details only the administrator can see..."
-msgstr "Ανάγνωση των στοιχείων υλικού που βλέπει μόνο ο διαχειριστής..."
-
-msgid "Hide"
-msgstr "Απόκρυψη"
-
-msgid "Admin data collected successfully"
-msgstr "Τα δεδομένα διαχειριστή συλλέχθηκαν με επιτυχία"
-
-msgid "Failed to collect admin data"
-msgstr "Αποτυχία συλλογής δεδομένων διαχειριστή"
-
-msgid "Admin Access Unavailable"
-msgstr "Μη διαθέσιμη πρόσβαση διαχειριστή"
-
-msgid "The pkexec command is not available on this system."
-msgstr "Η εντολή pkexec δεν είναι διαθέσιμη σε αυτό το σύστημα."
-
-msgid "OK"
-msgstr "Εντάξει"
-
-msgid "Copy to clipboard"
-msgstr "Αντιγραφή στο πρόχειρο"
-
-msgid "Share Report Online"
-msgstr "Κοινοποίηση αναφοράς στο διαδίκτυο"
-
-msgid ""
-"Your hardware report will be uploaded to filebin.net, a public file hosting "
-"service.\n"
-"\n"
-"The generated link will be publicly accessible for 7 days."
-msgstr ""
-"Η αναφορά υλικού σας θα μεταφορτωθεί στο filebin.net, μια δημόσια υπηρεσία "
-"φιλοξενίας αρχείων.\n"
-"\n"
-"Ο παραγόμενος σύνδεσμος θα είναι δημόσια προσβάσιμος για 7 ημέρες."
-
-msgid "Export Hardware Report"
-msgstr "Εξαγωγή αναφοράς υλικού"
-
-msgid "Your hardware report will be saved as an HTML file."
-msgstr "Η αναφορά υλικού σας θα αποθηκευτεί ως αρχείο HTML."
-
-msgid ""
-"Sensitive data (serial numbers, MAC addresses) can be included. For privacy, "
-"it's recommended to exclude them when sharing."
-msgstr ""
-"Ευαίσθητα δεδομένα (σειριακοί αριθμοί, διευθύνσεις MAC) μπορεί να "
-"περιλαμβάνονται. Για λόγους ιδιωτικότητας, συνιστάται να τα αποκλείσετε κατά "
-"την κοινοποίηση."
-
-msgid "Include sensitive information"
-msgstr "Συμπερίληψη ευαίσθητων πληροφοριών"
-
-msgid "Cancel"
-msgstr "Ακύρωση"
-
-msgid "Share"
-msgstr "Κοινοποίηση"
-
-msgid "Export"
-msgstr "Εξαγωγή"
-
-msgid "HTML files"
-msgstr "Αρχεία HTML"
-
-msgid "Uploading Report"
-msgstr "Μεταφόρτωση αναφοράς"
-
-msgid "Generating and uploading your hardware report..."
-msgstr "Δημιουργία και μεταφόρτωση της αναφοράς υλικού σας..."
-
-msgid "Could not collect the data that needs administrator access."
-msgstr ""
-"Δεν ήταν δυνατή η συλλογή των δεδομένων που απαιτούν πρόσβαση διαχειριστή."
-
-msgid "Nothing Was Shared"
-msgstr "Δεν κοινοποιήθηκε τίποτα"
-
-msgid "Close"
-msgstr "Κλείσιμο"
-
-msgid "Report Uploaded Successfully"
-msgstr "Η αναφορά μεταφορτώθηκε με επιτυχία"
-
-msgid "Your report has been uploaded. The link is available for 7 days."
-msgstr ""
-"Η αναφορά σας μεταφορτώθηκε. Ο σύνδεσμος είναι διαθέσιμος για 7 ημέρες."
-
-msgid "Copy URL to clipboard"
-msgstr "Αντιγραφή URL στο πρόχειρο"
-
-msgid "Tip: Click the copy button or select the URL to copy it."
-msgstr ""
-"Συμβουλή: Κάντε κλικ στο κουμπί αντιγραφής ή επιλέξτε το URL για να το "
-"αντιγράψετε."
-
-msgid "Open in Browser"
-msgstr "Άνοιγμα στον περιηγητή"
-
-msgid "Upload Failed"
-msgstr "Η μεταφόρτωση απέτυχε"
-
-msgid ""
-"Could not upload the report:\n"
-"\n"
-msgstr ""
-"Δεν ήταν δυνατή η μεταφόρτωση της αναφοράς:\n"
-"\n"
-
-msgid "Exporting Report"
-msgstr "Εξαγωγή αναφοράς"
-
-msgid "Collecting the hardware data and writing the report..."
-msgstr "Συλλογή των δεδομένων υλικού και σύνταξη της αναφοράς..."
-
-msgid "Export Failed"
-msgstr "Η εξαγωγή απέτυχε"
-
-msgid ""
-"Could not export the report:\n"
-"\n"
-msgstr ""
-"Δεν ήταν δυνατή η εξαγωγή της αναφοράς:\n"
-"\n"
-
-msgid "Report Exported"
-msgstr "Η αναφορά εξήχθη"
-
-msgid ""
-"Report saved successfully to:\n"
-"\n"
-msgstr ""
-"Η αναφορά αποθηκεύτηκε επιτυχώς στο:\n"
-"\n"
-
-msgid "Failed to open browser"
-msgstr "Αποτυχία ανοίγματος του προγράμματος περιήγησης"
-
-msgid "About"
-msgstr "Σχετικά"
-
-msgid "Categories"
-msgstr "Κατηγορίες"
-
-msgid "Refresh hardware information (Ctrl+R)"
-msgstr "Ανανέωση πληροφοριών υλικού (Ctrl+R)"
-
-msgid "Collect restricted data (requires admin)"
-msgstr "Συλλογή περιορισμένων δεδομένων (απαιτεί διαχειριστικά δικαιώματα)"
-
-msgid "Search..."
-msgstr "Αναζήτηση..."
-
-msgid "Export Report"
-msgstr "Εξαγωγή αναφοράς"
-
-msgid "Share Online"
-msgstr "Κοινοποίηση στο διαδίκτυο"
-
-msgid "Main Menu"
-msgstr "Κύριο μενού"
-
-msgid "Collecting hardware information..."
-msgstr "Συλλογή πληροφοριών υλικού..."
-
-msgid "Opening in browser..."
-msgstr "Άνοιγμα στον περιηγητή..."
-
-msgid "Copied:"
-msgstr "Αντιγράφηκε:"
-
-msgid "Copied to clipboard"
-msgstr "Αντιγράφηκε στο πρόχειρο"
-
-msgid "Requires Administrator"
-msgstr "Απαιτούνται δικαιώματα διαχειριστή"
-
-#, python-brace-format
-msgid "Click to run as administrator and show {field}"
-msgstr "Κάντε κλικ για εκτέλεση ως διαχειριστής και εμφάνιση {field}"
-
-msgid "Administrator Access Required"
-msgstr "Απαιτείται πρόσβαση διαχειριστή"
-
-msgid ""
-"Some hardware information requires administrator privileges to access. Do "
-"you want to reload with elevated access?"
-msgstr ""
-"Ορισμένες πληροφορίες υλικού απαιτούν δικαιώματα διαχειριστή. Θέλετε να "
-"γίνει επαναφόρτωση με αυξημένα δικαιώματα;"
-
-msgid "Reload as Admin"
-msgstr "Επαναφόρτωση ως διαχειριστής"
-
-msgid "Copy category data to clipboard"
-msgstr "Αντιγραφή δεδομένων κατηγορίας στο πρόχειρο"
-
-msgid "No data to copy"
-msgstr "Δεν υπάρχουν δεδομένα για αντιγραφή"
-
-msgid "Data copied to clipboard"
-msgstr "Τα δεδομένα αντιγράφηκαν στο πρόχειρο"
-
-#, python-format
-msgid "Show prompt list (%d available)"
-msgstr "Εμφάνιση λίστας προτροπών (%d διαθέσιμες)"
-
-msgid "AI Help — Ready Prompts"
-msgstr "Βοήθεια AI — Έτοιμες προτροπές"
-
-#, python-format
-msgid ""
-"%(n)d ready prompts for common Linux desktop issues (Wi-Fi, suspend, GPU, "
-"audio, updates…). Click a row to review and copy. Replies in %(lang)s; "
-"sensitive data (MAC, IP, serial) is removed before sharing."
-msgstr ""
-"%(n)d έτοιμες προτροπές για συνηθισμένα προβλήματα του Linux σε "
-"επιτραπέζιους υπολογιστές (Wi-Fi, αναστολή, GPU, ήχος, ενημερώσεις…). Κάντε "
-"κλικ σε μια γραμμή για να την ελέγξετε και να την αντιγράψετε. Γλώσσα "
-"απαντήσεων: %(lang)s· τα ευαίσθητα δεδομένα (MAC, IP, σειριακός αριθμός) "
-"αφαιρούνται πριν από την κοινοποίηση."
-
-msgid "Filter prompts (e.g. wifi, suspend, nvidia, pacman)…"
-msgstr "Φίλτρο προτροπών (π.χ. wifi, αναστολή, nvidia, pacman)…"
-
-msgid "Copy prompt to clipboard"
-msgstr "Αντιγραφή προτροπής στο πρόχειρο"
-
-msgid "Open editor / preview"
-msgstr "Άνοιγμα επεξεργαστή / προεπισκόπηση"
-
-#, python-format
-msgid "Edit the <fill in> placeholders, then press Copy. Reply in %(lang)s."
-msgstr ""
-"Συμπληρώστε τα πεδία <fill in> και πατήστε «Αντιγραφή». Γλώσσα απάντησης: "
-"%(lang)s."
-
-msgid "Reset"
-msgstr "Επαναφορά"
-
-msgid "Restore the original template"
-msgstr "Επαναφορά του αρχικού προτύπου"
-
-msgid "Copy"
-msgstr "Αντιγραφή"
-
-msgid "Charging"
-msgstr "Φορτίζει"
-
-msgid "Discharging"
-msgstr "Αποφορτίζεται"
-
-msgid "Full"
-msgstr "Πλήρως φορτισμένη"
-
-msgid "Not charging"
-msgstr "Δεν φορτίζει"
-
-msgid "No Bluetooth devices detected"
-msgstr "Δεν ανιχνεύθηκαν συσκευές Bluetooth"
-
-msgid "Unknown Bluetooth Device"
-msgstr "Άγνωστη συσκευή Bluetooth"
-
-msgid "info"
-msgstr "πληροφορίες"
-
-msgid "View device info on Linux Hardware Database"
-msgstr "Δείτε πληροφορίες συσκευής στη Βάση Δεδομένων Υλικού Linux"
-
-msgid "No motherboard information available"
-msgstr "Δεν είναι διαθέσιμες πληροφορίες για τη μητρική πλακέτα"
-
-msgid "BIOS Vendor"
-msgstr "Προμηθευτής BIOS"
-
-msgid "BIOS Version"
-msgstr "Έκδοση BIOS"
-
-msgid "BIOS Date"
-msgstr "Ημερομηνία BIOS"
-
-msgid "UUID"
-msgstr "UUID"
-
-msgid "No PCI devices detected"
-msgstr "Δεν ανιχνεύθηκαν συσκευές PCI"
-
-msgid "Hardware Devices"
-msgstr "Συσκευές υλικού"
-
-msgid "Rev"
-msgstr "Rev"
-
-msgid "Kernel Module"
-msgstr "Μονάδα πυρήνα"
-
-#, python-format
-msgid "Bus: %s"
-msgstr "Δίαυλος: %s"
-
-#, python-format
-msgid "Class: %s"
-msgstr "Κλάση: %s"
-
-msgid "Configure printers in System Settings"
-msgstr "Ρυθμίστε εκτυπωτές στις Ρυθμίσεις Συστήματος"
-
-msgid "No sensor data available"
-msgstr "Δεν είναι διαθέσιμα δεδομένα αισθητήρα"
-
-msgid ""
-"Save a complete HTML report of your hardware to share with support or keep "
-"for reference."
-msgstr ""
-"Αποθηκεύστε μια πλήρη αναφορά HTML του υλικού σας για να τη μοιραστείτε με "
-"την υποστήριξη ή να την κρατήσετε για αναφορά."
-
-msgid ""
-"Upload your hardware report to get a shareable link for forums or support "
-"tickets."
-msgstr ""
-"Μεταφορτώστε την αναφορά υλικού σας για να λάβετε σύνδεσμο κοινοποίησης για "
-"φόρουμ ή αιτήματα υποστήριξης."
-
-msgid "Used"
-msgstr "Σε χρήση"
-
-msgid "Free"
-msgstr "Ελεύθερο"
-
-msgid "=== Usage Overview ==="
-msgstr "=== Επισκόπηση χρήσης ==="
-
-msgid "  Used:"
-msgstr "  Σε χρήση:"
-
-msgid "  Usage:"
-msgstr "  Χρήση:"
-
-msgid "  Size:"
-msgstr "  Μέγεθος:"
-
-msgid "  Free:"
-msgstr "  Ελεύθερο:"
-
-msgid "=== System Info ==="
-msgstr "=== Πληροφορίες συστήματος ==="
-
-msgid "Distro:"
-msgstr "Διανομή:"
-
-msgid "Video:"
-msgstr "Βίντεο:"
-
-msgid "Install Date:"
-msgstr "Ημερομηνία εγκατάστασης:"
-
-msgid "Kernel:"
-msgstr "Πυρήνας:"
-
-msgid "No system information available"
-msgstr "Δεν είναι διαθέσιμες πληροφορίες συστήματος"
-
-msgid "Compilers"
-msgstr "Μεταγλωττιστές"
-
-msgid "Flatpak Packages"
-msgstr "Πακέτα Flatpak"
-
-msgid "Linux"
-msgstr "Linux"
-
-msgid "Top Processes"
-msgstr "Κορυφαίες διεργασίες"
-
-msgid "CPU Usage"
-msgstr "Χρήση CPU"
-
-msgid "Packages & Repositories"
-msgstr "Πακέτα και αποθετήρια"
-
-msgid "Active Repositories"
-msgstr "Ενεργά αποθετήρια"
-
-msgid "Name"
-msgstr "Όνομα"
-
-msgid "Class"
-msgstr "Κλάση"
-
-msgid "Ports"
-msgstr "Θύρες"
-
-msgid "Device ID"
-msgstr "Αναγνωριστικό συσκευής"
-
-msgid "Bus"
-msgstr "Δίαυλος"
-
-msgid "Hub"
-msgstr "Διανομέας"
-
-#, python-brace-format
-msgid "{count} port"
-msgid_plural "{count} ports"
-msgstr[0] "{count} θύρα"
-msgstr[1] "{count} θύρες"
-
-#, python-brace-format
-msgid "System USB Controllers ({count} device)"
-msgid_plural "System USB Controllers ({count} devices)"
-msgstr[0] "Ελεγκτές USB συστήματος ({count} συσκευή)"
-msgstr[1] "Ελεγκτές USB συστήματος ({count} συσκευές)"
-
-msgid "No webcams detected"
-msgstr "Δεν ανιχνεύθηκαν κάμερες web"
-
-msgid ""
-"View device info on Linux Hardware Database\n"
-"See driver compatibility and troubleshooting tips"
-msgstr ""
-"Δείτε πληροφορίες συσκευής στη Βάση Δεδομένων Υλικού Linux\n"
-"Δείτε τη συμβατότητα προγραμμάτων οδήγησης και συμβουλές για την επίλυση "
-"προβλημάτων"
-
-#, python-format
-msgid "Driver: %s"
-msgstr "Πρόγραμμα οδήγησης: %s"
-
-#, python-format
-msgid "Search Results for \"%s\""
-msgstr "Αποτελέσματα αναζήτησης για «%s»"
-
-msgid "System Memory"
-msgstr "Μνήμη συστήματος"
-
-msgid "Part Number"
-msgstr "Αριθμός μέρους"
-
-msgid "System Information"
-msgstr "Πληροφορίες συστήματος"
-
-#, python-format
-msgid "Interface: %s"
-msgstr "Διεπαφή: %s"
-
-#, python-format
-msgid "Size: %s"
-msgstr "Μέγεθος: %s"
-
-msgid "Distribution"
-msgstr "Διανομή"
-
-#, python-format
-msgid "Kernel: %s"
-msgstr "Πυρήνας: %s"
-
-msgid "No results found"
-msgstr "Δεν βρέθηκαν αποτελέσματα"
-
-msgid "Try a different search term"
-msgstr "Δοκιμάστε έναν διαφορετικό όρο αναζήτησης"
-
-msgid "Copy content to clipboard"
-msgstr "Αντιγραφή περιεχομένου στο πρόχειρο"
-
-#, python-format
-msgid "... %d more line hidden"
-msgid_plural "... %d more lines hidden"
-msgstr[0] "... ακόμη %d κρυφή γραμμή"
-msgstr[1] "... ακόμη %d κρυφές γραμμές"
-
-msgid "Show all"
-msgstr "Εμφάνιση όλων"
-
-msgid "Show less"
-msgstr "Εμφάνιση λιγότερων"
-
-#, python-format
-msgid "Showing all %d line"
-msgid_plural "Showing all %d lines"
-msgstr[0] "Εμφανίζεται %d γραμμή"
-msgstr[1] "Εμφανίζονται και οι %d γραμμές"
-
-msgid "No audio information available"
-msgstr "Δεν είναι διαθέσιμες πληροφορίες ήχου"
-
-msgid "USB"
-msgstr "USB"
-
-msgid "PCIe"
-msgstr "PCIe"
-
-msgid "Copy device info"
-msgstr "Αντιγραφή πληροφοριών συσκευής"
-
-msgid "No data available"
-msgstr "Δεν είναι διαθέσιμα δεδομένα"
-
-msgid "No CPU information available"
-msgstr "Δεν είναι διαθέσιμες πληροφορίες CPU"
-
-msgid "Copy CPU info"
-msgstr "Αντιγραφή πληροφοριών CPU"
-
-msgid "Bogomips"
-msgstr "Bogomips"
-
-msgid "=== Processor ==="
-msgstr "=== Επεξεργαστής ==="
-
-msgid "Model:"
-msgstr "Μοντέλο:"
-
-msgid "Cores/Threads:"
-msgstr "Πυρήνες/Νήματα:"
-
-msgid "Architecture:"
-msgstr "Αρχιτεκτονική:"
-
-msgid "Bits:"
-msgstr "Bit:"
-
-msgid "Max Speed:"
-msgstr "Μέγιστη ταχύτητα:"
-
-msgid "L3 Cache:"
-msgstr "Κρυφή μνήμη L3:"
-
-msgid "No disk information available"
-msgstr "Δεν είναι διαθέσιμες πληροφορίες δίσκου"
-
-msgid "Mounted Partitions"
-msgstr "Προσαρτημένα διαμερίσματα"
-
-msgid "Mounted at"
-msgstr "Προσαρτημένο σε"
-
-msgid "No GPU information available"
-msgstr "Δεν είναι διαθέσιμες πληροφορίες GPU"
-
-msgid "No GPU devices found"
-msgstr "Δεν βρέθηκαν συσκευές GPU"
-
-msgid "DPI"
-msgstr "DPI"
-
-msgid "GPU"
-msgstr "GPU"
-
-msgid "Device Type"
-msgstr "Τύπος συσκευής"
-
-msgid "No memory information available"
-msgstr "Δεν είναι διαθέσιμες πληροφορίες μνήμης"
-
-msgid "Total Memory:"
-msgstr "Συνολική μνήμη:"
-
-msgid "Copy memory info"
-msgstr "Αντιγραφή πληροφοριών μνήμης"
-
-msgid "used"
-msgstr "σε χρήση"
-
-msgid "ECC"
-msgstr "ECC"
-
-msgid "Swap / ZRAM"
-msgstr "Swap / ZRAM"
-
-msgid "Kernel Settings"
-msgstr "Ρυθμίσεις πυρήνα"
-
-msgid "Swappiness"
-msgstr "Swappiness"
-
-msgid "Cache Pressure"
-msgstr "Πίεση κρυφής μνήμης"
-
-msgid "ZSwap"
-msgstr "ZSwap"
-
-msgid "Compressor"
-msgstr "Συμπιεστής"
-
-msgid "Priority:"
-msgstr "Προτεραιότητα:"
-
-msgid "Compression:"
-msgstr "Συμπίεση:"
-
-msgid "Device:"
-msgstr "Συσκευή:"
-
-msgid "=== Memory ==="
-msgstr "=== Μνήμη ==="
-
-msgid "Usage:"
-msgstr "Χρήση:"
-
-msgid "Capacity:"
-msgstr "Χωρητικότητα:"
-
-msgid "Modules:"
-msgstr "Μονάδες:"
-
-msgid "Slots:"
-msgstr "Θέσεις:"
-
-msgid "No network information available"
-msgstr "Δεν είναι διαθέσιμες πληροφορίες δικτύου"
-
-msgid "No network devices found"
-msgstr "Δεν βρέθηκαν συσκευές δικτύου"
-
-msgid "Unknown Network Device"
-msgstr "Άγνωστη συσκευή δικτύου"
-
-msgid "MAC"
-msgstr "MAC"
-
-msgid "IPv4"
-msgstr "IPv4"
-
-msgid "IPv6"
-msgstr "IPv6"
-
-#, python-brace-format
-msgid "Virtual Networks ({count})"
-msgstr "Εικονικά δίκτυα ({count})"
-
-msgid "Virtual"
-msgstr "Εικονικός"
-
-msgid "Type:"
-msgstr "Τύπος:"
-
-msgid "Driver:"
-msgstr "Πρόγραμμα οδήγησης:"
-
-msgid "MAC:"
-msgstr "MAC:"
-
-msgid "IPv4:"
-msgstr "IPv4:"
-
-msgid "IPv6:"
-msgstr "IPv6:"
-
-msgid "Speed:"
-msgstr "Ταχύτητα:"
-
-msgid "Bus ID:"
-msgstr "Αναγνωριστικό διαύλου:"
-
 msgid "=== AI Support Context ==="
 msgstr "=== Πλαίσιο υποστήριξης AI ==="
+
+msgid "Generated"
+msgstr "Δημιουργήθηκε"
 
 msgid "Paste this below your problem description."
 msgstr "Επικολλήστε αυτό κάτω από την περιγραφή του προβλήματός σας."
 
-msgid "[System]"
-msgstr "[Σύστημα]"
+msgid "System"
+msgstr "Σύστημα"
 
-msgid "Desktop:"
-msgstr "Περιβάλλον εργασίας:"
+msgid "Distro"
+msgstr "Διανομή"
 
-msgid "Package Manager:"
-msgstr "Διαχειριστής πακέτων:"
+msgid "Kernel"
+msgstr "Πυρήνας"
 
-msgid "Uptime:"
-msgstr "Χρόνος λειτουργίας:"
+msgid "Desktop"
+msgstr "Περιβάλλον εργασίας"
 
-msgid "[Hardware]"
-msgstr "[Υλικό]"
+msgid "Package Manager"
+msgstr "Διαχειριστής πακέτων"
 
-msgid "CPU:"
-msgstr "CPU:"
+msgid "Install Date"
+msgstr "Ημερομηνία εγκατάστασης"
 
-msgid "RAM:"
-msgstr "RAM:"
+msgid "Uptime"
+msgstr "Χρόνος λειτουργίας"
 
-msgid "GPU:"
-msgstr "GPU:"
+msgid "Hardware"
+msgstr "Υλικό"
 
-#, python-format
-msgid "GPU#%d:"
-msgstr "GPU#%d:"
+msgid "CPU"
+msgstr "CPU"
 
-msgid "Display:"
-msgstr "Οθόνη:"
+msgid "RAM"
+msgstr "RAM"
 
-msgid "OpenGL:"
-msgstr "OpenGL:"
+msgid "GPU"
+msgstr "GPU"
 
-msgid "Disk:"
-msgstr "Δίσκος:"
+msgid "Display"
+msgstr "Απεικόνιση"
 
-msgid "Root:"
-msgstr "Ριζικό διαμέρισμα:"
+msgid "OpenGL"
+msgstr "OpenGL"
 
-msgid "Audio Server:"
-msgstr "Διακομιστής ήχου:"
+msgid "Disk"
+msgstr "Δίσκος"
 
-msgid "Battery:"
-msgstr "Μπαταρία:"
+msgid "Root Partition"
+msgstr "Ριζικό διαμέρισμα"
 
-msgid "Machine:"
-msgstr "Υπολογιστής:"
+msgid "Audio Server"
+msgstr "Διακομιστής ήχου"
 
-msgid "[Network & Bluetooth]"
-msgstr "[Δίκτυο & Bluetooth]"
+msgid "Battery"
+msgstr "Μπαταρία"
 
-msgid "Bluetooth:"
-msgstr "Bluetooth:"
+msgid "Machine"
+msgstr "Υπολογιστής"
+
+msgid "Network & Bluetooth"
+msgstr "Δίκτυο & Bluetooth"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
@@ -1415,14 +91,17 @@ msgstr "Wi-Fi"
 msgid "Ethernet"
 msgstr "Ethernet"
 
-msgid "[Drivers]"
-msgstr "[Προγράμματα οδήγησης]"
+msgid "Network"
+msgstr "Δίκτυο"
+
+msgid "Drivers"
+msgstr "Προγράμματα οδήγησης"
 
 msgid "mhwd:"
 msgstr "mhwd:"
 
-msgid "Kernels:"
-msgstr "Πυρήνες:"
+msgid "Kernels"
+msgstr "Πυρήνες"
 
 msgid "[PCI Bus — lspci]"
 msgstr "[Δίαυλος PCI — lspci]"
@@ -1436,9 +115,6 @@ msgstr "[Πρόσφατα σφάλματα — dmesg]"
 msgid "[Recent Errors — journal]"
 msgstr "[Πρόσφατα σφάλματα — ημερολόγιο]"
 
-msgid "Network & Bluetooth"
-msgstr "Δίκτυο & Bluetooth"
-
 msgid "Wi-Fi, Ethernet, Bluetooth pairing/audio."
 msgstr "Wi-Fi, Ethernet, σύζευξη/ήχος Bluetooth."
 
@@ -1448,6 +124,9 @@ msgstr "Γραφικά και οθόνη"
 msgid "GPU drivers, hybrid graphics, scaling, multi-monitor."
 msgstr ""
 "Προγράμματα οδήγησης GPU, υβριδικά γραφικά, κλιμάκωση, πολλαπλές οθόνες."
+
+msgid "Audio"
+msgstr "Ήχος"
 
 msgid "Sound, microphone, PipeWire/PulseAudio."
 msgstr "Ήχος, μικρόφωνο, PipeWire/PulseAudio."
@@ -1684,3 +363,1057 @@ msgstr "Γενικό ζήτημα (πλήρες στιγμιότυπο)"
 
 msgid "Anything not covered — includes full report"
 msgstr "Οτιδήποτε δεν καλύπτεται — περιλαμβάνει πλήρη αναφορά"
+
+msgid "Skip to content"
+msgstr "Μετάβαση στο περιεχόμενο"
+
+msgid "Hardware Report"
+msgstr "Αναφορά υλικού"
+
+msgid "Search sections..."
+msgstr "Αναζήτηση τμημάτων..."
+
+msgid "Visit BigLinux website"
+msgstr "Επισκεφθείτε την ιστοσελίδα του BigLinux"
+
+msgid "Main Navigation"
+msgstr "Κύρια πλοήγηση"
+
+msgid "This section could not be shown."
+msgstr "Δεν ήταν δυνατή η εμφάνιση αυτού του τμήματος."
+
+msgid ""
+"View device info on Linux Hardware Database\n"
+"See driver compatibility and troubleshooting tips"
+msgstr ""
+"Δείτε πληροφορίες συσκευής στη Βάση Δεδομένων Υλικού Linux\n"
+"Δείτε τη συμβατότητα προγραμμάτων οδήγησης και συμβουλές για την επίλυση "
+"προβλημάτων"
+
+msgid "info"
+msgstr "πληροφορίες"
+
+msgid "Usage Overview"
+msgstr "Επισκόπηση χρήσης"
+
+msgid "Memory RAM"
+msgstr "Μνήμη RAM"
+
+msgid "Used"
+msgstr "Σε χρήση"
+
+msgid "Size"
+msgstr "Μέγεθος"
+
+msgid "Free"
+msgstr "Ελεύθερο"
+
+msgid "System Info"
+msgstr "Πληροφορίες συστήματος"
+
+msgid "Video"
+msgstr "Βίντεο"
+
+msgid "Cache"
+msgstr "Κρυφή μνήμη"
+
+msgid "Technical Details"
+msgstr "Τεχνικές λεπτομέρειες"
+
+msgid "Thread"
+msgstr "Νήμα"
+
+msgid "Thread Speeds"
+msgstr "Ταχύτητες νημάτων"
+
+msgid "CPU Flags"
+msgstr "Σημαίες CPU"
+
+msgid "CPU Vulnerabilities"
+msgstr "Ευπάθειες CPU"
+
+msgid "Advanced Information"
+msgstr "Προηγμένες πληροφορίες"
+
+msgid "No GPU devices found"
+msgstr "Δεν βρέθηκαν συσκευές GPU"
+
+msgid "Unknown GPU"
+msgstr "Άγνωστη GPU"
+
+msgid "Monitors"
+msgstr "Οθόνες"
+
+msgid "N/A"
+msgstr "N/A"
+
+msgid "Memory Usage"
+msgstr "Χρήση μνήμης"
+
+msgid "Total"
+msgstr "Σύνολο"
+
+msgid "General Information"
+msgstr "Γενικές πληροφορίες"
+
+msgid "Memory Modules"
+msgstr "Μονάδες μνήμης"
+
+msgid "Swap / ZRAM"
+msgstr "Swap / ZRAM"
+
+msgid "Kernel Settings"
+msgstr "Ρυθμίσεις πυρήνα"
+
+msgid "No storage drives found"
+msgstr "Δεν βρέθηκαν δίσκοι αποθήκευσης"
+
+msgid "Total Storage"
+msgstr "Συνολικός αποθηκευτικός χώρος"
+
+msgid "Storage Devices"
+msgstr "Συσκευές αποθήκευσης"
+
+msgid "Unknown Drive"
+msgstr "Άγνωστος δίσκος"
+
+msgid "Mounted Partitions"
+msgstr "Προσαρτημένα διαμερίσματα"
+
+msgid "Compilers"
+msgstr "Μεταγλωττιστές"
+
+msgid "Top Processes"
+msgstr "Κορυφαίες διεργασίες"
+
+msgid "Active Repositories"
+msgstr "Ενεργά αποθετήρια"
+
+msgid "Packages & Repositories"
+msgstr "Πακέτα και αποθετήρια"
+
+msgid "No audio devices found"
+msgstr "Δεν βρέθηκαν ηχητικές συσκευές"
+
+msgid "No network devices found"
+msgstr "Δεν βρέθηκαν συσκευές δικτύου"
+
+#, python-brace-format
+msgid "Virtual Networks ({count})"
+msgstr "Εικονικά δίκτυα ({count})"
+
+msgid "No battery detected (Desktop system)"
+msgstr "Δεν ανιχνεύθηκε μπαταρία (επιτραπέζιο σύστημα)"
+
+msgid "No Bluetooth devices detected"
+msgstr "Δεν ανιχνεύθηκαν συσκευές Bluetooth"
+
+msgid "Connected Devices"
+msgstr "Συνδεδεμένες συσκευές"
+
+msgid "USB Hubs & Controllers"
+msgstr "Διανομείς και ελεγκτές USB"
+
+msgid "No USB devices found"
+msgstr "Δεν βρέθηκαν συσκευές USB"
+
+#, python-brace-format
+msgid "System USB Controllers ({count} device)"
+msgid_plural "System USB Controllers ({count} devices)"
+msgstr[0] "Ελεγκτές USB συστήματος ({count} συσκευή)"
+msgstr[1] "Ελεγκτές USB συστήματος ({count} συσκευές)"
+
+msgid "No PCI devices detected"
+msgstr "Δεν ανιχνεύθηκαν συσκευές PCI"
+
+#, python-brace-format
+msgid "System Controllers & Bridges ({count} device)"
+msgid_plural "System Controllers & Bridges ({count} devices)"
+msgstr[0] "Ελεγκτές συστήματος και γέφυρες ({count} συσκευή)"
+msgstr[1] "Ελεγκτές συστήματος και γέφυρες ({count} συσκευές)"
+
+msgid "No webcams detected"
+msgstr "Δεν ανιχνεύθηκαν κάμερες web"
+
+msgid "No printers configured"
+msgstr "Δεν έχουν ρυθμιστεί εκτυπωτές"
+
+msgid "Printing"
+msgstr "Εκτύπωση"
+
+msgid "Disabled"
+msgstr "Απενεργοποιημένο"
+
+msgid "Idle"
+msgstr "Αδρανής"
+
+msgid "Default"
+msgstr "Προεπιλογή"
+
+msgid "Printer Details"
+msgstr "Λεπτομέρειες εκτυπωτή"
+
+msgid "No sensor data available"
+msgstr "Δεν είναι διαθέσιμα δεδομένα αισθητήρα"
+
+msgid "System Temperatures"
+msgstr "Θερμοκρασίες συστήματος"
+
+msgid "Fan Speeds"
+msgstr "Ταχύτητες ανεμιστήρα"
+
+msgid "Detailed Sensor Data (sensors)"
+msgstr "Αναλυτικά δεδομένα αισθητήρων (sensors)"
+
+msgid "No additional information available"
+msgstr "Δεν είναι διαθέσιμες επιπλέον πληροφορίες"
+
+msgid "Mounted on"
+msgstr "Προσαρτημένο σε"
+
+msgid "Upload timed out. Please check your internet connection and try again."
+msgstr ""
+"Λήξη χρονικού ορίου μεταφόρτωσης. Παρακαλώ ελέγξτε τη σύνδεσή σας στο "
+"διαδίκτυο και δοκιμάστε ξανά."
+
+msgid "The curl command was not found. Please install curl."
+msgstr "Η εντολή curl δεν βρέθηκε. Παρακαλώ εγκαταστήστε το curl."
+
+msgid "Failed to upload the file. Please check your internet connection."
+msgstr ""
+"Αποτυχία μεταφόρτωσης του αρχείου. Ελέγξτε τη σύνδεσή σας στο διαδίκτυο."
+
+msgid "The server did not return a valid URL. Please try again."
+msgstr ""
+"Ο διακομιστής δεν επέστρεψε έγκυρη διεύθυνση URL. Παρακαλώ δοκιμάστε ξανά."
+
+msgid ""
+"The filebin.net service is temporarily under maintenance. Please try again "
+"in a few minutes or use the HTML export option."
+msgstr ""
+"Η υπηρεσία filebin.net βρίσκεται προσωρινά σε συντήρηση. Παρακαλώ δοκιμάστε "
+"ξανά σε λίγα λεπτά ή χρησιμοποιήστε την επιλογή εξαγωγής HTML."
+
+msgid ""
+"The filebin.net server is temporarily unavailable. Please try again later or "
+"use the HTML export option."
+msgstr ""
+"Ο διακομιστής filebin.net είναι προσωρινά μη διαθέσιμος. Παρακαλώ δοκιμάστε "
+"ξανά αργότερα ή χρησιμοποιήστε την επιλογή εξαγωγής HTML."
+
+msgid ""
+"The filebin.net server returned an unexpected response. Please try again "
+"later or use the HTML export option."
+msgstr ""
+"Ο διακομιστής filebin.net επέστρεψε μια απροσδόκητη απάντηση. Παρακαλώ "
+"δοκιμάστε ξανά αργότερα ή χρησιμοποιήστε την επιλογή εξαγωγής HTML."
+
+#, python-brace-format
+msgid "{label}:"
+msgstr "{label}:"
+
+msgid ""
+"Upload the hardware report, without serial numbers, MAC or IP addresses, to "
+"filebin.net and print its link"
+msgstr ""
+"Μεταφόρτωση της αναφοράς υλικού, χωρίς σειριακούς αριθμούς και διευθύνσεις "
+"MAC ή IP, στο filebin.net και εμφάνιση του συνδέσμου της"
+
+msgid ""
+"Save the hardware report, without serial numbers, MAC or IP addresses, to "
+"FILE"
+msgstr ""
+"Αποθήκευση της αναφοράς υλικού, χωρίς σειριακούς αριθμούς και διευθύνσεις "
+"MAC ή IP, στο ΑΡΧΕΙΟ"
+
+msgid "FILE"
+msgstr "ΑΡΧΕΙΟ"
+
+msgid ""
+"View detailed hardware information and share diagnostic reports.\n"
+"\n"
+"Collect comprehensive system data including CPU, GPU, memory, storage, "
+"network, and more. Export reports to HTML or share online."
+msgstr ""
+"Δείτε λεπτομερείς πληροφορίες υλικού και μοιραστείτε αναφορές διαγνωστικών.\n"
+"\n"
+"Συλλέξτε ολοκληρωμένα δεδομένα συστήματος, συμπεριλαμβανομένων CPU, GPU, "
+"μνήμης, αποθήκευσης, δικτύου και άλλων. Εξαγάγετε αναφορές σε HTML ή "
+"μοιραστείτε online."
+
+msgid "Special Thanks"
+msgstr "Ειδικές ευχαριστίες"
+
+#, python-brace-format
+msgid ""
+"<p>Big Hardware Info {version} - Complete Rewrite:</p><ul><li>Comprehensive "
+"hardware detection</li><li>Export to HTML with modern design</li><li>Online "
+"sharing via filebin.net</li><li>Syntax highlighting for system files</"
+"li><li>USB/PCIe device distinction</li></ul>"
+msgstr ""
+"<p>Big Hardware Info {version} - Πλήρης επανεγγραφή:</p><ul><li>Ολοκληρωμένη "
+"ανίχνευση υλικού</li><li>Εξαγωγή σε HTML με σύγχρονο σχεδιασμό</"
+"li><li>Κοινοποίηση στο διαδίκτυο μέσω του filebin.net</li><li>Επισήμανση "
+"σύνταξης για αρχεία συστήματος</li><li>Διάκριση συσκευών USB/PCIe</li></ul>"
+
+msgid "Summary"
+msgstr "Σύνοψη"
+
+msgid "AI Help"
+msgstr "Βοήθεια AI"
+
+msgid "Processor"
+msgstr "Επεξεργαστής"
+
+msgid "Graphics"
+msgstr "Γραφικά"
+
+msgid "Webcams"
+msgstr "Κάμερες web"
+
+msgid "Motherboard"
+msgstr "Μητρική πλακέτα"
+
+msgid "Memory"
+msgstr "Μνήμη"
+
+msgid "Storage"
+msgstr "Αποθήκευση"
+
+msgid "USB Components"
+msgstr "Εξαρτήματα USB"
+
+msgid "PCI Devices"
+msgstr "Συσκευές PCI"
+
+msgid "Printers"
+msgstr "Εκτυπωτές"
+
+msgid "Sensors"
+msgstr "Αισθητήρες"
+
+msgid "More Info"
+msgstr "Περισσότερες πληροφορίες"
+
+msgid "Unknown Device"
+msgstr "Άγνωστη συσκευή"
+
+msgid "Category"
+msgstr "Κατηγορία"
+
+msgid "Driver"
+msgstr "Πρόγραμμα οδήγησης"
+
+msgid "Kernel Module"
+msgstr "Μονάδα πυρήνα"
+
+msgid "Class ID"
+msgstr "Αναγνωριστικό κλάσης"
+
+msgid "Bus ID"
+msgstr "Αναγνωριστικό διαύλου"
+
+msgid "Chip ID"
+msgstr "Αναγνωριστικό chip"
+
+msgid "Rev"
+msgstr "Rev"
+
+#, python-format
+msgid "%(cores)s cores, %(threads)s threads"
+msgstr "%(cores)s πυρήνες, %(threads)s νήματα"
+
+#, python-format
+msgid "%(base)s/%(boost)s MHz (base/boost)"
+msgstr "%(base)s/%(boost)s MHz (βασική/boost)"
+
+#, python-format
+msgid "Max: %s MHz"
+msgstr "Μέγ.: %s MHz"
+
+msgid "Cores"
+msgstr "Πυρήνες"
+
+msgid "Architecture"
+msgstr "Αρχιτεκτονική"
+
+msgid "Bits"
+msgstr "Bit"
+
+msgid "Speed"
+msgstr "Ταχύτητα"
+
+msgid "Generation"
+msgstr "Γενιά"
+
+msgid "Process"
+msgstr "Τεχνολογία κατασκευής"
+
+msgid "Built"
+msgstr "Κατασκευή"
+
+msgid "Scaling"
+msgstr "Κλιμάκωση"
+
+msgid "Type"
+msgstr "Τύπος"
+
+msgid "Family"
+msgstr "Οικογένεια"
+
+msgid "Model ID"
+msgstr "Αναγνωριστικό μοντέλου"
+
+msgid "Stepping"
+msgstr "Stepping"
+
+msgid "Microcode"
+msgstr "Μικροκώδικας"
+
+msgid "Shared"
+msgstr "Κοινόχρηστη"
+
+msgid "Vendor"
+msgstr "Προμηθευτής"
+
+msgid "Driver Version"
+msgstr "Έκδοση προγράμματος οδήγησης"
+
+msgid "Video Memory"
+msgstr "Μνήμη βίντεο"
+
+msgid "Active Ports"
+msgstr "Ενεργές θύρες"
+
+msgid "Empty Ports"
+msgstr "Κενές θύρες"
+
+msgid "Monitor"
+msgstr "Οθόνη"
+
+msgid "Model"
+msgstr "Μοντέλο"
+
+msgid "Resolution"
+msgstr "Ανάλυση"
+
+msgid "Refresh Rate"
+msgstr "Ρυθμός ανανέωσης"
+
+msgid "Diagonal"
+msgstr "Διαγώνιος"
+
+msgid "Aspect Ratio"
+msgstr "Αναλογία διαστάσεων"
+
+msgid "Gamma"
+msgstr "Γάμμα"
+
+msgid "Built Year"
+msgstr "Έτος κατασκευής"
+
+msgid "Max Resolution"
+msgstr "Μέγιστη ανάλυση"
+
+msgid "Min Resolution"
+msgstr "Ελάχιστη ανάλυση"
+
+msgid "Serial"
+msgstr "Σειριακός αριθμός"
+
+msgid "Mapped"
+msgstr "Αντιστοιχισμένο"
+
+msgid "Version"
+msgstr "Έκδοση"
+
+msgid "Layers"
+msgstr "Επίπεδα"
+
+msgid "Device"
+msgstr "Συσκευή"
+
+msgid "Device Type"
+msgstr "Τύπος συσκευής"
+
+msgid "Display Server"
+msgstr "Διακομιστής απεικόνισης"
+
+msgid "With"
+msgstr "Με"
+
+msgid "Compositor"
+msgstr "Συνθέτης"
+
+msgid "Driver Loaded"
+msgstr "Φορτωμένο πρόγραμμα οδήγησης"
+
+msgid "Compatibility"
+msgstr "Συμβατότητα"
+
+msgid "GLX Version"
+msgstr "Έκδοση GLX"
+
+msgid "Direct Render"
+msgstr "Άμεση απόδοση"
+
+msgid "Renderer"
+msgstr "Μηχανή απόδοσης"
+
+msgid "Platforms"
+msgstr "Πλατφόρμες"
+
+msgid "Capacity"
+msgstr "Χωρητικότητα"
+
+msgid "Modules"
+msgstr "Μονάδες"
+
+msgid "Slots"
+msgstr "Θέσεις"
+
+msgid "Max Module Size"
+msgstr "Μέγιστο μέγεθος μονάδας"
+
+#, python-format
+msgid "%(actual)s (Spec: %(spec)s)"
+msgstr "%(actual)s (προδιαγραφή: %(spec)s)"
+
+msgid "Unknown"
+msgstr "Άγνωστο"
+
+msgid "Slot"
+msgstr "Θέση"
+
+msgid "Volts"
+msgstr "Βολτ"
+
+msgid "Manufacturer"
+msgstr "Κατασκευαστής"
+
+msgid "Part Number"
+msgstr "Αριθμός μέρους"
+
+msgid "Swappiness"
+msgstr "Swappiness"
+
+msgid "Cache Pressure"
+msgstr "Πίεση κρυφής μνήμης"
+
+msgid "ZSwap"
+msgstr "ZSwap"
+
+msgid "Compressor"
+msgstr "Συμπιεστής"
+
+msgid "Swap"
+msgstr "Swap"
+
+msgid "Priority"
+msgstr "Προτεραιότητα"
+
+msgid "Compression"
+msgstr "Συμπίεση"
+
+msgid "Lanes"
+msgstr "Λωρίδες"
+
+msgid "Temp"
+msgstr "Θερμοκρασία"
+
+msgid "Firmware"
+msgstr "Υλικολογισμικό"
+
+msgid "Hostname"
+msgstr "Όνομα υπολογιστή"
+
+msgid "Window Manager"
+msgstr "Διαχειριστής παραθύρων"
+
+msgid "Shell"
+msgstr "Κέλυφος"
+
+msgid "Init System"
+msgstr "Σύστημα αρχικοποίησης"
+
+msgid "Session Type"
+msgstr "Τύπος συνεδρίας"
+
+msgid "Display Manager"
+msgstr "Διαχειριστής οθόνης"
+
+msgid "Processes"
+msgstr "Διεργασίες"
+
+msgid "Packages"
+msgstr "Πακέτα"
+
+msgid "CPU Usage"
+msgstr "Χρήση CPU"
+
+msgid "BIOS Vendor"
+msgstr "Προμηθευτής BIOS"
+
+msgid "BIOS Version"
+msgstr "Έκδοση BIOS"
+
+msgid "BIOS Date"
+msgstr "Ημερομηνία BIOS"
+
+msgid "Board Serial"
+msgstr "Σειριακός αριθμός μητρικής"
+
+msgid "Charging"
+msgstr "Φορτίζει"
+
+msgid "Discharging"
+msgstr "Αποφορτίζεται"
+
+msgid "Full"
+msgstr "Πλήρως φορτισμένη"
+
+msgid "Not charging"
+msgstr "Δεν φορτίζει"
+
+msgid "Condition"
+msgstr "Κατάσταση"
+
+msgid "Cycles"
+msgstr "Κύκλοι"
+
+msgid "Voltage"
+msgstr "Τάση"
+
+msgid "Min Voltage"
+msgstr "Ελάχιστη τάση"
+
+msgid "Unknown Audio Device"
+msgstr "Άγνωστη συσκευή ήχου"
+
+msgid "Unknown Network Device"
+msgstr "Άγνωστη συσκευή δικτύου"
+
+msgid "Interface"
+msgstr "Διεπαφή"
+
+msgid "Unknown Bluetooth Device"
+msgstr "Άγνωστη συσκευή Bluetooth"
+
+msgid "Class"
+msgstr "Κλάση"
+
+msgid "Mode"
+msgstr "Λειτουργία"
+
+msgid "Ports"
+msgstr "Θύρες"
+
+msgid "Power"
+msgstr "Κατανάλωση ισχύος"
+
+msgid "Device ID"
+msgstr "Αναγνωριστικό συσκευής"
+
+msgid "Bus"
+msgstr "Δίαυλος"
+
+msgid "Format"
+msgstr "Μορφή"
+
+msgid "Colorspace"
+msgstr "Χώρος χρωμάτων"
+
+msgid "Max FPS"
+msgstr "Μέγιστο FPS"
+
+msgid "No SDIO devices detected"
+msgstr "Δεν ανιχνεύθηκαν συσκευές SDIO"
+
+msgid "SDIO"
+msgstr "SDIO"
+
+msgid "Mhwd driver"
+msgstr "Πρόγραμμα οδήγησης Mhwd"
+
+msgid "Mhwd kernel"
+msgstr "Πυρήνας Mhwd"
+
+msgid "Cmdline"
+msgstr "Γραμμή εντολών"
+
+msgid "ACPI Interrupts"
+msgstr "Διακοπές ACPI"
+
+msgid "dmesg (errors)"
+msgstr "dmesg (σφάλματα)"
+
+msgid "journalctl (errors)"
+msgstr "journalctl (σφάλματα)"
+
+msgid "Collecting Administrator Data"
+msgstr "Συλλογή δεδομένων διαχειριστή"
+
+msgid "Reading the hardware details only the administrator can see..."
+msgstr "Ανάγνωση των στοιχείων υλικού που βλέπει μόνο ο διαχειριστής..."
+
+msgid "Hide"
+msgstr "Απόκρυψη"
+
+msgid "Failed to collect admin data"
+msgstr "Αποτυχία συλλογής δεδομένων διαχειριστή"
+
+msgid "Could not collect the data that needs administrator access."
+msgstr ""
+"Δεν ήταν δυνατή η συλλογή των δεδομένων που απαιτούν πρόσβαση διαχειριστή."
+
+msgid "Close"
+msgstr "Κλείσιμο"
+
+msgid "Admin Access Unavailable"
+msgstr "Μη διαθέσιμη πρόσβαση διαχειριστή"
+
+msgid "The pkexec command is not available on this system."
+msgstr "Η εντολή pkexec δεν είναι διαθέσιμη σε αυτό το σύστημα."
+
+msgid "OK"
+msgstr "Εντάξει"
+
+msgid "Copy to clipboard"
+msgstr "Αντιγραφή στο πρόχειρο"
+
+msgid "Copied to clipboard"
+msgstr "Αντιγράφηκε στο πρόχειρο"
+
+msgid "Copy device info"
+msgstr "Αντιγραφή πληροφοριών συσκευής"
+
+msgid "Share Report Online"
+msgstr "Κοινοποίηση αναφοράς στο διαδίκτυο"
+
+msgid ""
+"Your hardware report will be uploaded to filebin.net, a public file hosting "
+"service.\n"
+"\n"
+"The generated link will be publicly accessible for 6 days."
+msgstr ""
+"Η αναφορά υλικού σας θα μεταφορτωθεί στο filebin.net, μια δημόσια υπηρεσία "
+"φιλοξενίας αρχείων.\n"
+"\n"
+"Ο παραγόμενος σύνδεσμος θα είναι δημόσια προσβάσιμος για 6 ημέρες."
+
+msgid "Export Hardware Report"
+msgstr "Εξαγωγή αναφοράς υλικού"
+
+msgid "Your hardware report will be saved as an HTML file."
+msgstr "Η αναφορά υλικού σας θα αποθηκευτεί ως αρχείο HTML."
+
+msgid ""
+"Sensitive data (serial numbers, MAC addresses) can be included. For privacy, "
+"it's recommended to exclude them when sharing."
+msgstr ""
+"Ευαίσθητα δεδομένα (σειριακοί αριθμοί, διευθύνσεις MAC) μπορεί να "
+"περιλαμβάνονται. Για λόγους ιδιωτικότητας, συνιστάται να τα αποκλείσετε κατά "
+"την κοινοποίηση."
+
+msgid "Include sensitive information"
+msgstr "Συμπερίληψη ευαίσθητων πληροφοριών"
+
+msgid "Cancel"
+msgstr "Ακύρωση"
+
+msgid "Share"
+msgstr "Κοινοποίηση"
+
+msgid "Export"
+msgstr "Εξαγωγή"
+
+msgid "HTML files"
+msgstr "Αρχεία HTML"
+
+msgid "Uploading Report"
+msgstr "Μεταφόρτωση αναφοράς"
+
+msgid "Generating and uploading your hardware report..."
+msgstr "Δημιουργία και μεταφόρτωση της αναφοράς υλικού σας..."
+
+msgid "Nothing Was Shared"
+msgstr "Δεν κοινοποιήθηκε τίποτα"
+
+msgid "Report Uploaded Successfully"
+msgstr "Η αναφορά μεταφορτώθηκε με επιτυχία"
+
+msgid "Your report has been uploaded. The link is available for 6 days."
+msgstr ""
+"Η αναφορά σας μεταφορτώθηκε. Ο σύνδεσμος είναι διαθέσιμος για 6 ημέρες."
+
+msgid "Copy URL to clipboard"
+msgstr "Αντιγραφή URL στο πρόχειρο"
+
+msgid "Tip: Click the copy button or select the URL to copy it."
+msgstr ""
+"Συμβουλή: Κάντε κλικ στο κουμπί αντιγραφής ή επιλέξτε το URL για να το "
+"αντιγράψετε."
+
+msgid "Open in Browser"
+msgstr "Άνοιγμα στον περιηγητή"
+
+msgid "Upload Failed"
+msgstr "Η μεταφόρτωση απέτυχε"
+
+msgid ""
+"Could not upload the report:\n"
+"\n"
+msgstr ""
+"Δεν ήταν δυνατή η μεταφόρτωση της αναφοράς:\n"
+"\n"
+
+msgid "Exporting Report"
+msgstr "Εξαγωγή αναφοράς"
+
+msgid "Collecting the hardware data and writing the report..."
+msgstr "Συλλογή των δεδομένων υλικού και σύνταξη της αναφοράς..."
+
+msgid "Export Failed"
+msgstr "Η εξαγωγή απέτυχε"
+
+msgid ""
+"Could not export the report:\n"
+"\n"
+msgstr ""
+"Δεν ήταν δυνατή η εξαγωγή της αναφοράς:\n"
+"\n"
+
+msgid "Report Exported"
+msgstr "Η αναφορά εξήχθη"
+
+msgid ""
+"Report saved successfully to:\n"
+"\n"
+msgstr ""
+"Η αναφορά αποθηκεύτηκε επιτυχώς στο:\n"
+"\n"
+
+#, python-format
+msgid "About %s"
+msgstr "Σχετικά με το %s"
+
+msgid "Categories"
+msgstr "Κατηγορίες"
+
+msgid "Refresh hardware information (Ctrl+R)"
+msgstr "Ανανέωση πληροφοριών υλικού (Ctrl+R)"
+
+msgid "Collect restricted data (requires admin)"
+msgstr "Συλλογή περιορισμένων δεδομένων (απαιτεί διαχειριστικά δικαιώματα)"
+
+msgid "Search..."
+msgstr "Αναζήτηση..."
+
+msgid "Export Report"
+msgstr "Εξαγωγή αναφοράς"
+
+msgid "Share Online"
+msgstr "Κοινοποίηση στο διαδίκτυο"
+
+msgid "About"
+msgstr "Σχετικά"
+
+msgid "Main Menu"
+msgstr "Κύριο μενού"
+
+msgid "Collecting hardware information..."
+msgstr "Συλλογή πληροφοριών υλικού..."
+
+msgid "Could not collect hardware information"
+msgstr "Δεν ήταν δυνατή η συλλογή πληροφοριών υλικού"
+
+msgid "Failed to open browser"
+msgstr "Αποτυχία ανοίγματος του προγράμματος περιήγησης"
+
+msgid "Requires Administrator"
+msgstr "Απαιτούνται δικαιώματα διαχειριστή"
+
+#, python-brace-format
+msgid "Click to run as administrator and show {field}"
+msgstr "Κάντε κλικ για εκτέλεση ως διαχειριστής και εμφάνιση {field}"
+
+msgid "Administrator Access Required"
+msgstr "Απαιτείται πρόσβαση διαχειριστή"
+
+msgid ""
+"Some hardware information requires administrator privileges to access. Do "
+"you want to reload with elevated access?"
+msgstr ""
+"Ορισμένες πληροφορίες υλικού απαιτούν δικαιώματα διαχειριστή. Θέλετε να "
+"γίνει επαναφόρτωση με αυξημένα δικαιώματα;"
+
+msgid "Reload as Admin"
+msgstr "Επαναφόρτωση ως διαχειριστής"
+
+msgid "Copy category data to clipboard"
+msgstr "Αντιγραφή δεδομένων κατηγορίας στο πρόχειρο"
+
+#, python-format
+msgid "Show prompt list (%d available)"
+msgstr "Εμφάνιση λίστας προτροπών (%d διαθέσιμες)"
+
+msgid "AI Help — Ready Prompts"
+msgstr "Βοήθεια AI — Έτοιμες προτροπές"
+
+#, python-format
+msgid ""
+"%(n)d ready prompts for common Linux desktop issues (Wi-Fi, suspend, GPU, "
+"audio, updates…). Click a row to review and copy. Replies in %(lang)s; "
+"sensitive data (MAC, IP, serial) is removed before sharing."
+msgstr ""
+"%(n)d έτοιμες προτροπές για συνηθισμένα προβλήματα του Linux σε "
+"επιτραπέζιους υπολογιστές (Wi-Fi, αναστολή, GPU, ήχος, ενημερώσεις…). Κάντε "
+"κλικ σε μια γραμμή για να την ελέγξετε και να την αντιγράψετε. Γλώσσα "
+"απαντήσεων: %(lang)s· τα ευαίσθητα δεδομένα (MAC, IP, σειριακός αριθμός) "
+"αφαιρούνται πριν από την κοινοποίηση."
+
+msgid "Filter prompts (e.g. wifi, suspend, nvidia, pacman)…"
+msgstr "Φίλτρο προτροπών (π.χ. wifi, αναστολή, nvidia, pacman)…"
+
+msgid "Copy prompt to clipboard"
+msgstr "Αντιγραφή προτροπής στο πρόχειρο"
+
+msgid "Open editor / preview"
+msgstr "Άνοιγμα επεξεργαστή / προεπισκόπηση"
+
+#, python-format
+msgid "Edit the <fill in> placeholders, then press Copy. Reply in %(lang)s."
+msgstr ""
+"Συμπληρώστε τα πεδία <fill in> και πατήστε «Αντιγραφή». Γλώσσα απάντησης: "
+"%(lang)s."
+
+msgid "Reset"
+msgstr "Επαναφορά"
+
+msgid "Restore the original template"
+msgstr "Επαναφορά του αρχικού προτύπου"
+
+msgid "Copy"
+msgstr "Αντιγραφή"
+
+msgid "No motherboard information available"
+msgstr "Δεν είναι διαθέσιμες πληροφορίες για τη μητρική πλακέτα"
+
+msgid "Hardware Devices"
+msgstr "Συσκευές υλικού"
+
+msgid "Configure printers in System Settings"
+msgstr "Ρυθμίστε εκτυπωτές στις Ρυθμίσεις Συστήματος"
+
+msgid ""
+"Save a complete HTML report of your hardware to share with support or keep "
+"for reference."
+msgstr ""
+"Αποθηκεύστε μια πλήρη αναφορά HTML του υλικού σας για να τη μοιραστείτε με "
+"την υποστήριξη ή να την κρατήσετε για αναφορά."
+
+msgid ""
+"Upload your hardware report to get a shareable link for forums or support "
+"tickets."
+msgstr ""
+"Μεταφορτώστε την αναφορά υλικού σας για να λάβετε σύνδεσμο κοινοποίησης για "
+"φόρουμ ή αιτήματα υποστήριξης."
+
+msgid "Usage"
+msgstr "Χρήση"
+
+msgid "No system information available"
+msgstr "Δεν είναι διαθέσιμες πληροφορίες συστήματος"
+
+#, python-brace-format
+msgid "{count} port"
+msgid_plural "{count} ports"
+msgstr[0] "{count} θύρα"
+msgstr[1] "{count} θύρες"
+
+#, python-format
+msgid "Driver: %s"
+msgstr "Πρόγραμμα οδήγησης: %s"
+
+#, python-format
+msgid "Search Results for \"%s\""
+msgstr "Αποτελέσματα αναζήτησης για «%s»"
+
+msgid "System Memory"
+msgstr "Μνήμη συστήματος"
+
+msgid "System Information"
+msgstr "Πληροφορίες συστήματος"
+
+#, python-format
+msgid "Interface: %s"
+msgstr "Διεπαφή: %s"
+
+#, python-format
+msgid "Size: %s"
+msgstr "Μέγεθος: %s"
+
+msgid "Distribution"
+msgstr "Διανομή"
+
+#, python-format
+msgid "Kernel: %s"
+msgstr "Πυρήνας: %s"
+
+msgid "No results found"
+msgstr "Δεν βρέθηκαν αποτελέσματα"
+
+msgid "Try a different search term"
+msgstr "Δοκιμάστε έναν διαφορετικό όρο αναζήτησης"
+
+msgid "Copy content to clipboard"
+msgstr "Αντιγραφή περιεχομένου στο πρόχειρο"
+
+#, python-format
+msgid "... %d more line hidden"
+msgid_plural "... %d more lines hidden"
+msgstr[0] "... ακόμη %d κρυφή γραμμή"
+msgstr[1] "... ακόμη %d κρυφές γραμμές"
+
+msgid "Show all"
+msgstr "Εμφάνιση όλων"
+
+msgid "Show less"
+msgstr "Εμφάνιση λιγότερων"
+
+#, python-format
+msgid "Showing all %d line"
+msgid_plural "Showing all %d lines"
+msgstr[0] "Εμφανίζεται %d γραμμή"
+msgstr[1] "Εμφανίζονται και οι %d γραμμές"
+
+msgid "No audio information available"
+msgstr "Δεν είναι διαθέσιμες πληροφορίες ήχου"
+
+msgid "No CPU information available"
+msgstr "Δεν είναι διαθέσιμες πληροφορίες CPU"
+
+msgid "Copy CPU info"
+msgstr "Αντιγραφή πληροφοριών CPU"
+
+msgid "No disk information available"
+msgstr "Δεν είναι διαθέσιμες πληροφορίες δίσκου"
+
+msgid "No GPU information available"
+msgstr "Δεν είναι διαθέσιμες πληροφορίες GPU"
+
+msgid "No memory information available"
+msgstr "Δεν είναι διαθέσιμες πληροφορίες μνήμης"
+
+msgid "Total Memory"
+msgstr "Συνολική μνήμη"
+
+msgid "Copy memory info"
+msgstr "Αντιγραφή πληροφοριών μνήμης"
+
+#, python-brace-format
+msgid "{percent}% in use"
+msgstr "{percent}% σε χρήση"
+
+msgid "No network information available"
+msgstr "Δεν είναι διαθέσιμες πληροφορίες δικτύου"

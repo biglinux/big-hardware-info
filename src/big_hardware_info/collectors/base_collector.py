@@ -9,6 +9,7 @@ import shutil
 import subprocess
 import tempfile
 from abc import ABC, abstractmethod
+from collections.abc import Callable
 
 logger = logging.getLogger(__name__)
 
@@ -124,6 +125,16 @@ class BaseCollector(ABC):
         except OSError as e:
             logger.error(f"Error running command {command}: {e}")
             return None, "", str(e)
+
+    def parse_command_lines(
+        self, command: list, parse: Callable[[str], dict | None]
+    ) -> list[dict]:
+        """Run command and keep what parse makes of each non-blank output line."""
+        success, stdout, _stderr = self.run_command(command)
+        if not success:
+            return []
+        records = (parse(line) for line in stdout.splitlines() if line.strip())
+        return [record for record in records if record]
 
     def command_exists(self, command: str) -> bool:
         """

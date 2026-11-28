@@ -9,14 +9,14 @@ from big_hardware_info.ui.window_state import (
 )
 
 
-def test_read_initial_geometry_returns_defaults_without_config() -> None:
+def test_geometry_defaults_without_config() -> None:
     width, height, maximized = read_initial_geometry(None)
     assert width == DEFAULT_WIDTH
     assert height == DEFAULT_HEIGHT
     assert maximized is False
 
 
-def test_read_initial_geometry_coerces_numeric_strings() -> None:
+def test_geometry_coerces_numeric_strings() -> None:
     config = MagicMock()
     config.get.side_effect = lambda key, default=None: {
         "window_width": "1500",
@@ -28,7 +28,7 @@ def test_read_initial_geometry_coerces_numeric_strings() -> None:
     assert maximized is True
 
 
-def test_read_initial_geometry_falls_back_on_bad_values() -> None:
+def test_geometry_rejects_bad_values() -> None:
     config = MagicMock()
     config.get.side_effect = lambda key, default=None: {
         "window_width": "not-a-number",

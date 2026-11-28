@@ -1,7 +1,5 @@
-"""Tests for ``ui.cards`` — verifies the i18n import fix doesn't regress.
+"""Info cards built from empty or missing values.
 
-Before the fix, ``cards.py`` referenced ``_()`` without importing it, so
-calling ``create_info_card`` with a falsy value raised ``NameError``.
 These tests build widgets, so the gtk marker skips them without a display.
 """
 

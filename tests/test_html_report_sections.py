@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import re
 
+import pytest
+
 from big_hardware_info.export.html_generator import HtmlGenerator
 from big_hardware_info.models.hardware_info import HardwareInfo
 
@@ -87,3 +89,46 @@ def test_repeated_log_messages_collapse() -> None:
     assert "14:16:00 host pipewire[10]" not in report
     assert "14:16:09 host pipewire[12]: spa.bluez5: no device  (×3)" in report
     assert "usb 1-2: reset" in report
+
+
+@pytest.mark.parametrize(
+    ("data", "shown"),
+    [
+        # Shape of InxiParser._parse_processes_section.
+        (
+            {
+                "system": {"distro": "BigLinux"},
+                "processes": {
+                    "cpu_top": [{"command": "rustc", "cpu": "150%", "mem": ""}],
+                    "memory_top": [],
+                },
+            },
+            "rustc",
+        ),
+        # Shape of the parser's disk "swap" entries, which the window shows under Memory.
+        (
+            {
+                "memory": {"total": "32 GiB"},
+                "disk": {
+                    "swap": [
+                        {
+                            "id": "swap-1",
+                            "type": "zram",
+                            "size": "31.3 GiB",
+                            "used": "2 GiB (6.4%)",
+                            "used_percent": 6.4,
+                        }
+                    ]
+                },
+            },
+            "swap-1 (ZRAM)",
+        ),
+        # A machine whose drives inxi could not list still has mounted partitions.
+        (
+            {"disk": {"partitions": [{"dev": "/dev/vda2", "mount": "/"}]}},
+            "/dev/vda2",
+        ),
+    ],
+)
+def test_window_sections_in_report(data: dict, shown: str) -> None:
+    assert shown in _report(data)

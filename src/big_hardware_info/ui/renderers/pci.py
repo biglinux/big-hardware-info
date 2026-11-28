@@ -7,11 +7,16 @@ import gi
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk
 
+from big_hardware_info.i18n import _, labeled, ngettext
 from big_hardware_info.linux_hardware import linux_hardware_url
+from big_hardware_info.section_fields import (
+    copy_text,
+    is_pci_infrastructure,
+    pci_device,
+    pci_inxi_lookup,
+)
 from big_hardware_info.ui import builders as ui
 from big_hardware_info.ui.renderers.base import SectionRenderer
-from big_hardware_info.utils.constants import PCI_INFRASTRUCTURE_KEYWORDS
-from big_hardware_info.utils.i18n import _, ngettext
 
 
 class PciRenderer(SectionRenderer):
@@ -19,134 +24,33 @@ class PciRenderer(SectionRenderer):
 
     def render(self) -> None:
         """Render PCI devices."""
-        pci_lspci = self.data.get("pci", {})
-        pci_inxi = self.data.get("pci_inxi", {})
-
-        # Build lookup from inxi for enrichment
-        inxi_lookup = {}
-        for device in pci_inxi.get("devices", []):
-            bus_id = device.get("bus_id", "")
-            if bus_id:
-                inxi_lookup[bus_id] = device
-
-        devices = pci_lspci.get("devices", [])
+        inxi_lookup = pci_inxi_lookup(self.data)
+        devices = self.data.get("pci", {}).get("devices", [])
 
         if not devices:
             self.show_no_data(_("No PCI devices detected"))
             return
 
-        # Separate important from infrastructure
-        important_devices = []
-        infrastructure_devices = []
+        important_devices = [d for d in devices if not is_pci_infrastructure(d)]
+        infrastructure_devices = [d for d in devices if is_pci_infrastructure(d)]
 
-        for device in devices:
-            name = device.get("name", "").lower()
-            category = device.get("category", "").lower()
-
-            is_infra = any(
-                kw in name or kw in category for kw in PCI_INFRASTRUCTURE_KEYWORDS
+        if important_devices:
+            self.section_title(_("Hardware Devices"))
+        for device in important_devices:
+            fields = pci_device(device, inxi_lookup.get(device.get("slot", ""), {}))
+            self.container.append(
+                self.device_card(
+                    fields.name,
+                    fields.left,
+                    fields.right,
+                    "pci",
+                    fields.chip_id,
+                    title_class="hero-title",
+                )
             )
 
-            if is_infra:
-                infrastructure_devices.append(device)
-            else:
-                important_devices.append(device)
-
-        # Hardware Devices Section
-        if important_devices:
-            self._add_section_title(_("Hardware Devices"))
-            for device in important_devices:
-                self._render_device_card(device, inxi_lookup)
-
-        # Infrastructure Devices (collapsible)
         if infrastructure_devices:
             self._render_infrastructure_expander(infrastructure_devices, inxi_lookup)
-
-    def _add_section_title(self, title: str) -> None:
-        """Add a section title."""
-        lbl = Gtk.Label(label=title)
-        lbl.add_css_class("heading")
-        lbl.set_halign(Gtk.Align.START)
-        lbl.set_margin_top(8)
-        self.container.append(lbl)
-
-    def _render_device_card(self, device: dict, inxi_lookup: dict) -> None:
-        """Render a PCI device card."""
-        slot = device.get("slot", "")
-        inxi_device = inxi_lookup.get(slot, {})
-
-        name = device.get("name", "") or inxi_device.get("name", _("Unknown Device"))
-        category = device.get("category", "")
-        vendor_id = device.get("vendor_id", "")
-        device_id = device.get("device_id", "")
-        full_id = device.get("full_id", "") or inxi_device.get("chip_id", "")
-        driver = inxi_device.get("driver", device.get("driver", ""))
-
-        # Build Linux Hardware URL
-        info_url = linux_hardware_url("pci", f"{vendor_id}:{device_id}")
-
-        card = ui.card()
-
-        # Title row
-        title_row = ui.row(spacing=12)
-
-        title_lbl = ui.label(
-            name,
-            css_classes=["heading"],
-            halign=Gtk.Align.START,
-            wrap=True,
-            hexpand=True,
-        )
-        title_lbl.set_xalign(0)
-        title_row.append(title_lbl)
-
-        # Info button
-        if info_url:
-            info_btn = ui.flat_button(
-                label_text=_("info"),
-                tooltip=_("View device info on Linux Hardware Database"),
-                on_click=lambda b, u=info_url: self.open_url(u),
-            )
-            info_btn.set_valign(Gtk.Align.CENTER)
-            title_row.append(info_btn)
-
-        # Copy button
-        copy_text = self.format_copy_text(
-            name,
-            [
-                (_("Category"), category),
-                (_("Bus ID"), slot),
-                (_("Chip ID"), full_id),
-                (_("Driver"), driver),
-            ],
-        )
-        title_row.append(
-            ui.copy_button(on_click=lambda b: self.copy_to_clipboard(copy_text, name))
-        )
-
-        card.append(title_row)
-
-        # Two-column layout
-        left_items = [
-            (_("Category"), category),
-            (_("Bus ID"), slot),
-            (_("Chip ID"), full_id),
-        ]
-
-        right_items = [
-            (_("Driver"), driver),
-            (_("Rev"), device.get("revision", inxi_device.get("rev", ""))),
-            (_("Kernel Module"), inxi_device.get("kernel", "")),
-        ]
-
-        left_items = [(l, v) for l, v in left_items if v]
-        right_items = [(l, v) for l, v in right_items if v]
-
-        if left_items or right_items:
-            columns = self._render_columns(left_items, right_items)
-            card.append(columns)
-
-        self.container.append(card)
 
     def _render_infrastructure_expander(
         self, devices: list[dict], inxi_lookup: dict
@@ -161,119 +65,29 @@ class PciRenderer(SectionRenderer):
             ).format(count=len(devices))
         )
         expander.add_css_class("card")
+        expander.set_margin_top(16)
 
-        box = ui.box(vertical=True, spacing=8)
-        box.set_margin_top(12)
-
-        for i, device in enumerate(devices):
-            self._render_infrastructure_row(box, device, inxi_lookup)
-
-            if i < len(devices) - 1:
-                box.append(ui.separator())
-
-        expander.set_child(box)
-        self.container.append(expander)
-
-    def _render_infrastructure_row(
-        self, container: Gtk.Box, device: dict, inxi_lookup: dict
-    ) -> None:
-        """Render a single infrastructure device row."""
-        slot = device.get("slot", "")
-        inxi_device = inxi_lookup.get(slot, {})
-
-        name = device.get("name", "") or inxi_device.get("name", _("Unknown Device"))
-        category = device.get("category", "")
-        class_id = device.get("class_id", "")
-        vendor_id = device.get("vendor_id", "")
-        device_id = device.get("device_id", "")
-        full_id = device.get("full_id", "") or inxi_device.get("chip_id", "")
-
-        # Build URL
-        info_url = linux_hardware_url("pci", f"{vendor_id}:{device_id}")
-
-        row = ui.row(spacing=12)
-
-        icon = ui.icon("drive-multidisk-symbolic", 20)
-        icon.add_css_class("dimmed")
-        row.append(icon)
-
-        info_box = ui.box(vertical=True, spacing=4)
-        info_box.set_hexpand(True)
-
-        name_lbl = ui.heading(name)
-        name_lbl.set_halign(Gtk.Align.START)
-        name_lbl.set_wrap(True)
-        name_lbl.set_xalign(0)
-        info_box.append(name_lbl)
-
-        details = []
-        if category:
-            details.append(category)
-        if slot:
-            details.append(_("Bus: %s") % slot)
-        if class_id:
-            details.append(_("Class: %s") % class_id)
-        if full_id:
-            details.append(f"ID: {full_id}")
-
-        if details:
-            detail_lbl = ui.label(
-                " • ".join(details),
-                css_classes=["dimmed", "caption"],
-                halign=Gtk.Align.START,
-                wrap=True,
-            )
-            detail_lbl.set_xalign(0)
-            info_box.append(detail_lbl)
-
-        row.append(info_box)
-
-        # Copy button
-        copy_text = self.format_copy_text(
-            name,
-            [
-                (_("Category"), category),
-                (_("Bus ID"), slot),
-                (_("Class ID"), class_id),
-                (_("Chip ID"), full_id),
-            ],
-        )
-        row.append(
-            ui.copy_button(on_click=lambda b: self.copy_to_clipboard(copy_text, name))
-        )
-
-        # Info button
-        if info_url:
-            row.append(
-                ui.flat_button(
-                    label_text=_("info"),
-                    tooltip=_("View device info on Linux Hardware Database"),
-                    on_click=lambda b, u=info_url: self.open_url(u),
+        rows = ui.box(vertical=True, spacing=8)
+        rows.set_margin_top(8)
+        for index, device in enumerate(devices):
+            if index:
+                rows.append(ui.separator(margins=(4, 4)))
+            fields = pci_device(device, inxi_lookup.get(device.get("slot", ""), {}))
+            details = [device.get("category", "")]
+            details += [
+                f"{labeled(label)} {value}" for label, value in fields.right[:2]
+            ]
+            rows.append(
+                ui.compact_device_row(
+                    "drive-multidisk-symbolic",
+                    fields.name,
+                    [detail for detail in details if detail],
+                    on_copy=lambda f=fields: self.copy_to_clipboard(
+                        copy_text(f.name, f.left + f.right)
+                    ),
+                    info_url=linux_hardware_url("pci", fields.chip_id),
+                    open_url=self.open_url,
                 )
             )
-
-        container.append(row)
-
-    def _render_columns(self, left: list, right: list) -> Gtk.Box:
-        """Render two-column layout."""
-        columns = ui.row(spacing=0)
-
-        left_col = ui.box(vertical=True, spacing=12)
-        left_col.set_hexpand(True)
-        for label, value in left:
-            left_col.append(ui.spec_item(label, value))
-        columns.append(left_col)
-
-        if right:
-            sep = ui.separator(vertical=True)
-            sep.set_margin_start(24)
-            sep.set_margin_end(24)
-            columns.append(sep)
-
-            right_col = ui.box(vertical=True, spacing=12)
-            right_col.set_hexpand(True)
-            for label, value in right:
-                right_col.append(ui.spec_item(label, value))
-            columns.append(right_col)
-
-        return columns
+        expander.set_child(rows)
+        self.container.append(expander)

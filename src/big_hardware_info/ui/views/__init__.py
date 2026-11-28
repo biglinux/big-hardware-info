@@ -1,5 +1,5 @@
 """
-UI Views package for Hardware Reporter.
+Section views of the window.
 
 Contains component-based view classes for each hardware category,
 following a clean separation of concerns architecture.

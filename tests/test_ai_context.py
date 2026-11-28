@@ -5,12 +5,12 @@ from unittest.mock import patch
 
 import pytest
 
-from big_hardware_info.utils import ai_context
-from big_hardware_info.utils.ai_context import (
+from big_hardware_info import ai_context
+from big_hardware_info.ai_context import (
     build_ai_support_context_text,
     redact_identifiers,
 )
-from big_hardware_info.utils.ai_prompts import build_prompts
+from big_hardware_info.ai_prompts import build_prompts
 
 
 @pytest.fixture(autouse=True)
@@ -61,6 +61,17 @@ def _hostname() -> Iterator[None]:
             "Nov 27 14:16:00 <hostname> systemd[1]: Failed",
         ),
         ("client.name = bruno@desk-7", "client.name = <user>@<hostname>"),
+        (
+            "No nix channels found for user: bruno",
+            "No nix channels found for user: <user>",
+        ),
+        ("Active nix channels for user: bruno", "Active nix channels for user: <user>"),
+        ("via 192.168.1.1 dev enp3s0", "via <ipv4> dev enp3s0"),
+        ("Serial: <filter>\nUUID: <filter>", "Serial: <serial>\nUUID: <filter>"),
+        (
+            'DP-1 "Dell Inc. DELL U2720Q 5X8C6Q3 (DP-1)"\n  Serial: 5X8C6Q3',
+            'DP-1 "Dell Inc. DELL U2720Q <serial> (DP-1)"\n  Serial: <serial>',
+        ),
     ],
 )
 def test_redact_identifiers_replaces_value(text: str, expected: str) -> None:
@@ -77,6 +88,8 @@ def test_redact_identifiers_replaces_value(text: str, expected: str) -> None:
         "Started at 12:34:56, kernel 6.12.4",
         "Started user@1000.service",
         "13th Gen Intel Core desk-7 edition",
+        "Server: X.org v: 21.1.16.1 with: Xwayland v: 24.1.6.1",
+        "Display: X.org v21.1.16.1, compositor=kwin_wayland",
     ],
 )
 def test_redact_identifiers_keeps_diagnostic_text(text: str) -> None:
@@ -97,11 +110,28 @@ def test_hostname_field_filtered() -> None:
     }
 
 
-def test_partuuid_redacted_for_ai() -> None:
-    assert (
-        ai_context.redact_sensitive("root=PARTUUID=0a1b2c3d-02 rw")
-        == "root=PARTUUID=<uuid> rw"
-    )
+@pytest.mark.parametrize(
+    ("text", "redacted"),
+    [
+        # /proc/cmdline with an MBR partition id.
+        ("root=PARTUUID=0a1b2c3d-02 rw", "root=PARTUUID=<uuid> rw"),
+        # /etc/fstab lines from this host: FAT, then btrfs.
+        ("UUID=94F0-AA39 /boot/efi vfat", "UUID=<uuid> /boot/efi vfat"),
+        (
+            "UUID=221d14c1-f5a7-4613-b03c-2f8ddc2c8231 / btrfs subvol=/@",
+            "UUID=<uuid> / btrfs subvol=/@",
+        ),
+        # blkid quotes the value.
+        ('/dev/sda1: UUID="01D9ABCD12345678"', '/dev/sda1: UUID="<uuid>"'),
+        # efibootmgr -v names the ESP's GPT partition.
+        (
+            "HD(1,GPT,26f8ac9c-08eb-4b28-90a9-9d1491b3dada,0x800,0x200000)",
+            "HD(1,GPT,<uuid>,0x800,0x200000)",
+        ),
+    ],
+)
+def test_uuids_redacted(text: str, redacted: str) -> None:
+    assert redact_identifiers(text) == redacted
 
 
 def test_prompts_hold_no_hostname() -> None:
@@ -164,7 +194,7 @@ def test_context_lists_cpu_speed_and_disks() -> None:
 
 
 def test_full_check_prompt_bounded() -> None:
-    from big_hardware_info.utils.ai_prompts import (
+    from big_hardware_info.ai_prompts import (
         FULL_CHECK_MAX_BYTES,
         build_full_check_prompt,
     )
@@ -181,3 +211,66 @@ def test_full_check_prompt_bounded() -> None:
     assert "kernel: oops" in body
     assert "Left out for length: sensors." in body
     assert len(body.encode("utf-8")) <= FULL_CHECK_MAX_BYTES
+
+
+def test_login_path_component_redacted(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr("getpass.getuser", lambda: "ana")
+    text = "/run/media/ana/Ventoy /mnt/OldRoot/@home/ana/code /srv/anais /home/ana"
+    assert redact_identifiers(text) == (
+        "/run/media/<user>/Ventoy /mnt/OldRoot/@home/<user>/code /srv/anais /home/<user>"
+    )
+
+
+def test_login_redacted_as_word(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr("getpass.getuser", lambda: "ana")
+    text = "//nas/share /mnt/nas cifs username=ana,uid=1000 0 0\nsession opened for user ana by (uid=0)"
+    assert redact_identifiers(text) == (
+        "//nas/share /mnt/nas cifs username=<user>,uid=1000 0 0\nsession opened for user <user> by (uid=0)"
+    )
+
+
+@pytest.mark.parametrize(
+    ("login", "text", "redacted"),
+    [
+        (
+            "user",
+            "user=1 /home/user /run/media/user/x",
+            "user=1 /home/<user> /run/media/<user>/x",
+        ),
+        (
+            "biglinux",
+            "Server = https://repo.biglinux.com.br/x biglinux /home/biglinux",
+            "Server = https://repo.biglinux.com.br/x biglinux /home/<user>",
+        ),
+    ],
+)
+def test_common_word_login_only_in_paths(
+    monkeypatch: pytest.MonkeyPatch, login: str, text: str, redacted: str
+) -> None:
+    monkeypatch.setattr("getpass.getuser", lambda: login)
+    assert redact_identifiers(text) == redacted
+
+
+def test_version_quads_kept() -> None:
+    for text in (
+        "vulkan 1.3.296.0",
+        "driver 550.120.0.1",
+        "Version 1.14.0.0",
+        "firmware: 1.2.3.4",
+    ):
+        assert redact_identifiers(text) == text
+    # core_speeds keys are core numbers.
+    fields = {"driver_version": "1.14.0.0", "v": "10.0.0.1", 0: "4600"}
+    assert redact_identifiers(fields) == fields
+    assert redact_identifiers("inet 10.0.0.1") == "inet <ipv4>"
+
+
+def test_placeholder_serial_not_echoed() -> None:
+    text = "vendor: Unknown\nserial: Unknown\nstate: Unknown"
+    assert (
+        redact_identifiers(text) == "vendor: Unknown\nserial: <serial>\nstate: Unknown"
+    )
+
+
+def test_numeric_serial_field_filtered() -> None:
+    assert redact_identifiers({"serial": 12345678}) == {"serial": "<filter>"}

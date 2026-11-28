@@ -17,8 +17,8 @@ def test_root_merge_keeps_reading_position(
     from gi.repository import Adw, Gio, GLib
 
     from big_hardware_info.collectors import HardwareCollector
+    from big_hardware_info.config import AppConfig
     from big_hardware_info.ui import MainWindow
-    from big_hardware_info.utils.config import AppConfig
 
     monkeypatch.setattr("gi.repository.GLib.get_user_config_dir", lambda: str(tmp_path))
     marker = "<superuser required>"
@@ -63,11 +63,9 @@ def test_root_merge_keeps_reading_position(
 
             def scroll_to_sensors() -> bool:
                 vadj.set_value(
-                    window.section_widgets["sensors"].get_allocation().y + 40
+                    window._section_top(window.section_widgets["sensors"]) + 40
                 )
-                result["before"] = window.section_widgets[
-                    "machine"
-                ].get_allocated_height()
+                result["before"] = window.section_widgets["machine"].get_height()
                 GLib.timeout_add(300, merge)
                 return False
 
@@ -77,12 +75,9 @@ def test_root_merge_keeps_reading_position(
                 return False
 
             def check() -> bool:
-                result["after"] = window.section_widgets[
-                    "machine"
-                ].get_allocated_height()
-                result["offset"] = (
-                    vadj.get_value()
-                    - window.section_widgets["sensors"].get_allocation().y
+                result["after"] = window.section_widgets["machine"].get_height()
+                result["offset"] = vadj.get_value() - window._section_top(
+                    window.section_widgets["sensors"]
                 )
                 self.quit()
                 return False

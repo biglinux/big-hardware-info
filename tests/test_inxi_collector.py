@@ -30,17 +30,17 @@ class TestLooksLikeInxiFailure:
     def test_any_irc_client_mention_is_failure(self) -> None:
         assert _looks_like_inxi_failure("IRC client detected, aborting")
 
-    def test_valid_json_array_is_not_failure(self) -> None:
+    def test_json_array_accepted(self) -> None:
         assert not _looks_like_inxi_failure('[{"System": []}]')
 
-    def test_valid_json_object_is_not_failure(self) -> None:
+    def test_json_object_accepted(self) -> None:
         assert not _looks_like_inxi_failure('{"foo": 1}')
 
     def test_empty_output_is_failure(self) -> None:
         assert _looks_like_inxi_failure("")
         assert _looks_like_inxi_failure(None)  # type: ignore[arg-type]
 
-    def test_json_with_leading_whitespace_is_not_failure(self) -> None:
+    def test_leading_whitespace_accepted(self) -> None:
         assert not _looks_like_inxi_failure('\n  [{"x": 1}]')
 
 
@@ -84,7 +84,7 @@ class TestInxiCollectorFailurePaths:
         assert "error" in result
         assert "inxi" in result["error"].lower()
 
-    def test_section_fallback_returns_partial_data_after_full_timeout(self) -> None:
+    def test_sections_after_full_timeout(self) -> None:
         collector = InxiCollector()
         section_payload = '[{"000#1#0#System": []}]'
 
@@ -121,7 +121,7 @@ class TestSubprocessEnvironment:
         assert "/usr/sbin" in path_dirs
         assert "/sbin" in path_dirs
 
-    def test_run_command_uses_pty_stdin_and_normalized_env(self) -> None:
+    def test_command_gets_pty_and_env(self) -> None:
         class _TestCollector(BaseCollector):
             def collect(self) -> dict:
                 return {}

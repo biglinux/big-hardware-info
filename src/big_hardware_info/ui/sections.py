@@ -42,12 +42,9 @@ logger = logging.getLogger(__name__)
 SectionRenderFn = Callable[[object], None]
 
 
-def _render_summary(window) -> None:
-    SummaryRenderer(window).render()
-
-
-def _render_ai_help(window) -> None:
-    AiHelpRenderer(window).render()
+def _rendered(renderer_class) -> SectionRenderFn:
+    """Render a SectionRenderer subclass, which builds its own widgets, into the window."""
+    return lambda window: renderer_class(window).render()
 
 
 def _render_cpu(window) -> None:
@@ -58,19 +55,11 @@ def _render_cpu(window) -> None:
 
 def _render_gpu(window) -> None:
     view = GpuSectionView(
-        open_url_callback=window._open_url_with_toast,
+        open_url_callback=window._open_url,
         copy_text_callback=window._copy_text_to_clipboard,
     )
     view.render(window.hardware_data.get("gpu", {}) or {})
     window.content_container.append(view)
-
-
-def _render_webcams(window) -> None:
-    WebcamsRenderer(window).render()
-
-
-def _render_machine(window) -> None:
-    MachineRenderer(window).render()
 
 
 def _render_memory(window) -> None:
@@ -82,7 +71,7 @@ def _render_memory(window) -> None:
 
 def _render_audio(window) -> None:
     view = AudioSectionView(
-        open_url_callback=window._open_url_with_toast,
+        open_url_callback=window._open_url,
         copy_text_callback=window._copy_text_to_clipboard,
     )
     audio_data = window.hardware_data.get("audio", {}) or {}
@@ -92,7 +81,7 @@ def _render_audio(window) -> None:
 
 def _render_network(window) -> None:
     view = NetworkSectionView(
-        open_url_callback=window._open_url_with_toast,
+        open_url_callback=window._open_url,
         copy_text_callback=window._copy_text_to_clipboard,
     )
     net_data = window.hardware_data.get("network", {}) or {}
@@ -107,58 +96,26 @@ def _render_disk(window) -> None:
     window.content_container.append(view)
 
 
-def _render_battery(window) -> None:
-    BatteryRenderer(window).render()
-
-
-def _render_bluetooth(window) -> None:
-    BluetoothRenderer(window).render()
-
-
-def _render_usb(window) -> None:
-    UsbRenderer(window).render()
-
-
-def _render_pci(window) -> None:
-    PciRenderer(window).render()
-
-
-def _render_system(window) -> None:
-    SystemRenderer(window).render()
-
-
-def _render_printers(window) -> None:
-    PrintersRenderer(window).render()
-
-
-def _render_sensors(window) -> None:
-    SensorsRenderer(window).render()
-
-
-def _render_more_info(window) -> None:
-    MoreInfoRenderer(window).render()
-
-
 #: Declarative list of (category_id, renderer) tuples, in display order.
 SECTIONS: tuple[tuple[str, SectionRenderFn], ...] = (
-    ("summary", _render_summary),
-    ("ai_help", _render_ai_help),
+    ("summary", _rendered(SummaryRenderer)),
+    ("ai_help", _rendered(AiHelpRenderer)),
     ("cpu", _render_cpu),
     ("gpu", _render_gpu),
-    ("webcam", _render_webcams),
-    ("machine", _render_machine),
+    ("webcam", _rendered(WebcamsRenderer)),
+    ("machine", _rendered(MachineRenderer)),
     ("memory", _render_memory),
     ("audio", _render_audio),
     ("network", _render_network),
     ("disk", _render_disk),
-    ("battery", _render_battery),
-    ("bluetooth", _render_bluetooth),
-    ("usb", _render_usb),
-    ("pci", _render_pci),
-    ("system", _render_system),
-    ("printer", _render_printers),
-    ("sensors", _render_sensors),
-    ("more_info", _render_more_info),
+    ("battery", _rendered(BatteryRenderer)),
+    ("bluetooth", _rendered(BluetoothRenderer)),
+    ("usb", _rendered(UsbRenderer)),
+    ("pci", _rendered(PciRenderer)),
+    ("system", _rendered(SystemRenderer)),
+    ("printer", _rendered(PrintersRenderer)),
+    ("sensors", _rendered(SensorsRenderer)),
+    ("more_info", _rendered(MoreInfoRenderer)),
 )
 
 
@@ -167,29 +124,18 @@ def render_all(
     add_section: Callable[[str, Callable[[], None]], None],
     sections: Iterable[tuple[str, SectionRenderFn]] = SECTIONS,
 ) -> None:
-    """Render every section, isolating exceptions per section.
-
-    A renderer that raises is logged but does not abort the remaining
-    sections — that isolation is the point of this function. The
-    ``add_section`` callable comes from the window and owns the per-section
-    header + container swap; we only wrap its ``content_func`` so a failure
-    inside a renderer does not propagate to the caller.
-    """
+    """Render every section; one that fails says so and the rest still render."""
     for cat_id, renderer in sections:
 
         def content_func(_cat_id=cat_id, _renderer=renderer) -> None:
             try:
                 _renderer(window)
             except Exception:
-                logger.exception(
-                    "Renderer for section %s raised — section left empty",
-                    _cat_id,
-                )
+                logger.exception("Renderer for section %s failed", _cat_id)
+                window.show_section_failed()
 
+        # A section whose frame cannot be built is skipped so the others render.
         try:
             add_section(cat_id, content_func)
         except Exception:
-            logger.exception(
-                "add_section failed for %s — skipping",
-                cat_id,
-            )
+            logger.exception("Section %s could not be added", cat_id)

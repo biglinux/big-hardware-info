@@ -27,8 +27,8 @@ from big_hardware_info.collectors.inxi_collector import (
     _looks_like_inxi_failure,
 )
 from big_hardware_info.collectors.inxi_parser import InxiParser
+from big_hardware_info.i18n import _
 from big_hardware_info.ui import builders as ui
-from big_hardware_info.utils.i18n import _
 
 logger = logging.getLogger(__name__)
 
@@ -116,6 +116,11 @@ def _marker(value: Any) -> str:
     return value.strip().lower() if isinstance(value, str) else ""
 
 
+def is_root_marker(value: Any) -> bool:
+    """Whether value is what unprivileged inxi prints for a root-only field."""
+    return _marker(value) in _ROOT_MARKERS
+
+
 def _unknown(value: Any) -> bool:
     return value is None or _marker(value) in _UNKNOWN_VALUES
 
@@ -127,7 +132,8 @@ def merge_root_data(base_data: Any, root_data: Any) -> Any:
     console (no desktop, display server or compositor): only a field the
     unprivileged run left unknown, or one it never had, comes from root.
     List items merge with the root item of the same slot, ID, bus or
-    interface; lists without such keys (top processes) keep the base items.
+    interface; lists without such keys (top processes) keep the base items,
+    and an empty base list takes the root one.
     """
     if isinstance(base_data, dict) and isinstance(root_data, dict):
         merged = dict(base_data)
@@ -139,6 +145,9 @@ def merge_root_data(base_data: Any, root_data: Any) -> Any:
             )
         return merged
     if isinstance(base_data, list) and isinstance(root_data, list):
+        # An empty list is one the unprivileged run could not read (memory modules).
+        if not base_data:
+            return root_data
         root_items = {_item_key(item): item for item in root_data}
         return [
             merge_root_data(item, root_items[_item_key(item)])
@@ -147,7 +156,7 @@ def merge_root_data(base_data: Any, root_data: Any) -> Any:
             for item in base_data
         ]
     # Root's answer to a field marked root-only is final, "N/A" included: the
-    # firmware left it empty, and the field no longer waits for root.
+    # firmware left it empty, and the field stops asking for root.
     if (
         _marker(base_data) in _ROOT_MARKERS
         and root_data is not None
@@ -170,7 +179,7 @@ class AdminDataController:
         """Initialize the controller.
 
         Args:
-            window: MainWindow-like instance exposing ``toast_overlay``.
+            window: the window dialogs open over.
             on_complete: Called on the main thread with the root data when
                 the collection succeeded; not called otherwise.
         """
@@ -226,9 +235,13 @@ class AdminDataController:
 
         if outcome is RootCollection.DONE:
             self._on_complete(root_data)
-            self._toast(_("Admin data collected successfully"), 2)
         elif outcome is RootCollection.FAILED:
-            self._toast(_("Failed to collect admin data"), 3)
+            dialog = Adw.AlertDialog(
+                heading=_("Failed to collect admin data"),
+                body=_("Could not collect the data that needs administrator access."),
+            )
+            dialog.add_response("close", _("Close"))
+            dialog.present(self._window)
         return False
 
     def _show_unavailable_dialog(self) -> None:
@@ -237,11 +250,3 @@ class AdminDataController:
         dialog.set_body(_("The pkexec command is not available on this system."))
         dialog.add_response("ok", _("OK"))
         dialog.present(self._window)
-
-    def _toast(self, message: str, seconds: int) -> None:
-        overlay = getattr(self._window, "toast_overlay", None)
-        if overlay is None:
-            return
-        toast = Adw.Toast.new(message)
-        toast.set_timeout(seconds)
-        overlay.add_toast(toast)

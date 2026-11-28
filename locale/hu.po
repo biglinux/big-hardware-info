@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-hardware-info\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 19:34-0300\n"
+"POT-Creation-Date: 2026-11-27 22:59-0300\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: hu\n"
@@ -16,1395 +16,74 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: attranslate\n"
 
-msgid "Skip to content"
-msgstr "Ugrás a tartalomra"
-
-msgid "Hardware Report"
-msgstr "Hardverjelentés"
-
-msgid "Search sections..."
-msgstr "Keresés a szakaszokban..."
-
-msgid "Generated:"
-msgstr "Készült:"
-
-msgid "Visit BigLinux website"
-msgstr "Látogasson el a BigLinux weboldalára"
-
-msgid "Main Navigation"
-msgstr "Fő navigáció"
-
-msgid "Usage Overview"
-msgstr "Használati áttekintés"
-
-msgid "Memory RAM:"
-msgstr "RAM memória:"
-
-msgid "Used:"
-msgstr "Használva:"
-
-msgid "Root Partition:"
-msgstr "Gyökérpartíció:"
-
-msgid "Size:"
-msgstr "Méret:"
-
-msgid "Free:"
-msgstr "Szabad:"
-
-msgid "System Info"
-msgstr "Rendszerinformáció"
-
-msgid "Distro"
-msgstr "Disztribúció"
-
-msgid "Video"
-msgstr "Videokártya"
-
-msgid "Install Date"
-msgstr "Telepítési dátum"
-
-msgid "Kernel"
-msgstr "Kernel"
-
-msgid "Cores"
-msgstr "Magok"
-
-#, python-format
-msgid "%(cores)s cores, %(threads)s threads"
-msgstr "%(cores)s mag, %(threads)s szál"
-
-msgid "Architecture"
-msgstr "Architektúra"
-
-msgid "Bits"
-msgstr "Bitek"
-
-msgid "Speed"
-msgstr "Sebesség"
-
-msgid "Generation"
-msgstr "Generáció"
-
-msgid "Process"
-msgstr "Gyártástechnológia"
-
-msgid "Built"
-msgstr "Gyártva"
-
-msgid "Scaling"
-msgstr "Frekvenciaskálázás"
-
-msgid "Cache"
-msgstr "Gyorsítótár"
-
-msgid "Type"
-msgstr "Típus"
-
-msgid "Family"
-msgstr "Család"
-
-msgid "Model ID"
-msgstr "Modellazonosító"
-
-msgid "Stepping"
-msgstr "Stepping"
-
-msgid "Microcode"
-msgstr "Mikrokód"
-
-msgid "Technical Details"
-msgstr "Műszaki részletek"
-
-msgid "Thread"
-msgstr "Szál"
-
-msgid "Thread Speeds"
-msgstr "Szálsebességek"
-
-msgid "CPU Flags"
-msgstr "CPU-jelzők"
-
-msgid "CPU Vulnerabilities"
-msgstr "CPU-sebezhetőségek"
-
-msgid "Advanced Information"
-msgstr "Speciális információk"
-
-msgid "No graphics devices found"
-msgstr "Nem található grafikus eszköz"
-
-msgid "Shared"
-msgstr "Megosztott"
-
-msgid "Vendor"
-msgstr "Gyártó"
-
-msgid "Driver"
-msgstr "Illesztőprogram"
-
-msgid "Driver Version"
-msgstr "Illesztőprogram-verzió"
-
-msgid "Video Memory"
-msgstr "Videomemória"
-
-msgid "Bus ID"
-msgstr "Buszazonosító"
-
-msgid "Chip ID"
-msgstr "Chipazonosító"
-
-msgid "Active Ports"
-msgstr "Aktív portok"
-
-msgid "Empty Ports"
-msgstr "Üres portok"
-
-msgid "Unknown GPU"
-msgstr "Ismeretlen GPU"
-
-msgid "Monitors"
-msgstr "Képernyők"
-
-msgid "Monitor"
-msgstr "Képernyő"
-
-msgid "Model"
-msgstr "Modell"
-
-msgid "Resolution"
-msgstr "Felbontás"
-
-msgid "Refresh Rate"
-msgstr "Frissítési gyakoriság"
-
-msgid "Size"
-msgstr "Méret"
-
-msgid "Diagonal"
-msgstr "Képátló"
-
-msgid "Aspect Ratio"
-msgstr "Képarány"
-
-msgid "Gamma"
-msgstr "Gamma"
-
-msgid "Built Year"
-msgstr "Gyártási év"
-
-msgid "Max Resolution"
-msgstr "Maximális felbontás"
-
-msgid "Min Resolution"
-msgstr "Minimális felbontás"
-
-msgid "Serial"
-msgstr "Sorozatszám"
-
-msgid "Mapped"
-msgstr "Hozzárendelve"
-
-msgid "Display"
-msgstr "Megjelenítő"
-
-msgid "With"
-msgstr "Mellette"
-
-msgid "Compositor"
-msgstr "Kompozitor"
-
-msgid "Driver Loaded"
-msgstr "Illesztőprogram betöltve"
-
-msgid "Display Server"
-msgstr "Kijelzőkiszolgáló"
-
-msgid "Version"
-msgstr "Verzió"
-
-msgid "Compatibility"
-msgstr "Kompatibilitás"
-
-msgid "GLX Version"
-msgstr "GLX verzió"
-
-msgid "Direct Render"
-msgstr "Közvetlen renderelés"
-
-msgid "Renderer"
-msgstr "Renderelő"
-
-msgid "OpenGL"
-msgstr "OpenGL"
-
-msgid "Device"
-msgstr "Eszköz"
-
-msgid "Vulkan"
-msgstr "Vulkan"
-
-msgid "EGL"
-msgstr "EGL"
-
-msgid "N/A"
-msgstr "Nem elérhető"
-
-msgid "Memory Usage"
-msgstr "Memóriahasználat"
-
-msgid "Total:"
-msgstr "Összesen:"
-
-msgid "General Information"
-msgstr "Általános információk"
-
-msgid "Capacity"
-msgstr "Kapacitás"
-
-msgid "Modules"
-msgstr "Modulok"
-
-msgid "Max Module Size"
-msgstr "Max. modulméret"
-
-msgid "Slots"
-msgstr "Foglalatok"
-
-msgid "Slot"
-msgstr "Foglalat"
-
-msgid "Volts"
-msgstr "Volt"
-
-msgid "Manufacturer"
-msgstr "Gyártó"
-
-msgid "Memory Modules"
-msgstr "Memóriamodulok"
-
-msgid "No storage drives found"
-msgstr "Nem található tárolómeghajtó"
-
-msgid "Total Storage:"
-msgstr "Teljes tárhely:"
-
-msgid "Storage Devices"
-msgstr "Tárolóeszközök"
-
-msgid "Unknown Drive"
-msgstr "Ismeretlen meghajtó"
-
-msgid "Lanes"
-msgstr "Sávok"
-
-msgid "Temp"
-msgstr "Hőmérséklet"
-
-msgid "Firmware"
-msgstr "Firmware"
-
-msgid "Disk Partitions"
-msgstr "Lemezpartíciók"
-
-msgid "Mounted on:"
-msgstr "Csatolási pont:"
-
-msgid "Hostname"
-msgstr "Gépnév"
-
-msgid "Desktop"
-msgstr "Asztal"
-
-msgid "Window Manager"
-msgstr "Ablakkezelő"
-
-msgid "Shell"
-msgstr "Shell"
-
-msgid "Terminal"
-msgstr "Terminál"
-
-msgid "Init System"
-msgstr "Init rendszer"
-
-msgid "Session Type"
-msgstr "Munkamenet típusa"
-
-msgid "Display Manager"
-msgstr "Bejelentkezéskezelő"
-
-msgid "Uptime"
-msgstr "Üzemidő"
-
-msgid "Processes"
-msgstr "Folyamatok"
-
-msgid "Packages"
-msgstr "Csomagok"
-
-msgid "Locale"
-msgstr "Területi beállítás"
-
-msgid "Motherboard"
-msgstr "Alaplap"
-
-msgid "Firmware Vendor"
-msgstr "Firmware gyártója"
-
-msgid "Firmware Version"
-msgstr "Firmware-verzió"
-
-msgid "Date"
-msgstr "Dátum"
-
-msgid "Board Serial"
-msgstr "Alaplap sorozatszáma"
-
-msgid "No audio devices found"
-msgstr "Nem található hangeszköz"
-
-msgid "Unknown Audio Device"
-msgstr "Ismeretlen audioeszköz"
-
-msgid "Connection"
-msgstr "Csatlakozás"
-
-msgid "No network interfaces found"
-msgstr "Nem található hálózati interfész"
-
-msgid "Virtual Networks"
-msgstr "Virtuális hálózatok"
-
-msgid "Interface"
-msgstr "Interfész"
-
-msgid "Battery"
-msgstr "Akkumulátor"
-
-msgid "No battery detected (Desktop system)"
-msgstr "Nem észlelhető akkumulátor (asztali gép)"
-
-msgid "Condition"
-msgstr "Állapot"
-
-msgid "Cycles"
-msgstr "Ciklusok"
-
-msgid "Voltage"
-msgstr "Feszültség"
-
-msgid "Min Voltage"
-msgstr "Minimális feszültség"
-
-msgid "No Bluetooth devices found"
-msgstr "Nem található Bluetooth-eszköz"
-
-msgid "Unknown Device"
-msgstr "Ismeretlen eszköz"
-
-msgid "Connected Devices"
-msgstr "Csatlakoztatott eszközök"
-
-msgid "USB Hubs & Controllers"
-msgstr "USB-elosztók és -vezérlők"
-
-msgid "No USB devices found"
-msgstr "Nem található USB-eszköz"
-
-msgid "USB Hubs"
-msgstr "USB-elosztók"
-
-msgid "Mode"
-msgstr "Mód"
-
-msgid "No PCI devices found"
-msgstr "Nem található PCI-eszköz"
-
-#, python-brace-format
-msgid "System Controllers & Bridges ({count} device)"
-msgid_plural "System Controllers & Bridges ({count} devices)"
-msgstr[0] "Rendszervezérlők és hidak ({count} eszköz)"
-msgstr[1] "Rendszervezérlők és hidak ({count} eszköz)"
-
-msgid "Category"
-msgstr "Kategória"
-
-msgid "Class ID"
-msgstr "Osztályazonosító"
-
-msgid "No webcams found"
-msgstr "Nem található webkamera"
-
-msgid "Format"
-msgstr "Formátum"
-
-msgid "Colorspace"
-msgstr "Színtér"
-
-msgid "Max FPS"
-msgstr "Max. FPS"
-
-msgid "No printers configured"
-msgstr "Nincs beállított nyomtató"
-
-msgid "Printing"
-msgstr "Nyomtatás"
-
-msgid "Disabled"
-msgstr "Letiltva"
-
-msgid "Idle"
-msgstr "Tétlen"
-
-msgid "Default"
-msgstr "Alapértelmezett"
-
-msgid "Printer Details"
-msgstr "Nyomtató részletei"
-
-msgid "No sensors detected"
-msgstr "Nem található érzékelő"
-
-msgid "System Temperatures"
-msgstr "Rendszerhőmérsékletek"
-
-msgid "Fan Speeds"
-msgstr "Ventilátor-fordulatszámok"
-
-msgid "Detailed Sensor Data (sensors)"
-msgstr "Részletes érzékelőadatok (sensors)"
-
-msgid "No SDIO devices detected"
-msgstr "Nem észlelhető SDIO-eszköz"
-
-msgid "SDIO"
-msgstr "SDIO"
-
-msgid "Mhwd driver"
-msgstr "Mhwd illesztőprogram"
-
-msgid "Mhwd kernel"
-msgstr "Mhwd kernel"
-
-msgid "Cmdline"
-msgstr "Parancssor"
-
-msgid "ACPI Interrupts"
-msgstr "ACPI megszakítások"
-
-msgid "dmesg (errors)"
-msgstr "dmesg (hibák)"
-
-msgid "journalctl (errors)"
-msgstr "journalctl (hibák)"
-
-msgid "No additional information available"
-msgstr "Nincs további információ"
-
-msgid "Upload timed out. Please check your internet connection and try again."
-msgstr ""
-"A feltöltés túllépte az időkorlátot. Kérjük, ellenőrizze az "
-"internetkapcsolatát, és próbálja újra."
-
-msgid "The curl command was not found. Please install curl."
-msgstr "A curl parancs nem található. Kérjük, telepítse a curl-t."
-
-msgid "Failed to upload the file. Please check your internet connection."
-msgstr ""
-"A fájl feltöltése nem sikerült. Kérjük, ellenőrizze az internetkapcsolatát."
-
-msgid "The server did not return a valid URL. Please try again."
-msgstr "A szerver nem adott vissza érvényes URL-t. Kérjük, próbálja újra."
-
-msgid ""
-"The filebin.net service is temporarily under maintenance. Please try again "
-"in a few minutes or use the HTML export option."
-msgstr ""
-"A filebin.net szolgáltatás ideiglenes karbantartás alatt áll. Kérjük, "
-"próbálja meg néhány perc múlva, vagy használja a HTML exportálási "
-"lehetőséget."
-
-msgid ""
-"The filebin.net server is temporarily unavailable. Please try again later or "
-"use the HTML export option."
-msgstr ""
-"A filebin.net szerver ideiglenesen nem elérhető. Kérjük, próbálja meg "
-"később, vagy használja a HTML exportálási lehetőséget."
-
-msgid ""
-"The filebin.net server returned an unexpected response. Please try again "
-"later or use the HTML export option."
-msgstr ""
-"A filebin.net szerver váratlan választ adott. Kérjük, próbálja meg később, "
-"vagy használja a HTML exportálási lehetőséget."
-
-msgid ""
-"Upload the hardware report, without serial numbers, MAC or IP addresses, to "
-"filebin.net and print its link"
-msgstr ""
-"A hardverjelentés feltöltése a filebin.net oldalra sorozatszámok, MAC- és IP-"
-"címek nélkül, majd a hivatkozás kiírása"
-
-msgid ""
-"Save the hardware report, without serial numbers, MAC or IP addresses, to "
-"FILE"
-msgstr ""
-"A hardverjelentés mentése sorozatszámok, MAC- és IP-címek nélkül a FÁJL "
-"fájlba"
-
-msgid "FILE"
-msgstr "FÁJL"
-
-msgid ""
-"View detailed hardware information and share diagnostic reports.\n"
-"\n"
-"Collect comprehensive system data including CPU, GPU, memory, storage, "
-"network, and more. Export reports to HTML or share online."
-msgstr ""
-"Részletes hardverinformációk megtekintése és diagnosztikai jelentések "
-"megosztása.\n"
-"\n"
-"Átfogó rendszeradatokat gyűjt, többek között a CPU-ról, a GPU-ról, a "
-"memóriáról, a tárolókról és a hálózatról. A jelentések HTML-be exportálhatók "
-"vagy online megoszthatók."
-
-msgid "Special Thanks"
-msgstr "Külön köszönet"
-
-#, python-brace-format
-msgid ""
-"<p>Big Hardware Info {version} - Complete Rewrite:</p><ul><li>Comprehensive "
-"hardware detection</li><li>Export to HTML with modern design</li><li>Online "
-"sharing via filebin.net</li><li>Syntax highlighting for system files</"
-"li><li>USB/PCIe device distinction</li></ul>"
-msgstr ""
-"<p>Big Hardware Info {version} - teljes újraírás:</p><ul><li>Átfogó "
-"hardverfelismerés</li><li>Exportálás HTML-be modern megjelenéssel</"
-"li><li>Online megosztás a filebin.net szolgáltatással</"
-"li><li>Szintaxiskiemelés a rendszerfájlokhoz</li><li>USB- és PCIe-eszközök "
-"megkülönböztetése</li></ul>"
-
-msgid "Summary"
-msgstr "Összegzés"
-
-msgid "Overview of main hardware"
-msgstr "A fő hardverelemek áttekintése"
-
-msgid "AI Help"
-msgstr "AI-segítség"
-
-msgid "Pre-built prompts to ask an AI chatbot for help"
-msgstr "Kész promptok segítségkéréshez egy AI-csevegőbottól"
-
-msgid "Processor"
-msgstr "Processzor"
-
-msgid "CPU information"
-msgstr "Processzorinformációk"
-
-msgid "Graphics"
-msgstr "Grafika"
-
-msgid "Video card information"
-msgstr "Videokártya-információk"
-
-msgid "Webcams"
-msgstr "Webkamerák"
-
-msgid "Camera devices"
-msgstr "Kameraeszközök"
-
-msgid "Motherboard and BIOS information"
-msgstr "Alaplap- és BIOS-információk"
-
-msgid "Memory"
-msgstr "Memória"
-
-msgid "RAM information"
-msgstr "RAM-információk"
-
-msgid "Audio"
-msgstr "Hang"
-
-msgid "Sound devices"
-msgstr "Hangeszközök"
-
-msgid "Network"
-msgstr "Hálózat"
-
-msgid "Network devices and connections"
-msgstr "Hálózati eszközök és kapcsolatok"
-
-msgid "Storage"
-msgstr "Tárhely"
-
-msgid "Storage devices"
-msgstr "Tárolóeszközök"
-
-msgid "Battery status"
-msgstr "Akkumulátor állapota"
-
-msgid "Bluetooth"
-msgstr "Bluetooth"
-
-msgid "Bluetooth devices"
-msgstr "Bluetooth-eszközök"
-
-msgid "USB Components"
-msgstr "USB-komponensek"
-
-msgid "USB devices"
-msgstr "USB-eszközök"
-
-msgid "PCI Devices"
-msgstr "PCI-eszközök"
-
-msgid "PCI devices"
-msgstr "PCI-eszközök"
-
-msgid "System"
-msgstr "Rendszer"
-
-msgid "System information"
-msgstr "Rendszerinformációk"
-
-msgid "Printers"
-msgstr "Nyomtatók"
-
-msgid "Printer devices"
-msgstr "Nyomtatóeszközök"
-
-msgid "Sensors"
-msgstr "Érzékelők"
-
-msgid "Temperature and fan sensors"
-msgstr "Hőmérséklet- és ventilátor-érzékelők"
-
-msgid "More Info"
-msgstr "További információk"
-
-msgid "Raw system data and logs"
-msgstr "Nyers rendszeradatok és naplók"
-
-msgid "Collecting Administrator Data"
-msgstr "Rendszergazdai adatok gyűjtése"
-
-msgid "Reading the hardware details only the administrator can see..."
-msgstr "A csak a rendszergazda számára látható hardverrészletek beolvasása..."
-
-msgid "Hide"
-msgstr "Elrejtés"
-
-msgid "Admin data collected successfully"
-msgstr "Rendszergazdai adatok összegyűjtve"
-
-msgid "Failed to collect admin data"
-msgstr "Nem sikerült összegyűjteni a rendszergazdai adatokat"
-
-msgid "Admin Access Unavailable"
-msgstr "Rendszergazdai hozzáférés nem érhető el"
-
-msgid "The pkexec command is not available on this system."
-msgstr "A pkexec parancs nem elérhető ezen a rendszeren."
-
-msgid "OK"
-msgstr "Rendben"
-
-msgid "Copy to clipboard"
-msgstr "Másolás a vágólapra"
-
-msgid "Share Report Online"
-msgstr "Jelentés megosztása online"
-
-msgid ""
-"Your hardware report will be uploaded to filebin.net, a public file hosting "
-"service.\n"
-"\n"
-"The generated link will be publicly accessible for 7 days."
-msgstr ""
-"A hardverjelentés feltöltésre kerül a filebin.net nyilvános fájltárhely-"
-"szolgáltatásra.\n"
-"\n"
-"A létrehozott hivatkozás 7 napig nyilvánosan elérhető lesz."
-
-msgid "Export Hardware Report"
-msgstr "Hardverjelentés exportálása"
-
-msgid "Your hardware report will be saved as an HTML file."
-msgstr "A hardverjelentés HTML-fájlként lesz mentve."
-
-msgid ""
-"Sensitive data (serial numbers, MAC addresses) can be included. For privacy, "
-"it's recommended to exclude them when sharing."
-msgstr ""
-"Érzékeny adatok (sorozatszámok, MAC-címek) is szerepelhetnek. Az adatvédelem "
-"érdekében ajánlott ezeket kizárni a megosztás során."
-
-msgid "Include sensitive information"
-msgstr "Érzékeny adatok belefoglalása"
-
-msgid "Cancel"
-msgstr "Mégse"
-
-msgid "Share"
-msgstr "Megosztás"
-
-msgid "Export"
-msgstr "Exportálás"
-
-msgid "HTML files"
-msgstr "HTML-fájlok"
-
-msgid "Uploading Report"
-msgstr "Jelentés feltöltése"
-
-msgid "Generating and uploading your hardware report..."
-msgstr "Hardverjelentés generálása és feltöltése..."
-
-msgid "Could not collect the data that needs administrator access."
-msgstr ""
-"Nem sikerült összegyűjteni a rendszergazdai hozzáférést igénylő adatokat."
-
-msgid "Nothing Was Shared"
-msgstr "Nem történt megosztás"
-
-msgid "Close"
-msgstr "Bezárás"
-
-msgid "Report Uploaded Successfully"
-msgstr "Jelentés sikeresen feltöltve"
-
-msgid "Your report has been uploaded. The link is available for 7 days."
-msgstr "A jelentés feltöltve. A hivatkozás 7 napig érhető el."
-
-msgid "Copy URL to clipboard"
-msgstr "URL másolása a vágólapra"
-
-msgid "Tip: Click the copy button or select the URL to copy it."
-msgstr ""
-"Tipp: Kattintson a másolás gombra, vagy válassza ki az URL-t a másoláshoz."
-
-msgid "Open in Browser"
-msgstr "Megnyitás böngészőben"
-
-msgid "Upload Failed"
-msgstr "Feltöltés sikertelen"
-
-msgid ""
-"Could not upload the report:\n"
-"\n"
-msgstr ""
-"A jelentést nem sikerült feltölteni:\n"
-"\n"
-
-msgid "Exporting Report"
-msgstr "Jelentés exportálása"
-
-msgid "Collecting the hardware data and writing the report..."
-msgstr "Hardveradatok gyűjtése és a jelentés írása..."
-
-msgid "Export Failed"
-msgstr "Exportálás sikertelen"
-
-msgid ""
-"Could not export the report:\n"
-"\n"
-msgstr ""
-"A jelentést nem sikerült exportálni:\n"
-"\n"
-
-msgid "Report Exported"
-msgstr "Jelentés exportálva"
-
-msgid ""
-"Report saved successfully to:\n"
-"\n"
-msgstr ""
-"A jelentés sikeresen mentve ide:\n"
-"\n"
-
-msgid "Failed to open browser"
-msgstr "Nem sikerült megnyitni a böngészőt"
-
-msgid "About"
-msgstr "Névjegy"
-
-msgid "Categories"
-msgstr "Kategóriák"
-
-msgid "Refresh hardware information (Ctrl+R)"
-msgstr "Hardverinformáció frissítése (Ctrl+R)"
-
-msgid "Collect restricted data (requires admin)"
-msgstr "Korlátozott adatok gyűjtése (rendszergazdai jog szükséges)"
-
-msgid "Search..."
-msgstr "Keresés..."
-
-msgid "Export Report"
-msgstr "Jelentés exportálása"
-
-msgid "Share Online"
-msgstr "Online megosztás"
-
-msgid "Main Menu"
-msgstr "Főmenü"
-
-msgid "Collecting hardware information..."
-msgstr "Hardverinformációk gyűjtése..."
-
-msgid "Opening in browser..."
-msgstr "Böngésző megnyitása..."
-
-msgid "Copied:"
-msgstr "Másolva:"
-
-msgid "Copied to clipboard"
-msgstr "A vágólapra másolva"
-
-msgid "Requires Administrator"
-msgstr "Rendszergazdai jog szükséges"
-
-#, python-brace-format
-msgid "Click to run as administrator and show {field}"
-msgstr "Kattintson a futtatáshoz rendszergazdaként és megjelenítéshez {field}"
-
-msgid "Administrator Access Required"
-msgstr "Rendszergazdai hozzáférés szükséges"
-
-msgid ""
-"Some hardware information requires administrator privileges to access. Do "
-"you want to reload with elevated access?"
-msgstr ""
-"Néhány hardverinformáció eléréséhez rendszergazdai jogosultságok "
-"szükségesek. Szeretné újratölteni emelt jogosultsággal?"
-
-msgid "Reload as Admin"
-msgstr "Újratöltés rendszergazdaként"
-
-msgid "Copy category data to clipboard"
-msgstr "Kategóriaadatok másolása a vágólapra"
-
-msgid "No data to copy"
-msgstr "Nincs másolható adat"
-
-msgid "Data copied to clipboard"
-msgstr "Adatok másolva a vágólapra"
-
-#, python-format
-msgid "Show prompt list (%d available)"
-msgstr "Promptlista megjelenítése (%d elérhető)"
-
-msgid "AI Help — Ready Prompts"
-msgstr "AI-segítség — kész promptok"
-
-#, python-format
-msgid ""
-"%(n)d ready prompts for common Linux desktop issues (Wi-Fi, suspend, GPU, "
-"audio, updates…). Click a row to review and copy. Replies in %(lang)s; "
-"sensitive data (MAC, IP, serial) is removed before sharing."
-msgstr ""
-"%(n)d kész prompt a gyakori Linux asztali problémákhoz (Wi-Fi, "
-"felfüggesztés, GPU, audio, frissítések…). Kattintson egy sorra a "
-"megtekintéshez és másoláshoz. Válaszok %(lang)s nyelven; érzékeny adatok "
-"(MAC, IP, sorozatszám) eltávolításra kerülnek a megosztás előtt."
-
-msgid "Filter prompts (e.g. wifi, suspend, nvidia, pacman)…"
-msgstr "Promptok szűrése (pl. wifi, felfüggesztés, nvidia, pacman)…"
-
-msgid "Copy prompt to clipboard"
-msgstr "Prompt másolása a vágólapra"
-
-msgid "Open editor / preview"
-msgstr "Szerkesztő / előnézet megnyitása"
-
-#, python-format
-msgid "Edit the <fill in> placeholders, then press Copy. Reply in %(lang)s."
-msgstr ""
-"Szerkessze a <fill in> helyőrzőket, majd nyomja meg a Másolás gombot. Válasz "
-"%(lang)s nyelven."
-
-msgid "Reset"
-msgstr "Visszaállítás"
-
-msgid "Restore the original template"
-msgstr "Az eredeti sablon visszaállítása"
-
-msgid "Copy"
-msgstr "Másolás"
-
-msgid "Charging"
-msgstr "Töltés"
-
-msgid "Discharging"
-msgstr "Merülés"
-
-msgid "Full"
-msgstr "Feltöltve"
-
-msgid "Not charging"
-msgstr "Nem tölt"
-
-msgid "No Bluetooth devices detected"
-msgstr "Nincs Bluetooth-eszköz észlelve"
-
-msgid "Unknown Bluetooth Device"
-msgstr "Ismeretlen Bluetooth-eszköz"
-
-msgid "info"
-msgstr "információ"
-
-msgid "View device info on Linux Hardware Database"
-msgstr "Eszközinformációk megtekintése a Linux Hardware Database oldalon"
-
-msgid "No motherboard information available"
-msgstr "Nincs elérhető alaplap-információ"
-
-msgid "BIOS Vendor"
-msgstr "BIOS gyártója"
-
-msgid "BIOS Version"
-msgstr "BIOS-verzió"
-
-msgid "BIOS Date"
-msgstr "BIOS-dátum"
-
-msgid "UUID"
-msgstr "UUID"
-
-msgid "No PCI devices detected"
-msgstr "Nem észlelhető PCI-eszköz"
-
-msgid "Hardware Devices"
-msgstr "Hardvereszközök"
-
-msgid "Rev"
-msgstr "Revízió"
-
-msgid "Kernel Module"
-msgstr "Kernelmodul"
-
-#, python-format
-msgid "Bus: %s"
-msgstr "Busz: %s"
-
-#, python-format
-msgid "Class: %s"
-msgstr "Osztály: %s"
-
-msgid "Configure printers in System Settings"
-msgstr "Nyomtatók konfigurálása a Rendszerbeállításokban"
-
-msgid "No sensor data available"
-msgstr "Nincs elérhető érzékelőadat"
-
-msgid ""
-"Save a complete HTML report of your hardware to share with support or keep "
-"for reference."
-msgstr ""
-"Mentsen teljes HTML-jelentést a hardveréről, hogy megoszthassa a "
-"terméktámogatással, vagy megőrizhesse későbbre."
-
-msgid ""
-"Upload your hardware report to get a shareable link for forums or support "
-"tickets."
-msgstr ""
-"Töltse fel a hardverjelentést, és kapjon megosztható hivatkozást fórumokhoz "
-"vagy támogatási jegyekhez."
-
-msgid "Used"
-msgstr "Használt"
-
-msgid "Free"
-msgstr "Szabad"
-
-msgid "=== Usage Overview ==="
-msgstr "=== Használati áttekintés ==="
-
-msgid "  Used:"
-msgstr "  Használva:"
-
-msgid "  Usage:"
-msgstr "  Használat:"
-
-msgid "  Size:"
-msgstr "  Méret:"
-
-msgid "  Free:"
-msgstr "  Szabad:"
-
-msgid "=== System Info ==="
-msgstr "=== Rendszerinformáció ==="
-
-msgid "Distro:"
-msgstr "Disztribúció:"
-
-msgid "Video:"
-msgstr "Videokártya:"
-
-msgid "Install Date:"
-msgstr "Telepítési dátum:"
-
-msgid "Kernel:"
-msgstr "Kernel:"
-
-msgid "No system information available"
-msgstr "Nincs elérhető rendszerinformáció"
-
-msgid "Compilers"
-msgstr "Fordítók"
-
-msgid "Flatpak Packages"
-msgstr "Flatpak-csomagok"
-
-msgid "Linux"
-msgstr "Linux"
-
-msgid "Top Processes"
-msgstr "Legaktívabb folyamatok"
-
-msgid "CPU Usage"
-msgstr "CPU-kihasználtság"
-
-msgid "Packages & Repositories"
-msgstr "Csomagok és tárolók"
-
-msgid "Active Repositories"
-msgstr "Aktív tárolók"
-
-msgid "Name"
-msgstr "Név"
-
-msgid "Class"
-msgstr "Osztály"
-
-msgid "Ports"
-msgstr "Portok"
-
-msgid "Device ID"
-msgstr "Eszközazonosító"
-
-msgid "Bus"
-msgstr "Busz"
-
-msgid "Hub"
-msgstr "Elosztó"
-
-#, python-brace-format
-msgid "{count} port"
-msgid_plural "{count} ports"
-msgstr[0] "{count} port"
-msgstr[1] "{count} port"
-
-#, python-brace-format
-msgid "System USB Controllers ({count} device)"
-msgid_plural "System USB Controllers ({count} devices)"
-msgstr[0] "USB-rendszervezérlők ({count} eszköz)"
-msgstr[1] "USB-rendszervezérlők ({count} eszköz)"
-
-msgid "No webcams detected"
-msgstr "Nincs észlelt webkamera"
-
-msgid ""
-"View device info on Linux Hardware Database\n"
-"See driver compatibility and troubleshooting tips"
-msgstr ""
-"Eszközinformációk megtekintése a Linux Hardware Database oldalon\n"
-"Illesztőprogram-kompatibilitás és hibaelhárítási tippek"
-
-#, python-format
-msgid "Driver: %s"
-msgstr "Illesztőprogram: %s"
-
-#, python-format
-msgid "Search Results for \"%s\""
-msgstr "Találatok erre: „%s”"
-
-msgid "System Memory"
-msgstr "Rendszermemória"
-
-msgid "Part Number"
-msgstr "Cikkszám"
-
-msgid "System Information"
-msgstr "Rendszerinformáció"
-
-#, python-format
-msgid "Interface: %s"
-msgstr "Interfész: %s"
-
-#, python-format
-msgid "Size: %s"
-msgstr "Méret: %s"
-
-msgid "Distribution"
-msgstr "Disztribúció"
-
-#, python-format
-msgid "Kernel: %s"
-msgstr "Kernel: %s"
-
-msgid "No results found"
-msgstr "Nincs találat"
-
-msgid "Try a different search term"
-msgstr "Próbáljon másik keresőkifejezést"
-
-msgid "Copy content to clipboard"
-msgstr "Tartalom másolása a vágólapra"
-
-#, python-format
-msgid "... %d more line hidden"
-msgid_plural "... %d more lines hidden"
-msgstr[0] "... további %d sor elrejtve"
-msgstr[1] "... további %d sor elrejtve"
-
-msgid "Show all"
-msgstr "Összes megjelenítése"
-
-msgid "Show less"
-msgstr "Kevesebb megjelenítése"
-
-#, python-format
-msgid "Showing all %d line"
-msgid_plural "Showing all %d lines"
-msgstr[0] "%d sor megjelenítve"
-msgstr[1] "Mind a(z) %d sor megjelenítve"
-
-msgid "No audio information available"
-msgstr "Nincs elérhető hanginformáció"
-
-msgid "USB"
-msgstr "USB"
-
-msgid "PCIe"
-msgstr "PCIe"
-
-msgid "Copy device info"
-msgstr "Eszközinformáció másolása"
-
-msgid "No data available"
-msgstr "Nincs elérhető adat"
-
-msgid "No CPU information available"
-msgstr "Nincs elérhető CPU-információ"
-
-msgid "Copy CPU info"
-msgstr "CPU-információk másolása"
-
-msgid "Bogomips"
-msgstr "Bogomips"
-
-msgid "=== Processor ==="
-msgstr "=== Processzor ==="
-
-msgid "Model:"
-msgstr "Modell:"
-
-msgid "Cores/Threads:"
-msgstr "Magok/szálak:"
-
-msgid "Architecture:"
-msgstr "Architektúra:"
-
-msgid "Bits:"
-msgstr "Bitek:"
-
-msgid "Max Speed:"
-msgstr "Max. sebesség:"
-
-msgid "L3 Cache:"
-msgstr "L3 gyorsítótár:"
-
-msgid "No disk information available"
-msgstr "Nincs elérhető lemezinformáció"
-
-msgid "Mounted Partitions"
-msgstr "Csatolt partíciók"
-
-msgid "Mounted at"
-msgstr "Csatolási pont"
-
-msgid "No GPU information available"
-msgstr "Nincs elérhető GPU-információ"
-
-msgid "No GPU devices found"
-msgstr "Nem található GPU-eszköz"
-
-msgid "DPI"
-msgstr "DPI"
-
-msgid "GPU"
-msgstr "GPU"
-
-msgid "Device Type"
-msgstr "Eszköztípus"
-
-msgid "No memory information available"
-msgstr "Nincs elérhető memóriainformáció"
-
-msgid "Total Memory:"
-msgstr "Összes memória:"
-
-msgid "Copy memory info"
-msgstr "Memóriainformációk másolása"
-
-msgid "used"
-msgstr "használt"
-
-msgid "ECC"
-msgstr "ECC"
-
-msgid "Swap / ZRAM"
-msgstr "Cserehely / ZRAM"
-
-msgid "Kernel Settings"
-msgstr "Kernel beállítások"
-
-msgid "Swappiness"
-msgstr "Swappiness"
-
-msgid "Cache Pressure"
-msgstr "Gyorsítótár-nyomás"
-
-msgid "ZSwap"
-msgstr "ZSwap"
-
-msgid "Compressor"
-msgstr "Tömörítő"
-
-msgid "Priority:"
-msgstr "Prioritás:"
-
-msgid "Compression:"
-msgstr "Tömörítés:"
-
-msgid "Device:"
-msgstr "Eszköz:"
-
-msgid "=== Memory ==="
-msgstr "=== Memória ==="
-
-msgid "Usage:"
-msgstr "Használat:"
-
-msgid "Capacity:"
-msgstr "Kapacitás:"
-
-msgid "Modules:"
-msgstr "Modulok:"
-
-msgid "Slots:"
-msgstr "Foglalatok:"
-
-msgid "No network information available"
-msgstr "Nincs elérhető hálózati információ"
-
-msgid "No network devices found"
-msgstr "Nem található hálózati eszköz"
-
-msgid "Unknown Network Device"
-msgstr "Ismeretlen hálózati eszköz"
-
-msgid "MAC"
-msgstr "MAC"
-
-msgid "IPv4"
-msgstr "IPv4"
-
-msgid "IPv6"
-msgstr "IPv6"
-
-#, python-brace-format
-msgid "Virtual Networks ({count})"
-msgstr "Virtuális hálózatok ({count})"
-
-msgid "Virtual"
-msgstr "Virtuális"
-
-msgid "Type:"
-msgstr "Típus:"
-
-msgid "Driver:"
-msgstr "Illesztőprogram:"
-
-msgid "MAC:"
-msgstr "MAC:"
-
-msgid "IPv4:"
-msgstr "IPv4:"
-
-msgid "IPv6:"
-msgstr "IPv6:"
-
-msgid "Speed:"
-msgstr "Sebesség:"
-
-msgid "Bus ID:"
-msgstr "Buszazonosító:"
-
 msgid "=== AI Support Context ==="
 msgstr "=== Környezet AI-támogatáshoz ==="
+
+msgid "Generated"
+msgstr "Készült"
 
 msgid "Paste this below your problem description."
 msgstr "Illessze be ezt a probléma leírása alá."
 
-msgid "[System]"
-msgstr "[Rendszer]"
+msgid "System"
+msgstr "Rendszer"
 
-msgid "Desktop:"
-msgstr "Asztali környezet:"
+msgid "Distro"
+msgstr "Disztribúció"
 
-msgid "Package Manager:"
-msgstr "Csomagkezelő:"
+msgid "Kernel"
+msgstr "Kernel"
 
-msgid "Uptime:"
-msgstr "Üzemidő:"
+msgid "Desktop"
+msgstr "Asztal"
 
-msgid "[Hardware]"
-msgstr "[Hardver]"
+msgid "Package Manager"
+msgstr "Csomagkezelő"
 
-msgid "CPU:"
-msgstr "CPU:"
+msgid "Install Date"
+msgstr "Telepítési dátum"
 
-msgid "RAM:"
-msgstr "RAM:"
+msgid "Uptime"
+msgstr "Üzemidő"
 
-msgid "GPU:"
-msgstr "GPU:"
+msgid "Hardware"
+msgstr "Hardver"
 
-#, python-format
-msgid "GPU#%d:"
-msgstr "GPU#%d:"
+msgid "CPU"
+msgstr "CPU"
 
-msgid "Display:"
-msgstr "Kijelző:"
+msgid "RAM"
+msgstr "RAM"
 
-msgid "OpenGL:"
-msgstr "OpenGL:"
+msgid "GPU"
+msgstr "GPU"
 
-msgid "Disk:"
-msgstr "Lemez:"
+msgid "Display"
+msgstr "Megjelenítő"
 
-msgid "Root:"
-msgstr "Gyökér:"
+msgid "OpenGL"
+msgstr "OpenGL"
 
-msgid "Audio Server:"
-msgstr "Hangkiszolgáló:"
+msgid "Disk"
+msgstr "Lemez"
 
-msgid "Battery:"
-msgstr "Akkumulátor:"
+msgid "Root Partition"
+msgstr "Gyökérpartíció"
 
-msgid "Machine:"
-msgstr "Gép:"
+msgid "Audio Server"
+msgstr "Hangkiszolgáló"
 
-msgid "[Network & Bluetooth]"
-msgstr "[Hálózat és Bluetooth]"
+msgid "Battery"
+msgstr "Akkumulátor"
 
-msgid "Bluetooth:"
-msgstr "Bluetooth:"
+msgid "Machine"
+msgstr "Gép"
+
+msgid "Network & Bluetooth"
+msgstr "Hálózat és Bluetooth"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
@@ -1412,14 +91,17 @@ msgstr "Wi-Fi"
 msgid "Ethernet"
 msgstr "Ethernet"
 
-msgid "[Drivers]"
-msgstr "[Illesztőprogramok]"
+msgid "Network"
+msgstr "Hálózat"
+
+msgid "Drivers"
+msgstr "Illesztőprogramok"
 
 msgid "mhwd:"
 msgstr "mhwd:"
 
-msgid "Kernels:"
-msgstr "Kernelek:"
+msgid "Kernels"
+msgstr "Kernelek"
 
 msgid "[PCI Bus — lspci]"
 msgstr "[PCI-busz — lspci]"
@@ -1433,9 +115,6 @@ msgstr "[Legutóbbi hibák — dmesg]"
 msgid "[Recent Errors — journal]"
 msgstr "[Legutóbbi hibák — napló]"
 
-msgid "Network & Bluetooth"
-msgstr "Hálózat és Bluetooth"
-
 msgid "Wi-Fi, Ethernet, Bluetooth pairing/audio."
 msgstr "Wi-Fi, Ethernet, Bluetooth párosítás/hang."
 
@@ -1444,6 +123,9 @@ msgstr "Grafika és kijelző"
 
 msgid "GPU drivers, hybrid graphics, scaling, multi-monitor."
 msgstr "GPU-illesztőprogramok, hibrid grafika, méretezés, több monitor."
+
+msgid "Audio"
+msgstr "Hang"
 
 msgid "Sound, microphone, PipeWire/PulseAudio."
 msgstr "Hang, mikrofon, PipeWire/PulseAudio."
@@ -1675,3 +357,1054 @@ msgstr "Általános probléma (teljes pillanatkép)"
 
 msgid "Anything not covered — includes full report"
 msgstr "Minden, ami nincs lefedve — tartalmazza a teljes jelentést"
+
+msgid "Skip to content"
+msgstr "Ugrás a tartalomra"
+
+msgid "Hardware Report"
+msgstr "Hardverjelentés"
+
+msgid "Search sections..."
+msgstr "Keresés a szakaszokban..."
+
+msgid "Visit BigLinux website"
+msgstr "Látogasson el a BigLinux weboldalára"
+
+msgid "Main Navigation"
+msgstr "Fő navigáció"
+
+msgid "This section could not be shown."
+msgstr "Ez a szakasz nem jeleníthető meg."
+
+msgid ""
+"View device info on Linux Hardware Database\n"
+"See driver compatibility and troubleshooting tips"
+msgstr ""
+"Eszközinformációk megtekintése a Linux Hardware Database oldalon\n"
+"Illesztőprogram-kompatibilitás és hibaelhárítási tippek"
+
+msgid "info"
+msgstr "információ"
+
+msgid "Usage Overview"
+msgstr "Használati áttekintés"
+
+msgid "Memory RAM"
+msgstr "RAM memória"
+
+msgid "Used"
+msgstr "Használt"
+
+msgid "Size"
+msgstr "Méret"
+
+msgid "Free"
+msgstr "Szabad"
+
+msgid "System Info"
+msgstr "Rendszerinformáció"
+
+msgid "Video"
+msgstr "Videokártya"
+
+msgid "Cache"
+msgstr "Gyorsítótár"
+
+msgid "Technical Details"
+msgstr "Műszaki részletek"
+
+msgid "Thread"
+msgstr "Szál"
+
+msgid "Thread Speeds"
+msgstr "Szálsebességek"
+
+msgid "CPU Flags"
+msgstr "CPU-jelzők"
+
+msgid "CPU Vulnerabilities"
+msgstr "CPU-sebezhetőségek"
+
+msgid "Advanced Information"
+msgstr "Speciális információk"
+
+msgid "No GPU devices found"
+msgstr "Nem található GPU-eszköz"
+
+msgid "Unknown GPU"
+msgstr "Ismeretlen GPU"
+
+msgid "Monitors"
+msgstr "Képernyők"
+
+msgid "N/A"
+msgstr "Nem elérhető"
+
+msgid "Memory Usage"
+msgstr "Memóriahasználat"
+
+msgid "Total"
+msgstr "Összesen"
+
+msgid "General Information"
+msgstr "Általános információk"
+
+msgid "Memory Modules"
+msgstr "Memóriamodulok"
+
+msgid "Swap / ZRAM"
+msgstr "Cserehely / ZRAM"
+
+msgid "Kernel Settings"
+msgstr "Kernel beállítások"
+
+msgid "No storage drives found"
+msgstr "Nem található tárolómeghajtó"
+
+msgid "Total Storage"
+msgstr "Teljes tárhely"
+
+msgid "Storage Devices"
+msgstr "Tárolóeszközök"
+
+msgid "Unknown Drive"
+msgstr "Ismeretlen meghajtó"
+
+msgid "Mounted Partitions"
+msgstr "Csatolt partíciók"
+
+msgid "Compilers"
+msgstr "Fordítók"
+
+msgid "Top Processes"
+msgstr "Legaktívabb folyamatok"
+
+msgid "Active Repositories"
+msgstr "Aktív tárolók"
+
+msgid "Packages & Repositories"
+msgstr "Csomagok és tárolók"
+
+msgid "No audio devices found"
+msgstr "Nem található hangeszköz"
+
+msgid "No network devices found"
+msgstr "Nem található hálózati eszköz"
+
+#, python-brace-format
+msgid "Virtual Networks ({count})"
+msgstr "Virtuális hálózatok ({count})"
+
+msgid "No battery detected (Desktop system)"
+msgstr "Nem észlelhető akkumulátor (asztali gép)"
+
+msgid "No Bluetooth devices detected"
+msgstr "Nincs Bluetooth-eszköz észlelve"
+
+msgid "Connected Devices"
+msgstr "Csatlakoztatott eszközök"
+
+msgid "USB Hubs & Controllers"
+msgstr "USB-elosztók és -vezérlők"
+
+msgid "No USB devices found"
+msgstr "Nem található USB-eszköz"
+
+#, python-brace-format
+msgid "System USB Controllers ({count} device)"
+msgid_plural "System USB Controllers ({count} devices)"
+msgstr[0] "USB-rendszervezérlők ({count} eszköz)"
+msgstr[1] "USB-rendszervezérlők ({count} eszköz)"
+
+msgid "No PCI devices detected"
+msgstr "Nem észlelhető PCI-eszköz"
+
+#, python-brace-format
+msgid "System Controllers & Bridges ({count} device)"
+msgid_plural "System Controllers & Bridges ({count} devices)"
+msgstr[0] "Rendszervezérlők és hidak ({count} eszköz)"
+msgstr[1] "Rendszervezérlők és hidak ({count} eszköz)"
+
+msgid "No webcams detected"
+msgstr "Nincs észlelt webkamera"
+
+msgid "No printers configured"
+msgstr "Nincs beállított nyomtató"
+
+msgid "Printing"
+msgstr "Nyomtatás"
+
+msgid "Disabled"
+msgstr "Letiltva"
+
+msgid "Idle"
+msgstr "Tétlen"
+
+msgid "Default"
+msgstr "Alapértelmezett"
+
+msgid "Printer Details"
+msgstr "Nyomtató részletei"
+
+msgid "No sensor data available"
+msgstr "Nincs elérhető érzékelőadat"
+
+msgid "System Temperatures"
+msgstr "Rendszerhőmérsékletek"
+
+msgid "Fan Speeds"
+msgstr "Ventilátor-fordulatszámok"
+
+msgid "Detailed Sensor Data (sensors)"
+msgstr "Részletes érzékelőadatok (sensors)"
+
+msgid "No additional information available"
+msgstr "Nincs további információ"
+
+msgid "Mounted on"
+msgstr "Csatolási pont"
+
+msgid "Upload timed out. Please check your internet connection and try again."
+msgstr ""
+"A feltöltés túllépte az időkorlátot. Kérjük, ellenőrizze az "
+"internetkapcsolatát, és próbálja újra."
+
+msgid "The curl command was not found. Please install curl."
+msgstr "A curl parancs nem található. Kérjük, telepítse a curl-t."
+
+msgid "Failed to upload the file. Please check your internet connection."
+msgstr ""
+"A fájl feltöltése nem sikerült. Kérjük, ellenőrizze az internetkapcsolatát."
+
+msgid "The server did not return a valid URL. Please try again."
+msgstr "A szerver nem adott vissza érvényes URL-t. Kérjük, próbálja újra."
+
+msgid ""
+"The filebin.net service is temporarily under maintenance. Please try again "
+"in a few minutes or use the HTML export option."
+msgstr ""
+"A filebin.net szolgáltatás ideiglenes karbantartás alatt áll. Kérjük, "
+"próbálja meg néhány perc múlva, vagy használja a HTML exportálási "
+"lehetőséget."
+
+msgid ""
+"The filebin.net server is temporarily unavailable. Please try again later or "
+"use the HTML export option."
+msgstr ""
+"A filebin.net szerver ideiglenesen nem elérhető. Kérjük, próbálja meg "
+"később, vagy használja a HTML exportálási lehetőséget."
+
+msgid ""
+"The filebin.net server returned an unexpected response. Please try again "
+"later or use the HTML export option."
+msgstr ""
+"A filebin.net szerver váratlan választ adott. Kérjük, próbálja meg később, "
+"vagy használja a HTML exportálási lehetőséget."
+
+#, python-brace-format
+msgid "{label}:"
+msgstr "{label}:"
+
+msgid ""
+"Upload the hardware report, without serial numbers, MAC or IP addresses, to "
+"filebin.net and print its link"
+msgstr ""
+"A hardverjelentés feltöltése a filebin.net oldalra sorozatszámok, MAC- és IP-"
+"címek nélkül, majd a hivatkozás kiírása"
+
+msgid ""
+"Save the hardware report, without serial numbers, MAC or IP addresses, to "
+"FILE"
+msgstr ""
+"A hardverjelentés mentése sorozatszámok, MAC- és IP-címek nélkül a FÁJL "
+"fájlba"
+
+msgid "FILE"
+msgstr "FÁJL"
+
+msgid ""
+"View detailed hardware information and share diagnostic reports.\n"
+"\n"
+"Collect comprehensive system data including CPU, GPU, memory, storage, "
+"network, and more. Export reports to HTML or share online."
+msgstr ""
+"Részletes hardverinformációk megtekintése és diagnosztikai jelentések "
+"megosztása.\n"
+"\n"
+"Átfogó rendszeradatokat gyűjt, többek között a CPU-ról, a GPU-ról, a "
+"memóriáról, a tárolókról és a hálózatról. A jelentések HTML-be exportálhatók "
+"vagy online megoszthatók."
+
+msgid "Special Thanks"
+msgstr "Külön köszönet"
+
+#, python-brace-format
+msgid ""
+"<p>Big Hardware Info {version} - Complete Rewrite:</p><ul><li>Comprehensive "
+"hardware detection</li><li>Export to HTML with modern design</li><li>Online "
+"sharing via filebin.net</li><li>Syntax highlighting for system files</"
+"li><li>USB/PCIe device distinction</li></ul>"
+msgstr ""
+"<p>Big Hardware Info {version} - teljes újraírás:</p><ul><li>Átfogó "
+"hardverfelismerés</li><li>Exportálás HTML-be modern megjelenéssel</"
+"li><li>Online megosztás a filebin.net szolgáltatással</"
+"li><li>Szintaxiskiemelés a rendszerfájlokhoz</li><li>USB- és PCIe-eszközök "
+"megkülönböztetése</li></ul>"
+
+msgid "Summary"
+msgstr "Összegzés"
+
+msgid "AI Help"
+msgstr "AI-segítség"
+
+msgid "Processor"
+msgstr "Processzor"
+
+msgid "Graphics"
+msgstr "Grafika"
+
+msgid "Webcams"
+msgstr "Webkamerák"
+
+msgid "Motherboard"
+msgstr "Alaplap"
+
+msgid "Memory"
+msgstr "Memória"
+
+msgid "Storage"
+msgstr "Tárhely"
+
+msgid "USB Components"
+msgstr "USB-komponensek"
+
+msgid "PCI Devices"
+msgstr "PCI-eszközök"
+
+msgid "Printers"
+msgstr "Nyomtatók"
+
+msgid "Sensors"
+msgstr "Érzékelők"
+
+msgid "More Info"
+msgstr "További információk"
+
+msgid "Unknown Device"
+msgstr "Ismeretlen eszköz"
+
+msgid "Category"
+msgstr "Kategória"
+
+msgid "Driver"
+msgstr "Illesztőprogram"
+
+msgid "Kernel Module"
+msgstr "Kernelmodul"
+
+msgid "Class ID"
+msgstr "Osztályazonosító"
+
+msgid "Bus ID"
+msgstr "Buszazonosító"
+
+msgid "Chip ID"
+msgstr "Chipazonosító"
+
+msgid "Rev"
+msgstr "Revízió"
+
+#, python-format
+msgid "%(cores)s cores, %(threads)s threads"
+msgstr "%(cores)s mag, %(threads)s szál"
+
+#, python-format
+msgid "%(base)s/%(boost)s MHz (base/boost)"
+msgstr "%(base)s/%(boost)s MHz (alap/turbó)"
+
+#, python-format
+msgid "Max: %s MHz"
+msgstr "Max.: %s MHz"
+
+msgid "Cores"
+msgstr "Magok"
+
+msgid "Architecture"
+msgstr "Architektúra"
+
+msgid "Bits"
+msgstr "Bitek"
+
+msgid "Speed"
+msgstr "Sebesség"
+
+msgid "Generation"
+msgstr "Generáció"
+
+msgid "Process"
+msgstr "Gyártástechnológia"
+
+msgid "Built"
+msgstr "Gyártva"
+
+msgid "Scaling"
+msgstr "Frekvenciaskálázás"
+
+msgid "Type"
+msgstr "Típus"
+
+msgid "Family"
+msgstr "Család"
+
+msgid "Model ID"
+msgstr "Modellazonosító"
+
+msgid "Stepping"
+msgstr "Stepping"
+
+msgid "Microcode"
+msgstr "Mikrokód"
+
+msgid "Shared"
+msgstr "Megosztott"
+
+msgid "Vendor"
+msgstr "Gyártó"
+
+msgid "Driver Version"
+msgstr "Illesztőprogram-verzió"
+
+msgid "Video Memory"
+msgstr "Videomemória"
+
+msgid "Active Ports"
+msgstr "Aktív portok"
+
+msgid "Empty Ports"
+msgstr "Üres portok"
+
+msgid "Monitor"
+msgstr "Képernyő"
+
+msgid "Model"
+msgstr "Modell"
+
+msgid "Resolution"
+msgstr "Felbontás"
+
+msgid "Refresh Rate"
+msgstr "Frissítési gyakoriság"
+
+msgid "Diagonal"
+msgstr "Képátló"
+
+msgid "Aspect Ratio"
+msgstr "Képarány"
+
+msgid "Gamma"
+msgstr "Gamma"
+
+msgid "Built Year"
+msgstr "Gyártási év"
+
+msgid "Max Resolution"
+msgstr "Maximális felbontás"
+
+msgid "Min Resolution"
+msgstr "Minimális felbontás"
+
+msgid "Serial"
+msgstr "Sorozatszám"
+
+msgid "Mapped"
+msgstr "Hozzárendelve"
+
+msgid "Version"
+msgstr "Verzió"
+
+msgid "Layers"
+msgstr "Rétegek"
+
+msgid "Device"
+msgstr "Eszköz"
+
+msgid "Device Type"
+msgstr "Eszköztípus"
+
+msgid "Display Server"
+msgstr "Kijelzőkiszolgáló"
+
+msgid "With"
+msgstr "Mellette"
+
+msgid "Compositor"
+msgstr "Kompozitor"
+
+msgid "Driver Loaded"
+msgstr "Illesztőprogram betöltve"
+
+msgid "Compatibility"
+msgstr "Kompatibilitás"
+
+msgid "GLX Version"
+msgstr "GLX verzió"
+
+msgid "Direct Render"
+msgstr "Közvetlen renderelés"
+
+msgid "Renderer"
+msgstr "Renderelő"
+
+msgid "Platforms"
+msgstr "Platformok"
+
+msgid "Capacity"
+msgstr "Kapacitás"
+
+msgid "Modules"
+msgstr "Modulok"
+
+msgid "Slots"
+msgstr "Foglalatok"
+
+msgid "Max Module Size"
+msgstr "Max. modulméret"
+
+#, python-format
+msgid "%(actual)s (Spec: %(spec)s)"
+msgstr "%(actual)s (névleges: %(spec)s)"
+
+msgid "Unknown"
+msgstr "Ismeretlen"
+
+msgid "Slot"
+msgstr "Foglalat"
+
+msgid "Volts"
+msgstr "Volt"
+
+msgid "Manufacturer"
+msgstr "Gyártó"
+
+msgid "Part Number"
+msgstr "Cikkszám"
+
+msgid "Swappiness"
+msgstr "Swappiness"
+
+msgid "Cache Pressure"
+msgstr "Gyorsítótár-nyomás"
+
+msgid "ZSwap"
+msgstr "ZSwap"
+
+msgid "Compressor"
+msgstr "Tömörítő"
+
+msgid "Swap"
+msgstr "Cserehely"
+
+msgid "Priority"
+msgstr "Prioritás"
+
+msgid "Compression"
+msgstr "Tömörítés"
+
+msgid "Lanes"
+msgstr "Sávok"
+
+msgid "Temp"
+msgstr "Hőmérséklet"
+
+msgid "Firmware"
+msgstr "Firmware"
+
+msgid "Hostname"
+msgstr "Gépnév"
+
+msgid "Window Manager"
+msgstr "Ablakkezelő"
+
+msgid "Shell"
+msgstr "Shell"
+
+msgid "Init System"
+msgstr "Init rendszer"
+
+msgid "Session Type"
+msgstr "Munkamenet típusa"
+
+msgid "Display Manager"
+msgstr "Bejelentkezéskezelő"
+
+msgid "Processes"
+msgstr "Folyamatok"
+
+msgid "Packages"
+msgstr "Csomagok"
+
+msgid "CPU Usage"
+msgstr "CPU-kihasználtság"
+
+msgid "BIOS Vendor"
+msgstr "BIOS gyártója"
+
+msgid "BIOS Version"
+msgstr "BIOS-verzió"
+
+msgid "BIOS Date"
+msgstr "BIOS-dátum"
+
+msgid "Board Serial"
+msgstr "Alaplap sorozatszáma"
+
+msgid "Charging"
+msgstr "Töltés"
+
+msgid "Discharging"
+msgstr "Merülés"
+
+msgid "Full"
+msgstr "Feltöltve"
+
+msgid "Not charging"
+msgstr "Nem tölt"
+
+msgid "Condition"
+msgstr "Állapot"
+
+msgid "Cycles"
+msgstr "Ciklusok"
+
+msgid "Voltage"
+msgstr "Feszültség"
+
+msgid "Min Voltage"
+msgstr "Minimális feszültség"
+
+msgid "Unknown Audio Device"
+msgstr "Ismeretlen audioeszköz"
+
+msgid "Unknown Network Device"
+msgstr "Ismeretlen hálózati eszköz"
+
+msgid "Interface"
+msgstr "Interfész"
+
+msgid "Unknown Bluetooth Device"
+msgstr "Ismeretlen Bluetooth-eszköz"
+
+msgid "Class"
+msgstr "Osztály"
+
+msgid "Mode"
+msgstr "Mód"
+
+msgid "Ports"
+msgstr "Portok"
+
+msgid "Power"
+msgstr "Teljesítményfelvétel"
+
+msgid "Device ID"
+msgstr "Eszközazonosító"
+
+msgid "Bus"
+msgstr "Busz"
+
+msgid "Format"
+msgstr "Formátum"
+
+msgid "Colorspace"
+msgstr "Színtér"
+
+msgid "Max FPS"
+msgstr "Max. FPS"
+
+msgid "No SDIO devices detected"
+msgstr "Nem észlelhető SDIO-eszköz"
+
+msgid "SDIO"
+msgstr "SDIO"
+
+msgid "Mhwd driver"
+msgstr "Mhwd illesztőprogram"
+
+msgid "Mhwd kernel"
+msgstr "Mhwd kernel"
+
+msgid "Cmdline"
+msgstr "Parancssor"
+
+msgid "ACPI Interrupts"
+msgstr "ACPI megszakítások"
+
+msgid "dmesg (errors)"
+msgstr "dmesg (hibák)"
+
+msgid "journalctl (errors)"
+msgstr "journalctl (hibák)"
+
+msgid "Collecting Administrator Data"
+msgstr "Rendszergazdai adatok gyűjtése"
+
+msgid "Reading the hardware details only the administrator can see..."
+msgstr "A csak a rendszergazda számára látható hardverrészletek beolvasása..."
+
+msgid "Hide"
+msgstr "Elrejtés"
+
+msgid "Failed to collect admin data"
+msgstr "Nem sikerült összegyűjteni a rendszergazdai adatokat"
+
+msgid "Could not collect the data that needs administrator access."
+msgstr ""
+"Nem sikerült összegyűjteni a rendszergazdai hozzáférést igénylő adatokat."
+
+msgid "Close"
+msgstr "Bezárás"
+
+msgid "Admin Access Unavailable"
+msgstr "Rendszergazdai hozzáférés nem érhető el"
+
+msgid "The pkexec command is not available on this system."
+msgstr "A pkexec parancs nem elérhető ezen a rendszeren."
+
+msgid "OK"
+msgstr "Rendben"
+
+msgid "Copy to clipboard"
+msgstr "Másolás a vágólapra"
+
+msgid "Copied to clipboard"
+msgstr "A vágólapra másolva"
+
+msgid "Copy device info"
+msgstr "Eszközinformáció másolása"
+
+msgid "Share Report Online"
+msgstr "Jelentés megosztása online"
+
+msgid ""
+"Your hardware report will be uploaded to filebin.net, a public file hosting "
+"service.\n"
+"\n"
+"The generated link will be publicly accessible for 6 days."
+msgstr ""
+"A hardverjelentés feltöltésre kerül a filebin.net nyilvános fájltárhely-"
+"szolgáltatásra.\n"
+"\n"
+"A létrehozott hivatkozás 6 napig nyilvánosan elérhető lesz."
+
+msgid "Export Hardware Report"
+msgstr "Hardverjelentés exportálása"
+
+msgid "Your hardware report will be saved as an HTML file."
+msgstr "A hardverjelentés HTML-fájlként lesz mentve."
+
+msgid ""
+"Sensitive data (serial numbers, MAC addresses) can be included. For privacy, "
+"it's recommended to exclude them when sharing."
+msgstr ""
+"Érzékeny adatok (sorozatszámok, MAC-címek) is szerepelhetnek. Az adatvédelem "
+"érdekében ajánlott ezeket kizárni a megosztás során."
+
+msgid "Include sensitive information"
+msgstr "Érzékeny adatok belefoglalása"
+
+msgid "Cancel"
+msgstr "Mégse"
+
+msgid "Share"
+msgstr "Megosztás"
+
+msgid "Export"
+msgstr "Exportálás"
+
+msgid "HTML files"
+msgstr "HTML-fájlok"
+
+msgid "Uploading Report"
+msgstr "Jelentés feltöltése"
+
+msgid "Generating and uploading your hardware report..."
+msgstr "Hardverjelentés generálása és feltöltése..."
+
+msgid "Nothing Was Shared"
+msgstr "Nem történt megosztás"
+
+msgid "Report Uploaded Successfully"
+msgstr "Jelentés sikeresen feltöltve"
+
+msgid "Your report has been uploaded. The link is available for 6 days."
+msgstr "A jelentés feltöltve. A hivatkozás 6 napig érhető el."
+
+msgid "Copy URL to clipboard"
+msgstr "URL másolása a vágólapra"
+
+msgid "Tip: Click the copy button or select the URL to copy it."
+msgstr ""
+"Tipp: Kattintson a másolás gombra, vagy válassza ki az URL-t a másoláshoz."
+
+msgid "Open in Browser"
+msgstr "Megnyitás böngészőben"
+
+msgid "Upload Failed"
+msgstr "Feltöltés sikertelen"
+
+msgid ""
+"Could not upload the report:\n"
+"\n"
+msgstr ""
+"A jelentést nem sikerült feltölteni:\n"
+"\n"
+
+msgid "Exporting Report"
+msgstr "Jelentés exportálása"
+
+msgid "Collecting the hardware data and writing the report..."
+msgstr "Hardveradatok gyűjtése és a jelentés írása..."
+
+msgid "Export Failed"
+msgstr "Exportálás sikertelen"
+
+msgid ""
+"Could not export the report:\n"
+"\n"
+msgstr ""
+"A jelentést nem sikerült exportálni:\n"
+"\n"
+
+msgid "Report Exported"
+msgstr "Jelentés exportálva"
+
+msgid ""
+"Report saved successfully to:\n"
+"\n"
+msgstr ""
+"A jelentés sikeresen mentve ide:\n"
+"\n"
+
+#, python-format
+msgid "About %s"
+msgstr "A(z) %s névjegye"
+
+msgid "Categories"
+msgstr "Kategóriák"
+
+msgid "Refresh hardware information (Ctrl+R)"
+msgstr "Hardverinformáció frissítése (Ctrl+R)"
+
+msgid "Collect restricted data (requires admin)"
+msgstr "Korlátozott adatok gyűjtése (rendszergazdai jog szükséges)"
+
+msgid "Search..."
+msgstr "Keresés..."
+
+msgid "Export Report"
+msgstr "Jelentés exportálása"
+
+msgid "Share Online"
+msgstr "Online megosztás"
+
+msgid "About"
+msgstr "Névjegy"
+
+msgid "Main Menu"
+msgstr "Főmenü"
+
+msgid "Collecting hardware information..."
+msgstr "Hardverinformációk gyűjtése..."
+
+msgid "Could not collect hardware information"
+msgstr "Nem sikerült összegyűjteni a hardverinformációkat"
+
+msgid "Failed to open browser"
+msgstr "Nem sikerült megnyitni a böngészőt"
+
+msgid "Requires Administrator"
+msgstr "Rendszergazdai jog szükséges"
+
+#, python-brace-format
+msgid "Click to run as administrator and show {field}"
+msgstr "Kattintson a futtatáshoz rendszergazdaként és megjelenítéshez {field}"
+
+msgid "Administrator Access Required"
+msgstr "Rendszergazdai hozzáférés szükséges"
+
+msgid ""
+"Some hardware information requires administrator privileges to access. Do "
+"you want to reload with elevated access?"
+msgstr ""
+"Néhány hardverinformáció eléréséhez rendszergazdai jogosultságok "
+"szükségesek. Szeretné újratölteni emelt jogosultsággal?"
+
+msgid "Reload as Admin"
+msgstr "Újratöltés rendszergazdaként"
+
+msgid "Copy category data to clipboard"
+msgstr "Kategóriaadatok másolása a vágólapra"
+
+#, python-format
+msgid "Show prompt list (%d available)"
+msgstr "Promptlista megjelenítése (%d elérhető)"
+
+msgid "AI Help — Ready Prompts"
+msgstr "AI-segítség — kész promptok"
+
+#, python-format
+msgid ""
+"%(n)d ready prompts for common Linux desktop issues (Wi-Fi, suspend, GPU, "
+"audio, updates…). Click a row to review and copy. Replies in %(lang)s; "
+"sensitive data (MAC, IP, serial) is removed before sharing."
+msgstr ""
+"%(n)d kész prompt a gyakori Linux asztali problémákhoz (Wi-Fi, "
+"felfüggesztés, GPU, audio, frissítések…). Kattintson egy sorra a "
+"megtekintéshez és másoláshoz. Válaszok %(lang)s nyelven; érzékeny adatok "
+"(MAC, IP, sorozatszám) eltávolításra kerülnek a megosztás előtt."
+
+msgid "Filter prompts (e.g. wifi, suspend, nvidia, pacman)…"
+msgstr "Promptok szűrése (pl. wifi, felfüggesztés, nvidia, pacman)…"
+
+msgid "Copy prompt to clipboard"
+msgstr "Prompt másolása a vágólapra"
+
+msgid "Open editor / preview"
+msgstr "Szerkesztő / előnézet megnyitása"
+
+#, python-format
+msgid "Edit the <fill in> placeholders, then press Copy. Reply in %(lang)s."
+msgstr ""
+"Szerkessze a <fill in> helyőrzőket, majd nyomja meg a Másolás gombot. Válasz "
+"%(lang)s nyelven."
+
+msgid "Reset"
+msgstr "Visszaállítás"
+
+msgid "Restore the original template"
+msgstr "Az eredeti sablon visszaállítása"
+
+msgid "Copy"
+msgstr "Másolás"
+
+msgid "No motherboard information available"
+msgstr "Nincs elérhető alaplap-információ"
+
+msgid "Hardware Devices"
+msgstr "Hardvereszközök"
+
+msgid "Configure printers in System Settings"
+msgstr "Nyomtatók konfigurálása a Rendszerbeállításokban"
+
+msgid ""
+"Save a complete HTML report of your hardware to share with support or keep "
+"for reference."
+msgstr ""
+"Mentsen teljes HTML-jelentést a hardveréről, hogy megoszthassa a "
+"terméktámogatással, vagy megőrizhesse későbbre."
+
+msgid ""
+"Upload your hardware report to get a shareable link for forums or support "
+"tickets."
+msgstr ""
+"Töltse fel a hardverjelentést, és kapjon megosztható hivatkozást fórumokhoz "
+"vagy támogatási jegyekhez."
+
+msgid "Usage"
+msgstr "Használat"
+
+msgid "No system information available"
+msgstr "Nincs elérhető rendszerinformáció"
+
+#, python-brace-format
+msgid "{count} port"
+msgid_plural "{count} ports"
+msgstr[0] "{count} port"
+msgstr[1] "{count} port"
+
+#, python-format
+msgid "Driver: %s"
+msgstr "Illesztőprogram: %s"
+
+#, python-format
+msgid "Search Results for \"%s\""
+msgstr "Találatok erre: „%s”"
+
+msgid "System Memory"
+msgstr "Rendszermemória"
+
+msgid "System Information"
+msgstr "Rendszerinformáció"
+
+#, python-format
+msgid "Interface: %s"
+msgstr "Interfész: %s"
+
+#, python-format
+msgid "Size: %s"
+msgstr "Méret: %s"
+
+msgid "Distribution"
+msgstr "Disztribúció"
+
+#, python-format
+msgid "Kernel: %s"
+msgstr "Kernel: %s"
+
+msgid "No results found"
+msgstr "Nincs találat"
+
+msgid "Try a different search term"
+msgstr "Próbáljon másik keresőkifejezést"
+
+msgid "Copy content to clipboard"
+msgstr "Tartalom másolása a vágólapra"
+
+#, python-format
+msgid "... %d more line hidden"
+msgid_plural "... %d more lines hidden"
+msgstr[0] "... további %d sor elrejtve"
+msgstr[1] "... további %d sor elrejtve"
+
+msgid "Show all"
+msgstr "Összes megjelenítése"
+
+msgid "Show less"
+msgstr "Kevesebb megjelenítése"
+
+#, python-format
+msgid "Showing all %d line"
+msgid_plural "Showing all %d lines"
+msgstr[0] "%d sor megjelenítve"
+msgstr[1] "Mind a(z) %d sor megjelenítve"
+
+msgid "No audio information available"
+msgstr "Nincs elérhető hanginformáció"
+
+msgid "No CPU information available"
+msgstr "Nincs elérhető CPU-információ"
+
+msgid "Copy CPU info"
+msgstr "CPU-információk másolása"
+
+msgid "No disk information available"
+msgstr "Nincs elérhető lemezinformáció"
+
+msgid "No GPU information available"
+msgstr "Nincs elérhető GPU-információ"
+
+msgid "No memory information available"
+msgstr "Nincs elérhető memóriainformáció"
+
+msgid "Total Memory"
+msgstr "Összes memória"
+
+msgid "Copy memory info"
+msgstr "Memóriainformációk másolása"
+
+#, python-brace-format
+msgid "{percent}% in use"
+msgstr "{percent}% használatban"
+
+msgid "No network information available"
+msgstr "Nincs elérhető hálózati információ"

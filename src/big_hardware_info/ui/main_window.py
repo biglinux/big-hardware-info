@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import logging
-import subprocess
 import threading
 from collections.abc import Callable
 from typing import Any
@@ -12,10 +11,14 @@ import gi
 
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
-from gi.repository import Adw, Gdk, Gio, GLib, Gtk
+from gi.repository import Adw, Gdk, Gio, GLib, Graphene, Gtk
 
+from big_hardware_info import app_info
 from big_hardware_info.collectors import HardwareCollector
+from big_hardware_info.config import AppConfig
+from big_hardware_info.i18n import _
 from big_hardware_info.models.hardware_info import CATEGORIES
+from big_hardware_info.stylesheet import load_app_stylesheet
 from big_hardware_info.ui import builders as ui
 from big_hardware_info.ui import dialogs
 from big_hardware_info.ui import sections as section_registry
@@ -26,10 +29,6 @@ from big_hardware_info.ui.window_state import (
     WindowStatePersister,
     read_initial_geometry,
 )
-from big_hardware_info.utils.config import AppConfig
-from big_hardware_info.utils.constants import AppInfo
-from big_hardware_info.utils.i18n import _
-from big_hardware_info.utils.style_manager import StyleManager
 
 logger = logging.getLogger(__name__)
 
@@ -50,7 +49,7 @@ class MainWindow(Adw.ApplicationWindow):
 
         super().__init__(
             application=application,
-            title=AppInfo.NAME,
+            title=app_info.NAME,
             default_width=width,
             default_height=height,
             **kwargs,
@@ -71,10 +70,7 @@ class MainWindow(Adw.ApplicationWindow):
             on_complete=self._merge_admin_data,
         )
 
-        if not StyleManager.get_default().load_styles():
-            logger.warning(
-                "Failed to load external CSS, styles may not apply correctly",
-            )
+        load_app_stylesheet()
 
         self._build_ui()
         self._window_state = WindowStatePersister(self, config)
@@ -82,16 +78,11 @@ class MainWindow(Adw.ApplicationWindow):
 
         GLib.idle_add(self._start_data_collection)
 
-    # ------------------------------------------------------------------
     # UI construction
-    # ------------------------------------------------------------------
     def _build_ui(self) -> None:
         """Build the split-view layout with sidebar + scrollable content."""
-        self.toast_overlay = Adw.ToastOverlay()
-        self.set_content(self.toast_overlay)
-
         self.split_view = Adw.NavigationSplitView()
-        self.toast_overlay.set_child(self.split_view)
+        self.set_content(self.split_view)
 
         self.split_view.set_sidebar(self._build_sidebar())
         self.split_view.set_content(self._build_content_page())
@@ -105,13 +96,13 @@ class MainWindow(Adw.ApplicationWindow):
         app_icon_btn = Gtk.Button()
         app_icon_btn.add_css_class("flat")
         app_icon_btn.set_child(ui.icon("computer-symbolic", 20))
-        app_icon_btn.set_tooltip_text(_("About") + " " + AppInfo.NAME)
+        app_icon_btn.set_tooltip_text(_("About %s") % app_info.NAME)
         app_icon_btn.connect(
             "clicked",
             lambda _btn: self.app.activate_action("about", None),
         )
         header.pack_start(app_icon_btn)
-        header.set_title_widget(Adw.WindowTitle.new(AppInfo.NAME, ""))
+        header.set_title_widget(Adw.WindowTitle.new(app_info.NAME, ""))
         toolbar.add_top_bar(header)
 
         scroll = Gtk.ScrolledWindow()
@@ -158,7 +149,7 @@ class MainWindow(Adw.ApplicationWindow):
         self.content_scroll.set_child(self.content_container)
         toolbar.set_content(self.content_scroll)
 
-        return Adw.NavigationPage.new(toolbar, AppInfo.NAME)
+        return Adw.NavigationPage.new(toolbar, app_info.NAME)
 
     def _build_content_header(self) -> Adw.HeaderBar:
         header = Adw.HeaderBar()
@@ -212,9 +203,7 @@ class MainWindow(Adw.ApplicationWindow):
         row.update_property([Gtk.AccessibleProperty.LABEL], [name])
         return row
 
-    # ------------------------------------------------------------------
     # Content rendering
-    # ------------------------------------------------------------------
     def _clear_content(self) -> None:
         """Remove every child from the main content container."""
         child = self.content_container.get_first_child()
@@ -256,7 +245,12 @@ class MainWindow(Adw.ApplicationWindow):
             def progress_callback(category: str, progress: float) -> None:
                 GLib.idle_add(self._update_progress, category, progress)
 
-            data = self.collector.collect_all(progress_callback)
+            try:
+                data = self.collector.collect_all(progress_callback)
+            except Exception as error:
+                logger.exception("Hardware collection failed")
+                GLib.idle_add(self._on_collection_failed, str(error))
+                return
             GLib.idle_add(self._on_data_collected, data)
 
         threading.Thread(target=worker, daemon=True).start()
@@ -267,8 +261,25 @@ class MainWindow(Adw.ApplicationWindow):
             self.progress_label.set_text(f"{int(progress * 100)}%")
         return False
 
+    def _on_collection_failed(self, message: str) -> bool:
+        self._collecting = False
+        self._clear_content()
+        dialog = Adw.AlertDialog(
+            heading=_("Could not collect hardware information"), body=message
+        )
+        dialog.add_response("close", _("Close"))
+        dialog.present(self)
+        return GLib.SOURCE_REMOVE
+
     def _on_data_collected(self, data: dict[str, object]) -> bool:
         self._collecting = False
+        if data.get("inxi_error"):
+            dialog = Adw.AlertDialog(
+                heading=_("Could not collect hardware information"),
+                body=str(data["inxi_error"]),
+            )
+            dialog.add_response("close", _("Close"))
+            dialog.present(self)
         self.hardware_data = merge_root_data(data, self._root_data)
         logger.info("Hardware data collection complete")
         self._update_content()
@@ -296,6 +307,11 @@ class MainWindow(Adw.ApplicationWindow):
         section_registry.render_all(self, self._add_section)
         self._restore_scroll_position()
 
+    def _section_top(self, section: Gtk.Widget) -> float:
+        """The section's offset in the scrolled content."""
+        _found, point = section.compute_point(self.content_container, Graphene.Point())
+        return point.y
+
     def _save_scroll_anchor(self) -> None:
         """Remember the section at the top of the view and how far into it.
 
@@ -305,7 +321,7 @@ class MainWindow(Adw.ApplicationWindow):
         self._scroll_anchor = None
         top = self.content_scroll.get_vadjustment().get_value()
         for cat_id, section in self.section_widgets.items():
-            section_top = section.get_allocation().y
+            section_top = self._section_top(section)
             if section_top > top:
                 break
             self._scroll_anchor = (cat_id, top - section_top)
@@ -321,21 +337,19 @@ class MainWindow(Adw.ApplicationWindow):
             section = self.section_widgets.get(cat_id)
             if section is None or next(attempts, None) is None:
                 return GLib.SOURCE_REMOVE
-            if not section.get_mapped() or section.get_allocated_height() == 0:
+            if not section.get_mapped() or section.get_height() == 0:
                 return GLib.SOURCE_CONTINUE
             vadj = self.content_scroll.get_vadjustment()
-            vadj.set_value(section.get_allocation().y + offset)
+            vadj.set_value(self._section_top(section) + offset)
             return GLib.SOURCE_REMOVE
 
         GLib.timeout_add(50, restore)
 
     def _add_section(self, cat_id: str, content_func: Callable[[], None]) -> None:
-        """Add a section header + its content to the container.
+        """Add a section header and its content to the container.
 
-        The content function is called with ``content_container`` pointing
-        at the per-section ``Gtk.Box`` so renderers can ``append`` freely.
-        Exceptions raised inside ``content_func`` are re-raised — isolation
-        is handled one level up by :func:`sections.render_all`.
+        content_func runs with ``content_container`` pointing at the section's
+        box, so renderers append to it; sections.render_all isolates failures.
         """
         cat = CATEGORIES.get(cat_id, {})
 
@@ -356,6 +370,12 @@ class MainWindow(Adw.ApplicationWindow):
         finally:
             self.content_container = original_container
 
+    def show_section_failed(self) -> None:
+        """Tell the reader the section being built failed to render."""
+        self.content_container.append(
+            ui.no_data_label(_("This section could not be shown."))
+        )
+
     def _create_section_header(self, cat_id: str, cat: dict) -> Gtk.Box:
         header = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
 
@@ -369,14 +389,12 @@ class MainWindow(Adw.ApplicationWindow):
         label.set_hexpand(True)
         header.append(label)
 
-        if cat_id != "more_info":
+        if cat_id != "more_info" and self.hardware_data.get(cat_id):
             header.append(self._create_copy_button(cat_id))
 
         return header
 
-    # ------------------------------------------------------------------
     # Signal handlers
-    # ------------------------------------------------------------------
     def _on_category_selected(self, _listbox, row: Gtk.ListBoxRow | None) -> None:
         """Scroll to the selected section when the user clicks a category."""
         if row is None:
@@ -391,8 +409,7 @@ class MainWindow(Adw.ApplicationWindow):
 
         def scroll_to_section() -> bool:
             if section.get_mapped():
-                allocation = section.get_allocation()
-                vadj.set_value(max(0, allocation.y - 8))
+                vadj.set_value(max(0, self._section_top(section) - 8))
             return False
 
         GLib.idle_add(scroll_to_section)
@@ -418,27 +435,32 @@ class MainWindow(Adw.ApplicationWindow):
         self._save_scroll_anchor()
         self._update_content()
 
-    # ------------------------------------------------------------------
     # Helpers used by renderers
-    # ------------------------------------------------------------------
     def _open_url(self, url: str) -> None:
-        """Open ``url`` in the system's default browser."""
-        subprocess.Popen(
-            ["xdg-open", url],
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-        )
+        """Open ``url`` in the default browser, raised above this window."""
+        Gtk.UriLauncher.new(url).launch(self, None, self._on_launch_finished)
 
-    def _open_url_with_toast(self, url: str) -> None:
-        """Open ``url`` and show a brief toast notification."""
-        self._open_url(url)
-        self._show_toast(_("Opening in browser..."), 2)
+    def _open_file(self, file: Gio.File) -> None:
+        """Open file in its default application."""
+        launcher = Gtk.FileLauncher.new(file)
+        launcher.launch(self, None, self._on_launch_finished)
 
-    def _copy_text_to_clipboard(self, text: str, title: str = "") -> None:
-        """Copy raw text to the clipboard and show a confirmation toast."""
+    def _on_launch_finished(self, launcher, result: Gio.AsyncResult) -> None:
+        try:
+            launcher.launch_finish(result)
+        except GLib.Error as error:
+            if error.matches(Gtk.DialogError.quark(), Gtk.DialogError.DISMISSED):
+                return
+            logger.error("Failed to open in browser: %s", error.message)
+            dialog = Adw.AlertDialog(
+                heading=_("Failed to open browser"), body=error.message
+            )
+            dialog.add_response("close", _("Close"))
+            dialog.present(self)
+
+    def _copy_text_to_clipboard(self, text: str) -> None:
+        """Copy raw text to the clipboard; the copy button confirms it."""
         Gdk.Display.get_default().get_clipboard().set(text)
-        msg = (_("Copied:") + " " + title) if title else _("Copied to clipboard")
-        self._show_toast(msg, 2)
 
     def _add_terminal_block(self, title: str, text: str, max_lines: int = 15) -> None:
         """Append a monospace terminal block widget to the container."""
@@ -503,32 +525,22 @@ class MainWindow(Adw.ApplicationWindow):
         dialog.connect("response", on_response)
         dialog.present(self)
 
-    # ------------------------------------------------------------------
     # Copy helpers
-    # ------------------------------------------------------------------
     def _create_copy_button(self, category_id: str) -> Gtk.Button:
         """Create the per-section copy-to-clipboard button."""
-        btn = Gtk.Button()
-        btn.set_icon_name("edit-copy-symbolic")
-        btn.add_css_class("flat")
-        btn.set_tooltip_text(_("Copy category data to clipboard"))
-        btn.set_valign(Gtk.Align.CENTER)
-        btn.connect(
-            "clicked",
-            lambda _b, cid=category_id: self._copy_category_data(cid),
+        btn = ui.copy_button(
+            tooltip=_("Copy category data to clipboard"),
+            on_click=lambda _b, cid=category_id: self._copy_category_data(cid),
         )
+        btn.set_valign(Gtk.Align.CENTER)
         return btn
 
     def _copy_category_data(self, category_id: str) -> None:
         """Copy the current data for ``category_id`` to the clipboard."""
-        data = self.hardware_data.get(category_id, {})
-        if not data:
-            self._show_toast(_("No data to copy"), 2)
-            return
-
-        text = self._format_data_as_text(data, category_id)
+        text = self._format_data_as_text(
+            self.hardware_data.get(category_id, {}), category_id
+        )
         Gdk.Display.get_default().get_clipboard().set(text)
-        self._show_toast(_("Data copied to clipboard"), 2)
 
     @staticmethod
     def _format_data_as_text(data: dict, title: str = "") -> str:
@@ -569,14 +581,3 @@ class MainWindow(Adw.ApplicationWindow):
         for key, value in data.items():
             lines.extend(format_value(key, value))
         return "\n".join(lines)
-
-    # ------------------------------------------------------------------
-    # Toast helper
-    # ------------------------------------------------------------------
-    def _show_toast(self, message: str, seconds: int) -> None:
-        overlay = getattr(self, "toast_overlay", None)
-        if overlay is None:
-            return
-        toast = Adw.Toast.new(message)
-        toast.set_timeout(seconds)
-        overlay.add_toast(toast)

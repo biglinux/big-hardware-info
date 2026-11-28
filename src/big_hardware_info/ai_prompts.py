@@ -13,8 +13,8 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import Any
 
-from big_hardware_info.utils.ai_context import build_ai_support_context_text
-from big_hardware_info.utils.i18n import _
+from big_hardware_info.ai_context import build_ai_support_context_text
+from big_hardware_info.i18n import _
 
 
 @dataclass(frozen=True)
@@ -87,7 +87,7 @@ def detect_reply_language() -> str:
         if raw and raw not in ("C", "POSIX"):
             tag = raw.split(".")[0].split(":")[0]
             tag = tag.replace("_", "-").strip()
-            if tag:
+            if tag and tag not in ("C", "POSIX"):
                 return tag
     try:
         loc = locale.getlocale()[0]
@@ -203,7 +203,7 @@ def build_prompts(hardware_data: dict[str, Any] | None) -> list[Prompt]:
     return [b(data, ctx, lang) for b in builders]
 
 
-# ---------- helpers ---------------------------------------------------------
+# helpers
 
 
 def _short_ctx(data: dict[str, Any]) -> str:
@@ -305,7 +305,7 @@ def _diag_block(data: dict[str, Any], keys: tuple[str, ...]) -> str:
     return "\n\nCurrent system output (already collected):\n\n" + "\n\n".join(parts)
 
 
-# ---------- network ---------------------------------------------------------
+# network
 
 
 def _wifi_unstable(data: dict[str, Any], ctx: str, lang: str) -> Prompt:
@@ -423,7 +423,7 @@ def _bluetooth_pairing(data: dict[str, Any], ctx: str, lang: str) -> Prompt:
     )
 
 
-# ---------- graphics --------------------------------------------------------
+# graphics
 
 
 def _hybrid_gpu(data: dict[str, Any], ctx: str, lang: str) -> Prompt:
@@ -553,7 +553,7 @@ def _vsync_freesync(data: dict[str, Any], ctx: str, lang: str) -> Prompt:
     )
 
 
-# ---------- audio -----------------------------------------------------------
+# audio
 
 
 def _no_sound(data: dict[str, Any], ctx: str, lang: str) -> Prompt:
@@ -620,7 +620,7 @@ def _audio_crackle(data: dict[str, Any], ctx: str, lang: str) -> Prompt:
     )
 
 
-# ---------- power -----------------------------------------------------------
+# power
 
 
 def _suspend_broken(data: dict[str, Any], ctx: str, lang: str) -> Prompt:
@@ -662,7 +662,7 @@ def _hibernate_broken(data: dict[str, Any], ctx: str, lang: str) -> Prompt:
 
 
 def _battery_drain(data: dict[str, Any], ctx: str, lang: str) -> Prompt:
-    bat = data.get("battery") or {}
+    bat = ((data.get("battery") or {}).get("batteries") or [{}])[0]
     bat_line = (
         " ".join(
             str(v)
@@ -716,7 +716,7 @@ def _overheating(data: dict[str, Any], ctx: str, lang: str) -> Prompt:
     )
 
 
-# ---------- system ----------------------------------------------------------
+# system
 
 
 def _pacman_keyring(data: dict[str, Any], ctx: str, lang: str) -> Prompt:
@@ -836,7 +836,7 @@ def _disk_full(data: dict[str, Any], ctx: str, lang: str) -> Prompt:
     )
 
 
-# ---------- peripherals -----------------------------------------------------
+# peripherals
 
 
 def _webcam(data: dict[str, Any], ctx: str, lang: str) -> Prompt:
@@ -901,7 +901,7 @@ def _printer_scanner(data: dict[str, Any], ctx: str, lang: str) -> Prompt:
     )
 
 
-# ---------- performance -----------------------------------------------------
+# performance
 
 
 def _lag_high_load(data: dict[str, Any], ctx: str, lang: str) -> Prompt:
@@ -942,7 +942,7 @@ def _slow_boot(data: dict[str, Any], ctx: str, lang: str) -> Prompt:
     )
 
 
-# ---------- other -----------------------------------------------------------
+# other
 
 
 def _flatpak_app(data: dict[str, Any], ctx: str, lang: str) -> Prompt:

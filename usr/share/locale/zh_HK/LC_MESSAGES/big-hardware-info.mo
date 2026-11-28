@@ -1,0 +1,1 @@
+../../zh_TW/LC_MESSAGES/big-hardware-info.mo

@@ -69,7 +69,7 @@ def test_admin_collection_shows_progress(monkeypatch: pytest.MonkeyPatch) -> Non
 
 
 def test_export_shows_progress(tmp_path, monkeypatch: pytest.MonkeyPatch) -> None:
-    from gi.repository import GLib
+    from gi.repository import Gio, GLib
 
     from big_hardware_info.ui import dialogs
 
@@ -83,7 +83,7 @@ def test_export_shows_progress(tmp_path, monkeypatch: pytest.MonkeyPatch) -> Non
 
     def activate(app, window) -> None:
         window.hardware_data = {}
-        dialogs.export_to_html(window, str(target))
+        dialogs.export_to_html(window, Gio.File.new_for_path(str(target)))
 
         def during() -> bool:
             seen["during"] = window.get_visible_dialog().get_heading()

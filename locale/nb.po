@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-hardware-info\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 19:34-0300\n"
+"POT-Creation-Date: 2026-11-27 22:59-0300\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: nb\n"
@@ -16,1387 +16,74 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: attranslate\n"
 
-msgid "Skip to content"
-msgstr "Hopp til innhold"
-
-msgid "Hardware Report"
-msgstr "Maskinvarerapport"
-
-msgid "Search sections..."
-msgstr "Søk i seksjoner..."
-
-msgid "Generated:"
-msgstr "Generert:"
-
-msgid "Visit BigLinux website"
-msgstr "Besøk BigLinux-nettstedet"
-
-msgid "Main Navigation"
-msgstr "Hovednavigasjon"
-
-msgid "Usage Overview"
-msgstr "Bruksoversikt"
-
-msgid "Memory RAM:"
-msgstr "RAM-minne:"
-
-msgid "Used:"
-msgstr "Brukt:"
-
-msgid "Root Partition:"
-msgstr "Rotpartisjon:"
-
-msgid "Size:"
-msgstr "Størrelse:"
-
-msgid "Free:"
-msgstr "Ledig:"
-
-msgid "System Info"
-msgstr "Systeminformasjon"
-
-msgid "Distro"
-msgstr "Distribusjon"
-
-msgid "Video"
-msgstr "Video"
-
-msgid "Install Date"
-msgstr "Installasjonsdato"
-
-msgid "Kernel"
-msgstr "Kjerne"
-
-msgid "Cores"
-msgstr "Kjerner"
-
-#, python-format
-msgid "%(cores)s cores, %(threads)s threads"
-msgstr "%(cores)s kjerner, %(threads)s tråder"
-
-msgid "Architecture"
-msgstr "Arkitektur"
-
-msgid "Bits"
-msgstr "Biter"
-
-msgid "Speed"
-msgstr "Hastighet"
-
-msgid "Generation"
-msgstr "Generasjon"
-
-msgid "Process"
-msgstr "Prosess"
-
-msgid "Built"
-msgstr "Bygget"
-
-msgid "Scaling"
-msgstr "Skalering"
-
-msgid "Cache"
-msgstr "Cache"
-
-msgid "Type"
-msgstr "Type"
-
-msgid "Family"
-msgstr "Familie"
-
-msgid "Model ID"
-msgstr "Modell-ID"
-
-msgid "Stepping"
-msgstr "Stepping"
-
-msgid "Microcode"
-msgstr "Mikrokode"
-
-msgid "Technical Details"
-msgstr "Tekniske detaljer"
-
-msgid "Thread"
-msgstr "Tråd"
-
-msgid "Thread Speeds"
-msgstr "Trådhastigheter"
-
-msgid "CPU Flags"
-msgstr "CPU-flagg"
-
-msgid "CPU Vulnerabilities"
-msgstr "CPU-sårbarheter"
-
-msgid "Advanced Information"
-msgstr "Avansert informasjon"
-
-msgid "No graphics devices found"
-msgstr "Ingen grafikkenheter funnet"
-
-msgid "Shared"
-msgstr "Delt"
-
-msgid "Vendor"
-msgstr "Leverandør"
-
-msgid "Driver"
-msgstr "Driver"
-
-msgid "Driver Version"
-msgstr "Driverversjon"
-
-msgid "Video Memory"
-msgstr "Videominne"
-
-msgid "Bus ID"
-msgstr "Buss-ID"
-
-msgid "Chip ID"
-msgstr "Brikke-ID"
-
-msgid "Active Ports"
-msgstr "Aktive porter"
-
-msgid "Empty Ports"
-msgstr "Tomme porter"
-
-msgid "Unknown GPU"
-msgstr "Ukjent GPU"
-
-msgid "Monitors"
-msgstr "Skjermer"
-
-msgid "Monitor"
-msgstr "Skjerm"
-
-msgid "Model"
-msgstr "Modell"
-
-msgid "Resolution"
-msgstr "Oppløsning"
-
-msgid "Refresh Rate"
-msgstr "Oppdateringsfrekvens"
-
-msgid "Size"
-msgstr "Størrelse"
-
-msgid "Diagonal"
-msgstr "Diagonal"
-
-msgid "Aspect Ratio"
-msgstr "Bildeforhold"
-
-msgid "Gamma"
-msgstr "Gamma"
-
-msgid "Built Year"
-msgstr "Byggeår"
-
-msgid "Max Resolution"
-msgstr "Maksimal oppløsning"
-
-msgid "Min Resolution"
-msgstr "Min. oppløsning"
-
-msgid "Serial"
-msgstr "Serienummer"
-
-msgid "Mapped"
-msgstr "Tilordnet"
-
-msgid "Display"
-msgstr "Visning"
-
-msgid "With"
-msgstr "Med"
-
-msgid "Compositor"
-msgstr "Kompositor"
-
-msgid "Driver Loaded"
-msgstr "Driver lastet inn"
-
-msgid "Display Server"
-msgstr "Visningsserver"
-
-msgid "Version"
-msgstr "Versjon"
-
-msgid "Compatibility"
-msgstr "Kompatibilitet"
-
-msgid "GLX Version"
-msgstr "GLX-versjon"
-
-msgid "Direct Render"
-msgstr "Direkte gjengivelse"
-
-msgid "Renderer"
-msgstr "Renderer"
-
-msgid "OpenGL"
-msgstr "OpenGL"
-
-msgid "Device"
-msgstr "Enhet"
-
-msgid "Vulkan"
-msgstr "Vulkan"
-
-msgid "EGL"
-msgstr "EGL"
-
-msgid "N/A"
-msgstr "N/A"
-
-msgid "Memory Usage"
-msgstr "Minnebruk"
-
-msgid "Total:"
-msgstr "Totalt:"
-
-msgid "General Information"
-msgstr "Generell informasjon"
-
-msgid "Capacity"
-msgstr "Kapasitet"
-
-msgid "Modules"
-msgstr "Moduler"
-
-msgid "Max Module Size"
-msgstr "Maksimal modulstørrelse"
-
-msgid "Slots"
-msgstr "Spor"
-
-msgid "Slot"
-msgstr "Spor"
-
-msgid "Volts"
-msgstr "Volt"
-
-msgid "Manufacturer"
-msgstr "Produsent"
-
-msgid "Memory Modules"
-msgstr "Minnemoduler"
-
-msgid "No storage drives found"
-msgstr "Ingen lagringsdrev funnet"
-
-msgid "Total Storage:"
-msgstr "Total lagringsplass:"
-
-msgid "Storage Devices"
-msgstr "Lagringsenheter"
-
-msgid "Unknown Drive"
-msgstr "Ukjent stasjon"
-
-msgid "Lanes"
-msgstr "Lanes"
-
-msgid "Temp"
-msgstr "Temp"
-
-msgid "Firmware"
-msgstr "Fastvare"
-
-msgid "Disk Partitions"
-msgstr "Diskpartisjoner"
-
-msgid "Mounted on:"
-msgstr "Montert på:"
-
-msgid "Hostname"
-msgstr "Vertsnavn"
-
-msgid "Desktop"
-msgstr "Skrivebord"
-
-msgid "Window Manager"
-msgstr "Vindusbehandler"
-
-msgid "Shell"
-msgstr "Skall"
-
-msgid "Terminal"
-msgstr "Terminal"
-
-msgid "Init System"
-msgstr "Init-system"
-
-msgid "Session Type"
-msgstr "Økttype"
-
-msgid "Display Manager"
-msgstr "Visningsbehandler"
-
-msgid "Uptime"
-msgstr "Oppetid"
-
-msgid "Processes"
-msgstr "Prosesser"
-
-msgid "Packages"
-msgstr "Pakker"
-
-msgid "Locale"
-msgstr "Lokalitet"
-
-msgid "Motherboard"
-msgstr "Hovedkort"
-
-msgid "Firmware Vendor"
-msgstr "Fastvareleverandør"
-
-msgid "Firmware Version"
-msgstr "Fastvareversjon"
-
-msgid "Date"
-msgstr "Dato"
-
-msgid "Board Serial"
-msgstr "Serienummer for hovedkort"
-
-msgid "No audio devices found"
-msgstr "Ingen lydenheter funnet"
-
-msgid "Unknown Audio Device"
-msgstr "Ukjent lydenhet"
-
-msgid "Connection"
-msgstr "Tilkobling"
-
-msgid "No network interfaces found"
-msgstr "Ingen nettverksgrensesnitt funnet"
-
-msgid "Virtual Networks"
-msgstr "Virtuelle nettverk"
-
-msgid "Interface"
-msgstr "Grensesnitt"
-
-msgid "Battery"
-msgstr "Batteri"
-
-msgid "No battery detected (Desktop system)"
-msgstr "Ingen batteri oppdaget (stasjonær datamaskin)"
-
-msgid "Condition"
-msgstr "Tilstand"
-
-msgid "Cycles"
-msgstr "Sykluser"
-
-msgid "Voltage"
-msgstr "Spenning"
-
-msgid "Min Voltage"
-msgstr "Min. spenning"
-
-msgid "No Bluetooth devices found"
-msgstr "Ingen Bluetooth-enheter funnet"
-
-msgid "Unknown Device"
-msgstr "Ukjent enhet"
-
-msgid "Connected Devices"
-msgstr "Tilkoblede enheter"
-
-msgid "USB Hubs & Controllers"
-msgstr "USB-huber og -kontrollere"
-
-msgid "No USB devices found"
-msgstr "Ingen USB-enheter funnet"
-
-msgid "USB Hubs"
-msgstr "USB-huber"
-
-msgid "Mode"
-msgstr "Modus"
-
-msgid "No PCI devices found"
-msgstr "Ingen PCI-enheter funnet"
-
-#, python-brace-format
-msgid "System Controllers & Bridges ({count} device)"
-msgid_plural "System Controllers & Bridges ({count} devices)"
-msgstr[0] "Systemkontrollere og broer ({count} enhet)"
-msgstr[1] "Systemkontrollere og broer ({count} enheter)"
-
-msgid "Category"
-msgstr "Kategori"
-
-msgid "Class ID"
-msgstr "Klasse-ID"
-
-msgid "No webcams found"
-msgstr "Ingen webkameraer funnet"
-
-msgid "Format"
-msgstr "Format"
-
-msgid "Colorspace"
-msgstr "Fargerom"
-
-msgid "Max FPS"
-msgstr "Maks. FPS"
-
-msgid "No printers configured"
-msgstr "Ingen skrivere konfigurert"
-
-msgid "Printing"
-msgstr "Utskrift"
-
-msgid "Disabled"
-msgstr "Deaktivert"
-
-msgid "Idle"
-msgstr "Inaktiv"
-
-msgid "Default"
-msgstr "Standard"
-
-msgid "Printer Details"
-msgstr "Skriverdetaljer"
-
-msgid "No sensors detected"
-msgstr "Ingen sensorer oppdaget"
-
-msgid "System Temperatures"
-msgstr "Systemtemperaturer"
-
-msgid "Fan Speeds"
-msgstr "Viftehastigheter"
-
-msgid "Detailed Sensor Data (sensors)"
-msgstr "Detaljerte sensordata (sensors)"
-
-msgid "No SDIO devices detected"
-msgstr "Ingen SDIO-enheter oppdaget"
-
-msgid "SDIO"
-msgstr "SDIO"
-
-msgid "Mhwd driver"
-msgstr "Mhwd-driver"
-
-msgid "Mhwd kernel"
-msgstr "Mhwd-kjerne"
-
-msgid "Cmdline"
-msgstr "Kommandolinje"
-
-msgid "ACPI Interrupts"
-msgstr "ACPI-avbrudd"
-
-msgid "dmesg (errors)"
-msgstr "dmesg (feil)"
-
-msgid "journalctl (errors)"
-msgstr "journalctl (feil)"
-
-msgid "No additional information available"
-msgstr "Ingen ytterligere informasjon tilgjengelig"
-
-msgid "Upload timed out. Please check your internet connection and try again."
-msgstr ""
-"Tidsavbrudd ved opplasting. Sjekk internettforbindelsen din og prøv igjen."
-
-msgid "The curl command was not found. Please install curl."
-msgstr "Kommandoen curl ble ikke funnet. Installer curl."
-
-msgid "Failed to upload the file. Please check your internet connection."
-msgstr "Kunne ikke laste opp filen. Sjekk internettforbindelsen din."
-
-msgid "The server did not return a valid URL. Please try again."
-msgstr "Serveren returnerte ikke en gyldig URL. Prøv igjen."
-
-msgid ""
-"The filebin.net service is temporarily under maintenance. Please try again "
-"in a few minutes or use the HTML export option."
-msgstr ""
-"Tjenesten filebin.net er midlertidig under vedlikehold. Prøv igjen om noen "
-"minutter, eller bruk HTML-eksport."
-
-msgid ""
-"The filebin.net server is temporarily unavailable. Please try again later or "
-"use the HTML export option."
-msgstr ""
-"Serveren filebin.net er midlertidig utilgjengelig. Prøv igjen senere, eller "
-"bruk HTML-eksport."
-
-msgid ""
-"The filebin.net server returned an unexpected response. Please try again "
-"later or use the HTML export option."
-msgstr ""
-"Serveren filebin.net returnerte et uventet svar. Prøv igjen senere, eller "
-"bruk HTML-eksport."
-
-msgid ""
-"Upload the hardware report, without serial numbers, MAC or IP addresses, to "
-"filebin.net and print its link"
-msgstr ""
-"Last opp maskinvarerapporten, uten serienumre, MAC- eller IP-adresser, til "
-"filebin.net og vis lenken"
-
-msgid ""
-"Save the hardware report, without serial numbers, MAC or IP addresses, to "
-"FILE"
-msgstr ""
-"Lagre maskinvarerapporten, uten serienumre, MAC- eller IP-adresser, i FIL"
-
-msgid "FILE"
-msgstr "FIL"
-
-msgid ""
-"View detailed hardware information and share diagnostic reports.\n"
-"\n"
-"Collect comprehensive system data including CPU, GPU, memory, storage, "
-"network, and more. Export reports to HTML or share online."
-msgstr ""
-"Vis detaljerte maskinvareopplysninger og del diagnostiske rapporter.\n"
-"\n"
-"Samle omfattende systemdata inkludert CPU, GPU, minne, lagring, nettverk og "
-"mer. Eksporter rapporter til HTML eller del online."
-
-msgid "Special Thanks"
-msgstr "Spesiell takk"
-
-#, python-brace-format
-msgid ""
-"<p>Big Hardware Info {version} - Complete Rewrite:</p><ul><li>Comprehensive "
-"hardware detection</li><li>Export to HTML with modern design</li><li>Online "
-"sharing via filebin.net</li><li>Syntax highlighting for system files</"
-"li><li>USB/PCIe device distinction</li></ul>"
-msgstr ""
-"<p>Big Hardware Info {version} - Fullstendig omskrevet:</"
-"p><ul><li>Omfattende maskinvaregjenkjenning</li><li>Eksport til HTML med "
-"moderne design</li><li>Deling på nett via filebin.net</"
-"li><li>Syntaksutheving for systemfiler</li><li>Skille mellom USB- og PCIe-"
-"enheter</li></ul>"
-
-msgid "Summary"
-msgstr "Sammendrag"
-
-msgid "Overview of main hardware"
-msgstr "Oversikt over den viktigste maskinvaren"
-
-msgid "AI Help"
-msgstr "AI-hjelp"
-
-msgid "Pre-built prompts to ask an AI chatbot for help"
-msgstr "Ferdige ledetekster for å be en AI-chatbot om hjelp"
-
-msgid "Processor"
-msgstr "Prosessor"
-
-msgid "CPU information"
-msgstr "CPU-informasjon"
-
-msgid "Graphics"
-msgstr "Grafikk"
-
-msgid "Video card information"
-msgstr "Skjermkortinformasjon"
-
-msgid "Webcams"
-msgstr "Webkameraer"
-
-msgid "Camera devices"
-msgstr "Kameraenheter"
-
-msgid "Motherboard and BIOS information"
-msgstr "Hovedkort- og BIOS-informasjon"
-
-msgid "Memory"
-msgstr "Minne"
-
-msgid "RAM information"
-msgstr "RAM-informasjon"
-
-msgid "Audio"
-msgstr "Lyd"
-
-msgid "Sound devices"
-msgstr "Lydenheter"
-
-msgid "Network"
-msgstr "Nettverk"
-
-msgid "Network devices and connections"
-msgstr "Nettverksenheter og -tilkoblinger"
-
-msgid "Storage"
-msgstr "Lagring"
-
-msgid "Storage devices"
-msgstr "Lagringsenheter"
-
-msgid "Battery status"
-msgstr "Batteristatus"
-
-msgid "Bluetooth"
-msgstr "Bluetooth"
-
-msgid "Bluetooth devices"
-msgstr "Bluetooth-enheter"
-
-msgid "USB Components"
-msgstr "USB-komponenter"
-
-msgid "USB devices"
-msgstr "USB-enheter"
-
-msgid "PCI Devices"
-msgstr "PCI-enheter"
-
-msgid "PCI devices"
-msgstr "PCI-enheter"
-
-msgid "System"
-msgstr "System"
-
-msgid "System information"
-msgstr "Systeminformasjon"
-
-msgid "Printers"
-msgstr "Skrivere"
-
-msgid "Printer devices"
-msgstr "Skriverenheter"
-
-msgid "Sensors"
-msgstr "Sensorer"
-
-msgid "Temperature and fan sensors"
-msgstr "Temperatur- og viftesensorer"
-
-msgid "More Info"
-msgstr "Mer info"
-
-msgid "Raw system data and logs"
-msgstr "Rå systemdata og logger"
-
-msgid "Collecting Administrator Data"
-msgstr "Henter administratordata"
-
-msgid "Reading the hardware details only the administrator can see..."
-msgstr "Leser maskinvaredetaljene som bare administratoren kan se..."
-
-msgid "Hide"
-msgstr "Skjul"
-
-msgid "Admin data collected successfully"
-msgstr "Administratordata er samlet inn"
-
-msgid "Failed to collect admin data"
-msgstr "Kunne ikke samle inn administratordata"
-
-msgid "Admin Access Unavailable"
-msgstr "Administratortilgang er ikke tilgjengelig"
-
-msgid "The pkexec command is not available on this system."
-msgstr "Kommandoen pkexec er ikke tilgjengelig på dette systemet."
-
-msgid "OK"
-msgstr "OK"
-
-msgid "Copy to clipboard"
-msgstr "Kopier til utklippstavlen"
-
-msgid "Share Report Online"
-msgstr "Del rapport online"
-
-msgid ""
-"Your hardware report will be uploaded to filebin.net, a public file hosting "
-"service.\n"
-"\n"
-"The generated link will be publicly accessible for 7 days."
-msgstr ""
-"Maskinvarerapporten din lastes opp til filebin.net, en offentlig "
-"fildelingstjeneste.\n"
-"\n"
-"Den genererte lenken vil være offentlig tilgjengelig i 7 dager."
-
-msgid "Export Hardware Report"
-msgstr "Eksporter maskinvarerapport"
-
-msgid "Your hardware report will be saved as an HTML file."
-msgstr "Maskinvarerapporten din lagres som en HTML-fil."
-
-msgid ""
-"Sensitive data (serial numbers, MAC addresses) can be included. For privacy, "
-"it's recommended to exclude them when sharing."
-msgstr ""
-"Sensitive data (serienumre, MAC-adresser) kan tas med. Av personvernhensyn "
-"anbefales det å utelate dem når du deler."
-
-msgid "Include sensitive information"
-msgstr "Inkluder sensitiv informasjon"
-
-msgid "Cancel"
-msgstr "Avbryt"
-
-msgid "Share"
-msgstr "Del"
-
-msgid "Export"
-msgstr "Eksporter"
-
-msgid "HTML files"
-msgstr "HTML-filer"
-
-msgid "Uploading Report"
-msgstr "Laster opp rapport"
-
-msgid "Generating and uploading your hardware report..."
-msgstr "Genererer og laster opp maskinvarerapporten din..."
-
-msgid "Could not collect the data that needs administrator access."
-msgstr "Kunne ikke hente dataene som krever administratortilgang."
-
-msgid "Nothing Was Shared"
-msgstr "Ingenting ble delt"
-
-msgid "Close"
-msgstr "Lukk"
-
-msgid "Report Uploaded Successfully"
-msgstr "Rapporten er lastet opp"
-
-msgid "Your report has been uploaded. The link is available for 7 days."
-msgstr "Rapporten din er lastet opp. Lenken er tilgjengelig i 7 dager."
-
-msgid "Copy URL to clipboard"
-msgstr "Kopier URL til utklippstavlen"
-
-msgid "Tip: Click the copy button or select the URL to copy it."
-msgstr "Tips: Klikk på kopier-knappen eller velg URL-en for å kopiere den."
-
-msgid "Open in Browser"
-msgstr "Åpne i nettleser"
-
-msgid "Upload Failed"
-msgstr "Opplasting mislyktes"
-
-msgid ""
-"Could not upload the report:\n"
-"\n"
-msgstr ""
-"Kunne ikke laste opp rapporten:\n"
-"\n"
-
-msgid "Exporting Report"
-msgstr "Eksporterer rapport"
-
-msgid "Collecting the hardware data and writing the report..."
-msgstr "Henter maskinvaredata og skriver rapporten..."
-
-msgid "Export Failed"
-msgstr "Eksport mislyktes"
-
-msgid ""
-"Could not export the report:\n"
-"\n"
-msgstr ""
-"Kunne ikke eksportere rapporten:\n"
-"\n"
-
-msgid "Report Exported"
-msgstr "Rapport eksportert"
-
-msgid ""
-"Report saved successfully to:\n"
-"\n"
-msgstr ""
-"Rapporten er lagret i:\n"
-"\n"
-
-msgid "Failed to open browser"
-msgstr "Kunne ikke åpne nettleseren"
-
-msgid "About"
-msgstr "Om"
-
-msgid "Categories"
-msgstr "Kategorier"
-
-msgid "Refresh hardware information (Ctrl+R)"
-msgstr "Oppdater maskinvareinformasjon (Ctrl+R)"
-
-msgid "Collect restricted data (requires admin)"
-msgstr "Samle inn data med begrenset tilgang (krever administrator)"
-
-msgid "Search..."
-msgstr "Søk..."
-
-msgid "Export Report"
-msgstr "Eksporter rapport"
-
-msgid "Share Online"
-msgstr "Del online"
-
-msgid "Main Menu"
-msgstr "Hovedmeny"
-
-msgid "Collecting hardware information..."
-msgstr "Samler maskinvareinformasjon..."
-
-msgid "Opening in browser..."
-msgstr "Åpner i nettleser..."
-
-msgid "Copied:"
-msgstr "Kopiert:"
-
-msgid "Copied to clipboard"
-msgstr "Kopiert til utklippstavlen"
-
-msgid "Requires Administrator"
-msgstr "Krever administratorrettigheter"
-
-#, python-brace-format
-msgid "Click to run as administrator and show {field}"
-msgstr "Klikk for å kjøre som administrator og vise {field}"
-
-msgid "Administrator Access Required"
-msgstr "Administratortilgang kreves"
-
-msgid ""
-"Some hardware information requires administrator privileges to access. Do "
-"you want to reload with elevated access?"
-msgstr ""
-"Noe maskinvareinformasjon krever administratorrettigheter. Vil du laste inn "
-"på nytt med administratortilgang?"
-
-msgid "Reload as Admin"
-msgstr "Last inn på nytt som administrator"
-
-msgid "Copy category data to clipboard"
-msgstr "Kopier kategoridata til utklippstavlen"
-
-msgid "No data to copy"
-msgstr "Ingen data å kopiere"
-
-msgid "Data copied to clipboard"
-msgstr "Data kopiert til utklippstavlen"
-
-#, python-format
-msgid "Show prompt list (%d available)"
-msgstr "Vis liste over ledetekster (%d tilgjengelige)"
-
-msgid "AI Help — Ready Prompts"
-msgstr "AI-hjelp — ferdige ledetekster"
-
-#, python-format
-msgid ""
-"%(n)d ready prompts for common Linux desktop issues (Wi-Fi, suspend, GPU, "
-"audio, updates…). Click a row to review and copy. Replies in %(lang)s; "
-"sensitive data (MAC, IP, serial) is removed before sharing."
-msgstr ""
-"%(n)d ferdige ledetekster for vanlige problemer på Linux-skrivebordet (Wi-"
-"Fi, hvilemodus, GPU, lyd, oppdateringer…). Klikk på en rad for å se gjennom "
-"og kopiere. Svarene kommer på %(lang)s; sensitive data (MAC, IP, "
-"serienummer) fjernes før deling."
-
-msgid "Filter prompts (e.g. wifi, suspend, nvidia, pacman)…"
-msgstr "Filtrer ledetekster (f.eks. wifi, suspend, nvidia, pacman)…"
-
-msgid "Copy prompt to clipboard"
-msgstr "Kopier ledetekst til utklippstavlen"
-
-msgid "Open editor / preview"
-msgstr "Åpne redigeringsprogram / forhåndsvisning"
-
-#, python-format
-msgid "Edit the <fill in> placeholders, then press Copy. Reply in %(lang)s."
-msgstr ""
-"Rediger plassholderne <fill in>, og trykk deretter på Kopier. Ledeteksten "
-"ber om svar på %(lang)s."
-
-msgid "Reset"
-msgstr "Tilbakestill"
-
-msgid "Restore the original template"
-msgstr "Gjenopprett den originale malen"
-
-msgid "Copy"
-msgstr "Kopier"
-
-msgid "Charging"
-msgstr "Lader"
-
-msgid "Discharging"
-msgstr "Lader ut"
-
-msgid "Full"
-msgstr "Fulladet"
-
-msgid "Not charging"
-msgstr "Lader ikke"
-
-msgid "No Bluetooth devices detected"
-msgstr "Ingen Bluetooth-enheter oppdaget"
-
-msgid "Unknown Bluetooth Device"
-msgstr "Ukjent Bluetooth-enhet"
-
-msgid "info"
-msgstr "info"
-
-msgid "View device info on Linux Hardware Database"
-msgstr "Vis informasjon om enheten på Linux Hardware Database"
-
-msgid "No motherboard information available"
-msgstr "Ingen informasjon om hovedkort tilgjengelig"
-
-msgid "BIOS Vendor"
-msgstr "BIOS-leverandør"
-
-msgid "BIOS Version"
-msgstr "BIOS-versjon"
-
-msgid "BIOS Date"
-msgstr "BIOS-dato"
-
-msgid "UUID"
-msgstr "UUID"
-
-msgid "No PCI devices detected"
-msgstr "Ingen PCI-enheter oppdaget"
-
-msgid "Hardware Devices"
-msgstr "Maskinvareenheter"
-
-msgid "Rev"
-msgstr "Rev"
-
-msgid "Kernel Module"
-msgstr "Kjernemodul"
-
-#, python-format
-msgid "Bus: %s"
-msgstr "Buss: %s"
-
-#, python-format
-msgid "Class: %s"
-msgstr "Klasse: %s"
-
-msgid "Configure printers in System Settings"
-msgstr "Konfigurer skrivere i Systeminnstillinger"
-
-msgid "No sensor data available"
-msgstr "Ingen sensordata tilgjengelig"
-
-msgid ""
-"Save a complete HTML report of your hardware to share with support or keep "
-"for reference."
-msgstr ""
-"Lagre en komplett HTML-rapport om maskinvaren din som du kan dele med "
-"brukerstøtte eller ta vare på som referanse."
-
-msgid ""
-"Upload your hardware report to get a shareable link for forums or support "
-"tickets."
-msgstr ""
-"Last opp maskinvarerapporten din for å få en delbar lenke til forum eller "
-"supportsaker."
-
-msgid "Used"
-msgstr "Brukt"
-
-msgid "Free"
-msgstr "Ledig"
-
-msgid "=== Usage Overview ==="
-msgstr "=== Bruksoversikt ==="
-
-msgid "  Used:"
-msgstr "  Brukt:"
-
-msgid "  Usage:"
-msgstr "  Bruk:"
-
-msgid "  Size:"
-msgstr "  Størrelse:"
-
-msgid "  Free:"
-msgstr "  Ledig:"
-
-msgid "=== System Info ==="
-msgstr "=== Systeminformasjon ==="
-
-msgid "Distro:"
-msgstr "Distribusjon:"
-
-msgid "Video:"
-msgstr "Video:"
-
-msgid "Install Date:"
-msgstr "Installasjonsdato:"
-
-msgid "Kernel:"
-msgstr "Kjerne:"
-
-msgid "No system information available"
-msgstr "Ingen systeminformasjon tilgjengelig"
-
-msgid "Compilers"
-msgstr "Kompilatorer"
-
-msgid "Flatpak Packages"
-msgstr "Flatpak-pakker"
-
-msgid "Linux"
-msgstr "Linux"
-
-msgid "Top Processes"
-msgstr "Mest aktive prosesser"
-
-msgid "CPU Usage"
-msgstr "CPU-bruk"
-
-msgid "Packages & Repositories"
-msgstr "Pakker og repositorier"
-
-msgid "Active Repositories"
-msgstr "Aktive repositorier"
-
-msgid "Name"
-msgstr "Navn"
-
-msgid "Class"
-msgstr "Klasse"
-
-msgid "Ports"
-msgstr "Porter"
-
-msgid "Device ID"
-msgstr "Enhets-ID"
-
-msgid "Bus"
-msgstr "Buss"
-
-msgid "Hub"
-msgstr "Hub"
-
-#, python-brace-format
-msgid "{count} port"
-msgid_plural "{count} ports"
-msgstr[0] "{count} port"
-msgstr[1] "{count} porter"
-
-#, python-brace-format
-msgid "System USB Controllers ({count} device)"
-msgid_plural "System USB Controllers ({count} devices)"
-msgstr[0] "USB-systemkontrollere ({count} enhet)"
-msgstr[1] "USB-systemkontrollere ({count} enheter)"
-
-msgid "No webcams detected"
-msgstr "Ingen webkameraer oppdaget"
-
-msgid ""
-"View device info on Linux Hardware Database\n"
-"See driver compatibility and troubleshooting tips"
-msgstr ""
-"Vis informasjon om enheten på Linux Hardware Database\n"
-"Se driverkompatibilitet og feilsøkingstips"
-
-#, python-format
-msgid "Driver: %s"
-msgstr "Driver: %s"
-
-#, python-format
-msgid "Search Results for \"%s\""
-msgstr "Søkeresultater for «%s»"
-
-msgid "System Memory"
-msgstr "Systemminne"
-
-msgid "Part Number"
-msgstr "Delenummer"
-
-msgid "System Information"
-msgstr "Systeminformasjon"
-
-#, python-format
-msgid "Interface: %s"
-msgstr "Grensesnitt: %s"
-
-#, python-format
-msgid "Size: %s"
-msgstr "Størrelse: %s"
-
-msgid "Distribution"
-msgstr "Distribusjon"
-
-#, python-format
-msgid "Kernel: %s"
-msgstr "Kjerne: %s"
-
-msgid "No results found"
-msgstr "Ingen resultater funnet"
-
-msgid "Try a different search term"
-msgstr "Prøv et annet søkebegrep"
-
-msgid "Copy content to clipboard"
-msgstr "Kopier innhold til utklippstavle"
-
-#, python-format
-msgid "... %d more line hidden"
-msgid_plural "... %d more lines hidden"
-msgstr[0] "... %d linje til er skjult"
-msgstr[1] "... %d linjer til er skjult"
-
-msgid "Show all"
-msgstr "Vis alle"
-
-msgid "Show less"
-msgstr "Vis mindre"
-
-#, python-format
-msgid "Showing all %d line"
-msgid_plural "Showing all %d lines"
-msgstr[0] "Viser %d linje"
-msgstr[1] "Viser alle %d linjer"
-
-msgid "No audio information available"
-msgstr "Ingen lydinformasjon tilgjengelig"
-
-msgid "USB"
-msgstr "USB"
-
-msgid "PCIe"
-msgstr "PCIe"
-
-msgid "Copy device info"
-msgstr "Kopier enhetsinformasjon"
-
-msgid "No data available"
-msgstr "Ingen data tilgjengelig"
-
-msgid "No CPU information available"
-msgstr "Ingen CPU-informasjon tilgjengelig"
-
-msgid "Copy CPU info"
-msgstr "Kopier CPU-informasjon"
-
-msgid "Bogomips"
-msgstr "Bogomips"
-
-msgid "=== Processor ==="
-msgstr "=== Prosessor ==="
-
-msgid "Model:"
-msgstr "Modell:"
-
-msgid "Cores/Threads:"
-msgstr "Kjerner/Tråder:"
-
-msgid "Architecture:"
-msgstr "Arkitektur:"
-
-msgid "Bits:"
-msgstr "Biter:"
-
-msgid "Max Speed:"
-msgstr "Maksimal hastighet:"
-
-msgid "L3 Cache:"
-msgstr "L3-cache:"
-
-msgid "No disk information available"
-msgstr "Ingen diskinformasjon tilgjengelig"
-
-msgid "Mounted Partitions"
-msgstr "Monterte partisjoner"
-
-msgid "Mounted at"
-msgstr "Montert på"
-
-msgid "No GPU information available"
-msgstr "Ingen GPU-informasjon tilgjengelig"
-
-msgid "No GPU devices found"
-msgstr "Ingen GPU-enheter funnet"
-
-msgid "DPI"
-msgstr "DPI"
-
-msgid "GPU"
-msgstr "GPU"
-
-msgid "Device Type"
-msgstr "Enhetstype"
-
-msgid "No memory information available"
-msgstr "Ingen minneinformasjon tilgjengelig"
-
-msgid "Total Memory:"
-msgstr "Totalt minne:"
-
-msgid "Copy memory info"
-msgstr "Kopier minneinformasjon"
-
-msgid "used"
-msgstr "brukt"
-
-msgid "ECC"
-msgstr "ECC"
-
-msgid "Swap / ZRAM"
-msgstr "Swap / ZRAM"
-
-msgid "Kernel Settings"
-msgstr "Kjerneinnstillinger"
-
-msgid "Swappiness"
-msgstr "Swappiness"
-
-msgid "Cache Pressure"
-msgstr "Cachetrykk"
-
-msgid "ZSwap"
-msgstr "ZSwap"
-
-msgid "Compressor"
-msgstr "Kompressor"
-
-msgid "Priority:"
-msgstr "Prioritet:"
-
-msgid "Compression:"
-msgstr "Komprimering:"
-
-msgid "Device:"
-msgstr "Enhet:"
-
-msgid "=== Memory ==="
-msgstr "=== Minne ==="
-
-msgid "Usage:"
-msgstr "Bruk:"
-
-msgid "Capacity:"
-msgstr "Kapasitet:"
-
-msgid "Modules:"
-msgstr "Moduler:"
-
-msgid "Slots:"
-msgstr "Spor:"
-
-msgid "No network information available"
-msgstr "Ingen nettverksinformasjon tilgjengelig"
-
-msgid "No network devices found"
-msgstr "Ingen nettverksenheter funnet"
-
-msgid "Unknown Network Device"
-msgstr "Ukjent nettverksenhet"
-
-msgid "MAC"
-msgstr "MAC"
-
-msgid "IPv4"
-msgstr "IPv4"
-
-msgid "IPv6"
-msgstr "IPv6"
-
-#, python-brace-format
-msgid "Virtual Networks ({count})"
-msgstr "Virtuelle nettverk ({count})"
-
-msgid "Virtual"
-msgstr "Virtuell"
-
-msgid "Type:"
-msgstr "Type:"
-
-msgid "Driver:"
-msgstr "Driver:"
-
-msgid "MAC:"
-msgstr "MAC:"
-
-msgid "IPv4:"
-msgstr "IPv4:"
-
-msgid "IPv6:"
-msgstr "IPv6:"
-
-msgid "Speed:"
-msgstr "Hastighet:"
-
-msgid "Bus ID:"
-msgstr "Buss-ID:"
-
 msgid "=== AI Support Context ==="
 msgstr "=== Kontekst for AI-hjelp ==="
+
+msgid "Generated"
+msgstr "Generert"
 
 msgid "Paste this below your problem description."
 msgstr "Lim inn dette under beskrivelsen av problemet ditt."
 
-msgid "[System]"
-msgstr "[System]"
+msgid "System"
+msgstr "System"
 
-msgid "Desktop:"
-msgstr "Skrivebord:"
+msgid "Distro"
+msgstr "Distribusjon"
 
-msgid "Package Manager:"
-msgstr "Pakkebehandler:"
+msgid "Kernel"
+msgstr "Kjerne"
 
-msgid "Uptime:"
-msgstr "Oppetid:"
+msgid "Desktop"
+msgstr "Skrivebord"
 
-msgid "[Hardware]"
-msgstr "[Maskinvare]"
+msgid "Package Manager"
+msgstr "Pakkebehandler"
 
-msgid "CPU:"
-msgstr "CPU:"
+msgid "Install Date"
+msgstr "Installasjonsdato"
 
-msgid "RAM:"
-msgstr "RAM:"
+msgid "Uptime"
+msgstr "Oppetid"
 
-msgid "GPU:"
-msgstr "GPU:"
+msgid "Hardware"
+msgstr "Maskinvare"
 
-#, python-format
-msgid "GPU#%d:"
-msgstr "GPU#%d:"
+msgid "CPU"
+msgstr "CPU"
 
-msgid "Display:"
-msgstr "Skjerm:"
+msgid "RAM"
+msgstr "RAM"
 
-msgid "OpenGL:"
-msgstr "OpenGL:"
+msgid "GPU"
+msgstr "GPU"
 
-msgid "Disk:"
-msgstr "Disk:"
+msgid "Display"
+msgstr "Visning"
 
-msgid "Root:"
-msgstr "Rotpartisjon:"
+msgid "OpenGL"
+msgstr "OpenGL"
 
-msgid "Audio Server:"
-msgstr "Lydserver:"
+msgid "Disk"
+msgstr "Disk"
 
-msgid "Battery:"
-msgstr "Batteri:"
+msgid "Root Partition"
+msgstr "Rotpartisjon"
 
-msgid "Machine:"
-msgstr "Maskin:"
+msgid "Audio Server"
+msgstr "Lydserver"
 
-msgid "[Network & Bluetooth]"
-msgstr "[Nettverk og Bluetooth]"
+msgid "Battery"
+msgstr "Batteri"
 
-msgid "Bluetooth:"
-msgstr "Bluetooth:"
+msgid "Machine"
+msgstr "Maskin"
+
+msgid "Network & Bluetooth"
+msgstr "Nettverk og Bluetooth"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
@@ -1404,14 +91,17 @@ msgstr "Wi-Fi"
 msgid "Ethernet"
 msgstr "Ethernet"
 
-msgid "[Drivers]"
-msgstr "[Drivere]"
+msgid "Network"
+msgstr "Nettverk"
+
+msgid "Drivers"
+msgstr "Drivere"
 
 msgid "mhwd:"
 msgstr "mhwd:"
 
-msgid "Kernels:"
-msgstr "Kjerner:"
+msgid "Kernels"
+msgstr "Kjerner"
 
 msgid "[PCI Bus — lspci]"
 msgstr "[PCI-buss — lspci]"
@@ -1425,9 +115,6 @@ msgstr "[Nyeste feil — dmesg]"
 msgid "[Recent Errors — journal]"
 msgstr "[Nyeste feil — journal]"
 
-msgid "Network & Bluetooth"
-msgstr "Nettverk og Bluetooth"
-
 msgid "Wi-Fi, Ethernet, Bluetooth pairing/audio."
 msgstr "Wi-Fi, Ethernet, Bluetooth-paring/lyd."
 
@@ -1436,6 +123,9 @@ msgstr "Grafikk og skjerm"
 
 msgid "GPU drivers, hybrid graphics, scaling, multi-monitor."
 msgstr "GPU-drivere, hybridgrafikk, skalering, flermonitor."
+
+msgid "Audio"
+msgstr "Lyd"
 
 msgid "Sound, microphone, PipeWire/PulseAudio."
 msgstr "Lyd, mikrofon, PipeWire/PulseAudio."
@@ -1659,3 +349,1046 @@ msgstr "Generelt problem (fullstendig øyeblikksbilde)"
 
 msgid "Anything not covered — includes full report"
 msgstr "Alt som ikke er dekket — inkluderer full rapport"
+
+msgid "Skip to content"
+msgstr "Hopp til innhold"
+
+msgid "Hardware Report"
+msgstr "Maskinvarerapport"
+
+msgid "Search sections..."
+msgstr "Søk i seksjoner..."
+
+msgid "Visit BigLinux website"
+msgstr "Besøk BigLinux-nettstedet"
+
+msgid "Main Navigation"
+msgstr "Hovednavigasjon"
+
+msgid "This section could not be shown."
+msgstr "Denne delen kunne ikke vises."
+
+msgid ""
+"View device info on Linux Hardware Database\n"
+"See driver compatibility and troubleshooting tips"
+msgstr ""
+"Vis informasjon om enheten på Linux Hardware Database\n"
+"Se driverkompatibilitet og feilsøkingstips"
+
+msgid "info"
+msgstr "info"
+
+msgid "Usage Overview"
+msgstr "Bruksoversikt"
+
+msgid "Memory RAM"
+msgstr "RAM-minne"
+
+msgid "Used"
+msgstr "Brukt"
+
+msgid "Size"
+msgstr "Størrelse"
+
+msgid "Free"
+msgstr "Ledig"
+
+msgid "System Info"
+msgstr "Systeminformasjon"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "Cache"
+msgstr "Cache"
+
+msgid "Technical Details"
+msgstr "Tekniske detaljer"
+
+msgid "Thread"
+msgstr "Tråd"
+
+msgid "Thread Speeds"
+msgstr "Trådhastigheter"
+
+msgid "CPU Flags"
+msgstr "CPU-flagg"
+
+msgid "CPU Vulnerabilities"
+msgstr "CPU-sårbarheter"
+
+msgid "Advanced Information"
+msgstr "Avansert informasjon"
+
+msgid "No GPU devices found"
+msgstr "Ingen GPU-enheter funnet"
+
+msgid "Unknown GPU"
+msgstr "Ukjent GPU"
+
+msgid "Monitors"
+msgstr "Skjermer"
+
+msgid "N/A"
+msgstr "N/A"
+
+msgid "Memory Usage"
+msgstr "Minnebruk"
+
+msgid "Total"
+msgstr "Totalt"
+
+msgid "General Information"
+msgstr "Generell informasjon"
+
+msgid "Memory Modules"
+msgstr "Minnemoduler"
+
+msgid "Swap / ZRAM"
+msgstr "Swap / ZRAM"
+
+msgid "Kernel Settings"
+msgstr "Kjerneinnstillinger"
+
+msgid "No storage drives found"
+msgstr "Ingen lagringsdrev funnet"
+
+msgid "Total Storage"
+msgstr "Total lagringsplass"
+
+msgid "Storage Devices"
+msgstr "Lagringsenheter"
+
+msgid "Unknown Drive"
+msgstr "Ukjent stasjon"
+
+msgid "Mounted Partitions"
+msgstr "Monterte partisjoner"
+
+msgid "Compilers"
+msgstr "Kompilatorer"
+
+msgid "Top Processes"
+msgstr "Mest aktive prosesser"
+
+msgid "Active Repositories"
+msgstr "Aktive repositorier"
+
+msgid "Packages & Repositories"
+msgstr "Pakker og repositorier"
+
+msgid "No audio devices found"
+msgstr "Ingen lydenheter funnet"
+
+msgid "No network devices found"
+msgstr "Ingen nettverksenheter funnet"
+
+#, python-brace-format
+msgid "Virtual Networks ({count})"
+msgstr "Virtuelle nettverk ({count})"
+
+msgid "No battery detected (Desktop system)"
+msgstr "Ingen batteri oppdaget (stasjonær datamaskin)"
+
+msgid "No Bluetooth devices detected"
+msgstr "Ingen Bluetooth-enheter oppdaget"
+
+msgid "Connected Devices"
+msgstr "Tilkoblede enheter"
+
+msgid "USB Hubs & Controllers"
+msgstr "USB-huber og -kontrollere"
+
+msgid "No USB devices found"
+msgstr "Ingen USB-enheter funnet"
+
+#, python-brace-format
+msgid "System USB Controllers ({count} device)"
+msgid_plural "System USB Controllers ({count} devices)"
+msgstr[0] "USB-systemkontrollere ({count} enhet)"
+msgstr[1] "USB-systemkontrollere ({count} enheter)"
+
+msgid "No PCI devices detected"
+msgstr "Ingen PCI-enheter oppdaget"
+
+#, python-brace-format
+msgid "System Controllers & Bridges ({count} device)"
+msgid_plural "System Controllers & Bridges ({count} devices)"
+msgstr[0] "Systemkontrollere og broer ({count} enhet)"
+msgstr[1] "Systemkontrollere og broer ({count} enheter)"
+
+msgid "No webcams detected"
+msgstr "Ingen webkameraer oppdaget"
+
+msgid "No printers configured"
+msgstr "Ingen skrivere konfigurert"
+
+msgid "Printing"
+msgstr "Utskrift"
+
+msgid "Disabled"
+msgstr "Deaktivert"
+
+msgid "Idle"
+msgstr "Inaktiv"
+
+msgid "Default"
+msgstr "Standard"
+
+msgid "Printer Details"
+msgstr "Skriverdetaljer"
+
+msgid "No sensor data available"
+msgstr "Ingen sensordata tilgjengelig"
+
+msgid "System Temperatures"
+msgstr "Systemtemperaturer"
+
+msgid "Fan Speeds"
+msgstr "Viftehastigheter"
+
+msgid "Detailed Sensor Data (sensors)"
+msgstr "Detaljerte sensordata (sensors)"
+
+msgid "No additional information available"
+msgstr "Ingen ytterligere informasjon tilgjengelig"
+
+msgid "Mounted on"
+msgstr "Montert på"
+
+msgid "Upload timed out. Please check your internet connection and try again."
+msgstr ""
+"Tidsavbrudd ved opplasting. Sjekk internettforbindelsen din og prøv igjen."
+
+msgid "The curl command was not found. Please install curl."
+msgstr "Kommandoen curl ble ikke funnet. Installer curl."
+
+msgid "Failed to upload the file. Please check your internet connection."
+msgstr "Kunne ikke laste opp filen. Sjekk internettforbindelsen din."
+
+msgid "The server did not return a valid URL. Please try again."
+msgstr "Serveren returnerte ikke en gyldig URL. Prøv igjen."
+
+msgid ""
+"The filebin.net service is temporarily under maintenance. Please try again "
+"in a few minutes or use the HTML export option."
+msgstr ""
+"Tjenesten filebin.net er midlertidig under vedlikehold. Prøv igjen om noen "
+"minutter, eller bruk HTML-eksport."
+
+msgid ""
+"The filebin.net server is temporarily unavailable. Please try again later or "
+"use the HTML export option."
+msgstr ""
+"Serveren filebin.net er midlertidig utilgjengelig. Prøv igjen senere, eller "
+"bruk HTML-eksport."
+
+msgid ""
+"The filebin.net server returned an unexpected response. Please try again "
+"later or use the HTML export option."
+msgstr ""
+"Serveren filebin.net returnerte et uventet svar. Prøv igjen senere, eller "
+"bruk HTML-eksport."
+
+#, python-brace-format
+msgid "{label}:"
+msgstr "{label}:"
+
+msgid ""
+"Upload the hardware report, without serial numbers, MAC or IP addresses, to "
+"filebin.net and print its link"
+msgstr ""
+"Last opp maskinvarerapporten, uten serienumre, MAC- eller IP-adresser, til "
+"filebin.net og vis lenken"
+
+msgid ""
+"Save the hardware report, without serial numbers, MAC or IP addresses, to "
+"FILE"
+msgstr ""
+"Lagre maskinvarerapporten, uten serienumre, MAC- eller IP-adresser, i FIL"
+
+msgid "FILE"
+msgstr "FIL"
+
+msgid ""
+"View detailed hardware information and share diagnostic reports.\n"
+"\n"
+"Collect comprehensive system data including CPU, GPU, memory, storage, "
+"network, and more. Export reports to HTML or share online."
+msgstr ""
+"Vis detaljerte maskinvareopplysninger og del diagnostiske rapporter.\n"
+"\n"
+"Samle omfattende systemdata inkludert CPU, GPU, minne, lagring, nettverk og "
+"mer. Eksporter rapporter til HTML eller del online."
+
+msgid "Special Thanks"
+msgstr "Spesiell takk"
+
+#, python-brace-format
+msgid ""
+"<p>Big Hardware Info {version} - Complete Rewrite:</p><ul><li>Comprehensive "
+"hardware detection</li><li>Export to HTML with modern design</li><li>Online "
+"sharing via filebin.net</li><li>Syntax highlighting for system files</"
+"li><li>USB/PCIe device distinction</li></ul>"
+msgstr ""
+"<p>Big Hardware Info {version} - Fullstendig omskrevet:</"
+"p><ul><li>Omfattende maskinvaregjenkjenning</li><li>Eksport til HTML med "
+"moderne design</li><li>Deling på nett via filebin.net</"
+"li><li>Syntaksutheving for systemfiler</li><li>Skille mellom USB- og PCIe-"
+"enheter</li></ul>"
+
+msgid "Summary"
+msgstr "Sammendrag"
+
+msgid "AI Help"
+msgstr "AI-hjelp"
+
+msgid "Processor"
+msgstr "Prosessor"
+
+msgid "Graphics"
+msgstr "Grafikk"
+
+msgid "Webcams"
+msgstr "Webkameraer"
+
+msgid "Motherboard"
+msgstr "Hovedkort"
+
+msgid "Memory"
+msgstr "Minne"
+
+msgid "Storage"
+msgstr "Lagring"
+
+msgid "USB Components"
+msgstr "USB-komponenter"
+
+msgid "PCI Devices"
+msgstr "PCI-enheter"
+
+msgid "Printers"
+msgstr "Skrivere"
+
+msgid "Sensors"
+msgstr "Sensorer"
+
+msgid "More Info"
+msgstr "Mer info"
+
+msgid "Unknown Device"
+msgstr "Ukjent enhet"
+
+msgid "Category"
+msgstr "Kategori"
+
+msgid "Driver"
+msgstr "Driver"
+
+msgid "Kernel Module"
+msgstr "Kjernemodul"
+
+msgid "Class ID"
+msgstr "Klasse-ID"
+
+msgid "Bus ID"
+msgstr "Buss-ID"
+
+msgid "Chip ID"
+msgstr "Brikke-ID"
+
+msgid "Rev"
+msgstr "Rev"
+
+#, python-format
+msgid "%(cores)s cores, %(threads)s threads"
+msgstr "%(cores)s kjerner, %(threads)s tråder"
+
+#, python-format
+msgid "%(base)s/%(boost)s MHz (base/boost)"
+msgstr "%(base)s/%(boost)s MHz (basis/boost)"
+
+#, python-format
+msgid "Max: %s MHz"
+msgstr "Maks.: %s MHz"
+
+msgid "Cores"
+msgstr "Kjerner"
+
+msgid "Architecture"
+msgstr "Arkitektur"
+
+msgid "Bits"
+msgstr "Biter"
+
+msgid "Speed"
+msgstr "Hastighet"
+
+msgid "Generation"
+msgstr "Generasjon"
+
+msgid "Process"
+msgstr "Prosess"
+
+msgid "Built"
+msgstr "Bygget"
+
+msgid "Scaling"
+msgstr "Skalering"
+
+msgid "Type"
+msgstr "Type"
+
+msgid "Family"
+msgstr "Familie"
+
+msgid "Model ID"
+msgstr "Modell-ID"
+
+msgid "Stepping"
+msgstr "Stepping"
+
+msgid "Microcode"
+msgstr "Mikrokode"
+
+msgid "Shared"
+msgstr "Delt"
+
+msgid "Vendor"
+msgstr "Leverandør"
+
+msgid "Driver Version"
+msgstr "Driverversjon"
+
+msgid "Video Memory"
+msgstr "Videominne"
+
+msgid "Active Ports"
+msgstr "Aktive porter"
+
+msgid "Empty Ports"
+msgstr "Tomme porter"
+
+msgid "Monitor"
+msgstr "Skjerm"
+
+msgid "Model"
+msgstr "Modell"
+
+msgid "Resolution"
+msgstr "Oppløsning"
+
+msgid "Refresh Rate"
+msgstr "Oppdateringsfrekvens"
+
+msgid "Diagonal"
+msgstr "Diagonal"
+
+msgid "Aspect Ratio"
+msgstr "Bildeforhold"
+
+msgid "Gamma"
+msgstr "Gamma"
+
+msgid "Built Year"
+msgstr "Byggeår"
+
+msgid "Max Resolution"
+msgstr "Maksimal oppløsning"
+
+msgid "Min Resolution"
+msgstr "Min. oppløsning"
+
+msgid "Serial"
+msgstr "Serienummer"
+
+msgid "Mapped"
+msgstr "Tilordnet"
+
+msgid "Version"
+msgstr "Versjon"
+
+msgid "Layers"
+msgstr "Lag"
+
+msgid "Device"
+msgstr "Enhet"
+
+msgid "Device Type"
+msgstr "Enhetstype"
+
+msgid "Display Server"
+msgstr "Visningsserver"
+
+msgid "With"
+msgstr "Med"
+
+msgid "Compositor"
+msgstr "Kompositor"
+
+msgid "Driver Loaded"
+msgstr "Driver lastet inn"
+
+msgid "Compatibility"
+msgstr "Kompatibilitet"
+
+msgid "GLX Version"
+msgstr "GLX-versjon"
+
+msgid "Direct Render"
+msgstr "Direkte gjengivelse"
+
+msgid "Renderer"
+msgstr "Renderer"
+
+msgid "Platforms"
+msgstr "Plattformer"
+
+msgid "Capacity"
+msgstr "Kapasitet"
+
+msgid "Modules"
+msgstr "Moduler"
+
+msgid "Slots"
+msgstr "Spor"
+
+msgid "Max Module Size"
+msgstr "Maksimal modulstørrelse"
+
+#, python-format
+msgid "%(actual)s (Spec: %(spec)s)"
+msgstr "%(actual)s (Spesifikasjon: %(spec)s)"
+
+msgid "Unknown"
+msgstr "Ukjent"
+
+msgid "Slot"
+msgstr "Spor"
+
+msgid "Volts"
+msgstr "Volt"
+
+msgid "Manufacturer"
+msgstr "Produsent"
+
+msgid "Part Number"
+msgstr "Delenummer"
+
+msgid "Swappiness"
+msgstr "Swappiness"
+
+msgid "Cache Pressure"
+msgstr "Cachetrykk"
+
+msgid "ZSwap"
+msgstr "ZSwap"
+
+msgid "Compressor"
+msgstr "Kompressor"
+
+msgid "Swap"
+msgstr "Swap"
+
+msgid "Priority"
+msgstr "Prioritet"
+
+msgid "Compression"
+msgstr "Komprimering"
+
+msgid "Lanes"
+msgstr "Lanes"
+
+msgid "Temp"
+msgstr "Temp"
+
+msgid "Firmware"
+msgstr "Fastvare"
+
+msgid "Hostname"
+msgstr "Vertsnavn"
+
+msgid "Window Manager"
+msgstr "Vindusbehandler"
+
+msgid "Shell"
+msgstr "Skall"
+
+msgid "Init System"
+msgstr "Init-system"
+
+msgid "Session Type"
+msgstr "Økttype"
+
+msgid "Display Manager"
+msgstr "Visningsbehandler"
+
+msgid "Processes"
+msgstr "Prosesser"
+
+msgid "Packages"
+msgstr "Pakker"
+
+msgid "CPU Usage"
+msgstr "CPU-bruk"
+
+msgid "BIOS Vendor"
+msgstr "BIOS-leverandør"
+
+msgid "BIOS Version"
+msgstr "BIOS-versjon"
+
+msgid "BIOS Date"
+msgstr "BIOS-dato"
+
+msgid "Board Serial"
+msgstr "Serienummer for hovedkort"
+
+msgid "Charging"
+msgstr "Lader"
+
+msgid "Discharging"
+msgstr "Lader ut"
+
+msgid "Full"
+msgstr "Fulladet"
+
+msgid "Not charging"
+msgstr "Lader ikke"
+
+msgid "Condition"
+msgstr "Tilstand"
+
+msgid "Cycles"
+msgstr "Sykluser"
+
+msgid "Voltage"
+msgstr "Spenning"
+
+msgid "Min Voltage"
+msgstr "Min. spenning"
+
+msgid "Unknown Audio Device"
+msgstr "Ukjent lydenhet"
+
+msgid "Unknown Network Device"
+msgstr "Ukjent nettverksenhet"
+
+msgid "Interface"
+msgstr "Grensesnitt"
+
+msgid "Unknown Bluetooth Device"
+msgstr "Ukjent Bluetooth-enhet"
+
+msgid "Class"
+msgstr "Klasse"
+
+msgid "Mode"
+msgstr "Modus"
+
+msgid "Ports"
+msgstr "Porter"
+
+msgid "Power"
+msgstr "Strømforbruk"
+
+msgid "Device ID"
+msgstr "Enhets-ID"
+
+msgid "Bus"
+msgstr "Buss"
+
+msgid "Format"
+msgstr "Format"
+
+msgid "Colorspace"
+msgstr "Fargerom"
+
+msgid "Max FPS"
+msgstr "Maks. FPS"
+
+msgid "No SDIO devices detected"
+msgstr "Ingen SDIO-enheter oppdaget"
+
+msgid "SDIO"
+msgstr "SDIO"
+
+msgid "Mhwd driver"
+msgstr "Mhwd-driver"
+
+msgid "Mhwd kernel"
+msgstr "Mhwd-kjerne"
+
+msgid "Cmdline"
+msgstr "Kommandolinje"
+
+msgid "ACPI Interrupts"
+msgstr "ACPI-avbrudd"
+
+msgid "dmesg (errors)"
+msgstr "dmesg (feil)"
+
+msgid "journalctl (errors)"
+msgstr "journalctl (feil)"
+
+msgid "Collecting Administrator Data"
+msgstr "Henter administratordata"
+
+msgid "Reading the hardware details only the administrator can see..."
+msgstr "Leser maskinvaredetaljene som bare administratoren kan se..."
+
+msgid "Hide"
+msgstr "Skjul"
+
+msgid "Failed to collect admin data"
+msgstr "Kunne ikke samle inn administratordata"
+
+msgid "Could not collect the data that needs administrator access."
+msgstr "Kunne ikke hente dataene som krever administratortilgang."
+
+msgid "Close"
+msgstr "Lukk"
+
+msgid "Admin Access Unavailable"
+msgstr "Administratortilgang er ikke tilgjengelig"
+
+msgid "The pkexec command is not available on this system."
+msgstr "Kommandoen pkexec er ikke tilgjengelig på dette systemet."
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Copy to clipboard"
+msgstr "Kopier til utklippstavlen"
+
+msgid "Copied to clipboard"
+msgstr "Kopiert til utklippstavlen"
+
+msgid "Copy device info"
+msgstr "Kopier enhetsinformasjon"
+
+msgid "Share Report Online"
+msgstr "Del rapport online"
+
+msgid ""
+"Your hardware report will be uploaded to filebin.net, a public file hosting "
+"service.\n"
+"\n"
+"The generated link will be publicly accessible for 6 days."
+msgstr ""
+"Maskinvarerapporten din lastes opp til filebin.net, en offentlig "
+"fildelingstjeneste.\n"
+"\n"
+"Den genererte lenken vil være offentlig tilgjengelig i 6 dager."
+
+msgid "Export Hardware Report"
+msgstr "Eksporter maskinvarerapport"
+
+msgid "Your hardware report will be saved as an HTML file."
+msgstr "Maskinvarerapporten din lagres som en HTML-fil."
+
+msgid ""
+"Sensitive data (serial numbers, MAC addresses) can be included. For privacy, "
+"it's recommended to exclude them when sharing."
+msgstr ""
+"Sensitive data (serienumre, MAC-adresser) kan tas med. Av personvernhensyn "
+"anbefales det å utelate dem når du deler."
+
+msgid "Include sensitive information"
+msgstr "Inkluder sensitiv informasjon"
+
+msgid "Cancel"
+msgstr "Avbryt"
+
+msgid "Share"
+msgstr "Del"
+
+msgid "Export"
+msgstr "Eksporter"
+
+msgid "HTML files"
+msgstr "HTML-filer"
+
+msgid "Uploading Report"
+msgstr "Laster opp rapport"
+
+msgid "Generating and uploading your hardware report..."
+msgstr "Genererer og laster opp maskinvarerapporten din..."
+
+msgid "Nothing Was Shared"
+msgstr "Ingenting ble delt"
+
+msgid "Report Uploaded Successfully"
+msgstr "Rapporten er lastet opp"
+
+msgid "Your report has been uploaded. The link is available for 6 days."
+msgstr "Rapporten din er lastet opp. Lenken er tilgjengelig i 6 dager."
+
+msgid "Copy URL to clipboard"
+msgstr "Kopier URL til utklippstavlen"
+
+msgid "Tip: Click the copy button or select the URL to copy it."
+msgstr "Tips: Klikk på kopier-knappen eller velg URL-en for å kopiere den."
+
+msgid "Open in Browser"
+msgstr "Åpne i nettleser"
+
+msgid "Upload Failed"
+msgstr "Opplasting mislyktes"
+
+msgid ""
+"Could not upload the report:\n"
+"\n"
+msgstr ""
+"Kunne ikke laste opp rapporten:\n"
+"\n"
+
+msgid "Exporting Report"
+msgstr "Eksporterer rapport"
+
+msgid "Collecting the hardware data and writing the report..."
+msgstr "Henter maskinvaredata og skriver rapporten..."
+
+msgid "Export Failed"
+msgstr "Eksport mislyktes"
+
+msgid ""
+"Could not export the report:\n"
+"\n"
+msgstr ""
+"Kunne ikke eksportere rapporten:\n"
+"\n"
+
+msgid "Report Exported"
+msgstr "Rapport eksportert"
+
+msgid ""
+"Report saved successfully to:\n"
+"\n"
+msgstr ""
+"Rapporten er lagret i:\n"
+"\n"
+
+#, python-format
+msgid "About %s"
+msgstr "Om %s"
+
+msgid "Categories"
+msgstr "Kategorier"
+
+msgid "Refresh hardware information (Ctrl+R)"
+msgstr "Oppdater maskinvareinformasjon (Ctrl+R)"
+
+msgid "Collect restricted data (requires admin)"
+msgstr "Samle inn data med begrenset tilgang (krever administrator)"
+
+msgid "Search..."
+msgstr "Søk..."
+
+msgid "Export Report"
+msgstr "Eksporter rapport"
+
+msgid "Share Online"
+msgstr "Del online"
+
+msgid "About"
+msgstr "Om"
+
+msgid "Main Menu"
+msgstr "Hovedmeny"
+
+msgid "Collecting hardware information..."
+msgstr "Samler maskinvareinformasjon..."
+
+msgid "Could not collect hardware information"
+msgstr "Kunne ikke samle inn maskinvareinformasjon"
+
+msgid "Failed to open browser"
+msgstr "Kunne ikke åpne nettleseren"
+
+msgid "Requires Administrator"
+msgstr "Krever administratorrettigheter"
+
+#, python-brace-format
+msgid "Click to run as administrator and show {field}"
+msgstr "Klikk for å kjøre som administrator og vise {field}"
+
+msgid "Administrator Access Required"
+msgstr "Administratortilgang kreves"
+
+msgid ""
+"Some hardware information requires administrator privileges to access. Do "
+"you want to reload with elevated access?"
+msgstr ""
+"Noe maskinvareinformasjon krever administratorrettigheter. Vil du laste inn "
+"på nytt med administratortilgang?"
+
+msgid "Reload as Admin"
+msgstr "Last inn på nytt som administrator"
+
+msgid "Copy category data to clipboard"
+msgstr "Kopier kategoridata til utklippstavlen"
+
+#, python-format
+msgid "Show prompt list (%d available)"
+msgstr "Vis liste over ledetekster (%d tilgjengelige)"
+
+msgid "AI Help — Ready Prompts"
+msgstr "AI-hjelp — ferdige ledetekster"
+
+#, python-format
+msgid ""
+"%(n)d ready prompts for common Linux desktop issues (Wi-Fi, suspend, GPU, "
+"audio, updates…). Click a row to review and copy. Replies in %(lang)s; "
+"sensitive data (MAC, IP, serial) is removed before sharing."
+msgstr ""
+"%(n)d ferdige ledetekster for vanlige problemer på Linux-skrivebordet (Wi-"
+"Fi, hvilemodus, GPU, lyd, oppdateringer…). Klikk på en rad for å se gjennom "
+"og kopiere. Svarene kommer på %(lang)s; sensitive data (MAC, IP, "
+"serienummer) fjernes før deling."
+
+msgid "Filter prompts (e.g. wifi, suspend, nvidia, pacman)…"
+msgstr "Filtrer ledetekster (f.eks. wifi, suspend, nvidia, pacman)…"
+
+msgid "Copy prompt to clipboard"
+msgstr "Kopier ledetekst til utklippstavlen"
+
+msgid "Open editor / preview"
+msgstr "Åpne redigeringsprogram / forhåndsvisning"
+
+#, python-format
+msgid "Edit the <fill in> placeholders, then press Copy. Reply in %(lang)s."
+msgstr ""
+"Rediger plassholderne <fill in>, og trykk deretter på Kopier. Ledeteksten "
+"ber om svar på %(lang)s."
+
+msgid "Reset"
+msgstr "Tilbakestill"
+
+msgid "Restore the original template"
+msgstr "Gjenopprett den originale malen"
+
+msgid "Copy"
+msgstr "Kopier"
+
+msgid "No motherboard information available"
+msgstr "Ingen informasjon om hovedkort tilgjengelig"
+
+msgid "Hardware Devices"
+msgstr "Maskinvareenheter"
+
+msgid "Configure printers in System Settings"
+msgstr "Konfigurer skrivere i Systeminnstillinger"
+
+msgid ""
+"Save a complete HTML report of your hardware to share with support or keep "
+"for reference."
+msgstr ""
+"Lagre en komplett HTML-rapport om maskinvaren din som du kan dele med "
+"brukerstøtte eller ta vare på som referanse."
+
+msgid ""
+"Upload your hardware report to get a shareable link for forums or support "
+"tickets."
+msgstr ""
+"Last opp maskinvarerapporten din for å få en delbar lenke til forum eller "
+"supportsaker."
+
+msgid "Usage"
+msgstr "Bruk"
+
+msgid "No system information available"
+msgstr "Ingen systeminformasjon tilgjengelig"
+
+#, python-brace-format
+msgid "{count} port"
+msgid_plural "{count} ports"
+msgstr[0] "{count} port"
+msgstr[1] "{count} porter"
+
+#, python-format
+msgid "Driver: %s"
+msgstr "Driver: %s"
+
+#, python-format
+msgid "Search Results for \"%s\""
+msgstr "Søkeresultater for «%s»"
+
+msgid "System Memory"
+msgstr "Systemminne"
+
+msgid "System Information"
+msgstr "Systeminformasjon"
+
+#, python-format
+msgid "Interface: %s"
+msgstr "Grensesnitt: %s"
+
+#, python-format
+msgid "Size: %s"
+msgstr "Størrelse: %s"
+
+msgid "Distribution"
+msgstr "Distribusjon"
+
+#, python-format
+msgid "Kernel: %s"
+msgstr "Kjerne: %s"
+
+msgid "No results found"
+msgstr "Ingen resultater funnet"
+
+msgid "Try a different search term"
+msgstr "Prøv et annet søkebegrep"
+
+msgid "Copy content to clipboard"
+msgstr "Kopier innhold til utklippstavle"
+
+#, python-format
+msgid "... %d more line hidden"
+msgid_plural "... %d more lines hidden"
+msgstr[0] "... %d linje til er skjult"
+msgstr[1] "... %d linjer til er skjult"
+
+msgid "Show all"
+msgstr "Vis alle"
+
+msgid "Show less"
+msgstr "Vis mindre"
+
+#, python-format
+msgid "Showing all %d line"
+msgid_plural "Showing all %d lines"
+msgstr[0] "Viser %d linje"
+msgstr[1] "Viser alle %d linjer"
+
+msgid "No audio information available"
+msgstr "Ingen lydinformasjon tilgjengelig"
+
+msgid "No CPU information available"
+msgstr "Ingen CPU-informasjon tilgjengelig"
+
+msgid "Copy CPU info"
+msgstr "Kopier CPU-informasjon"
+
+msgid "No disk information available"
+msgstr "Ingen diskinformasjon tilgjengelig"
+
+msgid "No GPU information available"
+msgstr "Ingen GPU-informasjon tilgjengelig"
+
+msgid "No memory information available"
+msgstr "Ingen minneinformasjon tilgjengelig"
+
+msgid "Total Memory"
+msgstr "Totalt minne"
+
+msgid "Copy memory info"
+msgstr "Kopier minneinformasjon"
+
+#, python-brace-format
+msgid "{percent}% in use"
+msgstr "{percent} % i bruk"
+
+msgid "No network information available"
+msgstr "Ingen nettverksinformasjon tilgjengelig"

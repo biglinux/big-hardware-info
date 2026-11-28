@@ -14,8 +14,8 @@ import shutil
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
+from big_hardware_info.ai_context import redact_identifiers
 from big_hardware_info.collectors.base_collector import BaseCollector
-from big_hardware_info.utils.ai_context import redact_sensitive
 
 logger = logging.getLogger(__name__)
 
@@ -123,6 +123,7 @@ class AiDiagnosticsCollector(BaseCollector):
             futures = {executor.submit(fn): name for name, fn in tasks.items()}
             for future in as_completed(futures):
                 name = futures[future]
+                # One failing diagnostic must not drop the other outputs.
                 try:
                     ok, output = future.result()
                 except Exception:
@@ -138,7 +139,7 @@ class AiDiagnosticsCollector(BaseCollector):
                 results[name] = self._sanitize(output, cap)
         return results
 
-    # --- runners -----------------------------------------------------------
+    # runners
 
     def _run(self, cmd: list[str]) -> tuple[bool, str]:
         if not cmd or not shutil.which(cmd[0]):
@@ -205,7 +206,8 @@ class AiDiagnosticsCollector(BaseCollector):
 
     def _charge_thresholds(self) -> tuple[bool, str]:
         bits: list[str] = []
-        for entry in sorted(os.listdir("/sys/class/power_supply") or []):
+        supplies = "/sys/class/power_supply"
+        for entry in sorted(os.listdir(supplies)) if os.path.isdir(supplies) else []:
             if not entry.startswith("BAT"):
                 continue
             base = f"/sys/class/power_supply/{entry}"
@@ -220,7 +222,7 @@ class AiDiagnosticsCollector(BaseCollector):
                     bits.append(f"{entry}/{fname}: {content.strip()}")
         return (bool(bits), "\n".join(bits))
 
-    # --- file/aggregate runners --------------------------------------------
+    # file/aggregate runners
 
     def _filtered_file(self, path: str) -> tuple[bool, str]:
         """Read text file dropping comments + blank lines."""
@@ -264,10 +266,10 @@ class AiDiagnosticsCollector(BaseCollector):
             return False, ""
         return True, "\n".join(out.splitlines()[:25])
 
-    # --- sanitize ----------------------------------------------------------
+    # sanitize
 
     def _sanitize(self, text: str, max_bytes: int) -> str:
-        text = redact_sensitive(text.strip())
+        text = redact_identifiers(text.strip())
         encoded = text.encode("utf-8")
         if len(encoded) <= max_bytes:
             return text
