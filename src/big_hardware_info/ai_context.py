@@ -83,8 +83,9 @@ _DISK_ID_RE = re.compile(
     r"((?:by-id/|by\\x2did-)(?:ata|nvme|usb|scsi|mmc|memstick|ieee1394|virtio|wwn)(?:-|\\x2d))"
     r"[^\s/,]+",
 )
-# An MBR partition id, PARTUUID=0a1b2c3d-02, is no RFC 4122 UUID.
-_PARTUUID_RE = re.compile(r"(PARTUUID=)[0-9a-f]{8}-[0-9a-f]{2}\b", re.IGNORECASE)
+# fstab, the kernel command line and blkid name ids no RFC 4122 pattern covers:
+# FAT's UUID=94F0-AA39, NTFS's 16 digits, an MBR PARTUUID=0a1b2c3d-02.
+_UUID_ASSIGNMENT_RE = re.compile(r'\b((?:PART)?UUID="?)[0-9a-f-]+', re.IGNORECASE)
 # The host column of journal lines: "Nov 27 14:16:00 <host> unit[pid]: ...".
 _JOURNAL_HOST_RE = re.compile(
     r"^([A-Z][a-z]{2}\s+\d{1,2}\s+\d{2}:\d{2}:\d{2}\s+)\S+",
@@ -136,7 +137,7 @@ def build_ai_support_context_text(
     _errors_block(lines, data, "dmesg")
     _errors_block(lines, data, "journal")
 
-    text = redact_sensitive("\n".join(lines).strip()) + "\n"
+    text = redact_identifiers("\n".join(lines).strip()) + "\n"
     return _truncate(text, max_bytes)
 
 
@@ -418,7 +419,7 @@ def _dedupe_errors(raw_lines: Iterable[str], limit: int) -> list[str]:
         if not stripped or stripped.startswith("--"):
             continue
         # Redacted before the cut, which could leave half an address behind.
-        line = redact_sensitive(stripped)
+        line = redact_identifiers(stripped)
         if len(line) > MAX_LINE_LEN:
             line = line[:MAX_LINE_LEN] + "…"
         key = _normalize_for_dedup(line)
@@ -470,11 +471,13 @@ def _login_word_re() -> re.Pattern[str] | None:
 
 
 def redact_identifiers(value: Any) -> Any:
-    """Replace MAC addresses, IP addresses, serial numbers and the hostname in every string of value."""
+    """Replace MAC and IP addresses, serial numbers, UUIDs, the login and the hostname in every string of value."""
     if isinstance(value, str):
         text = _MAC_RE.sub("<mac>", value)
         text = _MAC_IFNAME_RE.sub(r"\1x<mac>", text)
         text = _DISK_ID_RE.sub(r"\1<serial>", text)
+        text = _UUID_ASSIGNMENT_RE.sub(r"\1<uuid>", text)
+        text = _UUID_RE.sub("<uuid>", text)
         text = _JOURNAL_HOST_RE.sub(r"\1<hostname>", text)
         login = _login_re()
         if login is not None:
@@ -508,14 +511,6 @@ def redact_identifiers(value: Any) -> Any:
     if isinstance(value, list):
         return [redact_identifiers(item) for item in value]
     return value
-
-
-def redact_sensitive(text: str) -> str:
-    text = redact_identifiers(text)
-    text = _UUID_RE.sub("<uuid>", text)
-    text = _PARTUUID_RE.sub(r"\1<uuid>", text)
-    text = _HOMEDIR_RE.sub("/home/<user>", text)
-    return text
 
 
 def _truncate(text: str, max_bytes: int) -> str:

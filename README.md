@@ -22,8 +22,9 @@ Then open **Big Hardware Info** from the applications menu.
   network, audio, battery, Bluetooth, USB, PCI, webcams, printers, sensors);
   the search field filters them.
 - **Export** saves an HTML report; **Share** uploads it to filebin.net and
-  gives a link that stays up for 7 days. Both leave out serial numbers and
-  MAC and IP addresses unless you choose to include them when exporting.
+  gives a link that stays up for 7 days. Both leave out serial numbers, disk
+  UUIDs and MAC and IP addresses unless you choose to include them when
+  exporting.
 - The lock button reads the fields only the administrator can see (serial
   numbers, UUIDs, memory module details) after asking for the password.
 - **AI Help** has ready-made prompts for common problems, each filled with
@@ -31,7 +32,7 @@ Then open **Big Hardware Info** from the applications menu.
 - Every card has a copy button for its fields.
 
 From a terminal, without opening the window and always without serial
-numbers, MAC or IP addresses:
+numbers, disk UUIDs, MAC or IP addresses:
 
 - `big-hardware-info --save-report FILE` writes the HTML report to FILE.
 - `big-hardware-info --upload-report` prints the filebin.net link.

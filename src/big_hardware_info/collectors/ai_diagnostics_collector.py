@@ -14,7 +14,7 @@ import shutil
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
-from big_hardware_info.ai_context import redact_sensitive
+from big_hardware_info.ai_context import redact_identifiers
 from big_hardware_info.collectors.base_collector import BaseCollector
 
 logger = logging.getLogger(__name__)
@@ -269,7 +269,7 @@ class AiDiagnosticsCollector(BaseCollector):
     # sanitize
 
     def _sanitize(self, text: str, max_bytes: int) -> str:
-        text = redact_sensitive(text.strip())
+        text = redact_identifiers(text.strip())
         encoded = text.encode("utf-8")
         if len(encoded) <= max_bytes:
             return text

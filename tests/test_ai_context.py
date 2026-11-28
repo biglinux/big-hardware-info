@@ -110,11 +110,28 @@ def test_hostname_field_filtered() -> None:
     }
 
 
-def test_partuuid_redacted_for_ai() -> None:
-    assert (
-        ai_context.redact_sensitive("root=PARTUUID=0a1b2c3d-02 rw")
-        == "root=PARTUUID=<uuid> rw"
-    )
+@pytest.mark.parametrize(
+    ("text", "redacted"),
+    [
+        # /proc/cmdline with an MBR partition id.
+        ("root=PARTUUID=0a1b2c3d-02 rw", "root=PARTUUID=<uuid> rw"),
+        # /etc/fstab lines from this host: FAT, then btrfs.
+        ("UUID=94F0-AA39 /boot/efi vfat", "UUID=<uuid> /boot/efi vfat"),
+        (
+            "UUID=221d14c1-f5a7-4613-b03c-2f8ddc2c8231 / btrfs subvol=/@",
+            "UUID=<uuid> / btrfs subvol=/@",
+        ),
+        # blkid quotes the value.
+        ('/dev/sda1: UUID="01D9ABCD12345678"', '/dev/sda1: UUID="<uuid>"'),
+        # efibootmgr -v names the ESP's GPT partition.
+        (
+            "HD(1,GPT,26f8ac9c-08eb-4b28-90a9-9d1491b3dada,0x800,0x200000)",
+            "HD(1,GPT,<uuid>,0x800,0x200000)",
+        ),
+    ],
+)
+def test_uuids_redacted(text: str, redacted: str) -> None:
+    assert redact_identifiers(text) == redacted
 
 
 def test_prompts_hold_no_hostname() -> None:
