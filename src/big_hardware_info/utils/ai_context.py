@@ -8,6 +8,7 @@ their problem description plus this report.
 from __future__ import annotations
 
 import functools
+import getpass
 import os
 import re
 import shutil
@@ -41,7 +42,11 @@ _MAC_RE = re.compile(
     r"|(?<=MAC\()[0-9a-f]{12}\b",
     re.IGNORECASE,
 )
-_IPV4_RE = re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b")
+# A four-part version reads like an address; inxi writes versions after
+# "v: " (X.org v: 21.1.16.1) and the support context after "v".
+_IPV4_RE = re.compile(r"(?<!v: )(?<!version )(?<!Version: )\b(?:\d{1,3}\.){3}\d{1,3}\b")
+# inxi's Repos line names the login: "No nix channels found for user: <login>".
+_NIX_USER_RE = re.compile(r"(nix channels (?:found )?for user:?[ \t]*)[^\s,]+")
 # Eight groups, or "::" between groups: PCI addresses (0000:00:1f.3) and
 # C++ or Rust paths (std::thread) in logs stay readable.
 _IPV6_RE = re.compile(
@@ -53,9 +58,14 @@ _IPV6_RE = re.compile(
 # "ID_SERIAL=<serial>"; "Serial bus controller" has no value to match.
 _SERIAL_RE = re.compile(
     r"(\b(?:i|ID_)?serial(?:[ _]?number|_short)?"
-    r"(?:[ \t]*[:=][ \t]*|[ \t]+\d+[ \t]+|(?<=number)[ \t]+))\S[^\n]*",
+    r"(?:[ \t]*[:=][ \t]*|[ \t]+\d+[ \t]+|(?<=number)[ \t]+))(\S[^\n]*)",
     re.IGNORECASE,
 )
+# A labeled serial can repeat unlabeled in the same output: wlroots names an
+# output "make model serial (connector)" above its "Serial:" line. Shorter
+# values ("0", "N/A") would also hit ordinary text, and a "<filter>" marker
+# stays as written.
+_SERIAL_ECHO_MIN_LEN = 6
 _UUID_RE = re.compile(
     r"\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b",
     re.IGNORECASE,
@@ -207,7 +217,7 @@ def _hardware_block(lines: list[str], data: dict[str, Any]) -> None:
     if server or active_gpu:
         bits = []
         if server:
-            bits.append(f"{server} {server_v}".strip())
+            bits.append(f"{server} v{server_v}" if server_v else server)
         if compositor:
             bits.append(f"compositor={compositor}")
         if driver_loaded:
@@ -433,6 +443,15 @@ def _login_re() -> re.Pattern[str] | None:
     return re.compile(rf"[\w.-]+@{re.escape(hostname)}\b")
 
 
+def _login_path_re() -> re.Pattern[str] | None:
+    """Match the login name as a path component: /run/media/<login>, @home/<login>."""
+    try:
+        login = getpass.getuser()
+    except OSError:
+        return None
+    return re.compile(rf"(?<=/){re.escape(login)}(?![\w.-])")
+
+
 def redact_identifiers(value: Any) -> Any:
     """Replace MAC addresses, IP addresses, serial numbers and the hostname in every string of value."""
     if isinstance(value, str):
@@ -443,8 +462,15 @@ def redact_identifiers(value: Any) -> Any:
         login = _login_re()
         if login is not None:
             text = login.sub("<user>@<hostname>", text)
+        text = _NIX_USER_RE.sub(r"\1<user>", text)
+        login_path = _login_path_re()
+        if login_path is not None:
+            text = login_path.sub("<user>", text)
         text = _IPV4_RE.sub("<ipv4>", text)
         text = _IPV6_RE.sub("<ipv6>", text)
+        for serial in {match.group(2).strip() for match in _SERIAL_RE.finditer(text)}:
+            if len(serial) >= _SERIAL_ECHO_MIN_LEN and not serial.startswith("<"):
+                text = text.replace(serial, "<serial>")
         return _SERIAL_RE.sub(r"\1<serial>", text)
     if isinstance(value, dict):
         return {

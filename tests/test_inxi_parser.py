@@ -287,3 +287,18 @@ def test_machine_serials_by_owner() -> None:
         "L1HF1",
         "<superuser required>",
     )
+
+
+def test_nix_channel_owner_not_repo_name() -> None:
+    repos = InxiParser()._parse_repos_section(
+        [
+            {"000#1#1#Active nix channels for user": "bruno"},
+            ["https://nixos.org/channels/nixpkgs-unstable"],
+        ]
+    )["repos"]
+    assert repos == [
+        {
+            "name": "Active nix channels for user",
+            "url": "https://nixos.org/channels/nixpkgs-unstable",
+        }
+    ]

@@ -61,6 +61,17 @@ def _hostname() -> Iterator[None]:
             "Nov 27 14:16:00 <hostname> systemd[1]: Failed",
         ),
         ("client.name = bruno@desk-7", "client.name = <user>@<hostname>"),
+        (
+            "No nix channels found for user: bruno",
+            "No nix channels found for user: <user>",
+        ),
+        ("Active nix channels for user: bruno", "Active nix channels for user: <user>"),
+        ("via 192.168.1.1 dev enp3s0", "via <ipv4> dev enp3s0"),
+        ("Serial: <filter>\nUUID: <filter>", "Serial: <serial>\nUUID: <filter>"),
+        (
+            'DP-1 "Dell Inc. DELL U2720Q 5X8C6Q3 (DP-1)"\n  Serial: 5X8C6Q3',
+            'DP-1 "Dell Inc. DELL U2720Q <serial> (DP-1)"\n  Serial: <serial>',
+        ),
     ],
 )
 def test_redact_identifiers_replaces_value(text: str, expected: str) -> None:
@@ -77,6 +88,8 @@ def test_redact_identifiers_replaces_value(text: str, expected: str) -> None:
         "Started at 12:34:56, kernel 6.12.4",
         "Started user@1000.service",
         "13th Gen Intel Core desk-7 edition",
+        "Server: X.org v: 21.1.16.1 with: Xwayland v: 24.1.6.1",
+        "Display: X.org v21.1.16.1, compositor=kwin_wayland",
     ],
 )
 def test_redact_identifiers_keeps_diagnostic_text(text: str) -> None:
@@ -181,3 +194,11 @@ def test_full_check_prompt_bounded() -> None:
     assert "kernel: oops" in body
     assert "Left out for length: sensors." in body
     assert len(body.encode("utf-8")) <= FULL_CHECK_MAX_BYTES
+
+
+def test_login_path_component_redacted(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr("getpass.getuser", lambda: "ana")
+    text = "/run/media/ana/Ventoy /mnt/OldRoot/@home/ana/code /srv/anais /home/ana"
+    assert redact_identifiers(text) == (
+        "/run/media/<user>/Ventoy /mnt/OldRoot/@home/<user>/code /srv/anais /home/<user>"
+    )

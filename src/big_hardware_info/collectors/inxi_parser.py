@@ -1356,7 +1356,8 @@ class InxiParser:
                 # Repo server info
                 for key in cleaned:
                     if "repo" in key.lower() or "Active" in key:
-                        repo_name = cleaned[key]
+                        # "Active nix channels for user" holds the login, not a name.
+                        repo_name = key if key.endswith("for user") else cleaned[key]
             elif isinstance(item, list):
                 # This is a list of repo URLs
                 for url in item:
