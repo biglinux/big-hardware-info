@@ -77,7 +77,7 @@ class MemorySectionView(HardwareSectionView):
 
         total = data.get("total", "Unknown")
         title = Gtk.Label(label=labeled(_("Total Memory")) + " " + str(total))
-        title.add_css_class("hero-title")
+        title.add_css_class("heading")
         title.set_hexpand(True)
         title.set_halign(Gtk.Align.START)
         header.append(title)
@@ -105,7 +105,6 @@ class MemorySectionView(HardwareSectionView):
             used_clean = without_percent(used)
 
             used_label = Gtk.Label(label=labeled(_("Used")) + " " + str(used_clean))
-            used_label.add_css_class("info-value")
             used_label.set_halign(Gtk.Align.START)
             usage_labels.append(used_label)
 
@@ -122,7 +121,7 @@ class MemorySectionView(HardwareSectionView):
             percent_label = Gtk.Label(
                 label=_("{percent}% in use").format(percent=f"{used_percent:.1f}")
             )
-            percent_label.add_css_class("info-label")
+            percent_label.add_css_class("dimmed")
             percent_label.set_halign(Gtk.Align.END)
             bar_container.append(percent_label)
 
@@ -224,7 +223,7 @@ class MemorySectionView(HardwareSectionView):
         settings_card.add_css_class("card")
 
         settings_header = Gtk.Label(label=_("Kernel Settings"))
-        settings_header.add_css_class("device-title")
+        settings_header.add_css_class("heading")
         settings_header.set_halign(Gtk.Align.START)
         settings_card.append(settings_header)
 
@@ -255,7 +254,7 @@ class MemorySectionView(HardwareSectionView):
 
         title, details = swap_area(swap)
         swap_title = Gtk.Label(label=title)
-        swap_title.add_css_class("device-title")
+        swap_title.add_css_class("heading")
         swap_header.append(swap_title)
 
         # Size badge
@@ -263,6 +262,7 @@ class MemorySectionView(HardwareSectionView):
         if swap_size:
             size_badge = Gtk.Label(label=swap_size)
             size_badge.add_css_class("device-badge")
+            size_badge.add_css_class("caption")
             size_badge.set_halign(Gtk.Align.END)
             size_badge.set_hexpand(True)
             swap_header.append(size_badge)
@@ -286,7 +286,7 @@ class MemorySectionView(HardwareSectionView):
             usage_label = Gtk.Label(
                 label=labeled(_("Used")) + " " + used_clean + f" ({used_percent:.1f}%)"
             )
-            usage_label.add_css_class("info-label")
+            usage_label.add_css_class("dimmed")
             usage_label.set_halign(Gtk.Align.END)
             bar_container.append(usage_label)
 
@@ -298,7 +298,8 @@ class MemorySectionView(HardwareSectionView):
                     f"{labeled(label)} {value}" for label, value in details
                 )
             )
-            detail_label.add_css_class("device-subtitle")
+            detail_label.add_css_class("caption")
+            detail_label.add_css_class("dimmed")
             detail_label.set_halign(Gtk.Align.START)
             swap_card.append(detail_label)
 

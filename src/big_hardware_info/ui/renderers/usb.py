@@ -42,7 +42,6 @@ class UsbRenderer(SectionRenderer):
                     right,
                     "usb",
                     device.get("chip_id", ""),
-                    title_class="hero-title",
                 )
             )
         if hubs:
@@ -109,6 +108,4 @@ class UsbRenderer(SectionRenderer):
     def _lsusb_card(self, device: dict) -> Gtk.Box:
         name, left, right = lsusb_device(device)
         chip_id = lsusb_chip_id(device)
-        return self.device_card(
-            name, left, right, "usb", chip_id, title_class="hero-title"
-        )
+        return self.device_card(name, left, right, "usb", chip_id)

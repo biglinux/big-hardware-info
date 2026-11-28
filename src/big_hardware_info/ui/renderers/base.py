@@ -59,7 +59,7 @@ class SectionRenderer(ABC):
         return is_root_marker(value)
 
     def section_title(self, title: str) -> None:
-        heading = ui.title(title)
+        heading = ui.heading(title, selectable=False)
         heading.set_margin_top(12)
         heading.set_margin_bottom(8)
         self.container.append(heading)
@@ -72,7 +72,6 @@ class SectionRenderer(ABC):
         kind: str,
         chip_id: str,
         *badges: Gtk.Widget,
-        title_class: str = "title-4",
     ) -> Gtk.Box:
         """A device card whose info button opens the device's kind ("pci", "usb") page."""
         return ui.device_card(
@@ -83,7 +82,6 @@ class SectionRenderer(ABC):
             info_url=linux_hardware_url(kind, chip_id),
             open_url=self.open_url,
             badges=badges,
-            title_class=title_class,
             item=self.spec_widget,
         )
 

@@ -57,7 +57,7 @@ class HardwareSectionView(Gtk.Box):
 
     def create_section_title(self, title: str) -> Gtk.Label:
         label = Gtk.Label(label=title)
-        label.add_css_class("section-title")
+        label.add_css_class("heading")
         label.set_halign(Gtk.Align.START)
         return label
 
@@ -66,7 +66,7 @@ class HardwareSectionView(Gtk.Box):
         row.add_css_class("info-row")
 
         label_widget = Gtk.Label(label=label)
-        label_widget.add_css_class("dim-label")
+        label_widget.add_css_class("dimmed")
         label_widget.set_halign(Gtk.Align.START)
         label_widget.set_width_chars(15)
         label_widget.set_xalign(0)
@@ -101,14 +101,13 @@ class HardwareSectionView(Gtk.Box):
                 continue
 
             label_widget = Gtk.Label(label=label)
-            label_widget.add_css_class("info-label")
+            label_widget.add_css_class("dimmed")
             label_widget.set_halign(Gtk.Align.START)
             label_widget.set_width_chars(14)
             label_widget.set_xalign(0)
             grid.attach(label_widget, col * 2, row, 1, 1)
 
             value_widget = Gtk.Label(label=str(value))
-            value_widget.add_css_class("info-value")
             value_widget.set_halign(Gtk.Align.START)
             value_widget.set_selectable(True)
             value_widget.set_wrap(True)

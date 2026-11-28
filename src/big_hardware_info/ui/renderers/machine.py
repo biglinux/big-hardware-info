@@ -19,6 +19,6 @@ class MachineRenderer(SectionRenderer):
             return
         title, left, right = machine(machine_data)
         card = ui.hero_card()
-        card.append(ui.label(title, css_classes=["hero-title"], halign=Gtk.Align.START))
+        card.append(ui.label(title, css_classes=["heading"], halign=Gtk.Align.START))
         card.append(ui.columns(left, right, self.spec_widget))
         self.container.append(card)

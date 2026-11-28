@@ -63,9 +63,7 @@ class GpuSectionView(HardwareSectionView):
         card = ui.box(vertical=True, spacing=0)
         card.add_css_class("card")
         card.add_css_class("device-card")
-        title = ui.card_title(
-            name, self._copy_button(name, fields), css_class="device-title"
-        )
+        title = ui.card_title(name, self._copy_button(name, fields))
         title.set_margin_bottom(8)
         card.append(title)
         for label, value in fields:

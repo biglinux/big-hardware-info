@@ -45,7 +45,6 @@ class PciRenderer(SectionRenderer):
                     fields.right,
                     "pci",
                     fields.chip_id,
-                    title_class="hero-title",
                 )
             )
 
