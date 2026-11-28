@@ -118,12 +118,21 @@ class InxiParser:
         """Consolidate PCI devices from GPU/Audio/Network (inxi has no PCI section)."""
         devices = []
         seen_bus_ids = set()
-
-        # Extract from GPU section
-        gpu_devices = parsed_data.get("gpu", {}).get("devices", [])
-        for device in gpu_devices:
-            bus_id = device.get("bus_id", "")
-            if bus_id and bus_id not in seen_bus_ids:
+        for section, class_id, category in (
+            ("gpu", "0300", "Graphics"),
+            ("audio", "0403", "Audio"),
+            ("network", "0200", "Network"),
+        ):
+            for device in parsed_data.get(section, {}).get("devices", []):
+                bus_id = device.get("bus_id", "")
+                # PCI bus IDs read 00:1f.3; USB ones 1-2:3.
+                if (
+                    not bus_id
+                    or ":" not in bus_id
+                    or "-" in bus_id
+                    or bus_id in seen_bus_ids
+                ):
+                    continue
                 seen_bus_ids.add(bus_id)
                 devices.append(
                     {
@@ -132,62 +141,8 @@ class InxiParser:
                         "driver": device.get("driver", ""),
                         "bus_id": bus_id,
                         "chip_id": device.get("chip_id", ""),
-                        "class_id": device.get("class_id", "0300"),  # VGA
-                        "category": "Graphics",
-                        "pcie_gen": device.get("pcie_gen", ""),
-                        "pcie_speed": device.get("pcie_speed", ""),
-                        "pcie_lanes": device.get("pcie_lanes", ""),
-                    }
-                )
-
-        # Extract from Audio section
-        audio_devices = parsed_data.get("audio", {}).get("devices", [])
-        for device in audio_devices:
-            bus_id = device.get("bus_id", "")
-            # Only include PCI devices (bus_id format like XX:XX.X)
-            if (
-                bus_id
-                and ":" in bus_id
-                and "-" not in bus_id
-                and bus_id not in seen_bus_ids
-            ):
-                seen_bus_ids.add(bus_id)
-                devices.append(
-                    {
-                        "name": device.get("name", ""),
-                        "vendor": device.get("vendor", ""),
-                        "driver": device.get("driver", ""),
-                        "bus_id": bus_id,
-                        "chip_id": device.get("chip_id", ""),
-                        "class_id": device.get("class_id", "0403"),  # Audio
-                        "category": "Audio",
-                        "pcie_gen": device.get("pcie_gen", ""),
-                        "pcie_speed": device.get("pcie_speed", ""),
-                        "pcie_lanes": device.get("pcie_lanes", ""),
-                    }
-                )
-
-        # Extract from Network section
-        network_devices = parsed_data.get("network", {}).get("devices", [])
-        for device in network_devices:
-            bus_id = device.get("bus_id", "")
-            # Only include PCI devices
-            if (
-                bus_id
-                and ":" in bus_id
-                and "-" not in bus_id
-                and bus_id not in seen_bus_ids
-            ):
-                seen_bus_ids.add(bus_id)
-                devices.append(
-                    {
-                        "name": device.get("name", ""),
-                        "vendor": device.get("vendor", ""),
-                        "driver": device.get("driver", ""),
-                        "bus_id": bus_id,
-                        "chip_id": device.get("chip_id", ""),
-                        "class_id": device.get("class_id", "0200"),  # Network
-                        "category": "Network",
+                        "class_id": device.get("class_id", class_id),
+                        "category": category,
                         "pcie_gen": device.get("pcie_gen", ""),
                         "pcie_speed": device.get("pcie_speed", ""),
                         "pcie_lanes": device.get("pcie_lanes", ""),
@@ -599,29 +554,42 @@ class InxiParser:
                 is_usb = device_type == "USB"
 
                 device = {
-                    "name": cleaned.get("Device", ""),
-                    "vendor": cleaned.get("vendor", ""),
-                    "driver": cleaned.get("driver", ""),
-                    "bus_id": cleaned.get("bus-ID", ""),
-                    "chip_id": cleaned.get("chip-ID", ""),
-                    "class_id": cleaned.get("class-ID", ""),
+                    **self._device_identity(cleaned),
                     "type": device_type if device_type else "PCI",
                     "serial": cleaned.get("serial", ""),
                 }
 
-                # USB devices have different speed/lanes than PCIe
-                if is_usb:
-                    device["usb_speed"] = cleaned.get("speed", "")
-                    device["usb_rev"] = cleaned.get("rev", "")
-                else:
-                    # PCIe devices
-                    device["pcie_gen"] = cleaned.get("gen", "")
-                    device["pcie_speed"] = cleaned.get("speed", "")
-                    device["pcie_lanes"] = cleaned.get("lanes", "")
+                device.update(self._bus_link(cleaned, is_usb))
 
                 result["devices"].append(device)
 
         return result
+
+    @staticmethod
+    def _device_identity(cleaned: dict[str, Any]) -> dict[str, Any]:
+        """The fields inxi prints on every device line (audio, network, Bluetooth)."""
+        return {
+            "name": cleaned.get("Device", ""),
+            "vendor": cleaned.get("vendor", ""),
+            "driver": cleaned.get("driver", ""),
+            "bus_id": cleaned.get("bus-ID", ""),
+            "chip_id": cleaned.get("chip-ID", ""),
+            "class_id": cleaned.get("class-ID", ""),
+        }
+
+    @staticmethod
+    def _bus_link(cleaned: dict[str, Any], is_usb: bool) -> dict[str, Any]:
+        """inxi's speed fields: a USB revision and speed, or a PCIe generation and lanes."""
+        if is_usb:
+            return {
+                "usb_speed": cleaned.get("speed", ""),
+                "usb_rev": cleaned.get("rev", ""),
+            }
+        return {
+            "pcie_gen": cleaned.get("gen", ""),
+            "pcie_speed": cleaned.get("speed", ""),
+            "pcie_lanes": cleaned.get("lanes", ""),
+        }
 
     def _parse_network_section(
         self,
@@ -645,26 +613,13 @@ class InxiParser:
                 is_usb = device_type == "USB"
 
                 current_device = {
-                    "name": cleaned.get("Device", ""),
-                    "vendor": cleaned.get("vendor", ""),
-                    "driver": cleaned.get("driver", ""),
-                    "bus_id": cleaned.get("bus-ID", ""),
-                    "chip_id": cleaned.get("chip-ID", ""),
-                    "class_id": cleaned.get("class-ID", ""),
+                    **self._device_identity(cleaned),
                     "port": cleaned.get("port", ""),
                     "mac": cleaned.get("mac", ""),
                     "type": device_type if device_type else "PCI",
                 }
 
-                # USB devices have different speed/lanes than PCIe
-                if is_usb:
-                    current_device["usb_speed"] = cleaned.get("speed", "")
-                    current_device["usb_rev"] = cleaned.get("rev", "")
-                else:
-                    # PCIe devices
-                    current_device["pcie_gen"] = cleaned.get("gen", "")
-                    current_device["pcie_speed"] = cleaned.get("speed", "")
-                    current_device["pcie_lanes"] = cleaned.get("lanes", "")
+                current_device.update(self._bus_link(cleaned, is_usb))
 
             # Interface entry
             elif "IF" in cleaned or "IF-ID" in cleaned:
@@ -1288,12 +1243,7 @@ class InxiParser:
             if "Device" in cleaned:
                 result["devices"].append(
                     {
-                        "name": cleaned.get("Device", ""),
-                        "vendor": cleaned.get("vendor", ""),
-                        "driver": cleaned.get("driver", ""),
-                        "bus_id": cleaned.get("bus-ID", ""),
-                        "chip_id": cleaned.get("chip-ID", ""),
-                        "class_id": cleaned.get("class-ID", ""),
+                        **self._device_identity(cleaned),
                         "state": cleaned.get("state", ""),
                         "bt_version": cleaned.get("bt-v", ""),
                     }
