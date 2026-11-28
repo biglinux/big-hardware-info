@@ -144,7 +144,7 @@ def show_export_file_dialog(
                 logger.error("Export error: %s", exc)
             return
         if file:
-            export_to_html(window, file.get_path(), filter_sensitive=filter_sensitive)
+            export_to_html(window, file, filter_sensitive=filter_sensitive)
 
     dialog.save(window, None, on_response)
 
@@ -190,7 +190,7 @@ def start_share_upload(
                 temp_file = os.path.join(
                     temp_dir, f"big_hardware_info_{timestamp}.html"
                 )
-                write_html_report(export_data, temp_file)
+                write_html_report(export_data, Gio.File.new_for_path(temp_file))
 
                 if cancelled.is_set():
                     return
@@ -364,7 +364,7 @@ def show_share_error(window: Adw.ApplicationWindow, error_message: str) -> None:
 
 def export_to_html(
     window: Adw.ApplicationWindow,
-    file_path: str,
+    destination: Gio.File,
     filter_sensitive: bool = True,
 ) -> None:
     """Generate the HTML report in a worker thread and notify on completion."""
@@ -384,7 +384,7 @@ def export_to_html(
         if not cancelled.is_set():
             cancelled.set()
             progress.close()
-            _on_export_complete(window, file_path, error)
+            _on_export_complete(window, destination, error)
         return GLib.SOURCE_REMOVE
 
     def generate_html() -> None:
@@ -393,8 +393,11 @@ def export_to_html(
             if export_data is None or cancelled.is_set():
                 GLib.idle_add(_close_progress, progress, cancelled)
                 return
-            write_html_report(export_data, file_path)
+            write_html_report(export_data, destination)
             GLib.idle_add(finish, None)
+        except GLib.Error as err:
+            logger.exception("Export error")
+            GLib.idle_add(finish, err.message)
         except Exception as err:
             logger.exception("Export error")
             GLib.idle_add(finish, str(err))
@@ -404,7 +407,7 @@ def export_to_html(
 
 def _on_export_complete(
     window: Adw.ApplicationWindow,
-    file_path: str,
+    destination: Gio.File,
     error: str | None = None,
 ) -> bool:
     if error:
@@ -417,7 +420,9 @@ def _on_export_complete(
 
     dialog = Adw.AlertDialog()
     dialog.set_heading(_("Report Exported"))
-    dialog.set_body(_("Report saved successfully to:\n\n") + file_path)
+    dialog.set_body(
+        _("Report saved successfully to:\n\n") + destination.get_parse_name()
+    )
 
     dialog.add_response("close", _("Close"))
     dialog.add_response("open", _("Open in Browser"))
@@ -428,7 +433,7 @@ def _on_export_complete(
     def on_response(dlg: Adw.AlertDialog, response: str) -> None:
         dlg.close()
         if response == "open":
-            window._open_file(file_path)
+            window._open_file(destination)
 
     dialog.connect("response", on_response)
     dialog.present(window)

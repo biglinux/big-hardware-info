@@ -8,6 +8,8 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
+from gi.repository import Gio
+
 from big_hardware_info.ai_prompts import detect_reply_language
 from big_hardware_info.export.report_markup import no_data
 from big_hardware_info.export.report_sections import SECTION_BODIES
@@ -252,8 +254,17 @@ def _escape_markup(value: Any) -> Any:
     return value
 
 
-def write_html_report(hardware_data: dict[str, Any], file_path: str) -> None:
-    """Render collected hardware data as the HTML report at ``file_path``."""
+def write_html_report(hardware_data: dict[str, Any], destination: Gio.File) -> None:
+    """Render collected hardware data as the HTML report at destination.
+
+    GIO replaces the file whole, local or on a remote location the file dialog
+    returned; raises GLib.Error when it cannot.
+    """
     html_content = HtmlGenerator(HardwareInfo.from_dict(hardware_data)).generate()
-    with open(file_path, "w", encoding="utf-8") as f:
-        f.write(html_content)
+    destination.replace_contents(
+        html_content.encode(),
+        None,
+        False,
+        Gio.FileCreateFlags.REPLACE_DESTINATION,
+        None,
+    )

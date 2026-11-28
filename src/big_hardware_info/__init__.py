@@ -178,10 +178,13 @@ def run_report_command(save_path: str | None, upload: bool) -> int:
                 report_path = os.path.join(temp_dir, "big_hardware_info.html")
             else:
                 report_path = save_path
-            write_html_report(data, report_path)
+            write_html_report(data, Gio.File.new_for_path(report_path))
             if not upload:
                 return 0
             uploaded, result = upload_to_filebin(report_path)
+    except GLib.Error as err:
+        print(err.message, file=sys.stderr)
+        return 1
     except Exception as err:  # noqa: BLE001 - escaping a PyGObject vfunc exits 0
         print(err, file=sys.stderr)
         return 1

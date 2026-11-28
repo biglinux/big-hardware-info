@@ -459,9 +459,9 @@ class MainWindow(Adw.ApplicationWindow):
         """Open ``url`` in the default browser, raised above this window."""
         Gtk.UriLauncher.new(url).launch(self, None, self._on_launch_finished)
 
-    def _open_file(self, path: str) -> None:
-        """Open the file at ``path`` in its default application."""
-        launcher = Gtk.FileLauncher.new(Gio.File.new_for_path(path))
+    def _open_file(self, file: Gio.File) -> None:
+        """Open file in its default application."""
+        launcher = Gtk.FileLauncher.new(file)
         launcher.launch(self, None, self._on_launch_finished)
 
     def _on_launch_finished(self, launcher, result: Gio.AsyncResult) -> None:
