@@ -167,29 +167,18 @@ def render_all(
     add_section: Callable[[str, Callable[[], None]], None],
     sections: Iterable[tuple[str, SectionRenderFn]] = SECTIONS,
 ) -> None:
-    """Render every section, isolating exceptions per section.
-
-    A renderer that raises is logged but does not abort the remaining
-    sections — that isolation is the point of this function. The
-    ``add_section`` callable comes from the window and owns the per-section
-    header + container swap; we only wrap its ``content_func`` so a failure
-    inside a renderer does not propagate to the caller.
-    """
+    """Render every section; one that fails says so and the rest still render."""
     for cat_id, renderer in sections:
 
         def content_func(_cat_id=cat_id, _renderer=renderer) -> None:
             try:
                 _renderer(window)
             except Exception:
-                logger.exception(
-                    "Renderer for section %s raised — section left empty",
-                    _cat_id,
-                )
+                logger.exception("Renderer for section %s failed", _cat_id)
+                window.show_section_failed()
 
+        # A section whose frame cannot be built is skipped so the others render.
         try:
             add_section(cat_id, content_func)
         except Exception:
-            logger.exception(
-                "add_section failed for %s — skipping",
-                cat_id,
-            )
+            logger.exception("Section %s could not be added", cat_id)

@@ -1,9 +1,4 @@
-"""Regression guard for the "no items at startup" bug.
-
-``sections.render_all`` must keep rendering the remaining sections when
-one renderer raises — that isolation is why the function exists. This
-test does NOT spin up GTK; it verifies the contract purely in Python.
-"""
+"""A section that fails to render must not take the others with it."""
 
 from typing import ClassVar
 
@@ -11,12 +6,13 @@ from big_hardware_info.ui import sections
 
 
 class _FakeWindow:
-    """Minimal window stub — the render functions under test only need a
-    sentinel object to pass around.
-    """
-
     hardware_data: ClassVar[dict] = {}
-    content_container = None
+
+    def __init__(self) -> None:
+        self.failed_sections = 0
+
+    def show_section_failed(self) -> None:
+        self.failed_sections += 1
 
 
 def test_render_all_isolates_a_raising_section() -> None:
@@ -51,8 +47,9 @@ def test_render_all_isolates_a_raising_section() -> None:
 
     # Every section was attempted (no early abort).
     assert seen == ["summary", "cpu", "gpu", "memory", "disk"]
-    # Only the non-raising renderers produced output.
+    # Only the non-raising renderers produced output; the others said so.
     assert rendered == ["summary", "gpu", "disk"]
+    assert window.failed_sections == 2
 
 
 def test_render_all_isolates_add_section_failures() -> None:

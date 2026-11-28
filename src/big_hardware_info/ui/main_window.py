@@ -81,9 +81,7 @@ class MainWindow(Adw.ApplicationWindow):
 
         GLib.idle_add(self._start_data_collection)
 
-    # ------------------------------------------------------------------
     # UI construction
-    # ------------------------------------------------------------------
     def _build_ui(self) -> None:
         """Build the split-view layout with sidebar + scrollable content."""
         self.toast_overlay = Adw.ToastOverlay()
@@ -219,9 +217,7 @@ class MainWindow(Adw.ApplicationWindow):
         row.update_property([Gtk.AccessibleProperty.LABEL], [name])
         return row
 
-    # ------------------------------------------------------------------
     # Content rendering
-    # ------------------------------------------------------------------
     def _clear_content(self) -> None:
         """Remove every child from the main content container."""
         child = self.content_container.get_first_child()
@@ -337,12 +333,10 @@ class MainWindow(Adw.ApplicationWindow):
         GLib.timeout_add(50, restore)
 
     def _add_section(self, cat_id: str, content_func: Callable[[], None]) -> None:
-        """Add a section header + its content to the container.
+        """Add a section header and its content to the container.
 
-        The content function is called with ``content_container`` pointing
-        at the per-section ``Gtk.Box`` so renderers can ``append`` freely.
-        Exceptions raised inside ``content_func`` are re-raised — isolation
-        is handled one level up by :func:`sections.render_all`.
+        content_func runs with ``content_container`` pointing at the section's
+        box, so renderers append to it; sections.render_all isolates failures.
         """
         cat = CATEGORIES.get(cat_id, {})
 
@@ -365,6 +359,12 @@ class MainWindow(Adw.ApplicationWindow):
         finally:
             self.content_container = original_container
 
+    def show_section_failed(self) -> None:
+        """Tell the reader the section being built failed to render."""
+        self.content_container.append(
+            ui.no_data_label(_("This section could not be shown."))
+        )
+
     def _create_section_header(self, cat_id: str, cat: dict) -> Gtk.Box:
         header = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
         header.set_margin_top(16)
@@ -385,9 +385,7 @@ class MainWindow(Adw.ApplicationWindow):
 
         return header
 
-    # ------------------------------------------------------------------
     # Signal handlers
-    # ------------------------------------------------------------------
     def _on_category_selected(self, _listbox, row: Gtk.ListBoxRow | None) -> None:
         """Scroll to the selected section when the user clicks a category."""
         if row is None:
@@ -436,9 +434,7 @@ class MainWindow(Adw.ApplicationWindow):
         self._save_scroll_anchor()
         self._update_content()
 
-    # ------------------------------------------------------------------
     # Helpers used by renderers
-    # ------------------------------------------------------------------
     def _open_url(self, url: str) -> None:
         """Open ``url`` in the default browser, raised above this window."""
         Gtk.UriLauncher.new(url).launch(self, None, self._on_launch_finished)
@@ -532,9 +528,7 @@ class MainWindow(Adw.ApplicationWindow):
         dialog.connect("response", on_response)
         dialog.present(self)
 
-    # ------------------------------------------------------------------
     # Copy helpers
-    # ------------------------------------------------------------------
     def _create_copy_button(self, category_id: str) -> Gtk.Button:
         """Create the per-section copy-to-clipboard button."""
         btn = Gtk.Button()
@@ -599,9 +593,7 @@ class MainWindow(Adw.ApplicationWindow):
             lines.extend(format_value(key, value))
         return "\n".join(lines)
 
-    # ------------------------------------------------------------------
     # Toast helper
-    # ------------------------------------------------------------------
     def _show_toast(self, message: str, seconds: int) -> None:
         overlay = getattr(self, "toast_overlay", None)
         if overlay is None:

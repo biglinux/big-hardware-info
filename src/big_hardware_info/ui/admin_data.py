@@ -147,7 +147,7 @@ def merge_root_data(base_data: Any, root_data: Any) -> Any:
             for item in base_data
         ]
     # Root's answer to a field marked root-only is final, "N/A" included: the
-    # firmware left it empty, and the field no longer waits for root.
+    # firmware left it empty, and the field stops asking for root.
     if (
         _marker(base_data) in _ROOT_MARKERS
         and root_data is not None

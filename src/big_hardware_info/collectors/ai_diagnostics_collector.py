@@ -123,11 +123,7 @@ class AiDiagnosticsCollector(BaseCollector):
             futures = {executor.submit(fn): name for name, fn in tasks.items()}
             for future in as_completed(futures):
                 name = futures[future]
-                try:
-                    ok, output = future.result()
-                except Exception:
-                    logger.exception("AI diagnostic %s failed", name)
-                    continue
+                ok, output = future.result()
                 if not ok or not output:
                     continue
                 cap = (
@@ -138,7 +134,7 @@ class AiDiagnosticsCollector(BaseCollector):
                 results[name] = self._sanitize(output, cap)
         return results
 
-    # --- runners -----------------------------------------------------------
+    # runners
 
     def _run(self, cmd: list[str]) -> tuple[bool, str]:
         if not cmd or not shutil.which(cmd[0]):
@@ -220,7 +216,7 @@ class AiDiagnosticsCollector(BaseCollector):
                     bits.append(f"{entry}/{fname}: {content.strip()}")
         return (bool(bits), "\n".join(bits))
 
-    # --- file/aggregate runners --------------------------------------------
+    # file/aggregate runners
 
     def _filtered_file(self, path: str) -> tuple[bool, str]:
         """Read text file dropping comments + blank lines."""
@@ -264,7 +260,7 @@ class AiDiagnosticsCollector(BaseCollector):
             return False, ""
         return True, "\n".join(out.splitlines()[:25])
 
-    # --- sanitize ----------------------------------------------------------
+    # sanitize
 
     def _sanitize(self, text: str, max_bytes: int) -> str:
         text = redact_sensitive(text.strip())

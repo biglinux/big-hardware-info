@@ -1,10 +1,8 @@
-"""AI Help section: searchable, grouped list of ready-made chatbot prompts.
+"""AI Help section: a searchable list of ready-made chatbot prompts.
 
-UX:
-    [ Heading + didactic intro ]
-    [ Search bar — filters rows by title/keyword/category ]
-    [ PreferencesGroup per category, ActionRow per prompt ]
-    Row click → dialog with editable text, language hint, Copy / Reset / Close.
+An intro, a search entry that filters by title, keyword and category, and
+one preferences group per category; a row opens an editor to adjust and
+copy the prompt.
 """
 
 from __future__ import annotations
@@ -73,7 +71,7 @@ class AiHelpRenderer(SectionRenderer):
         if query.strip():
             expander.set_expanded(True)
 
-    # ---------------- intro -------------------------------------------------
+    # intro
 
     def _build_intro(self, lang: str, count: int) -> Gtk.Widget:
         wrapper = ui.box(vertical=True, spacing=8)
@@ -108,7 +106,7 @@ class AiHelpRenderer(SectionRenderer):
         entry.set_margin_bottom(8)
         return entry
 
-    # ---------------- groups ------------------------------------------------
+    # groups
 
     def _build_groups(
         self,
@@ -170,7 +168,7 @@ class AiHelpRenderer(SectionRenderer):
         row._prompt_search_text = self._prompt_search_text(prompt)  # type: ignore[attr-defined]
         return row
 
-    # ---------------- search ------------------------------------------------
+    # search
 
     def _prompt_search_text(self, prompt: Prompt) -> str:
         return " ".join(
@@ -208,7 +206,7 @@ class AiHelpRenderer(SectionRenderer):
                 stack.append(child)
                 child = child.get_next_sibling()
 
-    # ---------------- dialog ------------------------------------------------
+    # dialog
 
     def _open_dialog(self, prompt: Prompt) -> None:
         dialog = Adw.Dialog()

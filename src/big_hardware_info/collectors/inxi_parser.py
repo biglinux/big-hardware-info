@@ -157,9 +157,7 @@ class InxiParser:
             "count": len(devices),
         }
 
-    # =========================================================================
     # SECTION PARSERS - Parse specific hardware categories
-    # =========================================================================
 
     def _parse_cpu_section(self, items: list[dict]) -> dict[str, Any]:
         """Parse CPU data from inxi JSON section."""

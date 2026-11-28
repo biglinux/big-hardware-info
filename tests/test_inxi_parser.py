@@ -1,9 +1,7 @@
-"""Tests for InxiParser.parse_full.
+"""The shape of InxiParser.parse_full's output.
 
-These tests pin the shape of the parser's output so renderers can rely on
-stable keys. The parser must always return a dict with baseline category
-keys even when the input is malformed or empty — that invariant is what
-keeps the section renderers from seeing ``None`` values.
+The parser returns every baseline category key, also for empty or malformed
+input, so the renderers never read None.
 """
 
 import subprocess
@@ -67,7 +65,7 @@ def test_parse_full_populates_cpu_section() -> None:
     assert result["cpu"]["cores"] == 4
 
 
-def test_parse_full_returns_pci_inxi_even_without_devices() -> None:
+def test_pci_inxi_always_present() -> None:
     result = InxiParser().parse_full([])
     assert "pci_inxi" in result
     assert result["pci_inxi"]["count"] == 0
@@ -99,14 +97,14 @@ def _fake_system_network(monkeypatch) -> None:
     monkeypatch.setattr(inxi_parser.subprocess, "run", fake_run)
 
 
-def test_parse_full_adds_system_addresses_to_network(monkeypatch) -> None:
+def test_network_gets_system_addresses(monkeypatch) -> None:
     _fake_system_network(monkeypatch)
     network = InxiParser().parse_full(NETWORK_FILTERED_BY_INXI)["network"]
     assert network["devices"][0]["ip"] == "192.0.2.10"
     assert network["gateway"] == "192.0.2.1"
 
 
-def test_parse_full_filter_sensitive_keeps_system_addresses_out(monkeypatch) -> None:
+def test_filtered_omits_system_addresses(monkeypatch) -> None:
     _fake_system_network(monkeypatch)
     parser = InxiParser()
     network = parser.parse_full(NETWORK_FILTERED_BY_INXI, filter_sensitive=True)[
@@ -289,7 +287,7 @@ def test_machine_serials_by_owner() -> None:
     )
 
 
-def test_nix_channel_owner_not_repo_name() -> None:
+def test_nix_channel_line_names_repo() -> None:
     repos = InxiParser()._parse_repos_section(
         [
             {"000#1#1#Active nix channels for user": "bruno"},
