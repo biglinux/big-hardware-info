@@ -518,6 +518,24 @@ def mounted_partitions(partitions: list[dict[str, Any]]) -> list[dict[str, Any]]
     return list(by_device.values())
 
 
+def printer_state(state: str) -> tuple[str, str | None]:
+    """A print queue's state label and its style: "warning", "success" or none."""
+    if state == "printing":
+        return _("Printing"), "warning"
+    if state == "disabled":
+        return _("Disabled"), None
+    return _("Idle"), "success"
+
+
+def temperature_level(celsius: float) -> str:
+    """The style of a temperature inxi reports: "error" above 80 °C, "warning" above 60."""
+    if celsius > 80:
+        return "error"
+    if celsius > 60:
+        return "warning"
+    return "accent"
+
+
 def fan_name(fan: dict[str, Any]) -> str:
     """A fan's label by the number inxi gives it: "Fan 2"."""
     return _("Fan {number}").format(number=fan.get("number", ""))

@@ -22,25 +22,8 @@ logger = logging.getLogger(__name__)
 class HtmlGenerator:
     """Render a HardwareInfo into a single HTML document."""
 
-    SECTION_ORDER = (
-        "summary",
-        "cpu",
-        "gpu",
-        "memory",
-        "disk",
-        "system",
-        "machine",
-        "audio",
-        "network",
-        "battery",
-        "bluetooth",
-        "usb",
-        "pci",
-        "webcam",
-        "printer",
-        "sensors",
-        "more_info",
-    )
+    # The window's order, without AI Help, which the report leaves out.
+    SECTION_ORDER = tuple(cat_id for cat_id in CATEGORIES if cat_id in SECTION_BODIES)
 
     def __init__(self, hardware_info: HardwareInfo) -> None:
         # Collected text (USB product strings, printer messages, logs) is

@@ -8,17 +8,9 @@ gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk
 
 from big_hardware_info.i18n import _
+from big_hardware_info.section_fields import printer_state
 from big_hardware_info.ui import builders as ui
 from big_hardware_info.ui.renderers.base import SectionRenderer
-
-
-def _state_badge(state: str) -> tuple[str, str | None]:
-    """Return the badge text and style for a queue state from the collector."""
-    if state == "printing":
-        return _("Printing"), "warning"
-    if state == "disabled":
-        return _("Disabled"), None
-    return _("Idle"), "success"
 
 
 class PrintersRenderer(SectionRenderer):
@@ -105,7 +97,7 @@ class PrintersRenderer(SectionRenderer):
         if printer["name"] == default_printer:
             header.append(ui.badge(_("Default"), "success"))
 
-        header.append(ui.badge(*_state_badge(printer["state"])))
+        header.append(ui.badge(*printer_state(printer["state"])))
 
         content.append(header)
         card.append(content)

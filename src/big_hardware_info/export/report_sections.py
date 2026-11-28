@@ -50,12 +50,14 @@ from big_hardware_info.section_fields import (
     package_counts,
     pci_device,
     pci_inxi_lookup,
+    printer_state,
     repository_urls,
     root_partition_usage,
     swap_area,
     swap_settings,
     system_overview,
     system_summary,
+    temperature_level,
     top_processes,
     usage_level,
     usb_device,
@@ -683,10 +685,8 @@ def printer_section(data: dict[str, Any], report: dict[str, Any]) -> str:
         return no_data(_("No printers configured"))
 
     for printer in queues:
-        status_text, status_class = {
-            "printing": (_("Printing"), "warning-badge"),
-            "disabled": (_("Disabled"), ""),
-        }.get(printer["state"], (_("Idle"), "success-badge"))
+        status_text, level = printer_state(printer["state"])
+        status_class = f"{level}-badge" if level else ""
 
         default_badge = ""
         if printer["name"] == data.get("default"):
@@ -736,11 +736,7 @@ def sensors_section(data: dict[str, Any], report: dict[str, Any]) -> str:
                 except ValueError:
                     val = 0
 
-            color = "accent-color"
-            if val > 80:
-                color = "error-color"
-            elif val > 60:
-                color = "warning-color"
+            color = f"{temperature_level(val)}-color"
 
             # The parser names its own readings (CPU, Motherboard, GPU) with catalog
             # words; a sensor chip's name is not in the catalog and passes through.

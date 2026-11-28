@@ -10,7 +10,7 @@ gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk
 
 from big_hardware_info.i18n import _
-from big_hardware_info.section_fields import fan_name
+from big_hardware_info.section_fields import fan_name, temperature_level
 from big_hardware_info.ui import builders as ui
 from big_hardware_info.ui.renderers.base import SectionRenderer
 
@@ -92,12 +92,7 @@ class SensorsRenderer(SectionRenderer):
         temp_str = ""
 
         if isinstance(temp_value, (int, float)):
-            if temp_value > 80:
-                icon.add_css_class("error")
-            elif temp_value > 60:
-                icon.add_css_class("warning")
-            else:
-                icon.add_css_class("accent")
+            icon.add_css_class(temperature_level(temp_value))
             temp_str = f"{temp_value}°C"
         else:
             icon.add_css_class("accent")
