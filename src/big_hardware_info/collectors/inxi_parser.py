@@ -112,17 +112,8 @@ class InxiParser:
             cleaned.setdefault(field, value)
         return cleaned
 
-    def parse_full(
-        self,
-        data: list[dict[str, Any]],
-        filter_sensitive: bool = False,
-    ) -> dict[str, Any]:
-        """Convert inxi's list-of-section dicts into category-keyed structures.
-
-        With ``filter_sensitive``, the network section skips the interface,
-        gateway and DNS addresses read from the system, so it holds no more
-        than the ``inxi -z`` output it came from.
-        """
+    def parse_full(self, data: list[dict[str, Any]]) -> dict[str, Any]:
+        """Convert inxi's list-of-section dicts into category-keyed structures."""
         result: dict[str, Any] = {
             "cpu": {},
             "gpu": {},
@@ -155,9 +146,7 @@ class InxiParser:
                 elif "Audio" in section_name:
                     result["audio"] = self._parse_audio_section(value)
                 elif "Network" in section_name:
-                    result["network"] = self._parse_network_section(
-                        value, filter_sensitive
-                    )
+                    result["network"] = self._parse_network_section(value)
                 elif "Drives" in section_name:
                     result["disk"] = self._parse_disk_section(value, data)
                 elif "System" in section_name:
@@ -582,11 +571,7 @@ class InxiParser:
             "pcie_lanes": cleaned.get("lanes", ""),
         }
 
-    def _parse_network_section(
-        self,
-        items: list[dict],
-        filter_sensitive: bool,
-    ) -> dict[str, Any]:
+    def _parse_network_section(self, items: list[dict]) -> dict[str, Any]:
         """Parse network data from inxi JSON section."""
         result = {"devices": [], "virtual_devices": []}
 

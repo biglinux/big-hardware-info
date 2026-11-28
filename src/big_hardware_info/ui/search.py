@@ -10,7 +10,7 @@ gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 from gi.repository import GLib, Gtk
 
-from big_hardware_info.i18n import _
+from big_hardware_info.i18n import _, labeled
 from big_hardware_info.models.hardware_info import CATEGORIES
 from big_hardware_info.ui import builders as ui
 from big_hardware_info.ui.cards import create_info_card
@@ -173,8 +173,8 @@ class SearchHandler:
         if _matches(search_text, total):
             cards.append(
                 create_info_card(
-                    f"{_('System Memory')}: {total}",
-                    f"{_('Used')}: {memory.get('used', '')}",
+                    f"{labeled(_('System Memory'))} {total}",
+                    f"{labeled(_('Used'))} {memory.get('used', '')}",
                     "memory-symbolic",
                 )
             )

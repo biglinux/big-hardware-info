@@ -5,7 +5,7 @@ import gi
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk
 
-from big_hardware_info.i18n import _
+from big_hardware_info.i18n import _, labeled
 from big_hardware_info.ui import builders as ui
 
 
@@ -57,7 +57,7 @@ def create_info_card(
 
                 prop_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
 
-                label_widget = Gtk.Label(label=f"{label}:")
+                label_widget = Gtk.Label(label=labeled(label))
                 label_widget.add_css_class("dim-label")
                 label_widget.set_halign(Gtk.Align.START)
                 label_widget.set_width_chars(15)

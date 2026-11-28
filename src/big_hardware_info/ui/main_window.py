@@ -477,7 +477,7 @@ class MainWindow(Adw.ApplicationWindow):
             dialog.add_response("close", _("Close"))
             dialog.present(self)
 
-    def _copy_text_to_clipboard(self, text: str, title: str = "") -> None:
+    def _copy_text_to_clipboard(self, text: str) -> None:
         """Copy raw text to the clipboard; the copy button confirms it."""
         Gdk.Display.get_default().get_clipboard().set(text)
 

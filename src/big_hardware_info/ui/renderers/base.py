@@ -13,6 +13,7 @@ from gi.repository import Gtk
 from big_hardware_info.linux_hardware import linux_hardware_url
 from big_hardware_info.section_fields import copy_text
 from big_hardware_info.ui import builders as ui
+from big_hardware_info.ui.admin_data import is_root_marker
 
 
 class SectionRenderer(ABC):
@@ -41,9 +42,9 @@ class SectionRenderer(ABC):
     def render(self) -> None:
         """Render the section content."""
 
-    def copy_to_clipboard(self, text: str, title: str = "") -> None:
+    def copy_to_clipboard(self, text: str) -> None:
         """Copy text to clipboard with feedback."""
-        self.window._copy_text_to_clipboard(text, title)
+        self.window._copy_text_to_clipboard(text)
 
     def open_url(self, url: str) -> None:
         """Open URL in default browser."""
@@ -55,14 +56,7 @@ class SectionRenderer(ABC):
 
     def is_filtered_value(self, value: str) -> bool:
         """Check if value requires superuser."""
-        if not value or not isinstance(value, str):
-            return False
-        superuser_indicators = [
-            "<superuser required>",
-            "<superuser/root required>",
-            "<requires root>",
-        ]
-        return any(ind in value.lower().strip() for ind in superuser_indicators)
+        return is_root_marker(value)
 
     def section_title(self, title: str) -> None:
         heading = ui.title(title)
@@ -85,7 +79,7 @@ class SectionRenderer(ABC):
             name,
             left,
             right,
-            on_copy=lambda: self.copy_to_clipboard(copy_text(name, left + right), name),
+            on_copy=lambda: self.copy_to_clipboard(copy_text(name, left + right)),
             info_url=linux_hardware_url(kind, chip_id),
             open_url=self.open_url,
             badges=badges,

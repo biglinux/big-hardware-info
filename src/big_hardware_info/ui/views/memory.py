@@ -1,7 +1,5 @@
 """
-Memory Section View for Hardware Reporter.
-
-Renders detailed memory/RAM information following GNOME HIG guidelines.
+Memory section of the window: memory/RAM information.
 """
 
 from typing import Any
@@ -17,6 +15,7 @@ from big_hardware_info.section_fields import (
     memory_array,
     memory_module,
     usage_level,
+    without_percent,
 )
 from big_hardware_info.ui import builders as ui
 from big_hardware_info.ui.views.base import HardwareSectionView
@@ -66,7 +65,7 @@ class MemorySectionView(HardwareSectionView):
 
     def _render_hero_card(self, data: dict[str, Any]) -> None:
         """Render the main memory usage hero card."""
-        hero_card = self.create_hero_card()
+        hero_card = ui.hero_card(spacing=16)
 
         # Header with icon
         header = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
@@ -101,7 +100,7 @@ class MemorySectionView(HardwareSectionView):
             usage_labels.set_hexpand(True)
 
             used = data.get("used", "")
-            used_clean = self.clean_percentage_string(used)
+            used_clean = without_percent(used)
 
             used_label = Gtk.Label(label=labeled(_("Used")) + " " + str(used_clean))
             used_label.add_css_class("info-value")
@@ -291,7 +290,7 @@ class MemorySectionView(HardwareSectionView):
 
             # Usage info - clean percentage
             used_str = swap.get("used", "")
-            used_clean = self.clean_percentage_string(used_str)
+            used_clean = without_percent(used_str)
             usage_label = Gtk.Label(
                 label=labeled(_("Used")) + " " + used_clean + f" ({used_percent:.1f}%)"
             )
@@ -323,10 +322,10 @@ class MemorySectionView(HardwareSectionView):
         percent = data.get("used_percent")
         fields = [
             (_("Total"), data.get("total", "")),
-            (_("Used"), self.clean_percentage_string(data.get("used", ""))),
+            (_("Used"), without_percent(data.get("used", ""))),
             (
                 _("Usage"),
                 f"{percent:.1f}%" if isinstance(percent, (int, float)) else "",
             ),
         ] + memory_array(data)
-        self._copy_text_callback(copy_text(_("Memory"), fields), "")
+        self._copy_text_callback(copy_text(_("Memory"), fields))

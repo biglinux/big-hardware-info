@@ -1,7 +1,5 @@
 """
-CPU Section View for Hardware Reporter.
-
-Renders detailed CPU/Processor information following GNOME HIG guidelines.
+CPU section of the window: CPU/Processor information.
 """
 
 from typing import Any
@@ -51,7 +49,7 @@ class CpuSectionView(HardwareSectionView):
 
     def _render_hero_card(self, data: dict[str, Any]) -> None:
         """Render the main CPU info hero card with modern two-column layout."""
-        hero_card = self.create_hero_card()
+        hero_card = ui.hero_card(spacing=16)
 
         # Model name row with copy button
         model_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
@@ -91,7 +89,7 @@ class CpuSectionView(HardwareSectionView):
         self.append(title)
 
         # Cache cards in flow box
-        cache_flow = self.create_flow_box(max_per_line=3, min_per_line=3)
+        cache_flow = ui.flow_box(max_per_line=3, min_per_line=3)
 
         for cache_name, cache_val in [
             ("L1", cache_l1),
@@ -160,7 +158,7 @@ class CpuSectionView(HardwareSectionView):
             speeds_title.set_halign(Gtk.Align.START)
             speeds_section.append(speeds_title)
 
-            cores_flow = self.create_flow_box(max_per_line=8, min_per_line=4)
+            cores_flow = ui.flow_box(max_per_line=8, min_per_line=4)
 
             for core_num, speed in sorted(core_speeds.items()):
                 core_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
@@ -252,4 +250,4 @@ class CpuSectionView(HardwareSectionView):
         fields = (
             [(_("Model"), data.get("model", ""))] + left + right + cpu_technical(data)
         )
-        self._copy_text_callback(copy_text(_("Processor"), fields), "")
+        self._copy_text_callback(copy_text(_("Processor"), fields))

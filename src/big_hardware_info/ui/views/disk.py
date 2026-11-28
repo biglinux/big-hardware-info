@@ -1,7 +1,5 @@
 """
-Disk/Storage Section View for Hardware Reporter.
-
-Renders detailed disk and partition information following GNOME HIG guidelines.
+Disk/Storage section of the window: disk and partition information.
 """
 
 from typing import Any
@@ -134,9 +132,7 @@ class DiskSectionView(HardwareSectionView):
         fields = [(_("Type"), drive_type), *left, *right]
         copy_btn = ui.copy_button(
             tooltip=_("Copy device info"),
-            on_click=lambda _button: self._copy_text_callback(
-                copy_text(model, fields), ""
-            ),
+            on_click=lambda _button: self._copy_text_callback(copy_text(model, fields)),
         )
         title_row.append(copy_btn)
 
@@ -199,11 +195,11 @@ class DiskSectionView(HardwareSectionView):
             info_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=16)
 
             if size:
-                size_item = self._create_spec_item(_("Size"), size)
+                size_item = ui.spec_item(_("Size"), size)
                 info_row.append(size_item)
 
             if used:
-                used_item = self._create_spec_item(_("Used"), used)
+                used_item = ui.spec_item(_("Used"), used)
                 info_row.append(used_item)
 
             card.append(info_row)
@@ -212,7 +208,7 @@ class DiskSectionView(HardwareSectionView):
         mount_points = part_info.get("mount_points", [])
         if mount_points:
             mounts_text = ", ".join(mount_points)
-            mounts_item = self._create_spec_item(_("Mounted at"), mounts_text)
+            mounts_item = ui.spec_item(_("Mounted at"), mounts_text)
             card.append(mounts_item)
 
         return card

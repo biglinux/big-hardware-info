@@ -116,6 +116,11 @@ def _marker(value: Any) -> str:
     return value.strip().lower() if isinstance(value, str) else ""
 
 
+def is_root_marker(value: Any) -> bool:
+    """Whether value is what unprivileged inxi prints for a root-only field."""
+    return _marker(value) in _ROOT_MARKERS
+
+
 def _unknown(value: Any) -> bool:
     return value is None or _marker(value) in _UNKNOWN_VALUES
 

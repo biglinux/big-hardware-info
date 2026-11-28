@@ -33,7 +33,7 @@ class HardwareCollector:
     """
     Unified hardware information collector.
 
-    Uses InxiCollector for a SINGLE inxi call, then InxiParser to
+    Uses InxiCollector for one inxi call, then InxiParser to
     parse the JSON into structured data.
     """
 
@@ -54,7 +54,7 @@ class HardwareCollector:
         """
         Collect all hardware information efficiently.
 
-        Uses a SINGLE inxi command call for best performance.
+        Runs inxi once and parses its JSON.
 
         Args:
             progress_callback: Optional callback(category, progress) for progress updates.
@@ -85,7 +85,6 @@ class HardwareCollector:
         beat = threading.Thread(target=_heartbeat, daemon=True)
         beat.start()
 
-        # Step 1: Execute inxi command ONCE via InxiCollector
         try:
             inxi_result = self.inxi.collect(filter_sensitive=filter_sensitive)
         finally:
@@ -95,11 +94,8 @@ class HardwareCollector:
         if progress_callback:
             progress_callback("inxi", 0.55)
 
-        # Step 2: Parse the JSON data via InxiParser
         if inxi_result.get("data"):
-            parsed_data = self.inxi_parser.parse_full(
-                inxi_result["data"], filter_sensitive
-            )
+            parsed_data = self.inxi_parser.parse_full(inxi_result["data"])
             add_host_details(parsed_data, filter_sensitive)
             data.update(parsed_data)
         elif "error" in inxi_result:

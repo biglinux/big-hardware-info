@@ -1,5 +1,5 @@
 /* =============================================================================
- * Hardware Reporter - Application Stylesheet
+ * Big Hardware Info - application stylesheet
  * Following Adwaita/GNOME Human Interface Guidelines (HIG)
  * =============================================================================
  */
@@ -28,7 +28,7 @@
     font-weight: 500;
 }
 
-/* === Base Card Styles - Following Adwaita/GNOME HIG === */
+/* === Base Card Styles === */
 .card {
     background-color: @card_bg_color;
     border-radius: 12px;
@@ -72,7 +72,7 @@
     letter-spacing: 0.3px;
 }
 
-/* === Hero Card (Main Info) - Compact design following GNOME HIG === */
+/* === Hero Card (Main Info) === */
 .hero-card {
     border: 1px solid alpha(@accent_color, 0.12);
     border-radius: 12px;

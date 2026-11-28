@@ -70,7 +70,7 @@ class UsbRenderer(SectionRenderer):
                     name,
                     details,
                     on_copy=lambda n=name, f=left + right: self.copy_to_clipboard(
-                        copy_text(n, f), n
+                        copy_text(n, f)
                     ),
                     info_url=linux_hardware_url("usb", hub.get("chip_id", "")),
                     open_url=self.open_url,

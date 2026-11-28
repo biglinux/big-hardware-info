@@ -79,11 +79,7 @@ class SummaryRenderer(SectionRenderer):
 
         copy_text = self._format_usage_copy(memory_data, disk_usage)
         header.append(
-            ui.copy_button(
-                on_click=lambda b: self.copy_to_clipboard(
-                    copy_text, _("Usage Overview")
-                )
-            )
+            ui.copy_button(on_click=lambda b: self.copy_to_clipboard(copy_text))
         )
         card.append(header)
 
@@ -178,9 +174,7 @@ class SummaryRenderer(SectionRenderer):
 
         copy_text = self._format_system_copy(distro, gpu_name, install_date, kernel)
         header.append(
-            ui.copy_button(
-                on_click=lambda b: self.copy_to_clipboard(copy_text, _("System Info"))
-            )
+            ui.copy_button(on_click=lambda b: self.copy_to_clipboard(copy_text))
         )
         card.append(header)
 

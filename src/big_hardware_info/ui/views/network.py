@@ -1,7 +1,5 @@
 """
-Network Section View for Hardware Reporter.
-
-Renders detailed network device information following GNOME HIG guidelines.
+Network section of the window: network device information.
 """
 
 from collections.abc import Callable

@@ -140,7 +140,7 @@ def show_export_file_dialog(
         try:
             file = dlg.save_finish(result)
         except GLib.Error as exc:
-            if exc.code != Gtk.DialogError.DISMISSED:
+            if not exc.matches(Gtk.DialogError.quark(), Gtk.DialogError.DISMISSED):
                 logger.error("Export error: %s", exc)
             return
         if file:
@@ -248,9 +248,7 @@ def _resolve_export_data(
             raise RuntimeError(filtered_inxi["error"])
 
         parser = InxiParser()
-        parsed_filtered = parser.parse_full(
-            filtered_inxi["data"], filter_sensitive=True
-        )
+        parsed_filtered = parser.parse_full(filtered_inxi["data"])
         add_host_details(parsed_filtered, filter_sensitive=True)
         export_data = dict(window.hardware_data)
         export_data.update(parsed_filtered)
@@ -347,12 +345,10 @@ def _show_share_success_dialog(window: Adw.ApplicationWindow, url: str) -> None:
     dialog.set_response_appearance("open", Adw.ResponseAppearance.SUGGESTED)
     dialog.set_default_response("close")
 
-    window._shared_url = url
-
     def on_response(dlg: Adw.AlertDialog, response: str) -> None:
         dlg.close()
-        if response == "open" and hasattr(window, "_shared_url"):
-            window._open_url(window._shared_url)
+        if response == "open":
+            window._open_url(url)
 
     dialog.connect("response", on_response)
     dialog.present(window)

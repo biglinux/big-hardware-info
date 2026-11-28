@@ -65,7 +65,7 @@ class SystemRenderer(SectionRenderer):
             ui.card_title(
                 distro,
                 ui.copy_button(
-                    on_click=lambda b: self.copy_to_clipboard(clipboard_text, distro)
+                    on_click=lambda b: self.copy_to_clipboard(clipboard_text)
                 ),
                 css_class="title-4",
             )

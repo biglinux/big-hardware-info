@@ -7,7 +7,7 @@ import gi
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk
 
-from big_hardware_info.i18n import _, ngettext
+from big_hardware_info.i18n import _, labeled, ngettext
 from big_hardware_info.linux_hardware import linux_hardware_url
 from big_hardware_info.section_fields import (
     copy_text,
@@ -74,14 +74,16 @@ class PciRenderer(SectionRenderer):
                 rows.append(ui.separator(margins=(4, 4)))
             fields = pci_device(device, inxi_lookup.get(device.get("slot", ""), {}))
             details = [device.get("category", "")]
-            details += [f"{label}: {value}" for label, value in fields.right[:2]]
+            details += [
+                f"{labeled(label)} {value}" for label, value in fields.right[:2]
+            ]
             rows.append(
                 ui.compact_device_row(
                     "drive-multidisk-symbolic",
                     fields.name,
                     [detail for detail in details if detail],
                     on_copy=lambda f=fields: self.copy_to_clipboard(
-                        copy_text(f.name, f.left + f.right), f.name
+                        copy_text(f.name, f.left + f.right)
                     ),
                     info_url=linux_hardware_url("pci", fields.chip_id),
                     open_url=self.open_url,

@@ -1,5 +1,5 @@
 """
-UI Builder functions for Hardware Reporter.
+Widget builders shared by the window's sections.
 
 Factory functions for creating common GTK4 widgets with consistent styling.
 Reduces code duplication and ensures visual consistency.

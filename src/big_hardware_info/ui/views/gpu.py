@@ -47,7 +47,7 @@ class GpuSectionView(HardwareSectionView):
             self.append(self._graphics_stack_expander(sections))
 
     def _gpu_card(self, device: dict[str, Any], data: dict[str, Any]) -> Gtk.Box:
-        card = self.create_hero_card()
+        card = ui.hero_card(spacing=16)
         name = device.get("name", _("Unknown GPU"))
         left, right = gpu_device(device, data)
         buttons = [self._copy_button(name, left + right)]
@@ -89,7 +89,5 @@ class GpuSectionView(HardwareSectionView):
     def _copy_button(self, name: str, fields: list) -> Gtk.Button:
         return ui.copy_button(
             tooltip=_("Copy device info"),
-            on_click=lambda _button: self._copy_text_callback(
-                copy_text(name, fields), ""
-            ),
+            on_click=lambda _button: self._copy_text_callback(copy_text(name, fields)),
         )

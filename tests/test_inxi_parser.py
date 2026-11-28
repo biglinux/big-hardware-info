@@ -111,7 +111,7 @@ def test_network_gets_system_addresses(monkeypatch) -> None:
 
 def test_filtered_omits_system_addresses(monkeypatch) -> None:
     _fake_system_network(monkeypatch)
-    parsed = InxiParser().parse_full(NETWORK_FILTERED_BY_INXI, filter_sensitive=True)
+    parsed = InxiParser().parse_full(NETWORK_FILTERED_BY_INXI)
     add_host_details(parsed, filter_sensitive=True)
     text = repr(parsed["network"])
     for address in ("192.0.2.10", "2001:db8::10", "192.0.2.1", "192.0.2.53"):

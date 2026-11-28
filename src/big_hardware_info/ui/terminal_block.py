@@ -23,7 +23,7 @@ def create_terminal_block(
     title: str,
     text: str,
     max_lines: int = DEFAULT_MAX_LINES,
-    on_copy: Callable[[str, str], None] | None = None,
+    on_copy: Callable[[str], None] | None = None,
 ) -> Gtk.Widget:
     """Build a terminal-style block widget.
 
@@ -31,7 +31,7 @@ def create_terminal_block(
         title: Title shown in the header.
         text: Full text content to display.
         max_lines: How many lines to show before collapsing.
-        on_copy: Optional callback ``(text, title)`` invoked by the copy button.
+        on_copy: Optional callback given the text when the copy button is clicked.
 
     Returns:
         A ``Gtk.Box`` ready to be appended to a container.
@@ -68,7 +68,7 @@ def create_terminal_block(
 def _build_title_bar(
     title: str,
     text: str,
-    on_copy: Callable[[str, str], None] | None,
+    on_copy: Callable[[str], None] | None,
 ) -> Gtk.Box:
     bar = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
     bar.add_css_class("terminal-title")
@@ -81,7 +81,7 @@ def _build_title_bar(
     if on_copy is not None:
         copy_btn = ui.copy_button(
             tooltip=_("Copy content to clipboard"),
-            on_click=lambda _btn: on_copy(text, title),
+            on_click=lambda _btn: on_copy(text),
         )
         copy_btn.set_valign(Gtk.Align.CENTER)
         bar.append(copy_btn)

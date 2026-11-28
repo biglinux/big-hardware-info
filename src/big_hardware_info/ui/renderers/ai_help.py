@@ -146,7 +146,7 @@ class AiHelpRenderer(SectionRenderer):
 
         copy_btn = ui.copy_button(
             tooltip=_("Copy prompt to clipboard"),
-            on_click=lambda _b, p=prompt: self.copy_to_clipboard(p.body, p.title),
+            on_click=lambda _b, p=prompt: self.copy_to_clipboard(p.body),
         )
         copy_btn.set_valign(Gtk.Align.CENTER)
         row.add_suffix(copy_btn)
@@ -269,8 +269,8 @@ class AiHelpRenderer(SectionRenderer):
         copy_btn = Gtk.Button.new_with_label(_("Copy"))
         copy_btn.add_css_class("suggested-action")
 
-        def copy_and_confirm(button: Gtk.Button, b=buffer, t=prompt.title) -> None:
-            self._copy_buffer(b, t)
+        def copy_and_confirm(button: Gtk.Button, b=buffer) -> None:
+            self._copy_buffer(b)
             button.set_label(_("Copied to clipboard"))
 
         copy_btn.connect("clicked", copy_and_confirm)
@@ -282,7 +282,7 @@ class AiHelpRenderer(SectionRenderer):
 
         dialog.present(self.window)
 
-    def _copy_buffer(self, buffer: Gtk.TextBuffer, title: str) -> None:
+    def _copy_buffer(self, buffer: Gtk.TextBuffer) -> None:
         start, end = buffer.get_bounds()
         text = buffer.get_text(start, end, True)
-        self.copy_to_clipboard(text, title)
+        self.copy_to_clipboard(text)
