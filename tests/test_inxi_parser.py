@@ -305,6 +305,14 @@ def test_vulkan_device_driver_version() -> None:
             },
             {"built": "2020", "resolution": "1920x1080", "hz": 60},
         ),
+        # inxi -a prints every mode instead of max and min.
+        (
+            {
+                "009#1#2#Monitor": "DP-1",
+                "032#0#3#modes": "2560x1440, 1920x1080, 640x480",
+            },
+            {"modes_max": "2560x1440", "modes_min": "640x480"},
+        ),
     ],
 )
 def test_monitor_fields(item: dict, expected: dict) -> None:

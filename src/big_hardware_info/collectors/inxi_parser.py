@@ -415,6 +415,10 @@ class InxiParser:
 
             # Monitor info
             elif "Monitor" in cleaned:
+                # inxi -a lists every mode, largest first; otherwise max and min.
+                modes = [
+                    mode for mode in str(cleaned.get("modes", "")).split(", ") if mode
+                ]
                 result["monitors"].append(
                     {
                         "name": cleaned.get("Monitor", ""),
@@ -430,8 +434,8 @@ class InxiParser:
                         "dpi": cleaned.get("dpi", ""),
                         "gamma": cleaned.get("gamma", ""),
                         "ratio": cleaned.get("ratio", ""),
-                        "modes_max": cleaned.get("max", ""),
-                        "modes_min": cleaned.get("min", ""),
+                        "modes_max": cleaned.get("max") or (modes[0] if modes else ""),
+                        "modes_min": cleaned.get("min") or (modes[-1] if modes else ""),
                     }
                 )
 
