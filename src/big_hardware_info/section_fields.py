@@ -117,7 +117,6 @@ def pci_device(device: dict[str, Any], inxi_device: dict[str, Any]) -> PciDevice
             [
                 (_("Category"), device.get("category", "")),
                 (_("Driver"), inxi_device.get("driver", device.get("driver", ""))),
-                (_("Kernel Module"), inxi_device.get("kernel", "")),
                 (_("Class ID"), device.get("class_id", "")),
             ]
         ),
@@ -126,7 +125,7 @@ def pci_device(device: dict[str, Any], inxi_device: dict[str, Any]) -> PciDevice
                 (_("Bus ID"), device.get("slot", "")),
                 (_("Chip ID"), chip_id),
                 ("PCIe", pcie_link(inxi_device)),
-                (_("Rev"), device.get("revision", inxi_device.get("rev", ""))),
+                (_("Rev"), device.get("revision", "")),
             ]
         ),
     )
@@ -702,10 +701,7 @@ def device_link(device: dict[str, Any]) -> Field:
             for part in (device.get("usb_rev"), device.get("usb_speed"))
             if part
         )
-    link = pcie_link(device)
-    if not link and device.get("lanes"):
-        link = f"x{device['lanes']}"
-    return "PCIe", link
+    return "PCIe", pcie_link(device)
 
 
 def database_kind(device: dict[str, Any]) -> str:
@@ -752,7 +748,7 @@ def network_device(device: dict[str, Any]) -> tuple[str, list[Field], list[Field
     )
     right = shown(
         [
-            (_("Bus ID"), device.get("bus_id") or device.get("bus-id", "")),
+            (_("Bus ID"), device.get("bus_id", "")),
             (_("Chip ID"), device.get("chip_id", "")),
             ("MAC", device.get("mac", "")),
             device_link(device),
@@ -799,12 +795,12 @@ def bluetooth_device(device: dict[str, Any]) -> tuple[str, list[Field], list[Fie
 
 def usb_device(device: dict[str, Any]) -> tuple[str, list[Field], list[Field]]:
     """A USB device or hub as inxi lists it."""
-    name = device.get("info") or device.get("name") or _("Unknown Device")
+    name = device.get("info") or _("Unknown Device")
     left = shown(
         [
             (_("Chip ID"), device.get("chip_id", "")),
             (_("Bus ID"), device.get("bus_id", "")),
-            (_("Class"), device.get("class") or device.get("class_id", "")),
+            (_("Class"), device.get("class_id", "")),
             (_("Type"), device.get("type", "")),
         ]
     )
@@ -822,7 +818,7 @@ def usb_device(device: dict[str, Any]) -> tuple[str, list[Field], list[Field]]:
 
 
 def lsusb_chip_id(device: dict[str, Any]) -> str:
-    return device.get("full_id") or device.get("id") or device.get("chip_id", "")
+    return device.get("full_id", "")
 
 
 def lsusb_device(device: dict[str, Any]) -> tuple[str, list[Field], list[Field]]:

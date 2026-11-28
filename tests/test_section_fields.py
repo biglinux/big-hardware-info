@@ -29,10 +29,10 @@ GPU_LSPCI = {
     "device_id": "2182",
     "revision": "a1",
 }
+# Shape of InxiParser._extract_pci_devices.
 GPU_INXI = {
     "bus_id": "01:00.0",
     "driver": "nvidia",
-    "kernel": "nvidia",
     "pcie_gen": 3,
     "pcie_lanes": 16,
 }
@@ -45,7 +45,6 @@ def test_pci_device_merges_lspci_and_inxi() -> None:
     assert fields.left == [
         (_("Category"), "VGA compatible controller"),
         (_("Driver"), "nvidia"),
-        (_("Kernel Module"), "nvidia"),
         (_("Class ID"), "0300"),
     ]
     assert fields.right == [
