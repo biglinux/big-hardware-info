@@ -9,7 +9,7 @@ from big_hardware_info.collectors.base_collector import (
 )
 from big_hardware_info.collectors.inxi_collector import (
     InxiCollector,
-    _looks_like_inxi_failure,
+    looks_like_inxi_failure,
 )
 
 
@@ -23,25 +23,25 @@ class TestLooksLikeInxiFailure:
     """
 
     def test_irc_client_error_is_failure(self) -> None:
-        assert _looks_like_inxi_failure(
+        assert looks_like_inxi_failure(
             "Error 1: You can't run option help in an IRC client!\n"
         )
 
     def test_any_irc_client_mention_is_failure(self) -> None:
-        assert _looks_like_inxi_failure("IRC client detected, aborting")
+        assert looks_like_inxi_failure("IRC client detected, aborting")
 
     def test_json_array_accepted(self) -> None:
-        assert not _looks_like_inxi_failure('[{"System": []}]')
+        assert not looks_like_inxi_failure('[{"System": []}]')
 
     def test_json_object_accepted(self) -> None:
-        assert not _looks_like_inxi_failure('{"foo": 1}')
+        assert not looks_like_inxi_failure('{"foo": 1}')
 
     def test_empty_output_is_failure(self) -> None:
-        assert _looks_like_inxi_failure("")
-        assert _looks_like_inxi_failure(None)  # type: ignore[arg-type]
+        assert looks_like_inxi_failure("")
+        assert looks_like_inxi_failure(None)  # type: ignore[arg-type]
 
     def test_leading_whitespace_accepted(self) -> None:
-        assert not _looks_like_inxi_failure('\n  [{"x": 1}]')
+        assert not looks_like_inxi_failure('\n  [{"x": 1}]')
 
 
 class TestInxiCollectorFailurePaths:
