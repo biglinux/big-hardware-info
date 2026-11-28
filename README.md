@@ -41,7 +41,9 @@ Both exit with status 1 and an error on stderr when they fail.
 
 ## Requirements
 
-GTK 4, libadwaita, Python with PyGObject, inxi, pciutils and usbutils.
+GTK 4, libadwaita, Python with PyGObject, inxi, pciutils, usbutils, polkit
+(the lock button and an export with sensitive data run inxi through pkexec)
+and curl (Share).
 lm_sensors and efibootmgr add the sensor readings and boot entries when
 installed.
 
@@ -58,7 +60,11 @@ need a display.
 ## Translations
 
 The catalogs live in `locale/`, one `.po` file per language;
-`locale/big-hardware-info.pot` is the template.
+`locale/big-hardware-info.pot` is the template. The package ships the compiled
+catalogs committed under `usr/share/locale`; after editing a `.po` file,
+rebuild its `.mo` with
+`msgfmt -o usr/share/locale/LANG/LC_MESSAGES/big-hardware-info.mo locale/LANG.po`
+(a test fails while one is stale).
 
 ## License
 
