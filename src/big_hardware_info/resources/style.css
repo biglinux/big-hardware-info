@@ -1,230 +1,125 @@
-/* =============================================================================
- * Hardware Reporter - Application Stylesheet
- * Following Adwaita/GNOME Human Interface Guidelines (HIG)
- * =============================================================================
+/* Big Hardware Info: what libadwaita and BigStyle do not already give.
+ * Colors come from libadwaita's variables and BigStyle's tokens; every BigStyle
+ * token carries a libadwaita fallback, so the program reads the same without it.
  */
 
-/* NOTE: GTK4 CSS does not support the 'cursor' property.
- * Pointer cursor for clickable elements is set programmatically
- * via the _set_cursor_pointer() method in main_window.py.
- */
-
-/* === Admin Required Clickable Widget === */
-.admin-required-clickable {
-    padding: 8px 16px;
-    border-radius: 8px;
-    background-color: alpha(@warning_color, 0.1);
-    border: 1px dashed alpha(@warning_color, 0.4);
-    transition: all 150ms ease;
-}
-
-.admin-required-clickable:hover {
-    background-color: alpha(@warning_color, 0.18);
-    border-color: alpha(@warning_color, 0.6);
-}
-
-/* === Base Card Styles - Following Adwaita/GNOME HIG === */
+/* === Cards === */
 .card {
-    background-color: @card_bg_color;
-    border-radius: 12px;
     padding: 12px 16px;
-    border: 1px solid alpha(@borders, 0.2);
 }
 
-.card-elevated {
-    background-color: @card_bg_color;
-    border-radius: 12px;
-    padding: 16px;
-    border: none;
-    box-shadow: 0 1px 3px alpha(black, 0.08);
-}
-
-/* === Stat Cards - Compact === */
 .stat-card {
     padding: 12px 16px;
     min-width: 120px;
 }
 
-/* === Hero Card (Main Info) - Compact design following GNOME HIG === */
 .hero-card {
-    border: 1px solid alpha(@accent_color, 0.12);
-    border-radius: 12px;
     padding: 16px 20px;
 }
 
-/* === Core Speed Grid === */
 .core-box {
-    border-radius: 12px;
     padding: 12px 16px;
     min-width: 100px;
-    border: 1px solid alpha(@accent_color, 0.15);
 }
 
-/* === Device Cards - Compact === */
 .device-card {
     padding: 6px 10px;
     margin-bottom: 4px;
-    border-radius: 8px;
 }
 
+/* === Status badges: a container fill with its paired text color === */
 .device-badge {
     padding: 2px 8px;
-    border-radius: 4px;
-    background-color: alpha(@accent_bg_color, 0.1);
-    color: @accent_color;
+    border-radius: var(--r-ctl, 9px);
+    background-color: var(--accent-container, color-mix(in srgb, var(--accent-bg-color) 20%, var(--card-bg-color)));
+    color: var(--on-accent-container, var(--card-fg-color));
 }
 
 .device-badge.success-badge {
-    background-color: alpha(@success_color, 0.12);
-    color: @success_color;
+    background-color: var(--good-container, color-mix(in srgb, var(--success-bg-color) 20%, var(--card-bg-color)));
+    color: var(--on-good-container, var(--card-fg-color));
 }
 
 .device-badge.warning-badge {
-    background-color: alpha(@warning_color, 0.12);
-    color: @warning_color;
+    background-color: var(--warn-container, color-mix(in srgb, var(--warning-bg-color) 25%, var(--card-bg-color)));
+    color: var(--on-warn-container, var(--card-fg-color));
 }
 
 .device-badge.error-badge {
-    background-color: alpha(@error_color, 0.12);
-    color: @error_color;
+    background-color: var(--bad-container, color-mix(in srgb, var(--error-bg-color) 20%, var(--card-bg-color)));
+    color: var(--on-bad-container, var(--card-fg-color));
 }
 
+/* === A value only an administrator can read: a button on the warning container === */
+button.superuser-required {
+    padding: 4px 10px;
+    background-color: var(--warn-container, color-mix(in srgb, var(--warning-bg-color) 25%, var(--card-bg-color)));
+    color: var(--on-warn-container, var(--card-fg-color));
+}
+
+button.superuser-required:hover {
+    background-color: color-mix(in srgb, currentColor 8%, var(--warn-container, color-mix(in srgb, var(--warning-bg-color) 25%, var(--card-bg-color))));
+}
+
+button.superuser-required:active {
+    background-color: color-mix(in srgb, currentColor 14%, var(--warn-container, color-mix(in srgb, var(--warning-bg-color) 25%, var(--card-bg-color))));
+}
+
+/* === Inline alert: the card's radius on the warning container === */
+.card.callout {
+    background-color: var(--warn-container, color-mix(in srgb, var(--warning-bg-color) 25%, var(--card-bg-color)));
+    color: var(--on-warn-container, var(--card-fg-color));
+    box-shadow: none;
+}
+
+/* === Rows === */
 .info-row {
     padding: 4px 0;
-    border-bottom: 1px solid alpha(@borders, 0.08);
+    border-bottom: 1px solid var(--border-color);
 }
 
 .info-row:last-child {
     border-bottom: none;
 }
 
-/* === Progress Bars === */
-/* Use Adwaita semantic colors for proper theming */
-.usage-bar {
-    border-radius: 6px;
-    min-height: 8px;
+/* === Usage bars colored by how full they are === */
+progressbar.success > trough > progress {
+    background-color: var(--success-bg-color);
 }
 
-.usage-bar trough {
-    background-color: alpha(@view_fg_color, 0.12);
-    border-radius: 6px;
-    min-height: 8px;
+progressbar.warning > trough > progress {
+    background-color: var(--warning-bg-color);
 }
 
-.usage-bar progress {
-    border-radius: 6px;
-    min-height: 8px;
+progressbar.error > trough > progress {
+    background-color: var(--error-bg-color);
 }
 
-/* Use Adwaita semantic colors */
-.usage-bar.success progress {
-    background-color: @success_color;
-}
-
-.usage-bar.warning progress {
-    background-color: @warning_color;
-}
-
-.usage-bar.error progress {
-    background-color: @error_color;
-}
-
-/* Default accent color for neutral progress */
-.usage-bar.accent progress {
-    background-color: @accent_bg_color;
-}
-
-/* === Terminal Style for More Info (Task #7) === */
-.terminal-text {
-    padding: 16px;
-    background-color: alpha(@shade_color, 0.5);
-    color: @view_fg_color;
-    border-radius: 8px;
-}
-
+/* === Terminal output === */
 .terminal-card {
     border-radius: 8px;
-    border: 1px solid alpha(@borders, 0.3);
+    border: 1px solid var(--border-color);
     margin-bottom: 8px;
 }
 
 .terminal-title {
-    color: @accent_color;
     padding: 8px 16px;
-    border-radius: 8px 8px 0 0;
-    border-bottom: 1px solid alpha(@borders, 0.3);
+    border-bottom: 1px solid var(--border-color);
 }
 
-/* === Category Row Styling === */
-.category-row {
-    padding: 0px 8px;
-    margin: 0px 4px;
-    border-radius: 6px;
-    transition: background-color 150ms ease;
+.terminal-title button {
+    padding: 4px;
+    min-width: 24px;
+    min-height: 24px;
 }
 
-.category-row:hover {
-    background-color: alpha(currentColor, 0.07);
+.terminal-text {
+    padding: 16px;
+    background-color: var(--well, var(--shade-color));
+    border-radius: 8px;
 }
 
-.category-row.active-category {
-    background-color: alpha(@accent_bg_color, 0.15);
-}
-
-/* === Accent Colors === */
-.accent {
-    color: @accent_color;
-}
-
-.success {
-    color: @success_color;
-}
-
-.warning {
-    color: @warning_color;
-}
-
-.error {
-    color: @error_color;
-}
-
-/* === Navigation Sidebar === */
-.navigation-sidebar row {
-    border-radius: 6px;
-    margin: 0px 4px;
-}
-
-.navigation-sidebar row:selected {
-    background-color: alpha(@accent_bg_color, 0.12);
-}
-
-progressbar.success trough progress {
-    background-color: @success_color;
-}
-
-progressbar.warning trough progress {
-    background-color: @warning_color;
-}
-
-progressbar.error trough progress {
-    background-color: @error_color;
-}
-
-/* === Superuser Required Widget === */
-.superuser-required {
-    padding: 4px 10px;
-    border-radius: 6px;
-    background-color: alpha(@warning_color, 0.12);
-    border: 1px dashed alpha(@warning_color, 0.4);
-    transition: background-color 150ms ease, border-color 150ms ease;
-}
-
-.superuser-required:hover {
-    background-color: alpha(@warning_color, 0.18);
-    border-color: alpha(@warning_color, 0.6);
-}
-
-/* Separator styling in cards */
+/* === Layout inside cards === */
 .two-columns>separator,
 .card>box>separator,
 separator {
@@ -232,53 +127,22 @@ separator {
     margin-right: 20px;
     margin-top: 0;
     margin-bottom: 0;
-    opacity: 0.2;
     min-height: 0;
 }
 
-/* Generic card columns alignment - ensure columns stretch */
-.card>box {
-    min-height: 0;
-}
-
-/* Columns should expand equally */
-.card>box>box {
-    min-width: 0;
-    min-height: 0;
-}
-
-/* Hero card specific alignment */
 .hero-card>box>separator {
     margin-left: 24px;
     margin-right: 24px;
-    opacity: 0.15;
 }
 
-/* Spec items in columns should have consistent spacing */
 .card box>box {
     margin-bottom: 6px;
 }
 
-/* Expander card spacing */
 expander.card>box {
     padding-top: 8px;
 }
 
-/* Collapsed device rows in expanders */
 expander.card box {
     padding: 4px 0;
-}
-
-/* === Terminal Title Bar - Horizontal Layout Fix === */
-.terminal-title {
-    color: @accent_color;
-    padding: 8px 16px;
-    border-radius: 8px 8px 0 0;
-    border-bottom: 1px solid alpha(@borders, 0.3);
-}
-
-.terminal-title button {
-    padding: 4px;
-    min-width: 24px;
-    min-height: 24px;
 }

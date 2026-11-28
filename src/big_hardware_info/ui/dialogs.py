@@ -50,12 +50,9 @@ def show_privacy_export_dialog(
 
     privacy_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
     privacy_box.add_css_class("card")
-    privacy_box.set_margin_start(0)
-    privacy_box.set_margin_end(0)
+    privacy_box.add_css_class("callout")
 
-    warning_icon = ui.icon("dialog-warning-symbolic", 24)
-    warning_icon.add_css_class("warning")
-    privacy_box.append(warning_icon)
+    privacy_box.append(ui.icon("dialog-warning-symbolic", 24))
 
     privacy_label = Gtk.Label(
         label=_(

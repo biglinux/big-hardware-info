@@ -292,9 +292,7 @@ class NetworkSectionView(HardwareSectionView):
                 state_badge.add_css_class("device-badge")
                 state_badge.add_css_class("caption")
                 if "up" in state_text.lower():
-                    state_badge.add_css_class("success")
-                elif "down" in state_text.lower():
-                    state_badge.add_css_class("dimmed")
+                    state_badge.add_css_class("success-badge")
                 header_row.append(state_badge)
 
             vnet_card.append(header_row)

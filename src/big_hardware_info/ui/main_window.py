@@ -197,7 +197,6 @@ class MainWindow(Adw.ApplicationWindow):
         """Create a compact category row for the sidebar."""
         row = Gtk.ListBoxRow()
         row.cat_id = cat_id
-        row.add_css_class("category-row")
 
         box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
         box.set_margin_start(2)
@@ -391,13 +390,6 @@ class MainWindow(Adw.ApplicationWindow):
         if row is None:
             return
 
-        current = self.category_list.get_first_child()
-        while current is not None:
-            current.remove_css_class("active-category")
-            current = current.get_next_sibling()
-
-        row.add_css_class("active-category")
-
         section = self.section_widgets.get(row.cat_id)
         if section is None or getattr(self, "content_scroll", None) is None:
             return
@@ -478,12 +470,9 @@ class MainWindow(Adw.ApplicationWindow):
 
         box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
 
-        lock_icon = ui.icon("system-lock-screen-symbolic", 14)
-        lock_icon.add_css_class("warning")
-        box.append(lock_icon)
+        box.append(ui.icon("system-lock-screen-symbolic", 14))
 
         label = Gtk.Label(label=_("Requires Administrator"))
-        label.add_css_class("warning")
         label.add_css_class("caption")
         box.append(label)
 
