@@ -8,12 +8,14 @@ resolvectl, /proc/uptime and pacman's log instead.
 from __future__ import annotations
 
 import json
+import logging
 import os
 import re
 from typing import Any
 
 from .base_collector import BaseCollector
 
+logger = logging.getLogger(__name__)
 _TIMEOUT = 5
 _LOCAL_RESOLVERS = ("127.0.0.53", "127.0.0.1")
 _ADDRESS_RE = re.compile(r"^[\d.]+$|^[0-9a-fA-F:]+$")
@@ -34,8 +36,13 @@ class HostDetailsCollector(BaseCollector):
         success, stdout, _stderr = self.run_command(["ip", "-j", "addr"], _TIMEOUT)
         if not success:
             return {}
+        try:
+            interfaces = json.loads(stdout or "[]")
+        except json.JSONDecodeError:
+            logger.warning("ip -j addr printed no JSON: %r", stdout[:200])
+            return {}
         found = {}
-        for interface in json.loads(stdout or "[]"):
+        for interface in interfaces:
             ipv4 = ipv6 = ""
             for address in interface.get("addr_info", []):
                 if address.get("family") == "inet" and not ipv4:
