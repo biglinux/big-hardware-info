@@ -68,7 +68,7 @@ class DiskSectionView(HardwareSectionView):
             _("Total Storage:") + " " + str(total_size) if total_size else _("Storage")
         )
         title = Gtk.Label(label=title_text)
-        title.add_css_class("title-4")
+        title.add_css_class("heading")
         title.set_halign(Gtk.Align.START)
         card.append(title)
 
@@ -93,14 +93,14 @@ class DiskSectionView(HardwareSectionView):
             bar_row.append(bar)
 
             percent_label = Gtk.Label(label=f"{used_percent:.0f}%")
-            percent_label.add_css_class("stat-value")
+            percent_label.add_css_class("title-2")
+            percent_label.add_css_class("numeric")
             bar_row.append(percent_label)
 
             card.append(bar_row)
 
             if used:
                 used_label = Gtk.Label(label=_("Used:") + " " + str(used))
-                used_label.add_css_class("info-value")
                 used_label.set_halign(Gtk.Align.START)
                 card.append(used_label)
 
@@ -126,7 +126,7 @@ class DiskSectionView(HardwareSectionView):
         title_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
 
         title_label = Gtk.Label(label=model)
-        title_label.add_css_class("title-4")
+        title_label.add_css_class("heading")
         title_label.set_halign(Gtk.Align.START)
         title_label.set_wrap(True)
         title_label.set_xalign(0)
@@ -138,6 +138,7 @@ class DiskSectionView(HardwareSectionView):
         if drive_type:
             type_badge = Gtk.Label(label=drive_type.upper())
             type_badge.add_css_class("device-badge")
+            type_badge.add_css_class("caption")
             if "ssd" in drive_type.lower() or "nvme" in drive_type.lower():
                 type_badge.add_css_class("success-badge")
             type_badge.set_valign(Gtk.Align.CENTER)
@@ -246,7 +247,7 @@ class DiskSectionView(HardwareSectionView):
         header_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
 
         dev_label = Gtk.Label(label=part_info.get("dev", ""))
-        dev_label.add_css_class("device-title")
+        dev_label.add_css_class("heading")
         dev_label.set_halign(Gtk.Align.START)
         dev_label.set_selectable(True)
         header_row.append(dev_label)
@@ -256,6 +257,7 @@ class DiskSectionView(HardwareSectionView):
         if label and label != "N/A":
             label_badge = Gtk.Label(label=label)
             label_badge.add_css_class("device-badge")
+            label_badge.add_css_class("caption")
             label_badge.add_css_class("accent")
             header_row.append(label_badge)
 
@@ -264,6 +266,7 @@ class DiskSectionView(HardwareSectionView):
         if fs:
             fs_badge = Gtk.Label(label=fs)
             fs_badge.add_css_class("device-badge")
+            fs_badge.add_css_class("caption")
             header_row.append(fs_badge)
 
         header_row.set_hexpand(True)

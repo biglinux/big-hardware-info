@@ -56,7 +56,7 @@ class CpuSectionView(HardwareSectionView):
 
         model = data.get("model", "Unknown Processor")
         model_label = Gtk.Label(label=model)
-        model_label.add_css_class("hero-title")
+        model_label.add_css_class("heading")
         model_label.set_halign(Gtk.Align.START)
         model_label.set_wrap(True)
         model_label.set_hexpand(True)
@@ -192,13 +192,12 @@ class CpuSectionView(HardwareSectionView):
                 cache_card.add_css_class("stat-card")
 
                 name_label = Gtk.Label(label=cache_name)
-                name_label.add_css_class("stat-label")
+                name_label.add_css_class("caption")
+                name_label.add_css_class("dimmed")
                 cache_card.append(name_label)
 
                 value_label = Gtk.Label(label=cache_val)
-                value_label.add_css_class(
-                    "heading"
-                )  # Normal bold font instead of large stat-value
+                value_label.add_css_class("heading")
                 cache_card.append(value_label)
 
                 cache_flow.append(cache_card)
@@ -267,11 +266,14 @@ class CpuSectionView(HardwareSectionView):
                 core_box.add_css_class("core-box")
 
                 core_label = Gtk.Label(label=_("Thread") + " " + str(core_num))
-                core_label.add_css_class("core-label")
+                core_label.add_css_class("caption")
+                core_label.add_css_class("dimmed")
                 core_box.append(core_label)
 
                 speed_label = Gtk.Label(label=f"{speed} MHz")
-                speed_label.add_css_class("core-speed")
+                speed_label.add_css_class("heading")
+                speed_label.add_css_class("numeric")
+                speed_label.add_css_class("accent")
                 core_box.append(speed_label)
 
                 cores_flow.insert(core_box, -1)
@@ -294,7 +296,7 @@ class CpuSectionView(HardwareSectionView):
             flags_text = Gtk.Label(label=flags)
             flags_text.set_wrap(True)
             flags_text.set_xalign(0)
-            flags_text.add_css_class("dim-label")
+            flags_text.add_css_class("dimmed")
             flags_text.add_css_class("monospace")
             flags_text.set_selectable(True)
 
@@ -320,7 +322,6 @@ class CpuSectionView(HardwareSectionView):
                 vuln_mitigation = vuln.get("mitigation", "")
 
                 type_label = Gtk.Label(label=vuln_type)
-                type_label.add_css_class("info-value")
                 type_label.set_halign(Gtk.Align.START)
                 type_label.set_width_chars(25)
                 type_label.set_xalign(0)

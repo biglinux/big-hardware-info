@@ -76,7 +76,7 @@ class UsbRenderer(SectionRenderer):
     def _add_section_title(self, title: str) -> None:
         """Add a section title."""
         lbl = Gtk.Label(label=title)
-        lbl.add_css_class("title-4")
+        lbl.add_css_class("heading")
         lbl.set_halign(Gtk.Align.START)
         lbl.set_margin_top(12)
         lbl.set_margin_bottom(8)
@@ -98,7 +98,7 @@ class UsbRenderer(SectionRenderer):
 
         title_lbl = ui.label(
             info or name,
-            css_classes=["hero-title"],
+            css_classes=["heading"],
             halign=Gtk.Align.START,
             wrap=True,
             hexpand=True,
@@ -230,7 +230,7 @@ class UsbRenderer(SectionRenderer):
         row = ui.row(spacing=12)
 
         icon = ui.icon("network-server-symbolic", 20)
-        icon.add_css_class("dim-label")
+        icon.add_css_class("dimmed")
         row.append(icon)
 
         info_box = ui.box(vertical=True, spacing=2)
@@ -266,7 +266,7 @@ class UsbRenderer(SectionRenderer):
         if details:
             detail_lbl = ui.label(
                 " • ".join(details),
-                css_classes=["dim-label", "caption"],
+                css_classes=["dimmed", "caption"],
                 halign=Gtk.Align.START,
                 wrap=True,
             )

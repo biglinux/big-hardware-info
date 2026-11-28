@@ -102,7 +102,7 @@ class GpuSectionView(HardwareSectionView):
 
         name = device.get("name", _("Unknown GPU"))
         name_label = Gtk.Label(label=name)
-        name_label.add_css_class("hero-title")
+        name_label.add_css_class("heading")
         name_label.set_halign(Gtk.Align.START)
         name_label.set_wrap(True)
         name_label.set_xalign(0)
@@ -259,7 +259,7 @@ class GpuSectionView(HardwareSectionView):
             name_row.set_margin_bottom(8)
 
             name_label = Gtk.Label(label=mon_name)
-            name_label.add_css_class("device-title")
+            name_label.add_css_class("heading")
             name_label.set_halign(Gtk.Align.START)
             name_label.set_hexpand(True)
             name_row.append(name_label)

@@ -38,7 +38,7 @@ def create_info_card(
 
     if subtitle:
         sub_label = Gtk.Label(label=subtitle)
-        sub_label.add_css_class("dim-label")
+        sub_label.add_css_class("dimmed")
         sub_label.set_halign(Gtk.Align.START)
         sub_label.set_wrap(True)
         sub_label.set_selectable(True)
@@ -58,7 +58,7 @@ def create_info_card(
                 prop_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
 
                 label_widget = Gtk.Label(label=f"{label}:")
-                label_widget.add_css_class("dim-label")
+                label_widget.add_css_class("dimmed")
                 label_widget.set_halign(Gtk.Align.START)
                 label_widget.set_width_chars(15)
                 label_widget.set_xalign(0)

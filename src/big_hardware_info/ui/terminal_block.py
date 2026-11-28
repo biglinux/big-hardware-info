@@ -74,6 +74,9 @@ def _build_title_bar(
     bar.add_css_class("terminal-title")
 
     title_label = Gtk.Label(label=title)
+    title_label.add_css_class("heading")
+    title_label.add_css_class("monospace")
+    title_label.add_css_class("accent")
     title_label.set_halign(Gtk.Align.START)
     title_label.set_hexpand(True)
     bar.append(title_label)
@@ -131,7 +134,7 @@ def _build_expander_row(
         )
         % (total_lines - max_lines)
     )
-    more_label.add_css_class("dim-label")
+    more_label.add_css_class("dimmed")
     more_label.add_css_class("caption")
     more_label.set_halign(Gtk.Align.START)
     more_label.set_hexpand(True)

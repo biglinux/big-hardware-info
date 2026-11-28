@@ -136,7 +136,7 @@ class NetworkSectionView(HardwareSectionView):
         title_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
 
         title_label = Gtk.Label(label=name)
-        title_label.add_css_class("title-4")
+        title_label.add_css_class("heading")
         title_label.set_halign(Gtk.Align.START)
         title_label.set_wrap(True)
         title_label.set_xalign(0)
@@ -147,6 +147,7 @@ class NetworkSectionView(HardwareSectionView):
         if state:
             state_badge = Gtk.Label(label=state.upper())
             state_badge.add_css_class("device-badge")
+            state_badge.add_css_class("caption")
             if "up" in state:
                 state_badge.add_css_class("success-badge")
             state_badge.set_valign(Gtk.Align.CENTER)
@@ -289,10 +290,11 @@ class NetworkSectionView(HardwareSectionView):
             if state_text:
                 state_badge = Gtk.Label(label=state_text)
                 state_badge.add_css_class("device-badge")
+                state_badge.add_css_class("caption")
                 if "up" in state_text.lower():
                     state_badge.add_css_class("success")
                 elif "down" in state_text.lower():
-                    state_badge.add_css_class("dim-label")
+                    state_badge.add_css_class("dimmed")
                 header_row.append(state_badge)
 
             vnet_card.append(header_row)
@@ -311,7 +313,7 @@ class NetworkSectionView(HardwareSectionView):
             vnet_type = vnet.get("type", "")
             if vnet_type:
                 type_label = Gtk.Label(label=_("Type:"))
-                type_label.add_css_class("dim-label")
+                type_label.add_css_class("dimmed")
                 type_label.set_halign(Gtk.Align.END)
                 type_value = Gtk.Label(label=vnet_type)
                 type_value.set_halign(Gtk.Align.START)
@@ -324,7 +326,7 @@ class NetworkSectionView(HardwareSectionView):
             driver = vnet.get("driver", "")
             if driver:
                 driver_label = Gtk.Label(label=_("Driver:"))
-                driver_label.add_css_class("dim-label")
+                driver_label.add_css_class("dimmed")
                 driver_label.set_halign(Gtk.Align.END)
                 driver_value = Gtk.Label(label=driver)
                 driver_value.set_halign(Gtk.Align.START)
@@ -337,7 +339,7 @@ class NetworkSectionView(HardwareSectionView):
             mac = vnet.get("mac", "")
             if mac:
                 mac_label = Gtk.Label(label=_("MAC:"))
-                mac_label.add_css_class("dim-label")
+                mac_label.add_css_class("dimmed")
                 mac_label.set_halign(Gtk.Align.END)
                 mac_value = Gtk.Label(label=mac)
                 mac_value.set_halign(Gtk.Align.START)
@@ -350,7 +352,7 @@ class NetworkSectionView(HardwareSectionView):
             ip = vnet.get("ip", "")
             if ip:
                 ip_label = Gtk.Label(label=_("IPv4:"))
-                ip_label.add_css_class("dim-label")
+                ip_label.add_css_class("dimmed")
                 ip_label.set_halign(Gtk.Align.END)
                 ip_value = Gtk.Label(label=ip)
                 ip_value.set_halign(Gtk.Align.START)
@@ -363,7 +365,7 @@ class NetworkSectionView(HardwareSectionView):
             ipv6 = vnet.get("ipv6", "")
             if ipv6:
                 ipv6_label = Gtk.Label(label=_("IPv6:"))
-                ipv6_label.add_css_class("dim-label")
+                ipv6_label.add_css_class("dimmed")
                 ipv6_label.set_halign(Gtk.Align.END)
                 ipv6_value = Gtk.Label(label=ipv6)
                 ipv6_value.set_halign(Gtk.Align.START)
@@ -378,7 +380,7 @@ class NetworkSectionView(HardwareSectionView):
             speed = vnet.get("speed", "")
             if speed:
                 speed_label = Gtk.Label(label=_("Speed:"))
-                speed_label.add_css_class("dim-label")
+                speed_label.add_css_class("dimmed")
                 speed_label.set_halign(Gtk.Align.END)
                 speed_value = Gtk.Label(label=speed)
                 speed_value.set_halign(Gtk.Align.START)
@@ -391,7 +393,7 @@ class NetworkSectionView(HardwareSectionView):
             bus_id = vnet.get("bus_id", vnet.get("bus-id", ""))
             if bus_id:
                 bus_label = Gtk.Label(label=_("Bus ID:"))
-                bus_label.add_css_class("dim-label")
+                bus_label.add_css_class("dimmed")
                 bus_label.set_halign(Gtk.Align.END)
                 bus_value = Gtk.Label(label=bus_id)
                 bus_value.set_halign(Gtk.Align.START)

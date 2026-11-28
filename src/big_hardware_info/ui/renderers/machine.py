@@ -33,7 +33,7 @@ class MachineRenderer(SectionRenderer):
             or _("Motherboard")
         )
         title_label = Gtk.Label(label=mobo_title)
-        title_label.add_css_class("hero-title")
+        title_label.add_css_class("heading")
         title_label.set_halign(Gtk.Align.START)
         card.append(title_label)
 
@@ -97,7 +97,7 @@ class MachineRenderer(SectionRenderer):
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
 
         label_widget = Gtk.Label(label=label)
-        label_widget.add_css_class("dim-label")
+        label_widget.add_css_class("dimmed")
         label_widget.add_css_class("caption")
         label_widget.set_halign(Gtk.Align.START)
         box.append(label_widget)

@@ -34,7 +34,7 @@ class HardwareSectionView(Gtk.Box):
 
     def create_section_title(self, title: str) -> Gtk.Label:
         label = Gtk.Label(label=title)
-        label.add_css_class("section-title")
+        label.add_css_class("heading")
         label.set_halign(Gtk.Align.START)
         return label
 
@@ -49,7 +49,7 @@ class HardwareSectionView(Gtk.Box):
         row.add_css_class("info-row")
 
         label_widget = Gtk.Label(label=label)
-        label_widget.add_css_class("dim-label")
+        label_widget.add_css_class("dimmed")
         label_widget.set_halign(Gtk.Align.START)
         label_widget.set_width_chars(15)
         label_widget.set_xalign(0)
@@ -84,14 +84,13 @@ class HardwareSectionView(Gtk.Box):
                 continue
 
             label_widget = Gtk.Label(label=label)
-            label_widget.add_css_class("info-label")
+            label_widget.add_css_class("dimmed")
             label_widget.set_halign(Gtk.Align.START)
             label_widget.set_width_chars(14)
             label_widget.set_xalign(0)
             grid.attach(label_widget, col * 2, row, 1, 1)
 
             value_widget = Gtk.Label(label=str(value))
-            value_widget.add_css_class("info-value")
             value_widget.set_halign(Gtk.Align.START)
             value_widget.set_selectable(True)
             value_widget.set_wrap(True)
@@ -128,13 +127,12 @@ class HardwareSectionView(Gtk.Box):
         item = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
 
         label_w = Gtk.Label(label=label)
-        label_w.add_css_class("dim-label")
+        label_w.add_css_class("dimmed")
         label_w.add_css_class("caption")
         label_w.set_halign(Gtk.Align.START)
         item.append(label_w)
 
         value_w = Gtk.Label(label=str(value))
-        value_w.add_css_class("heading")
         value_w.set_halign(Gtk.Align.START)
         value_w.set_selectable(True)
         item.append(value_w)
@@ -145,7 +143,7 @@ class HardwareSectionView(Gtk.Box):
         if message is None:
             message = _("No data available")
         label = Gtk.Label(label=message)
-        label.add_css_class("dim-label")
+        label.add_css_class("dimmed")
         label.set_margin_top(32)
         label.set_margin_bottom(32)
         self.append(label)

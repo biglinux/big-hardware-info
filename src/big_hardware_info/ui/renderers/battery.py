@@ -77,7 +77,7 @@ class BatteryRenderer(SectionRenderer):
 
         title_lbl = ui.label(
             model,
-            css_classes=["title-4"],
+            css_classes=["heading"],
             halign=Gtk.Align.START,
             wrap=True,
             hexpand=True,
@@ -112,7 +112,9 @@ class BatteryRenderer(SectionRenderer):
                 bar.add_css_class("error")
             bar_row.append(bar)
 
-            percent_label = ui.label(f"{charge:.0f}%", css_classes=["stat-value"])
+            percent_label = ui.label(
+                f"{charge:.0f}%", css_classes=["title-2", "numeric"]
+            )
             bar_row.append(percent_label)
 
             card.append(bar_row)
@@ -154,9 +156,7 @@ class BatteryRenderer(SectionRenderer):
         for label, value in left:
             if self.is_filtered_value(value):
                 item = ui.box(vertical=True, spacing=4)
-                item.append(
-                    ui.label(label, css_classes=["spec-label"], halign=Gtk.Align.START)
-                )
+                item.append(ui.dim_label(label, caption=True))
                 item.append(self.create_superuser_widget(label))
                 left_col.append(item)
             else:
@@ -176,11 +176,7 @@ class BatteryRenderer(SectionRenderer):
             for label, value in right:
                 if self.is_filtered_value(value):
                     item = ui.box(vertical=True, spacing=4)
-                    item.append(
-                        ui.label(
-                            label, css_classes=["spec-label"], halign=Gtk.Align.START
-                        )
-                    )
+                    item.append(ui.dim_label(label, caption=True))
                     item.append(self.create_superuser_widget(label))
                     right_col.append(item)
                 else:

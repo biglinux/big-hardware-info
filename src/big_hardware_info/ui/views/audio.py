@@ -124,7 +124,7 @@ class AudioSectionView(HardwareSectionView):
         title_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
 
         title_label = Gtk.Label(label=name)
-        title_label.add_css_class("title-4")
+        title_label.add_css_class("heading")
         title_label.set_halign(Gtk.Align.START)
         title_label.set_wrap(True)
         title_label.set_xalign(0)

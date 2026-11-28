@@ -205,15 +205,12 @@ class MainWindow(Adw.ApplicationWindow):
         box.set_margin_top(1)
         box.set_margin_bottom(1)
 
-        icon_widget = ui.icon(cat_info["icon"], 18)
-        icon_widget.add_css_class("category-icon")
-        box.append(icon_widget)
+        box.append(ui.icon(cat_info["icon"], 18))
 
         name = _(cat_info["name"])
         label = Gtk.Label(label=name)
         label.set_halign(Gtk.Align.START)
         label.set_hexpand(True)
-        label.add_css_class("category-label")
         box.append(label)
 
         row.set_child(box)
@@ -246,7 +243,7 @@ class MainWindow(Adw.ApplicationWindow):
         spinner_box.append(spinner)
 
         label = Gtk.Label(label=_("Collecting hardware information..."))
-        label.add_css_class("dim-label")
+        label.add_css_class("dimmed")
         spinner_box.append(label)
 
         self.progress_label = Gtk.Label(label="")

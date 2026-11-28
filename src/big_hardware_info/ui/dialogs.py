@@ -347,7 +347,7 @@ def _show_share_success_dialog(window: Adw.ApplicationWindow, url: str) -> None:
     info_label = Gtk.Label(
         label=_("Tip: Click the copy button or select the URL to copy it.")
     )
-    info_label.add_css_class("dim-label")
+    info_label.add_css_class("dimmed")
     info_label.add_css_class("caption")
     content.append(info_label)
 

@@ -72,7 +72,7 @@ class SummaryRenderer(SectionRenderer):
 
         # Header with copy button
         header = ui.row(spacing=8)
-        title = ui.title(_("Usage Overview"))
+        title = ui.heading(_("Usage Overview"), selectable=False)
         title.set_hexpand(True)
         header.append(title)
 
@@ -163,7 +163,7 @@ class SummaryRenderer(SectionRenderer):
 
         # Header with copy button
         header = ui.row(spacing=8)
-        title = ui.title(_("System Info"))
+        title = ui.heading(_("System Info"), selectable=False)
         title.set_hexpand(True)
         header.append(title)
 
@@ -195,9 +195,9 @@ class SummaryRenderer(SectionRenderer):
             if value:
                 section = ui.box(vertical=True, spacing=4)
                 section.append(ui.dim_label(label, caption=True))
-                val_lbl = ui.heading(value)
-                val_lbl.set_wrap(True)
-                val_lbl.set_xalign(0)
+                val_lbl = ui.label(
+                    value, halign=Gtk.Align.START, wrap=True, selectable=True, xalign=0
+                )
                 section.append(val_lbl)
                 card.append(section)
 

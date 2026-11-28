@@ -73,7 +73,7 @@ class WebcamsRenderer(SectionRenderer):
 
         cam_name = webcam.get("name", "Unknown Webcam")
         name_lbl = ui.label(
-            cam_name, css_classes=["hero-title"], halign=Gtk.Align.START, hexpand=True
+            cam_name, css_classes=["heading"], halign=Gtk.Align.START, hexpand=True
         )
         title_row.append(name_lbl)
 

@@ -79,7 +79,7 @@ class AiHelpRenderer(SectionRenderer):
         wrapper = ui.box(vertical=True, spacing=8)
         wrapper.set_margin_bottom(12)
 
-        heading = ui.title(_("AI Help — Ready Prompts"))
+        heading = ui.heading(_("AI Help — Ready Prompts"), selectable=False)
         heading.set_xalign(0)
 
         subtitle = ui.label(
@@ -90,7 +90,7 @@ class AiHelpRenderer(SectionRenderer):
                 "(MAC, IP, serial) is removed before sharing."
             )
             % {"n": count, "lang": lang},
-            css_classes=["dim-label"],
+            css_classes=["dimmed"],
             selectable=True,
             wrap=True,
         )
@@ -230,7 +230,7 @@ class AiHelpRenderer(SectionRenderer):
         hint = ui.label(
             _("Edit the <fill in> placeholders, then press Copy. Reply in %(lang)s.")
             % {"lang": detect_reply_language()},
-            css_classes=["dim-label"],
+            css_classes=["dimmed"],
             wrap=True,
         )
         hint.set_xalign(0)

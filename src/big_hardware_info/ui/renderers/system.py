@@ -89,7 +89,7 @@ class SystemRenderer(SectionRenderer):
 
         title_lbl = ui.label(
             distro,
-            css_classes=["title-4"],
+            css_classes=["heading"],
             halign=Gtk.Align.START,
             wrap=True,
             hexpand=True,
@@ -222,13 +222,12 @@ class SystemRenderer(SectionRenderer):
 
             cmd_lbl = ui.label(
                 proc.get("command", ""),
-                css_classes=["info-value"],
                 halign=Gtk.Align.START,
                 hexpand=True,
             )
             row.append(cmd_lbl)
 
-            val_lbl = ui.label(proc.get(value_key, ""), css_classes=["info-label"])
+            val_lbl = ui.label(proc.get(value_key, ""), css_classes=["dimmed"])
             row.append(val_lbl)
 
             container.append(row)
@@ -257,13 +256,11 @@ class SystemRenderer(SectionRenderer):
             for pm_name, count in packages.items():
                 if count and str(count) != "0":
                     pm_lbl = ui.label(
-                        pm_name, css_classes=["info-label"], halign=Gtk.Align.START
+                        pm_name, css_classes=["dimmed"], halign=Gtk.Align.START
                     )
                     grid.attach(pm_lbl, col * 2, row, 1, 1)
 
-                    count_lbl = ui.label(
-                        str(count), css_classes=["info-value"], halign=Gtk.Align.START
-                    )
+                    count_lbl = ui.label(str(count), halign=Gtk.Align.START)
                     grid.attach(count_lbl, col * 2 + 1, row, 1, 1)
 
                     col += 1
@@ -287,7 +284,7 @@ class SystemRenderer(SectionRenderer):
                 if url:
                     url_lbl = ui.label(
                         url,
-                        css_classes=["dim-label", "caption"],
+                        css_classes=["dimmed", "caption"],
                         halign=Gtk.Align.START,
                         wrap=True,
                         selectable=True,
