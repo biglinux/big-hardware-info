@@ -559,3 +559,89 @@ def battery(battery_data: dict[str, Any]) -> tuple[str, list[Field], list[Field]
         ]
     )
     return title, left, right
+
+
+def device_link(device: dict[str, Any]) -> Field:
+    """How a device attaches: ("USB", "2.0 480 Mb/s") or ("PCIe", "Gen 3 x1")."""
+    if str(device.get("type", "")).upper() == "USB":
+        return "USB", " ".join(
+            str(part)
+            for part in (device.get("usb_rev"), device.get("usb_speed"))
+            if part
+        )
+    link = pcie_link(device)
+    if not link and device.get("lanes"):
+        link = f"x{device['lanes']}"
+    return "PCIe", link
+
+
+def database_kind(device: dict[str, Any]) -> str:
+    """The Linux Hardware Database's bus for a device: "usb" or "pci"."""
+    return "usb" if str(device.get("type", "")).upper() == "USB" else "pci"
+
+
+def audio_device(device: dict[str, Any]) -> tuple[str, list[Field], list[Field]]:
+    name = device.get("name") or _("Unknown Audio Device")
+    left = shown(
+        [
+            (_("Vendor"), device.get("vendor", "")),
+            (_("Driver"), device.get("driver", "")),
+            (_("Class ID"), device.get("class_id", "")),
+        ]
+    )
+    right = shown(
+        [
+            (_("Bus ID"), device.get("bus_id", "")),
+            (_("Chip ID"), device.get("chip_id", "")),
+            device_link(device),
+        ]
+    )
+    return name, left, right
+
+
+def network_device(device: dict[str, Any]) -> tuple[str, list[Field], list[Field]]:
+    name = device.get("name") or device.get("IF") or _("Unknown Network Device")
+    left = shown(
+        [
+            (_("Vendor"), device.get("vendor", "")),
+            (_("Driver"), device.get("driver", "")),
+            (
+                _("Type"),
+                device.get("type", "")
+                if device.get("type") not in ("USB", "PCI")
+                else "",
+            ),
+            (_("Interface"), device.get("IF", "")),
+            (_("Speed"), device.get("speed", "")),
+            ("IPv4", device.get("ip", "")),
+            ("IPv6", device.get("ipv6", "")),
+        ]
+    )
+    right = shown(
+        [
+            (_("Bus ID"), device.get("bus_id") or device.get("bus-id", "")),
+            (_("Chip ID"), device.get("chip_id", "")),
+            ("MAC", device.get("mac", "")),
+            device_link(device),
+        ]
+    )
+    return name, left, right
+
+
+_VIRTUAL_NAMES = ("virtual", "loopback")
+_VIRTUAL_INTERFACES = ("veth", "docker", "br-")
+
+
+def network_groups(data: dict[str, Any]) -> tuple[list[dict], list[dict]]:
+    """Physical adapters, and virtual ones (bridges, containers, loopback)."""
+    physical, virtual = [], []
+    for device in data.get("devices", []):
+        name = device.get("name", "").lower()
+        interface = device.get("IF", "").lower()
+        if any(word in name for word in _VIRTUAL_NAMES) or any(
+            prefix in interface for prefix in _VIRTUAL_INTERFACES
+        ):
+            virtual.append(device)
+        else:
+            physical.append(device)
+    return physical, virtual + list(data.get("virtual_devices", []))

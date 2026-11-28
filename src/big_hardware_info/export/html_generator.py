@@ -13,6 +13,7 @@ from typing import Any
 from big_hardware_info.linux_hardware import linux_hardware_url
 from big_hardware_info.models.hardware_info import CATEGORIES, HardwareInfo
 from big_hardware_info.section_fields import (
+    audio_device,
     batteries,
     battery,
     battery_charge,
@@ -20,6 +21,7 @@ from big_hardware_info.section_fields import (
     charge_level,
     cpu_overview,
     cpu_technical,
+    database_kind,
     gpu_device,
     graphics_stack,
     is_pci_infrastructure,
@@ -28,6 +30,8 @@ from big_hardware_info.section_fields import (
     memory_module,
     monitor,
     mounted_partitions,
+    network_device,
+    network_groups,
     pci_device,
     pci_inxi_lookup,
     system_overview,
@@ -906,197 +910,58 @@ class HtmlGenerator:
 
     def _render_audio(self, data: dict[str, Any]) -> str:
         """Render Audio section."""
-        html = []
         devices = data.get("devices", [])
-
         if not devices:
             return self._render_no_data(_("No audio devices found"))
-
-        for device in devices:
-            chip_id = device.get("chip_id", "")
-            device_type = device.get("type", "PCI").upper()
-            is_usb = device_type == "USB"
-
-            # Choose info link type based on device type
-            info_link_type = "usb" if is_usb else "pci"
-            info_link = self._create_info_link(chip_id, info_link_type)
-
-            # Build connection info based on device type
-            connection_info = ""
-            if is_usb:
-                usb_speed = device.get("usb_speed", "")
-                usb_rev = device.get("usb_rev", "")
-                if usb_speed:
-                    connection_info = (
-                        f"USB {usb_rev} {usb_speed}" if usb_rev else f"USB {usb_speed}"
-                    )
-            else:
-                pcie_gen = device.get("pcie_gen", "")
-                pcie_speed = device.get("pcie_speed", "")
-                pcie_lanes = device.get("pcie_lanes", "")
-                if pcie_gen and pcie_lanes:
-                    connection_info = f"PCIe Gen {pcie_gen} x{pcie_lanes}"
-                elif pcie_speed and pcie_lanes:
-                    connection_info = f"PCIe {pcie_speed} x{pcie_lanes}"
-
-            html.append(f"""
-            <div class="card" style="margin-bottom: 12px;">
-                <div class="box-horizontal" style="justify-content: space-between; margin-bottom: 8px;">
-                    <div class="heading">{device.get("name", _("Unknown Audio Device"))}</div>
-                    {info_link}
-                </div>
-                
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
-                    <div class="box-vertical">
-                        <div class="caption dim-label">{_("Vendor")}</div>
-                        <div>{device.get("vendor", "")}</div>
-                    </div>
-                    <div class="box-vertical">
-                        <div class="caption dim-label">{_("Driver")}</div>
-                        <div>{device.get("driver", _("N/A"))}</div>
-                    </div>
-                    {self._create_spec_item(_("Bus ID"), device.get("bus_id", ""))}
-                    {self._create_spec_item(_("Chip ID"), chip_id)}
-                    {self._create_spec_item(_("Connection"), connection_info) if connection_info else ""}
-                </div>
-            </div>
-            """)
-        return "\n".join(html)
+        return "\n".join(
+            self._device_card(*audio_device(device), device) for device in devices
+        )
 
     def _render_network(self, data: dict[str, Any]) -> str:
         """Render Network section."""
-        html = []
-        devices = data.get("devices", [])
-        virtual_devices = data.get("virtual_devices", [])
-
-        if not devices and not virtual_devices:
+        physical, virtual = network_groups(data)
+        if not physical and not virtual:
             return self._render_no_data(_("No network interfaces found"))
-
-        physical = []
-        virtual = []
-
-        for device in devices:
-            # Simple heuristic for virtual/loopback
-            name = device.get("name", "").lower()
-            ifname = device.get("IF", "").lower()
-            if (
-                "virtual" in name
-                or "loopback" in name
-                or "veth" in ifname
-                or "docker" in ifname
-                or "br-" in ifname
-            ):
-                virtual.append(device)
-            else:
-                physical.append(device)
-
-        # Add virtual_devices from data
-        virtual.extend(virtual_devices)
-
-        # Render Physical
-        for device in physical:
-            html.append(self._render_network_card(device))
-
-        # Render Virtual in Expander
+        html = [self._network_card(device) for device in physical]
         if virtual:
-            virt_html = []
-            for device in virtual:
-                virt_html.append(self._render_network_card(device))
             html.append(
                 self._create_expander(
-                    f"{_('Virtual Networks')} ({len(virtual)})", "\n".join(virt_html)
+                    _("Virtual Networks ({count})").format(count=len(virtual)),
+                    "\n".join(self._network_card(device) for device in virtual),
                 )
             )
-
         return "\n".join(html)
 
-    def _render_network_card(self, device: dict[str, Any]) -> str:
-        """Helper to render a single network card with complete info."""
-        state = device.get("state", "").lower()
-        status_badge = ""
+    def _network_card(self, device: dict[str, Any]) -> str:
+        state = device.get("state", "")
+        badge = ""
         if state:
-            badge_class = "success-badge" if "up" in state else ""
-            status_badge = (
-                f'<div class="device-badge {badge_class}">{state.upper()}</div>'
-            )
+            badge_class = "success-badge" if "up" in state.lower() else ""
+            badge = f'<div class="device-badge {badge_class}">{state}</div>'
+        return self._device_card(*network_device(device), device, badge)
 
-        # Determine device type (USB vs PCIe)
-        device_type = device.get("type", "PCI").upper()
-        is_usb = device_type == "USB"
-
-        # Build chip_id info link
-        chip_id = device.get("chip_id", "")
-        info_link_type = "usb" if is_usb else "pci"
-        info_link = self._create_info_link(chip_id, info_link_type) if chip_id else ""
-
-        # Build connection info based on device type
-        connection_info = ""
-        if is_usb:
-            usb_speed = device.get("usb_speed", "")
-            usb_rev = device.get("usb_rev", "")
-            if usb_speed:
-                connection_info = (
-                    f"USB {usb_rev} {usb_speed}" if usb_rev else f"USB {usb_speed}"
-                )
-        else:
-            pcie_gen = device.get("pcie_gen", "")
-            pcie_speed = device.get("pcie_speed", "")
-            pcie_lanes = device.get("pcie_lanes", "")
-            if pcie_gen and pcie_lanes:
-                connection_info = f"Gen {pcie_gen} x{pcie_lanes}"
-            elif pcie_speed and pcie_lanes:
-                connection_info = f"{pcie_speed} x{pcie_lanes}"
-            elif device.get("lanes"):
-                connection_info = f"x{device.get('lanes')}"
-
-        # Build left/right items matching GTK
-        left_items = [
-            (_("Vendor"), device.get("vendor", "")),
-            (_("Driver"), device.get("driver", "")),
-            (_("Interface"), device.get("IF", "")),
-            (_("Speed"), device.get("speed", "")),
-            ("IPv4", device.get("ip", "")),
-            ("IPv6", device.get("ipv6", "")),
-        ]
-
-        connection_label = "USB" if is_usb else "PCIe"
-        right_items = [
-            (_("Bus ID"), device.get("bus_id", "")),
-            (_("Chip ID"), chip_id),
-            ("MAC", device.get("mac", "")),
-            (connection_label, connection_info),
-        ]
-
-        # Filter empty values
-        left_items = [
-            (l, v) for l, v in left_items if v and v not in ("N/A", "Unknown", "?")
-        ]
-        right_items = [
-            (l, v) for l, v in right_items if v and v not in ("N/A", "Unknown", "?")
-        ]
-
-        left_html = "".join([self._create_spec_item(l, v) for l, v in left_items])
-        right_html = "".join([self._create_spec_item(l, v) for l, v in right_items])
-
+    def _device_card(
+        self,
+        name: str,
+        left: list[tuple[str, str]],
+        right: list[tuple[str, str]],
+        device: dict[str, Any],
+        badge: str = "",
+    ) -> str:
+        """A device card: title, badge, database link and two columns."""
+        info_link = self._create_info_link(
+            device.get("chip_id", ""), database_kind(device)
+        )
         return f"""
         <div class="card" style="margin-bottom: 16px;">
-            <div class="box-horizontal" style="justify-content: space-between; align-items: center; margin-bottom: 12px;">
-                <div class="title-4">{device.get("name", "Unknown Interface")}</div>
+            <div class="box-horizontal" style="justify-content: space-between; align-items: center;">
+                <div class="title-4">{name}</div>
                 <div style="display: flex; gap: 8px; align-items: center;">
-                    {status_badge}
+                    {badge}
                     {info_link}
                 </div>
             </div>
-            
-            <div class="box-horizontal">
-                <div class="box-vertical" style="flex: 1;">
-                    {left_html}
-                </div>
-                <div class="separator"></div>
-                <div class="box-vertical" style="flex: 1;">
-                    {right_html}
-                </div>
-            </div>
+            {self._spec_columns(left, right)}
         </div>
         """
 
