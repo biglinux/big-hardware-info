@@ -360,3 +360,28 @@ def test_machine_serials_redacted_unlabeled(monkeypatch: pytest.MonkeyPatch) -> 
     assert redact_identifiers(line) == (
         "Found device alsa_input.usb-Sonix_Lenovo_FHD_Webcam_Audio_<serial>-02.analog-stereo"
     )
+
+
+def test_machine_serials_from_udev_and_usb(
+    tmp_path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # udev's record of a SATA disk (/run/udev/data/b8:0) and a USB device's sysfs serial.
+    udev = tmp_path / "udev"
+    udev.mkdir()
+    (udev / "b8:0").write_text(
+        "S:disk/by-id/ata-WDC_WD10EZEX-08WN4A0_WD-WCC6Y1234567\n"
+        "E:ID_BUS=ata\nE:ID_SERIAL_SHORT=WD-WCC6Y1234567\n"
+    )
+    (udev / "b7:0").write_text("E:ID_FS_TYPE=squashfs\n")
+    usb = tmp_path / "usb"
+    (usb / "1-2.3").mkdir(parents=True)
+    (usb / "1-2.3" / "serial").write_text("SN0001\n")
+    (usb / "usb1").mkdir()
+    (usb / "usb1" / "serial").write_text("0000:00:14.0\n")
+    monkeypatch.setattr(ai_context, "UDEV_DATA", str(udev))
+    monkeypatch.setattr(ai_context, "USB_DEVICES", str(usb))
+    ai_context.machine_serials.cache_clear()
+    try:
+        assert ai_context.machine_serials() == {"WD-WCC6Y1234567", "SN0001"}
+    finally:
+        ai_context.machine_serials.cache_clear()

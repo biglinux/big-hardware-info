@@ -483,30 +483,44 @@ _WORD_LOGINS = frozenset(
 _PCI_ADDRESS_RE = re.compile(r"[0-9a-f]{4}:[0-9a-f]{2}:[0-9a-f]{2}\.[0-9a-f]")
 
 
+# udev's database is world-readable and holds every disk's serial, SATA's
+# included, which sysfs gives only root; USB devices keep theirs in sysfs.
+UDEV_DATA = "/run/udev/data"
+USB_DEVICES = "/sys/bus/usb/devices"
+
+
 @functools.cache
 def machine_serials() -> frozenset[str]:
-    """The serial numbers sysfs gives this account: USB devices and NVMe drives.
+    """The serial numbers of this machine's disks and USB devices.
 
     Logs and device names repeat them without a label, as in PipeWire's
     alsa_input.usb-Vendor_Model_<serial>-02; read once, as plugging a device
     while the app runs is rare.
     """
-    found = set()
-    for path in glob.glob("/sys/bus/usb/devices/*/serial") + glob.glob(
-        "/sys/class/nvme/*/serial"
-    ):
+    values = []
+    for path in glob.glob(f"{UDEV_DATA}/b*"):
         try:
-            with open(path, encoding="utf-8", errors="replace") as serial_file:
-                serial = serial_file.read().strip()
+            with open(path, encoding="utf-8", errors="replace") as record:
+                values += [
+                    line.removeprefix("E:ID_SERIAL_SHORT=").strip()
+                    for line in record
+                    if line.startswith("E:ID_SERIAL_SHORT=")
+                ]
         except OSError:
             continue
-        if (
-            len(serial) >= _SERIAL_ECHO_MIN_LEN
-            and any(char.isdigit() for char in serial)
-            and not _PCI_ADDRESS_RE.fullmatch(serial)
-        ):
-            found.add(serial)
-    return frozenset(found)
+    for path in glob.glob(f"{USB_DEVICES}/*/serial"):
+        try:
+            with open(path, encoding="utf-8", errors="replace") as serial_file:
+                values.append(serial_file.read().strip())
+        except OSError:
+            continue
+    return frozenset(
+        serial
+        for serial in values
+        if len(serial) >= _SERIAL_ECHO_MIN_LEN
+        and any(char.isdigit() for char in serial)
+        and not _PCI_ADDRESS_RE.fullmatch(serial)
+    )
 
 
 def _login_word_re() -> re.Pattern[str] | None:
