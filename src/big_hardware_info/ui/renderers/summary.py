@@ -49,7 +49,6 @@ class SummaryRenderer(SectionRenderer):
                 ),
                 _("Share"),
                 lambda b: self.window.app.activate_action("share", None),
-                suggested=False,
             )
         )
 
