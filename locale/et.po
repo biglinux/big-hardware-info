@@ -198,7 +198,7 @@ msgid "Max Resolution"
 msgstr "Maksimaalne eraldusvõime"
 
 msgid "Min Resolution"
-msgstr "Min eraldusvõime"
+msgstr "Minimaalne eraldusvõime"
 
 msgid "Serial"
 msgstr "Seerianumber"
@@ -207,7 +207,7 @@ msgid "Mapped"
 msgstr "Kaardistatud"
 
 msgid "Display"
-msgstr "Ekraan"
+msgstr "Kuva"
 
 msgid "With"
 msgstr "Koos"
@@ -396,7 +396,7 @@ msgid "Voltage"
 msgstr "Pinge"
 
 msgid "Min Voltage"
-msgstr "Min pinge"
+msgstr "Minimaalne pinge"
 
 msgid "No Bluetooth devices found"
 msgstr "Bluetooth-seadmeid ei leitud"
@@ -477,7 +477,7 @@ msgid "Detailed Sensor Data (sensors)"
 msgstr "Andurite üksikasjalikud andmed (sensors)"
 
 msgid "No SDIO devices detected"
-msgstr "SDIO seadmeid ei leitud"
+msgstr "SDIO-seadmeid ei leitud"
 
 msgid "SDIO"
 msgstr "SDIO"
@@ -728,10 +728,10 @@ msgstr ""
 "Loodud link on avalikult kättesaadav 7 päeva."
 
 msgid "Export Hardware Report"
-msgstr "Ekspordi riistvara aruanne"
+msgstr "Ekspordi riistvaraaruanne"
 
 msgid "Your hardware report will be saved as an HTML file."
-msgstr "Teie riistvara aruanne salvestatakse HTML-failina."
+msgstr "Teie riistvaraaruanne salvestatakse HTML-failina."
 
 msgid ""
 "Sensitive data (serial numbers, MAC addresses) can be included. For privacy, "
@@ -759,7 +759,7 @@ msgid "Uploading Report"
 msgstr "Aruande üleslaadimine"
 
 msgid "Generating and uploading your hardware report..."
-msgstr "Teie riistvara aruande genereerimine ja üleslaadimine..."
+msgstr "Teie riistvaraaruande genereerimine ja üleslaadimine..."
 
 msgid "Could not collect the data that needs administrator access."
 msgstr "Administraatoriõigusi vajavaid andmeid ei õnnestunud koguda."
@@ -834,7 +834,7 @@ msgid "Refresh hardware information (Ctrl+R)"
 msgstr "Värskenda riistvara teavet (Ctrl+R)"
 
 msgid "Collect restricted data (requires admin)"
-msgstr "Kogu piiratud andmeid (nõuab administraatori õigusi)"
+msgstr "Kogu piiratud juurdepääsuga andmed (nõuab administraatori õigusi)"
 
 msgid "Search..."
 msgstr "Otsi..."
@@ -852,7 +852,7 @@ msgid "Collecting hardware information..."
 msgstr "Riistvarateabe kogumine..."
 
 msgid "Opening in browser..."
-msgstr "Avamine brauseris..."
+msgstr "Avatakse brauseris..."
 
 msgid "Copied:"
 msgstr "Kopeeritud:"
@@ -1052,7 +1052,7 @@ msgid "Compilers"
 msgstr "Kompilaatorid"
 
 msgid "Flatpak Packages"
-msgstr "Flatpak paketid"
+msgstr "Flatpaki paketid"
 
 msgid "Linux"
 msgstr "Linux"
@@ -1061,7 +1061,7 @@ msgid "Top Processes"
 msgstr "Peamised protsessid"
 
 msgid "CPU Usage"
-msgstr "CPU kasutus"
+msgstr "CPU-kasutus"
 
 msgid "Packages & Repositories"
 msgstr "Paketid ja hoidlad"
@@ -1184,10 +1184,10 @@ msgid "No data available"
 msgstr "Andmed pole saadaval"
 
 msgid "No CPU information available"
-msgstr "CPU teave pole saadaval"
+msgstr "CPU-teave pole saadaval"
 
 msgid "Copy CPU info"
-msgstr "Kopeeri CPU teave"
+msgstr "Kopeeri CPU-teave"
 
 msgid "Bogomips"
 msgstr "Bogomips"
@@ -1211,7 +1211,7 @@ msgid "Max Speed:"
 msgstr "Maksimaalne kiirus:"
 
 msgid "L3 Cache:"
-msgstr "L3 vahemälu:"
+msgstr "L3-vahemälu:"
 
 msgid "No disk information available"
 msgstr "Kettateave pole saadaval"
@@ -1226,7 +1226,7 @@ msgid "No GPU information available"
 msgstr "GPU teave pole saadaval"
 
 msgid "No GPU devices found"
-msgstr "GPU seadmeid ei leitud"
+msgstr "GPU-seadmeid ei leitud"
 
 msgid "DPI"
 msgstr "DPI"
@@ -1238,7 +1238,7 @@ msgid "Device Type"
 msgstr "Seadme tüüp"
 
 msgid "No memory information available"
-msgstr "Mälu teavet pole saadaval"
+msgstr "Mäluteavet pole saadaval"
 
 msgid "Total Memory:"
 msgstr "Kogu mälu:"
@@ -1375,7 +1375,7 @@ msgid "GPU#%d:"
 msgstr "GPU#%d:"
 
 msgid "Display:"
-msgstr "Ekraan:"
+msgstr "Kuvaserver:"
 
 msgid "OpenGL:"
 msgstr "OpenGL:"
@@ -1503,7 +1503,7 @@ msgid "Bluetooth audio cuts / mic missing"
 msgstr "Bluetoothi heli katkeb / mikrofon puudub"
 
 msgid "Headphone stutters, no A2DP, mic profile absent"
-msgstr "Kõrvaklapid tõrkuvad, A2DP puudub, mikrofoni profiil puudub"
+msgstr "Kõrvaklappide heli hakib, A2DP puudub, mikrofoni profiil puudub"
 
 msgid "Bluetooth pairing / detection"
 msgstr "Bluetoothi sidumine / tuvastamine"
@@ -1527,7 +1527,8 @@ msgid "Fractional scaling / HiDPI"
 msgstr "Fraktsionaalne skaleerimine / HiDPI"
 
 msgid "Blurry apps, 60Hz cap, cursor flicker, XWayland tiny"
-msgstr "Udused rakendused, 60Hz piirang, kursori vilkumine, XWayland väike"
+msgstr ""
+"Udused rakendused, 60Hz piirang, kursori vilkumine, XWayland liiga väike"
 
 msgid "External monitor / refresh rate"
 msgstr "Väline monitor / värskendussagedus"
@@ -1566,13 +1567,13 @@ msgid "Pops under load, USB DAC stutters, BT coexistence"
 msgstr "Plõksud koormuse all, USB DAC hakib, BT kooseksisteerimine"
 
 msgid "Suspend wakes alone / black screen"
-msgstr "Ärkab uinakust ise / must ekraan"
+msgstr "Ärkab ise uinumisest / must ekraan"
 
 msgid "Instant wake, won't sleep, blank on resume"
-msgstr "Ärkab kohe, ei jää magama, jätkamisel tühi ekraan"
+msgstr "Ärkab kohe, ei uinu, taastamisel tühi ekraan"
 
 msgid "Hibernate fails / no resume"
-msgstr "Talveuni ebaõnnestub / ei jätku"
+msgstr "Talveuni ebaõnnestub / ei taastu"
 
 msgid "Won't enter, IO error, or session lost on boot"
 msgstr "Talveunne ei lähe, S/V-viga või seanss kaob käivitamisel"
@@ -1622,7 +1623,7 @@ msgid "No space, package cache huge, snapshots eat space"
 msgstr "Ruumi pole, paketivahemälu on tohutu, hetktõmmised võtavad ruumi"
 
 msgid "Webcam not detected / black"
-msgstr "Veebikaamerat ei tuvastatud / must"
+msgstr "Veebikaamerat ei tuvastatud / pilt on must"
 
 msgid "No /dev/video, IPU6 stack needed, dark image"
 msgstr "/dev/video puudub, vaja on IPU6 pinu, tume pilt"
@@ -1652,7 +1653,7 @@ msgid "Long boot, service stalls, fsck every time"
 msgstr "Pikk käivitus, teenused jäävad toppama, fsck iga kord"
 
 msgid "Flatpak / Snap app issue"
-msgstr "Flatpak / Snap rakenduse probleem"
+msgstr "Flatpaki / Snapi rakenduse probleem"
 
 msgid "Won't launch, no perms, wrong theme, no GPU"
 msgstr "Ei käivitu, pole õigusi, vale teema, pole GPU-d"

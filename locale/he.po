@@ -30,13 +30,13 @@ msgid "Generated:"
 msgstr "נוצר:"
 
 msgid "Visit BigLinux website"
-msgstr "בקר באתר BigLinux"
+msgstr "ביקור באתר BigLinux"
 
 msgid "Main Navigation"
 msgstr "ניווט ראשי"
 
 msgid "Usage Overview"
-msgstr "סקירה כללית של השימוש"
+msgstr "סקירת שימוש"
 
 msgid "Memory RAM:"
 msgstr "זיכרון RAM:"
@@ -60,7 +60,7 @@ msgid "Distro"
 msgstr "הפצה"
 
 msgid "Video"
-msgstr "וידאו"
+msgstr "כרטיס גרפי"
 
 msgid "Install Date"
 msgstr "תאריך התקנה"
@@ -106,13 +106,13 @@ msgid "Family"
 msgstr "משפחה"
 
 msgid "Model ID"
-msgstr "מזהה מודל"
+msgstr "מזהה דגם"
 
 msgid "Stepping"
 msgstr "Stepping"
 
 msgid "Microcode"
-msgstr "מיקרו קוד"
+msgstr "מיקרוקוד"
 
 msgid "Technical Details"
 msgstr "פרטים טכניים"
@@ -172,7 +172,7 @@ msgid "Monitor"
 msgstr "מסך"
 
 msgid "Model"
-msgstr "מודל"
+msgstr "דגם"
 
 msgid "Resolution"
 msgstr "רזולוציה"
@@ -187,7 +187,7 @@ msgid "Diagonal"
 msgstr "אלכסון"
 
 msgid "Aspect Ratio"
-msgstr "יחס גובה-רוחב"
+msgstr "יחס תצוגה"
 
 msgid "Gamma"
 msgstr "גמא"
@@ -229,7 +229,7 @@ msgid "Compatibility"
 msgstr "תאימות"
 
 msgid "GLX Version"
-msgstr "גרסה של GLX"
+msgstr "גרסת GLX"
 
 msgid "Direct Render"
 msgstr "רינדור ישיר"
@@ -331,7 +331,7 @@ msgid "Init System"
 msgstr "מערכת אתחול (init)"
 
 msgid "Session Type"
-msgstr "סוג מפגש"
+msgstr "סוג הפעלה"
 
 msgid "Display Manager"
 msgstr "מנהל תצוגה"
@@ -367,7 +367,7 @@ msgid "No audio devices found"
 msgstr "לא נמצאו התקני שמע"
 
 msgid "Unknown Audio Device"
-msgstr "מכשיר שמע לא ידוע"
+msgstr "התקן שמע לא ידוע"
 
 msgid "Connection"
 msgstr "חיבור"
@@ -456,10 +456,10 @@ msgid "Printing"
 msgstr "מדפיסה"
 
 msgid "Disabled"
-msgstr "מושבת"
+msgstr "מושבתת"
 
 msgid "Idle"
-msgstr "ממתין"
+msgstr "ממתינה"
 
 msgid "Default"
 msgstr "ברירת מחדל"
@@ -498,46 +498,46 @@ msgid "ACPI Interrupts"
 msgstr "הפרעות ACPI"
 
 msgid "dmesg (errors)"
-msgstr "dmesg (שגיאות)"
+msgstr "שגיאות dmesg"
 
 msgid "journalctl (errors)"
-msgstr "journalctl (שגיאות)"
+msgstr "שגיאות journalctl"
 
 msgid "No additional information available"
 msgstr "אין מידע נוסף זמין"
 
 msgid "Upload timed out. Please check your internet connection and try again."
-msgstr "זמן ההעלאה תם. אנא בדוק את חיבור האינטרנט שלך ונסה שוב."
+msgstr "זמן ההעלאה תם. נא לבדוק את החיבור לאינטרנט ולנסות שוב."
 
 msgid "The curl command was not found. Please install curl."
-msgstr "פקודת curl לא נמצאה. אנא התקן את curl."
+msgstr "פקודת curl לא נמצאה. נא להתקין את curl."
 
 msgid "Failed to upload the file. Please check your internet connection."
-msgstr "העלאת הקובץ נכשלה. אנא בדוק את חיבור האינטרנט שלך."
+msgstr "העלאת הקובץ נכשלה. נא לבדוק את החיבור לאינטרנט."
 
 msgid "The server did not return a valid URL. Please try again."
-msgstr "השרת לא החזיר כתובת URL תקפה. אנא נסה שוב."
+msgstr "השרת לא החזיר כתובת URL תקפה. נא לנסות שוב."
 
 msgid ""
 "The filebin.net service is temporarily under maintenance. Please try again "
 "in a few minutes or use the HTML export option."
 msgstr ""
-"שירות filebin.net נמצא כעת בתחזוקה זמנית. אנא נסה שוב בעוד כמה דקות או השתמש "
-"באפשרות הייצוא ב-HTML."
+"שירות filebin.net נמצא כעת בתחזוקה זמנית. נא לנסות שוב בעוד כמה דקות או "
+"להשתמש באפשרות הייצוא ל־HTML."
 
 msgid ""
 "The filebin.net server is temporarily unavailable. Please try again later or "
 "use the HTML export option."
 msgstr ""
-"שרת filebin.net אינו זמין זמנית. אנא נסה שוב מאוחר יותר או השתמש באפשרות "
-"ייצוא HTML."
+"שרת filebin.net אינו זמין זמנית. נא לנסות שוב מאוחר יותר או להשתמש באפשרות "
+"הייצוא ל־HTML."
 
 msgid ""
 "The filebin.net server returned an unexpected response. Please try again "
 "later or use the HTML export option."
 msgstr ""
-"שרת filebin.net החזיר תגובה לא צפויה. אנא נסה שוב מאוחר יותר או השתמש "
-"באפשרות ייצוא HTML."
+"שרת filebin.net החזיר תגובה לא צפויה. נא לנסות שוב מאוחר יותר או להשתמש "
+"באפשרות הייצוא ל־HTML."
 
 msgid ""
 "Upload the hardware report, without serial numbers, MAC or IP addresses, to "
@@ -575,7 +575,7 @@ msgid ""
 "sharing via filebin.net</li><li>Syntax highlighting for system files</"
 "li><li>USB/PCIe device distinction</li></ul>"
 msgstr ""
-"<p>Big Hardware Info {version} – שכתוב מלא:</p><ul><li>זיהוי חומרה מקיף</"
+"<p>שכתוב מלא של Big Hardware Info {version}:</p><ul><li>זיהוי חומרה מקיף</"
 "li><li>ייצוא ל־HTML בעיצוב מודרני</li><li>שיתוף מקוון באמצעות filebin.net</"
 "li><li>הדגשת תחביר בקובצי מערכת</li><li>הבחנה בין התקני USB/PCIe</li></ul>"
 
@@ -601,7 +601,7 @@ msgid "Graphics"
 msgstr "גרפיקה"
 
 msgid "Video card information"
-msgstr "מידע על כרטיס המסך"
+msgstr "מידע על הכרטיס הגרפי"
 
 msgid "Webcams"
 msgstr "מצלמות רשת"
@@ -619,7 +619,7 @@ msgid "RAM information"
 msgstr "מידע על זיכרון ה־RAM"
 
 msgid "Audio"
-msgstr "אודיו"
+msgstr "שמע"
 
 msgid "Sound devices"
 msgstr "התקני שמע"
@@ -688,10 +688,10 @@ msgid "Reading the hardware details only the administrator can see..."
 msgstr "קריאת פרטי החומרה שרק מנהל המערכת יכול לראות..."
 
 msgid "Hide"
-msgstr "הסתר"
+msgstr "הסתרה"
 
 msgid "Admin data collected successfully"
-msgstr "נתוני מנהל נאספו בהצלחה"
+msgstr "נתוני מנהל המערכת נאספו בהצלחה"
 
 msgid "Failed to collect admin data"
 msgstr "איסוף נתוני מנהל המערכת נכשל"
@@ -706,10 +706,10 @@ msgid "OK"
 msgstr "אישור"
 
 msgid "Copy to clipboard"
-msgstr "העתק ללוח הגזרים"
+msgstr "העתקה ללוח הגזירים"
 
 msgid "Share Report Online"
-msgstr "שתף דוח באינטרנט"
+msgstr "שיתוף הדוח באינטרנט"
 
 msgid ""
 "Your hardware report will be uploaded to filebin.net, a public file hosting "
@@ -735,13 +735,13 @@ msgstr ""
 "מומלץ לא לכלול אותם בעת שיתוף."
 
 msgid "Include sensitive information"
-msgstr "כלול מידע רגיש"
+msgstr "הכללת מידע רגיש"
 
 msgid "Cancel"
 msgstr "ביטול"
 
 msgid "Share"
-msgstr "שתף"
+msgstr "שיתוף"
 
 msgid "Export"
 msgstr "ייצוא"
@@ -762,7 +762,7 @@ msgid "Nothing Was Shared"
 msgstr "לא שותף דבר"
 
 msgid "Close"
-msgstr "סגור"
+msgstr "סגירה"
 
 msgid "Report Uploaded Successfully"
 msgstr "הדוח הועלה בהצלחה"
@@ -771,16 +771,16 @@ msgid "Your report has been uploaded. The link is available for 7 days."
 msgstr "הדוח שלך הועלה. הקישור זמין למשך 7 ימים."
 
 msgid "Copy URL to clipboard"
-msgstr "העתק כתובת URL ללוח הגזרים"
+msgstr "העתקת הכתובת ללוח הגזירים"
 
 msgid "Tip: Click the copy button or select the URL to copy it."
-msgstr "טיפ: לחץ על כפתור ההעתקה או בחר את ה-URL כדי להעתיק אותו."
+msgstr "טיפ: יש ללחוץ על כפתור ההעתקה או לבחור את ה־URL כדי להעתיק אותו."
 
 msgid "Open in Browser"
-msgstr "פתח בדפדפן"
+msgstr "פתיחה בדפדפן"
 
 msgid "Upload Failed"
-msgstr "העלאה נכשלה"
+msgstr "ההעלאה נכשלה"
 
 msgid ""
 "Could not upload the report:\n"
@@ -796,7 +796,7 @@ msgid "Collecting the hardware data and writing the report..."
 msgstr "אוסף את נתוני החומרה וכותב את הדוח..."
 
 msgid "Export Failed"
-msgstr "ייצוא נכשל"
+msgstr "הייצוא נכשל"
 
 msgid ""
 "Could not export the report:\n"
@@ -812,7 +812,7 @@ msgid ""
 "Report saved successfully to:\n"
 "\n"
 msgstr ""
-"הדוח נשמר בהצלחה ל:\n"
+"הדוח נשמר בהצלחה בנתיב:\n"
 "\n"
 
 msgid "Failed to open browser"
@@ -825,19 +825,19 @@ msgid "Categories"
 msgstr "קטגוריות"
 
 msgid "Refresh hardware information (Ctrl+R)"
-msgstr "רענן מידע חומרה (Ctrl+R)"
+msgstr "רענון מידע החומרה (Ctrl+R)"
 
 msgid "Collect restricted data (requires admin)"
 msgstr "איסוף נתונים מוגבלים (דורש הרשאות מנהל)"
 
 msgid "Search..."
-msgstr "חפש..."
+msgstr "חיפוש..."
 
 msgid "Export Report"
 msgstr "ייצוא דוח"
 
 msgid "Share Online"
-msgstr "שתף באינטרנט"
+msgstr "שיתוף באינטרנט"
 
 msgid "Main Menu"
 msgstr "תפריט ראשי"
@@ -852,14 +852,14 @@ msgid "Copied:"
 msgstr "הועתק:"
 
 msgid "Copied to clipboard"
-msgstr "הועתק ללוח הגזרים"
+msgstr "הועתק ללוח הגזירים"
 
 msgid "Requires Administrator"
 msgstr "דורש הרשאות מנהל"
 
 #, python-brace-format
 msgid "Click to run as administrator and show {field}"
-msgstr "לחץ כדי להריץ כמנהל ולהציג {field}"
+msgstr "יש ללחוץ כדי להריץ כמנהל מערכת ולהציג {field}"
 
 msgid "Administrator Access Required"
 msgstr "נדרשות הרשאות מנהל"
@@ -871,20 +871,20 @@ msgstr ""
 "הגישה לחלק ממידע החומרה דורשת הרשאות מנהל. לטעון מחדש עם הרשאות מוגברות?"
 
 msgid "Reload as Admin"
-msgstr "טען מחדש כמנהל"
+msgstr "טעינה מחדש כמנהל מערכת"
 
 msgid "Copy category data to clipboard"
-msgstr "העתק נתוני קטגוריה ללוח הגזרים"
+msgstr "העתקת נתוני הקטגוריה ללוח הגזירים"
 
 msgid "No data to copy"
 msgstr "אין נתונים להעתקה"
 
 msgid "Data copied to clipboard"
-msgstr "הנתונים הועתקו ללוח הגזרים"
+msgstr "הנתונים הועתקו ללוח הגזירים"
 
 #, python-format
 msgid "Show prompt list (%d available)"
-msgstr "הצג רשימת הנחיות (%d זמינות)"
+msgstr "הצגת רשימת ההנחיות (%d זמינות)"
 
 msgid "AI Help — Ready Prompts"
 msgstr "עזרת בינה מלאכותית — הנחיות מוכנות"
@@ -896,32 +896,32 @@ msgid ""
 "sensitive data (MAC, IP, serial) is removed before sharing."
 msgstr ""
 "%(n)d הנחיות מוכנות לבעיות נפוצות בשולחן העבודה של לינוקס (Wi-Fi, השהיה, "
-"GPU, שמע, עדכונים…). לחץ על שורה כדי לעיין בה ולהעתיק אותה. התשובות "
-"ב־%(lang)s; נתונים רגישים (MAC, IP, מספר סידורי) מוסרים לפני השיתוף."
+"GPU, שמע, עדכונים…). יש ללחוץ על שורה כדי לעיין בה ולהעתיק אותה. התשובות "
+"בשפה %(lang)s; נתונים רגישים (MAC, IP, מספר סידורי) מוסרים לפני השיתוף."
 
 msgid "Filter prompts (e.g. wifi, suspend, nvidia, pacman)…"
-msgstr "סנן הנחיות (למשל wifi, השהיה, nvidia, pacman)…"
+msgstr "סינון הנחיות (למשל wifi, השהיה, nvidia, pacman)…"
 
 msgid "Copy prompt to clipboard"
-msgstr "העתק את ההנחיה ללוח הגזרים"
+msgstr "העתקת ההנחיה ללוח הגזירים"
 
 msgid "Open editor / preview"
-msgstr "פתח עורך / תצוגה מקדימה"
+msgstr "פתיחת עורך / תצוגה מקדימה"
 
 #, python-format
 msgid "Edit the <fill in> placeholders, then press Copy. Reply in %(lang)s."
 msgstr ""
-"ערוך את מצייני המיקום <fill in> ולאחר מכן לחץ על העתק. התשובה תהיה בשפה "
+"יש לערוך את מצייני המיקום <fill in> ואז ללחוץ על העתקה. התשובה תהיה בשפה "
 "%(lang)s."
 
 msgid "Reset"
 msgstr "איפוס"
 
 msgid "Restore the original template"
-msgstr "שחזר את התבנית המקורית"
+msgstr "שחזור התבנית המקורית"
 
 msgid "Copy"
-msgstr "העתק"
+msgstr "העתקה"
 
 msgid "Charging"
 msgstr "בטעינה"
@@ -945,7 +945,7 @@ msgid "info"
 msgstr "מידע"
 
 msgid "View device info on Linux Hardware Database"
-msgstr "צפה במידע על המכשיר במאגר החומרה של לינוקס"
+msgstr "צפייה במידע על ההתקן במאגר החומרה של לינוקס"
 
 msgid "No motherboard information available"
 msgstr "אין מידע זמין על לוח האם"
@@ -963,7 +963,7 @@ msgid "UUID"
 msgstr "UUID"
 
 msgid "No PCI devices detected"
-msgstr "לא זוהו מכשירי PCI"
+msgstr "לא זוהו התקני PCI"
 
 msgid "Hardware Devices"
 msgstr "התקני חומרה"
@@ -983,7 +983,7 @@ msgid "Class: %s"
 msgstr "מחלקה: %s"
 
 msgid "Configure printers in System Settings"
-msgstr "הגדר מדפסות בהגדרות המערכת"
+msgstr "ניתן להגדיר מדפסות בהגדרות המערכת"
 
 msgid "No sensor data available"
 msgstr "אין נתוני חיישן זמינים"
@@ -991,13 +991,12 @@ msgstr "אין נתוני חיישן זמינים"
 msgid ""
 "Save a complete HTML report of your hardware to share with support or keep "
 "for reference."
-msgstr "שמור דוח HTML מלא של החומרה שלך כדי לשתף עם התמיכה או לשמור לעיון."
+msgstr "שמירת דוח HTML מלא של החומרה לשיתוף עם התמיכה או לשמירה לעיון."
 
 msgid ""
 "Upload your hardware report to get a shareable link for forums or support "
 "tickets."
-msgstr ""
-"העלה את דוח החומרה שלך כדי לקבל קישור שניתן לשתף לפורומים או כרטיסי תמיכה."
+msgstr "העלאת דוח החומרה לקבלת קישור לשיתוף בפורומים או בפניות תמיכה."
 
 msgid "Used"
 msgstr "בשימוש"
@@ -1027,7 +1026,7 @@ msgid "Distro:"
 msgstr "הפצה:"
 
 msgid "Video:"
-msgstr "וידאו:"
+msgstr "כרטיס גרפי:"
 
 msgid "Install Date:"
 msgstr "תאריך התקנה:"
@@ -1139,10 +1138,10 @@ msgid "No results found"
 msgstr "לא נמצאו תוצאות"
 
 msgid "Try a different search term"
-msgstr "נסה מונח חיפוש שונה"
+msgstr "יש לנסות מונח חיפוש אחר"
 
 msgid "Copy content to clipboard"
-msgstr "העתק תוכן ללוח העריכה"
+msgstr "העתקת התוכן ללוח הגזירים"
 
 #, python-format
 msgid "... %d more line hidden"
@@ -1153,10 +1152,10 @@ msgstr[2] "... עוד %d שורות מוסתרות"
 msgstr[3] "... עוד %d שורות מוסתרות"
 
 msgid "Show all"
-msgstr "הצג הכל"
+msgstr "הצגת הכול"
 
 msgid "Show less"
-msgstr "הצג פחות"
+msgstr "הצגת פחות"
 
 #, python-format
 msgid "Showing all %d line"
@@ -1167,7 +1166,7 @@ msgstr[2] "מוצגות כל %d השורות"
 msgstr[3] "מוצגות כל %d השורות"
 
 msgid "No audio information available"
-msgstr "אין מידע אודיו זמין"
+msgstr "אין מידע זמין על השמע"
 
 msgid "USB"
 msgstr "USB"
@@ -1176,7 +1175,7 @@ msgid "PCIe"
 msgstr "PCIe"
 
 msgid "Copy device info"
-msgstr "העתק מידע על ההתקן"
+msgstr "העתקת מידע ההתקן"
 
 msgid "No data available"
 msgstr "אין נתונים זמינים"
@@ -1185,7 +1184,7 @@ msgid "No CPU information available"
 msgstr "אין מידע זמין על המעבד"
 
 msgid "Copy CPU info"
-msgstr "העתק מידע על המעבד"
+msgstr "העתקת מידע המעבד"
 
 msgid "Bogomips"
 msgstr "Bogomips"
@@ -1194,7 +1193,7 @@ msgid "=== Processor ==="
 msgstr "=== מעבד ==="
 
 msgid "Model:"
-msgstr "מודל:"
+msgstr "דגם:"
 
 msgid "Cores/Threads:"
 msgstr "ליבות/תהליכונים:"
@@ -1242,7 +1241,7 @@ msgid "Total Memory:"
 msgstr "זיכרון כולל:"
 
 msgid "Copy memory info"
-msgstr "העתק מידע זיכרון"
+msgstr "העתקת מידע הזיכרון"
 
 msgid "used"
 msgstr "בשימוש"
@@ -1342,7 +1341,7 @@ msgid "=== AI Support Context ==="
 msgstr "=== הקשר לתמיכת בינה מלאכותית ==="
 
 msgid "Paste this below your problem description."
-msgstr "הדבק זאת מתחת לתיאור הבעיה שלך."
+msgstr "יש להדביק זאת מתחת לתיאור הבעיה."
 
 msgid "[System]"
 msgstr "[מערכת]"
@@ -1366,7 +1365,7 @@ msgid "RAM:"
 msgstr "RAM:"
 
 msgid "GPU:"
-msgstr "מעבד גרפי:"
+msgstr "GPU:"
 
 #, python-format
 msgid "GPU#%d:"
@@ -1430,7 +1429,7 @@ msgid "Network & Bluetooth"
 msgstr "רשת ובלוטות'"
 
 msgid "Wi-Fi, Ethernet, Bluetooth pairing/audio."
-msgstr "Wi-Fi, Ethernet, זיווג ושמע בבלוטות'."
+msgstr "רשת Wi-Fi, אתרנט, זיווג ושמע בבלוטות'."
 
 msgid "Graphics & Display"
 msgstr "גרפיקה ותצוגה"
@@ -1463,7 +1462,7 @@ msgid "Performance"
 msgstr "ביצועים"
 
 msgid "Lag, high load, slow boot, wake-up sources."
-msgstr "עיכוב, עומס גבוה, אתחול איטי, מקורות התעוררות."
+msgstr "תגובה איטית, עומס גבוה, אתחול איטי, מקורות התעוררות."
 
 msgid "Other"
 msgstr "אחר"
@@ -1475,10 +1474,10 @@ msgid "Full system check"
 msgstr "בדיקת מערכת מלאה"
 
 msgid "Everything this app collected, in one prompt, for a complete review"
-msgstr "כל מה שהיישום אסף, בהנחיה אחת, לבדיקה מקיפה"
+msgstr "כל מה שהאפליקציה אספה, בהנחיה אחת, לבדיקה מקיפה"
 
 msgid "Wi-Fi unstable / drops"
-msgstr "Wi-Fi לא יציב / מתנתק"
+msgstr "ה־Wi-Fi לא יציב / מתנתק"
 
 msgid "Disconnects, slow, missing networks, 5 GHz absent"
 msgstr "ניתוקים, איטיות, רשתות חסרות, אין 5 GHz"
@@ -1487,19 +1486,19 @@ msgid "Wi-Fi gone after suspend"
 msgstr "ה-Wi-Fi נעלם לאחר השהיה"
 
 msgid "NIC disappears until reboot after sleep/resume"
-msgstr "כרטיס הרשת נעלם עד לאתחול אחרי שינה/חזרה"
+msgstr "כרטיס הרשת נעלם אחרי שינה והתעוררות, עד לאתחול מחדש"
 
 msgid "Ethernet no link / slow"
 msgstr "אתרנט ללא חיבור / איטי"
 
 msgid "Cable connected but no IP, wrong speed, or down on boot"
-msgstr "כבל מחובר אך אין כתובת IP, מהירות שגויה, או לא פועל בהפעלה"
+msgstr "כבל מחובר אך אין כתובת IP, מהירות שגויה, או לא פעיל באתחול"
 
 msgid "Bluetooth audio cuts / mic missing"
 msgstr "ניתוקי שמע בבלוטות' / מיקרופון חסר"
 
 msgid "Headphone stutters, no A2DP, mic profile absent"
-msgstr "האזניות קוטעות, אין A2DP, פרופיל מיקרופון חסר"
+msgstr "גמגום באוזניות, אין A2DP, פרופיל מיקרופון חסר"
 
 msgid "Bluetooth pairing / detection"
 msgstr "זיווג / זיהוי בלוטות'"
@@ -1508,7 +1507,7 @@ msgid "Adapter missing, won't pair, won't reconnect"
 msgstr "המתאם חסר, לא מבצע זיווג, לא מתחבר מחדש"
 
 msgid "Hybrid GPU / wrong renderer"
-msgstr "GPU היברידי / רנדרר שגוי"
+msgstr "גרפיקה היברידית / רנדרר שגוי"
 
 msgid "App uses iGPU, dGPU stays on, external monitor blank"
 msgstr "האפליקציה משתמשת ב־iGPU, ה־dGPU נשאר פעיל, המסך החיצוני שחור"
@@ -1547,7 +1546,7 @@ msgid "No sound / wrong output"
 msgstr "אין צליל / פלט שגוי"
 
 msgid "Silent speakers, HDMI silent, profile won't switch"
-msgstr "רמקולים שקטים, HDMI שקט, פרופיל לא מתחלף"
+msgstr "אין קול מהרמקולים, אין קול ב־HDMI, הפרופיל לא מתחלף"
 
 msgid "Microphone not working"
 msgstr "המיקרופון לא פועל"
@@ -1559,10 +1558,10 @@ msgid "Crackling / underrun"
 msgstr "פצפוצים / התרוקנות מאגר"
 
 msgid "Pops under load, USB DAC stutters, BT coexistence"
-msgstr "פקיעות תחת עומס, DAC ב־USB מגמגם, דו־קיום BT"
+msgstr "נקישות תחת עומס, DAC ב־USB מגמגם, דו־קיום BT"
 
 msgid "Suspend wakes alone / black screen"
-msgstr "התעוררות עצמונית מהשהיה / מסך שחור"
+msgstr "המחשב מתעורר מעצמו מהשהיה / מסך שחור"
 
 msgid "Instant wake, won't sleep, blank on resume"
 msgstr "התעוררות מיידית, לא נכנס לשינה, מסך שחור בחזרה"
@@ -1577,7 +1576,7 @@ msgid "Battery drain / charging"
 msgstr "התרוקנות סוללה / טעינה"
 
 msgid "Fast drain, charge limit ignored, ppd vs TLP"
-msgstr "פריקה מהירה, גבול טעינה לא נלקח בחשבון, ppd מול TLP"
+msgstr "פריקה מהירה, מגבלת הטעינה לא נאכפת, ppd מול TLP"
 
 msgid "Overheating / fan / throttle"
 msgstr "התחממות יתר / מאוורר / האטה תרמית"
@@ -1592,7 +1591,7 @@ msgid "Invalid sig, unknown key, after long no-update"
 msgstr "חתימה לא תקפה, מפתח לא ידוע, לאחר זמן רב ללא עדכון"
 
 msgid "Dependency conflict / broken update"
-msgstr "קונפליקט תלות / עדכון שבור"
+msgstr "התנגשות תלויות / עדכון פגום"
 
 msgid "Refuses upgrade, partial state, held packages"
 msgstr "מסרב לשדרוג, מצב חלקי, חבילות מוחזקות"
@@ -1601,19 +1600,19 @@ msgid "Boot fails / emergency shell / GRUB"
 msgstr "האתחול נכשל / מעטפת חירום / GRUB"
 
 msgid "Won't boot, drops to shell, GRUB rescue, panic"
-msgstr "לא מצליח להפעיל, נופל לשורת הפקודה, הצלת GRUB, פאניקה"
+msgstr "המערכת לא עולה, נופלת למעטפת, הצלת GRUB, פאניקה"
 
 msgid "Broken after update / rollback"
-msgstr "שבור לאחר עדכון / החזרה לגרסה קודמת"
+msgstr "המערכת פגומה לאחר עדכון / החזרה לגרסה קודמת"
 
 msgid "Find regressing package, downgrade, snapper rollback"
-msgstr "איתור החבילה הבעייתית, שנמוך גרסה, שחזור snapper"
+msgstr "איתור החבילה הבעייתית, הורדת גרסה, שחזור snapper"
 
 msgid "Disk full / root partition"
 msgstr "הדיסק מלא / מחיצת השורש"
 
 msgid "No space, package cache huge, snapshots eat space"
-msgstr "אין מקום, מטמון חבילות עצום, צילומי מצב אוכלים מקום"
+msgstr "אין מקום, מטמון חבילות עצום, תמונות מצב אוכלות מקום"
 
 msgid "Webcam not detected / black"
 msgstr "מצלמת הרשת לא זוהתה / תמונה שחורה"
@@ -1625,7 +1624,7 @@ msgid "Touchpad / gestures"
 msgstr "משטח מגע / מחוות"
 
 msgid "No gestures, wrong driver, palm rejection bad"
-msgstr "אין מחוות, מנהל התקן שגוי, זיהוי כף יד לקוי"
+msgstr "אין מחוות, מנהל התקן שגוי, דחיית כף היד לקויה"
 
 msgid "Printer / scanner"
 msgstr "מדפסת / סורק"
