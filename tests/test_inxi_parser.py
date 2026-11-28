@@ -4,11 +4,12 @@ The parser returns every baseline category key, also for empty or malformed
 input, so the renderers never read None.
 """
 
-import subprocess
-
 import pytest
 
-from big_hardware_info.collectors import inxi_parser
+from big_hardware_info.collectors.host_details import (
+    HostDetailsCollector,
+    add_host_details,
+)
 from big_hardware_info.collectors.inxi_parser import InxiParser
 
 BASELINE_KEYS = {
@@ -88,32 +89,34 @@ def _fake_system_network(monkeypatch) -> None:
         '{"family": "inet", "local": "192.0.2.10"},'
         '{"family": "inet6", "local": "2001:db8::10"}]}]',
         "ip route show default": "default via 192.0.2.1 dev eth0",
-        "resolvectl dns": "Link 2 (eth0): 192.0.2.53",
+        "resolvectl dns": "Global:\nLink 2 (eth0): 192.0.2.53 2001:db8::53",
     }
 
-    def fake_run(argv, **_kwargs):
-        return subprocess.CompletedProcess(argv, 0, outputs.get(" ".join(argv), ""), "")
+    def fake_run(_self, argv, timeout=30):
+        output = outputs.get(" ".join(argv))
+        return output is not None, output or "", ""
 
-    monkeypatch.setattr(inxi_parser.subprocess, "run", fake_run)
+    monkeypatch.setattr(HostDetailsCollector, "run_command", fake_run)
 
 
 def test_network_gets_system_addresses(monkeypatch) -> None:
     _fake_system_network(monkeypatch)
-    network = InxiParser().parse_full(NETWORK_FILTERED_BY_INXI)["network"]
+    parsed = InxiParser().parse_full(NETWORK_FILTERED_BY_INXI)
+    add_host_details(parsed, filter_sensitive=False)
+    network = parsed["network"]
     assert network["devices"][0]["ip"] == "192.0.2.10"
     assert network["gateway"] == "192.0.2.1"
+    assert network["dns_servers"] == ["192.0.2.53", "2001:db8::53"]
 
 
 def test_filtered_omits_system_addresses(monkeypatch) -> None:
     _fake_system_network(monkeypatch)
-    parser = InxiParser()
-    network = parser.parse_full(NETWORK_FILTERED_BY_INXI, filter_sensitive=True)[
-        "network"
-    ]
-    text = repr(network)
+    parsed = InxiParser().parse_full(NETWORK_FILTERED_BY_INXI, filter_sensitive=True)
+    add_host_details(parsed, filter_sensitive=True)
+    text = repr(parsed["network"])
     for address in ("192.0.2.10", "2001:db8::10", "192.0.2.1", "192.0.2.53"):
         assert address not in text
-    assert network["devices"][0]["IF"] == "eth0"
+    assert parsed["network"]["devices"][0]["IF"] == "eth0"
 
 
 @pytest.mark.parametrize(
@@ -198,12 +201,7 @@ def test_memory_percent_from_inxi() -> None:
     assert memory["used_percent"] == 10.4
 
 
-def test_sensor_strings_and_fans(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(
-        inxi_parser.subprocess,
-        "run",
-        lambda *a, **k: subprocess.CompletedProcess(a, 1, "", ""),
-    )
+def test_sensor_strings_and_fans() -> None:
     sensors = InxiParser()._parse_sensors_section(
         [
             {

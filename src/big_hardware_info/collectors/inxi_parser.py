@@ -1,11 +1,7 @@
 """Parse inxi JSON output into structured hardware data (no command execution)."""
 
-import contextlib
-import json
 import logging
-import os
 import re
-import subprocess
 from typing import Any
 
 logger = logging.getLogger(__name__)
@@ -650,126 +646,6 @@ class InxiParser:
         if current_device:
             result["devices"].append(current_device)
 
-        if filter_sensitive:
-            return result
-
-        # Add IP addresses from system (for devices and virtual)
-        self._add_ip_addresses(result["devices"])
-        self._add_ip_addresses(result["virtual_devices"])
-
-        # Add routing info
-        result.update(self._get_network_routing_info())
-
-        return result
-
-    def _add_ip_addresses(self, devices: list[dict[str, Any]]) -> None:
-        """Add IP addresses to network devices from system."""
-        try:
-            result = subprocess.run(
-                ["ip", "-j", "addr"],
-                capture_output=True,
-                text=True,
-                timeout=5,
-                check=False,
-            )
-
-            if result.returncode == 0:
-                data = json.loads(result.stdout)
-                ip_map = {}
-
-                for iface in data:
-                    ifname = iface.get("ifname", "")
-                    addrs = iface.get("addr_info", [])
-
-                    ipv4 = ""
-                    ipv6 = ""
-                    for addr in addrs:
-                        if addr.get("family") == "inet" and not ipv4:
-                            ipv4 = addr.get("local", "")
-                        elif addr.get("family") == "inet6" and not ipv6:
-                            ipv6 = addr.get("local", "")
-
-                    if ipv4 or ipv6:
-                        ip_map[ifname] = {"ipv4": ipv4, "ipv6": ipv6}
-
-                for device in devices:
-                    ifname = device.get("IF", device.get("name", ""))
-                    if ifname and ifname in ip_map:
-                        if not device.get("ip"):
-                            device["ip"] = ip_map[ifname]["ipv4"]
-                        if not device.get("ipv6"):
-                            device["ipv6"] = ip_map[ifname]["ipv6"]
-        except (OSError, subprocess.SubprocessError, ValueError) as e:
-            logger.debug(f"Failed to get IP addresses: {e}")
-
-    def _get_network_routing_info(self) -> dict[str, Any]:
-        """Get network routing information (gateway, DNS)."""
-        result = {"gateway": "", "dns_servers": [], "gateway_interface": ""}
-
-        try:
-            # Gateway with interface
-            gw_result = subprocess.run(
-                ["ip", "route", "show", "default"],
-                capture_output=True,
-                text=True,
-                timeout=5,
-                check=False,
-            )
-            if gw_result.returncode == 0:
-                match = re.search(
-                    r"via\s+([\d.]+)(?:\s+dev\s+(\S+))?", gw_result.stdout
-                )
-                if match:
-                    result["gateway"] = match.group(1)
-                    if match.group(2):
-                        result["gateway_interface"] = match.group(2)
-
-            # DNS - Try resolvectl first (systemd-resolved)
-            dns_found = False
-            try:
-                dns_result = subprocess.run(
-                    ["resolvectl", "dns"],
-                    capture_output=True,
-                    text=True,
-                    timeout=5,
-                    check=False,
-                )
-                if dns_result.returncode == 0:
-                    # Parse resolvectl output: "Link 2 (enp3s0): 192.168.1.1"
-                    for line in dns_result.stdout.strip().split("\n"):
-                        # Extract IPs from each line
-                        parts = line.split(":")
-                        if len(parts) >= 2:
-                            ips = parts[-1].strip().split()
-                            for ip in ips:
-                                # Validate it looks like an IP
-                                if (
-                                    re.match(r"^[\d.]+$|^[a-fA-F0-9:]+$", ip)
-                                    and ip not in result["dns_servers"]
-                                    and ip != "127.0.0.53"
-                                ):
-                                    result["dns_servers"].append(ip)
-                                    dns_found = True
-            except FileNotFoundError:
-                pass
-
-            # Fallback to resolv.conf if resolvectl didn't work
-            if not dns_found and os.path.exists("/etc/resolv.conf"):
-                with open("/etc/resolv.conf") as f:
-                    for line in f:
-                        if line.strip().startswith("nameserver"):
-                            parts = line.split()
-                            if len(parts) >= 2:
-                                dns_ip = parts[1]
-                                # Skip local resolver stub
-                                if (
-                                    dns_ip not in ("127.0.0.53", "127.0.0.1")
-                                    and dns_ip not in result["dns_servers"]
-                                ):
-                                    result["dns_servers"].append(dns_ip)
-        except (OSError, subprocess.SubprocessError) as e:
-            logger.debug(f"Failed to get routing info: {e}")
-
         return result
 
     def _parse_disk_section(
@@ -942,59 +818,7 @@ class InxiParser:
             if "Init" in cleaned:
                 result["init"] = cleaned["Init"]
 
-        # Collect additional system info
-        result.update(self._collect_extra_system_info())
-
         return result
-
-    def _collect_extra_system_info(self) -> dict[str, str]:
-        """Collect additional system information from commands."""
-        extra = {}
-
-        # Uptime
-        with contextlib.suppress(OSError, subprocess.SubprocessError):
-            result = subprocess.run(
-                ["uptime", "-p"], capture_output=True, text=True, timeout=5, check=False
-            )
-            if result.returncode == 0:
-                extra["uptime"] = result.stdout.strip().replace("up ", "")
-
-        # Hostname
-        with contextlib.suppress(OSError, subprocess.SubprocessError):
-            result = subprocess.run(
-                ["hostname"], capture_output=True, text=True, timeout=5, check=False
-            )
-            if result.returncode == 0:
-                extra["hostname"] = result.stdout.strip()
-
-        extra["session_type"] = os.environ.get("XDG_SESSION_TYPE", "")
-
-        # Shell
-        shell_name = os.environ.get("SHELL", "").split("/")[-1]
-        extra["shell"] = shell_name
-        if shell_name:
-            with contextlib.suppress(OSError, subprocess.SubprocessError):
-                result = subprocess.run(
-                    [shell_name, "--version"],
-                    capture_output=True,
-                    text=True,
-                    timeout=5,
-                    check=False,
-                )
-                if result.returncode == 0:
-                    first_line = result.stdout.strip().split("\n")[0]
-                    extra["shell"] = first_line
-
-        # Install date: the first line pacman ever logged.
-        with (
-            contextlib.suppress(OSError),
-            open("/var/log/pacman.log", encoding="utf-8", errors="replace") as log,
-        ):
-            match = re.match(r"\[(\d{4}-\d{2}-\d{2})", log.readline())
-            if match:
-                extra["install_date"] = match.group(1)
-
-        return extra
 
     def _parse_machine_section(self, items: list[dict]) -> dict[str, Any]:
         """Parse machine data from inxi JSON section."""
@@ -1173,20 +997,6 @@ class InxiParser:
                     result["fans"].append(
                         {"name": key.replace("fan-", "Fan "), "speed": speed}
                     )
-
-        # Run sensors command
-        try:
-            sensors_output = subprocess.run(
-                ["sensors"],
-                capture_output=True,
-                text=True,
-                timeout=5,
-                check=False,
-            )
-            if sensors_output.returncode == 0:
-                result["sensors_cmd"] = sensors_output.stdout.strip()
-        except (OSError, subprocess.SubprocessError) as e:
-            logger.debug(f"sensors command failed: {e}")
 
         return result
 

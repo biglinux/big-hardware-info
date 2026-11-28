@@ -237,6 +237,7 @@ def _resolve_export_data(
     """
     if filter_sensitive:
         from big_hardware_info.ai_context import redact_identifiers
+        from big_hardware_info.collectors.host_details import add_host_details
         from big_hardware_info.collectors.inxi_collector import InxiCollector
         from big_hardware_info.collectors.inxi_parser import InxiParser
 
@@ -250,6 +251,7 @@ def _resolve_export_data(
         parsed_filtered = parser.parse_full(
             filtered_inxi["data"], filter_sensitive=True
         )
+        add_host_details(parsed_filtered, filter_sensitive=True)
         export_data = dict(window.hardware_data)
         export_data.update(parsed_filtered)
         return redact_identifiers(export_data)

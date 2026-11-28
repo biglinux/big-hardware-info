@@ -17,6 +17,7 @@ from big_hardware_info.ai_context import redact_identifiers
 
 from .ai_diagnostics_collector import AiDiagnosticsCollector
 from .base_collector import BaseCollector
+from .host_details import add_host_details
 from .inxi_collector import InxiCollector
 from .inxi_parser import InxiParser
 from .logs_collector import LogsCollector
@@ -99,6 +100,7 @@ class HardwareCollector:
             parsed_data = self.inxi_parser.parse_full(
                 inxi_result["data"], filter_sensitive
             )
+            add_host_details(parsed_data, filter_sensitive)
             data.update(parsed_data)
         elif "error" in inxi_result:
             data["inxi_error"] = inxi_result["error"]
