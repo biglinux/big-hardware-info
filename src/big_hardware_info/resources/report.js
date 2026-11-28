@@ -36,99 +36,61 @@ function scrollToSection(id) {
     }
 }
 
-// Search - filters cards within sections and shows only matching items
+// Search: shows the cards and disclosures holding the text, opens a disclosure
+// with a match, and keeps the sidebar entries of the sections that match.
 function filterContent() {
-    const input = document.getElementById('searchInput');
-    const filter = input.value.trim().toUpperCase();
-    const sections = document.querySelectorAll('.section-anchor');
-    const navItems = document.querySelectorAll('.nav-item');
-
-    // If empty, show all
-    if (filter.length === 0) {
-        sections.forEach(section => {
-            section.style.display = "";
-            section.classList.remove('search-match');
-            // Show all cards
-            const cards = section.querySelectorAll('.card');
-            cards.forEach(card => card.style.display = "");
-            // Close any opened details
-            const details = section.querySelectorAll('details');
-            details.forEach(d => d.removeAttribute('data-search-opened'));
-        });
-        navItems.forEach(nav => nav.style.display = "");
-        return;
-    }
-
-    // Track which sections have matching cards
+    const filter = document.getElementById('searchInput').value.trim().toUpperCase();
+    const matches = element => element.textContent.toUpperCase().includes(filter);
+    document.querySelectorAll('details[data-search-opened]').forEach(details => {
+        details.open = false;
+        details.removeAttribute('data-search-opened');
+    });
     const matchingSections = new Set();
 
-    sections.forEach(section => {
-        let sectionHasMatch = false;
-
-        // Check section title
+    document.querySelectorAll('.section-anchor').forEach(section => {
+        section.querySelectorAll('.card, details').forEach(block => {
+            block.style.display = '';
+        });
+        section.classList.remove('search-match');
         const title = section.querySelector('h2');
-        const titleText = title ? title.textContent.toUpperCase() : '';
-        const titleMatch = titleText.indexOf(filter) > -1;
-
-        if (titleMatch) {
-            // Title matches - show entire section
-            sectionHasMatch = true;
-            const cards = section.querySelectorAll('.card');
-            cards.forEach(card => card.style.display = "");
-        } else {
-            // Check each card individually
-            const cards = section.querySelectorAll('.card');
-            cards.forEach(card => {
-                const cardText = card.textContent.toUpperCase();
-                if (cardText.indexOf(filter) > -1) {
-                    card.style.display = "";
-                    sectionHasMatch = true;
-
-                    // Expand details inside matching card
-                    const cardDetails = card.querySelectorAll('details');
-                    cardDetails.forEach(d => {
-                        if (d.textContent.toUpperCase().indexOf(filter) > -1) {
-                            d.open = true;
-                            d.setAttribute('data-search-opened', 'true');
-                        }
-                    });
-                } else {
-                    card.style.display = "none";
-                }
-            });
-        }
-
-        // Also check spec-items and other content outside cards
+        let sectionHasMatch = filter === '' || (title !== null && matches(title));
         if (!sectionHasMatch) {
-            const otherContent = section.querySelectorAll('.spec-item, .info-box, pre');
-            otherContent.forEach(el => {
-                if (el.textContent.toUpperCase().indexOf(filter) > -1) {
-                    sectionHasMatch = true;
+            // The cards and disclosures that no other card or disclosure holds.
+            const blocks = [...section.querySelectorAll('.card, details')].filter(
+                block => block.parentElement.closest('.card, details, .section-anchor') === section
+            );
+            blocks.forEach(block => {
+                if (!matches(block)) {
+                    block.style.display = 'none';
+                    return;
+                }
+                sectionHasMatch = true;
+                if (block.tagName !== 'DETAILS') {
+                    return;
+                }
+                if (!block.open) {
+                    block.open = true;
+                    block.setAttribute('data-search-opened', 'true');
+                }
+                const cards = [...block.querySelectorAll('.card')];
+                if (cards.some(matches)) {
+                    cards.filter(card => !matches(card)).forEach(card => {
+                        card.style.display = 'none';
+                    });
                 }
             });
         }
-
+        section.style.display = sectionHasMatch ? '' : 'none';
         if (sectionHasMatch) {
-            section.style.display = "";
-            section.classList.add('search-match');
             matchingSections.add(section.id);
-        } else {
-            section.style.display = "none";
-            section.classList.remove('search-match');
+            if (filter !== '') {
+                section.classList.add('search-match');
+            }
         }
     });
 
-    // Also filter sidebar navigation to match visible sections
-    navItems.forEach(nav => {
-        const href = nav.getAttribute('href');
-        if (href) {
-            const sectionId = href.replace('#', '');
-            const navText = nav.textContent.toUpperCase();
-            if (matchingSections.has(sectionId) || navText.indexOf(filter) > -1) {
-                nav.style.display = "";
-            } else {
-                nav.style.display = "none";
-            }
-        }
+    document.querySelectorAll('.nav-item').forEach(nav => {
+        const shown = matchingSections.has(nav.dataset.target) || matches(nav);
+        nav.style.display = shown ? '' : 'none';
     });
 }
