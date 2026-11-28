@@ -268,7 +268,6 @@ def monitor(monitor_data: dict[str, Any]) -> tuple[str, list[Field]]:
             (_("Min Resolution"), monitor_data.get("modes_min", "")),
             # EDID leaves an unset serial as zeros.
             (_("Serial"), "" if serial == "0000000000000" else serial),
-            (_("Driver"), monitor_data.get("driver", "")),
             (_("Mapped"), monitor_data.get("mapped", "")),
         ]
     )

@@ -415,13 +415,20 @@ class InxiParser:
                 result["monitors"].append(
                     {
                         "name": cleaned.get("Monitor", ""),
+                        "mapped": cleaned.get("mapped", ""),
                         "model": cleaned.get("model", ""),
-                        "resolution": cleaned.get("res", ""),
+                        "serial": cleaned.get("serial", ""),
+                        "built": cleaned.get("built", ""),
+                        # A scaled output has an empty "res" and a "mode" under it.
+                        "resolution": cleaned.get("res") or cleaned.get("mode", ""),
+                        "hz": cleaned.get("hz", ""),
                         "size": cleaned.get("size", ""),
                         "diagonal": cleaned.get("diag", ""),
                         "dpi": cleaned.get("dpi", ""),
                         "gamma": cleaned.get("gamma", ""),
                         "ratio": cleaned.get("ratio", ""),
+                        "modes_max": cleaned.get("max", ""),
+                        "modes_min": cleaned.get("min", ""),
                     }
                 )
 

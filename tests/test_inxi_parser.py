@@ -257,6 +257,47 @@ def test_vulkan_device_driver_version() -> None:
     ]
 
 
+@pytest.mark.parametrize(
+    ("item", "expected"),
+    [
+        # inxi 3.3.41 -Gxxx on a 27" DisplayPort monitor.
+        (
+            {
+                "008#1#2#Monitor": "DP-1",
+                "009#0#3#model": "SFPCB27180QHD",
+                "010#0#3#serial": "1234",
+                "011#1#3#res": "2560x1440",
+                "012#0#3#dpi": 108,
+                "015#1#3#modes": "",
+                "016#0#4#max": "2560x1440",
+                "017#0#4#min": "640x480",
+            },
+            {
+                "serial": "1234",
+                "resolution": "2560x1440",
+                "hz": "",
+                "modes_max": "2560x1440",
+                "modes_min": "640x480",
+            },
+        ),
+        # A scaled output: inxi leaves "res" empty and puts mode and hz under it.
+        (
+            {
+                "008#1#2#Monitor": "eDP-1",
+                "009#0#3#built": "2020",
+                "010#1#3#res": "",
+                "011#0#4#mode": "1920x1080",
+                "012#0#4#hz": 60,
+            },
+            {"built": "2020", "resolution": "1920x1080", "hz": 60},
+        ),
+    ],
+)
+def test_monitor_fields(item: dict, expected: dict) -> None:
+    monitor = InxiParser()._parse_gpu_section([item])["monitors"][0]
+    assert {key: monitor[key] for key in expected} == expected
+
+
 def test_machine_serials_by_owner() -> None:
     # Rows as inxi -Mxxx prints them; the chassis row repeats "serial".
     machine = InxiParser()._parse_machine_section(
