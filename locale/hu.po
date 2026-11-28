@@ -103,17 +103,17 @@ msgstr "mhwd:"
 msgid "Kernels"
 msgstr "Kernelek"
 
-msgid "[PCI Bus — lspci]"
-msgstr "[PCI-busz — lspci]"
+msgid "[PCI bus: lspci]"
+msgstr "[PCI-busz: lspci]"
 
-msgid "[USB Bus — lsusb]"
-msgstr "[USB-busz — lsusb]"
+msgid "[USB bus: lsusb]"
+msgstr "[USB-busz: lsusb]"
 
-msgid "[Recent Errors — dmesg]"
-msgstr "[Legutóbbi hibák — dmesg]"
+msgid "[Recent errors: dmesg]"
+msgstr "[Legutóbbi hibák: dmesg]"
 
-msgid "[Recent Errors — journal]"
-msgstr "[Legutóbbi hibák — napló]"
+msgid "[Recent errors: journal]"
+msgstr "[Legutóbbi hibák: napló]"
 
 msgid "Wi-Fi, Ethernet, Bluetooth pairing/audio."
 msgstr "Wi-Fi, Ethernet, Bluetooth párosítás/hang."
@@ -355,8 +355,8 @@ msgstr "Nem indul, nincs jogosultság, rossz téma, nincs GPU"
 msgid "Generic issue (full snapshot)"
 msgstr "Általános probléma (teljes pillanatkép)"
 
-msgid "Anything not covered — includes full report"
-msgstr "Minden, ami nincs lefedve — tartalmazza a teljes jelentést"
+msgid "Anything not covered, with the full report"
+msgstr "Minden egyéb, a teljes jelentéssel"
 
 msgid "Skip to content"
 msgstr "Ugrás a tartalomra"
@@ -698,9 +698,6 @@ msgstr "Kategória"
 
 msgid "Driver"
 msgstr "Illesztőprogram"
-
-msgid "Kernel Module"
-msgstr "Kernelmodul"
 
 msgid "Class ID"
 msgstr "Osztályazonosító"
@@ -1249,8 +1246,8 @@ msgstr "Kategóriaadatok másolása a vágólapra"
 msgid "Show prompt list (%d available)"
 msgstr "Promptlista megjelenítése (%d elérhető)"
 
-msgid "AI Help — Ready Prompts"
-msgstr "AI-segítség — kész promptok"
+msgid "AI Help: ready prompts"
+msgstr "AI-segítség: kész promptok"
 
 #, python-format
 msgid ""
@@ -1408,3 +1405,21 @@ msgstr "{percent}% használatban"
 
 msgid "No network information available"
 msgstr "Nincs elérhető hálózati információ"
+
+#, python-brace-format
+msgid "{device} on the Linux Hardware Database"
+msgstr "{device} a Linux Hardware Database oldalon"
+
+#, python-brace-format
+msgid "Fan {number}"
+msgstr "{number}. ventilátor"
+
+#, python-brace-format
+msgid "{days} day, {hours} h {minutes} min"
+msgid_plural "{days} days, {hours} h {minutes} min"
+msgstr[0] "{days} nap, {hours} óra {minutes} perc"
+msgstr[1] "{days} nap, {hours} óra {minutes} perc"
+
+#, python-brace-format
+msgid "{hours} h {minutes} min"
+msgstr "{hours} óra {minutes} perc"

@@ -104,17 +104,17 @@ msgstr "mhwd:"
 msgid "Kernels"
 msgstr "קרנלים"
 
-msgid "[PCI Bus — lspci]"
-msgstr "[אפיק PCI — lspci]"
+msgid "[PCI bus: lspci]"
+msgstr "[אפיק PCI: lspci]"
 
-msgid "[USB Bus — lsusb]"
-msgstr "[אפיק USB — lsusb]"
+msgid "[USB bus: lsusb]"
+msgstr "[אפיק USB: lsusb]"
 
-msgid "[Recent Errors — dmesg]"
-msgstr "[שגיאות אחרונות — dmesg]"
+msgid "[Recent errors: dmesg]"
+msgstr "[שגיאות אחרונות: dmesg]"
 
-msgid "[Recent Errors — journal]"
-msgstr "[שגיאות אחרונות — יומן]"
+msgid "[Recent errors: journal]"
+msgstr "[שגיאות אחרונות: יומן]"
 
 msgid "Wi-Fi, Ethernet, Bluetooth pairing/audio."
 msgstr "רשת Wi-Fi, אתרנט, זיווג ושמע בבלוטות'."
@@ -344,8 +344,8 @@ msgstr "לא נפתח, אין הרשאות, ערכת נושא שגויה, אין
 msgid "Generic issue (full snapshot)"
 msgstr "בעיה כללית (תמונת מצב מלאה)"
 
-msgid "Anything not covered — includes full report"
-msgstr "כל מה שלא מכוסה — כולל דוח מלא"
+msgid "Anything not covered, with the full report"
+msgstr "כל מה שלא מכוסה, כולל דוח מלא"
 
 msgid "Skip to content"
 msgstr "דילוג לתוכן"
@@ -681,9 +681,6 @@ msgstr "קטגוריה"
 
 msgid "Driver"
 msgstr "מנהל התקן"
-
-msgid "Kernel Module"
-msgstr "מודול קרנל"
 
 msgid "Class ID"
 msgstr "מזהה מחלקה"
@@ -1228,8 +1225,8 @@ msgstr "העתקת נתוני הקטגוריה ללוח הגזירים"
 msgid "Show prompt list (%d available)"
 msgstr "הצגת רשימת ההנחיות (%d זמינות)"
 
-msgid "AI Help — Ready Prompts"
-msgstr "עזרת בינה מלאכותית — הנחיות מוכנות"
+msgid "AI Help: ready prompts"
+msgstr "עזרת בינה מלאכותית: הנחיות מוכנות"
 
 #, python-format
 msgid ""
@@ -1388,3 +1385,23 @@ msgstr "{percent}% בשימוש"
 
 msgid "No network information available"
 msgstr "אין מידע זמין על הרשת"
+
+#, python-brace-format
+msgid "{device} on the Linux Hardware Database"
+msgstr "{device} במאגר החומרה של לינוקס"
+
+#, python-brace-format
+msgid "Fan {number}"
+msgstr "מאוורר {number}"
+
+#, python-brace-format
+msgid "{days} day, {hours} h {minutes} min"
+msgid_plural "{days} days, {hours} h {minutes} min"
+msgstr[0] "{days} יום, {hours} שע׳ {minutes} דק׳"
+msgstr[1] "{days} ימים, {hours} שע׳ {minutes} דק׳"
+msgstr[2] "{days} ימים, {hours} שע׳ {minutes} דק׳"
+msgstr[3] "{days} ימים, {hours} שע׳ {minutes} דק׳"
+
+#, python-brace-format
+msgid "{hours} h {minutes} min"
+msgstr "{hours} שע׳ {minutes} דק׳"

@@ -981,7 +981,7 @@ def _generic(data: dict[str, Any], ctx: str, lang: str) -> Prompt:
         "generic",
         "other",
         _("Generic issue (full snapshot)"),
-        _("Anything not covered — includes full report"),
+        _("Anything not covered, with the full report"),
         body,
         ("generic", "other", "snapshot"),
     )

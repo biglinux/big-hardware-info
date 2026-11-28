@@ -103,17 +103,17 @@ msgstr "mhwd:"
 msgid "Kernels"
 msgstr "Kernel"
 
-msgid "[PCI Bus — lspci]"
-msgstr "[Bus PCI — lspci]"
+msgid "[PCI bus: lspci]"
+msgstr "[Bus PCI: lspci]"
 
-msgid "[USB Bus — lsusb]"
-msgstr "[Bus USB — lsusb]"
+msgid "[USB bus: lsusb]"
+msgstr "[Bus USB: lsusb]"
 
-msgid "[Recent Errors — dmesg]"
-msgstr "[Errori recenti — dmesg]"
+msgid "[Recent errors: dmesg]"
+msgstr "[Errori recenti: dmesg]"
 
-msgid "[Recent Errors — journal]"
-msgstr "[Errori recenti — journal]"
+msgid "[Recent errors: journal]"
+msgstr "[Errori recenti: journal]"
 
 msgid "Wi-Fi, Ethernet, Bluetooth pairing/audio."
 msgstr "Wi-Fi, Ethernet, accoppiamento/audio Bluetooth."
@@ -351,8 +351,8 @@ msgstr "Non si avvia, nessun permesso, tema sbagliato, nessuna GPU"
 msgid "Generic issue (full snapshot)"
 msgstr "Problema generico (snapshot completo)"
 
-msgid "Anything not covered — includes full report"
-msgstr "Tutto il resto — include il rapporto completo"
+msgid "Anything not covered, with the full report"
+msgstr "Tutto il resto, con il rapporto completo"
 
 msgid "Skip to content"
 msgstr "Vai al contenuto"
@@ -693,9 +693,6 @@ msgstr "Categoria"
 
 msgid "Driver"
 msgstr "Driver"
-
-msgid "Kernel Module"
-msgstr "Modulo del kernel"
 
 msgid "Class ID"
 msgstr "ID classe"
@@ -1244,8 +1241,8 @@ msgstr "Copia i dati della categoria negli appunti"
 msgid "Show prompt list (%d available)"
 msgstr "Mostra l'elenco dei prompt (%d disponibili)"
 
-msgid "AI Help — Ready Prompts"
-msgstr "Aiuto IA — Prompt pronti"
+msgid "AI Help: ready prompts"
+msgstr "Aiuto IA: prompt pronti"
 
 #, python-format
 msgid ""
@@ -1402,3 +1399,21 @@ msgstr "{percent}% in uso"
 
 msgid "No network information available"
 msgstr "Nessuna informazione di rete disponibile"
+
+#, python-brace-format
+msgid "{device} on the Linux Hardware Database"
+msgstr "{device} su Linux Hardware Database"
+
+#, python-brace-format
+msgid "Fan {number}"
+msgstr "Ventola {number}"
+
+#, python-brace-format
+msgid "{days} day, {hours} h {minutes} min"
+msgid_plural "{days} days, {hours} h {minutes} min"
+msgstr[0] "{days} giorno, {hours} h {minutes} min"
+msgstr[1] "{days} giorni, {hours} h {minutes} min"
+
+#, python-brace-format
+msgid "{hours} h {minutes} min"
+msgstr "{hours} h {minutes} min"

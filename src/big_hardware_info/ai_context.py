@@ -380,11 +380,11 @@ def _bus_block(lines: list[str], data: dict[str, Any]) -> None:
     if not lspci and not lsusb:
         return
     if lspci:
-        lines.append(_("[PCI Bus — lspci]"))
+        lines.append(_("[PCI bus: lspci]"))
         lines.extend(lspci.splitlines())
         lines.append("")
     if lsusb:
-        lines.append(_("[USB Bus — lsusb]"))
+        lines.append(_("[USB bus: lsusb]"))
         lines.extend(lsusb.splitlines())
         lines.append("")
 
@@ -400,12 +400,12 @@ def _errors_block(
         raw_lines: Iterable[str] = section.get("errors") or []
         if not raw_lines:
             raw_lines = (section.get("raw") or "").splitlines()
-        title = _("[Recent Errors — dmesg]")
+        title = _("[Recent errors: dmesg]")
         clean = list(raw_lines)
     else:
         section = logs.get("journal_errors") or {}
         raw_lines = (section.get("raw") or "").splitlines()
-        title = _("[Recent Errors — journal]")
+        title = _("[Recent errors: journal]")
         clean = [_JOURNAL_PREFIX_RE.sub("", line) for line in raw_lines]
 
     deduped = _dedupe_errors(clean, MAX_ERROR_LINES)

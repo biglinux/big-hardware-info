@@ -95,7 +95,7 @@ class AiHelpRenderer(SectionRenderer):
         wrapper = ui.box(vertical=True, spacing=8)
         wrapper.set_margin_bottom(12)
 
-        heading = ui.title(_("AI Help — Ready Prompts"))
+        heading = ui.title(_("AI Help: ready prompts"))
         heading.set_xalign(0)
 
         subtitle = ui.label(

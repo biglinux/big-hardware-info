@@ -103,17 +103,17 @@ msgstr "mhwd:"
 msgid "Kernels"
 msgstr "Πυρήνες"
 
-msgid "[PCI Bus — lspci]"
-msgstr "[Δίαυλος PCI — lspci]"
+msgid "[PCI bus: lspci]"
+msgstr "[Δίαυλος PCI: lspci]"
 
-msgid "[USB Bus — lsusb]"
-msgstr "[Δίαυλος USB — lsusb]"
+msgid "[USB bus: lsusb]"
+msgstr "[Δίαυλος USB: lsusb]"
 
-msgid "[Recent Errors — dmesg]"
-msgstr "[Πρόσφατα σφάλματα — dmesg]"
+msgid "[Recent errors: dmesg]"
+msgstr "[Πρόσφατα σφάλματα: dmesg]"
 
-msgid "[Recent Errors — journal]"
-msgstr "[Πρόσφατα σφάλματα — ημερολόγιο]"
+msgid "[Recent errors: journal]"
+msgstr "[Πρόσφατα σφάλματα: ημερολόγιο]"
 
 msgid "Wi-Fi, Ethernet, Bluetooth pairing/audio."
 msgstr "Wi-Fi, Ethernet, σύζευξη/ήχος Bluetooth."
@@ -361,8 +361,8 @@ msgstr "Δεν εκκινεί, χωρίς άδειες, λάθος θέμα, χ�
 msgid "Generic issue (full snapshot)"
 msgstr "Γενικό ζήτημα (πλήρες στιγμιότυπο)"
 
-msgid "Anything not covered — includes full report"
-msgstr "Οτιδήποτε δεν καλύπτεται — περιλαμβάνει πλήρη αναφορά"
+msgid "Anything not covered, with the full report"
+msgstr "Οτιδήποτε άλλο, με την πλήρη αναφορά"
 
 msgid "Skip to content"
 msgstr "Μετάβαση στο περιεχόμενο"
@@ -703,9 +703,6 @@ msgstr "Κατηγορία"
 
 msgid "Driver"
 msgstr "Πρόγραμμα οδήγησης"
-
-msgid "Kernel Module"
-msgstr "Μονάδα πυρήνα"
 
 msgid "Class ID"
 msgstr "Αναγνωριστικό κλάσης"
@@ -1257,8 +1254,8 @@ msgstr "Αντιγραφή δεδομένων κατηγορίας στο πρό
 msgid "Show prompt list (%d available)"
 msgstr "Εμφάνιση λίστας προτροπών (%d διαθέσιμες)"
 
-msgid "AI Help — Ready Prompts"
-msgstr "Βοήθεια AI — Έτοιμες προτροπές"
+msgid "AI Help: ready prompts"
+msgstr "Βοήθεια AI: έτοιμες προτροπές"
 
 #, python-format
 msgid ""
@@ -1417,3 +1414,21 @@ msgstr "{percent}% σε χρήση"
 
 msgid "No network information available"
 msgstr "Δεν είναι διαθέσιμες πληροφορίες δικτύου"
+
+#, python-brace-format
+msgid "{device} on the Linux Hardware Database"
+msgstr "{device} στη Βάση Δεδομένων Υλικού Linux"
+
+#, python-brace-format
+msgid "Fan {number}"
+msgstr "Ανεμιστήρας {number}"
+
+#, python-brace-format
+msgid "{days} day, {hours} h {minutes} min"
+msgid_plural "{days} days, {hours} h {minutes} min"
+msgstr[0] "{days} ημέρα, {hours} ώρ. {minutes} λεπ."
+msgstr[1] "{days} ημέρες, {hours} ώρ. {minutes} λεπ."
+
+#, python-brace-format
+msgid "{hours} h {minutes} min"
+msgstr "{hours} ώρ. {minutes} λεπ."

@@ -46,7 +46,7 @@ class HtmlGenerator:
             ),
             str(self.data.get("system", {}).get("distro", "")),
         ]
-        subject = " — ".join(part for part in subject_parts if part)
+        subject = ", ".join(part for part in subject_parts if part)
         subject = f'<p class="report-subject">{subject}</p>' if subject else ""
 
         timestamp = datetime.now().astimezone().strftime("%Y-%m-%d %H:%M")

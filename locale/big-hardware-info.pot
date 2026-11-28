@@ -105,16 +105,16 @@ msgstr ""
 msgid "Kernels"
 msgstr ""
 
-msgid "[PCI Bus — lspci]"
+msgid "[PCI bus: lspci]"
 msgstr ""
 
-msgid "[USB Bus — lsusb]"
+msgid "[USB bus: lsusb]"
 msgstr ""
 
-msgid "[Recent Errors — dmesg]"
+msgid "[Recent errors: dmesg]"
 msgstr ""
 
-msgid "[Recent Errors — journal]"
+msgid "[Recent errors: journal]"
 msgstr ""
 
 msgid "Wi-Fi, Ethernet, Bluetooth pairing/audio."
@@ -345,7 +345,7 @@ msgstr ""
 msgid "Generic issue (full snapshot)"
 msgstr ""
 
-msgid "Anything not covered — includes full report"
+msgid "Anything not covered, with the full report"
 msgstr ""
 
 msgid "Skip to content"
@@ -660,9 +660,6 @@ msgid "Category"
 msgstr ""
 
 msgid "Driver"
-msgstr ""
-
-msgid "Kernel Module"
 msgstr ""
 
 msgid "Class ID"
@@ -1196,7 +1193,7 @@ msgstr ""
 msgid "Show prompt list (%d available)"
 msgstr ""
 
-msgid "AI Help — Ready Prompts"
+msgid "AI Help: ready prompts"
 msgstr ""
 
 #, python-format
@@ -1344,4 +1341,22 @@ msgid "{percent}% in use"
 msgstr ""
 
 msgid "No network information available"
+msgstr ""
+
+#, python-brace-format
+msgid "{device} on the Linux Hardware Database"
+msgstr ""
+
+#, python-brace-format
+msgid "Fan {number}"
+msgstr ""
+
+#, python-brace-format
+msgid "{days} day, {hours} h {minutes} min"
+msgid_plural "{days} days, {hours} h {minutes} min"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-brace-format
+msgid "{hours} h {minutes} min"
 msgstr ""

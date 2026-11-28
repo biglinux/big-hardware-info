@@ -103,17 +103,17 @@ msgstr "mhwd:"
 msgid "Kernels"
 msgstr "Kernelid"
 
-msgid "[PCI Bus — lspci]"
-msgstr "[PCI-siin — lspci]"
+msgid "[PCI bus: lspci]"
+msgstr "[PCI-siin: lspci]"
 
-msgid "[USB Bus — lsusb]"
-msgstr "[USB-siin — lsusb]"
+msgid "[USB bus: lsusb]"
+msgstr "[USB-siin: lsusb]"
 
-msgid "[Recent Errors — dmesg]"
-msgstr "[Viimased vead — dmesg]"
+msgid "[Recent errors: dmesg]"
+msgstr "[Viimased vead: dmesg]"
 
-msgid "[Recent Errors — journal]"
-msgstr "[Viimased vead — journal]"
+msgid "[Recent errors: journal]"
+msgstr "[Viimased vead: journal]"
 
 msgid "Wi-Fi, Ethernet, Bluetooth pairing/audio."
 msgstr "Wi-Fi, Ethernet, Bluetoothi sidumine/heli."
@@ -348,8 +348,8 @@ msgstr "Ei käivitu, pole õigusi, vale teema, pole GPU-d"
 msgid "Generic issue (full snapshot)"
 msgstr "Üldine probleem (täielik hetktõmmis)"
 
-msgid "Anything not covered — includes full report"
-msgstr "Kõik muu — sisaldab täielikku aruannet"
+msgid "Anything not covered, with the full report"
+msgstr "Kõik muu, koos täieliku aruandega"
 
 msgid "Skip to content"
 msgstr "Liigu sisu juurde"
@@ -689,9 +689,6 @@ msgstr "Kategooria"
 
 msgid "Driver"
 msgstr "Draiver"
-
-msgid "Kernel Module"
-msgstr "Kerneli moodul"
 
 msgid "Class ID"
 msgstr "Klassi ID"
@@ -1238,8 +1235,8 @@ msgstr "Kopeeri kategooria andmed lõikelauale"
 msgid "Show prompt list (%d available)"
 msgstr "Kuva viipade loend (%d saadaval)"
 
-msgid "AI Help — Ready Prompts"
-msgstr "AI-abi — valmis viibad"
+msgid "AI Help: ready prompts"
+msgstr "AI-abi: valmis viibad"
 
 #, python-format
 msgid ""
@@ -1396,3 +1393,21 @@ msgstr "{percent}% kasutusel"
 
 msgid "No network information available"
 msgstr "Võrguteave pole saadaval"
+
+#, python-brace-format
+msgid "{device} on the Linux Hardware Database"
+msgstr "{device} andmebaasis Linux Hardware Database"
+
+#, python-brace-format
+msgid "Fan {number}"
+msgstr "Ventilaator {number}"
+
+#, python-brace-format
+msgid "{days} day, {hours} h {minutes} min"
+msgid_plural "{days} days, {hours} h {minutes} min"
+msgstr[0] "{days} päev, {hours} h {minutes} min"
+msgstr[1] "{days} päeva, {hours} h {minutes} min"
+
+#, python-brace-format
+msgid "{hours} h {minutes} min"
+msgstr "{hours} h {minutes} min"

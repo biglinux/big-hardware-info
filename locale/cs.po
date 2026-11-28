@@ -103,17 +103,17 @@ msgstr "mhwd:"
 msgid "Kernels"
 msgstr "Jádra"
 
-msgid "[PCI Bus — lspci]"
-msgstr "[PCI sběrnice — lspci]"
+msgid "[PCI bus: lspci]"
+msgstr "[PCI sběrnice: lspci]"
 
-msgid "[USB Bus — lsusb]"
-msgstr "[USB sběrnice — lsusb]"
+msgid "[USB bus: lsusb]"
+msgstr "[USB sběrnice: lsusb]"
 
-msgid "[Recent Errors — dmesg]"
-msgstr "[Poslední chyby — dmesg]"
+msgid "[Recent errors: dmesg]"
+msgstr "[Poslední chyby: dmesg]"
 
-msgid "[Recent Errors — journal]"
-msgstr "[Poslední chyby — deník]"
+msgid "[Recent errors: journal]"
+msgstr "[Poslední chyby: deník]"
 
 msgid "Wi-Fi, Ethernet, Bluetooth pairing/audio."
 msgstr "Wi-Fi, Ethernet, párování Bluetooth/audio."
@@ -349,8 +349,8 @@ msgstr "Nespustí se, chybí oprávnění, špatný motiv, bez GPU"
 msgid "Generic issue (full snapshot)"
 msgstr "Obecný problém (úplný snímek)"
 
-msgid "Anything not covered — includes full report"
-msgstr "Cokoli, co není pokryto — zahrnuje úplnou zprávu"
+msgid "Anything not covered, with the full report"
+msgstr "Cokoli dalšího, s úplnou zprávou"
 
 msgid "Skip to content"
 msgstr "Přeskočit na obsah"
@@ -689,9 +689,6 @@ msgstr "Kategorie"
 
 msgid "Driver"
 msgstr "Ovladač"
-
-msgid "Kernel Module"
-msgstr "Jádrový modul"
 
 msgid "Class ID"
 msgstr "ID třídy"
@@ -1239,8 +1236,8 @@ msgstr "Kopírovat data kategorie do schránky"
 msgid "Show prompt list (%d available)"
 msgstr "Zobrazit seznam výzev (%d k dispozici)"
 
-msgid "AI Help — Ready Prompts"
-msgstr "Pomoc od AI — připravené výzvy"
+msgid "AI Help: ready prompts"
+msgstr "Pomoc od AI: připravené výzvy"
 
 #, python-format
 msgid ""
@@ -1401,3 +1398,22 @@ msgstr "Využito {percent} %"
 
 msgid "No network information available"
 msgstr "Žádné informace o síti nejsou k dispozici"
+
+#, python-brace-format
+msgid "{device} on the Linux Hardware Database"
+msgstr "{device} v databázi hardwaru Linuxu"
+
+#, python-brace-format
+msgid "Fan {number}"
+msgstr "Ventilátor {number}"
+
+#, python-brace-format
+msgid "{days} day, {hours} h {minutes} min"
+msgid_plural "{days} days, {hours} h {minutes} min"
+msgstr[0] "{days} den, {hours} h {minutes} min"
+msgstr[1] "{days} dny, {hours} h {minutes} min"
+msgstr[2] "{days} dní, {hours} h {minutes} min"
+
+#, python-brace-format
+msgid "{hours} h {minutes} min"
+msgstr "{hours} h {minutes} min"

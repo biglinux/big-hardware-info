@@ -103,17 +103,17 @@ msgstr "mhwd:"
 msgid "Kernels"
 msgstr "Kjerner"
 
-msgid "[PCI Bus — lspci]"
-msgstr "[PCI-buss — lspci]"
+msgid "[PCI bus: lspci]"
+msgstr "[PCI-buss: lspci]"
 
-msgid "[USB Bus — lsusb]"
-msgstr "[USB-buss — lsusb]"
+msgid "[USB bus: lsusb]"
+msgstr "[USB-buss: lsusb]"
 
-msgid "[Recent Errors — dmesg]"
-msgstr "[Nyeste feil — dmesg]"
+msgid "[Recent errors: dmesg]"
+msgstr "[Nyeste feil: dmesg]"
 
-msgid "[Recent Errors — journal]"
-msgstr "[Nyeste feil — journal]"
+msgid "[Recent errors: journal]"
+msgstr "[Nyeste feil: journal]"
 
 msgid "Wi-Fi, Ethernet, Bluetooth pairing/audio."
 msgstr "Wi-Fi, Ethernet, Bluetooth-paring/lyd."
@@ -347,8 +347,8 @@ msgstr "Vil ikke starte, ingen tillatelser, feil tema, ingen GPU"
 msgid "Generic issue (full snapshot)"
 msgstr "Generelt problem (fullstendig øyeblikksbilde)"
 
-msgid "Anything not covered — includes full report"
-msgstr "Alt som ikke er dekket — inkluderer full rapport"
+msgid "Anything not covered, with the full report"
+msgstr "Alt annet, med full rapport"
 
 msgid "Skip to content"
 msgstr "Hopp til innhold"
@@ -684,9 +684,6 @@ msgstr "Kategori"
 
 msgid "Driver"
 msgstr "Driver"
-
-msgid "Kernel Module"
-msgstr "Kjernemodul"
 
 msgid "Class ID"
 msgstr "Klasse-ID"
@@ -1233,8 +1230,8 @@ msgstr "Kopier kategoridata til utklippstavlen"
 msgid "Show prompt list (%d available)"
 msgstr "Vis liste over ledetekster (%d tilgjengelige)"
 
-msgid "AI Help — Ready Prompts"
-msgstr "AI-hjelp — ferdige ledetekster"
+msgid "AI Help: ready prompts"
+msgstr "AI-hjelp: ferdige ledetekster"
 
 #, python-format
 msgid ""
@@ -1392,3 +1389,21 @@ msgstr "{percent} % i bruk"
 
 msgid "No network information available"
 msgstr "Ingen nettverksinformasjon tilgjengelig"
+
+#, python-brace-format
+msgid "{device} on the Linux Hardware Database"
+msgstr "{device} på Linux Hardware Database"
+
+#, python-brace-format
+msgid "Fan {number}"
+msgstr "Vifte {number}"
+
+#, python-brace-format
+msgid "{days} day, {hours} h {minutes} min"
+msgid_plural "{days} days, {hours} h {minutes} min"
+msgstr[0] "{days} dag, {hours} t {minutes} min"
+msgstr[1] "{days} dager, {hours} t {minutes} min"
+
+#, python-brace-format
+msgid "{hours} h {minutes} min"
+msgstr "{hours} t {minutes} min"

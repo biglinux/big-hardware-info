@@ -103,17 +103,17 @@ msgstr "mhwd:"
 msgid "Kernels"
 msgstr "Kjarnar"
 
-msgid "[PCI Bus — lspci]"
-msgstr "[PCI-gagnabraut — lspci]"
+msgid "[PCI bus: lspci]"
+msgstr "[PCI-gagnabraut: lspci]"
 
-msgid "[USB Bus — lsusb]"
-msgstr "[USB-gagnabraut — lsusb]"
+msgid "[USB bus: lsusb]"
+msgstr "[USB-gagnabraut: lsusb]"
 
-msgid "[Recent Errors — dmesg]"
-msgstr "[Nýlegar villur — dmesg]"
+msgid "[Recent errors: dmesg]"
+msgstr "[Nýlegar villur: dmesg]"
 
-msgid "[Recent Errors — journal]"
-msgstr "[Nýlegar villur — dagbók]"
+msgid "[Recent errors: journal]"
+msgstr "[Nýlegar villur: dagbók]"
 
 msgid "Wi-Fi, Ethernet, Bluetooth pairing/audio."
 msgstr "Wi-Fi, Ethernet, Bluetooth-pörun/-hljóð."
@@ -343,8 +343,8 @@ msgstr "Ræsist ekki, engar heimildir, rangt þema, ekkert GPU"
 msgid "Generic issue (full snapshot)"
 msgstr "Almennt vandamál (heildarmynd)"
 
-msgid "Anything not covered — includes full report"
-msgstr "Allt annað — inniheldur heildarskýrslu"
+msgid "Anything not covered, with the full report"
+msgstr "Allt annað, með heildarskýrslu"
 
 msgid "Skip to content"
 msgstr "Fara í efni"
@@ -678,9 +678,6 @@ msgstr "Flokkur"
 
 msgid "Driver"
 msgstr "Rekill"
-
-msgid "Kernel Module"
-msgstr "Kjarnaeining"
 
 msgid "Class ID"
 msgstr "Auðkenni flokks"
@@ -1229,8 +1226,8 @@ msgstr "Afrita gögn flokks á klippispjald"
 msgid "Show prompt list (%d available)"
 msgstr "Sýna lista yfir fyrirmæli (%d í boði)"
 
-msgid "AI Help — Ready Prompts"
-msgstr "Gervigreindaraðstoð — tilbúin fyrirmæli"
+msgid "AI Help: ready prompts"
+msgstr "Gervigreindaraðstoð: tilbúin fyrirmæli"
 
 #, python-format
 msgid ""
@@ -1386,3 +1383,21 @@ msgstr "{percent}% í notkun"
 
 msgid "No network information available"
 msgstr "Engar netupplýsingar tiltækar"
+
+#, python-brace-format
+msgid "{device} on the Linux Hardware Database"
+msgstr "{device} í Linux Hardware Database"
+
+#, python-brace-format
+msgid "Fan {number}"
+msgstr "Vifta {number}"
+
+#, python-brace-format
+msgid "{days} day, {hours} h {minutes} min"
+msgid_plural "{days} days, {hours} h {minutes} min"
+msgstr[0] "{days} dagur, {hours} klst. {minutes} mín."
+msgstr[1] "{days} dagar, {hours} klst. {minutes} mín."
+
+#, python-brace-format
+msgid "{hours} h {minutes} min"
+msgstr "{hours} klst. {minutes} mín."

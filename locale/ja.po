@@ -103,17 +103,17 @@ msgstr "mhwd:"
 msgid "Kernels"
 msgstr "カーネル"
 
-msgid "[PCI Bus — lspci]"
-msgstr "[PCIバス — lspci]"
+msgid "[PCI bus: lspci]"
+msgstr "[PCIバス: lspci]"
 
-msgid "[USB Bus — lsusb]"
-msgstr "[USBバス — lsusb]"
+msgid "[USB bus: lsusb]"
+msgstr "[USBバス: lsusb]"
 
-msgid "[Recent Errors — dmesg]"
-msgstr "[最近のエラー — dmesg]"
+msgid "[Recent errors: dmesg]"
+msgstr "[最近のエラー: dmesg]"
 
-msgid "[Recent Errors — journal]"
-msgstr "[最近のエラー — ジャーナル]"
+msgid "[Recent errors: journal]"
+msgstr "[最近のエラー: ジャーナル]"
 
 msgid "Wi-Fi, Ethernet, Bluetooth pairing/audio."
 msgstr "Wi-Fi、Ethernet、Bluetoothペアリング/オーディオ。"
@@ -356,8 +356,8 @@ msgstr "起動しない、権限がない、テーマが間違っている、GPU
 msgid "Generic issue (full snapshot)"
 msgstr "一般的な問題（フルスナップショット）"
 
-msgid "Anything not covered — includes full report"
-msgstr "上記以外の問題 — 完全なレポートを含む"
+msgid "Anything not covered, with the full report"
+msgstr "上記以外の問題、完全なレポート付き"
 
 msgid "Skip to content"
 msgstr "コンテンツへスキップ"
@@ -693,9 +693,6 @@ msgstr "カテゴリ"
 
 msgid "Driver"
 msgstr "ドライバー"
-
-msgid "Kernel Module"
-msgstr "カーネルモジュール"
 
 msgid "Class ID"
 msgstr "クラスID"
@@ -1243,8 +1240,8 @@ msgstr "カテゴリーデータをクリップボードにコピー"
 msgid "Show prompt list (%d available)"
 msgstr "プロンプト一覧を表示 (%d 件)"
 
-msgid "AI Help — Ready Prompts"
-msgstr "AIヘルプ — 定型プロンプト"
+msgid "AI Help: ready prompts"
+msgstr "AIヘルプ: 定型プロンプト"
 
 #, python-format
 msgid ""
@@ -1400,3 +1397,20 @@ msgstr "{percent}% 使用中"
 
 msgid "No network information available"
 msgstr "ネットワーク情報は利用できません"
+
+#, python-brace-format
+msgid "{device} on the Linux Hardware Database"
+msgstr "Linuxハードウェアデータベースの{device}"
+
+#, python-brace-format
+msgid "Fan {number}"
+msgstr "ファン {number}"
+
+#, python-brace-format
+msgid "{days} day, {hours} h {minutes} min"
+msgid_plural "{days} days, {hours} h {minutes} min"
+msgstr[0] "{days}日、{hours}時間{minutes}分"
+
+#, python-brace-format
+msgid "{hours} h {minutes} min"
+msgstr "{hours}時間{minutes}分"
