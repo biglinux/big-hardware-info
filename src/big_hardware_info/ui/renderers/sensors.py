@@ -51,29 +51,20 @@ class SensorsRenderer(SectionRenderer):
         # Temperature sensors from inxi
         temps = sensors_data.get("temps", [])
         if temps:
-            self._add_section_title(_("System Temperatures"))
+            self.section_title(_("System Temperatures"))
             self._render_temps_flow(temps)
 
         # Fan speeds
         fans = sensors_data.get("fans", [])
         if fans:
-            self._add_section_title(_("Fan Speeds"))
+            self.section_title(_("Fan Speeds"))
             self._render_fans_flow(fans)
 
         # Sensors command output (detailed)
         sensors_cmd = sensors_data.get("sensors_cmd", "")
         if sensors_cmd:
-            self._add_section_title(_("Detailed Sensor Data (sensors)"))
+            self.section_title(_("Detailed Sensor Data (sensors)"))
             self._render_sensors_cmd(sensors_cmd)
-
-    def _add_section_title(self, title: str) -> None:
-        """Add a section title."""
-        lbl = Gtk.Label(label=title)
-        lbl.add_css_class("title-4")
-        lbl.set_halign(Gtk.Align.START)
-        lbl.set_margin_top(12)
-        lbl.set_margin_bottom(8)
-        self.container.append(lbl)
 
     def _render_temps_flow(self, temps: list[dict]) -> None:
         """Render temperature sensors in a flow box."""

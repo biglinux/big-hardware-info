@@ -18,6 +18,7 @@ from big_hardware_info.section_fields import (
     battery,
     battery_charge,
     battery_status,
+    bluetooth_device,
     charge_level,
     cpu_overview,
     cpu_technical,
@@ -25,6 +26,8 @@ from big_hardware_info.section_fields import (
     gpu_device,
     graphics_stack,
     is_pci_infrastructure,
+    is_system_usb,
+    lsusb_device,
     machine,
     memory_array,
     memory_module,
@@ -36,6 +39,9 @@ from big_hardware_info.section_fields import (
     pci_inxi_lookup,
     system_overview,
     usage_level,
+    usb_device,
+    webcam,
+    webcams,
 )
 from big_hardware_info.section_fields import drive as drive_fields
 from big_hardware_info.terminal_syntax import winning_tags
@@ -1003,179 +1009,63 @@ class HtmlGenerator:
 
     def _render_bluetooth(self, data: dict[str, Any]) -> str:
         """Render Bluetooth section."""
-        html = []
         devices = data.get("devices", [])
-
         if not devices:
             return self._render_no_data(_("No Bluetooth devices found"))
-
-        for device in devices:
-            chip_id = device.get("chip_id", "")
-            info_link = self._create_info_link(
-                chip_id, "usb"
-            )  # Bluetooth typically uses USB
-
-            # Get status badge
-            status = device.get("status", "")
-            status_badge = ""
-            if status:
-                badge_class = (
-                    "success-badge"
-                    if "up" in status.lower() or "running" in status.lower()
-                    else ""
-                )
-                status_badge = (
-                    f'<div class="device-badge {badge_class}">{status.upper()}</div>'
-                )
-
-            html.append(f"""
-            <div class="card" style="margin-bottom: 12px;">
-                <div class="box-horizontal" style="justify-content: space-between; margin-bottom: 8px; align-items: center;">
-                    <div class="heading">{device.get("name", _("Unknown Device"))}</div>
-                    <div style="display: flex; gap: 8px; align-items: center;">
-                        {status_badge}
-                        {info_link}
-                    </div>
-                </div>
-                <div class="box-horizontal" style="gap: 16px;">
-                    {self._create_spec_item(_("Driver"), device.get("driver", _("N/A")))}
-                    {self._create_spec_item(_("Bus ID"), device.get("bus_id", _("N/A")))}
-                    {self._create_spec_item(_("Chip ID"), chip_id)}
-                </div>
-            </div>
-            """)
-        return "\n".join(html)
+        return "\n".join(
+            self._device_card(*bluetooth_device(device), {**device, "type": "USB"})
+            for device in devices
+        )
 
     def _render_usb(self, data: dict[str, Any]) -> str:
         """Render USB section preferring inxi data."""
-        html = []
-
-        # Prefer inxi data over lsusb
-        full_data = self.data
-        usb_inxi = full_data.get("usb_inxi", {})
-
+        usb_inxi = self.data.get("usb_inxi", {})
         if usb_inxi.get("devices") or usb_inxi.get("hubs"):
-            devices = usb_inxi.get("devices", [])
-            hubs = usb_inxi.get("hubs", [])
-
-            # Connected Devices Section
+            devices, hubs = usb_inxi.get("devices", []), usb_inxi.get("hubs", [])
+            html = []
             if devices:
                 html.append(
                     f'<div class="title-4" style="margin-bottom: 12px;">{_("Connected Devices")}</div>'
                 )
-                for device in devices:
-                    html.append(self._render_usb_item(device))
-
-            # USB Hubs in Expander
+            html += [self._usb_card(*usb_device(device), device) for device in devices]
             if hubs:
-                hub_html = []
-                for hub in hubs:
-                    hub_html.append(self._render_usb_item(hub))
                 html.append(
                     self._create_expander(
                         f"{_('USB Hubs & Controllers')} ({len(hubs)})",
-                        "\n".join(hub_html),
+                        "\n".join(
+                            self._usb_card(*usb_device(hub), hub) for hub in hubs
+                        ),
                     )
                 )
+            return "\n".join(html)
 
-            return (
-                "\n".join(html)
-                if html
-                else self._render_no_data(_("No USB devices found"))
-            )
-
-        # Fallback to lsusb data
         devices = data.get("devices", [])
-
         if not devices:
             return self._render_no_data(_("No USB devices found"))
-
-        hubs = []
-        peripherals = []
-
-        for device in devices:
-            name = device.get("name", "").lower()
-            if "hub" in name or "root hub" in name:
-                hubs.append(device)
-            else:
-                peripherals.append(device)
-
-        # Peripherals first
-        for device in peripherals:
-            html.append(self._render_usb_item(device))
-
-        # Hubs in expander
-        if hubs:
-            hub_html = []
-            for device in hubs:
-                hub_html.append(self._render_usb_item(device))
+        regular = [device for device in devices if not is_system_usb(device)]
+        system = [device for device in devices if is_system_usb(device)]
+        html = [self._usb_card(*lsusb_device(device), device) for device in regular]
+        if system:
             html.append(
                 self._create_expander(
-                    f"{_('USB Hubs')} ({len(hubs)})", "\n".join(hub_html)
+                    ngettext(
+                        "System USB Controllers ({count} device)",
+                        "System USB Controllers ({count} devices)",
+                        len(system),
+                    ).format(count=len(system)),
+                    "\n".join(
+                        self._usb_card(*lsusb_device(device), device)
+                        for device in system
+                    ),
                 )
             )
-
         return "\n".join(html)
 
-    def _render_usb_item(self, device: dict[str, Any]) -> str:
-        """Render a single USB device card with two-column layout (same as GTK)."""
-        name = device.get("name", "")
-        info = device.get("info", name)
-
-        # Build chip_id and info link
-        chip_id = device.get("chip_id", "")
-        info_link = self._create_info_link(chip_id, "usb")
-
-        # Get type badge
-        dev_type = device.get("type", "")
-        type_badge = (
-            f'<div class="device-badge">{dev_type.upper()}</div>' if dev_type else ""
-        )
-
-        # Split info into two columns like GTK
-        left_items = [
-            (_("Driver"), device.get("driver", "")),
-            (_("Speed"), device.get("speed", "")),
-            ("Power", device.get("power", "")),
-        ]
-
-        right_items = [
-            (_("Chip ID"), chip_id),
-            (_("Mode"), device.get("mode", "")),
-        ]
-
-        # Filter out empty values
-        left_items = [
-            (l, v) for l, v in left_items if v and v not in ("N/A", "Unknown", "?", "")
-        ]
-        right_items = [
-            (l, v) for l, v in right_items if v and v not in ("N/A", "Unknown", "?", "")
-        ]
-
-        left_html = "".join([self._create_spec_item(l, v) for l, v in left_items])
-        right_html = "".join([self._create_spec_item(l, v) for l, v in right_items])
-
-        return f"""
-        <div class="card" style="margin-bottom: 12px;">
-            <div class="box-horizontal" style="justify-content: space-between; margin-bottom: 8px; align-items: center;">
-                <div class="heading">{info if info else name}</div>
-                <div style="display: flex; gap: 8px; align-items: center;">
-                    {type_badge}
-                    {info_link}
-                </div>
-            </div>
-            
-            <div class="box-horizontal">
-                <div class="box-vertical" style="flex: 1;">
-                    {left_html}
-                </div>
-                <div class="separator"></div>
-                <div class="box-vertical" style="flex: 1;">
-                    {right_html}
-                </div>
-            </div>
-        </div>
-        """
+    def _usb_card(
+        self, name: str, left: list, right: list, device: dict[str, Any]
+    ) -> str:
+        chip_id = device.get("chip_id") or device.get("id", "")
+        return self._device_card(name, left, right, {"chip_id": chip_id, "type": "USB"})
 
     def _render_pci(self, data: dict[str, Any]) -> str:
         """Render PCI section using lspci data enriched with pci_inxi (same as GTK)."""
@@ -1248,58 +1138,13 @@ class HtmlGenerator:
 
     def _render_webcam(self, data: dict[str, Any]) -> str:
         """Render Webcam section."""
-        html = []
-        devices = data.get("devices", [])
-
-        if not devices:
+        cameras = webcams(self.data)
+        if not cameras:
             return self._render_no_data(_("No webcams found"))
-
-        for device in devices:
-            chip_id = device.get("chip_id", "")
-            info_link = self._create_info_link(chip_id, "usb") if chip_id else ""
-
-            # Build left/right items matching GTK
-            left_items = [
-                (_("Resolution"), device.get("resolution", "")),
-                (_("Format"), device.get("pixel_format", "")),
-                (_("Chip ID"), chip_id),
-                (_("Driver"), device.get("driver", "")),
-            ]
-
-            right_items = [
-                (_("Colorspace"), device.get("colorspace", "")),
-                (_("Max FPS"), device.get("max_fps", "")),
-                (_("Driver Version"), device.get("driver_version", "")),
-                (_("Device"), device.get("device_path", "")),
-            ]
-
-            # Filter empty values
-            left_items = [(l, v) for l, v in left_items if v and v not in ("N/A", "")]
-            right_items = [(l, v) for l, v in right_items if v and v not in ("N/A", "")]
-
-            left_html = "".join([self._create_spec_item(l, v) for l, v in left_items])
-            right_html = "".join([self._create_spec_item(l, v) for l, v in right_items])
-
-            html.append(f"""
-            <div class="card hero-card" style="margin-bottom: 12px;">
-                <div class="box-horizontal" style="justify-content: space-between; margin-bottom: 12px; align-items: center;">
-                    <div class="hero-title">{device.get("name", "Unknown Webcam")}</div>
-                    <div style="display: flex; gap: 8px; align-items: center;">
-                        {info_link}
-                    </div>
-                </div>
-                <div class="box-horizontal">
-                    <div class="box-vertical" style="flex: 1;">
-                        {left_html}
-                    </div>
-                    <div class="separator"></div>
-                    <div class="box-vertical" style="flex: 1;">
-                        {right_html}
-                    </div>
-                </div>
-            </div>
-            """)
-        return "\n".join(html)
+        return "\n".join(
+            self._device_card(*webcam(camera), {**camera, "type": "USB"})
+            for camera in cameras
+        )
 
     def _render_printer(self, data: dict[str, Any]) -> str:
         """Render Printers section with GTK-like display."""

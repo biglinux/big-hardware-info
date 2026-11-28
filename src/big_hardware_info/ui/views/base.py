@@ -45,22 +45,17 @@ class HardwareSectionView(Gtk.Box):
         *badges: Gtk.Widget,
     ) -> Gtk.Box:
         """A device card: title, badges, info and copy buttons, two columns."""
-        buttons = list(badges)
-        info_url = linux_hardware_url(database_kind(device), device.get("chip_id", ""))
-        if info_url and open_url:
-            buttons.append(ui.info_button(info_url, open_url))
-        buttons.append(
-            ui.copy_button(
-                tooltip=_("Copy device info"),
-                on_click=lambda _button: self._copy_text_callback(
-                    copy_text(name, left + right), ""
-                ),
-            )
+        return ui.device_card(
+            name,
+            left,
+            right,
+            on_copy=lambda: self._copy_text_callback(copy_text(name, left + right), ""),
+            info_url=linux_hardware_url(
+                database_kind(device), device.get("chip_id", "")
+            ),
+            open_url=open_url,
+            badges=badges,
         )
-        card = ui.card()
-        card.append(ui.card_title(name, *buttons, css_class="title-4"))
-        card.append(ui.columns(left, right))
-        return card
 
     def create_section_title(self, title: str) -> Gtk.Label:
         label = Gtk.Label(label=title)

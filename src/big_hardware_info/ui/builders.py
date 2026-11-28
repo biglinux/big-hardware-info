@@ -6,7 +6,6 @@ Reduces code duplication and ensures visual consistency.
 """
 
 from collections.abc import Callable
-from typing import Any
 
 import gi
 
@@ -14,7 +13,7 @@ gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 from gi.repository import Adw, Gtk
 
-from big_hardware_info.section_fields import shown, usage_level
+from big_hardware_info.section_fields import usage_level
 from big_hardware_info.utils.i18n import _
 
 
@@ -293,48 +292,70 @@ def grid(row_spacing: int = 4, col_spacing: int = 16) -> Gtk.Grid:
     return g
 
 
-def two_column_card(
-    title_text: str,
-    left_items: list[tuple[str, Any]],
-    right_items: list[tuple[str, Any]],
-    title_row_widgets: list[Gtk.Widget] | None = None,
+def device_card(
+    name: str,
+    left: list[tuple[str, str]],
+    right: list[tuple[str, str]],
+    *,
+    on_copy: Callable[[], None],
+    info_url: str = "",
+    open_url: Callable[[str], None] | None = None,
+    badges: tuple[Gtk.Widget, ...] = (),
+    title_class: str = "title-4",
+    item: Callable[[str, str], Gtk.Widget] | None = None,
 ) -> Gtk.Box:
-    """
-    Create a card with title and two-column layout.
-
-    This is the standard hardware device card pattern.
-
-    Args:
-        title_text: Card title.
-        left_items: List of (label, value) for left column.
-        right_items: List of (label, value) for right column.
-        title_row_widgets: Optional widgets to add to title row (e.g., copy button).
-    """
-    card_box = hero_card()
-
-    # Title row
-    title_row = row(spacing=12)
-
-    title_lbl = label(
-        title_text,
-        css_classes=["hero-title"],
-        halign=Gtk.Align.START,
-        wrap=True,
-        hexpand=True,
+    """A device card: title, badges, info and copy buttons, two columns of fields."""
+    buttons = list(badges)
+    if info_url and open_url:
+        buttons.append(info_button(info_url, open_url))
+    buttons.append(
+        copy_button(tooltip=_("Copy device info"), on_click=lambda _button: on_copy())
     )
-    title_lbl.set_xalign(0)
-    title_row.append(title_lbl)
+    device = hero_card() if title_class == "hero-title" else card()
+    device.append(card_title(name, *buttons, css_class=title_class))
+    if left or right:
+        device.append(columns(left, right, item))
+    return device
 
-    for w in title_row_widgets or []:
-        w.set_valign(Gtk.Align.CENTER)
-        title_row.append(w)
 
-    card_box.append(title_row)
+def compact_device_row(
+    icon_name: str,
+    name: str,
+    details: list[str],
+    *,
+    on_copy: Callable[[], None],
+    info_url: str = "",
+    open_url: Callable[[str], None] | None = None,
+) -> Gtk.Box:
+    """One line per device for long lists (bridges, hubs): icon, name, details."""
+    device_row = row(spacing=12)
+    device_icon = icon(icon_name, 20)
+    device_icon.add_css_class("dim-label")
+    device_row.append(device_icon)
 
-    if left_items or right_items:
-        card_box.append(columns(shown(left_items), shown(right_items)))
+    text = box(vertical=True, spacing=2)
+    text.set_hexpand(True)
+    name_label = heading(name)
+    name_label.set_wrap(True)
+    name_label.set_xalign(0)
+    text.append(name_label)
+    if details:
+        detail_label = label(
+            " • ".join(details),
+            css_classes=["dim-label", "caption"],
+            halign=Gtk.Align.START,
+            wrap=True,
+        )
+        detail_label.set_xalign(0)
+        text.append(detail_label)
+    device_row.append(text)
 
-    return card_box
+    device_row.append(
+        copy_button(tooltip=_("Copy device info"), on_click=lambda _button: on_copy())
+    )
+    if info_url and open_url:
+        device_row.append(info_button(info_url, open_url))
+    return device_row
 
 
 def action_card(

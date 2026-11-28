@@ -645,3 +645,112 @@ def network_groups(data: dict[str, Any]) -> tuple[list[dict], list[dict]]:
         else:
             physical.append(device)
     return physical, virtual + list(data.get("virtual_devices", []))
+
+
+def bluetooth_device(device: dict[str, Any]) -> tuple[str, list[Field], list[Field]]:
+    name = device.get("name") or _("Unknown Bluetooth Device")
+    left = shown(
+        [
+            (_("Vendor"), device.get("vendor", "")),
+            (_("Chip ID"), device.get("chip_id", "")),
+        ]
+    )
+    right = shown(
+        [
+            (_("Bus ID"), device.get("bus_id", "")),
+            (_("Driver"), device.get("driver", "")),
+        ]
+    )
+    return name, left, right
+
+
+def usb_device(device: dict[str, Any]) -> tuple[str, list[Field], list[Field]]:
+    """A USB device or hub as inxi lists it."""
+    name = device.get("info") or device.get("name") or _("Unknown Device")
+    left = shown(
+        [
+            (_("Chip ID"), device.get("chip_id", "")),
+            (_("Bus ID"), device.get("bus_id", "")),
+            (_("Class"), device.get("class") or device.get("class_id", "")),
+            (_("Type"), device.get("type", "")),
+        ]
+    )
+    right = shown(
+        [
+            (_("Driver"), device.get("driver", "")),
+            (_("Speed"), device.get("speed", "")),
+            (_("Mode"), device.get("mode", "")),
+            (_("Ports"), device.get("ports", "")),
+            (_("Power"), device.get("power", "")),
+            (_("Serial"), device.get("serial", "")),
+        ]
+    )
+    return name, left, right
+
+
+def lsusb_device(device: dict[str, Any]) -> tuple[str, list[Field], list[Field]]:
+    """A USB device as lsusb lists it, when inxi found none."""
+    name = device.get("name") or _("Unknown Device")
+    left = shown(
+        [
+            (_("Device ID"), device.get("id") or device.get("chip_id", "")),
+            (_("Bus"), device.get("bus", "")),
+        ]
+    )
+    return name, left, shown([(_("Device"), device.get("device", ""))])
+
+
+_SYSTEM_USB_NAMES = (
+    "root hub",
+    "linux foundation",
+    "rate matching hub",
+    "host controller",
+    "usb controller",
+)
+
+
+def is_system_usb(device: dict[str, Any]) -> bool:
+    """Root hubs and host controllers every machine has."""
+    name = device.get("name", "").lower()
+    return any(keyword in name for keyword in _SYSTEM_USB_NAMES)
+
+
+def webcams(hardware_data: dict[str, Any]) -> list[dict[str, Any]]:
+    """Cameras as v4l2-ctl lists them, with the IDs inxi knows (or inxi's list alone)."""
+    from_v4l2 = hardware_data.get("webcam", {}).get("devices", [])
+    from_inxi = hardware_data.get("gpu", {}).get("webcams", [])
+    if not from_v4l2:
+        return list(from_inxi)
+    merged = []
+    for camera in from_v4l2:
+        combined = dict(camera)
+        name = camera.get("name", "").lower()
+        for inxi_camera in from_inxi:
+            inxi_name = inxi_camera.get("name", "").lower()
+            if name and inxi_name and (inxi_name in name or name in inxi_name):
+                for key in ("chip_id", "bus_id", "type", "speed"):
+                    combined[key] = inxi_camera.get(key, "")
+                break
+        merged.append(combined)
+    return merged
+
+
+def webcam(camera: dict[str, Any]) -> tuple[str, list[Field], list[Field]]:
+    name = camera.get("name") or _("Unknown Device")
+    left = shown(
+        [
+            (_("Resolution"), camera.get("resolution", "")),
+            (_("Format"), camera.get("pixel_format", "")),
+            (_("Chip ID"), camera.get("chip_id", "")),
+            (_("Driver"), camera.get("driver", "")),
+        ]
+    )
+    right = shown(
+        [
+            (_("Colorspace"), camera.get("colorspace", "")),
+            (_("Max FPS"), camera.get("max_fps", "")),
+            (_("Driver Version"), camera.get("driver_version", "")),
+            (_("Device"), camera.get("device_path", "")),
+        ]
+    )
+    return name, left, right

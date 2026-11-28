@@ -10,6 +10,8 @@ import gi
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk
 
+from big_hardware_info.linux_hardware import linux_hardware_url
+from big_hardware_info.section_fields import copy_text
 from big_hardware_info.ui import builders as ui
 
 
@@ -61,6 +63,35 @@ class SectionRenderer(ABC):
             "<requires root>",
         ]
         return any(ind in value.lower().strip() for ind in superuser_indicators)
+
+    def section_title(self, title: str) -> None:
+        heading = ui.title(title)
+        heading.set_margin_top(12)
+        heading.set_margin_bottom(8)
+        self.container.append(heading)
+
+    def device_card(
+        self,
+        name: str,
+        left: list[tuple[str, str]],
+        right: list[tuple[str, str]],
+        kind: str,
+        chip_id: str,
+        *badges: Gtk.Widget,
+        title_class: str = "title-4",
+    ) -> Gtk.Box:
+        """A device card whose info button opens the device's kind ("pci", "usb") page."""
+        return ui.device_card(
+            name,
+            left,
+            right,
+            on_copy=lambda: self.copy_to_clipboard(copy_text(name, left + right), name),
+            info_url=linux_hardware_url(kind, chip_id),
+            open_url=self.open_url,
+            badges=badges,
+            title_class=title_class,
+            item=self.spec_widget,
+        )
 
     def spec_widget(self, label: str, value: str) -> Gtk.Widget:
         """A spec item, or the "Requires Administrator" button for a root-only value."""
