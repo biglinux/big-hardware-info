@@ -33,14 +33,6 @@ def card(
     return box
 
 
-def hero_card(spacing: int = 12) -> Gtk.Box:
-    """Create a hero card with prominent styling."""
-    box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=spacing)
-    box.add_css_class("card")
-    box.add_css_class("hero-card")
-    return box
-
-
 def label(
     text: str,
     css_classes: list[str] | None = None,
@@ -74,14 +66,14 @@ def title(text: str, level: int = 4) -> Gtk.Label:
 
 def dim_label(text: str, caption: bool = False) -> Gtk.Label:
     """Create a dim (secondary) label."""
-    classes = ["dim-label"]
+    classes = ["dimmed"]
     if caption:
         classes.append("caption")
     return label(text, css_classes=classes, halign=Gtk.Align.START)
 
 
 def heading(text: str, selectable: bool = True) -> Gtk.Label:
-    """Create a heading label for values."""
+    """Create a heading label."""
     return label(
         text, css_classes=["heading"], halign=Gtk.Align.START, selectable=selectable
     )
@@ -206,9 +198,7 @@ def info_button(url: str, open_url: Callable[[str], None]) -> Gtk.Button:
     return info
 
 
-def card_title(
-    text: str, *widgets: Gtk.Widget, css_class: str = "hero-title"
-) -> Gtk.Box:
+def card_title(text: str, *widgets: Gtk.Widget, css_class: str = "heading") -> Gtk.Box:
     """A card's title with buttons (copy, info) at its end."""
     title_row = row(spacing=12)
     title_label = label(
@@ -220,16 +210,6 @@ def card_title(
         widget.set_valign(Gtk.Align.CENTER)
         title_row.append(widget)
     return title_row
-
-
-def pill_button(
-    label_text: str, suggested: bool = True, on_click: Callable | None = None
-) -> Gtk.Button:
-    """Create a pill-shaped action button."""
-    classes = ["pill"]
-    if suggested:
-        classes.append("suggested-action")
-    return button(label_text, css_classes=classes, on_click=on_click)
 
 
 def separator(
@@ -249,7 +229,7 @@ def progress_bar(
     fraction: float, hexpand: bool = True, show_percentage: bool = True
 ) -> Gtk.Box:
     """Create a progress bar with optional percentage label."""
-    container = row(spacing=10)
+    container = row(spacing=8)
 
     bar = Gtk.ProgressBar()
     bar.set_fraction(min(1.0, max(0.0, fraction)))
@@ -273,7 +253,7 @@ def progress_bar(
 
 def spec_item(label_text: str, value: str) -> Gtk.Box:
     """Create a spec item with label above value."""
-    item = box(vertical=True, spacing=2)
+    item = box(vertical=True, spacing=4)
     item.append(dim_label(label_text, caption=True))
     item.append(heading(str(value)))
     return item
@@ -298,7 +278,7 @@ def columns(
             sep.set_margin_start(24)
             sep.set_margin_end(24)
             box_row.append(sep)
-        column = box(vertical=True, spacing=8)
+        column = box(vertical=True, spacing=12)
         column.set_hexpand(True)
         for label_text, value in fields:
             column.append(item(label_text, value))
@@ -323,7 +303,6 @@ def device_card(
     info_url: str = "",
     open_url: Callable[[str], None] | None = None,
     badges: tuple[Gtk.Widget, ...] = (),
-    title_class: str = "title-4",
     item: Callable[[str, str], Gtk.Widget] | None = None,
 ) -> Gtk.Box:
     """A device card: title, badges, info and copy buttons, two columns of fields."""
@@ -333,8 +312,8 @@ def device_card(
     buttons.append(
         copy_button(tooltip=_("Copy device info"), on_click=lambda _button: on_copy())
     )
-    device = hero_card() if title_class == "hero-title" else card()
-    device.append(card_title(name, *buttons, css_class=title_class))
+    device = card()
+    device.append(card_title(name, *buttons))
     if left or right:
         device.append(columns(left, right, item))
     return device
@@ -352,10 +331,10 @@ def compact_device_row(
     """One line per device for long lists (bridges, hubs): icon, name, details."""
     device_row = row(spacing=12)
     device_icon = icon(icon_name, 20)
-    device_icon.add_css_class("dim-label")
+    device_icon.add_css_class("dimmed")
     device_row.append(device_icon)
 
-    text = box(vertical=True, spacing=2)
+    text = box(vertical=True, spacing=4)
     text.set_hexpand(True)
     name_label = heading(name)
     name_label.set_wrap(True)
@@ -364,7 +343,7 @@ def compact_device_row(
     if details:
         detail_label = label(
             " • ".join(details),
-            css_classes=["dim-label", "caption"],
+            css_classes=["dimmed", "caption"],
             halign=Gtk.Align.START,
             wrap=True,
         )
@@ -388,19 +367,18 @@ def action_card(
     on_click: Callable,
 ) -> Gtk.Box:
     """Create an action card with icon, title, description and button."""
-    card_box = hero_card()
+    card_box = card()
+    card_box.add_css_class("lifted")
 
     # Header
     header = row(spacing=12)
     header.append(icon(icon_name, size=32, css_class="accent"))
-    header.append(title(title_text))
+    header.append(heading(title_text, selectable=False))
     header.get_last_child().set_hexpand(True)
     card_box.append(header)
 
     # Description
-    desc = label(
-        description, css_classes=["dim-label"], halign=Gtk.Align.START, wrap=True
-    )
+    desc = label(description, css_classes=["dimmed"], halign=Gtk.Align.START, wrap=True)
     desc.set_xalign(0)
     card_box.append(desc)
 
@@ -410,8 +388,9 @@ def action_card(
     btn_row.set_vexpand(True)
     btn_row.set_valign(Gtk.Align.END)
     btn_row.set_halign(Gtk.Align.END)
-    btn_row.set_margin_top(8)
-    btn_row.append(pill_button(button_text, on_click=on_click))
+    btn_row.append(
+        button(button_text, css_classes=["suggested-action"], on_click=on_click)
+    )
     card_box.append(btn_row)
 
     return card_box
@@ -421,6 +400,7 @@ def badge(text: str, style: str | None = None) -> Gtk.Label:
     """Create a badge/pill label."""
     b = Gtk.Label(label=text.upper())
     b.add_css_class("device-badge")
+    b.add_css_class("caption")
     if style:
         b.add_css_class(f"{style}-badge")
     return b

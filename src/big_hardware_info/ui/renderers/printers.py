@@ -45,20 +45,20 @@ class PrintersRenderer(SectionRenderer):
         card.add_css_class("card")
         card.set_valign(Gtk.Align.CENTER)
         card.set_halign(Gtk.Align.CENTER)
-        card.set_margin_top(48)
-        card.set_margin_bottom(48)
+        card.set_margin_top(32)
+        card.set_margin_bottom(32)
 
         icon = ui.icon("printer-symbolic", 64)
-        icon.add_css_class("dim-label")
+        icon.add_css_class("dimmed")
         card.append(icon)
 
         msg = ui.title(_("No printers configured"), level=3)
-        msg.add_css_class("dim-label")
+        msg.add_css_class("dimmed")
         card.append(msg)
 
         hint = ui.label(
             _("Configure printers in System Settings"),
-            css_classes=["body", "dim-label"],
+            css_classes=["body", "dimmed"],
         )
         card.append(hint)
 
@@ -75,7 +75,7 @@ class PrintersRenderer(SectionRenderer):
         if printer.get("enabled"):
             icon.add_css_class("accent")
         else:
-            icon.add_css_class("dim-label")
+            icon.add_css_class("dimmed")
         icon.set_valign(Gtk.Align.START)
         card.append(icon)
 
@@ -87,7 +87,7 @@ class PrintersRenderer(SectionRenderer):
         header = ui.row(spacing=12)
 
         name_lbl = Gtk.Label(label=printer["name"])
-        name_lbl.add_css_class("device-title")
+        name_lbl.add_css_class("heading")
         name_lbl.set_halign(Gtk.Align.START)
         name_lbl.set_wrap(True)
         name_lbl.set_xalign(0)

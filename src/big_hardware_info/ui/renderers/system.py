@@ -52,7 +52,6 @@ class SystemRenderer(SectionRenderer):
                 ui.copy_button(
                     on_click=lambda b: self.copy_to_clipboard(clipboard_text)
                 ),
-                css_class="title-4",
             )
         )
         card.append(ui.columns(left, right))
@@ -64,9 +63,8 @@ class SystemRenderer(SectionRenderer):
             return
         expander = Gtk.Expander(label=_("Top Processes"))
         expander.add_css_class("card")
-        expander.set_margin_top(12)
         box = ui.box(vertical=True, spacing=12)
-        box.set_margin_top(8)
+        box.set_margin_top(12)
         for index, (title, processes) in enumerate(lists):
             if index:
                 box.append(ui.separator(margins=(8, 8)))
@@ -76,12 +74,11 @@ class SystemRenderer(SectionRenderer):
                 row.append(
                     ui.label(
                         command,
-                        css_classes=["info-value"],
                         halign=Gtk.Align.START,
                         hexpand=True,
                     )
                 )
-                row.append(ui.label(share, css_classes=["info-label"]))
+                row.append(ui.label(share, css_classes=["dimmed"]))
                 box.append(row)
         expander.set_child(box)
         self.container.append(expander)
@@ -94,24 +91,21 @@ class SystemRenderer(SectionRenderer):
             return
         expander = Gtk.Expander(label=_("Packages & Repositories"))
         expander.add_css_class("card")
-        expander.set_margin_top(12)
         box = ui.box(vertical=True, spacing=8)
-        box.set_margin_top(8)
+        box.set_margin_top(12)
         if packages:
             grid = ui.grid(row_spacing=4, col_spacing=24)
             for index, (manager, count) in enumerate(packages):
                 row, column = divmod(index, 3)
                 grid.attach(
-                    ui.label(
-                        manager, css_classes=["info-label"], halign=Gtk.Align.START
-                    ),
+                    ui.label(manager, css_classes=["dimmed"], halign=Gtk.Align.START),
                     column * 2,
                     row,
                     1,
                     1,
                 )
                 grid.attach(
-                    ui.label(count, css_classes=["info-value"], halign=Gtk.Align.START),
+                    ui.label(count, halign=Gtk.Align.START),
                     column * 2 + 1,
                     row,
                     1,
@@ -126,7 +120,7 @@ class SystemRenderer(SectionRenderer):
                 box.append(
                     ui.label(
                         url,
-                        css_classes=["dim-label", "caption"],
+                        css_classes=["dimmed", "caption"],
                         halign=Gtk.Align.START,
                         wrap=True,
                         selectable=True,

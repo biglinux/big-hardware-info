@@ -102,7 +102,8 @@ class SensorsRenderer(SectionRenderer):
 
         # Value
         value_lbl = Gtk.Label(label=temp_str)
-        value_lbl.add_css_class("stat-value")
+        value_lbl.add_css_class("title-2")
+        value_lbl.add_css_class("numeric")
         card.append(value_lbl)
 
         # Name
@@ -110,7 +111,8 @@ class SensorsRenderer(SectionRenderer):
         # words; a sensor chip's name is not in the catalog and passes through.
         name = _(temp.get("name", temp.get("device", "Sensor")))
         name_lbl = Gtk.Label(label=name)
-        name_lbl.add_css_class("stat-label")
+        name_lbl.add_css_class("caption")
+        name_lbl.add_css_class("dimmed")
         name_lbl.set_wrap(True)
         card.append(name_lbl)
 
@@ -136,11 +138,13 @@ class SensorsRenderer(SectionRenderer):
         card.append(icon)
 
         speed_lbl = Gtk.Label(label=f"{fan['speed']} RPM")
-        speed_lbl.add_css_class("stat-value")
+        speed_lbl.add_css_class("title-2")
+        speed_lbl.add_css_class("numeric")
         card.append(speed_lbl)
 
         name_lbl = Gtk.Label(label=fan_name(fan))
-        name_lbl.add_css_class("stat-label")
+        name_lbl.add_css_class("caption")
+        name_lbl.add_css_class("dimmed")
         card.append(name_lbl)
 
         return card
@@ -166,7 +170,7 @@ class SensorsRenderer(SectionRenderer):
                 current_box = ui.box(vertical=True, spacing=8)
 
                 adapter_lbl = Gtk.Label(label=current_adapter)
-                adapter_lbl.add_css_class("device-title")
+                adapter_lbl.add_css_class("heading")
                 adapter_lbl.set_halign(Gtk.Align.START)
                 current_box.append(adapter_lbl)
 
@@ -174,7 +178,8 @@ class SensorsRenderer(SectionRenderer):
             elif line.startswith("Adapter:") and current_box:
                 adapter_type = line.replace("Adapter:", "").strip()
                 type_lbl = Gtk.Label(label=adapter_type)
-                type_lbl.add_css_class("device-subtitle")
+                type_lbl.add_css_class("caption")
+                type_lbl.add_css_class("dimmed")
                 type_lbl.set_halign(Gtk.Align.START)
                 current_box.append(type_lbl)
 
@@ -191,14 +196,13 @@ class SensorsRenderer(SectionRenderer):
                     row = ui.row(spacing=12)
 
                     name_lbl = Gtk.Label(label=sensor_name)
-                    name_lbl.add_css_class("info-label")
+                    name_lbl.add_css_class("dimmed")
                     name_lbl.set_halign(Gtk.Align.START)
                     name_lbl.set_width_chars(20)
                     name_lbl.set_xalign(0)
                     row.append(name_lbl)
 
                     value_lbl = Gtk.Label(label=sensor_value)
-                    value_lbl.add_css_class("info-value")
                     value_lbl.set_halign(Gtk.Align.START)
                     value_lbl.set_selectable(True)
 

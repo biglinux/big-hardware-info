@@ -37,7 +37,9 @@ def create_terminal_block(
         A ``Gtk.Box`` ready to be appended to a container.
     """
     card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0)
+    card.add_css_class("card")
     card.add_css_class("terminal-card")
+    card.set_overflow(Gtk.Overflow.HIDDEN)
 
     card.append(_build_title_bar(title, text, on_copy))
 
@@ -74,6 +76,9 @@ def _build_title_bar(
     bar.add_css_class("terminal-title")
 
     title_label = Gtk.Label(label=title)
+    title_label.add_css_class("heading")
+    title_label.add_css_class("monospace")
+    title_label.add_css_class("accent")
     title_label.set_halign(Gtk.Align.START)
     title_label.set_hexpand(True)
     bar.append(title_label)
@@ -118,9 +123,9 @@ def _build_expander_row(
     max_lines: int,
 ) -> Gtk.Box:
     row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
-    row.set_margin_start(12)
-    row.set_margin_end(12)
-    row.set_margin_top(4)
+    row.set_margin_start(16)
+    row.set_margin_end(16)
+    row.set_margin_top(8)
     row.set_margin_bottom(8)
 
     more_label = Gtk.Label(
@@ -131,7 +136,7 @@ def _build_expander_row(
         )
         % (total_lines - max_lines)
     )
-    more_label.add_css_class("dim-label")
+    more_label.add_css_class("dimmed")
     more_label.add_css_class("caption")
     more_label.set_halign(Gtk.Align.START)
     more_label.set_hexpand(True)

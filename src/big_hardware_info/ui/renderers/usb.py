@@ -42,7 +42,6 @@ class UsbRenderer(SectionRenderer):
                     right,
                     "usb",
                     device.get("chip_id", ""),
-                    title_class="hero-title",
                 )
             )
         if hubs:
@@ -50,10 +49,10 @@ class UsbRenderer(SectionRenderer):
 
     def _render_hubs(self, hubs: list[dict]) -> None:
         rows = ui.box(vertical=True, spacing=8)
-        rows.set_margin_top(8)
+        rows.set_margin_top(12)
         for index, hub in enumerate(hubs):
             if index:
-                rows.append(ui.separator(margins=(4, 4)))
+                rows.append(ui.separator())
             name, left, right = usb_device(hub)
             details = []
             ports = str(hub.get("ports", ""))
@@ -78,7 +77,6 @@ class UsbRenderer(SectionRenderer):
             )
         expander = Gtk.Expander(label=_("USB Hubs & Controllers") + f" ({len(hubs)})")
         expander.add_css_class("card")
-        expander.set_margin_top(16)
         expander.set_child(rows)
         self.container.append(expander)
 
@@ -90,8 +88,8 @@ class UsbRenderer(SectionRenderer):
         for device in regular:
             self.container.append(self._lsusb_card(device))
         if system:
-            cards = ui.box(vertical=True, spacing=8)
-            cards.set_margin_top(8)
+            cards = ui.box(vertical=True, spacing=16)
+            cards.set_margin_top(12)
             for device in system:
                 cards.append(self._lsusb_card(device))
             expander = Gtk.Expander(
@@ -101,14 +99,10 @@ class UsbRenderer(SectionRenderer):
                     len(system),
                 ).format(count=len(system))
             )
-            expander.add_css_class("card")
-            expander.set_margin_top(16)
             expander.set_child(cards)
             self.container.append(expander)
 
     def _lsusb_card(self, device: dict) -> Gtk.Box:
         name, left, right = lsusb_device(device)
         chip_id = lsusb_chip_id(device)
-        return self.device_card(
-            name, left, right, "usb", chip_id, title_class="hero-title"
-        )
+        return self.device_card(name, left, right, "usb", chip_id)

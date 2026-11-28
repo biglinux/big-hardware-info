@@ -26,7 +26,7 @@ class SummaryRenderer(SectionRenderer):
         # Quick Actions row
         actions_row = ui.row(spacing=16)
         actions_row.set_homogeneous(True)
-        actions_row.set_margin_bottom(24)
+        actions_row.set_margin_bottom(8)
 
         actions_row.append(
             ui.action_card(
@@ -56,7 +56,6 @@ class SummaryRenderer(SectionRenderer):
 
         overview_row = ui.row(spacing=16)
         overview_row.set_homogeneous(True)
-        overview_row.set_margin_bottom(8)
         overview_row.append(self._usage_card())
         overview_row.append(self._system_card())
         self.container.append(overview_row)
@@ -78,7 +77,7 @@ class SummaryRenderer(SectionRenderer):
 
         card = ui.card()
         header = ui.row(spacing=8)
-        title = ui.title(_("Usage Overview"))
+        title = ui.heading(_("Usage Overview"), selectable=False)
         title.set_hexpand(True)
         header.append(title)
         header.append(
@@ -87,7 +86,7 @@ class SummaryRenderer(SectionRenderer):
         card.append(header)
         for index, (label, usage) in enumerate(usages):
             if index:
-                card.append(ui.separator(margins=(4, 4)))
+                card.append(ui.separator())
             name_row = ui.row(spacing=8)
             name_row.append(ui.dim_label(labeled(label)))
             name_row.append(ui.heading(usage.name))
@@ -109,7 +108,7 @@ class SummaryRenderer(SectionRenderer):
         clipboard_text = copy_text(_("System Info"), fields)
         card = ui.card()
         header = ui.row(spacing=8)
-        title = ui.title(_("System Info"))
+        title = ui.heading(_("System Info"), selectable=False)
         title.set_hexpand(True)
         header.append(title)
         header.append(

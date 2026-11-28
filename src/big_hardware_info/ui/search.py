@@ -109,7 +109,7 @@ class SearchHandler:
     def _append_results_header(self, title: str) -> None:
         """Append a title header above the search results list."""
         header = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
-        header.set_margin_bottom(6)
+        header.set_margin_bottom(8)
 
         icon = ui.icon("edit-find-symbolic", 24)
         icon.add_css_class("accent")
@@ -132,7 +132,7 @@ class SearchHandler:
         section_box.append(icon)
 
         label = Gtk.Label(label=title)
-        label.add_css_class("title-4")
+        label.add_css_class("heading")
         label.set_halign(Gtk.Align.START)
         section_box.append(label)
 
@@ -323,7 +323,7 @@ class SearchHandler:
         no_results.set_vexpand(True)
 
         icon = ui.icon("edit-find-symbolic", 64)
-        icon.add_css_class("dim-label")
+        icon.add_css_class("dimmed")
         no_results.append(icon)
 
         label = Gtk.Label(label=_("No results found"))
@@ -331,7 +331,7 @@ class SearchHandler:
         no_results.append(label)
 
         sublabel = Gtk.Label(label=_("Try a different search term"))
-        sublabel.add_css_class("dim-label")
+        sublabel.add_css_class("dimmed")
         no_results.append(sublabel)
 
         self.content_container.append(no_results)

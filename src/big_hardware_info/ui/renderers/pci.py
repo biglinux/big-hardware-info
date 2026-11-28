@@ -45,7 +45,6 @@ class PciRenderer(SectionRenderer):
                     fields.right,
                     "pci",
                     fields.chip_id,
-                    title_class="hero-title",
                 )
             )
 
@@ -65,13 +64,12 @@ class PciRenderer(SectionRenderer):
             ).format(count=len(devices))
         )
         expander.add_css_class("card")
-        expander.set_margin_top(16)
 
         rows = ui.box(vertical=True, spacing=8)
-        rows.set_margin_top(8)
+        rows.set_margin_top(12)
         for index, device in enumerate(devices):
             if index:
-                rows.append(ui.separator(margins=(4, 4)))
+                rows.append(ui.separator())
             fields = pci_device(device, inxi_lookup.get(device.get("slot", ""), {}))
             details = [device.get("category", "")]
             details += [

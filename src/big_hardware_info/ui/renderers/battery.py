@@ -36,7 +36,7 @@ class BatteryRenderer(SectionRenderer):
         status_text, status_style = battery_status(battery_data.get("status", ""))
         widgets = [ui.badge(status_text, status_style)] if status_text else []
         card = ui.card()
-        card.append(ui.card_title(title, *widgets, css_class="title-4"))
+        card.append(ui.card_title(title, *widgets))
 
         charge = battery_charge(battery_data)
         if charge > 0:
@@ -49,7 +49,9 @@ class BatteryRenderer(SectionRenderer):
             bar.add_css_class(charge_level(charge))
             bar.set_hexpand(True)
             bar_row.append(bar)
-            bar_row.append(ui.label(f"{charge:.0f}%", css_classes=["stat-value"]))
+            bar_row.append(
+                ui.label(f"{charge:.0f}%", css_classes=["title-2", "numeric"])
+            )
             card.append(bar_row)
 
         if left or right:

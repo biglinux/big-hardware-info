@@ -59,9 +59,8 @@ class SectionRenderer(ABC):
         return is_root_marker(value)
 
     def section_title(self, title: str) -> None:
-        heading = ui.title(title)
-        heading.set_margin_top(12)
-        heading.set_margin_bottom(8)
+        heading = ui.heading(title, selectable=False)
+        heading.set_margin_top(8)
         self.container.append(heading)
 
     def device_card(
@@ -72,7 +71,6 @@ class SectionRenderer(ABC):
         kind: str,
         chip_id: str,
         *badges: Gtk.Widget,
-        title_class: str = "title-4",
     ) -> Gtk.Box:
         """A device card whose info button opens the device's kind ("pci", "usb") page."""
         return ui.device_card(
@@ -83,7 +81,6 @@ class SectionRenderer(ABC):
             info_url=linux_hardware_url(kind, chip_id),
             open_url=self.open_url,
             badges=badges,
-            title_class=title_class,
             item=self.spec_widget,
         )
 
@@ -91,7 +88,7 @@ class SectionRenderer(ABC):
         """A spec item, or the "Requires Administrator" button for a root-only value."""
         if not self.is_filtered_value(value):
             return ui.spec_item(label, value)
-        item = ui.box(vertical=True, spacing=2)
+        item = ui.box(vertical=True, spacing=4)
         item.append(ui.dim_label(label, caption=True))
         superuser = self.create_superuser_widget(label)
         superuser.set_halign(Gtk.Align.START)

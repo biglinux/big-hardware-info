@@ -47,7 +47,7 @@ class GpuSectionView(HardwareSectionView):
             self.append(self._graphics_stack_expander(sections))
 
     def _gpu_card(self, device: dict[str, Any], data: dict[str, Any]) -> Gtk.Box:
-        card = ui.hero_card(spacing=16)
+        card = ui.card()
         name = device.get("name", _("Unknown GPU"))
         left, right = gpu_device(device, data)
         buttons = [self._copy_button(name, left + right)]
@@ -63,9 +63,7 @@ class GpuSectionView(HardwareSectionView):
         card = ui.box(vertical=True, spacing=0)
         card.add_css_class("card")
         card.add_css_class("device-card")
-        title = ui.card_title(
-            name, self._copy_button(name, fields), css_class="device-title"
-        )
+        title = ui.card_title(name, self._copy_button(name, fields))
         title.set_margin_bottom(8)
         card.append(title)
         for label, value in fields:
@@ -74,7 +72,7 @@ class GpuSectionView(HardwareSectionView):
 
     def _graphics_stack_expander(self, sections: list) -> Gtk.Expander:
         content = ui.box(vertical=True, spacing=16)
-        content.set_margin_top(8)
+        content.set_margin_top(12)
         for title, fields in sections:
             section = ui.box(vertical=True, spacing=8)
             section.append(ui.heading(title, selectable=False))

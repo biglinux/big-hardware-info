@@ -26,7 +26,7 @@ def create_info_card(
         icon.add_css_class("accent")
         header.append(icon)
 
-    title_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
+    title_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
     title_box.set_valign(Gtk.Align.CENTER)
 
     title_label = Gtk.Label(label=title)
@@ -38,7 +38,7 @@ def create_info_card(
 
     if subtitle:
         sub_label = Gtk.Label(label=subtitle)
-        sub_label.add_css_class("dim-label")
+        sub_label.add_css_class("dimmed")
         sub_label.set_halign(Gtk.Align.START)
         sub_label.set_wrap(True)
         sub_label.set_selectable(True)
@@ -58,7 +58,7 @@ def create_info_card(
                 prop_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
 
                 label_widget = Gtk.Label(label=labeled(label))
-                label_widget.add_css_class("dim-label")
+                label_widget.add_css_class("dimmed")
                 label_widget.set_halign(Gtk.Align.START)
                 label_widget.set_width_chars(15)
                 label_widget.set_xalign(0)

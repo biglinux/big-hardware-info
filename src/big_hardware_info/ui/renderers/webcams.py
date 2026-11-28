@@ -20,6 +20,5 @@ class WebcamsRenderer(SectionRenderer):
                     right,
                     "usb",
                     camera.get("chip_id", ""),
-                    title_class="hero-title",
                 )
             )

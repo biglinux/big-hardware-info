@@ -146,9 +146,9 @@ class MainWindow(Adw.ApplicationWindow):
         self.content_container = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
         self.content_container.set_margin_start(24)
         self.content_container.set_margin_end(24)
-        self.content_container.set_margin_top(8)
+        self.content_container.set_margin_top(24)
         self.content_container.set_margin_bottom(24)
-        self.content_container.set_spacing(24)
+        self.content_container.set_spacing(32)
 
         self.content_scroll.set_child(self.content_container)
         toolbar.set_content(self.content_scroll)
@@ -192,23 +192,15 @@ class MainWindow(Adw.ApplicationWindow):
         """Create a compact category row for the sidebar."""
         row = Gtk.ListBoxRow()
         row.cat_id = cat_id
-        row.add_css_class("category-row")
 
         box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
-        box.set_margin_start(2)
-        box.set_margin_end(2)
-        box.set_margin_top(1)
-        box.set_margin_bottom(1)
 
-        icon_widget = ui.icon(cat_info["icon"], 18)
-        icon_widget.add_css_class("category-icon")
-        box.append(icon_widget)
+        box.append(ui.icon(cat_info["icon"], 18))
 
         name = _(cat_info["name"])
         label = Gtk.Label(label=name)
         label.set_halign(Gtk.Align.START)
         label.set_hexpand(True)
-        label.add_css_class("category-label")
         box.append(label)
 
         row.set_child(box)
@@ -239,7 +231,7 @@ class MainWindow(Adw.ApplicationWindow):
         spinner_box.append(spinner)
 
         label = Gtk.Label(label=_("Collecting hardware information..."))
-        label.add_css_class("dim-label")
+        label.add_css_class("dimmed")
         spinner_box.append(label)
 
         self.progress_label = Gtk.Label(label="")
@@ -372,14 +364,12 @@ class MainWindow(Adw.ApplicationWindow):
         """
         cat = CATEGORIES.get(cat_id, {})
 
-        section = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+        section = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16)
         section.cat_id = cat_id
 
         if cat_id != "summary":
             section.append(self._create_section_header(cat_id, cat))
-            separator = Gtk.Separator()
-            separator.set_margin_bottom(8)
-            section.append(separator)
+            section.append(Gtk.Separator())
 
         self.section_widgets[cat_id] = section
         self.content_container.append(section)
@@ -399,8 +389,6 @@ class MainWindow(Adw.ApplicationWindow):
 
     def _create_section_header(self, cat_id: str, cat: dict) -> Gtk.Box:
         header = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
-        header.set_margin_top(16)
-        header.set_margin_bottom(8)
 
         icon_widget = ui.icon(cat.get("icon", "computer-symbolic"), 28)
         icon_widget.add_css_class("accent")
@@ -422,13 +410,6 @@ class MainWindow(Adw.ApplicationWindow):
         """Scroll to the selected section when the user clicks a category."""
         if row is None:
             return
-
-        current = self.category_list.get_first_child()
-        while current is not None:
-            current.remove_css_class("active-category")
-            current = current.get_next_sibling()
-
-        row.add_css_class("active-category")
 
         # A category leaves the search results: the cleared search re-renders
         # every section and lands on this one.
@@ -519,14 +500,11 @@ class MainWindow(Adw.ApplicationWindow):
         button.add_css_class("flat")
         button.add_css_class("superuser-required")
 
-        box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
+        box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=4)
 
-        lock_icon = ui.icon("system-lock-screen-symbolic", 14)
-        lock_icon.add_css_class("warning")
-        box.append(lock_icon)
+        box.append(ui.icon("system-lock-screen-symbolic", 14))
 
         label = Gtk.Label(label=_("Requires Administrator"))
-        label.add_css_class("warning")
         label.add_css_class("caption")
         box.append(label)
 
