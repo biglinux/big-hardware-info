@@ -430,6 +430,13 @@ class MainWindow(Adw.ApplicationWindow):
 
         row.add_css_class("active-category")
 
+        # A category leaves the search results: the cleared search re-renders
+        # every section and lands on this one.
+        if self.search_entry.get_text().strip():
+            self._scroll_anchor = (row.cat_id, -8.0)
+            self.search_entry.set_text("")
+            return
+
         section = self.section_widgets.get(row.cat_id)
         if section is None or getattr(self, "content_scroll", None) is None:
             return

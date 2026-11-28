@@ -130,3 +130,37 @@ def test_root_merge_keeps_search_results(
 
     assert "asrock" in result["heading"]
     assert result["scroll"] == 0
+
+
+def test_category_leaves_search(tmp_path, monkeypatch: pytest.MonkeyPatch) -> None:
+    from gi.repository import GLib
+
+    result: dict[str, float] = {}
+
+    def start(app, window) -> None:
+        window.search_entry.set_text("asrock")
+
+        def choose() -> bool:
+            row = window.category_list.get_first_child()
+            while row.cat_id != "sensors":
+                row = row.get_next_sibling()
+            window.category_list.select_row(row)
+            GLib.timeout_add(1000, check)
+            return False
+
+        def check() -> bool:
+            try:
+                section = window.section_widgets["sensors"]
+                result["offset"] = (
+                    window.content_scroll.get_vadjustment().get_value()
+                    - window._section_top(section)
+                )
+            finally:
+                app.quit()
+            return False
+
+        GLib.timeout_add(600, choose)
+
+    _run_window(tmp_path, monkeypatch, start)
+
+    assert result["offset"] == pytest.approx(-8, abs=1)
