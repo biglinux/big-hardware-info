@@ -87,7 +87,7 @@ def detect_reply_language() -> str:
         if raw and raw not in ("C", "POSIX"):
             tag = raw.split(".")[0].split(":")[0]
             tag = tag.replace("_", "-").strip()
-            if tag:
+            if tag and tag not in ("C", "POSIX"):
                 return tag
     try:
         loc = locale.getlocale()[0]

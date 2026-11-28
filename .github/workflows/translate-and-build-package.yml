@@ -37,6 +37,6 @@ jobs:
           payload=$(jq -n --arg repo "$REPOSITORY" --arg branch "$BRANCH" \
             '{event_type: $repo, client_payload: {branch: $branch, url: ("https://github.com/" + $repo)}}')
           for builder in build-package build-package-ARM; do
-            curl -X POST -H "Accept: application/json" -H "Authorization: token $WEBHOOK_TOKEN" \
+            curl --fail -X POST -H "Accept: application/json" -H "Authorization: token $WEBHOOK_TOKEN" \
               --data "$payload" "https://api.github.com/repos/BigLinux-Package-Build/$builder/dispatches"
           done

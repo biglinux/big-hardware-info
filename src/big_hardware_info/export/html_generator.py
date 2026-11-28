@@ -8,6 +8,8 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
+from big_hardware_info.ai_prompts import detect_reply_language
+from big_hardware_info.export.report_markup import no_data
 from big_hardware_info.export.report_sections import SECTION_BODIES
 from big_hardware_info.i18n import _, labeled
 from big_hardware_info.models.hardware_info import CATEGORIES, HardwareInfo
@@ -53,11 +55,11 @@ class HtmlGenerator:
         machine = self.data.get("machine", {})
         subject_parts = [
             " ".join(
-                part
+                str(part)
                 for part in (machine.get("system", ""), machine.get("product", ""))
                 if part
             ),
-            self.data.get("system", {}).get("distro", ""),
+            str(self.data.get("system", {}).get("distro", "")),
         ]
         subject = " — ".join(part for part in subject_parts if part)
         subject = f'<p class="report-subject">{subject}</p>' if subject else ""
@@ -70,10 +72,7 @@ class HtmlGenerator:
         generated_text = labeled(_("Generated"))
         visit_website = _("Visit BigLinux website")
 
-        # Determine HTML lang attribute from current locale
-        import locale as _locale
-
-        lang_code = (_locale.getlocale()[0] or "en").split("_")[0]
+        lang_code = detect_reply_language()
 
         document = f"""<!DOCTYPE html>
 <html lang="{lang_code}">
@@ -171,7 +170,12 @@ class HtmlGenerator:
 
         for cat_id in self.SECTION_ORDER:
             header = self._render_section_header(cat_id)
-            content = SECTION_BODIES[cat_id](self.data.get(cat_id, {}), self.data)
+            # A section that fails says so; the rest of the report still renders.
+            try:
+                content = SECTION_BODIES[cat_id](self.data.get(cat_id, {}), self.data)
+            except Exception:
+                logger.exception("Report section %s failed", cat_id)
+                content = no_data(_("This section could not be shown."))
             html.append(f"""
             <section id="{cat_id}" class="section-anchor" aria-labelledby="{cat_id}-header">
                 {header}

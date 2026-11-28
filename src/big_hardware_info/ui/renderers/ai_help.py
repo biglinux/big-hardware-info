@@ -139,6 +139,7 @@ class AiHelpRenderer(SectionRenderer):
 
     def _build_row(self, prompt: Prompt) -> Adw.ActionRow:
         row = Adw.ActionRow()
+        row.set_use_markup(False)
         row.set_title(prompt.title)
         row.set_subtitle(prompt.summary)
         row.set_activatable(True)
@@ -267,10 +268,12 @@ class AiHelpRenderer(SectionRenderer):
 
         copy_btn = Gtk.Button.new_with_label(_("Copy"))
         copy_btn.add_css_class("suggested-action")
-        copy_btn.connect(
-            "clicked",
-            lambda _b, b=buffer, t=prompt.title: self._copy_buffer(b, t),
-        )
+
+        def copy_and_confirm(button: Gtk.Button, b=buffer, t=prompt.title) -> None:
+            self._copy_buffer(b, t)
+            button.set_label(_("Copied to clipboard"))
+
+        copy_btn.connect("clicked", copy_and_confirm)
         action_row.append(copy_btn)
         body_box.append(action_row)
 

@@ -130,3 +130,13 @@ def test_single_battery_at_top_level() -> None:
     assert battery_status("Discharging") == (_("Discharging"), "warning")
     assert battery_status("N/A") == ("", None)
     assert charge_level(15) == "error"
+
+
+def test_numeric_inxi_values_become_text() -> None:
+    from big_hardware_info.export.html_generator import HtmlGenerator
+    from big_hardware_info.models.hardware_info import HardwareInfo
+    from big_hardware_info.section_fields import machine
+
+    data = {"machine": {"product": 20351, "mobo_model": 8846, "system": "LENOVO"}}
+    assert machine(data["machine"])[0] == "8846"
+    assert "LENOVO 20351" in HtmlGenerator(HardwareInfo.from_dict(data)).generate()

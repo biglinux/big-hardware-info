@@ -223,3 +223,14 @@ def test_common_word_login_only_in_paths(monkeypatch: pytest.MonkeyPatch) -> Non
 def test_version_quads_kept() -> None:
     for text in ("vulkan 1.3.296.0", "driver 550.120.0.1"):
         assert redact_identifiers(text) == text
+
+
+def test_placeholder_serial_not_echoed() -> None:
+    text = "vendor: Unknown\nserial: Unknown\nstate: Unknown"
+    assert (
+        redact_identifiers(text) == "vendor: Unknown\nserial: <serial>\nstate: Unknown"
+    )
+
+
+def test_numeric_serial_field_filtered() -> None:
+    assert redact_identifiers({"serial": 12345678}) == {"serial": "<filter>"}

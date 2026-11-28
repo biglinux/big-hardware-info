@@ -170,6 +170,9 @@ def run_report_command(save_path: str | None, upload: bool) -> int:
     logging.disable(logging.CRITICAL)
     try:
         data = HardwareCollector().collect_all(filter_sensitive=True)
+        if data.get("inxi_error"):
+            print(data["inxi_error"], file=sys.stderr)
+            return 1
         with tempfile.TemporaryDirectory() as temp_dir:
             if save_path is None:
                 report_path = os.path.join(temp_dir, "big_hardware_info.html")

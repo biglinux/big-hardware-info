@@ -249,7 +249,7 @@ def gpu_device(
 
 def monitor(monitor_data: dict[str, Any]) -> tuple[str, list[Field]]:
     """A monitor's name and fields."""
-    name = monitor_data.get("name") or monitor_data.get("model") or _("Monitor")
+    name = str(monitor_data.get("name") or monitor_data.get("model") or _("Monitor"))
     model = monitor_data.get("model", "")
     hertz = monitor_data.get("hz")
     serial = monitor_data.get("serial", "")
@@ -427,7 +427,7 @@ def mounted_partitions(partitions: list[dict[str, Any]]) -> list[dict[str, Any]]
                 "used_percent": percent,
                 "label": ""
                 if partition.get("label") == "N/A"
-                else partition.get("label", ""),
+                else str(partition.get("label", "")),
                 "mount_points": [],
             },
         )
@@ -477,7 +477,7 @@ def system_overview(
 
 def machine(data: dict[str, Any]) -> tuple[str, list[Field], list[Field]]:
     """The motherboard card: title and two columns."""
-    title = data.get("mobo_model") or data.get("product") or _("Motherboard")
+    title = str(data.get("mobo_model") or data.get("product") or _("Motherboard"))
     left = shown(
         [
             (_("Manufacturer"), data.get("mobo", "")),
@@ -545,7 +545,7 @@ def battery_status(status: str) -> tuple[str, str | None]:
 
 def battery(battery_data: dict[str, Any]) -> tuple[str, list[Field], list[Field]]:
     """A battery card: title and two columns."""
-    title = battery_data.get("model") or battery_data.get("id") or _("Battery")
+    title = str(battery_data.get("model") or battery_data.get("id") or _("Battery"))
     left = shown(
         [
             (_("Condition"), battery_data.get("condition", "")),

@@ -253,7 +253,12 @@ class MainWindow(Adw.ApplicationWindow):
             def progress_callback(category: str, progress: float) -> None:
                 GLib.idle_add(self._update_progress, category, progress)
 
-            data = self.collector.collect_all(progress_callback)
+            try:
+                data = self.collector.collect_all(progress_callback)
+            except Exception as error:
+                logger.exception("Hardware collection failed")
+                GLib.idle_add(self._on_collection_failed, str(error))
+                return
             GLib.idle_add(self._on_data_collected, data)
 
         threading.Thread(target=worker, daemon=True).start()
@@ -264,8 +269,25 @@ class MainWindow(Adw.ApplicationWindow):
             self.progress_label.set_text(f"{int(progress * 100)}%")
         return False
 
+    def _on_collection_failed(self, message: str) -> bool:
+        self._collecting = False
+        self._clear_content()
+        dialog = Adw.AlertDialog(
+            heading=_("Could not collect hardware information"), body=message
+        )
+        dialog.add_response("close", _("Close"))
+        dialog.present(self)
+        return GLib.SOURCE_REMOVE
+
     def _on_data_collected(self, data: dict[str, object]) -> bool:
         self._collecting = False
+        if data.get("inxi_error"):
+            dialog = Adw.AlertDialog(
+                heading=_("Could not collect hardware information"),
+                body=str(data["inxi_error"]),
+            )
+            dialog.add_response("close", _("Close"))
+            dialog.present(self)
         self.hardware_data = merge_root_data(data, self._root_data)
         logger.info("Hardware data collection complete")
         self._update_content()

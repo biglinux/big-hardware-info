@@ -103,7 +103,7 @@ class DiskSectionView(HardwareSectionView):
 
     def _create_drive_card(self, drive_data: dict[str, Any]) -> Gtk.Box:
         """Create a card for a storage drive."""
-        model = drive_data.get("model", _("Unknown Drive"))
+        model = str(drive_data.get("model") or _("Unknown Drive"))
 
         card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
         card.add_css_class("card")

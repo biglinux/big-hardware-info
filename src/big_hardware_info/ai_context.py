@@ -66,8 +66,8 @@ _SERIAL_RE = re.compile(
 )
 # A labeled serial can repeat unlabeled in the same output: wlroots names an
 # output "make model serial (connector)" above its "Serial:" line. Shorter
-# values ("0", "N/A") would also hit ordinary text, and a "<filter>" marker
-# stays as written.
+# values ("0", "N/A") and words ("Unknown", "Not Specified") would also hit
+# ordinary text, so only values with a digit echo; a "<filter>" marker stays.
 _SERIAL_ECHO_MIN_LEN = 6
 _UUID_RE = re.compile(
     r"\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b",
@@ -482,13 +482,17 @@ def redact_identifiers(value: Any) -> Any:
         text = _IPV4_RE.sub("<ipv4>", text)
         text = _IPV6_RE.sub("<ipv6>", text)
         for serial in {match.group(2).strip() for match in _SERIAL_RE.finditer(text)}:
-            if len(serial) >= _SERIAL_ECHO_MIN_LEN and not serial.startswith("<"):
+            if (
+                len(serial) >= _SERIAL_ECHO_MIN_LEN
+                and not serial.startswith("<")
+                and any(char.isdigit() for char in serial)
+            ):
                 text = text.replace(serial, "<serial>")
         return _SERIAL_RE.sub(r"\1<serial>", text)
     if isinstance(value, dict):
         return {
             key: _FILTERED
-            if key in _IDENTIFIER_KEYS and item and isinstance(item, str)
+            if key in _IDENTIFIER_KEYS and item not in (None, "", [], {})
             else redact_identifiers(item)
             for key, item in value.items()
         }
