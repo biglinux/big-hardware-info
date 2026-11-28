@@ -1316,6 +1316,21 @@ class InxiParser:
 
         return result
 
+    @staticmethod
+    def _usb_link(cleaned: dict[str, Any]) -> dict[str, Any]:
+        """The fields inxi prints for both USB hubs and USB devices."""
+        return {
+            key: cleaned.get(inxi_key, "")
+            for key, inxi_key in (
+                ("rev", "rev"),
+                ("speed", "speed"),
+                ("lanes", "lanes"),
+                ("mode", "mode"),
+                ("chip_id", "chip-ID"),
+                ("class_id", "class-ID"),
+            )
+        }
+
     def _parse_usb_section(self, items: list[dict]) -> dict[str, Any]:
         """Parse USB section from inxi JSON."""
         result = {"devices": [], "hubs": []}
@@ -1329,12 +1344,7 @@ class InxiParser:
                     "name": cleaned.get("Hub", ""),
                     "info": cleaned.get("info", ""),
                     "ports": cleaned.get("ports", ""),
-                    "rev": cleaned.get("rev", ""),
-                    "speed": cleaned.get("speed", ""),
-                    "lanes": cleaned.get("lanes", ""),
-                    "mode": cleaned.get("mode", ""),
-                    "chip_id": cleaned.get("chip-ID", ""),
-                    "class_id": cleaned.get("class-ID", ""),
+                    **self._usb_link(cleaned),
                 }
                 result["hubs"].append(hub)
 
@@ -1346,14 +1356,9 @@ class InxiParser:
                     "type": cleaned.get("type", ""),
                     "driver": cleaned.get("driver", ""),
                     "interfaces": cleaned.get("interfaces", ""),
-                    "rev": cleaned.get("rev", ""),
-                    "speed": cleaned.get("speed", ""),
-                    "lanes": cleaned.get("lanes", ""),
-                    "mode": cleaned.get("mode", ""),
                     "power": cleaned.get("power", ""),
-                    "chip_id": cleaned.get("chip-ID", ""),
-                    "class_id": cleaned.get("class-ID", ""),
                     "serial": cleaned.get("serial", ""),
+                    **self._usb_link(cleaned),
                 }
                 result["devices"].append(device)
 
