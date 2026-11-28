@@ -242,7 +242,8 @@ def test_version_quads_kept() -> None:
         "firmware: 1.2.3.4",
     ):
         assert redact_identifiers(text) == text
-    fields = {"driver_version": "1.14.0.0", "v": "10.0.0.1"}
+    # core_speeds keys are core numbers.
+    fields = {"driver_version": "1.14.0.0", "v": "10.0.0.1", 0: "4600"}
     assert redact_identifiers(fields) == fields
     assert redact_identifiers("inet 10.0.0.1") == "inet <ipv4>"
 

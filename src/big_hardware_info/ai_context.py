@@ -499,7 +499,7 @@ def redact_identifiers(value: Any) -> Any:
         for key, item in value.items():
             if key in _IDENTIFIER_KEYS and item not in (None, "", [], {}):
                 redacted[key] = _FILTERED
-            elif key == "v" or key.endswith("version"):
+            elif key == "v" or str(key).endswith("version"):
                 # A version field holds no identifier; "1.14.0.0" is no address.
                 redacted[key] = item
             else:
