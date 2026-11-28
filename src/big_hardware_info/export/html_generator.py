@@ -13,17 +13,24 @@ from typing import Any
 from big_hardware_info.linux_hardware import linux_hardware_url
 from big_hardware_info.models.hardware_info import CATEGORIES, HardwareInfo
 from big_hardware_info.section_fields import (
+    batteries,
+    battery,
+    battery_charge,
+    battery_status,
+    charge_level,
     cpu_overview,
     cpu_technical,
     gpu_device,
     graphics_stack,
     is_pci_infrastructure,
+    machine,
     memory_array,
     memory_module,
     monitor,
     mounted_partitions,
     pci_device,
     pci_inxi_lookup,
+    system_overview,
     usage_level,
 )
 from big_hardware_info.section_fields import drive as drive_fields
@@ -875,76 +882,10 @@ class HtmlGenerator:
         html = []
 
         distro = data.get("distro", "Linux")
-
-        # Build shell display with version
-        shell_name = data.get("shell", "")
-        shell_version = data.get("shell_version", "")
-        shell_display = (
-            f"{shell_name} v{shell_version}" if shell_version else shell_name
-        )
-
-        # Build kernel display with details
-        kernel = data.get("kernel", "") or self.data["kernel"].get("version", "")
-        kernel_arch = data.get("kernel_arch", "")
-        kernel_bits = data.get("kernel_bits", "")
-        kernel_display = kernel
-        if kernel_arch:
-            kernel_display += f" ({kernel_arch}"
-            if kernel_bits:
-                kernel_display += f", {kernel_bits} bit"
-            kernel_display += ")"
-
-        # Build left/right items matching GTK
-        left_items = [
-            (_("Hostname"), data.get("hostname", "")),
-            (_("Kernel"), kernel_display),
-            (
-                _("Desktop"),
-                f"{data.get('desktop', '')} {data.get('desktop_version', '')}".strip(),
-            ),
-            (_("Window Manager"), data.get("wm", "")),
-            (_("Shell"), shell_display),
-            (_("Terminal"), data.get("terminal", "")),
-        ]
-
-        right_items = [
-            (_("Init System"), data.get("init", "")),
-            (_("Session Type"), data.get("session_type", "")),
-            (_("Display Manager"), data.get("dm", "")),
-            (_("Compositor"), data.get("compositor", "")),
-            (_("Uptime"), data.get("uptime", "")),
-            (
-                _("Processes"),
-                str(data.get("processes", "")) if data.get("processes") else "",
-            ),
-            (_("Packages"), data.get("packages", "")),
-            (_("Locale"), data.get("locale", "")),
-        ]
-
-        # Filter empty values
-        left_items = [
-            (l, v) for l, v in left_items if v and v not in ("N/A", "Unknown", "?", "")
-        ]
-        right_items = [
-            (l, v) for l, v in right_items if v and v not in ("N/A", "Unknown", "?", "")
-        ]
-
-        left_html = "".join([self._create_spec_item(l, v) for l, v in left_items])
-        right_html = "".join([self._create_spec_item(l, v) for l, v in right_items])
-
         html.append(f"""
         <div class="card hero-card" style="margin-bottom: 16px;">
             <div class="hero-title">{distro}</div>
-            
-            <div class="box-horizontal" style="margin-top: 12px;">
-                <div class="box-vertical" style="flex: 1;">
-                    {left_html}
-                </div>
-                <div class="separator"></div>
-                <div class="box-vertical" style="flex: 1;">
-                    {right_html}
-                </div>
-            </div>
+            {self._spec_columns(*system_overview(data, self.data.get("kernel", {})))}
         </div>
         """)
 
@@ -954,29 +895,11 @@ class HtmlGenerator:
         """Render Motherboard/Machine section."""
         html = []
 
+        title, left, right = machine(data)
         html.append(f"""
         <div class="card hero-card" style="margin-bottom: 24px;">
-            <div class="box-horizontal" style="justify-content: space-between; margin-bottom: 12px;">
-                <div class="hero-title">{data.get("product", "Unknown Product")}</div>
-                <div class="device-badge accent-badge">{data.get("system", "")}</div>
-            </div>
-            
-            <div class="box-horizontal">
-                <div class="box-vertical" style="flex: 1;">
-                    {self._create_spec_item(_("Motherboard"), data.get("mobo", _("N/A")))}
-                    {self._create_spec_item(_("Model"), data.get("mobo_model", _("N/A")))}
-                    {self._create_spec_item(_("Version"), data.get("mobo_version", _("N/A")))}
-                </div>
-                <div class="separator"></div>
-                <div class="box-vertical" style="flex: 1;">
-                    {self._create_spec_item(_("Firmware Vendor"), data.get("firmware_vendor", _("N/A")))}
-                    {self._create_spec_item(_("Firmware Version"), data.get("firmware_version", _("N/A")))}
-                    {self._create_spec_item(_("Date"), data.get("firmware_date", _("N/A")))}
-                    {self._create_spec_item(_("Serial"), data.get("serial", ""))}
-                    {self._create_spec_item(_("Board Serial"), data.get("mobo_serial", ""))}
-                    {self._create_spec_item("UUID", data.get("uuid", ""))}
-                </div>
-            </div>
+            <div class="hero-title">{title}</div>
+            {self._spec_columns(left, right)}
         </div>
         """)
         return "\n".join(html)
@@ -1181,110 +1104,33 @@ class HtmlGenerator:
         """Render Battery section with two-column layout matching GTK."""
         html = []
 
-        batteries = data.get("batteries", [])
-
-        # Backwards compatibility: if no batteries list, create one from root data
-        if not batteries and data.get("charge"):
-            batteries = [
-                {
-                    "id": data.get("model", _("Battery")),
-                    "charge": data.get("charge", 0),
-                    "condition": data.get("condition", ""),
-                    "volts": data.get("volts", ""),
-                    "model": data.get("model", ""),
-                    "type": data.get("type", ""),
-                    "serial": data.get("serial", ""),
-                    "status": data.get("status", ""),
-                    "cycles": data.get("cycles", ""),
-                    "volts_min": data.get("volts_min", ""),
-                }
-            ]
-
-        if not batteries:
+        found = batteries(data)
+        if not found:
             return self._render_no_data(_("No battery detected (Desktop system)"))
 
-        # Display each battery
-        for battery in batteries:
-            # Parse charge value
-            charge = battery.get("charge", 0)
-            if isinstance(charge, str):
-                try:
-                    charge = float(charge.replace("%", "").strip())
-                except ValueError:
-                    charge = 0
-
-            status = battery.get("status", "").lower()
-            model = battery.get("model", "") or battery.get("id", _("Battery"))
-
-            # Color based on charge
-            bar_color = "success-color"
-            if charge <= 20:
-                bar_color = "error-color"
-            elif charge <= 50:
-                bar_color = "warning-color"
-
-            status_badge_class = ""
-            if "charging" in status:
-                status_badge_class = "success-badge"
-            elif "discharging" in status:
-                status_badge_class = "warning-badge"
-
-            # Build left/right items matching GTK layout
-            left_items = [
-                (_("Condition"), battery.get("condition", "")),
-                (_("Type"), battery.get("type", "")),
-                (
-                    _("Cycles"),
-                    str(battery.get("cycles", "")) if battery.get("cycles") else "",
-                ),
-            ]
-
-            right_items = [
-                (_("Voltage"), battery.get("volts", "")),
-                (_("Min Voltage"), battery.get("volts_min", "")),
-                (_("Serial"), battery.get("serial", "")),
-            ]
-
-            # Filter empty values
-            left_items = [
-                (l, v)
-                for l, v in left_items
-                if v and v not in ("N/A", "Unknown", "?", "")
-            ]
-            right_items = [
-                (l, v)
-                for l, v in right_items
-                if v and v not in ("N/A", "Unknown", "?", "")
-            ]
-
-            left_html = "".join([self._create_spec_item(l, v) for l, v in left_items])
-            right_html = "".join([self._create_spec_item(l, v) for l, v in right_items])
-
+        for battery_data in found:
+            title, left, right = battery(battery_data)
+            charge = battery_charge(battery_data)
+            status_text, status_style = battery_status(battery_data.get("status", ""))
+            badge_class = f"{status_style}-badge" if status_style else ""
+            badge = (
+                f'<div class="device-badge {badge_class}">{status_text}</div>'
+                if status_text
+                else ""
+            )
             html.append(f"""
             <div class="card" style="margin-bottom: 16px;">
                 <div class="box-horizontal" style="justify-content: space-between; align-items: center; margin-bottom: 12px;">
-                    <div class="title-4">{model}</div>
-                    <div class="device-badge {status_badge_class}">{status.upper() if status else "UNKNOWN"}</div>
+                    <div class="title-4">{title}</div>
+                    {badge}
                 </div>
-                
-                <!-- Charge bar -->
                 <div class="box-horizontal" style="align-items: center; gap: 12px; margin-bottom: 12px;">
                     <div style="flex: 1; background: var(--track); border-radius: 4px; height: 8px; overflow: hidden;">
-                        <div style="width: {charge}%; height: 100%; background: var(--{bar_color}); border-radius: 4px;"></div>
+                        <div style="width: {charge}%; height: 100%; background: var(--{charge_level(charge)}-color); border-radius: 4px;"></div>
                     </div>
                     <div class="stat-value">{charge:.0f}%</div>
                 </div>
-                
-                <!-- Two-column layout -->
-                <div class="box-horizontal">
-                    <div class="box-vertical" style="flex: 1;">
-                        {left_html}
-                    </div>
-                    <div class="separator"></div>
-                    <div class="box-vertical" style="flex: 1;">
-                        {right_html}
-                    </div>
-                </div>
+                {self._spec_columns(left, right)}
             </div>
             """)
 

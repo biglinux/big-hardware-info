@@ -435,3 +435,127 @@ def mounted_partitions(partitions: list[dict[str, Any]]) -> list[dict[str, Any]]
         if mount_point and mount_point not in entry["mount_points"]:
             entry["mount_points"].append(mount_point)
     return list(by_device.values())
+
+
+def system_overview(
+    data: dict[str, Any], kernel_data: dict[str, Any]
+) -> tuple[list[Field], list[Field]]:
+    """The operating system card's two columns."""
+    shell = data.get("shell", "")
+    if data.get("shell_version"):
+        shell = f"{shell} v{data['shell_version']}"
+    kernel = data.get("kernel", "") or kernel_data.get("version", "")
+    if data.get("kernel_arch"):
+        bits = data.get("kernel_bits")
+        details = f"{data['kernel_arch']}, {bits} bit" if bits else data["kernel_arch"]
+        kernel = f"{kernel} ({details})"
+    desktop = f"{data.get('desktop', '')} {data.get('desktop_version', '')}".strip()
+    left = shown(
+        [
+            (_("Hostname"), data.get("hostname", "")),
+            (_("Kernel"), kernel),
+            (_("Desktop"), desktop),
+            (_("Window Manager"), data.get("wm", "")),
+            (_("Shell"), shell),
+            (_("Terminal"), data.get("terminal", "")),
+        ]
+    )
+    right = shown(
+        [
+            (_("Init System"), data.get("init", "")),
+            (_("Session Type"), data.get("session_type", "")),
+            (_("Display Manager"), data.get("dm", "")),
+            (_("Compositor"), data.get("compositor", "")),
+            (_("Uptime"), data.get("uptime", "")),
+            (_("Processes"), data.get("processes", "")),
+            (_("Packages"), data.get("packages", "")),
+            (_("Locale"), data.get("locale", "")),
+        ]
+    )
+    return left, right
+
+
+def machine(data: dict[str, Any]) -> tuple[str, list[Field], list[Field]]:
+    """The motherboard card: title and two columns."""
+    title = data.get("mobo_model") or data.get("product") or _("Motherboard")
+    left = shown(
+        [
+            (_("Manufacturer"), data.get("mobo", "")),
+            (_("Model"), data.get("product", "")),
+            (_("Type"), data.get("type", "")),
+            (_("System"), data.get("system", "")),
+            (_("Firmware"), data.get("firmware_type", "")),
+        ]
+    )
+    right = shown(
+        [
+            (_("Version"), data.get("mobo_version", "")),
+            (_("BIOS Vendor"), data.get("firmware_vendor", "")),
+            (_("BIOS Version"), data.get("firmware_version", "")),
+            (_("BIOS Date"), data.get("firmware_date", "")),
+            (_("Serial"), data.get("serial", "")),
+            (_("Board Serial"), data.get("mobo_serial", "")),
+            ("UUID", data.get("uuid", "")),
+        ]
+    )
+    return title, left, right
+
+
+def batteries(data: dict[str, Any]) -> list[dict[str, Any]]:
+    """Each battery; older collections put a single battery's fields at the top level."""
+    if data.get("batteries"):
+        return data["batteries"]
+    if data.get("charge"):
+        return [data]
+    return []
+
+
+def battery_charge(battery_data: dict[str, Any]) -> float:
+    charge = battery_data.get("charge", 0)
+    try:
+        return float(str(charge).replace("%", "").strip() or 0)
+    except ValueError:
+        return 0.0
+
+
+def charge_level(charge: float) -> str:
+    """The style of a charge bar: the reverse of usage, low is bad."""
+    if charge > 50:
+        return "success"
+    if charge > 20:
+        return "warning"
+    return "error"
+
+
+def battery_status(status: str) -> tuple[str, str | None]:
+    """The badge text and style for inxi's battery status."""
+    status = status.lower()
+    if status == "charging":
+        return _("Charging"), "success"
+    if status == "discharging":
+        return _("Discharging"), "warning"
+    if status == "full":
+        return _("Full"), "success"
+    if status == "not charging":
+        return _("Not charging"), None
+    return status, None
+
+
+def battery(battery_data: dict[str, Any]) -> tuple[str, list[Field], list[Field]]:
+    """A battery card: title and two columns."""
+    title = battery_data.get("model") or battery_data.get("id") or _("Battery")
+    left = shown(
+        [
+            (_("Condition"), battery_data.get("condition", "")),
+            (_("Type"), battery_data.get("type", "")),
+            (_("Cycles"), battery_data.get("cycles", "")),
+        ]
+    )
+    right = shown(
+        [
+            (_("Voltage"), battery_data.get("volts", "")),
+            (_("Min Voltage"), battery_data.get("volts_min", "")),
+            (_("Serial"), battery_data.get("serial", "")),
+        ]
+    )
+    return title, left, right

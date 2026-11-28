@@ -258,8 +258,16 @@ def spec_item(label_text: str, value: str) -> Gtk.Box:
     return item
 
 
-def columns(left: list[tuple[str, str]], right: list[tuple[str, str]]) -> Gtk.Box:
-    """Two columns of spec items split by a vertical separator."""
+def columns(
+    left: list[tuple[str, str]],
+    right: list[tuple[str, str]],
+    item: Callable[[str, str], Gtk.Widget] | None = None,
+) -> Gtk.Box:
+    """Two columns of spec items split by a vertical separator.
+
+    item builds each field's widget; spec_item when not given.
+    """
+    item = item or spec_item
     box_row = row(spacing=0)
     for index, fields in enumerate((left, right)):
         if not fields:
@@ -272,7 +280,7 @@ def columns(left: list[tuple[str, str]], right: list[tuple[str, str]]) -> Gtk.Bo
         column = box(vertical=True, spacing=8)
         column.set_hexpand(True)
         for label_text, value in fields:
-            column.append(spec_item(label_text, value))
+            column.append(item(label_text, value))
         box_row.append(column)
     return box_row
 

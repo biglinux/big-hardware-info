@@ -3,6 +3,10 @@
 from __future__ import annotations
 
 from big_hardware_info.section_fields import (
+    batteries,
+    battery_charge,
+    battery_status,
+    charge_level,
     is_pci_infrastructure,
     memory_module,
     mounted_partitions,
@@ -116,3 +120,12 @@ def test_memory_module_speed_note() -> None:
         _("Speed"),
         _("%(actual)s (Spec: %(spec)s)") % {"actual": "5200 MT/s", "spec": "4800 MT/s"},
     ) in fields
+
+
+def test_single_battery_at_top_level() -> None:
+    old_form = {"charge": "87%", "model": "BAT0", "status": "Discharging"}
+    assert batteries(old_form) == [old_form]
+    assert batteries({}) == []
+    assert battery_charge(old_form) == 87.0
+    assert battery_status("Discharging") == (_("Discharging"), "warning")
+    assert charge_level(15) == "error"

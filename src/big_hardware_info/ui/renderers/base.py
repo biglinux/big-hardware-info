@@ -62,6 +62,17 @@ class SectionRenderer(ABC):
         ]
         return any(ind in value.lower().strip() for ind in superuser_indicators)
 
+    def spec_widget(self, label: str, value: str) -> Gtk.Widget:
+        """A spec item, or the "Requires Administrator" button for a root-only value."""
+        if not self.is_filtered_value(value):
+            return ui.spec_item(label, value)
+        item = ui.box(vertical=True, spacing=2)
+        item.append(ui.dim_label(label, caption=True))
+        superuser = self.create_superuser_widget(label)
+        superuser.set_halign(Gtk.Align.START)
+        item.append(superuser)
+        return item
+
     def create_superuser_widget(self, field_name: str) -> Gtk.Widget:
         """Create a widget indicating superuser requirement."""
         return self.window._create_superuser_required_widget(field_name)
