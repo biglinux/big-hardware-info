@@ -29,7 +29,7 @@ class PciCollector(BaseCollector):
         if not self.command_exists("lspci"):
             return {"error": "lspci command not found"}
 
-        devices = self._get_device_list()
+        devices = self.parse_command_lines(["lspci", "-nn"], self._parse_device_line)
         detailed = self._get_detailed_info()
 
         return {
@@ -37,30 +37,6 @@ class PciCollector(BaseCollector):
             "detailed": detailed,
             "count": len(devices),
         }
-
-    def _get_device_list(self) -> list[dict]:
-        """
-        Get list of PCI devices with basic info.
-
-        Returns:
-            List of device dictionaries.
-        """
-        # Use -nn to get both names and numeric IDs
-        success, stdout, _stderr = self.run_command(["lspci", "-nn"])
-
-        if not success:
-            return []
-
-        devices = []
-        for line in stdout.split("\n"):
-            if not line.strip():
-                continue
-
-            device = self._parse_device_line(line)
-            if device:
-                devices.append(device)
-
-        return devices
 
     def _parse_device_line(self, line: str) -> dict | None:
         """
