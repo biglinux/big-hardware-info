@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from big_hardware_info.i18n import _
 from big_hardware_info.section_fields import (
     batteries,
     battery_charge,
@@ -15,7 +16,6 @@ from big_hardware_info.section_fields import (
     shown,
     usage_level,
 )
-from big_hardware_info.utils.i18n import _
 
 GPU_LSPCI = {
     "slot": "01:00.0",

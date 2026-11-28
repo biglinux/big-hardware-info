@@ -21,7 +21,7 @@ from gi.repository import Gio, Gtk
 # Possible icon directory paths (checked in order)
 _ICON_PATHS = [
     Path("/usr/share/big-hardware-info/icons"),
-    Path(__file__).parent.parent / "icons",
+    Path(__file__).parent / "icons",
 ]
 
 

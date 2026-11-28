@@ -9,10 +9,10 @@ import gi
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk
 
+from big_hardware_info.i18n import _
 from big_hardware_info.linux_hardware import linux_hardware_url
 from big_hardware_info.section_fields import copy_text, database_kind
 from big_hardware_info.ui import builders as ui
-from big_hardware_info.utils.i18n import _
 
 
 class HardwareSectionView(Gtk.Box):

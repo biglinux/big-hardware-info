@@ -23,8 +23,8 @@ def test_window_survives_broken_data(
     from gi.repository import Adw, Gio, GLib
 
     from big_hardware_info.collectors import HardwareCollector
+    from big_hardware_info.config import AppConfig
     from big_hardware_info.ui import MainWindow, sections
-    from big_hardware_info.utils.config import AppConfig
 
     # The window saves its size; keep that out of the runner's own settings.
     monkeypatch.setattr("gi.repository.GLib.get_user_config_dir", lambda: str(tmp_path))

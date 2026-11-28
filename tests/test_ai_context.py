@@ -5,12 +5,12 @@ from unittest.mock import patch
 
 import pytest
 
-from big_hardware_info.utils import ai_context
-from big_hardware_info.utils.ai_context import (
+from big_hardware_info import ai_context
+from big_hardware_info.ai_context import (
     build_ai_support_context_text,
     redact_identifiers,
 )
-from big_hardware_info.utils.ai_prompts import build_prompts
+from big_hardware_info.ai_prompts import build_prompts
 
 
 @pytest.fixture(autouse=True)
@@ -177,7 +177,7 @@ def test_context_lists_cpu_speed_and_disks() -> None:
 
 
 def test_full_check_prompt_bounded() -> None:
-    from big_hardware_info.utils.ai_prompts import (
+    from big_hardware_info.ai_prompts import (
         FULL_CHECK_MAX_BYTES,
         build_full_check_prompt,
     )

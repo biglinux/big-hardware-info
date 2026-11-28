@@ -13,8 +13,8 @@ gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 from gi.repository import Adw, GLib, Gtk
 
+from big_hardware_info.i18n import _
 from big_hardware_info.section_fields import usage_level
-from big_hardware_info.utils.i18n import _
 
 
 def card(
@@ -113,7 +113,7 @@ def row(spacing: int = 12) -> Gtk.Box:
 
 def icon(name: str, size: int = 24, css_class: str | None = None) -> Gtk.Image:
     """Create an icon image using bundled icons."""
-    from big_hardware_info.utils.icons import create_icon_image
+    from big_hardware_info.bundled_icons import create_icon_image
 
     img = create_icon_image(name, size)
     if css_class:

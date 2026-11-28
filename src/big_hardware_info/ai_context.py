@@ -17,7 +17,7 @@ from collections.abc import Iterable
 from datetime import datetime
 from typing import Any
 
-from big_hardware_info.utils.i18n import _
+from big_hardware_info.i18n import _
 
 MAX_BYTES = 50_000
 MAX_ERROR_LINES = 30

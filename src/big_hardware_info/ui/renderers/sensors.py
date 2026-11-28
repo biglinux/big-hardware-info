@@ -9,9 +9,9 @@ import gi
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk
 
+from big_hardware_info.i18n import _
 from big_hardware_info.ui import builders as ui
 from big_hardware_info.ui.renderers.base import SectionRenderer
-from big_hardware_info.utils.i18n import _
 
 _TEMPERATURE_RE = re.compile(r"([+-]?\d+(?:\.\d+)?)°C")
 _LIMIT_RE = re.compile(r"\b(high|crit)\s*=\s*([+-]?\d+(?:\.\d+)?)°C")

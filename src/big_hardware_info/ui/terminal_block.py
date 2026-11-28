@@ -11,9 +11,9 @@ import gi
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk
 
+from big_hardware_info.i18n import _, ngettext
 from big_hardware_info.ui import builders as ui
 from big_hardware_info.ui import highlighting
-from big_hardware_info.utils.i18n import _, ngettext
 
 DEFAULT_MAX_LINES = 15
 LINE_HEIGHT_PX = 22

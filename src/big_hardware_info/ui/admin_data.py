@@ -27,8 +27,8 @@ from big_hardware_info.collectors.inxi_collector import (
     _looks_like_inxi_failure,
 )
 from big_hardware_info.collectors.inxi_parser import InxiParser
+from big_hardware_info.i18n import _
 from big_hardware_info.ui import builders as ui
-from big_hardware_info.utils.i18n import _
 
 logger = logging.getLogger(__name__)
 

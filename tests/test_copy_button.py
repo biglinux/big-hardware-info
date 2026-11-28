@@ -20,8 +20,17 @@ def test_copy_shows_check_then_restores() -> None:
     button.emit("clicked")
     after_click = (button.get_icon_name(), button.get_tooltip_text())
 
+    # timeout_add_seconds wakes within the second after its deadline.
     loop = GLib.MainLoop()
-    GLib.timeout_add(2500, loop.quit)
+
+    def restored() -> bool:
+        if button.get_icon_name() == "edit-copy-symbolic":
+            loop.quit()
+            return GLib.SOURCE_REMOVE
+        return GLib.SOURCE_CONTINUE
+
+    GLib.timeout_add(100, restored)
+    GLib.timeout_add(5000, loop.quit)
     loop.run()
 
     assert copied == ["x"]

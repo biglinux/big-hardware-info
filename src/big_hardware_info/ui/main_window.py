@@ -11,10 +11,14 @@ import gi
 
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
-from gi.repository import Adw, Gdk, Gio, GLib, Gtk
+from gi.repository import Adw, Gdk, Gio, GLib, Graphene, Gtk
 
+from big_hardware_info import app_info
 from big_hardware_info.collectors import HardwareCollector
+from big_hardware_info.config import AppConfig
+from big_hardware_info.i18n import _
 from big_hardware_info.models.hardware_info import CATEGORIES
+from big_hardware_info.stylesheet import load_app_stylesheet
 from big_hardware_info.ui import builders as ui
 from big_hardware_info.ui import dialogs
 from big_hardware_info.ui import sections as section_registry
@@ -25,10 +29,6 @@ from big_hardware_info.ui.window_state import (
     WindowStatePersister,
     read_initial_geometry,
 )
-from big_hardware_info.utils.config import AppConfig
-from big_hardware_info.utils.constants import AppInfo
-from big_hardware_info.utils.i18n import _
-from big_hardware_info.utils.style_manager import StyleManager
 
 logger = logging.getLogger(__name__)
 
@@ -49,7 +49,7 @@ class MainWindow(Adw.ApplicationWindow):
 
         super().__init__(
             application=application,
-            title=AppInfo.NAME,
+            title=app_info.NAME,
             default_width=width,
             default_height=height,
             **kwargs,
@@ -70,10 +70,7 @@ class MainWindow(Adw.ApplicationWindow):
             on_complete=self._merge_admin_data,
         )
 
-        if not StyleManager.get_default().load_styles():
-            logger.warning(
-                "Failed to load external CSS, styles may not apply correctly",
-            )
+        load_app_stylesheet()
 
         self._build_ui()
         self._window_state = WindowStatePersister(self, config)
@@ -99,13 +96,13 @@ class MainWindow(Adw.ApplicationWindow):
         app_icon_btn = Gtk.Button()
         app_icon_btn.add_css_class("flat")
         app_icon_btn.set_child(ui.icon("computer-symbolic", 20))
-        app_icon_btn.set_tooltip_text(_("About") + " " + AppInfo.NAME)
+        app_icon_btn.set_tooltip_text(_("About %s") % app_info.NAME)
         app_icon_btn.connect(
             "clicked",
             lambda _btn: self.app.activate_action("about", None),
         )
         header.pack_start(app_icon_btn)
-        header.set_title_widget(Adw.WindowTitle.new(AppInfo.NAME, ""))
+        header.set_title_widget(Adw.WindowTitle.new(app_info.NAME, ""))
         toolbar.add_top_bar(header)
 
         scroll = Gtk.ScrolledWindow()
@@ -152,7 +149,7 @@ class MainWindow(Adw.ApplicationWindow):
         self.content_scroll.set_child(self.content_container)
         toolbar.set_content(self.content_scroll)
 
-        return Adw.NavigationPage.new(toolbar, AppInfo.NAME)
+        return Adw.NavigationPage.new(toolbar, app_info.NAME)
 
     def _build_content_header(self) -> Adw.HeaderBar:
         header = Adw.HeaderBar()
@@ -296,6 +293,11 @@ class MainWindow(Adw.ApplicationWindow):
         section_registry.render_all(self, self._add_section)
         self._restore_scroll_position()
 
+    def _section_top(self, section: Gtk.Widget) -> float:
+        """The section's offset in the scrolled content."""
+        _found, point = section.compute_point(self.content_container, Graphene.Point())
+        return point.y
+
     def _save_scroll_anchor(self) -> None:
         """Remember the section at the top of the view and how far into it.
 
@@ -305,7 +307,7 @@ class MainWindow(Adw.ApplicationWindow):
         self._scroll_anchor = None
         top = self.content_scroll.get_vadjustment().get_value()
         for cat_id, section in self.section_widgets.items():
-            section_top = section.get_allocation().y
+            section_top = self._section_top(section)
             if section_top > top:
                 break
             self._scroll_anchor = (cat_id, top - section_top)
@@ -321,10 +323,10 @@ class MainWindow(Adw.ApplicationWindow):
             section = self.section_widgets.get(cat_id)
             if section is None or next(attempts, None) is None:
                 return GLib.SOURCE_REMOVE
-            if not section.get_mapped() or section.get_allocated_height() == 0:
+            if not section.get_mapped() or section.get_height() == 0:
                 return GLib.SOURCE_CONTINUE
             vadj = self.content_scroll.get_vadjustment()
-            vadj.set_value(section.get_allocation().y + offset)
+            vadj.set_value(self._section_top(section) + offset)
             return GLib.SOURCE_REMOVE
 
         GLib.timeout_add(50, restore)
@@ -404,8 +406,7 @@ class MainWindow(Adw.ApplicationWindow):
 
         def scroll_to_section() -> bool:
             if section.get_mapped():
-                allocation = section.get_allocation()
-                vadj.set_value(max(0, allocation.y - 8))
+                vadj.set_value(max(0, self._section_top(section) - 8))
             return False
 
         GLib.idle_add(scroll_to_section)

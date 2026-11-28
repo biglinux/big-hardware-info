@@ -9,7 +9,7 @@ import logging
 import os
 import subprocess
 
-from big_hardware_info.utils.i18n import _
+from big_hardware_info.i18n import _
 
 logger = logging.getLogger(__name__)
 

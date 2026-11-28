@@ -5,8 +5,8 @@ import gi
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk
 
+from big_hardware_info.i18n import _
 from big_hardware_info.ui import builders as ui
-from big_hardware_info.utils.i18n import _
 
 
 def create_info_card(

@@ -1,8 +1,8 @@
 """Bluetooth section renderer."""
 
+from big_hardware_info.i18n import _
 from big_hardware_info.section_fields import bluetooth_device
 from big_hardware_info.ui.renderers.base import SectionRenderer
-from big_hardware_info.utils.i18n import _
 
 
 class BluetoothRenderer(SectionRenderer):

@@ -14,8 +14,8 @@ import shutil
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
+from big_hardware_info.ai_context import redact_sensitive
 from big_hardware_info.collectors.base_collector import BaseCollector
-from big_hardware_info.utils.ai_context import redact_sensitive
 
 logger = logging.getLogger(__name__)
 

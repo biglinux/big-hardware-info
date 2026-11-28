@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from big_hardware_info.utils.config import AppConfig
+from big_hardware_info.config import AppConfig
 
 
 @pytest.fixture

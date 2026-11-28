@@ -7,9 +7,9 @@ import gi
 
 gi.require_version("Gtk", "4.0")
 
+from big_hardware_info.i18n import _
 from big_hardware_info.section_fields import audio_device
 from big_hardware_info.ui.views.base import HardwareSectionView
-from big_hardware_info.utils.i18n import _
 
 
 class AudioSectionView(HardwareSectionView):

@@ -10,6 +10,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
+from big_hardware_info.i18n import _, ngettext
 from big_hardware_info.linux_hardware import linux_hardware_url
 from big_hardware_info.models.hardware_info import CATEGORIES, HardwareInfo
 from big_hardware_info.section_fields import (
@@ -46,7 +47,6 @@ from big_hardware_info.section_fields import (
 )
 from big_hardware_info.section_fields import drive as drive_fields
 from big_hardware_info.terminal_syntax import winning_tags
-from big_hardware_info.utils.i18n import _, ngettext
 
 logger = logging.getLogger(__name__)
 

@@ -8,7 +8,7 @@ from typing import Any
 
 import gi
 
-from big_hardware_info.utils.i18n import _
+from big_hardware_info.i18n import _
 
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
@@ -236,9 +236,9 @@ def _resolve_export_data(
     administrator prompt, which cancels the export or share.
     """
     if filter_sensitive:
+        from big_hardware_info.ai_context import redact_identifiers
         from big_hardware_info.collectors.inxi_collector import InxiCollector
         from big_hardware_info.collectors.inxi_parser import InxiParser
-        from big_hardware_info.utils.ai_context import redact_identifiers
 
         collector = InxiCollector()
         filtered_inxi = collector.collect(filter_sensitive=True)

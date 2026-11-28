@@ -1,8 +1,8 @@
 """Webcams section renderer."""
 
+from big_hardware_info.i18n import _
 from big_hardware_info.section_fields import webcam, webcams
 from big_hardware_info.ui.renderers.base import SectionRenderer
-from big_hardware_info.utils.i18n import _
 
 
 class WebcamsRenderer(SectionRenderer):

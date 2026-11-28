@@ -12,12 +12,12 @@ gi.require_version("Adw", "1")
 
 from gi.repository import Adw, Gio, GLib, Gtk
 
+from big_hardware_info import app_info
 from big_hardware_info.collectors import HardwareCollector
+from big_hardware_info.config import AppConfig
 from big_hardware_info.export import upload_to_filebin, write_html_report
+from big_hardware_info.i18n import _
 from big_hardware_info.ui import MainWindow
-from big_hardware_info.utils.config import AppConfig
-from big_hardware_info.utils.constants import AppInfo
-from big_hardware_info.utils.i18n import _
 
 logging.basicConfig(
     level=logging.INFO, format="%(asctime)s - %(name)s - %(levelname)s - %(message)s"
@@ -36,7 +36,7 @@ class BigHardwareInfoApplication(Adw.Application):
 
         self.window: MainWindow | None = None
 
-        GLib.set_application_name(AppInfo.NAME)
+        GLib.set_application_name(app_info.NAME)
 
         self.add_main_option(
             "upload-report",
@@ -113,9 +113,9 @@ class BigHardwareInfoApplication(Adw.Application):
 
     def _on_about(self, _action: Gio.SimpleAction, _param: GLib.Variant | None) -> None:
         dialog = Adw.AboutDialog.new()
-        dialog.set_application_name(AppInfo.NAME)
-        dialog.set_version(AppInfo.VERSION)
-        dialog.set_developer_name(AppInfo.DEVELOPER)
+        dialog.set_application_name(app_info.NAME)
+        dialog.set_version(app_info.VERSION)
+        dialog.set_developer_name(app_info.DEVELOPER)
         dialog.set_license_type(Gtk.License.GPL_3_0)
         dialog.set_comments(
             _(
@@ -124,12 +124,12 @@ class BigHardwareInfoApplication(Adw.Application):
                 "storage, network, and more. Export reports to HTML or share online."
             )
         )
-        dialog.set_website(AppInfo.DEVELOPER_URL)
+        dialog.set_website(app_info.DEVELOPER_URL)
         dialog.set_issue_url("https://github.com/biglinux/big-hardware-info/issues")
         dialog.set_application_icon("big-hardware-info")
 
-        dialog.set_developers([f"{AppInfo.DEVELOPER} {AppInfo.DEVELOPER_URL}"])
-        dialog.set_designers([AppInfo.DEVELOPER])
+        dialog.set_developers([f"{app_info.DEVELOPER} {app_info.DEVELOPER_URL}"])
+        dialog.set_designers([app_info.DEVELOPER])
 
         dialog.add_credit_section(
             _("Special Thanks"),
@@ -151,7 +151,7 @@ class BigHardwareInfoApplication(Adw.Application):
                 "<li>Syntax highlighting for system files</li>"
                 "<li>USB/PCIe device distinction</li>"
                 "</ul>"
-            ).format(version=AppInfo.VERSION)
+            ).format(version=app_info.VERSION)
         )
 
         dialog.present(self.window)

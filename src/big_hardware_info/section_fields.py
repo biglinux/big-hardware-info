@@ -9,7 +9,7 @@ from __future__ import annotations
 import re
 from typing import Any, NamedTuple
 
-from big_hardware_info.utils.i18n import _
+from big_hardware_info.i18n import _
 
 Field = tuple[str, str]
 

@@ -13,7 +13,7 @@ import logging
 import threading
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
-from big_hardware_info.utils.ai_context import redact_identifiers
+from big_hardware_info.ai_context import redact_identifiers
 
 from .ai_diagnostics_collector import AiDiagnosticsCollector
 from .base_collector import BaseCollector

@@ -13,8 +13,8 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import Any
 
-from big_hardware_info.utils.ai_context import build_ai_support_context_text
-from big_hardware_info.utils.i18n import _
+from big_hardware_info.ai_context import build_ai_support_context_text
+from big_hardware_info.i18n import _
 
 
 @dataclass(frozen=True)

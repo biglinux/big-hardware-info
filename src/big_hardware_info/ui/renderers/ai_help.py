@@ -13,16 +13,16 @@ gi.require_version("Adw", "1")
 gi.require_version("Gtk", "4.0")
 from gi.repository import Adw, GLib, Gtk
 
-from big_hardware_info.ui import builders as ui
-from big_hardware_info.ui.renderers.base import SectionRenderer
-from big_hardware_info.utils.ai_prompts import (
+from big_hardware_info.ai_prompts import (
     CATEGORIES,
     Prompt,
     build_full_check_prompt,
     build_prompts,
     detect_reply_language,
 )
-from big_hardware_info.utils.i18n import _
+from big_hardware_info.i18n import _
+from big_hardware_info.ui import builders as ui
+from big_hardware_info.ui.renderers.base import SectionRenderer
 
 
 class AiHelpRenderer(SectionRenderer):
