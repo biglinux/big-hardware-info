@@ -86,6 +86,13 @@ _DISK_ID_RE = re.compile(
 # fstab, the kernel command line and blkid name ids no RFC 4122 pattern covers:
 # FAT's UUID=94F0-AA39, NTFS's 16 digits, an MBR PARTUUID=0a1b2c3d-02.
 _UUID_ASSIGNMENT_RE = re.compile(r'\b((?:PART)?UUID="?)[0-9a-f-]+', re.IGNORECASE)
+# /dev/disk/by-uuid and by-partuuid names, also in systemd's escaped unit form
+# dev-disk-by\x2duuid-94F0\x2dAA39.device, and efibootmgr's MBR disk
+# signature HD(1,MBR,0x1a2b3c4d,...).
+_UUID_PATH_RE = re.compile(
+    r"((?:by-|by\\x2d)(?:part)?uuid(?:/|-))(?:[0-9a-f]|\\x2d|-)+", re.IGNORECASE
+)
+_MBR_SIGNATURE_RE = re.compile(r"(HD\(\d+,MBR,)0x[0-9a-f]+", re.IGNORECASE)
 # The host column of journal lines: "Nov 27 14:16:00 <host> unit[pid]: ...".
 _JOURNAL_HOST_RE = re.compile(
     r"^([A-Z][a-z]{2}\s+\d{1,2}\s+\d{2}:\d{2}:\d{2}\s+)\S+",
@@ -477,6 +484,8 @@ def redact_identifiers(value: Any) -> Any:
         text = _MAC_IFNAME_RE.sub(r"\1x<mac>", text)
         text = _DISK_ID_RE.sub(r"\1<serial>", text)
         text = _UUID_ASSIGNMENT_RE.sub(r"\1<uuid>", text)
+        text = _UUID_PATH_RE.sub(r"\1<uuid>", text)
+        text = _MBR_SIGNATURE_RE.sub(r"\1<uuid>", text)
         text = _UUID_RE.sub("<uuid>", text)
         text = _JOURNAL_HOST_RE.sub(r"\1<hostname>", text)
         login = _login_re()

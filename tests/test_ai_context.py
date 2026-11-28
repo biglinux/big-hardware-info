@@ -123,6 +123,17 @@ def test_hostname_field_filtered() -> None:
         ),
         # blkid quotes the value.
         ('/dev/sda1: UUID="01D9ABCD12345678"', '/dev/sda1: UUID="<uuid>"'),
+        # journal lines for a missing fstab device.
+        (
+            r"dev-disk-by\x2duuid-3b006b9c\x2dcaa0\x2d4f1e\x2d9c3a\x2d0123456789ab.device: Job start timed out.",
+            r"dev-disk-by\x2duuid-<uuid>.device: Job start timed out.",
+        ),
+        (
+            "Timed out waiting for device /dev/disk/by-uuid/94F0-AA39.",
+            "Timed out waiting for device /dev/disk/by-uuid/<uuid>.",
+        ),
+        ("/dev/disk/by-partuuid/0a1b2c3d-02 /mnt", "/dev/disk/by-partuuid/<uuid> /mnt"),
+        ("HD(1,MBR,0x1a2b3c4d,0x800,0x100000)", "HD(1,MBR,<uuid>,0x800,0x100000)"),
         # efibootmgr -v names the ESP's GPT partition.
         (
             "HD(1,GPT,26f8ac9c-08eb-4b28-90a9-9d1491b3dada,0x800,0x200000)",
