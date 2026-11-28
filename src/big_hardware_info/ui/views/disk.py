@@ -15,7 +15,6 @@ from big_hardware_info.section_fields import (
     copy_text,
     drive,
     mounted_partitions,
-    usage_level,
 )
 from big_hardware_info.ui import builders as ui
 from big_hardware_info.ui.views.base import HardwareSectionView
@@ -81,24 +80,7 @@ class DiskSectionView(HardwareSectionView):
 
         # Usage bar
         if isinstance(used_percent, (int, float)) and used_percent > 0:
-            bar_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
-            bar_row.set_margin_top(4)
-            bar_row.set_margin_bottom(4)
-
-            bar = Gtk.ProgressBar()
-            bar.set_fraction(used_percent / 100.0)
-            bar.add_css_class("usage-bar")
-            bar.set_hexpand(True)
-
-            bar.add_css_class(usage_level(used_percent))
-
-            bar_row.append(bar)
-
-            percent_label = Gtk.Label(label=f"{used_percent:.0f}%")
-            percent_label.add_css_class("stat-value")
-            bar_row.append(percent_label)
-
-            card.append(bar_row)
+            card.append(ui.progress_bar(used_percent / 100.0))
 
             if used:
                 used_label = Gtk.Label(label=_("Used:") + " " + str(used))
@@ -206,21 +188,7 @@ class DiskSectionView(HardwareSectionView):
         # Usage bar
         used_percent = part_info.get("used_percent", 0)
         if isinstance(used_percent, (int, float)) and used_percent > 0:
-            bar_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
-
-            bar = Gtk.ProgressBar()
-            bar.set_fraction(used_percent / 100.0)
-            bar.add_css_class("usage-bar")
-            bar.set_hexpand(True)
-
-            bar.add_css_class(usage_level(used_percent))
-
-            bar_row.append(bar)
-
-            percent_label = Gtk.Label(label=f"{used_percent:.0f}%")
-            bar_row.append(percent_label)
-
-            card.append(bar_row)
+            card.append(ui.progress_bar(used_percent / 100.0))
 
         # Size info
         size = part_info.get("size", "")
