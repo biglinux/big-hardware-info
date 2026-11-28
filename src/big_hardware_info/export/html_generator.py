@@ -20,6 +20,7 @@ from big_hardware_info.section_fields import (
     battery_status,
     bluetooth_device,
     charge_level,
+    command_outputs,
     cpu_overview,
     cpu_technical,
     database_kind,
@@ -1264,147 +1265,15 @@ class HtmlGenerator:
 
     def _render_more_info(self, data: dict[str, Any]) -> str:
         """Render More Info section with all raw outputs matching GTK."""
-        html = []
-
-        # Access full data
-        full_data = self.data
-
-        # Get all data sources just like GTK _show_more_info
-        pci_data = full_data.get("pci", {})
-        usb_data = full_data.get("usb", {})
-        logs_data = full_data.get("logs", {})
-        fstab_data = full_data.get("fstab", {})
-        modules_data = full_data.get("modules", {})
-        mhwd_data = full_data.get("mhwd", {})
-        cmdline_data = full_data.get("cmdline", {})
-        efi_data = full_data.get("efi", {})
-        acpi_data = full_data.get("acpi", {})
-        rfkill_data = full_data.get("rfkill", {})
-        sdio_data = full_data.get("sdio", {})
-        webcam_data = full_data.get("webcam", {})
-
-        def add_terminal_block(title: str, content: str) -> None:
-            if content:
-                html.append(self._terminal_block(title, _highlight(str(content))))
-
-        # PCI Devices (lspci -nn)
-        if isinstance(pci_data, dict):
-            pci_devices = pci_data.get("devices", [])
-            if pci_devices:
-                pci_text = "\n".join(
-                    d.get("raw", str(d))
-                    for d in pci_devices
-                    if isinstance(d, dict) and d.get("raw")
-                )
-                add_terminal_block("lspci -nn", pci_text)
-
-        # USB Devices (lsusb)
-        if isinstance(usb_data, dict):
-            usb_devices = usb_data.get("devices", [])
-            if usb_devices:
-                usb_text = "\n".join(
-                    d.get("raw", str(d))
-                    for d in usb_devices
-                    if isinstance(d, dict) and d.get("raw")
-                )
-                add_terminal_block("lsusb", usb_text)
-
-        # Webcam (v4l2-ctl)
-        if isinstance(webcam_data, dict):
-            webcams = webcam_data.get("devices", [])
-            if webcams:
-                v4l2_text = "\n\n".join(
-                    w.get("raw", "") for w in webcams if w.get("raw")
-                )
-                add_terminal_block("v4l2-ctl --all", v4l2_text)
-
-        # SDIO devices (always show)
-        sdio_text = ""
-        if isinstance(sdio_data, dict):
-            sdio_devices = sdio_data.get("devices", [])
-            if sdio_devices:
-                for dev in sdio_devices:
-                    sdio_text += f"Device: {dev.get('name', 'Unknown')}\n"
-                    sdio_text += f"  Vendor: {dev.get('vendor', 'Unknown')}\n"
-                    sdio_text += f"  Device ID: {dev.get('device', 'Unknown')}\n\n"
-            else:
-                sdio_text = _("No SDIO devices detected")
-        else:
-            sdio_text = _("No SDIO devices detected")
-        add_terminal_block(_("SDIO"), sdio_text)
-
-        # PCI Detailed (lspci -nvv)
-        if isinstance(pci_data, dict):
-            pci_detailed = pci_data.get("detailed", "")
-            add_terminal_block("lspci -nvv", pci_detailed)
-
-        # USB Detailed (lsusb -v)
-        if isinstance(usb_data, dict):
-            usb_detailed = usb_data.get("detailed", "")
-            add_terminal_block("lsusb -v", usb_detailed)
-
-        # rfkill
-        if isinstance(rfkill_data, dict):
-            rfkill_raw = rfkill_data.get("raw", "")
-            add_terminal_block("rfkill", rfkill_raw)
-
-        # /etc/fstab
-        if isinstance(fstab_data, dict):
-            fstab_raw = fstab_data.get("raw", "")
-            add_terminal_block("/etc/fstab", fstab_raw)
-
-        # lsmod
-        if isinstance(modules_data, dict):
-            modules_raw = modules_data.get("raw", "")
-            add_terminal_block("lsmod", modules_raw)
-
-        # Graphics drivers and kernels (big-drivers, or mhwd where it remains)
-        if isinstance(mhwd_data, dict):
-            mhwd_drivers = mhwd_data.get("installed_drivers", "")
-            add_terminal_block(
-                mhwd_data.get("drivers_title") or _("Mhwd driver"), mhwd_drivers
+        blocks = [
+            self._terminal_block(
+                title, _highlight(_collapse_repeats(text) if is_log else text)
             )
-            mhwd_kernels = mhwd_data.get("installed_kernels", "")
-            add_terminal_block(
-                mhwd_data.get("kernels_title") or _("Mhwd kernel"), mhwd_kernels
-            )
-
-        # Cmdline
-        if isinstance(cmdline_data, dict):
-            cmdline_raw = cmdline_data.get("raw", "")
-            add_terminal_block(_("Cmdline"), cmdline_raw)
-
-        # EFI Boot Manager
-        if isinstance(efi_data, dict) and efi_data.get("available"):
-            efi_verbose = efi_data.get("verbose", efi_data.get("basic", ""))
-            add_terminal_block("efibootmgr", efi_verbose)
-
-        # ACPI interrupts
-        if isinstance(acpi_data, dict):
-            acpi_interrupts = acpi_data.get("interrupts", [])
-            if acpi_interrupts:
-                acpi_text = "\n".join(
-                    f"{i.get('name', 'Unknown')}: {i.get('value', '')}"
-                    for i in acpi_interrupts
-                )
-                add_terminal_block(_("ACPI Interrupts"), acpi_text)
-
-        # Logs - dmesg errors
-        if isinstance(logs_data, dict):
-            dmesg = logs_data.get("dmesg_errors", {})
-            if isinstance(dmesg, dict) and dmesg.get("raw"):
-                add_terminal_block(_("dmesg (errors)"), _collapse_repeats(dmesg["raw"]))
-
-            journal = logs_data.get("journal_errors", {})
-            if isinstance(journal, dict) and journal.get("raw"):
-                add_terminal_block(
-                    _("journalctl (errors)"), _collapse_repeats(journal["raw"])
-                )
-
-        if not html:
+            for title, text, is_log in command_outputs(self.data)
+        ]
+        if not blocks:
             return self._render_no_data(_("No additional information available"))
-
-        return "\n".join(html)
+        return "\n".join(blocks)
 
     def _terminal_block(self, title: str, content: str) -> str:
         """A titled block of command output, keyboard-scrollable."""

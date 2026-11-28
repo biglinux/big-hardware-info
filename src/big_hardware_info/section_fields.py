@@ -754,3 +754,86 @@ def webcam(camera: dict[str, Any]) -> tuple[str, list[Field], list[Field]]:
         ]
     )
     return name, left, right
+
+
+def _raw_lines(section: Any) -> str:
+    """The raw lines of a lspci or lsusb device list."""
+    devices = section.get("devices", []) if isinstance(section, dict) else []
+    return "\n".join(
+        device["raw"]
+        for device in devices
+        if isinstance(device, dict) and device.get("raw")
+    )
+
+
+def _sdio_text(section: Any) -> str:
+    devices = section.get("devices", []) if isinstance(section, dict) else []
+    if not devices:
+        return _("No SDIO devices detected")
+    blocks = []
+    for device in devices:
+        lines = [
+            f"Device: {device.get('name', '')}",
+            f"  Vendor: {device.get('vendor', '')}",
+            f"  Device ID: {device.get('device', '')}",
+        ]
+        if device.get("uevent"):
+            lines.append(f"  Uevent: {device['uevent']}")
+        blocks.append("\n".join(lines))
+    return "\n\n".join(blocks)
+
+
+def command_outputs(hardware_data: dict[str, Any]) -> list[tuple[str, str, bool]]:
+    """The More Info blocks: (title, command output, whether it is a log)."""
+
+    def section(key: str) -> dict[str, Any]:
+        value = hardware_data.get(key, {})
+        return value if isinstance(value, dict) else {}
+
+    pci, usb, mhwd, efi = (
+        section("pci"),
+        section("usb"),
+        section("mhwd"),
+        section("efi"),
+    )
+    logs = section("logs")
+    webcam_raw = "\n\n".join(
+        camera["raw"]
+        for camera in section("webcam").get("devices", [])
+        if camera.get("raw")
+    )
+    interrupts = "\n".join(
+        f"{line.get('name', '')}: {line.get('value', '')}"
+        for line in section("acpi").get("interrupts", [])
+    )
+    blocks = [
+        ("lspci -nn", _raw_lines(pci), False),
+        ("lsusb", _raw_lines(usb), False),
+        ("v4l2-ctl --all", webcam_raw, False),
+        (_("SDIO"), _sdio_text(section("sdio")), False),
+        ("lspci -nvv", pci.get("detailed", ""), False),
+        ("lsusb -v", usb.get("detailed", ""), False),
+        ("rfkill", section("rfkill").get("raw", ""), False),
+        ("/etc/fstab", section("fstab").get("raw", ""), False),
+        ("lsmod", section("modules").get("raw", ""), False),
+        (
+            mhwd.get("drivers_title") or _("Mhwd driver"),
+            mhwd.get("installed_drivers", ""),
+            False,
+        ),
+        (
+            mhwd.get("kernels_title") or _("Mhwd kernel"),
+            mhwd.get("installed_kernels", ""),
+            False,
+        ),
+        (_("Cmdline"), section("cmdline").get("raw", ""), False),
+        (
+            "efibootmgr",
+            efi.get("verbose", efi.get("basic", "")) if efi.get("available") else "",
+            False,
+        ),
+        (_("ACPI Interrupts"), interrupts, False),
+        (_("dmesg (errors)"), logs.get("dmesg_errors", {}).get("raw", ""), True),
+        (_("journalctl (errors)"), logs.get("journal_errors", {}).get("raw", ""), True),
+    ]
+    return [(title, str(text), is_log) for title, text, is_log in blocks if text]
