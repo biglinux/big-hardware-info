@@ -202,3 +202,24 @@ def test_login_path_component_redacted(monkeypatch: pytest.MonkeyPatch) -> None:
     assert redact_identifiers(text) == (
         "/run/media/<user>/Ventoy /mnt/OldRoot/@home/<user>/code /srv/anais /home/<user>"
     )
+
+
+def test_login_redacted_as_word(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr("getpass.getuser", lambda: "ana")
+    text = "//nas/share /mnt/nas cifs username=ana,uid=1000 0 0\nsession opened for user ana by (uid=0)"
+    assert redact_identifiers(text) == (
+        "//nas/share /mnt/nas cifs username=<user>,uid=1000 0 0\nsession opened for user <user> by (uid=0)"
+    )
+
+
+def test_common_word_login_only_in_paths(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr("getpass.getuser", lambda: "user")
+    assert (
+        redact_identifiers("user=1 /home/user /run/media/user/x")
+        == "user=1 /home/<user> /run/media/<user>/x"
+    )
+
+
+def test_version_quads_kept() -> None:
+    for text in ("vulkan 1.3.296.0", "driver 550.120.0.1"):
+        assert redact_identifiers(text) == text

@@ -44,7 +44,10 @@ _MAC_RE = re.compile(
 )
 # A four-part version reads like an address; inxi writes versions after
 # "v: " (X.org v: 21.1.16.1) and the support context after "v".
-_IPV4_RE = re.compile(r"(?<!v: )(?<!version )(?<!Version: )\b(?:\d{1,3}\.){3}\d{1,3}\b")
+_OCTET = r"(?:25[0-5]|2[0-4]\d|1?\d?\d)"
+_IPV4_RE = re.compile(
+    rf"(?<!v: )(?<!version )(?<!Version: )\b(?:{_OCTET}\.){{3}}{_OCTET}\b"
+)
 # inxi's Repos line names the login: "No nix channels found for user: <login>".
 _NIX_USER_RE = re.compile(r"(nix channels (?:found )?for user:?[ \t]*)[^\s,]+")
 # Eight groups, or "::" between groups: PCI addresses (0000:00:1f.3) and
@@ -445,13 +448,20 @@ def _login_re() -> re.Pattern[str] | None:
     return re.compile(rf"[\w.-]+@{re.escape(hostname)}\b")
 
 
-def _login_path_re() -> re.Pattern[str] | None:
-    """Match the login name as a path component: /run/media/<login>, @home/<login>."""
+# Logins that are also ordinary words: matched only as a path component.
+_WORD_LOGINS = frozenset({"admin", "guest", "linux", "live", "root", "test", "user"})
+
+
+def _login_word_re() -> re.Pattern[str] | None:
+    """Match this account's login name: as a whole word (fstab username=, journal
+    "for user ..."), or only as a path component when it is short or a common word."""
     try:
         login = getpass.getuser()
-    except OSError:
+    except (OSError, KeyError):
         return None
-    return re.compile(rf"(?<=/){re.escape(login)}(?![\w.-])")
+    if len(login) < 3 or login.lower() in _WORD_LOGINS:
+        return re.compile(rf"(?<=/){re.escape(login)}(?![\w.-])")
+    return re.compile(rf"(?<![\w.-]){re.escape(login)}(?![\w-])")
 
 
 def redact_identifiers(value: Any) -> Any:
@@ -465,9 +475,10 @@ def redact_identifiers(value: Any) -> Any:
         if login is not None:
             text = login.sub("<user>@<hostname>", text)
         text = _NIX_USER_RE.sub(r"\1<user>", text)
-        login_path = _login_path_re()
-        if login_path is not None:
-            text = login_path.sub("<user>", text)
+        text = _HOMEDIR_RE.sub("/home/<user>", text)
+        login_word = _login_word_re()
+        if login_word is not None:
+            text = login_word.sub("<user>", text)
         text = _IPV4_RE.sub("<ipv4>", text)
         text = _IPV6_RE.sub("<ipv6>", text)
         for serial in {match.group(2).strip() for match in _SERIAL_RE.finditer(text)}:

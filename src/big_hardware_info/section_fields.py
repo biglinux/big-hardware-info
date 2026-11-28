@@ -690,12 +690,16 @@ def usb_device(device: dict[str, Any]) -> tuple[str, list[Field], list[Field]]:
     return name, left, right
 
 
+def lsusb_chip_id(device: dict[str, Any]) -> str:
+    return device.get("full_id") or device.get("id") or device.get("chip_id", "")
+
+
 def lsusb_device(device: dict[str, Any]) -> tuple[str, list[Field], list[Field]]:
     """A USB device as lsusb lists it, when inxi found none."""
     name = device.get("name") or _("Unknown Device")
     left = shown(
         [
-            (_("Device ID"), device.get("id") or device.get("chip_id", "")),
+            (_("Device ID"), lsusb_chip_id(device)),
             (_("Bus"), device.get("bus", "")),
         ]
     )

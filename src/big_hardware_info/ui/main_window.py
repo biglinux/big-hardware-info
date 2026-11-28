@@ -446,6 +446,8 @@ class MainWindow(Adw.ApplicationWindow):
         try:
             launcher.launch_finish(result)
         except GLib.Error as error:
+            if error.matches(Gtk.DialogError.quark(), Gtk.DialogError.DISMISSED):
+                return
             logger.error("Failed to open in browser: %s", error.message)
             dialog = Adw.AlertDialog(
                 heading=_("Failed to open browser"), body=error.message

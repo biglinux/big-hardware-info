@@ -123,7 +123,12 @@ class AiDiagnosticsCollector(BaseCollector):
             futures = {executor.submit(fn): name for name, fn in tasks.items()}
             for future in as_completed(futures):
                 name = futures[future]
-                ok, output = future.result()
+                # One failing diagnostic must not drop the other outputs.
+                try:
+                    ok, output = future.result()
+                except Exception:
+                    logger.exception("AI diagnostic %s failed", name)
+                    continue
                 if not ok or not output:
                     continue
                 cap = (
@@ -201,7 +206,8 @@ class AiDiagnosticsCollector(BaseCollector):
 
     def _charge_thresholds(self) -> tuple[bool, str]:
         bits: list[str] = []
-        for entry in sorted(os.listdir("/sys/class/power_supply") or []):
+        supplies = "/sys/class/power_supply"
+        for entry in sorted(os.listdir(supplies)) if os.path.isdir(supplies) else []:
             if not entry.startswith("BAT"):
                 continue
             base = f"/sys/class/power_supply/{entry}"

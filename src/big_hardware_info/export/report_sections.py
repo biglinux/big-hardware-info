@@ -36,6 +36,7 @@ from big_hardware_info.section_fields import (
     graphics_stack,
     is_pci_infrastructure,
     is_system_usb,
+    lsusb_chip_id,
     lsusb_device,
     machine,
     memory_array,
@@ -816,7 +817,7 @@ def partition_item(part: dict[str, Any]) -> str:
     # Build badges HTML
     badges_html = ""
     if label:
-        badges_html += f'<div class="device-badge" style="background: var(--accent-bg-color);">{label}</div>'
+        badges_html += f'<div class="device-badge accent-badge">{label}</div>'
     if fs:
         badges_html += f'<div class="device-badge">{fs}</div>'
 
@@ -861,7 +862,7 @@ def network_card(device: dict[str, Any]) -> str:
 
 
 def usb_card(name: str, left: list, right: list, device: dict[str, Any]) -> str:
-    chip_id = device.get("chip_id") or device.get("id", "")
+    chip_id = device.get("chip_id") or lsusb_chip_id(device)
     return device_card(name, left, right, {"chip_id": chip_id, "type": "USB"})
 
 

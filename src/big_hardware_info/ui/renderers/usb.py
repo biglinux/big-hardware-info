@@ -10,6 +10,7 @@ from big_hardware_info.linux_hardware import linux_hardware_url
 from big_hardware_info.section_fields import (
     copy_text,
     is_system_usb,
+    lsusb_chip_id,
     lsusb_device,
     usb_device,
 )
@@ -107,7 +108,7 @@ class UsbRenderer(SectionRenderer):
 
     def _lsusb_card(self, device: dict) -> Gtk.Box:
         name, left, right = lsusb_device(device)
-        chip_id = device.get("id") or device.get("chip_id", "")
+        chip_id = lsusb_chip_id(device)
         return self.device_card(
             name, left, right, "usb", chip_id, title_class="hero-title"
         )
