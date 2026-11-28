@@ -360,3 +360,78 @@ def memory_module(module: dict[str, Any]) -> tuple[str, list[Field]]:
             (_("Serial"), module.get("serial", "")),
         ]
     )
+
+
+_PERCENT_IN_TEXT = re.compile(r"\s*\(([0-9.]+)%\)")
+
+
+def without_percent(text: Any) -> str:
+    """Drop inxi's "(41.1%)" suffix: "1.12 TiB (41.1%)" -> "1.12 TiB"."""
+    return _PERCENT_IN_TEXT.sub("", str(text or "")).strip()
+
+
+def usage_level(percent: float) -> str:
+    """The style of a usage bar: "error" when nearly full, "warning", else "success"."""
+    if percent > 90:
+        return "error"
+    if percent > 70:
+        return "warning"
+    return "success"
+
+
+def drive(drive_data: dict[str, Any]) -> tuple[list[Field], list[Field]]:
+    """A storage drive's two columns."""
+    left = shown(
+        [
+            (_("Size"), drive_data.get("size", "")),
+            (_("Vendor"), drive_data.get("vendor", "")),
+            (_("Speed"), drive_data.get("speed", "")),
+            (_("Device"), drive_data.get("id", "")),
+        ]
+    )
+    right = shown(
+        [
+            (_("Lanes"), drive_data.get("lanes", "")),
+            (_("Temp"), drive_data.get("temp", "")),
+            (_("Firmware"), drive_data.get("firmware", "")),
+            (_("Serial"), drive_data.get("serial", "")),
+        ]
+    )
+    return left, right
+
+
+def mounted_partitions(partitions: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """One entry per partition device, with every place it is mounted.
+
+    inxi lists a btrfs device once per mounted subvolume.
+    """
+    by_device: dict[str, dict[str, Any]] = {}
+    for partition in partitions:
+        device = partition.get("dev", "")
+        if not device:
+            continue
+        used = partition.get("used", "")
+        percent = partition.get("used_percent") or 0
+        match = _PERCENT_IN_TEXT.search(str(used))
+        if not percent and match:
+            percent = float(match.group(1))
+        entry = by_device.setdefault(
+            device,
+            {
+                "dev": device,
+                "fs": partition.get("fs", ""),
+                "size": without_percent(
+                    partition.get("size") or partition.get("raw_size", "")
+                ),
+                "used": without_percent(used),
+                "used_percent": percent,
+                "label": ""
+                if partition.get("label") == "N/A"
+                else partition.get("label", ""),
+                "mount_points": [],
+            },
+        )
+        mount_point = partition.get("mount") or partition.get("id", "")
+        if mount_point and mount_point not in entry["mount_points"]:
+            entry["mount_points"].append(mount_point)
+    return list(by_device.values())

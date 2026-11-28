@@ -11,7 +11,12 @@ import gi
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk
 
-from big_hardware_info.section_fields import copy_text, memory_array, memory_module
+from big_hardware_info.section_fields import (
+    copy_text,
+    memory_array,
+    memory_module,
+    usage_level,
+)
 from big_hardware_info.ui import builders as ui
 from big_hardware_info.ui.views.base import HardwareSectionView
 from big_hardware_info.utils.i18n import _
@@ -110,12 +115,7 @@ class MemorySectionView(HardwareSectionView):
             bar = Gtk.ProgressBar()
             bar.set_fraction(used_percent / 100.0)
             bar.add_css_class("usage-bar")
-            if used_percent > 90:
-                bar.add_css_class("error")
-            elif used_percent > 70:
-                bar.add_css_class("warning")
-            else:
-                bar.add_css_class("success")
+            bar.add_css_class(usage_level(used_percent))
             bar_container.append(bar)
 
             # Percentage label
@@ -285,12 +285,7 @@ class MemorySectionView(HardwareSectionView):
             bar = Gtk.ProgressBar()
             bar.set_fraction(used_percent / 100.0 if used_percent > 0 else 0)
             bar.add_css_class("usage-bar")
-            if used_percent > 80:
-                bar.add_css_class("error")
-            elif used_percent > 50:
-                bar.add_css_class("warning")
-            else:
-                bar.add_css_class("success")
+            bar.add_css_class(usage_level(used_percent))
             bar_container.append(bar)
 
             # Usage info - clean percentage

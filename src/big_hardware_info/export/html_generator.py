@@ -21,9 +21,12 @@ from big_hardware_info.section_fields import (
     memory_array,
     memory_module,
     monitor,
+    mounted_partitions,
     pci_device,
     pci_inxi_lookup,
+    usage_level,
 )
+from big_hardware_info.section_fields import drive as drive_fields
 from big_hardware_info.terminal_syntax import winning_tags
 from big_hardware_info.utils.i18n import _, ngettext
 
@@ -411,11 +414,7 @@ class HtmlGenerator:
                 ram_percent = float(ram_used_str.split("(")[1].split("%")[0])
 
         # Generate RAM progress bar color
-        ram_color_var = "--accent-bg-color"
-        if ram_percent > 80:
-            ram_color_var = "--error-color"
-        elif ram_percent > 60:
-            ram_color_var = "--warning-color"
+        ram_color_var = f"--{usage_level(ram_percent)}-color"
 
         # Parse partition usage
         partition = disk_usage.get("device", "") or disk_usage.get("mount_point", "/")
@@ -428,11 +427,7 @@ class HtmlGenerator:
             with contextlib.suppress(ValueError):
                 part_percent = float(str(part_percent_str).replace("%", "").strip())
 
-        part_color_var = "--accent-bg-color"
-        if part_percent > 90:
-            part_color_var = "--error-color"
-        elif part_percent > 70:
-            part_color_var = "--warning-color"
+        part_color_var = f"--{usage_level(part_percent)}-color"
 
         # Get Video info
         gpu_devices = gpu.get("devices", [])
@@ -699,11 +694,7 @@ class HtmlGenerator:
         percent = data.get("used_percent", 0)
 
         # Determine bar color
-        bar_color = "var(--accent-bg-color)"
-        if percent > 80:
-            bar_color = "var(--error-color)"
-        elif percent > 60:
-            bar_color = "var(--warning-color)"
+        bar_color = f"var(--{usage_level(percent)}-color)"
 
         # 1. Usage Bar Section
         html.append(f"""
@@ -774,11 +765,7 @@ class HtmlGenerator:
         used_percent = data.get("used_percent", 0)
 
         if total_size or used:
-            bar_color = "success-color"
-            if used_percent > 90:
-                bar_color = "error-color"
-            elif used_percent > 70:
-                bar_color = "warning-color"
+            bar_color = f"{usage_level(used_percent)}-color"
 
             html.append(f"""
             <div class="card" style="margin-bottom: 24px;">
@@ -809,35 +796,7 @@ class HtmlGenerator:
                 else ""
             )
 
-            # Build left/right items matching GTK
-            left_items = [
-                (_("Size"), drive.get("size", "")),
-                (_("Vendor"), drive.get("vendor", "")),
-                (_("Speed"), drive.get("speed", "")),
-                (_("Device"), drive.get("id", "")),
-            ]
-
-            right_items = [
-                (_("Lanes"), str(drive.get("lanes", "")) if drive.get("lanes") else ""),
-                (_("Temp"), drive.get("temp", "")),
-                (_("Firmware"), drive.get("firmware", "")),
-                (_("Serial"), str(drive.get("serial", ""))),
-            ]
-
-            # Filter empty values
-            left_items = [
-                (l, v)
-                for l, v in left_items
-                if v and v not in ("N/A", "Unknown", "?", "")
-            ]
-            right_items = [
-                (l, v)
-                for l, v in right_items
-                if v and v not in ("N/A", "Unknown", "?", "")
-            ]
-
-            left_html = "".join([self._create_spec_item(l, v) for l, v in left_items])
-            right_html = "".join([self._create_spec_item(l, v) for l, v in right_items])
+            left, right = drive_fields(drive)
 
             html.append(f"""
             <div class="card" style="margin-bottom: 16px;">
@@ -846,72 +805,16 @@ class HtmlGenerator:
                     <div class="device-badge {type_badge_class}">{drive_type.upper() if drive_type else "DISK"}</div>
                 </div>
                 
-                <div class="box-horizontal">
-                    <div class="box-vertical" style="flex: 1;">
-                        {left_html}
-                    </div>
-                    <div class="separator"></div>
-                    <div class="box-vertical" style="flex: 1;">
-                        {right_html}
-                    </div>
-                </div>
+                {self._spec_columns(left, right)}
             </div>
             """)
 
         # Render Partitions in Expander
         if partitions:
-            # Consolidate partitions by device ID to handle BTRFS subvolumes
-            consolidated_partitions = {}
-            part_list = []
-
-            # Normalize to list
-            if isinstance(partitions, dict):
-                for part_data in partitions.values():
-                    if isinstance(part_data, dict):
-                        part_list.append(part_data)
-                    elif isinstance(part_data, list):
-                        part_list.extend([p for p in part_data if isinstance(p, dict)])
-            elif isinstance(partitions, list):
-                part_list = [p for p in partitions if isinstance(p, dict)]
-
-            # Group by device ID
-            for part in part_list:
-                dev_id = part.get("dev", part.get("id", ""))
-                if not dev_id:
-                    continue
-
-                if dev_id not in consolidated_partitions:
-                    consolidated_partitions[dev_id] = part.copy()
-                    # Initialize mount points as list
-                mount_point = (
-                    part.get("mount") or part.get("mountpoint") or part.get("id")
-                )
-
-                # Ensure mount_points list exists
-                if "mount_points" not in consolidated_partitions[dev_id]:
-                    consolidated_partitions[dev_id]["mount_points"] = []
-
-                # Add single mount point if found
-                if (
-                    mount_point
-                    and mount_point
-                    not in consolidated_partitions[dev_id]["mount_points"]
-                ):
-                    consolidated_partitions[dev_id]["mount_points"].append(mount_point)
-
-                # Check for array style mounts (lsblk)
-                mounts = part.get("mountpoints", [])
-                if isinstance(mounts, list):
-                    for m in mounts:
-                        if (
-                            m
-                            and m not in consolidated_partitions[dev_id]["mount_points"]
-                        ):
-                            consolidated_partitions[dev_id]["mount_points"].append(m)
-
-            part_html = []
-            for part in consolidated_partitions.values():
-                part_html.append(self._render_partition_item(part))
+            part_html = [
+                self._render_partition_item(part)
+                for part in mounted_partitions(partitions)
+            ]
 
             if part_html:
                 html.append(
@@ -921,69 +824,18 @@ class HtmlGenerator:
         return "\n".join(html)
 
     def _render_partition_item(self, part: dict[str, Any]) -> str:
-        """Render a single partition item matching GTK format."""
-        import re
-
-        # Device name (like /dev/nvme0n1p2) - use dev or id
-        dev = part.get("dev", part.get("id", ""))
-
-        # Label (badge if present)
-        label = part.get("label", "")
-
-        # Filesystem badge
-        fs = part.get("fs", part.get("filesystem", ""))
-
-        # Size - clean percentage from size string
-        size = part.get("size", part.get("raw_size", ""))
-        if isinstance(size, str):
-            size = re.sub(r"\s*\([0-9.]+%\)", "", size).strip()
-
-        # Mount points - Handle both single string and list for robust display
-        if "mount_points" in part:
-            mount_points = part["mount_points"]
-        elif "mountpoints" in part:
-            # Fallback for lsblk style
-            val = part["mountpoints"]
-            mount_points = val if isinstance(val, list) else ([val] if val else [])
-        else:
-            # Fallback for single item w/o consolidation
-            val = part.get("mount") or part.get("mountpoint") or part.get("id")
-            mount_points = [val] if val else []
-
+        """One mounted partition: device, badges, mount points and usage bar."""
+        dev, label, fs, size = part["dev"], part["label"], part["fs"], part["size"]
+        used_clean, used_percent = part["used"], part["used_percent"]
         mount_display = ""
-        if mount_points:
-            # Join with commas
-            mount_str = ", ".join(mount_points)
-            mount_display = f'<div class="box-horizontal" style="margin-top: 4px;"><span class="caption dim-label" style="margin-right: 8px;">{_("Mounted on:")}</span><span>{mount_str}</span></div>'
+        if part["mount_points"]:
+            mount_display = f'<div class="box-horizontal" style="margin-top: 4px;"><span class="caption dim-label" style="margin-right: 8px;">{_("Mounted on:")}</span><span>{", ".join(part["mount_points"])}</span></div>'
 
-        # Used and Used percent
-        used_str = part.get("used", "")
-        used_percent = part.get("used_percent", 0)
-
-        # Parse percent from used string if not available
-        if not used_percent and used_str:
-            match = re.search(r"\(([0-9.]+)%\)", used_str)
-            if match:
-                try:
-                    used_percent = float(match.group(1))
-                except ValueError:
-                    used_percent = 0
-
-        # Clean used string for display
-        used_clean = (
-            re.sub(r"\s*\([0-9.]+%\)", "", str(used_str)).strip() if used_str else ""
-        )
-
-        # Bar color based on usage
-        bar_color = "success-color"
-        if used_percent > 90:
-            bar_color = "error-color"
-        elif used_percent > 70:
-            bar_color = "warning-color"
+        bar_color = f"{usage_level(used_percent)}-color"
 
         # Build badges HTML
         badges_html = ""
-        if label and label != "N/A":
+        if label:
             badges_html += f'<div class="device-badge" style="background: var(--accent-bg-color);">{label}</div>'
         if fs:
             badges_html += f'<div class="device-badge">{fs}</div>'

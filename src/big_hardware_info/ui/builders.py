@@ -14,7 +14,7 @@ gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 from gi.repository import Adw, Gtk
 
-from big_hardware_info.section_fields import shown
+from big_hardware_info.section_fields import shown, usage_level
 from big_hardware_info.utils.i18n import _
 
 
@@ -237,12 +237,7 @@ def progress_bar(
 
     # Auto color based on value
     percent = fraction * 100
-    if percent > 90:
-        bar.add_css_class("error")
-    elif percent > 70:
-        bar.add_css_class("warning")
-    else:
-        bar.add_css_class("success")
+    bar.add_css_class(usage_level(percent))
 
     container.append(bar)
 

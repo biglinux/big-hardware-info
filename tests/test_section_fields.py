@@ -4,9 +4,12 @@ from __future__ import annotations
 
 from big_hardware_info.section_fields import (
     is_pci_infrastructure,
+    memory_module,
+    mounted_partitions,
     pci_device,
     pcie_link,
     shown,
+    usage_level,
 )
 from big_hardware_info.utils.i18n import _
 
@@ -65,3 +68,51 @@ def test_shown_drops_unread_values() -> None:
         ("A", "x"),
         ("F", "2"),
     ]
+
+
+def test_partitions_merge_subvolume_mounts() -> None:
+    parts = mounted_partitions(
+        [
+            {
+                "dev": "/dev/nvme0n1p2",
+                "id": "/",
+                "fs": "btrfs",
+                "size": "476 GiB",
+                "used": "425 GiB (91.0%)",
+            },
+            {"dev": "/dev/nvme0n1p2", "id": "/home", "fs": "btrfs"},
+            {"dev": "/dev/nvme0n1p1", "id": "/boot/efi", "fs": "vfat", "label": "N/A"},
+            {"id": "/run/no-device"},
+        ]
+    )
+    assert [p["dev"] for p in parts] == ["/dev/nvme0n1p2", "/dev/nvme0n1p1"]
+    assert parts[0]["mount_points"] == ["/", "/home"]
+    assert parts[0]["used"] == "425 GiB"
+    assert parts[0]["used_percent"] == 91.0
+    assert parts[1]["label"] == ""
+
+
+def test_usage_levels() -> None:
+    assert [usage_level(p) for p in (10, 70, 71, 90, 91)] == [
+        "success",
+        "success",
+        "warning",
+        "warning",
+        "error",
+    ]
+
+
+def test_memory_module_speed_note() -> None:
+    title, fields = memory_module(
+        {
+            "size": "16 GiB",
+            "type": "DDR5",
+            "speed": "4800 MT/s",
+            "actual_speed": "5200 MT/s",
+        }
+    )
+    assert title == "16 GiB DDR5"
+    assert (
+        _("Speed"),
+        _("%(actual)s (Spec: %(spec)s)") % {"actual": "5200 MT/s", "spec": "4800 MT/s"},
+    ) in fields

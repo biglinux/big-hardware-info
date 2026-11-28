@@ -11,6 +11,13 @@ import gi
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk
 
+from big_hardware_info.section_fields import (
+    copy_text,
+    drive,
+    mounted_partitions,
+    usage_level,
+)
+from big_hardware_info.ui import builders as ui
 from big_hardware_info.ui.views.base import HardwareSectionView
 from big_hardware_info.utils.i18n import _
 
@@ -83,12 +90,7 @@ class DiskSectionView(HardwareSectionView):
             bar.add_css_class("usage-bar")
             bar.set_hexpand(True)
 
-            if used_percent > 90:
-                bar.add_css_class("error")
-            elif used_percent > 70:
-                bar.add_css_class("warning")
-            else:
-                bar.add_css_class("success")
+            bar.add_css_class(usage_level(used_percent))
 
             bar_row.append(bar)
 
@@ -111,13 +113,13 @@ class DiskSectionView(HardwareSectionView):
         title = self.create_section_title(_("Storage Devices"))
         self.append(title)
 
-        for drive in drives:
-            card = self._create_drive_card(drive)
+        for drive_data in drives:
+            card = self._create_drive_card(drive_data)
             self.append(card)
 
-    def _create_drive_card(self, drive: dict[str, Any]) -> Gtk.Box:
+    def _create_drive_card(self, drive_data: dict[str, Any]) -> Gtk.Box:
         """Create a card for a storage drive."""
-        model = drive.get("model", _("Unknown Drive"))
+        model = drive_data.get("model", _("Unknown Drive"))
 
         card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
         card.add_css_class("card")
@@ -134,7 +136,7 @@ class DiskSectionView(HardwareSectionView):
         title_row.append(title_label)
 
         # Type badge
-        drive_type = drive.get("type", "")
+        drive_type = drive_data.get("type", "")
         if drive_type:
             type_badge = Gtk.Label(label=drive_type.upper())
             type_badge.add_css_class("device-badge")
@@ -144,61 +146,19 @@ class DiskSectionView(HardwareSectionView):
             title_row.append(type_badge)
 
         # Copy button
-        copy_btn = self._create_copy_button(drive, model)
+        left, right = drive(drive_data)
+        fields = [(_("Type"), drive_type), *left, *right]
+        copy_btn = ui.copy_button(
+            tooltip=_("Copy device info"),
+            on_click=lambda _button: self._copy_text_callback(
+                copy_text(model, fields), ""
+            ),
+        )
         title_row.append(copy_btn)
 
         card.append(title_row)
 
-        # Build columns
-        left_items = [
-            (_("Size"), drive.get("size", "")),
-            (_("Vendor"), drive.get("vendor", "")),
-            (_("Speed"), drive.get("speed", "")),
-            (_("Device"), drive.get("id", "")),
-        ]
-
-        right_items = [
-            (_("Lanes"), str(drive.get("lanes", "")) if drive.get("lanes") else ""),
-            (_("Temp"), drive.get("temp", "")),
-            (_("Firmware"), drive.get("firmware", "")),
-            (_("Serial"), str(drive.get("serial", ""))),
-        ]
-
-        # Filter empty values
-        left_items = [
-            (l, v) for l, v in left_items if v and v not in ("N/A", "Unknown", "?", "")
-        ]
-        right_items = [
-            (l, v) for l, v in right_items if v and v not in ("N/A", "Unknown", "?", "")
-        ]
-
-        # Two-column layout
-        columns_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=0)
-
-        # Left column
-        left_col = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
-        left_col.set_hexpand(True)
-        for label, value in left_items:
-            item = self._create_spec_item(label, value)
-            left_col.append(item)
-        columns_box.append(left_col)
-
-        if right_items:
-            # Separator
-            separator = Gtk.Separator(orientation=Gtk.Orientation.VERTICAL)
-            separator.set_margin_start(24)
-            separator.set_margin_end(24)
-            columns_box.append(separator)
-
-            # Right column
-            right_col = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
-            right_col.set_hexpand(True)
-            for label, value in right_items:
-                item = self._create_spec_item(label, value)
-                right_col.append(item)
-            columns_box.append(right_col)
-
-        card.append(columns_box)
+        card.append(ui.columns(left, right))
 
         return card
 
@@ -207,33 +167,7 @@ class DiskSectionView(HardwareSectionView):
         title = self.create_section_title(_("Mounted Partitions"))
         self.append(title)
 
-        # Deduplicate by device
-        device_partitions = {}
-        for partition in partitions:
-            dev = partition.get("dev", "")
-            if not dev:
-                continue
-
-            if dev not in device_partitions:
-                device_partitions[dev] = {
-                    "dev": dev,
-                    "fs": partition.get("fs", ""),
-                    "size": partition.get("size", partition.get("raw_size", "")),
-                    "used": partition.get("used", ""),
-                    "used_percent": partition.get("used_percent", 0),
-                    "uuid": partition.get("uuid", ""),
-                    "label": partition.get("label", ""),
-                    "mount_points": [],
-                }
-
-            mount_point = partition.get("id", "")
-            if (
-                mount_point
-                and mount_point not in device_partitions[dev]["mount_points"]
-            ):
-                device_partitions[dev]["mount_points"].append(mount_point)
-
-        for part_info in device_partitions.values():
+        for part_info in mounted_partitions(partitions):
             card = self._create_partition_card(part_info)
             self.append(card)
 
@@ -279,12 +213,7 @@ class DiskSectionView(HardwareSectionView):
             bar.add_css_class("usage-bar")
             bar.set_hexpand(True)
 
-            if used_percent > 90:
-                bar.add_css_class("error")
-            elif used_percent > 70:
-                bar.add_css_class("warning")
-            else:
-                bar.add_css_class("success")
+            bar.add_css_class(usage_level(used_percent))
 
             bar_row.append(bar)
 
@@ -317,34 +246,3 @@ class DiskSectionView(HardwareSectionView):
             card.append(mounts_item)
 
         return card
-
-    def _create_copy_button(self, device: dict[str, Any], name: str) -> Gtk.Button:
-        """Create a copy button for device data."""
-        btn = Gtk.Button()
-        btn.set_icon_name("edit-copy-symbolic")
-        btn.add_css_class("flat")
-        btn.set_tooltip_text(_("Copy device info"))
-        btn.set_valign(Gtk.Align.CENTER)
-        btn.connect("clicked", lambda b, d=device, n=name: self._copy_device_data(d, n))
-        return btn
-
-    def _copy_device_data(self, device: dict[str, Any], name: str) -> None:
-        """Copy device data to clipboard."""
-        lines = [f"=== {name} ===", ""]
-
-        for key in [
-            "size",
-            "vendor",
-            "type",
-            "speed",
-            "id",
-            "serial",
-            "firmware",
-            "temp",
-        ]:
-            value = device.get(key, "")
-            if value:
-                lines.append(f"{key}: {value}")
-
-        text = "\n".join(lines)
-        self._copy_text_callback(text, "")
