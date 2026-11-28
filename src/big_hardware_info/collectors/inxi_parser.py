@@ -885,17 +885,14 @@ class InxiParser:
 
     def _parse_battery_section(self, items: list[dict]) -> dict[str, Any]:
         """Parse battery data from inxi JSON section."""
-        result = {
-            "present": False,
-            "batteries": [],
-        }
+        result = {"batteries": []}
 
         for item in items:
             cleaned = self._clean_item(item)
 
-            if "ID" in cleaned or "charge" in cleaned:
-                result["present"] = True
-
+            # "ID" rows are the system's batteries; "Device" rows are a mouse's
+            # or a keyboard's, which inxi lists here too.
+            if "ID" in cleaned:
                 # inxi writes "38.2 Wh (93.1%)" when it knows the energy, "93%"
                 # otherwise; a bare "38.2 Wh" carries no percentage.
                 charge = 0

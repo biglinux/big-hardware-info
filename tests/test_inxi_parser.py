@@ -135,6 +135,14 @@ def test_battery_charge_is_percentage(charge: str, percent: float) -> None:
     assert parsed["batteries"][0]["charge"] == percent
 
 
+def test_peripheral_battery_not_system() -> None:
+    # inxi 3.3.41 battery_output: a wireless mouse is a "Device" row.
+    parsed = InxiParser()._parse_battery_section(
+        [{"000#1#1#Device": "hidpp_battery_0", "001#0#2#charge": "55%"}]
+    )
+    assert parsed["batteries"] == []
+
+
 # Items from inxi 3.3.41 -v8 JSON; keys in a shuffled order, as Perl's hash
 # order gives them. Expected values are what inxi's own text output prints.
 OPENGL = {
