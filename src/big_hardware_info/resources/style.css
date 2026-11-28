@@ -17,6 +17,16 @@
     min-width: 120px;
 }
 
+/* A card raised above its neighbors. Its shadow is set here alone, so the recipe
+ * can be swapped in one place. */
+.card.lifted {
+    box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 9%),
+        0 0 0 1px color-mix(in srgb, currentColor 7%, transparent),
+        0 1px 3px var(--card-shade-color),
+        0 12px 24px -10px var(--card-shade-color);
+}
+
 /* === Status badges: a container fill with its paired text color === */
 .device-badge {
     padding: var(--space-4, 4px) var(--space-8, 8px);
