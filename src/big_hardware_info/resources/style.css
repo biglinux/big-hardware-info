@@ -37,6 +37,12 @@
     }
 }
 
+/* A 36 pixel row pitch, so every category fits a 720 pixel tall window. */
+.navigation-sidebar > row {
+    min-height: 32px;
+    margin-bottom: var(--space-4, 4px);
+}
+
 /* === Status badges: a container fill with its paired text color === */
 .device-badge {
     padding: var(--space-4, 4px) var(--space-8, 8px);
