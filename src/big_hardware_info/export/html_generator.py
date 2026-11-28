@@ -12,35 +12,14 @@ from typing import Any
 
 from big_hardware_info.linux_hardware import linux_hardware_url
 from big_hardware_info.models.hardware_info import CATEGORIES, HardwareInfo
+from big_hardware_info.section_fields import (
+    is_pci_infrastructure,
+    pci_device,
+    pci_inxi_lookup,
+)
 from big_hardware_info.utils.i18n import _, ngettext
 
 logger = logging.getLogger(__name__)
-
-PCI_INFRASTRUCTURE_KEYWORDS = [
-    "bridge",
-    "bus",
-    "usb controller",
-    "hub",
-    "host bridge",
-    "isa bridge",
-    "pci bridge",
-    "pcie",
-    "smbus",
-    "communication controller",
-    "signal processing",
-    "serial bus",
-    "system peripheral",
-    "pic",
-    "dma",
-    "rtc",
-    "timer",
-    "watchdog",
-    "sd host",
-    "sd/mmc",
-    "sata controller",
-    "ahci",
-    "sata ahci",
-]
 
 
 class HtmlGenerator:
@@ -2031,41 +2010,14 @@ class HtmlGenerator:
         """Render PCI section using lspci data enriched with pci_inxi (same as GTK)."""
         html = []
 
-        # Get data same as GTK
-        full_data = self.data
-        pci_lspci = full_data.get("pci", {})
-        pci_inxi = full_data.get("pci_inxi", {})
-
-        # Build a lookup from inxi data for enrichment (by bus_id)
-        inxi_lookup = {}
-        for device in pci_inxi.get("devices", []):
-            bus_id = device.get("bus_id", "")
-            if bus_id:
-                inxi_lookup[bus_id] = device
-
-        # Get devices from lspci (ALL PCI devices)
-        devices = pci_lspci.get("devices", [])
+        inxi_lookup = pci_inxi_lookup(self.data)
+        devices = self.data.get("pci", {}).get("devices", [])
 
         if not devices:
             return self._render_no_data(_("No PCI devices found"))
 
-        # Separate important devices from infrastructure using keywords
-        important_devices = []
-        infrastructure_devices = []
-
-        for device in devices:
-            name = device.get("name", "").lower()
-            category = device.get("category", "").lower()
-
-            # Check if it's an infrastructure device
-            is_infrastructure = any(
-                kw in name or kw in category for kw in PCI_INFRASTRUCTURE_KEYWORDS
-            )
-
-            if is_infrastructure:
-                infrastructure_devices.append(device)
-            else:
-                important_devices.append(device)
+        important_devices = [d for d in devices if not is_pci_infrastructure(d)]
+        infrastructure_devices = [d for d in devices if is_pci_infrastructure(d)]
 
         # Render important devices as standard cards
         if important_devices:
@@ -2091,68 +2043,13 @@ class HtmlGenerator:
         return "\n".join(html)
 
     def _render_pci_item(
-        self, device: dict[str, Any], inxi_lookup: dict[str, Any] | None = None
+        self, device: dict[str, Any], inxi_lookup: dict[str, Any]
     ) -> str:
         """Render a single PCI device card with driver from inxi_lookup (same as GTK)."""
-        if inxi_lookup is None:
-            inxi_lookup = {}
-
-        # Get slot/bus_id from lspci
-        slot = device.get("slot", "")
-
-        # Try to enrich with inxi data using bus_id
-        inxi_device = inxi_lookup.get(slot, {})
-
-        # Build name - prefer lspci name
-        name = device.get("name", "") or inxi_device.get("name", _("Unknown Device"))
-
-        # Build IDs
-        vendor_id = device.get("vendor_id", "")
-        device_id = device.get("device_id", "")
-        full_id = device.get("full_id", "") or inxi_device.get("chip_id", "")
-
-        # Build chip_id for info link
-        chip_id = f"{vendor_id}:{device_id}" if vendor_id and device_id else full_id
-        info_link = self._create_info_link(chip_id, "pci")
-
-        # Get driver from inxi if available (same as GTK)
-        driver = inxi_device.get("driver", "")
-
-        # Build PCIe info string from inxi if available
-        pcie_info = ""
-        if inxi_device.get("pcie_gen") and inxi_device.get("pcie_lanes"):
-            pcie_info = (
-                f"Gen {inxi_device.get('pcie_gen')} x{inxi_device.get('pcie_lanes')}"
-            )
-        elif inxi_device.get("pcie_speed") and inxi_device.get("pcie_lanes"):
-            pcie_info = (
-                f"{inxi_device.get('pcie_speed')} x{inxi_device.get('pcie_lanes')}"
-            )
-
-        # Get device details
-        category = device.get("category", "")
-        class_id = device.get("class_id", "")
-
-        # Build left/right items like GTK
-        left_items = [
-            (_("Category"), category),
-            (_("Driver"), driver),
-            (_("Class ID"), class_id),
-        ]
-
-        right_items = [
-            (_("Bus ID"), slot),
-            (_("Chip ID"), chip_id),
-            ("PCIe", pcie_info),
-        ]
-
-        # Filter empty values
-        left_items = [
-            (l, v) for l, v in left_items if v and v not in ("N/A", "Unknown", "?", "")
-        ]
-        right_items = [
-            (l, v) for l, v in right_items if v and v not in ("N/A", "Unknown", "?", "")
-        ]
+        fields = pci_device(device, inxi_lookup.get(device.get("slot", ""), {}))
+        name = fields.name
+        info_link = self._create_info_link(fields.chip_id, "pci")
+        left_items, right_items = fields.left, fields.right
 
         left_html = "".join([self._create_spec_item(l, v) for l, v in left_items])
         right_html = "".join([self._create_spec_item(l, v) for l, v in right_items])
