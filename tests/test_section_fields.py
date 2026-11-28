@@ -7,6 +7,7 @@ from big_hardware_info.section_fields import (
     battery_charge,
     battery_status,
     charge_level,
+    copy_text,
     is_pci_infrastructure,
     memory_module,
     memory_usage,
@@ -170,6 +171,14 @@ def test_summary_usage_and_system() -> None:
         (_("Video"), "TU116"),
         (_("Kernel"), "7.2.15-5-big"),
     ]
+    # The summary cards' copy buttons put these fields on the clipboard.
+    usage_text = copy_text(_("Usage Overview"), [("RAM", memory.name), *memory.fields])
+    system_text = copy_text(
+        _("System Info"), system_summary({"system": {"distro": "Ubuntu"}})
+    )
+    assert "{" not in usage_text + system_text
+    assert "32 GiB" in usage_text and "25.85 GiB" in usage_text
+    assert "Ubuntu" in system_text
 
 
 def test_uptime_text() -> None:
