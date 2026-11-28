@@ -352,3 +352,11 @@ def test_diagnostics_hide_chosen_names() -> None:
     assert "lo:loopback" in diag["nmcli_dev"]
     assert "<bluetooth device>" in diag["wpctl"]
 
+
+def test_machine_serials_redacted_unlabeled(monkeypatch: pytest.MonkeyPatch) -> None:
+    # A webcam's serial in PipeWire's device name, as journalctl shows it.
+    monkeypatch.setattr(ai_context, "machine_serials", lambda: frozenset({"SN0001"}))
+    line = "Found device alsa_input.usb-Sonix_Lenovo_FHD_Webcam_Audio_SN0001-02.analog-stereo"
+    assert redact_identifiers(line) == (
+        "Found device alsa_input.usb-Sonix_Lenovo_FHD_Webcam_Audio_<serial>-02.analog-stereo"
+    )

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import functools
 import getpass
+import glob
 import os
 import re
 import shutil
@@ -478,6 +479,36 @@ _WORD_LOGINS = frozenset(
 )
 
 
+# A USB host controller's serial file holds its PCI address, no secret.
+_PCI_ADDRESS_RE = re.compile(r"[0-9a-f]{4}:[0-9a-f]{2}:[0-9a-f]{2}\.[0-9a-f]")
+
+
+@functools.cache
+def machine_serials() -> frozenset[str]:
+    """The serial numbers sysfs gives this account: USB devices and NVMe drives.
+
+    Logs and device names repeat them without a label, as in PipeWire's
+    alsa_input.usb-Vendor_Model_<serial>-02; read once, as plugging a device
+    while the app runs is rare.
+    """
+    found = set()
+    for path in glob.glob("/sys/bus/usb/devices/*/serial") + glob.glob(
+        "/sys/class/nvme/*/serial"
+    ):
+        try:
+            with open(path, encoding="utf-8", errors="replace") as serial_file:
+                serial = serial_file.read().strip()
+        except OSError:
+            continue
+        if (
+            len(serial) >= _SERIAL_ECHO_MIN_LEN
+            and any(char.isdigit() for char in serial)
+            and not _PCI_ADDRESS_RE.fullmatch(serial)
+        ):
+            found.add(serial)
+    return frozenset(found)
+
+
 def _login_word_re() -> re.Pattern[str] | None:
     """Match this account's login name: as a whole word (fstab username=, journal
     "for user ..."), or only as a path component when it is short or a common word."""
@@ -515,6 +546,8 @@ def redact_identifiers(value: Any) -> Any:
         text = _MEDIA_VOLUME_RE.sub(r"\1<uuid>", text)
         text = _IPV4_RE.sub("<ipv4>", text)
         text = _IPV6_RE.sub("<ipv6>", text)
+        for serial in machine_serials():
+            text = text.replace(serial, "<serial>")
         for serial in {match.group(2).strip() for match in _SERIAL_RE.finditer(text)}:
             if (
                 len(serial) >= _SERIAL_ECHO_MIN_LEN
