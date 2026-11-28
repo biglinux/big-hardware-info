@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-hardware-info\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 21:52-0300\n"
+"POT-Creation-Date: 2026-11-27 22:59-0300\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: el\n"
@@ -379,6 +379,9 @@ msgstr "Επισκεφθείτε την ιστοσελίδα του BigLinux"
 msgid "Main Navigation"
 msgstr "Κύρια πλοήγηση"
 
+msgid "This section could not be shown."
+msgstr "Δεν ήταν δυνατή η εμφάνιση αυτού του τμήματος."
+
 msgid ""
 "View device info on Linux Hardware Database\n"
 "See driver compatibility and troubleshooting tips"
@@ -432,8 +435,8 @@ msgstr "Ευπάθειες CPU"
 msgid "Advanced Information"
 msgstr "Προηγμένες πληροφορίες"
 
-msgid "No graphics devices found"
-msgstr "Δεν βρέθηκαν συσκευές γραφικών"
+msgid "No GPU devices found"
+msgstr "Δεν βρέθηκαν συσκευές GPU"
 
 msgid "Unknown GPU"
 msgstr "Άγνωστη GPU"
@@ -456,6 +459,12 @@ msgstr "Γενικές πληροφορίες"
 msgid "Memory Modules"
 msgstr "Μονάδες μνήμης"
 
+msgid "Swap / ZRAM"
+msgstr "Swap / ZRAM"
+
+msgid "Kernel Settings"
+msgstr "Ρυθμίσεις πυρήνα"
+
 msgid "No storage drives found"
 msgstr "Δεν βρέθηκαν δίσκοι αποθήκευσης"
 
@@ -468,14 +477,26 @@ msgstr "Συσκευές αποθήκευσης"
 msgid "Unknown Drive"
 msgstr "Άγνωστος δίσκος"
 
-msgid "Disk Partitions"
-msgstr "Διαμερίσματα δίσκου"
+msgid "Mounted Partitions"
+msgstr "Προσαρτημένα διαμερίσματα"
+
+msgid "Compilers"
+msgstr "Μεταγλωττιστές"
+
+msgid "Top Processes"
+msgstr "Κορυφαίες διεργασίες"
+
+msgid "Active Repositories"
+msgstr "Ενεργά αποθετήρια"
+
+msgid "Packages & Repositories"
+msgstr "Πακέτα και αποθετήρια"
 
 msgid "No audio devices found"
 msgstr "Δεν βρέθηκαν ηχητικές συσκευές"
 
-msgid "No network interfaces found"
-msgstr "Δεν βρέθηκαν διεπαφές δικτύου"
+msgid "No network devices found"
+msgstr "Δεν βρέθηκαν συσκευές δικτύου"
 
 #, python-brace-format
 msgid "Virtual Networks ({count})"
@@ -484,8 +505,8 @@ msgstr "Εικονικά δίκτυα ({count})"
 msgid "No battery detected (Desktop system)"
 msgstr "Δεν ανιχνεύθηκε μπαταρία (επιτραπέζιο σύστημα)"
 
-msgid "No Bluetooth devices found"
-msgstr "Δεν βρέθηκαν συσκευές Bluetooth"
+msgid "No Bluetooth devices detected"
+msgstr "Δεν ανιχνεύθηκαν συσκευές Bluetooth"
 
 msgid "Connected Devices"
 msgstr "Συνδεδεμένες συσκευές"
@@ -502,8 +523,8 @@ msgid_plural "System USB Controllers ({count} devices)"
 msgstr[0] "Ελεγκτές USB συστήματος ({count} συσκευή)"
 msgstr[1] "Ελεγκτές USB συστήματος ({count} συσκευές)"
 
-msgid "No PCI devices found"
-msgstr "Δεν βρέθηκαν συσκευές PCI"
+msgid "No PCI devices detected"
+msgstr "Δεν ανιχνεύθηκαν συσκευές PCI"
 
 #, python-brace-format
 msgid "System Controllers & Bridges ({count} device)"
@@ -511,8 +532,8 @@ msgid_plural "System Controllers & Bridges ({count} devices)"
 msgstr[0] "Ελεγκτές συστήματος και γέφυρες ({count} συσκευή)"
 msgstr[1] "Ελεγκτές συστήματος και γέφυρες ({count} συσκευές)"
 
-msgid "No webcams found"
-msgstr "Δεν βρέθηκαν κάμερες web"
+msgid "No webcams detected"
+msgstr "Δεν ανιχνεύθηκαν κάμερες web"
 
 msgid "No printers configured"
 msgstr "Δεν έχουν ρυθμιστεί εκτυπωτές"
@@ -532,8 +553,8 @@ msgstr "Προεπιλογή"
 msgid "Printer Details"
 msgstr "Λεπτομέρειες εκτυπωτή"
 
-msgid "No sensors detected"
-msgstr "Δεν ανιχνεύθηκαν αισθητήρες"
+msgid "No sensor data available"
+msgstr "Δεν είναι διαθέσιμα δεδομένα αισθητήρα"
 
 msgid "System Temperatures"
 msgstr "Θερμοκρασίες συστήματος"
@@ -873,6 +894,27 @@ msgstr "Κατασκευαστής"
 msgid "Part Number"
 msgstr "Αριθμός μέρους"
 
+msgid "Swappiness"
+msgstr "Swappiness"
+
+msgid "Cache Pressure"
+msgstr "Πίεση κρυφής μνήμης"
+
+msgid "ZSwap"
+msgstr "ZSwap"
+
+msgid "Compressor"
+msgstr "Συμπιεστής"
+
+msgid "Swap"
+msgstr "Swap"
+
+msgid "Priority"
+msgstr "Προτεραιότητα"
+
+msgid "Compression"
+msgstr "Συμπίεση"
+
 msgid "Lanes"
 msgstr "Λωρίδες"
 
@@ -891,9 +933,6 @@ msgstr "Διαχειριστής παραθύρων"
 msgid "Shell"
 msgstr "Κέλυφος"
 
-msgid "Terminal"
-msgstr "Τερματικό"
-
 msgid "Init System"
 msgstr "Σύστημα αρχικοποίησης"
 
@@ -909,8 +948,8 @@ msgstr "Διεργασίες"
 msgid "Packages"
 msgstr "Πακέτα"
 
-msgid "Locale"
-msgstr "Τοπικές ρυθμίσεις"
+msgid "CPU Usage"
+msgstr "Χρήση CPU"
 
 msgid "BIOS Vendor"
 msgstr "Προμηθευτής BIOS"
@@ -1185,8 +1224,8 @@ msgstr "Κύριο μενού"
 msgid "Collecting hardware information..."
 msgstr "Συλλογή πληροφοριών υλικού..."
 
-msgid "This section could not be shown."
-msgstr "Δεν ήταν δυνατή η εμφάνιση αυτού του τμήματος."
+msgid "Could not collect hardware information"
+msgstr "Δεν ήταν δυνατή η συλλογή πληροφοριών υλικού"
 
 msgid "Failed to open browser"
 msgstr "Αποτυχία ανοίγματος του προγράμματος περιήγησης"
@@ -1257,23 +1296,14 @@ msgstr "Επαναφορά του αρχικού προτύπου"
 msgid "Copy"
 msgstr "Αντιγραφή"
 
-msgid "No Bluetooth devices detected"
-msgstr "Δεν ανιχνεύθηκαν συσκευές Bluetooth"
-
 msgid "No motherboard information available"
 msgstr "Δεν είναι διαθέσιμες πληροφορίες για τη μητρική πλακέτα"
-
-msgid "No PCI devices detected"
-msgstr "Δεν ανιχνεύθηκαν συσκευές PCI"
 
 msgid "Hardware Devices"
 msgstr "Συσκευές υλικού"
 
 msgid "Configure printers in System Settings"
 msgstr "Ρυθμίστε εκτυπωτές στις Ρυθμίσεις Συστήματος"
-
-msgid "No sensor data available"
-msgstr "Δεν είναι διαθέσιμα δεδομένα αισθητήρα"
 
 msgid ""
 "Save a complete HTML report of your hardware to share with support or keep "
@@ -1295,35 +1325,11 @@ msgstr "Χρήση"
 msgid "No system information available"
 msgstr "Δεν είναι διαθέσιμες πληροφορίες συστήματος"
 
-msgid "Compilers"
-msgstr "Μεταγλωττιστές"
-
-msgid "Flatpak Packages"
-msgstr "Πακέτα Flatpak"
-
-msgid "Linux"
-msgstr "Linux"
-
-msgid "Top Processes"
-msgstr "Κορυφαίες διεργασίες"
-
-msgid "CPU Usage"
-msgstr "Χρήση CPU"
-
-msgid "Packages & Repositories"
-msgstr "Πακέτα και αποθετήρια"
-
-msgid "Active Repositories"
-msgstr "Ενεργά αποθετήρια"
-
 #, python-brace-format
 msgid "{count} port"
 msgid_plural "{count} ports"
 msgstr[0] "{count} θύρα"
 msgstr[1] "{count} θύρες"
-
-msgid "No webcams detected"
-msgstr "Δεν ανιχνεύθηκαν κάμερες web"
 
 #, python-format
 msgid "Driver: %s"
@@ -1384,9 +1390,6 @@ msgstr[1] "Εμφανίζονται και οι %d γραμμές"
 msgid "No audio information available"
 msgstr "Δεν είναι διαθέσιμες πληροφορίες ήχου"
 
-msgid "No data available"
-msgstr "Δεν είναι διαθέσιμα δεδομένα"
-
 msgid "No CPU information available"
 msgstr "Δεν είναι διαθέσιμες πληροφορίες CPU"
 
@@ -1396,17 +1399,8 @@ msgstr "Αντιγραφή πληροφοριών CPU"
 msgid "No disk information available"
 msgstr "Δεν είναι διαθέσιμες πληροφορίες δίσκου"
 
-msgid "Mounted Partitions"
-msgstr "Προσαρτημένα διαμερίσματα"
-
-msgid "Mounted at"
-msgstr "Προσαρτημένο σε"
-
 msgid "No GPU information available"
 msgstr "Δεν είναι διαθέσιμες πληροφορίες GPU"
-
-msgid "No GPU devices found"
-msgstr "Δεν βρέθηκαν συσκευές GPU"
 
 msgid "No memory information available"
 msgstr "Δεν είναι διαθέσιμες πληροφορίες μνήμης"
@@ -1421,32 +1415,5 @@ msgstr "Αντιγραφή πληροφοριών μνήμης"
 msgid "{percent}% in use"
 msgstr "{percent}% σε χρήση"
 
-msgid "Swap / ZRAM"
-msgstr "Swap / ZRAM"
-
-msgid "Kernel Settings"
-msgstr "Ρυθμίσεις πυρήνα"
-
-msgid "Swappiness"
-msgstr "Swappiness"
-
-msgid "Cache Pressure"
-msgstr "Πίεση κρυφής μνήμης"
-
-msgid "ZSwap"
-msgstr "ZSwap"
-
-msgid "Compressor"
-msgstr "Συμπιεστής"
-
-msgid "Priority"
-msgstr "Προτεραιότητα"
-
-msgid "Compression"
-msgstr "Συμπίεση"
-
 msgid "No network information available"
 msgstr "Δεν είναι διαθέσιμες πληροφορίες δικτύου"
-
-msgid "No network devices found"
-msgstr "Δεν βρέθηκαν συσκευές δικτύου"

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-hardware-info\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 21:52-0300\n"
+"POT-Creation-Date: 2026-11-27 22:59-0300\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: zh_TW\n"
@@ -361,6 +361,9 @@ msgstr "造訪 BigLinux 網站"
 msgid "Main Navigation"
 msgstr "主要導覽"
 
+msgid "This section could not be shown."
+msgstr "無法顯示此區段。"
+
 msgid ""
 "View device info on Linux Hardware Database\n"
 "See driver compatibility and troubleshooting tips"
@@ -413,8 +416,8 @@ msgstr "CPU 漏洞"
 msgid "Advanced Information"
 msgstr "進階資訊"
 
-msgid "No graphics devices found"
-msgstr "找不到圖形裝置"
+msgid "No GPU devices found"
+msgstr "找不到 GPU 裝置"
 
 msgid "Unknown GPU"
 msgstr "未知 GPU"
@@ -437,6 +440,12 @@ msgstr "基本資訊"
 msgid "Memory Modules"
 msgstr "記憶體模組"
 
+msgid "Swap / ZRAM"
+msgstr "交換空間 / ZRAM"
+
+msgid "Kernel Settings"
+msgstr "核心設定"
+
 msgid "No storage drives found"
 msgstr "找不到儲存磁碟機"
 
@@ -449,14 +458,26 @@ msgstr "儲存裝置"
 msgid "Unknown Drive"
 msgstr "未知磁碟機"
 
-msgid "Disk Partitions"
-msgstr "磁碟分割區"
+msgid "Mounted Partitions"
+msgstr "已掛載的分割區"
+
+msgid "Compilers"
+msgstr "編譯器"
+
+msgid "Top Processes"
+msgstr "最耗資源的處理程序"
+
+msgid "Active Repositories"
+msgstr "已啟用的軟體庫"
+
+msgid "Packages & Repositories"
+msgstr "套件與軟體庫"
 
 msgid "No audio devices found"
 msgstr "找不到音訊裝置"
 
-msgid "No network interfaces found"
-msgstr "找不到網路介面"
+msgid "No network devices found"
+msgstr "找不到網路裝置"
 
 #, python-brace-format
 msgid "Virtual Networks ({count})"
@@ -465,8 +486,8 @@ msgstr "虛擬網路（{count}）"
 msgid "No battery detected (Desktop system)"
 msgstr "未偵測到電池（桌上型電腦）"
 
-msgid "No Bluetooth devices found"
-msgstr "找不到藍牙裝置"
+msgid "No Bluetooth devices detected"
+msgstr "未偵測到藍牙裝置"
 
 msgid "Connected Devices"
 msgstr "已連線的裝置"
@@ -482,16 +503,16 @@ msgid "System USB Controllers ({count} device)"
 msgid_plural "System USB Controllers ({count} devices)"
 msgstr[0] "系統 USB 控制器（{count} 個裝置）"
 
-msgid "No PCI devices found"
-msgstr "找不到 PCI 裝置"
+msgid "No PCI devices detected"
+msgstr "未偵測到 PCI 裝置"
 
 #, python-brace-format
 msgid "System Controllers & Bridges ({count} device)"
 msgid_plural "System Controllers & Bridges ({count} devices)"
 msgstr[0] "系統控制器與橋接器（{count} 個裝置）"
 
-msgid "No webcams found"
-msgstr "找不到網路攝影機"
+msgid "No webcams detected"
+msgstr "未偵測到網路攝影機"
 
 msgid "No printers configured"
 msgstr "尚未設定印表機"
@@ -511,8 +532,8 @@ msgstr "預設"
 msgid "Printer Details"
 msgstr "印表機詳細資訊"
 
-msgid "No sensors detected"
-msgstr "未偵測到感測器"
+msgid "No sensor data available"
+msgstr "沒有可用的感測器資料"
 
 msgid "System Temperatures"
 msgstr "系統溫度"
@@ -837,6 +858,27 @@ msgstr "製造商"
 msgid "Part Number"
 msgstr "零件編號"
 
+msgid "Swappiness"
+msgstr "Swappiness"
+
+msgid "Cache Pressure"
+msgstr "快取壓力"
+
+msgid "ZSwap"
+msgstr "ZSwap"
+
+msgid "Compressor"
+msgstr "壓縮演算法"
+
+msgid "Swap"
+msgstr "交換空間"
+
+msgid "Priority"
+msgstr "優先順序"
+
+msgid "Compression"
+msgstr "壓縮"
+
 msgid "Lanes"
 msgstr "通道"
 
@@ -855,9 +897,6 @@ msgstr "視窗管理器"
 msgid "Shell"
 msgstr "Shell"
 
-msgid "Terminal"
-msgstr "終端機"
-
 msgid "Init System"
 msgstr "初始化系統"
 
@@ -873,8 +912,8 @@ msgstr "處理程序"
 msgid "Packages"
 msgstr "套件"
 
-msgid "Locale"
-msgstr "區域設定"
+msgid "CPU Usage"
+msgstr "CPU 使用率"
 
 msgid "BIOS Vendor"
 msgstr "BIOS 廠商"
@@ -1142,8 +1181,8 @@ msgstr "主選單"
 msgid "Collecting hardware information..."
 msgstr "正在收集硬體資訊..."
 
-msgid "This section could not be shown."
-msgstr "無法顯示此區段。"
+msgid "Could not collect hardware information"
+msgstr "無法收集硬體資訊"
 
 msgid "Failed to open browser"
 msgstr "無法開啟瀏覽器"
@@ -1208,23 +1247,14 @@ msgstr "還原原始範本"
 msgid "Copy"
 msgstr "複製"
 
-msgid "No Bluetooth devices detected"
-msgstr "未偵測到藍牙裝置"
-
 msgid "No motherboard information available"
 msgstr "沒有可用的主機板資訊"
-
-msgid "No PCI devices detected"
-msgstr "未偵測到 PCI 裝置"
 
 msgid "Hardware Devices"
 msgstr "硬體裝置"
 
 msgid "Configure printers in System Settings"
 msgstr "在系統設定中設定印表機"
-
-msgid "No sensor data available"
-msgstr "沒有可用的感測器資料"
 
 msgid ""
 "Save a complete HTML report of your hardware to share with support or keep "
@@ -1242,34 +1272,10 @@ msgstr "使用率"
 msgid "No system information available"
 msgstr "沒有可用的系統資訊"
 
-msgid "Compilers"
-msgstr "編譯器"
-
-msgid "Flatpak Packages"
-msgstr "Flatpak 套件"
-
-msgid "Linux"
-msgstr "Linux"
-
-msgid "Top Processes"
-msgstr "最耗資源的處理程序"
-
-msgid "CPU Usage"
-msgstr "CPU 使用率"
-
-msgid "Packages & Repositories"
-msgstr "套件與軟體庫"
-
-msgid "Active Repositories"
-msgstr "已啟用的軟體庫"
-
 #, python-brace-format
 msgid "{count} port"
 msgid_plural "{count} ports"
 msgstr[0] "{count} 個連接埠"
-
-msgid "No webcams detected"
-msgstr "未偵測到網路攝影機"
 
 #, python-format
 msgid "Driver: %s"
@@ -1328,9 +1334,6 @@ msgstr[0] "顯示全部 %d 行"
 msgid "No audio information available"
 msgstr "沒有可用的音訊資訊"
 
-msgid "No data available"
-msgstr "沒有可用資料"
-
 msgid "No CPU information available"
 msgstr "沒有可用的 CPU 資訊"
 
@@ -1340,17 +1343,8 @@ msgstr "複製 CPU 資訊"
 msgid "No disk information available"
 msgstr "沒有可用的磁碟資訊"
 
-msgid "Mounted Partitions"
-msgstr "已掛載的分割區"
-
-msgid "Mounted at"
-msgstr "掛載於"
-
 msgid "No GPU information available"
 msgstr "沒有可用的 GPU 資訊"
-
-msgid "No GPU devices found"
-msgstr "找不到 GPU 裝置"
 
 msgid "No memory information available"
 msgstr "沒有可用的記憶體資訊"
@@ -1365,32 +1359,5 @@ msgstr "複製記憶體資訊"
 msgid "{percent}% in use"
 msgstr "已使用 {percent}%"
 
-msgid "Swap / ZRAM"
-msgstr "交換空間 / ZRAM"
-
-msgid "Kernel Settings"
-msgstr "核心設定"
-
-msgid "Swappiness"
-msgstr "Swappiness"
-
-msgid "Cache Pressure"
-msgstr "快取壓力"
-
-msgid "ZSwap"
-msgstr "ZSwap"
-
-msgid "Compressor"
-msgstr "壓縮演算法"
-
-msgid "Priority"
-msgstr "優先順序"
-
-msgid "Compression"
-msgstr "壓縮"
-
 msgid "No network information available"
 msgstr "沒有可用的網路資訊"
-
-msgid "No network devices found"
-msgstr "找不到網路裝置"

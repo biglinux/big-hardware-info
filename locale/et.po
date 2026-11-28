@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-hardware-info\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 21:52-0300\n"
+"POT-Creation-Date: 2026-11-27 22:59-0300\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: et\n"
@@ -366,6 +366,9 @@ msgstr "Külastage BigLinuxi veebisaiti"
 msgid "Main Navigation"
 msgstr "Põhinavigatsioon"
 
+msgid "This section could not be shown."
+msgstr "Seda sektsiooni ei saanud kuvada."
+
 msgid ""
 "View device info on Linux Hardware Database\n"
 "See driver compatibility and troubleshooting tips"
@@ -418,8 +421,8 @@ msgstr "CPU haavatavused"
 msgid "Advanced Information"
 msgstr "Täpsem teave"
 
-msgid "No graphics devices found"
-msgstr "Graafikaseadmeid ei leitud"
+msgid "No GPU devices found"
+msgstr "GPU-seadmeid ei leitud"
 
 msgid "Unknown GPU"
 msgstr "Tundmatu GPU"
@@ -442,6 +445,12 @@ msgstr "Üldteave"
 msgid "Memory Modules"
 msgstr "Mälumoodulid"
 
+msgid "Swap / ZRAM"
+msgstr "Saaleala / ZRAM"
+
+msgid "Kernel Settings"
+msgstr "Kerneli seaded"
+
 msgid "No storage drives found"
 msgstr "Salvestusseadmeid ei leitud"
 
@@ -454,14 +463,26 @@ msgstr "Salvestusseadmed"
 msgid "Unknown Drive"
 msgstr "Tundmatu ketas"
 
-msgid "Disk Partitions"
-msgstr "Kettapartitsioonid"
+msgid "Mounted Partitions"
+msgstr "Haagitud partitsioonid"
+
+msgid "Compilers"
+msgstr "Kompilaatorid"
+
+msgid "Top Processes"
+msgstr "Peamised protsessid"
+
+msgid "Active Repositories"
+msgstr "Aktiivsed hoidlad"
+
+msgid "Packages & Repositories"
+msgstr "Paketid ja hoidlad"
 
 msgid "No audio devices found"
 msgstr "Heliseadmeid ei leitud"
 
-msgid "No network interfaces found"
-msgstr "Võrguliideseid ei leitud"
+msgid "No network devices found"
+msgstr "Võrguseadmeid ei leitud"
 
 #, python-brace-format
 msgid "Virtual Networks ({count})"
@@ -470,7 +491,7 @@ msgstr "Virtuaalvõrgud ({count})"
 msgid "No battery detected (Desktop system)"
 msgstr "Akut ei tuvastatud (lauaarvuti)"
 
-msgid "No Bluetooth devices found"
+msgid "No Bluetooth devices detected"
 msgstr "Bluetooth-seadmeid ei leitud"
 
 msgid "Connected Devices"
@@ -488,8 +509,8 @@ msgid_plural "System USB Controllers ({count} devices)"
 msgstr[0] "Süsteemi USB-kontrollerid ({count} seade)"
 msgstr[1] "Süsteemi USB-kontrollerid ({count} seadet)"
 
-msgid "No PCI devices found"
-msgstr "PCI-seadmeid ei leitud"
+msgid "No PCI devices detected"
+msgstr "PCI-seadmeid ei tuvastatud"
 
 #, python-brace-format
 msgid "System Controllers & Bridges ({count} device)"
@@ -497,8 +518,8 @@ msgid_plural "System Controllers & Bridges ({count} devices)"
 msgstr[0] "Süsteemikontrollerid ja sillad ({count} seade)"
 msgstr[1] "Süsteemikontrollerid ja sillad ({count} seadet)"
 
-msgid "No webcams found"
-msgstr "Veebikaameraid ei leitud"
+msgid "No webcams detected"
+msgstr "Veebikaameraid ei tuvastatud"
 
 msgid "No printers configured"
 msgstr "Printereid pole seadistatud"
@@ -518,8 +539,8 @@ msgstr "Vaikimisi"
 msgid "Printer Details"
 msgstr "Printeri üksikasjad"
 
-msgid "No sensors detected"
-msgstr "Andureid ei tuvastatud"
+msgid "No sensor data available"
+msgstr "Anduriandmed pole saadaval"
 
 msgid "System Temperatures"
 msgstr "Süsteemi temperatuurid"
@@ -859,6 +880,27 @@ msgstr "Tootja"
 msgid "Part Number"
 msgstr "Osanumber"
 
+msgid "Swappiness"
+msgstr "Swappiness"
+
+msgid "Cache Pressure"
+msgstr "Vahemälu surve"
+
+msgid "ZSwap"
+msgstr "ZSwap"
+
+msgid "Compressor"
+msgstr "Kompressor"
+
+msgid "Swap"
+msgstr "Saaleala"
+
+msgid "Priority"
+msgstr "Prioriteet"
+
+msgid "Compression"
+msgstr "Tihendamine"
+
 msgid "Lanes"
 msgstr "Liinid"
 
@@ -877,9 +919,6 @@ msgstr "Aknahaldur"
 msgid "Shell"
 msgstr "Kest"
 
-msgid "Terminal"
-msgstr "Terminal"
-
 msgid "Init System"
 msgstr "Init-süsteem"
 
@@ -895,8 +934,8 @@ msgstr "Protsessid"
 msgid "Packages"
 msgstr "Paketid"
 
-msgid "Locale"
-msgstr "Lokaat"
+msgid "CPU Usage"
+msgstr "CPU-kasutus"
 
 msgid "BIOS Vendor"
 msgstr "BIOS-i tootja"
@@ -1166,8 +1205,8 @@ msgstr "Peamenüü"
 msgid "Collecting hardware information..."
 msgstr "Riistvarateabe kogumine..."
 
-msgid "This section could not be shown."
-msgstr "Seda sektsiooni ei saanud kuvada."
+msgid "Could not collect hardware information"
+msgstr "Riistvarateavet ei õnnestunud koguda"
 
 msgid "Failed to open browser"
 msgstr "Brauseri avamine ebaõnnestus"
@@ -1236,23 +1275,14 @@ msgstr "Taasta algne mall"
 msgid "Copy"
 msgstr "Kopeeri"
 
-msgid "No Bluetooth devices detected"
-msgstr "Bluetooth-seadmeid ei leitud"
-
 msgid "No motherboard information available"
 msgstr "Emaplaadi teavet pole saadaval"
-
-msgid "No PCI devices detected"
-msgstr "PCI-seadmeid ei tuvastatud"
 
 msgid "Hardware Devices"
 msgstr "Riistvaraseadmed"
 
 msgid "Configure printers in System Settings"
 msgstr "Seadista printerid süsteemi seadetes"
-
-msgid "No sensor data available"
-msgstr "Anduriandmed pole saadaval"
 
 msgid ""
 "Save a complete HTML report of your hardware to share with support or keep "
@@ -1274,35 +1304,11 @@ msgstr "Kasutus"
 msgid "No system information available"
 msgstr "Süsteemi teavet pole saadaval"
 
-msgid "Compilers"
-msgstr "Kompilaatorid"
-
-msgid "Flatpak Packages"
-msgstr "Flatpaki paketid"
-
-msgid "Linux"
-msgstr "Linux"
-
-msgid "Top Processes"
-msgstr "Peamised protsessid"
-
-msgid "CPU Usage"
-msgstr "CPU-kasutus"
-
-msgid "Packages & Repositories"
-msgstr "Paketid ja hoidlad"
-
-msgid "Active Repositories"
-msgstr "Aktiivsed hoidlad"
-
 #, python-brace-format
 msgid "{count} port"
 msgid_plural "{count} ports"
 msgstr[0] "{count} port"
 msgstr[1] "{count} porti"
-
-msgid "No webcams detected"
-msgstr "Veebikaameraid ei tuvastatud"
 
 #, python-format
 msgid "Driver: %s"
@@ -1363,9 +1369,6 @@ msgstr[1] "Kuvatakse kõik %d rida"
 msgid "No audio information available"
 msgstr "Heliteave pole saadaval"
 
-msgid "No data available"
-msgstr "Andmed pole saadaval"
-
 msgid "No CPU information available"
 msgstr "CPU-teave pole saadaval"
 
@@ -1375,17 +1378,8 @@ msgstr "Kopeeri CPU-teave"
 msgid "No disk information available"
 msgstr "Kettateave pole saadaval"
 
-msgid "Mounted Partitions"
-msgstr "Haagitud partitsioonid"
-
-msgid "Mounted at"
-msgstr "Haakepunkt"
-
 msgid "No GPU information available"
 msgstr "GPU teave pole saadaval"
-
-msgid "No GPU devices found"
-msgstr "GPU-seadmeid ei leitud"
 
 msgid "No memory information available"
 msgstr "Mäluteavet pole saadaval"
@@ -1400,32 +1394,5 @@ msgstr "Kopeeri mälu teave"
 msgid "{percent}% in use"
 msgstr "{percent}% kasutusel"
 
-msgid "Swap / ZRAM"
-msgstr "Saaleala / ZRAM"
-
-msgid "Kernel Settings"
-msgstr "Kerneli seaded"
-
-msgid "Swappiness"
-msgstr "Swappiness"
-
-msgid "Cache Pressure"
-msgstr "Vahemälu surve"
-
-msgid "ZSwap"
-msgstr "ZSwap"
-
-msgid "Compressor"
-msgstr "Kompressor"
-
-msgid "Priority"
-msgstr "Prioriteet"
-
-msgid "Compression"
-msgstr "Tihendamine"
-
 msgid "No network information available"
 msgstr "Võrguteave pole saadaval"
-
-msgid "No network devices found"
-msgstr "Võrguseadmeid ei leitud"

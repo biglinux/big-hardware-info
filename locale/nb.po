@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-hardware-info\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 21:52-0300\n"
+"POT-Creation-Date: 2026-11-27 22:59-0300\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: nb\n"
@@ -365,6 +365,9 @@ msgstr "Besøk BigLinux-nettstedet"
 msgid "Main Navigation"
 msgstr "Hovednavigasjon"
 
+msgid "This section could not be shown."
+msgstr "Denne delen kunne ikke vises."
+
 msgid ""
 "View device info on Linux Hardware Database\n"
 "See driver compatibility and troubleshooting tips"
@@ -417,8 +420,8 @@ msgstr "CPU-sårbarheter"
 msgid "Advanced Information"
 msgstr "Avansert informasjon"
 
-msgid "No graphics devices found"
-msgstr "Ingen grafikkenheter funnet"
+msgid "No GPU devices found"
+msgstr "Ingen GPU-enheter funnet"
 
 msgid "Unknown GPU"
 msgstr "Ukjent GPU"
@@ -441,6 +444,12 @@ msgstr "Generell informasjon"
 msgid "Memory Modules"
 msgstr "Minnemoduler"
 
+msgid "Swap / ZRAM"
+msgstr "Swap / ZRAM"
+
+msgid "Kernel Settings"
+msgstr "Kjerneinnstillinger"
+
 msgid "No storage drives found"
 msgstr "Ingen lagringsdrev funnet"
 
@@ -453,14 +462,26 @@ msgstr "Lagringsenheter"
 msgid "Unknown Drive"
 msgstr "Ukjent stasjon"
 
-msgid "Disk Partitions"
-msgstr "Diskpartisjoner"
+msgid "Mounted Partitions"
+msgstr "Monterte partisjoner"
+
+msgid "Compilers"
+msgstr "Kompilatorer"
+
+msgid "Top Processes"
+msgstr "Mest aktive prosesser"
+
+msgid "Active Repositories"
+msgstr "Aktive repositorier"
+
+msgid "Packages & Repositories"
+msgstr "Pakker og repositorier"
 
 msgid "No audio devices found"
 msgstr "Ingen lydenheter funnet"
 
-msgid "No network interfaces found"
-msgstr "Ingen nettverksgrensesnitt funnet"
+msgid "No network devices found"
+msgstr "Ingen nettverksenheter funnet"
 
 #, python-brace-format
 msgid "Virtual Networks ({count})"
@@ -469,8 +490,8 @@ msgstr "Virtuelle nettverk ({count})"
 msgid "No battery detected (Desktop system)"
 msgstr "Ingen batteri oppdaget (stasjonær datamaskin)"
 
-msgid "No Bluetooth devices found"
-msgstr "Ingen Bluetooth-enheter funnet"
+msgid "No Bluetooth devices detected"
+msgstr "Ingen Bluetooth-enheter oppdaget"
 
 msgid "Connected Devices"
 msgstr "Tilkoblede enheter"
@@ -487,8 +508,8 @@ msgid_plural "System USB Controllers ({count} devices)"
 msgstr[0] "USB-systemkontrollere ({count} enhet)"
 msgstr[1] "USB-systemkontrollere ({count} enheter)"
 
-msgid "No PCI devices found"
-msgstr "Ingen PCI-enheter funnet"
+msgid "No PCI devices detected"
+msgstr "Ingen PCI-enheter oppdaget"
 
 #, python-brace-format
 msgid "System Controllers & Bridges ({count} device)"
@@ -496,8 +517,8 @@ msgid_plural "System Controllers & Bridges ({count} devices)"
 msgstr[0] "Systemkontrollere og broer ({count} enhet)"
 msgstr[1] "Systemkontrollere og broer ({count} enheter)"
 
-msgid "No webcams found"
-msgstr "Ingen webkameraer funnet"
+msgid "No webcams detected"
+msgstr "Ingen webkameraer oppdaget"
 
 msgid "No printers configured"
 msgstr "Ingen skrivere konfigurert"
@@ -517,8 +538,8 @@ msgstr "Standard"
 msgid "Printer Details"
 msgstr "Skriverdetaljer"
 
-msgid "No sensors detected"
-msgstr "Ingen sensorer oppdaget"
+msgid "No sensor data available"
+msgstr "Ingen sensordata tilgjengelig"
 
 msgid "System Temperatures"
 msgstr "Systemtemperaturer"
@@ -854,6 +875,27 @@ msgstr "Produsent"
 msgid "Part Number"
 msgstr "Delenummer"
 
+msgid "Swappiness"
+msgstr "Swappiness"
+
+msgid "Cache Pressure"
+msgstr "Cachetrykk"
+
+msgid "ZSwap"
+msgstr "ZSwap"
+
+msgid "Compressor"
+msgstr "Kompressor"
+
+msgid "Swap"
+msgstr "Swap"
+
+msgid "Priority"
+msgstr "Prioritet"
+
+msgid "Compression"
+msgstr "Komprimering"
+
 msgid "Lanes"
 msgstr "Lanes"
 
@@ -872,9 +914,6 @@ msgstr "Vindusbehandler"
 msgid "Shell"
 msgstr "Skall"
 
-msgid "Terminal"
-msgstr "Terminal"
-
 msgid "Init System"
 msgstr "Init-system"
 
@@ -890,8 +929,8 @@ msgstr "Prosesser"
 msgid "Packages"
 msgstr "Pakker"
 
-msgid "Locale"
-msgstr "Lokalitet"
+msgid "CPU Usage"
+msgstr "CPU-bruk"
 
 msgid "BIOS Vendor"
 msgstr "BIOS-leverandør"
@@ -1161,8 +1200,8 @@ msgstr "Hovedmeny"
 msgid "Collecting hardware information..."
 msgstr "Samler maskinvareinformasjon..."
 
-msgid "This section could not be shown."
-msgstr "Denne delen kunne ikke vises."
+msgid "Could not collect hardware information"
+msgstr "Kunne ikke samle inn maskinvareinformasjon"
 
 msgid "Failed to open browser"
 msgstr "Kunne ikke åpne nettleseren"
@@ -1232,23 +1271,14 @@ msgstr "Gjenopprett den originale malen"
 msgid "Copy"
 msgstr "Kopier"
 
-msgid "No Bluetooth devices detected"
-msgstr "Ingen Bluetooth-enheter oppdaget"
-
 msgid "No motherboard information available"
 msgstr "Ingen informasjon om hovedkort tilgjengelig"
-
-msgid "No PCI devices detected"
-msgstr "Ingen PCI-enheter oppdaget"
 
 msgid "Hardware Devices"
 msgstr "Maskinvareenheter"
 
 msgid "Configure printers in System Settings"
 msgstr "Konfigurer skrivere i Systeminnstillinger"
-
-msgid "No sensor data available"
-msgstr "Ingen sensordata tilgjengelig"
 
 msgid ""
 "Save a complete HTML report of your hardware to share with support or keep "
@@ -1270,35 +1300,11 @@ msgstr "Bruk"
 msgid "No system information available"
 msgstr "Ingen systeminformasjon tilgjengelig"
 
-msgid "Compilers"
-msgstr "Kompilatorer"
-
-msgid "Flatpak Packages"
-msgstr "Flatpak-pakker"
-
-msgid "Linux"
-msgstr "Linux"
-
-msgid "Top Processes"
-msgstr "Mest aktive prosesser"
-
-msgid "CPU Usage"
-msgstr "CPU-bruk"
-
-msgid "Packages & Repositories"
-msgstr "Pakker og repositorier"
-
-msgid "Active Repositories"
-msgstr "Aktive repositorier"
-
 #, python-brace-format
 msgid "{count} port"
 msgid_plural "{count} ports"
 msgstr[0] "{count} port"
 msgstr[1] "{count} porter"
-
-msgid "No webcams detected"
-msgstr "Ingen webkameraer oppdaget"
 
 #, python-format
 msgid "Driver: %s"
@@ -1359,9 +1365,6 @@ msgstr[1] "Viser alle %d linjer"
 msgid "No audio information available"
 msgstr "Ingen lydinformasjon tilgjengelig"
 
-msgid "No data available"
-msgstr "Ingen data tilgjengelig"
-
 msgid "No CPU information available"
 msgstr "Ingen CPU-informasjon tilgjengelig"
 
@@ -1371,17 +1374,8 @@ msgstr "Kopier CPU-informasjon"
 msgid "No disk information available"
 msgstr "Ingen diskinformasjon tilgjengelig"
 
-msgid "Mounted Partitions"
-msgstr "Monterte partisjoner"
-
-msgid "Mounted at"
-msgstr "Montert på"
-
 msgid "No GPU information available"
 msgstr "Ingen GPU-informasjon tilgjengelig"
-
-msgid "No GPU devices found"
-msgstr "Ingen GPU-enheter funnet"
 
 msgid "No memory information available"
 msgstr "Ingen minneinformasjon tilgjengelig"
@@ -1396,32 +1390,5 @@ msgstr "Kopier minneinformasjon"
 msgid "{percent}% in use"
 msgstr "{percent} % i bruk"
 
-msgid "Swap / ZRAM"
-msgstr "Swap / ZRAM"
-
-msgid "Kernel Settings"
-msgstr "Kjerneinnstillinger"
-
-msgid "Swappiness"
-msgstr "Swappiness"
-
-msgid "Cache Pressure"
-msgstr "Cachetrykk"
-
-msgid "ZSwap"
-msgstr "ZSwap"
-
-msgid "Compressor"
-msgstr "Kompressor"
-
-msgid "Priority"
-msgstr "Prioritet"
-
-msgid "Compression"
-msgstr "Komprimering"
-
 msgid "No network information available"
 msgstr "Ingen nettverksinformasjon tilgjengelig"
-
-msgid "No network devices found"
-msgstr "Ingen nettverksenheter funnet"

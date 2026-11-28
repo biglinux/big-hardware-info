@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-hardware-info\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 21:52-0300\n"
+"POT-Creation-Date: 2026-11-27 22:59-0300\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: ja\n"
@@ -374,6 +374,9 @@ msgstr "BigLinuxのウェブサイトを開く"
 msgid "Main Navigation"
 msgstr "メインナビゲーション"
 
+msgid "This section could not be shown."
+msgstr "このセクションを表示できませんでした。"
+
 msgid ""
 "View device info on Linux Hardware Database\n"
 "See driver compatibility and troubleshooting tips"
@@ -426,8 +429,8 @@ msgstr "CPUの脆弱性"
 msgid "Advanced Information"
 msgstr "高度な情報"
 
-msgid "No graphics devices found"
-msgstr "グラフィックデバイスが見つかりませんでした"
+msgid "No GPU devices found"
+msgstr "GPUデバイスが見つかりませんでした"
 
 msgid "Unknown GPU"
 msgstr "不明なGPU"
@@ -450,6 +453,12 @@ msgstr "一般情報"
 msgid "Memory Modules"
 msgstr "メモリモジュール"
 
+msgid "Swap / ZRAM"
+msgstr "スワップ / ZRAM"
+
+msgid "Kernel Settings"
+msgstr "カーネル設定"
+
 msgid "No storage drives found"
 msgstr "ストレージドライブが見つかりませんでした"
 
@@ -462,14 +471,26 @@ msgstr "ストレージデバイス"
 msgid "Unknown Drive"
 msgstr "不明なドライブ"
 
-msgid "Disk Partitions"
-msgstr "ディスクパーティション"
+msgid "Mounted Partitions"
+msgstr "マウントされたパーティション"
+
+msgid "Compilers"
+msgstr "コンパイラ"
+
+msgid "Top Processes"
+msgstr "上位のプロセス"
+
+msgid "Active Repositories"
+msgstr "アクティブリポジトリ"
+
+msgid "Packages & Repositories"
+msgstr "パッケージとリポジトリ"
 
 msgid "No audio devices found"
 msgstr "オーディオデバイスが見つかりませんでした"
 
-msgid "No network interfaces found"
-msgstr "ネットワークインターフェースが見つかりませんでした"
+msgid "No network devices found"
+msgstr "ネットワークデバイスが見つかりませんでした"
 
 #, python-brace-format
 msgid "Virtual Networks ({count})"
@@ -478,8 +499,8 @@ msgstr "仮想ネットワーク ({count})"
 msgid "No battery detected (Desktop system)"
 msgstr "バッテリーが検出されません（デスクトップシステム）"
 
-msgid "No Bluetooth devices found"
-msgstr "Bluetoothデバイスが見つかりませんでした"
+msgid "No Bluetooth devices detected"
+msgstr "Bluetoothデバイスが検出されませんでした"
 
 msgid "Connected Devices"
 msgstr "接続されたデバイス"
@@ -495,16 +516,16 @@ msgid "System USB Controllers ({count} device)"
 msgid_plural "System USB Controllers ({count} devices)"
 msgstr[0] "システムUSBコントローラー ({count} 個のデバイス)"
 
-msgid "No PCI devices found"
-msgstr "PCIデバイスが見つかりませんでした"
+msgid "No PCI devices detected"
+msgstr "PCIデバイスが検出されませんでした"
 
 #, python-brace-format
 msgid "System Controllers & Bridges ({count} device)"
 msgid_plural "System Controllers & Bridges ({count} devices)"
 msgstr[0] "システムコントローラーとブリッジ ({count} 個のデバイス)"
 
-msgid "No webcams found"
-msgstr "ウェブカメラが見つかりませんでした"
+msgid "No webcams detected"
+msgstr "ウェブカメラが検出されません"
 
 msgid "No printers configured"
 msgstr "プリンターが設定されていません"
@@ -524,8 +545,8 @@ msgstr "既定"
 msgid "Printer Details"
 msgstr "プリンターの詳細"
 
-msgid "No sensors detected"
-msgstr "センサーが検出されませんでした"
+msgid "No sensor data available"
+msgstr "センサーデータはありません"
 
 msgid "System Temperatures"
 msgstr "システム温度"
@@ -863,6 +884,27 @@ msgstr "製造者"
 msgid "Part Number"
 msgstr "部品番号"
 
+msgid "Swappiness"
+msgstr "Swappiness"
+
+msgid "Cache Pressure"
+msgstr "キャッシュ圧力"
+
+msgid "ZSwap"
+msgstr "ZSwap"
+
+msgid "Compressor"
+msgstr "圧縮アルゴリズム"
+
+msgid "Swap"
+msgstr "スワップ"
+
+msgid "Priority"
+msgstr "優先度"
+
+msgid "Compression"
+msgstr "圧縮"
+
 msgid "Lanes"
 msgstr "レーン"
 
@@ -881,9 +923,6 @@ msgstr "ウィンドウマネージャー"
 msgid "Shell"
 msgstr "シェル"
 
-msgid "Terminal"
-msgstr "ターミナル"
-
 msgid "Init System"
 msgstr "initシステム"
 
@@ -899,8 +938,8 @@ msgstr "プロセス"
 msgid "Packages"
 msgstr "パッケージ"
 
-msgid "Locale"
-msgstr "ロケール"
+msgid "CPU Usage"
+msgstr "CPU使用率"
 
 msgid "BIOS Vendor"
 msgstr "BIOSベンダー"
@@ -1171,8 +1210,8 @@ msgstr "メインメニュー"
 msgid "Collecting hardware information..."
 msgstr "ハードウェア情報を収集しています..."
 
-msgid "This section could not be shown."
-msgstr "このセクションを表示できませんでした。"
+msgid "Could not collect hardware information"
+msgstr "ハードウェア情報を収集できませんでした"
 
 msgid "Failed to open browser"
 msgstr "ブラウザを開けませんでした"
@@ -1243,23 +1282,14 @@ msgstr "元のテンプレートを復元する"
 msgid "Copy"
 msgstr "コピー"
 
-msgid "No Bluetooth devices detected"
-msgstr "Bluetoothデバイスが検出されませんでした"
-
 msgid "No motherboard information available"
 msgstr "マザーボード情報はありません"
-
-msgid "No PCI devices detected"
-msgstr "PCIデバイスが検出されませんでした"
 
 msgid "Hardware Devices"
 msgstr "ハードウェアデバイス"
 
 msgid "Configure printers in System Settings"
 msgstr "システム設定でプリンターを構成する"
-
-msgid "No sensor data available"
-msgstr "センサーデータはありません"
 
 msgid ""
 "Save a complete HTML report of your hardware to share with support or keep "
@@ -1281,34 +1311,10 @@ msgstr "使用率"
 msgid "No system information available"
 msgstr "システム情報はありません"
 
-msgid "Compilers"
-msgstr "コンパイラ"
-
-msgid "Flatpak Packages"
-msgstr "Flatpakパッケージ"
-
-msgid "Linux"
-msgstr "Linux"
-
-msgid "Top Processes"
-msgstr "上位のプロセス"
-
-msgid "CPU Usage"
-msgstr "CPU使用率"
-
-msgid "Packages & Repositories"
-msgstr "パッケージとリポジトリ"
-
-msgid "Active Repositories"
-msgstr "アクティブリポジトリ"
-
 #, python-brace-format
 msgid "{count} port"
 msgid_plural "{count} ports"
 msgstr[0] "{count} ポート"
-
-msgid "No webcams detected"
-msgstr "ウェブカメラが検出されません"
 
 #, python-format
 msgid "Driver: %s"
@@ -1367,9 +1373,6 @@ msgstr[0] "全 %d 行を表示中"
 msgid "No audio information available"
 msgstr "オーディオ情報はありません"
 
-msgid "No data available"
-msgstr "データが利用できません"
-
 msgid "No CPU information available"
 msgstr "CPU情報はありません"
 
@@ -1379,17 +1382,8 @@ msgstr "CPU情報をコピー"
 msgid "No disk information available"
 msgstr "ディスク情報はありません"
 
-msgid "Mounted Partitions"
-msgstr "マウントされたパーティション"
-
-msgid "Mounted at"
-msgstr "マウント先"
-
 msgid "No GPU information available"
 msgstr "GPU情報はありません"
-
-msgid "No GPU devices found"
-msgstr "GPUデバイスが見つかりませんでした"
 
 msgid "No memory information available"
 msgstr "メモリ情報はありません"
@@ -1404,32 +1398,5 @@ msgstr "メモリ情報をコピー"
 msgid "{percent}% in use"
 msgstr "{percent}% 使用中"
 
-msgid "Swap / ZRAM"
-msgstr "スワップ / ZRAM"
-
-msgid "Kernel Settings"
-msgstr "カーネル設定"
-
-msgid "Swappiness"
-msgstr "Swappiness"
-
-msgid "Cache Pressure"
-msgstr "キャッシュ圧力"
-
-msgid "ZSwap"
-msgstr "ZSwap"
-
-msgid "Compressor"
-msgstr "圧縮アルゴリズム"
-
-msgid "Priority"
-msgstr "優先度"
-
-msgid "Compression"
-msgstr "圧縮"
-
 msgid "No network information available"
 msgstr "ネットワーク情報は利用できません"
-
-msgid "No network devices found"
-msgstr "ネットワークデバイスが見つかりませんでした"

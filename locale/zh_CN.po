@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-hardware-info\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 21:52-0300\n"
+"POT-Creation-Date: 2026-11-27 22:59-0300\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: zh_CN\n"
@@ -361,6 +361,9 @@ msgstr "访问 BigLinux 网站"
 msgid "Main Navigation"
 msgstr "主导航"
 
+msgid "This section could not be shown."
+msgstr "无法显示此部分。"
+
 msgid ""
 "View device info on Linux Hardware Database\n"
 "See driver compatibility and troubleshooting tips"
@@ -413,8 +416,8 @@ msgstr "CPU 漏洞"
 msgid "Advanced Information"
 msgstr "高级信息"
 
-msgid "No graphics devices found"
-msgstr "未找到图形设备"
+msgid "No GPU devices found"
+msgstr "未找到 GPU 设备"
 
 msgid "Unknown GPU"
 msgstr "未知 GPU"
@@ -437,6 +440,12 @@ msgstr "基本信息"
 msgid "Memory Modules"
 msgstr "内存模块"
 
+msgid "Swap / ZRAM"
+msgstr "交换空间 / ZRAM"
+
+msgid "Kernel Settings"
+msgstr "内核设置"
+
 msgid "No storage drives found"
 msgstr "未找到存储驱动器"
 
@@ -449,14 +458,26 @@ msgstr "存储设备"
 msgid "Unknown Drive"
 msgstr "未知驱动器"
 
-msgid "Disk Partitions"
-msgstr "磁盘分区"
+msgid "Mounted Partitions"
+msgstr "已挂载分区"
+
+msgid "Compilers"
+msgstr "编译器"
+
+msgid "Top Processes"
+msgstr "资源占用最高的进程"
+
+msgid "Active Repositories"
+msgstr "已启用的仓库"
+
+msgid "Packages & Repositories"
+msgstr "软件包和仓库"
 
 msgid "No audio devices found"
 msgstr "未找到音频设备"
 
-msgid "No network interfaces found"
-msgstr "未找到网络接口"
+msgid "No network devices found"
+msgstr "未找到网络设备"
 
 #, python-brace-format
 msgid "Virtual Networks ({count})"
@@ -465,8 +486,8 @@ msgstr "虚拟网络（{count}）"
 msgid "No battery detected (Desktop system)"
 msgstr "未检测到电池（台式机）"
 
-msgid "No Bluetooth devices found"
-msgstr "未找到蓝牙设备"
+msgid "No Bluetooth devices detected"
+msgstr "未检测到蓝牙设备"
 
 msgid "Connected Devices"
 msgstr "已连接的设备"
@@ -482,16 +503,16 @@ msgid "System USB Controllers ({count} device)"
 msgid_plural "System USB Controllers ({count} devices)"
 msgstr[0] "系统 USB 控制器（{count} 个设备）"
 
-msgid "No PCI devices found"
-msgstr "未找到 PCI 设备"
+msgid "No PCI devices detected"
+msgstr "未检测到 PCI 设备"
 
 #, python-brace-format
 msgid "System Controllers & Bridges ({count} device)"
 msgid_plural "System Controllers & Bridges ({count} devices)"
 msgstr[0] "系统控制器和桥接器（{count} 个设备）"
 
-msgid "No webcams found"
-msgstr "未找到网络摄像头"
+msgid "No webcams detected"
+msgstr "未检测到网络摄像头"
 
 msgid "No printers configured"
 msgstr "未配置打印机"
@@ -511,8 +532,8 @@ msgstr "默认"
 msgid "Printer Details"
 msgstr "打印机详细信息"
 
-msgid "No sensors detected"
-msgstr "未检测到传感器"
+msgid "No sensor data available"
+msgstr "没有可用的传感器数据"
 
 msgid "System Temperatures"
 msgstr "系统温度"
@@ -836,6 +857,27 @@ msgstr "制造商"
 msgid "Part Number"
 msgstr "部件编号"
 
+msgid "Swappiness"
+msgstr "Swappiness"
+
+msgid "Cache Pressure"
+msgstr "缓存压力"
+
+msgid "ZSwap"
+msgstr "ZSwap"
+
+msgid "Compressor"
+msgstr "压缩算法"
+
+msgid "Swap"
+msgstr "交换空间"
+
+msgid "Priority"
+msgstr "优先级"
+
+msgid "Compression"
+msgstr "压缩"
+
 msgid "Lanes"
 msgstr "通道"
 
@@ -854,9 +896,6 @@ msgstr "窗口管理器"
 msgid "Shell"
 msgstr "Shell"
 
-msgid "Terminal"
-msgstr "终端"
-
 msgid "Init System"
 msgstr "初始化系统"
 
@@ -872,8 +911,8 @@ msgstr "进程"
 msgid "Packages"
 msgstr "软件包"
 
-msgid "Locale"
-msgstr "区域设置"
+msgid "CPU Usage"
+msgstr "CPU 使用率"
 
 msgid "BIOS Vendor"
 msgstr "BIOS 供应商"
@@ -1141,8 +1180,8 @@ msgstr "主菜单"
 msgid "Collecting hardware information..."
 msgstr "正在收集硬件信息..."
 
-msgid "This section could not be shown."
-msgstr "无法显示此部分。"
+msgid "Could not collect hardware information"
+msgstr "无法收集硬件信息"
 
 msgid "Failed to open browser"
 msgstr "无法打开浏览器"
@@ -1207,23 +1246,14 @@ msgstr "恢复原始模板"
 msgid "Copy"
 msgstr "复制"
 
-msgid "No Bluetooth devices detected"
-msgstr "未检测到蓝牙设备"
-
 msgid "No motherboard information available"
 msgstr "没有可用的主板信息"
-
-msgid "No PCI devices detected"
-msgstr "未检测到 PCI 设备"
 
 msgid "Hardware Devices"
 msgstr "硬件设备"
 
 msgid "Configure printers in System Settings"
 msgstr "在系统设置中配置打印机"
-
-msgid "No sensor data available"
-msgstr "没有可用的传感器数据"
 
 msgid ""
 "Save a complete HTML report of your hardware to share with support or keep "
@@ -1241,34 +1271,10 @@ msgstr "使用率"
 msgid "No system information available"
 msgstr "没有可用的系统信息"
 
-msgid "Compilers"
-msgstr "编译器"
-
-msgid "Flatpak Packages"
-msgstr "Flatpak 软件包"
-
-msgid "Linux"
-msgstr "Linux"
-
-msgid "Top Processes"
-msgstr "资源占用最高的进程"
-
-msgid "CPU Usage"
-msgstr "CPU 使用率"
-
-msgid "Packages & Repositories"
-msgstr "软件包和仓库"
-
-msgid "Active Repositories"
-msgstr "已启用的仓库"
-
 #, python-brace-format
 msgid "{count} port"
 msgid_plural "{count} ports"
 msgstr[0] "{count} 个端口"
-
-msgid "No webcams detected"
-msgstr "未检测到网络摄像头"
 
 #, python-format
 msgid "Driver: %s"
@@ -1327,9 +1333,6 @@ msgstr[0] "显示全部 %d 行"
 msgid "No audio information available"
 msgstr "没有可用的音频信息"
 
-msgid "No data available"
-msgstr "没有可用数据"
-
 msgid "No CPU information available"
 msgstr "没有可用的 CPU 信息"
 
@@ -1339,17 +1342,8 @@ msgstr "复制 CPU 信息"
 msgid "No disk information available"
 msgstr "没有可用的磁盘信息"
 
-msgid "Mounted Partitions"
-msgstr "已挂载分区"
-
-msgid "Mounted at"
-msgstr "挂载于"
-
 msgid "No GPU information available"
 msgstr "没有可用的 GPU 信息"
-
-msgid "No GPU devices found"
-msgstr "未找到 GPU 设备"
 
 msgid "No memory information available"
 msgstr "没有可用的内存信息"
@@ -1364,32 +1358,5 @@ msgstr "复制内存信息"
 msgid "{percent}% in use"
 msgstr "已使用 {percent}%"
 
-msgid "Swap / ZRAM"
-msgstr "交换空间 / ZRAM"
-
-msgid "Kernel Settings"
-msgstr "内核设置"
-
-msgid "Swappiness"
-msgstr "Swappiness"
-
-msgid "Cache Pressure"
-msgstr "缓存压力"
-
-msgid "ZSwap"
-msgstr "ZSwap"
-
-msgid "Compressor"
-msgstr "压缩算法"
-
-msgid "Priority"
-msgstr "优先级"
-
-msgid "Compression"
-msgstr "压缩"
-
 msgid "No network information available"
 msgstr "没有可用的网络信息"
-
-msgid "No network devices found"
-msgstr "未找到网络设备"

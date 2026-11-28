@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-hardware-info\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 21:52-0300\n"
+"POT-Creation-Date: 2026-11-27 22:59-0300\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: tr\n"
@@ -367,6 +367,9 @@ msgstr "BigLinux web sitesini ziyaret edin"
 msgid "Main Navigation"
 msgstr "Ana Gezinme"
 
+msgid "This section could not be shown."
+msgstr "Bu bölüm gösterilemedi."
+
 msgid ""
 "View device info on Linux Hardware Database\n"
 "See driver compatibility and troubleshooting tips"
@@ -419,8 +422,8 @@ msgstr "CPU Güvenlik Açıkları"
 msgid "Advanced Information"
 msgstr "Gelişmiş Bilgiler"
 
-msgid "No graphics devices found"
-msgstr "Grafik aygıtı bulunamadı"
+msgid "No GPU devices found"
+msgstr "GPU aygıtı bulunamadı"
 
 msgid "Unknown GPU"
 msgstr "Bilinmeyen GPU"
@@ -443,6 +446,12 @@ msgstr "Genel Bilgiler"
 msgid "Memory Modules"
 msgstr "Bellek Modülleri"
 
+msgid "Swap / ZRAM"
+msgstr "Takas / ZRAM"
+
+msgid "Kernel Settings"
+msgstr "Çekirdek Ayarları"
+
 msgid "No storage drives found"
 msgstr "Depolama sürücüsü bulunamadı"
 
@@ -455,14 +464,26 @@ msgstr "Depolama Aygıtları"
 msgid "Unknown Drive"
 msgstr "Bilinmeyen Sürücü"
 
-msgid "Disk Partitions"
-msgstr "Disk Bölümleri"
+msgid "Mounted Partitions"
+msgstr "Bağlı Bölümler"
+
+msgid "Compilers"
+msgstr "Derleyiciler"
+
+msgid "Top Processes"
+msgstr "En Yoğun Süreçler"
+
+msgid "Active Repositories"
+msgstr "Aktif Depolar"
+
+msgid "Packages & Repositories"
+msgstr "Paketler ve Depolar"
 
 msgid "No audio devices found"
 msgstr "Ses aygıtı bulunamadı"
 
-msgid "No network interfaces found"
-msgstr "Ağ arayüzü bulunamadı"
+msgid "No network devices found"
+msgstr "Ağ aygıtı bulunamadı"
 
 #, python-brace-format
 msgid "Virtual Networks ({count})"
@@ -471,8 +492,8 @@ msgstr "Sanal Ağlar ({count})"
 msgid "No battery detected (Desktop system)"
 msgstr "Pil bulunamadı (Masaüstü sistemi)"
 
-msgid "No Bluetooth devices found"
-msgstr "Bluetooth aygıtı bulunamadı"
+msgid "No Bluetooth devices detected"
+msgstr "Bluetooth aygıtı algılanmadı"
 
 msgid "Connected Devices"
 msgstr "Bağlı Aygıtlar"
@@ -488,16 +509,16 @@ msgid "System USB Controllers ({count} device)"
 msgid_plural "System USB Controllers ({count} devices)"
 msgstr[0] "Sistem USB Denetleyicileri ({count} aygıt)"
 
-msgid "No PCI devices found"
-msgstr "PCI aygıtı bulunamadı"
+msgid "No PCI devices detected"
+msgstr "PCI aygıtı algılanmadı"
 
 #, python-brace-format
 msgid "System Controllers & Bridges ({count} device)"
 msgid_plural "System Controllers & Bridges ({count} devices)"
 msgstr[0] "Sistem Denetleyicileri ve Köprüler ({count} aygıt)"
 
-msgid "No webcams found"
-msgstr "Web kamerası bulunamadı"
+msgid "No webcams detected"
+msgstr "Web kamerası algılanmadı"
 
 msgid "No printers configured"
 msgstr "Yapılandırılmış yazıcı yok"
@@ -517,8 +538,8 @@ msgstr "Varsayılan"
 msgid "Printer Details"
 msgstr "Yazıcı Ayrıntıları"
 
-msgid "No sensors detected"
-msgstr "Sensör algılanmadı"
+msgid "No sensor data available"
+msgstr "Sensör verisi mevcut değil"
 
 msgid "System Temperatures"
 msgstr "Sistem Sıcaklıkları"
@@ -856,6 +877,27 @@ msgstr "Üretici"
 msgid "Part Number"
 msgstr "Parça Numarası"
 
+msgid "Swappiness"
+msgstr "Swappiness"
+
+msgid "Cache Pressure"
+msgstr "Önbellek Baskısı"
+
+msgid "ZSwap"
+msgstr "ZSwap"
+
+msgid "Compressor"
+msgstr "Sıkıştırıcı"
+
+msgid "Swap"
+msgstr "Takas"
+
+msgid "Priority"
+msgstr "Öncelik"
+
+msgid "Compression"
+msgstr "Sıkıştırma"
+
 msgid "Lanes"
 msgstr "Hatlar"
 
@@ -874,9 +916,6 @@ msgstr "Pencere Yöneticisi"
 msgid "Shell"
 msgstr "Kabuk"
 
-msgid "Terminal"
-msgstr "Terminal"
-
 msgid "Init System"
 msgstr "Init Sistemi"
 
@@ -892,8 +931,8 @@ msgstr "Süreçler"
 msgid "Packages"
 msgstr "Paketler"
 
-msgid "Locale"
-msgstr "Yerel ayar"
+msgid "CPU Usage"
+msgstr "CPU Kullanımı"
 
 msgid "BIOS Vendor"
 msgstr "BIOS Tedarikçisi"
@@ -1164,8 +1203,8 @@ msgstr "Ana Menü"
 msgid "Collecting hardware information..."
 msgstr "Donanım bilgileri toplanıyor..."
 
-msgid "This section could not be shown."
-msgstr "Bu bölüm gösterilemedi."
+msgid "Could not collect hardware information"
+msgstr "Donanım bilgileri toplanamadı"
 
 msgid "Failed to open browser"
 msgstr "Tarayıcı açılamadı"
@@ -1235,23 +1274,14 @@ msgstr "Orijinal şablonu geri yükle"
 msgid "Copy"
 msgstr "Kopyala"
 
-msgid "No Bluetooth devices detected"
-msgstr "Bluetooth aygıtı algılanmadı"
-
 msgid "No motherboard information available"
 msgstr "Anakart bilgisi mevcut değil"
-
-msgid "No PCI devices detected"
-msgstr "PCI aygıtı algılanmadı"
 
 msgid "Hardware Devices"
 msgstr "Donanım Aygıtları"
 
 msgid "Configure printers in System Settings"
 msgstr "Sistem Ayarlarında yazıcıları yapılandırın"
-
-msgid "No sensor data available"
-msgstr "Sensör verisi mevcut değil"
 
 msgid ""
 "Save a complete HTML report of your hardware to share with support or keep "
@@ -1273,34 +1303,10 @@ msgstr "Kullanım"
 msgid "No system information available"
 msgstr "Sistem bilgisi mevcut değil"
 
-msgid "Compilers"
-msgstr "Derleyiciler"
-
-msgid "Flatpak Packages"
-msgstr "Flatpak Paketleri"
-
-msgid "Linux"
-msgstr "Linux"
-
-msgid "Top Processes"
-msgstr "En Yoğun Süreçler"
-
-msgid "CPU Usage"
-msgstr "CPU Kullanımı"
-
-msgid "Packages & Repositories"
-msgstr "Paketler ve Depolar"
-
-msgid "Active Repositories"
-msgstr "Aktif Depolar"
-
 #, python-brace-format
 msgid "{count} port"
 msgid_plural "{count} ports"
 msgstr[0] "{count} port"
-
-msgid "No webcams detected"
-msgstr "Web kamerası algılanmadı"
 
 #, python-format
 msgid "Driver: %s"
@@ -1359,9 +1365,6 @@ msgstr[0] "%d satırın tümü gösteriliyor"
 msgid "No audio information available"
 msgstr "Ses bilgisi mevcut değil"
 
-msgid "No data available"
-msgstr "Veri mevcut değil"
-
 msgid "No CPU information available"
 msgstr "CPU bilgisi mevcut değil"
 
@@ -1371,17 +1374,8 @@ msgstr "CPU bilgilerini kopyala"
 msgid "No disk information available"
 msgstr "Disk bilgisi mevcut değil"
 
-msgid "Mounted Partitions"
-msgstr "Bağlı Bölümler"
-
-msgid "Mounted at"
-msgstr "Bağlama Noktası"
-
 msgid "No GPU information available"
 msgstr "GPU bilgisi mevcut değil"
-
-msgid "No GPU devices found"
-msgstr "GPU aygıtı bulunamadı"
 
 msgid "No memory information available"
 msgstr "Bellek bilgisi mevcut değil"
@@ -1396,32 +1390,5 @@ msgstr "Bellek bilgilerini kopyala"
 msgid "{percent}% in use"
 msgstr "%{percent} kullanımda"
 
-msgid "Swap / ZRAM"
-msgstr "Takas / ZRAM"
-
-msgid "Kernel Settings"
-msgstr "Çekirdek Ayarları"
-
-msgid "Swappiness"
-msgstr "Swappiness"
-
-msgid "Cache Pressure"
-msgstr "Önbellek Baskısı"
-
-msgid "ZSwap"
-msgstr "ZSwap"
-
-msgid "Compressor"
-msgstr "Sıkıştırıcı"
-
-msgid "Priority"
-msgstr "Öncelik"
-
-msgid "Compression"
-msgstr "Sıkıştırma"
-
 msgid "No network information available"
 msgstr "Ağ bilgisi mevcut değil"
-
-msgid "No network devices found"
-msgstr "Ağ aygıtı bulunamadı"

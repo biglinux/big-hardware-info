@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-hardware-info\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 21:52-0300\n"
+"POT-Creation-Date: 2026-11-27 22:59-0300\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: is\n"
@@ -361,6 +361,9 @@ msgstr "Fara á vefsvæði BigLinux"
 msgid "Main Navigation"
 msgstr "Aðalleiðsögn"
 
+msgid "This section could not be shown."
+msgstr "Ekki var hægt að birta þennan kafla."
+
 msgid ""
 "View device info on Linux Hardware Database\n"
 "See driver compatibility and troubleshooting tips"
@@ -413,8 +416,8 @@ msgstr "CPU-veikleikar"
 msgid "Advanced Information"
 msgstr "Ítarlegar upplýsingar"
 
-msgid "No graphics devices found"
-msgstr "Engin grafíktæki fundust"
+msgid "No GPU devices found"
+msgstr "Engin GPU-tæki fundust"
 
 msgid "Unknown GPU"
 msgstr "Óþekkt GPU"
@@ -437,6 +440,12 @@ msgstr "Almennar upplýsingar"
 msgid "Memory Modules"
 msgstr "Minniseiningar"
 
+msgid "Swap / ZRAM"
+msgstr "Skiptiminni / ZRAM"
+
+msgid "Kernel Settings"
+msgstr "Kjarnastillingar"
+
 msgid "No storage drives found"
 msgstr "Engin geymsludrif fundust"
 
@@ -449,14 +458,26 @@ msgstr "Geymslutæki"
 msgid "Unknown Drive"
 msgstr "Óþekkt drif"
 
-msgid "Disk Partitions"
-msgstr "Disksneiðar"
+msgid "Mounted Partitions"
+msgstr "Tengdar disksneiðar"
+
+msgid "Compilers"
+msgstr "Þýðendur"
+
+msgid "Top Processes"
+msgstr "Auðlindafrekustu ferli"
+
+msgid "Active Repositories"
+msgstr "Virk hugbúnaðarsöfn"
+
+msgid "Packages & Repositories"
+msgstr "Pakkar og hugbúnaðarsöfn"
 
 msgid "No audio devices found"
 msgstr "Engin hljóðtæki fundust"
 
-msgid "No network interfaces found"
-msgstr "Engin netviðmót fundust"
+msgid "No network devices found"
+msgstr "Engin nettæki fundust"
 
 #, python-brace-format
 msgid "Virtual Networks ({count})"
@@ -465,7 +486,7 @@ msgstr "Sýndarnet ({count})"
 msgid "No battery detected (Desktop system)"
 msgstr "Engin rafhlaða fannst (borðtölva)"
 
-msgid "No Bluetooth devices found"
+msgid "No Bluetooth devices detected"
 msgstr "Engin Bluetooth-tæki fundust"
 
 msgid "Connected Devices"
@@ -483,7 +504,7 @@ msgid_plural "System USB Controllers ({count} devices)"
 msgstr[0] "USB-stýringar kerfisins ({count} tæki)"
 msgstr[1] "USB-stýringar kerfisins ({count} tæki)"
 
-msgid "No PCI devices found"
+msgid "No PCI devices detected"
 msgstr "Engin PCI-tæki fundust"
 
 #, python-brace-format
@@ -492,7 +513,7 @@ msgid_plural "System Controllers & Bridges ({count} devices)"
 msgstr[0] "Kerfisstýringar og brýr ({count} tæki)"
 msgstr[1] "Kerfisstýringar og brýr ({count} tæki)"
 
-msgid "No webcams found"
+msgid "No webcams detected"
 msgstr "Engar vefmyndavélar fundust"
 
 msgid "No printers configured"
@@ -513,8 +534,8 @@ msgstr "Sjálfgefinn"
 msgid "Printer Details"
 msgstr "Prentaraupplýsingar"
 
-msgid "No sensors detected"
-msgstr "Engir skynjarar fundust"
+msgid "No sensor data available"
+msgstr "Engin skynjaragögn tiltæk"
 
 msgid "System Temperatures"
 msgstr "Hitastig kerfis"
@@ -848,6 +869,27 @@ msgstr "Framleiðandi"
 msgid "Part Number"
 msgstr "Hlutanúmer"
 
+msgid "Swappiness"
+msgstr "Swappiness"
+
+msgid "Cache Pressure"
+msgstr "Þrýstingur á skyndiminni"
+
+msgid "ZSwap"
+msgstr "ZSwap"
+
+msgid "Compressor"
+msgstr "Þjöppunaralgrím"
+
+msgid "Swap"
+msgstr "Skiptiminni"
+
+msgid "Priority"
+msgstr "Forgangur"
+
+msgid "Compression"
+msgstr "Þjöppun"
+
 msgid "Lanes"
 msgstr "Rásir"
 
@@ -866,9 +908,6 @@ msgstr "Gluggastjóri"
 msgid "Shell"
 msgstr "Skel"
 
-msgid "Terminal"
-msgstr "Skjáhermir"
-
 msgid "Init System"
 msgstr "Ræsikerfi"
 
@@ -884,8 +923,8 @@ msgstr "Ferli"
 msgid "Packages"
 msgstr "Pakkar"
 
-msgid "Locale"
-msgstr "Staðfærsla"
+msgid "CPU Usage"
+msgstr "CPU-notkun"
 
 msgid "BIOS Vendor"
 msgstr "Framleiðandi BIOS"
@@ -1157,8 +1196,8 @@ msgstr "Aðalvalmynd"
 msgid "Collecting hardware information..."
 msgstr "Safna vélbúnaðarupplýsingum..."
 
-msgid "This section could not be shown."
-msgstr "Ekki var hægt að birta þennan kafla."
+msgid "Could not collect hardware information"
+msgstr "Ekki tókst að safna vélbúnaðarupplýsingum"
 
 msgid "Failed to open browser"
 msgstr "Ekki tókst að opna vafra"
@@ -1226,23 +1265,14 @@ msgstr "Endurheimta upprunalega sniðmátið"
 msgid "Copy"
 msgstr "Afrita"
 
-msgid "No Bluetooth devices detected"
-msgstr "Engin Bluetooth-tæki fundust"
-
 msgid "No motherboard information available"
 msgstr "Engar upplýsingar um móðurborð tiltækar"
-
-msgid "No PCI devices detected"
-msgstr "Engin PCI-tæki fundust"
 
 msgid "Hardware Devices"
 msgstr "Vélbúnaðartæki"
 
 msgid "Configure printers in System Settings"
 msgstr "Stilltu prentara í kerfisstillingum"
-
-msgid "No sensor data available"
-msgstr "Engin skynjaragögn tiltæk"
 
 msgid ""
 "Save a complete HTML report of your hardware to share with support or keep "
@@ -1264,35 +1294,11 @@ msgstr "Notkun"
 msgid "No system information available"
 msgstr "Engar kerfisupplýsingar tiltækar"
 
-msgid "Compilers"
-msgstr "Þýðendur"
-
-msgid "Flatpak Packages"
-msgstr "Flatpak-pakkar"
-
-msgid "Linux"
-msgstr "Linux"
-
-msgid "Top Processes"
-msgstr "Auðlindafrekustu ferli"
-
-msgid "CPU Usage"
-msgstr "CPU-notkun"
-
-msgid "Packages & Repositories"
-msgstr "Pakkar og hugbúnaðarsöfn"
-
-msgid "Active Repositories"
-msgstr "Virk hugbúnaðarsöfn"
-
 #, python-brace-format
 msgid "{count} port"
 msgid_plural "{count} ports"
 msgstr[0] "{count} tengi"
 msgstr[1] "{count} tengi"
-
-msgid "No webcams detected"
-msgstr "Engar vefmyndavélar fundust"
 
 #, python-format
 msgid "Driver: %s"
@@ -1353,9 +1359,6 @@ msgstr[1] "Sýni allar %d línurnar"
 msgid "No audio information available"
 msgstr "Engar hljóðupplýsingar tiltækar"
 
-msgid "No data available"
-msgstr "Engin gögn tiltæk"
-
 msgid "No CPU information available"
 msgstr "Engar CPU-upplýsingar tiltækar"
 
@@ -1365,17 +1368,8 @@ msgstr "Afrita CPU-upplýsingar"
 msgid "No disk information available"
 msgstr "Engar upplýsingar um disk tiltækar"
 
-msgid "Mounted Partitions"
-msgstr "Tengdar disksneiðar"
-
-msgid "Mounted at"
-msgstr "Tengt í"
-
 msgid "No GPU information available"
 msgstr "Engar GPU-upplýsingar tiltækar"
-
-msgid "No GPU devices found"
-msgstr "Engin GPU-tæki fundust"
 
 msgid "No memory information available"
 msgstr "Engar minnisupplýsingar tiltækar"
@@ -1390,32 +1384,5 @@ msgstr "Afrita minnisupplýsingar"
 msgid "{percent}% in use"
 msgstr "{percent}% í notkun"
 
-msgid "Swap / ZRAM"
-msgstr "Skiptiminni / ZRAM"
-
-msgid "Kernel Settings"
-msgstr "Kjarnastillingar"
-
-msgid "Swappiness"
-msgstr "Swappiness"
-
-msgid "Cache Pressure"
-msgstr "Þrýstingur á skyndiminni"
-
-msgid "ZSwap"
-msgstr "ZSwap"
-
-msgid "Compressor"
-msgstr "Þjöppunaralgrím"
-
-msgid "Priority"
-msgstr "Forgangur"
-
-msgid "Compression"
-msgstr "Þjöppun"
-
 msgid "No network information available"
 msgstr "Engar netupplýsingar tiltækar"
-
-msgid "No network devices found"
-msgstr "Engin nettæki fundust"

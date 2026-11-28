@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-hardware-info\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 21:52-0300\n"
+"POT-Creation-Date: 2026-11-27 22:59-0300\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: uk\n"
@@ -378,6 +378,9 @@ msgstr "Відвідайте веб-сайт BigLinux"
 msgid "Main Navigation"
 msgstr "Головна навігація"
 
+msgid "This section could not be shown."
+msgstr "Не вдалося показати цей розділ."
+
 msgid ""
 "View device info on Linux Hardware Database\n"
 "See driver compatibility and troubleshooting tips"
@@ -431,8 +434,8 @@ msgstr "Вразливості процесора"
 msgid "Advanced Information"
 msgstr "Розширена інформація"
 
-msgid "No graphics devices found"
-msgstr "Не знайдено графічних пристроїв"
+msgid "No GPU devices found"
+msgstr "Не знайдено жодних пристроїв GPU"
 
 msgid "Unknown GPU"
 msgstr "Невідомий GPU"
@@ -455,6 +458,12 @@ msgstr "Загальна інформація"
 msgid "Memory Modules"
 msgstr "Модулі пам'яті"
 
+msgid "Swap / ZRAM"
+msgstr "Підкачка / ZRAM"
+
+msgid "Kernel Settings"
+msgstr "Налаштування ядра"
+
 msgid "No storage drives found"
 msgstr "Не знайдено накопичувачів"
 
@@ -467,14 +476,26 @@ msgstr "Сховища даних"
 msgid "Unknown Drive"
 msgstr "Невідомий диск"
 
-msgid "Disk Partitions"
-msgstr "Дискові розділи"
+msgid "Mounted Partitions"
+msgstr "Змонтовані розділи"
+
+msgid "Compilers"
+msgstr "Компілятори"
+
+msgid "Top Processes"
+msgstr "Найактивніші процеси"
+
+msgid "Active Repositories"
+msgstr "Активні репозиторії"
+
+msgid "Packages & Repositories"
+msgstr "Пакунки та репозиторії"
 
 msgid "No audio devices found"
 msgstr "Не знайдено аудіопристроїв"
 
-msgid "No network interfaces found"
-msgstr "Не знайдено мережевих інтерфейсів"
+msgid "No network devices found"
+msgstr "Не знайдено мережевих пристроїв"
 
 #, python-brace-format
 msgid "Virtual Networks ({count})"
@@ -483,8 +504,8 @@ msgstr "Віртуальні мережі ({count})"
 msgid "No battery detected (Desktop system)"
 msgstr "Акумулятор не виявлено (настільна система)"
 
-msgid "No Bluetooth devices found"
-msgstr "Не знайдено пристроїв Bluetooth"
+msgid "No Bluetooth devices detected"
+msgstr "Не виявлено Bluetooth-пристроїв"
 
 msgid "Connected Devices"
 msgstr "Підключені пристрої"
@@ -503,8 +524,8 @@ msgstr[1] "Системні USB-контролери ({count} пристрої)"
 msgstr[2] "Системні USB-контролери ({count} пристроїв)"
 msgstr[3] "Системні USB-контролери ({count} пристрій)"
 
-msgid "No PCI devices found"
-msgstr "Не знайдено пристроїв PCI"
+msgid "No PCI devices detected"
+msgstr "Не виявлено пристроїв PCI"
 
 #, python-brace-format
 msgid "System Controllers & Bridges ({count} device)"
@@ -514,8 +535,8 @@ msgstr[1] "Системні контролери та мости ({count} при
 msgstr[2] "Системні контролери та мости ({count} пристроїв)"
 msgstr[3] "Системні контролери та мости ({count} пристрій)"
 
-msgid "No webcams found"
-msgstr "Не знайдено вебкамер"
+msgid "No webcams detected"
+msgstr "Не виявлено вебкамер"
 
 msgid "No printers configured"
 msgstr "Немає налаштованих принтерів"
@@ -535,8 +556,8 @@ msgstr "Типовий"
 msgid "Printer Details"
 msgstr "Деталі принтера"
 
-msgid "No sensors detected"
-msgstr "Не виявлено датчиків"
+msgid "No sensor data available"
+msgstr "Немає доступних даних датчика"
 
 msgid "System Temperatures"
 msgstr "Температури системи"
@@ -875,6 +896,27 @@ msgstr "Виробник"
 msgid "Part Number"
 msgstr "Каталожний номер"
 
+msgid "Swappiness"
+msgstr "Swappiness"
+
+msgid "Cache Pressure"
+msgstr "Тиск кешу"
+
+msgid "ZSwap"
+msgstr "ZSwap"
+
+msgid "Compressor"
+msgstr "Компресор"
+
+msgid "Swap"
+msgstr "Підкачка"
+
+msgid "Priority"
+msgstr "Пріоритет"
+
+msgid "Compression"
+msgstr "Стиснення"
+
 msgid "Lanes"
 msgstr "Лінії"
 
@@ -893,9 +935,6 @@ msgstr "Менеджер вікон"
 msgid "Shell"
 msgstr "Оболонка"
 
-msgid "Terminal"
-msgstr "Термінал"
-
 msgid "Init System"
 msgstr "Система ініціалізації"
 
@@ -911,8 +950,8 @@ msgstr "Процеси"
 msgid "Packages"
 msgstr "Пакунки"
 
-msgid "Locale"
-msgstr "Локаль"
+msgid "CPU Usage"
+msgstr "Використання процесора"
 
 msgid "BIOS Vendor"
 msgstr "Виробник BIOS"
@@ -1185,8 +1224,8 @@ msgstr "Головне меню"
 msgid "Collecting hardware information..."
 msgstr "Збирання інформації про апаратне забезпечення..."
 
-msgid "This section could not be shown."
-msgstr "Не вдалося показати цей розділ."
+msgid "Could not collect hardware information"
+msgstr "Не вдалося зібрати інформацію про апаратне забезпечення"
 
 msgid "Failed to open browser"
 msgstr "Не вдалося відкрити браузер"
@@ -1256,23 +1295,14 @@ msgstr "Відновити оригінальний шаблон"
 msgid "Copy"
 msgstr "Копіювати"
 
-msgid "No Bluetooth devices detected"
-msgstr "Не виявлено Bluetooth-пристроїв"
-
 msgid "No motherboard information available"
 msgstr "Немає інформації про материнську плату"
-
-msgid "No PCI devices detected"
-msgstr "Не виявлено пристроїв PCI"
 
 msgid "Hardware Devices"
 msgstr "Апаратні пристрої"
 
 msgid "Configure printers in System Settings"
 msgstr "Налаштуйте принтери в Налаштуваннях системи"
-
-msgid "No sensor data available"
-msgstr "Немає доступних даних датчика"
 
 msgid ""
 "Save a complete HTML report of your hardware to share with support or keep "
@@ -1294,27 +1324,6 @@ msgstr "Використання"
 msgid "No system information available"
 msgstr "Немає доступної інформації про систему"
 
-msgid "Compilers"
-msgstr "Компілятори"
-
-msgid "Flatpak Packages"
-msgstr "Пакунки Flatpak"
-
-msgid "Linux"
-msgstr "Linux"
-
-msgid "Top Processes"
-msgstr "Найактивніші процеси"
-
-msgid "CPU Usage"
-msgstr "Використання процесора"
-
-msgid "Packages & Repositories"
-msgstr "Пакунки та репозиторії"
-
-msgid "Active Repositories"
-msgstr "Активні репозиторії"
-
 #, python-brace-format
 msgid "{count} port"
 msgid_plural "{count} ports"
@@ -1322,9 +1331,6 @@ msgstr[0] "{count} порт"
 msgstr[1] "{count} порти"
 msgstr[2] "{count} портів"
 msgstr[3] "{count} порт"
-
-msgid "No webcams detected"
-msgstr "Не виявлено вебкамер"
 
 #, python-format
 msgid "Driver: %s"
@@ -1389,9 +1395,6 @@ msgstr[3] "Показано %d рядок"
 msgid "No audio information available"
 msgstr "Немає доступної аудіоінформації"
 
-msgid "No data available"
-msgstr "Немає доступних даних"
-
 msgid "No CPU information available"
 msgstr "Немає інформації про процесор"
 
@@ -1401,17 +1404,8 @@ msgstr "Скопіювати інформацію про процесор"
 msgid "No disk information available"
 msgstr "Немає інформації про диск"
 
-msgid "Mounted Partitions"
-msgstr "Змонтовані розділи"
-
-msgid "Mounted at"
-msgstr "Змонтовано в"
-
 msgid "No GPU information available"
 msgstr "Немає інформації про GPU"
-
-msgid "No GPU devices found"
-msgstr "Не знайдено жодних пристроїв GPU"
 
 msgid "No memory information available"
 msgstr "Немає доступної інформації про пам'ять"
@@ -1426,32 +1420,5 @@ msgstr "Скопіювати інформацію про пам'ять"
 msgid "{percent}% in use"
 msgstr "Використовується {percent}%"
 
-msgid "Swap / ZRAM"
-msgstr "Підкачка / ZRAM"
-
-msgid "Kernel Settings"
-msgstr "Налаштування ядра"
-
-msgid "Swappiness"
-msgstr "Swappiness"
-
-msgid "Cache Pressure"
-msgstr "Тиск кешу"
-
-msgid "ZSwap"
-msgstr "ZSwap"
-
-msgid "Compressor"
-msgstr "Компресор"
-
-msgid "Priority"
-msgstr "Пріоритет"
-
-msgid "Compression"
-msgstr "Стиснення"
-
 msgid "No network information available"
 msgstr "Немає доступної інформації про мережу"
-
-msgid "No network devices found"
-msgstr "Не знайдено мережевих пристроїв"

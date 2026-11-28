@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-hardware-info\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 21:52-0300\n"
+"POT-Creation-Date: 2026-11-27 22:59-0300\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: bg\n"
@@ -372,6 +372,9 @@ msgstr "Посетете уебсайта на BigLinux"
 msgid "Main Navigation"
 msgstr "Основна навигация"
 
+msgid "This section could not be shown."
+msgstr "Тази секция не може да бъде показана."
+
 msgid ""
 "View device info on Linux Hardware Database\n"
 "See driver compatibility and troubleshooting tips"
@@ -424,8 +427,8 @@ msgstr "Уязвимости на процесора"
 msgid "Advanced Information"
 msgstr "Разширена информация"
 
-msgid "No graphics devices found"
-msgstr "Не са намерени графични устройства"
+msgid "No GPU devices found"
+msgstr "Не са намерени GPU устройства"
 
 msgid "Unknown GPU"
 msgstr "Неизвестен GPU"
@@ -448,6 +451,12 @@ msgstr "Обща информация"
 msgid "Memory Modules"
 msgstr "Модули памет"
 
+msgid "Swap / ZRAM"
+msgstr "Swap / ZRAM"
+
+msgid "Kernel Settings"
+msgstr "Настройки на ядрото"
+
 msgid "No storage drives found"
 msgstr "Не са намерени устройства за съхранение"
 
@@ -460,14 +469,26 @@ msgstr "Устройства за съхранение"
 msgid "Unknown Drive"
 msgstr "Неизвестен диск"
 
-msgid "Disk Partitions"
-msgstr "Дискови дялове"
+msgid "Mounted Partitions"
+msgstr "Монтирани дялове"
+
+msgid "Compilers"
+msgstr "Компилатори"
+
+msgid "Top Processes"
+msgstr "Най-натоварващи процеси"
+
+msgid "Active Repositories"
+msgstr "Активни хранилища"
+
+msgid "Packages & Repositories"
+msgstr "Пакети и хранилища"
 
 msgid "No audio devices found"
 msgstr "Не са намерени аудио устройства"
 
-msgid "No network interfaces found"
-msgstr "Не са намерени мрежови интерфейси"
+msgid "No network devices found"
+msgstr "Не са намерени мрежови устройства"
 
 #, python-brace-format
 msgid "Virtual Networks ({count})"
@@ -476,8 +497,8 @@ msgstr "Виртуални мрежи ({count})"
 msgid "No battery detected (Desktop system)"
 msgstr "Не е открита батерия (десктоп система)"
 
-msgid "No Bluetooth devices found"
-msgstr "Не са намерени Bluetooth устройства"
+msgid "No Bluetooth devices detected"
+msgstr "Не са открити Bluetooth устройства"
 
 msgid "Connected Devices"
 msgstr "Свързани устройства"
@@ -494,8 +515,8 @@ msgid_plural "System USB Controllers ({count} devices)"
 msgstr[0] "Системни USB контролери ({count} устройство)"
 msgstr[1] "Системни USB контролери ({count} устройства)"
 
-msgid "No PCI devices found"
-msgstr "Не са намерени PCI устройства"
+msgid "No PCI devices detected"
+msgstr "Не са открити PCI устройства"
 
 #, python-brace-format
 msgid "System Controllers & Bridges ({count} device)"
@@ -503,8 +524,8 @@ msgid_plural "System Controllers & Bridges ({count} devices)"
 msgstr[0] "Системни контролери и мостове ({count} устройство)"
 msgstr[1] "Системни контролери и мостове ({count} устройства)"
 
-msgid "No webcams found"
-msgstr "Не са намерени уебкамери"
+msgid "No webcams detected"
+msgstr "Не са открити уебкамери"
 
 msgid "No printers configured"
 msgstr "Няма конфигурирани принтери"
@@ -524,8 +545,8 @@ msgstr "По подразбиране"
 msgid "Printer Details"
 msgstr "Детайли на принтера"
 
-msgid "No sensors detected"
-msgstr "Не са открити сензори"
+msgid "No sensor data available"
+msgstr "Няма налични данни от сензора"
 
 msgid "System Temperatures"
 msgstr "Температури на системата"
@@ -863,6 +884,27 @@ msgstr "Производител"
 msgid "Part Number"
 msgstr "Номер на частта"
 
+msgid "Swappiness"
+msgstr "Swappiness"
+
+msgid "Cache Pressure"
+msgstr "Натиск върху кеша"
+
+msgid "ZSwap"
+msgstr "ZSwap"
+
+msgid "Compressor"
+msgstr "Компресор"
+
+msgid "Swap"
+msgstr "Swap"
+
+msgid "Priority"
+msgstr "Приоритет"
+
+msgid "Compression"
+msgstr "Компресия"
+
 msgid "Lanes"
 msgstr "Линии"
 
@@ -881,9 +923,6 @@ msgstr "Мениджър на прозорци"
 msgid "Shell"
 msgstr "Обвивка"
 
-msgid "Terminal"
-msgstr "Терминал"
-
 msgid "Init System"
 msgstr "Система за инициализация"
 
@@ -899,8 +938,8 @@ msgstr "Процеси"
 msgid "Packages"
 msgstr "Пакети"
 
-msgid "Locale"
-msgstr "Локализация"
+msgid "CPU Usage"
+msgstr "Използване на процесора"
 
 msgid "BIOS Vendor"
 msgstr "Доставчик на BIOS"
@@ -1173,8 +1212,8 @@ msgstr "Главно меню"
 msgid "Collecting hardware information..."
 msgstr "Събиране на информация за хардуер..."
 
-msgid "This section could not be shown."
-msgstr "Тази секция не може да бъде показана."
+msgid "Could not collect hardware information"
+msgstr "Информацията за хардуера не можа да бъде събрана"
 
 msgid "Failed to open browser"
 msgstr "Неуспешно отваряне на браузъра"
@@ -1244,23 +1283,14 @@ msgstr "Възстановяване на оригиналния шаблон"
 msgid "Copy"
 msgstr "Копиране"
 
-msgid "No Bluetooth devices detected"
-msgstr "Не са открити Bluetooth устройства"
-
 msgid "No motherboard information available"
 msgstr "Няма налична информация за дънната платка"
-
-msgid "No PCI devices detected"
-msgstr "Не са открити PCI устройства"
 
 msgid "Hardware Devices"
 msgstr "Хардуерни устройства"
 
 msgid "Configure printers in System Settings"
 msgstr "Конфигурирайте принтери в Настройки на системата"
-
-msgid "No sensor data available"
-msgstr "Няма налични данни от сензора"
 
 msgid ""
 "Save a complete HTML report of your hardware to share with support or keep "
@@ -1282,35 +1312,11 @@ msgstr "Използване"
 msgid "No system information available"
 msgstr "Няма налична системна информация"
 
-msgid "Compilers"
-msgstr "Компилатори"
-
-msgid "Flatpak Packages"
-msgstr "Flatpak пакети"
-
-msgid "Linux"
-msgstr "Linux"
-
-msgid "Top Processes"
-msgstr "Най-натоварващи процеси"
-
-msgid "CPU Usage"
-msgstr "Използване на процесора"
-
-msgid "Packages & Repositories"
-msgstr "Пакети и хранилища"
-
-msgid "Active Repositories"
-msgstr "Активни хранилища"
-
 #, python-brace-format
 msgid "{count} port"
 msgid_plural "{count} ports"
 msgstr[0] "{count} порт"
 msgstr[1] "{count} порта"
-
-msgid "No webcams detected"
-msgstr "Не са открити уебкамери"
 
 #, python-format
 msgid "Driver: %s"
@@ -1371,9 +1377,6 @@ msgstr[1] "Показани са всички %d реда"
 msgid "No audio information available"
 msgstr "Няма налична аудио информация"
 
-msgid "No data available"
-msgstr "Няма налични данни"
-
 msgid "No CPU information available"
 msgstr "Няма налична информация за процесора"
 
@@ -1383,17 +1386,8 @@ msgstr "Копиране на информацията за процесора"
 msgid "No disk information available"
 msgstr "Няма налична информация за диска"
 
-msgid "Mounted Partitions"
-msgstr "Монтирани дялове"
-
-msgid "Mounted at"
-msgstr "Монтирано на"
-
 msgid "No GPU information available"
 msgstr "Няма налична информация за GPU"
-
-msgid "No GPU devices found"
-msgstr "Не са намерени GPU устройства"
 
 msgid "No memory information available"
 msgstr "Няма налична информация за паметта"
@@ -1408,32 +1402,5 @@ msgstr "Копиране на информацията за паметта"
 msgid "{percent}% in use"
 msgstr "{percent}% използвани"
 
-msgid "Swap / ZRAM"
-msgstr "Swap / ZRAM"
-
-msgid "Kernel Settings"
-msgstr "Настройки на ядрото"
-
-msgid "Swappiness"
-msgstr "Swappiness"
-
-msgid "Cache Pressure"
-msgstr "Натиск върху кеша"
-
-msgid "ZSwap"
-msgstr "ZSwap"
-
-msgid "Compressor"
-msgstr "Компресор"
-
-msgid "Priority"
-msgstr "Приоритет"
-
-msgid "Compression"
-msgstr "Компресия"
-
 msgid "No network information available"
 msgstr "Няма налична информация за мрежата"
-
-msgid "No network devices found"
-msgstr "Не са намерени мрежови устройства"

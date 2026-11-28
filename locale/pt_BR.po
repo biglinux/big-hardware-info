@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-hardware-info\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 21:52-0300\n"
+"POT-Creation-Date: 2026-11-27 22:59-0300\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: pt_BR\n"
@@ -374,6 +374,9 @@ msgstr "Visite o site do BigLinux"
 msgid "Main Navigation"
 msgstr "Navegação principal"
 
+msgid "This section could not be shown."
+msgstr "Não foi possível exibir esta seção."
+
 msgid ""
 "View device info on Linux Hardware Database\n"
 "See driver compatibility and troubleshooting tips"
@@ -426,8 +429,8 @@ msgstr "Vulnerabilidades da CPU"
 msgid "Advanced Information"
 msgstr "Informações avançadas"
 
-msgid "No graphics devices found"
-msgstr "Nenhum dispositivo gráfico encontrado"
+msgid "No GPU devices found"
+msgstr "Nenhum dispositivo GPU encontrado"
 
 msgid "Unknown GPU"
 msgstr "GPU desconhecido"
@@ -450,6 +453,12 @@ msgstr "Informações gerais"
 msgid "Memory Modules"
 msgstr "Módulos de memória"
 
+msgid "Swap / ZRAM"
+msgstr "Swap / ZRAM"
+
+msgid "Kernel Settings"
+msgstr "Configurações do kernel"
+
 msgid "No storage drives found"
 msgstr "Nenhum disco de armazenamento encontrado"
 
@@ -462,14 +471,26 @@ msgstr "Dispositivos de armazenamento"
 msgid "Unknown Drive"
 msgstr "Unidade desconhecida"
 
-msgid "Disk Partitions"
-msgstr "Partições de disco"
+msgid "Mounted Partitions"
+msgstr "Partições montadas"
+
+msgid "Compilers"
+msgstr "Compiladores"
+
+msgid "Top Processes"
+msgstr "Processos principais"
+
+msgid "Active Repositories"
+msgstr "Repositórios ativos"
+
+msgid "Packages & Repositories"
+msgstr "Pacotes e repositórios"
 
 msgid "No audio devices found"
 msgstr "Nenhum dispositivo de áudio encontrado"
 
-msgid "No network interfaces found"
-msgstr "Nenhuma interface de rede encontrada"
+msgid "No network devices found"
+msgstr "Nenhum dispositivo de rede encontrado"
 
 #, python-brace-format
 msgid "Virtual Networks ({count})"
@@ -478,8 +499,8 @@ msgstr "Redes virtuais ({count})"
 msgid "No battery detected (Desktop system)"
 msgstr "Nenhuma bateria detectada (computador de mesa)"
 
-msgid "No Bluetooth devices found"
-msgstr "Nenhum dispositivo Bluetooth encontrado"
+msgid "No Bluetooth devices detected"
+msgstr "Nenhum dispositivo Bluetooth detectado"
 
 msgid "Connected Devices"
 msgstr "Dispositivos conectados"
@@ -496,8 +517,8 @@ msgid_plural "System USB Controllers ({count} devices)"
 msgstr[0] "Controladores USB do sistema ({count} dispositivo)"
 msgstr[1] "Controladores USB do sistema ({count} dispositivos)"
 
-msgid "No PCI devices found"
-msgstr "Nenhum dispositivo PCI encontrado"
+msgid "No PCI devices detected"
+msgstr "Nenhum dispositivo PCI detectado"
 
 #, python-brace-format
 msgid "System Controllers & Bridges ({count} device)"
@@ -505,8 +526,8 @@ msgid_plural "System Controllers & Bridges ({count} devices)"
 msgstr[0] "Controladores e pontes do sistema ({count} dispositivo)"
 msgstr[1] "Controladores e pontes do sistema ({count} dispositivos)"
 
-msgid "No webcams found"
-msgstr "Nenhuma webcam encontrada"
+msgid "No webcams detected"
+msgstr "Nenhuma webcam detectada"
 
 msgid "No printers configured"
 msgstr "Nenhuma impressora configurada"
@@ -526,8 +547,8 @@ msgstr "Padrão"
 msgid "Printer Details"
 msgstr "Detalhes da impressora"
 
-msgid "No sensors detected"
-msgstr "Nenhum sensor detectado"
+msgid "No sensor data available"
+msgstr "Nenhum dado do sensor disponível"
 
 msgid "System Temperatures"
 msgstr "Temperaturas do sistema"
@@ -867,6 +888,27 @@ msgstr "Fabricante"
 msgid "Part Number"
 msgstr "Número da peça"
 
+msgid "Swappiness"
+msgstr "Swappiness"
+
+msgid "Cache Pressure"
+msgstr "Pressão de cache"
+
+msgid "ZSwap"
+msgstr "ZSwap"
+
+msgid "Compressor"
+msgstr "Compressor"
+
+msgid "Swap"
+msgstr "Swap"
+
+msgid "Priority"
+msgstr "Prioridade"
+
+msgid "Compression"
+msgstr "Compressão"
+
 msgid "Lanes"
 msgstr "Linhas"
 
@@ -885,9 +927,6 @@ msgstr "Gerenciador de janelas"
 msgid "Shell"
 msgstr "Shell"
 
-msgid "Terminal"
-msgstr "Terminal"
-
 msgid "Init System"
 msgstr "Sistema de inicialização"
 
@@ -903,8 +942,8 @@ msgstr "Processos"
 msgid "Packages"
 msgstr "Pacotes"
 
-msgid "Locale"
-msgstr "Localidade"
+msgid "CPU Usage"
+msgstr "Uso da CPU"
 
 msgid "BIOS Vendor"
 msgstr "Fornecedor do BIOS"
@@ -1174,8 +1213,8 @@ msgstr "Menu principal"
 msgid "Collecting hardware information..."
 msgstr "Coletando informações de hardware..."
 
-msgid "This section could not be shown."
-msgstr "Não foi possível exibir esta seção."
+msgid "Could not collect hardware information"
+msgstr "Não foi possível coletar as informações de hardware"
 
 msgid "Failed to open browser"
 msgstr "Falha ao abrir o navegador"
@@ -1244,23 +1283,14 @@ msgstr "Restaurar o modelo original"
 msgid "Copy"
 msgstr "Copiar"
 
-msgid "No Bluetooth devices detected"
-msgstr "Nenhum dispositivo Bluetooth detectado"
-
 msgid "No motherboard information available"
 msgstr "Nenhuma informação da placa-mãe disponível"
-
-msgid "No PCI devices detected"
-msgstr "Nenhum dispositivo PCI detectado"
 
 msgid "Hardware Devices"
 msgstr "Dispositivos de hardware"
 
 msgid "Configure printers in System Settings"
 msgstr "Configurar impressoras nas Configurações do sistema"
-
-msgid "No sensor data available"
-msgstr "Nenhum dado do sensor disponível"
 
 msgid ""
 "Save a complete HTML report of your hardware to share with support or keep "
@@ -1282,35 +1312,11 @@ msgstr "Uso"
 msgid "No system information available"
 msgstr "Nenhuma informação do sistema disponível"
 
-msgid "Compilers"
-msgstr "Compiladores"
-
-msgid "Flatpak Packages"
-msgstr "Pacotes Flatpak"
-
-msgid "Linux"
-msgstr "Linux"
-
-msgid "Top Processes"
-msgstr "Processos principais"
-
-msgid "CPU Usage"
-msgstr "Uso da CPU"
-
-msgid "Packages & Repositories"
-msgstr "Pacotes e repositórios"
-
-msgid "Active Repositories"
-msgstr "Repositórios ativos"
-
 #, python-brace-format
 msgid "{count} port"
 msgid_plural "{count} ports"
 msgstr[0] "{count} porta"
 msgstr[1] "{count} portas"
-
-msgid "No webcams detected"
-msgstr "Nenhuma webcam detectada"
 
 #, python-format
 msgid "Driver: %s"
@@ -1371,9 +1377,6 @@ msgstr[1] "Mostrando todas as %d linhas"
 msgid "No audio information available"
 msgstr "Nenhuma informação de áudio disponível"
 
-msgid "No data available"
-msgstr "Nenhum dado disponível"
-
 msgid "No CPU information available"
 msgstr "Nenhuma informação de CPU disponível"
 
@@ -1383,17 +1386,8 @@ msgstr "Copiar informações da CPU"
 msgid "No disk information available"
 msgstr "Nenhuma informação de disco disponível"
 
-msgid "Mounted Partitions"
-msgstr "Partições montadas"
-
-msgid "Mounted at"
-msgstr "Montado em"
-
 msgid "No GPU information available"
 msgstr "Nenhuma informação de GPU disponível"
-
-msgid "No GPU devices found"
-msgstr "Nenhum dispositivo GPU encontrado"
 
 msgid "No memory information available"
 msgstr "Nenhuma informação de memória disponível"
@@ -1408,32 +1402,5 @@ msgstr "Copiar informações de memória"
 msgid "{percent}% in use"
 msgstr "{percent}% em uso"
 
-msgid "Swap / ZRAM"
-msgstr "Swap / ZRAM"
-
-msgid "Kernel Settings"
-msgstr "Configurações do kernel"
-
-msgid "Swappiness"
-msgstr "Swappiness"
-
-msgid "Cache Pressure"
-msgstr "Pressão de cache"
-
-msgid "ZSwap"
-msgstr "ZSwap"
-
-msgid "Compressor"
-msgstr "Compressor"
-
-msgid "Priority"
-msgstr "Prioridade"
-
-msgid "Compression"
-msgstr "Compressão"
-
 msgid "No network information available"
 msgstr "Nenhuma informação de rede disponível"
-
-msgid "No network devices found"
-msgstr "Nenhum dispositivo de rede encontrado"

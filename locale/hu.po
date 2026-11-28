@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-hardware-info\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 21:52-0300\n"
+"POT-Creation-Date: 2026-11-27 22:59-0300\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: hu\n"
@@ -373,6 +373,9 @@ msgstr "Látogasson el a BigLinux weboldalára"
 msgid "Main Navigation"
 msgstr "Fő navigáció"
 
+msgid "This section could not be shown."
+msgstr "Ez a szakasz nem jeleníthető meg."
+
 msgid ""
 "View device info on Linux Hardware Database\n"
 "See driver compatibility and troubleshooting tips"
@@ -425,8 +428,8 @@ msgstr "CPU-sebezhetőségek"
 msgid "Advanced Information"
 msgstr "Speciális információk"
 
-msgid "No graphics devices found"
-msgstr "Nem található grafikus eszköz"
+msgid "No GPU devices found"
+msgstr "Nem található GPU-eszköz"
 
 msgid "Unknown GPU"
 msgstr "Ismeretlen GPU"
@@ -449,6 +452,12 @@ msgstr "Általános információk"
 msgid "Memory Modules"
 msgstr "Memóriamodulok"
 
+msgid "Swap / ZRAM"
+msgstr "Cserehely / ZRAM"
+
+msgid "Kernel Settings"
+msgstr "Kernel beállítások"
+
 msgid "No storage drives found"
 msgstr "Nem található tárolómeghajtó"
 
@@ -461,14 +470,26 @@ msgstr "Tárolóeszközök"
 msgid "Unknown Drive"
 msgstr "Ismeretlen meghajtó"
 
-msgid "Disk Partitions"
-msgstr "Lemezpartíciók"
+msgid "Mounted Partitions"
+msgstr "Csatolt partíciók"
+
+msgid "Compilers"
+msgstr "Fordítók"
+
+msgid "Top Processes"
+msgstr "Legaktívabb folyamatok"
+
+msgid "Active Repositories"
+msgstr "Aktív tárolók"
+
+msgid "Packages & Repositories"
+msgstr "Csomagok és tárolók"
 
 msgid "No audio devices found"
 msgstr "Nem található hangeszköz"
 
-msgid "No network interfaces found"
-msgstr "Nem található hálózati interfész"
+msgid "No network devices found"
+msgstr "Nem található hálózati eszköz"
 
 #, python-brace-format
 msgid "Virtual Networks ({count})"
@@ -477,8 +498,8 @@ msgstr "Virtuális hálózatok ({count})"
 msgid "No battery detected (Desktop system)"
 msgstr "Nem észlelhető akkumulátor (asztali gép)"
 
-msgid "No Bluetooth devices found"
-msgstr "Nem található Bluetooth-eszköz"
+msgid "No Bluetooth devices detected"
+msgstr "Nincs Bluetooth-eszköz észlelve"
 
 msgid "Connected Devices"
 msgstr "Csatlakoztatott eszközök"
@@ -495,8 +516,8 @@ msgid_plural "System USB Controllers ({count} devices)"
 msgstr[0] "USB-rendszervezérlők ({count} eszköz)"
 msgstr[1] "USB-rendszervezérlők ({count} eszköz)"
 
-msgid "No PCI devices found"
-msgstr "Nem található PCI-eszköz"
+msgid "No PCI devices detected"
+msgstr "Nem észlelhető PCI-eszköz"
 
 #, python-brace-format
 msgid "System Controllers & Bridges ({count} device)"
@@ -504,8 +525,8 @@ msgid_plural "System Controllers & Bridges ({count} devices)"
 msgstr[0] "Rendszervezérlők és hidak ({count} eszköz)"
 msgstr[1] "Rendszervezérlők és hidak ({count} eszköz)"
 
-msgid "No webcams found"
-msgstr "Nem található webkamera"
+msgid "No webcams detected"
+msgstr "Nincs észlelt webkamera"
 
 msgid "No printers configured"
 msgstr "Nincs beállított nyomtató"
@@ -525,8 +546,8 @@ msgstr "Alapértelmezett"
 msgid "Printer Details"
 msgstr "Nyomtató részletei"
 
-msgid "No sensors detected"
-msgstr "Nem található érzékelő"
+msgid "No sensor data available"
+msgstr "Nincs elérhető érzékelőadat"
 
 msgid "System Temperatures"
 msgstr "Rendszerhőmérsékletek"
@@ -868,6 +889,27 @@ msgstr "Gyártó"
 msgid "Part Number"
 msgstr "Cikkszám"
 
+msgid "Swappiness"
+msgstr "Swappiness"
+
+msgid "Cache Pressure"
+msgstr "Gyorsítótár-nyomás"
+
+msgid "ZSwap"
+msgstr "ZSwap"
+
+msgid "Compressor"
+msgstr "Tömörítő"
+
+msgid "Swap"
+msgstr "Cserehely"
+
+msgid "Priority"
+msgstr "Prioritás"
+
+msgid "Compression"
+msgstr "Tömörítés"
+
 msgid "Lanes"
 msgstr "Sávok"
 
@@ -886,9 +928,6 @@ msgstr "Ablakkezelő"
 msgid "Shell"
 msgstr "Shell"
 
-msgid "Terminal"
-msgstr "Terminál"
-
 msgid "Init System"
 msgstr "Init rendszer"
 
@@ -904,8 +943,8 @@ msgstr "Folyamatok"
 msgid "Packages"
 msgstr "Csomagok"
 
-msgid "Locale"
-msgstr "Területi beállítás"
+msgid "CPU Usage"
+msgstr "CPU-kihasználtság"
 
 msgid "BIOS Vendor"
 msgstr "BIOS gyártója"
@@ -1177,8 +1216,8 @@ msgstr "Főmenü"
 msgid "Collecting hardware information..."
 msgstr "Hardverinformációk gyűjtése..."
 
-msgid "This section could not be shown."
-msgstr "Ez a szakasz nem jeleníthető meg."
+msgid "Could not collect hardware information"
+msgstr "Nem sikerült összegyűjteni a hardverinformációkat"
 
 msgid "Failed to open browser"
 msgstr "Nem sikerült megnyitni a böngészőt"
@@ -1248,23 +1287,14 @@ msgstr "Az eredeti sablon visszaállítása"
 msgid "Copy"
 msgstr "Másolás"
 
-msgid "No Bluetooth devices detected"
-msgstr "Nincs Bluetooth-eszköz észlelve"
-
 msgid "No motherboard information available"
 msgstr "Nincs elérhető alaplap-információ"
-
-msgid "No PCI devices detected"
-msgstr "Nem észlelhető PCI-eszköz"
 
 msgid "Hardware Devices"
 msgstr "Hardvereszközök"
 
 msgid "Configure printers in System Settings"
 msgstr "Nyomtatók konfigurálása a Rendszerbeállításokban"
-
-msgid "No sensor data available"
-msgstr "Nincs elérhető érzékelőadat"
 
 msgid ""
 "Save a complete HTML report of your hardware to share with support or keep "
@@ -1286,35 +1316,11 @@ msgstr "Használat"
 msgid "No system information available"
 msgstr "Nincs elérhető rendszerinformáció"
 
-msgid "Compilers"
-msgstr "Fordítók"
-
-msgid "Flatpak Packages"
-msgstr "Flatpak-csomagok"
-
-msgid "Linux"
-msgstr "Linux"
-
-msgid "Top Processes"
-msgstr "Legaktívabb folyamatok"
-
-msgid "CPU Usage"
-msgstr "CPU-kihasználtság"
-
-msgid "Packages & Repositories"
-msgstr "Csomagok és tárolók"
-
-msgid "Active Repositories"
-msgstr "Aktív tárolók"
-
 #, python-brace-format
 msgid "{count} port"
 msgid_plural "{count} ports"
 msgstr[0] "{count} port"
 msgstr[1] "{count} port"
-
-msgid "No webcams detected"
-msgstr "Nincs észlelt webkamera"
 
 #, python-format
 msgid "Driver: %s"
@@ -1375,9 +1381,6 @@ msgstr[1] "Mind a(z) %d sor megjelenítve"
 msgid "No audio information available"
 msgstr "Nincs elérhető hanginformáció"
 
-msgid "No data available"
-msgstr "Nincs elérhető adat"
-
 msgid "No CPU information available"
 msgstr "Nincs elérhető CPU-információ"
 
@@ -1387,17 +1390,8 @@ msgstr "CPU-információk másolása"
 msgid "No disk information available"
 msgstr "Nincs elérhető lemezinformáció"
 
-msgid "Mounted Partitions"
-msgstr "Csatolt partíciók"
-
-msgid "Mounted at"
-msgstr "Csatolási pont"
-
 msgid "No GPU information available"
 msgstr "Nincs elérhető GPU-információ"
-
-msgid "No GPU devices found"
-msgstr "Nem található GPU-eszköz"
 
 msgid "No memory information available"
 msgstr "Nincs elérhető memóriainformáció"
@@ -1412,32 +1406,5 @@ msgstr "Memóriainformációk másolása"
 msgid "{percent}% in use"
 msgstr "{percent}% használatban"
 
-msgid "Swap / ZRAM"
-msgstr "Cserehely / ZRAM"
-
-msgid "Kernel Settings"
-msgstr "Kernel beállítások"
-
-msgid "Swappiness"
-msgstr "Swappiness"
-
-msgid "Cache Pressure"
-msgstr "Gyorsítótár-nyomás"
-
-msgid "ZSwap"
-msgstr "ZSwap"
-
-msgid "Compressor"
-msgstr "Tömörítő"
-
-msgid "Priority"
-msgstr "Prioritás"
-
-msgid "Compression"
-msgstr "Tömörítés"
-
 msgid "No network information available"
 msgstr "Nincs elérhető hálózati információ"
-
-msgid "No network devices found"
-msgstr "Nem található hálózati eszköz"

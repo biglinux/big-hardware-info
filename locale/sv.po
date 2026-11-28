@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-hardware-info\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 21:52-0300\n"
+"POT-Creation-Date: 2026-11-27 22:59-0300\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: sv\n"
@@ -365,6 +365,9 @@ msgstr "Besök BigLinux-webbplatsen"
 msgid "Main Navigation"
 msgstr "Huvudnavigering"
 
+msgid "This section could not be shown."
+msgstr "Det gick inte att visa det här avsnittet."
+
 msgid ""
 "View device info on Linux Hardware Database\n"
 "See driver compatibility and troubleshooting tips"
@@ -417,8 +420,8 @@ msgstr "CPU-sårbarheter"
 msgid "Advanced Information"
 msgstr "Avancerad information"
 
-msgid "No graphics devices found"
-msgstr "Inga grafikenheter hittades"
+msgid "No GPU devices found"
+msgstr "Inga GPU-enheter hittades"
 
 msgid "Unknown GPU"
 msgstr "Okänd GPU"
@@ -441,6 +444,12 @@ msgstr "Allmän information"
 msgid "Memory Modules"
 msgstr "Minnesmoduler"
 
+msgid "Swap / ZRAM"
+msgstr "Swap / ZRAM"
+
+msgid "Kernel Settings"
+msgstr "Kärninställningar"
+
 msgid "No storage drives found"
 msgstr "Inga lagringsenheter hittades"
 
@@ -453,14 +462,26 @@ msgstr "Lagringsenheter"
 msgid "Unknown Drive"
 msgstr "Okänd disk"
 
-msgid "Disk Partitions"
-msgstr "Diskpartitioner"
+msgid "Mounted Partitions"
+msgstr "Monterade partitioner"
+
+msgid "Compilers"
+msgstr "Kompilatorer"
+
+msgid "Top Processes"
+msgstr "Mest krävande processer"
+
+msgid "Active Repositories"
+msgstr "Aktiva förråd"
+
+msgid "Packages & Repositories"
+msgstr "Paket och förråd"
 
 msgid "No audio devices found"
 msgstr "Inga ljudenheter hittades"
 
-msgid "No network interfaces found"
-msgstr "Inga nätverksgränssnitt hittades"
+msgid "No network devices found"
+msgstr "Inga nätverksenheter hittades"
 
 #, python-brace-format
 msgid "Virtual Networks ({count})"
@@ -469,8 +490,8 @@ msgstr "Virtuella nätverk ({count})"
 msgid "No battery detected (Desktop system)"
 msgstr "Inget batteri hittades (stationär dator)"
 
-msgid "No Bluetooth devices found"
-msgstr "Inga Bluetooth-enheter hittades"
+msgid "No Bluetooth devices detected"
+msgstr "Inga Bluetooth-enheter upptäcktes"
 
 msgid "Connected Devices"
 msgstr "Anslutna enheter"
@@ -487,8 +508,8 @@ msgid_plural "System USB Controllers ({count} devices)"
 msgstr[0] "USB-styrenheter i systemet ({count} enhet)"
 msgstr[1] "USB-styrenheter i systemet ({count} enheter)"
 
-msgid "No PCI devices found"
-msgstr "Inga PCI-enheter hittades"
+msgid "No PCI devices detected"
+msgstr "Inga PCI-enheter upptäcktes"
 
 #, python-brace-format
 msgid "System Controllers & Bridges ({count} device)"
@@ -496,8 +517,8 @@ msgid_plural "System Controllers & Bridges ({count} devices)"
 msgstr[0] "Systemstyrenheter och bryggor ({count} enhet)"
 msgstr[1] "Systemstyrenheter och bryggor ({count} enheter)"
 
-msgid "No webcams found"
-msgstr "Inga webbkameror hittades"
+msgid "No webcams detected"
+msgstr "Inga webbkameror upptäcktes"
 
 msgid "No printers configured"
 msgstr "Inga skrivare konfigurerade"
@@ -517,8 +538,8 @@ msgstr "Standard"
 msgid "Printer Details"
 msgstr "Skrivaruppgifter"
 
-msgid "No sensors detected"
-msgstr "Inga sensorer upptäckta"
+msgid "No sensor data available"
+msgstr "Ingen sensordata tillgänglig"
 
 msgid "System Temperatures"
 msgstr "Systemtemperaturer"
@@ -854,6 +875,27 @@ msgstr "Tillverkare"
 msgid "Part Number"
 msgstr "Artikelnummer"
 
+msgid "Swappiness"
+msgstr "Swappiness"
+
+msgid "Cache Pressure"
+msgstr "Cachetryck"
+
+msgid "ZSwap"
+msgstr "ZSwap"
+
+msgid "Compressor"
+msgstr "Komprimeringsalgoritm"
+
+msgid "Swap"
+msgstr "Swap"
+
+msgid "Priority"
+msgstr "Prioritet"
+
+msgid "Compression"
+msgstr "Komprimering"
+
 msgid "Lanes"
 msgstr "Banor"
 
@@ -872,9 +914,6 @@ msgstr "Fönsterhanterare"
 msgid "Shell"
 msgstr "Skal"
 
-msgid "Terminal"
-msgstr "Terminal"
-
 msgid "Init System"
 msgstr "Init-system"
 
@@ -890,8 +929,8 @@ msgstr "Processer"
 msgid "Packages"
 msgstr "Paket"
 
-msgid "Locale"
-msgstr "Språkregion"
+msgid "CPU Usage"
+msgstr "CPU-användning"
 
 msgid "BIOS Vendor"
 msgstr "BIOS-leverantör"
@@ -1162,8 +1201,8 @@ msgstr "Huvudmeny"
 msgid "Collecting hardware information..."
 msgstr "Samlar in hårdvaruinformation..."
 
-msgid "This section could not be shown."
-msgstr "Det gick inte att visa det här avsnittet."
+msgid "Could not collect hardware information"
+msgstr "Det gick inte att samla in hårdvaruinformation"
 
 msgid "Failed to open browser"
 msgstr "Det gick inte att öppna webbläsaren"
@@ -1233,23 +1272,14 @@ msgstr "Återställ den ursprungliga mallen"
 msgid "Copy"
 msgstr "Kopiera"
 
-msgid "No Bluetooth devices detected"
-msgstr "Inga Bluetooth-enheter upptäcktes"
-
 msgid "No motherboard information available"
 msgstr "Ingen moderkortsinformation tillgänglig"
-
-msgid "No PCI devices detected"
-msgstr "Inga PCI-enheter upptäcktes"
 
 msgid "Hardware Devices"
 msgstr "Hårdvaruenheter"
 
 msgid "Configure printers in System Settings"
 msgstr "Konfigurera skrivare i Systeminställningar"
-
-msgid "No sensor data available"
-msgstr "Ingen sensordata tillgänglig"
 
 msgid ""
 "Save a complete HTML report of your hardware to share with support or keep "
@@ -1271,35 +1301,11 @@ msgstr "Användning"
 msgid "No system information available"
 msgstr "Ingen systeminformation tillgänglig"
 
-msgid "Compilers"
-msgstr "Kompilatorer"
-
-msgid "Flatpak Packages"
-msgstr "Flatpak-paket"
-
-msgid "Linux"
-msgstr "Linux"
-
-msgid "Top Processes"
-msgstr "Mest krävande processer"
-
-msgid "CPU Usage"
-msgstr "CPU-användning"
-
-msgid "Packages & Repositories"
-msgstr "Paket och förråd"
-
-msgid "Active Repositories"
-msgstr "Aktiva förråd"
-
 #, python-brace-format
 msgid "{count} port"
 msgid_plural "{count} ports"
 msgstr[0] "{count} port"
 msgstr[1] "{count} portar"
-
-msgid "No webcams detected"
-msgstr "Inga webbkameror upptäcktes"
 
 #, python-format
 msgid "Driver: %s"
@@ -1360,9 +1366,6 @@ msgstr[1] "Visar alla %d rader"
 msgid "No audio information available"
 msgstr "Ingen ljudinformation tillgänglig"
 
-msgid "No data available"
-msgstr "Ingen data tillgänglig"
-
 msgid "No CPU information available"
 msgstr "Ingen CPU-information tillgänglig"
 
@@ -1372,17 +1375,8 @@ msgstr "Kopiera CPU-information"
 msgid "No disk information available"
 msgstr "Ingen diskinformation tillgänglig"
 
-msgid "Mounted Partitions"
-msgstr "Monterade partitioner"
-
-msgid "Mounted at"
-msgstr "Monterad på"
-
 msgid "No GPU information available"
 msgstr "Ingen GPU-information tillgänglig"
-
-msgid "No GPU devices found"
-msgstr "Inga GPU-enheter hittades"
 
 msgid "No memory information available"
 msgstr "Ingen minnesinformation tillgänglig"
@@ -1397,32 +1391,5 @@ msgstr "Kopiera minnesinformation"
 msgid "{percent}% in use"
 msgstr "{percent} % används"
 
-msgid "Swap / ZRAM"
-msgstr "Swap / ZRAM"
-
-msgid "Kernel Settings"
-msgstr "Kärninställningar"
-
-msgid "Swappiness"
-msgstr "Swappiness"
-
-msgid "Cache Pressure"
-msgstr "Cachetryck"
-
-msgid "ZSwap"
-msgstr "ZSwap"
-
-msgid "Compressor"
-msgstr "Komprimeringsalgoritm"
-
-msgid "Priority"
-msgstr "Prioritet"
-
-msgid "Compression"
-msgstr "Komprimering"
-
 msgid "No network information available"
 msgstr "Ingen nätverksinformation tillgänglig"
-
-msgid "No network devices found"
-msgstr "Inga nätverksenheter hittades"

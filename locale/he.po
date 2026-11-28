@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-hardware-info\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 21:52-0300\n"
+"POT-Creation-Date: 2026-11-27 22:59-0300\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: he\n"
@@ -362,6 +362,9 @@ msgstr "ביקור באתר BigLinux"
 msgid "Main Navigation"
 msgstr "ניווט ראשי"
 
+msgid "This section could not be shown."
+msgstr "לא ניתן היה להציג סעיף זה."
+
 msgid ""
 "View device info on Linux Hardware Database\n"
 "See driver compatibility and troubleshooting tips"
@@ -414,8 +417,8 @@ msgstr "פגיעויות מעבד"
 msgid "Advanced Information"
 msgstr "מידע מתקדם"
 
-msgid "No graphics devices found"
-msgstr "לא נמצאו התקני גרפיקה"
+msgid "No GPU devices found"
+msgstr "לא נמצאו התקני GPU"
 
 msgid "Unknown GPU"
 msgstr "כרטיס גרפי לא ידוע"
@@ -438,6 +441,12 @@ msgstr "מידע כללי"
 msgid "Memory Modules"
 msgstr "מודולי זיכרון"
 
+msgid "Swap / ZRAM"
+msgstr "שטח החלפה / ZRAM"
+
+msgid "Kernel Settings"
+msgstr "הגדרות קרנל"
+
 msgid "No storage drives found"
 msgstr "לא נמצאו כונני אחסון"
 
@@ -450,14 +459,26 @@ msgstr "התקני אחסון"
 msgid "Unknown Drive"
 msgstr "כונן לא ידוע"
 
-msgid "Disk Partitions"
-msgstr "מחיצות דיסק"
+msgid "Mounted Partitions"
+msgstr "מחיצות מעוגנות"
+
+msgid "Compilers"
+msgstr "קומפילרים"
+
+msgid "Top Processes"
+msgstr "התהליכים הכבדים ביותר"
+
+msgid "Active Repositories"
+msgstr "מאגרים פעילים"
+
+msgid "Packages & Repositories"
+msgstr "חבילות ומאגרים"
 
 msgid "No audio devices found"
 msgstr "לא נמצאו התקני שמע"
 
-msgid "No network interfaces found"
-msgstr "לא נמצאו ממשקי רשת"
+msgid "No network devices found"
+msgstr "לא נמצאו התקני רשת"
 
 #, python-brace-format
 msgid "Virtual Networks ({count})"
@@ -466,8 +487,8 @@ msgstr "רשתות וירטואליות ({count})"
 msgid "No battery detected (Desktop system)"
 msgstr "לא זוהתה סוללה (מערכת שולחנית)"
 
-msgid "No Bluetooth devices found"
-msgstr "לא נמצאו התקני בלוטות'"
+msgid "No Bluetooth devices detected"
+msgstr "לא זוהו התקני בלוטות'"
 
 msgid "Connected Devices"
 msgstr "התקנים מחוברים"
@@ -486,8 +507,8 @@ msgstr[1] "בקרי USB של המערכת ({count} התקנים)"
 msgstr[2] "בקרי USB של המערכת ({count} התקנים)"
 msgstr[3] "בקרי USB של המערכת ({count} התקנים)"
 
-msgid "No PCI devices found"
-msgstr "לא נמצאו התקני PCI"
+msgid "No PCI devices detected"
+msgstr "לא זוהו התקני PCI"
 
 #, python-brace-format
 msgid "System Controllers & Bridges ({count} device)"
@@ -497,8 +518,8 @@ msgstr[1] "בקרי מערכת וגשרים ({count} התקנים)"
 msgstr[2] "בקרי מערכת וגשרים ({count} התקנים)"
 msgstr[3] "בקרי מערכת וגשרים ({count} התקנים)"
 
-msgid "No webcams found"
-msgstr "לא נמצאו מצלמות רשת"
+msgid "No webcams detected"
+msgstr "לא זוהו מצלמות רשת"
 
 msgid "No printers configured"
 msgstr "אין מדפסות מוגדרות"
@@ -518,8 +539,8 @@ msgstr "ברירת מחדל"
 msgid "Printer Details"
 msgstr "פרטי מדפסת"
 
-msgid "No sensors detected"
-msgstr "לא זוהו חיישנים"
+msgid "No sensor data available"
+msgstr "אין נתוני חיישן זמינים"
 
 msgid "System Temperatures"
 msgstr "טמפרטורות מערכת"
@@ -851,6 +872,27 @@ msgstr "יצרן"
 msgid "Part Number"
 msgstr "מספר חלק"
 
+msgid "Swappiness"
+msgstr "Swappiness"
+
+msgid "Cache Pressure"
+msgstr "לחץ מטמון"
+
+msgid "ZSwap"
+msgstr "ZSwap"
+
+msgid "Compressor"
+msgstr "אלגוריתם דחיסה"
+
+msgid "Swap"
+msgstr "שטח החלפה"
+
+msgid "Priority"
+msgstr "עדיפות"
+
+msgid "Compression"
+msgstr "דחיסה"
+
 msgid "Lanes"
 msgstr "נתיבים"
 
@@ -869,9 +911,6 @@ msgstr "מנהל חלונות"
 msgid "Shell"
 msgstr "מעטפת"
 
-msgid "Terminal"
-msgstr "טרמינל"
-
 msgid "Init System"
 msgstr "מערכת אתחול (init)"
 
@@ -887,8 +926,8 @@ msgstr "תהליכים"
 msgid "Packages"
 msgstr "חבילות"
 
-msgid "Locale"
-msgstr "אזור ושפה"
+msgid "CPU Usage"
+msgstr "שימוש במעבד"
 
 msgid "BIOS Vendor"
 msgstr "ספק BIOS"
@@ -1157,8 +1196,8 @@ msgstr "תפריט ראשי"
 msgid "Collecting hardware information..."
 msgstr "איסוף מידע על חומרה..."
 
-msgid "This section could not be shown."
-msgstr "לא ניתן היה להציג סעיף זה."
+msgid "Could not collect hardware information"
+msgstr "לא ניתן היה לאסוף מידע על החומרה"
 
 msgid "Failed to open browser"
 msgstr "פתיחת הדפדפן נכשלה"
@@ -1226,23 +1265,14 @@ msgstr "שחזור התבנית המקורית"
 msgid "Copy"
 msgstr "העתקה"
 
-msgid "No Bluetooth devices detected"
-msgstr "לא זוהו התקני בלוטות'"
-
 msgid "No motherboard information available"
 msgstr "אין מידע זמין על לוח האם"
-
-msgid "No PCI devices detected"
-msgstr "לא זוהו התקני PCI"
 
 msgid "Hardware Devices"
 msgstr "התקני חומרה"
 
 msgid "Configure printers in System Settings"
 msgstr "ניתן להגדיר מדפסות בהגדרות המערכת"
-
-msgid "No sensor data available"
-msgstr "אין נתוני חיישן זמינים"
 
 msgid ""
 "Save a complete HTML report of your hardware to share with support or keep "
@@ -1260,27 +1290,6 @@ msgstr "שימוש"
 msgid "No system information available"
 msgstr "אין מידע זמין על המערכת"
 
-msgid "Compilers"
-msgstr "קומפילרים"
-
-msgid "Flatpak Packages"
-msgstr "חבילות Flatpak"
-
-msgid "Linux"
-msgstr "לינוקס"
-
-msgid "Top Processes"
-msgstr "התהליכים הכבדים ביותר"
-
-msgid "CPU Usage"
-msgstr "שימוש במעבד"
-
-msgid "Packages & Repositories"
-msgstr "חבילות ומאגרים"
-
-msgid "Active Repositories"
-msgstr "מאגרים פעילים"
-
 #, python-brace-format
 msgid "{count} port"
 msgid_plural "{count} ports"
@@ -1288,9 +1297,6 @@ msgstr[0] "{count} יציאה"
 msgstr[1] "{count} יציאות"
 msgstr[2] "{count} יציאות"
 msgstr[3] "{count} יציאות"
-
-msgid "No webcams detected"
-msgstr "לא זוהו מצלמות רשת"
 
 #, python-format
 msgid "Driver: %s"
@@ -1355,9 +1361,6 @@ msgstr[3] "מוצגות כל %d השורות"
 msgid "No audio information available"
 msgstr "אין מידע זמין על השמע"
 
-msgid "No data available"
-msgstr "אין נתונים זמינים"
-
 msgid "No CPU information available"
 msgstr "אין מידע זמין על המעבד"
 
@@ -1367,17 +1370,8 @@ msgstr "העתקת מידע המעבד"
 msgid "No disk information available"
 msgstr "אין מידע זמין על הדיסק"
 
-msgid "Mounted Partitions"
-msgstr "מחיצות מעוגנות"
-
-msgid "Mounted at"
-msgstr "נקודת עיגון"
-
 msgid "No GPU information available"
 msgstr "אין מידע זמין על ה־GPU"
-
-msgid "No GPU devices found"
-msgstr "לא נמצאו התקני GPU"
 
 msgid "No memory information available"
 msgstr "אין מידע זמין על הזיכרון"
@@ -1392,32 +1386,5 @@ msgstr "העתקת מידע הזיכרון"
 msgid "{percent}% in use"
 msgstr "{percent}% בשימוש"
 
-msgid "Swap / ZRAM"
-msgstr "שטח החלפה / ZRAM"
-
-msgid "Kernel Settings"
-msgstr "הגדרות קרנל"
-
-msgid "Swappiness"
-msgstr "Swappiness"
-
-msgid "Cache Pressure"
-msgstr "לחץ מטמון"
-
-msgid "ZSwap"
-msgstr "ZSwap"
-
-msgid "Compressor"
-msgstr "אלגוריתם דחיסה"
-
-msgid "Priority"
-msgstr "עדיפות"
-
-msgid "Compression"
-msgstr "דחיסה"
-
 msgid "No network information available"
 msgstr "אין מידע זמין על הרשת"
-
-msgid "No network devices found"
-msgstr "לא נמצאו התקני רשת"

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-hardware-info\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 21:52-0300\n"
+"POT-Creation-Date: 2026-11-27 22:59-0300\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: ro\n"
@@ -369,6 +369,9 @@ msgstr "Vizitați site-ul BigLinux"
 msgid "Main Navigation"
 msgstr "Navigare principală"
 
+msgid "This section could not be shown."
+msgstr "Această secțiune nu a putut fi afișată."
+
 msgid ""
 "View device info on Linux Hardware Database\n"
 "See driver compatibility and troubleshooting tips"
@@ -421,8 +424,8 @@ msgstr "Vulnerabilități CPU"
 msgid "Advanced Information"
 msgstr "Informații avansate"
 
-msgid "No graphics devices found"
-msgstr "Nu au fost găsite dispozitive grafice"
+msgid "No GPU devices found"
+msgstr "Nu au fost găsite dispozitive GPU"
 
 msgid "Unknown GPU"
 msgstr "GPU necunoscut"
@@ -445,6 +448,12 @@ msgstr "Informații generale"
 msgid "Memory Modules"
 msgstr "Module de memorie"
 
+msgid "Swap / ZRAM"
+msgstr "Swap / ZRAM"
+
+msgid "Kernel Settings"
+msgstr "Setări kernel"
+
 msgid "No storage drives found"
 msgstr "Nu au fost găsite unități de stocare"
 
@@ -457,14 +466,26 @@ msgstr "Dispozitive de stocare"
 msgid "Unknown Drive"
 msgstr "Unitate necunoscută"
 
-msgid "Disk Partitions"
-msgstr "Partiții de disc"
+msgid "Mounted Partitions"
+msgstr "Partiții montate"
+
+msgid "Compilers"
+msgstr "Compilatoare"
+
+msgid "Top Processes"
+msgstr "Procese principale"
+
+msgid "Active Repositories"
+msgstr "Depozite active"
+
+msgid "Packages & Repositories"
+msgstr "Pachete și depozite"
 
 msgid "No audio devices found"
 msgstr "Nu au fost găsite dispozitive audio"
 
-msgid "No network interfaces found"
-msgstr "Nu au fost găsite interfețe de rețea"
+msgid "No network devices found"
+msgstr "Nu au fost găsite dispozitive de rețea"
 
 #, python-brace-format
 msgid "Virtual Networks ({count})"
@@ -473,8 +494,8 @@ msgstr "Rețele virtuale ({count})"
 msgid "No battery detected (Desktop system)"
 msgstr "Nicio baterie detectată (sistem desktop)"
 
-msgid "No Bluetooth devices found"
-msgstr "Nu au fost găsite dispozitive Bluetooth"
+msgid "No Bluetooth devices detected"
+msgstr "Nu au fost detectate dispozitive Bluetooth"
 
 msgid "Connected Devices"
 msgstr "Dispozitive conectate"
@@ -492,8 +513,8 @@ msgstr[0] "Controlere USB de sistem ({count} dispozitiv)"
 msgstr[1] "Controlere USB de sistem ({count} dispozitive)"
 msgstr[2] "Controlere USB de sistem ({count} de dispozitive)"
 
-msgid "No PCI devices found"
-msgstr "Nu au fost găsite dispozitive PCI"
+msgid "No PCI devices detected"
+msgstr "Nu au fost detectate dispozitive PCI"
 
 #, python-brace-format
 msgid "System Controllers & Bridges ({count} device)"
@@ -502,8 +523,8 @@ msgstr[0] "Controlere de sistem și punți ({count} dispozitiv)"
 msgstr[1] "Controlere de sistem și punți ({count} dispozitive)"
 msgstr[2] "Controlere de sistem și punți ({count} de dispozitive)"
 
-msgid "No webcams found"
-msgstr "Nu au fost găsite camere web"
+msgid "No webcams detected"
+msgstr "Nicio cameră web detectată"
 
 msgid "No printers configured"
 msgstr "Nicio imprimantă configurată"
@@ -523,8 +544,8 @@ msgstr "Implicită"
 msgid "Printer Details"
 msgstr "Detalii imprimantă"
 
-msgid "No sensors detected"
-msgstr "Niciun senzor detectat"
+msgid "No sensor data available"
+msgstr "Nu sunt disponibile date de la senzori"
 
 msgid "System Temperatures"
 msgstr "Temperaturi ale sistemului"
@@ -865,6 +886,27 @@ msgstr "Producător"
 msgid "Part Number"
 msgstr "Cod piesă"
 
+msgid "Swappiness"
+msgstr "Swappiness"
+
+msgid "Cache Pressure"
+msgstr "Presiunea cache-ului"
+
+msgid "ZSwap"
+msgstr "ZSwap"
+
+msgid "Compressor"
+msgstr "Compresor"
+
+msgid "Swap"
+msgstr "Swap"
+
+msgid "Priority"
+msgstr "Prioritate"
+
+msgid "Compression"
+msgstr "Compresie"
+
 msgid "Lanes"
 msgstr "Linii"
 
@@ -883,9 +925,6 @@ msgstr "Manager de ferestre"
 msgid "Shell"
 msgstr "Shell"
 
-msgid "Terminal"
-msgstr "Terminal"
-
 msgid "Init System"
 msgstr "Sistem de inițializare"
 
@@ -901,8 +940,8 @@ msgstr "Procese"
 msgid "Packages"
 msgstr "Pachete"
 
-msgid "Locale"
-msgstr "Setări regionale"
+msgid "CPU Usage"
+msgstr "Utilizare CPU"
 
 msgid "BIOS Vendor"
 msgstr "Furnizor BIOS"
@@ -1175,8 +1214,8 @@ msgstr "Meniu principal"
 msgid "Collecting hardware information..."
 msgstr "Se colectează informațiile hardware..."
 
-msgid "This section could not be shown."
-msgstr "Această secțiune nu a putut fi afișată."
+msgid "Could not collect hardware information"
+msgstr "Nu s-au putut colecta informațiile hardware"
 
 msgid "Failed to open browser"
 msgstr "Nu s-a putut deschide browserul"
@@ -1246,23 +1285,14 @@ msgstr "Restaurează șablonul original"
 msgid "Copy"
 msgstr "Copiază"
 
-msgid "No Bluetooth devices detected"
-msgstr "Nu au fost detectate dispozitive Bluetooth"
-
 msgid "No motherboard information available"
 msgstr "Informații despre placa de bază indisponibile"
-
-msgid "No PCI devices detected"
-msgstr "Nu au fost detectate dispozitive PCI"
 
 msgid "Hardware Devices"
 msgstr "Dispozitive hardware"
 
 msgid "Configure printers in System Settings"
 msgstr "Configurează imprimantele în Setările sistemului"
-
-msgid "No sensor data available"
-msgstr "Nu sunt disponibile date de la senzori"
 
 msgid ""
 "Save a complete HTML report of your hardware to share with support or keep "
@@ -1284,36 +1314,12 @@ msgstr "Utilizare"
 msgid "No system information available"
 msgstr "Informații despre sistem indisponibile"
 
-msgid "Compilers"
-msgstr "Compilatoare"
-
-msgid "Flatpak Packages"
-msgstr "Pachete Flatpak"
-
-msgid "Linux"
-msgstr "Linux"
-
-msgid "Top Processes"
-msgstr "Procese principale"
-
-msgid "CPU Usage"
-msgstr "Utilizare CPU"
-
-msgid "Packages & Repositories"
-msgstr "Pachete și depozite"
-
-msgid "Active Repositories"
-msgstr "Depozite active"
-
 #, python-brace-format
 msgid "{count} port"
 msgid_plural "{count} ports"
 msgstr[0] "{count} port"
 msgstr[1] "{count} porturi"
 msgstr[2] "{count} de porturi"
-
-msgid "No webcams detected"
-msgstr "Nicio cameră web detectată"
 
 #, python-format
 msgid "Driver: %s"
@@ -1376,9 +1382,6 @@ msgstr[2] "Se afișează toate cele %d de linii"
 msgid "No audio information available"
 msgstr "Informații audio indisponibile"
 
-msgid "No data available"
-msgstr "Nu sunt disponibile date"
-
 msgid "No CPU information available"
 msgstr "Informații despre CPU indisponibile"
 
@@ -1388,17 +1391,8 @@ msgstr "Copiază informațiile CPU"
 msgid "No disk information available"
 msgstr "Informații despre disc indisponibile"
 
-msgid "Mounted Partitions"
-msgstr "Partiții montate"
-
-msgid "Mounted at"
-msgstr "Montat în"
-
 msgid "No GPU information available"
 msgstr "Informații GPU indisponibile"
-
-msgid "No GPU devices found"
-msgstr "Nu au fost găsite dispozitive GPU"
 
 msgid "No memory information available"
 msgstr "Informații despre memorie indisponibile"
@@ -1413,32 +1407,5 @@ msgstr "Copiază informațiile despre memorie"
 msgid "{percent}% in use"
 msgstr "{percent}% în uz"
 
-msgid "Swap / ZRAM"
-msgstr "Swap / ZRAM"
-
-msgid "Kernel Settings"
-msgstr "Setări kernel"
-
-msgid "Swappiness"
-msgstr "Swappiness"
-
-msgid "Cache Pressure"
-msgstr "Presiunea cache-ului"
-
-msgid "ZSwap"
-msgstr "ZSwap"
-
-msgid "Compressor"
-msgstr "Compresor"
-
-msgid "Priority"
-msgstr "Prioritate"
-
-msgid "Compression"
-msgstr "Compresie"
-
 msgid "No network information available"
 msgstr "Informații despre rețea indisponibile"
-
-msgid "No network devices found"
-msgstr "Nu au fost găsite dispozitive de rețea"

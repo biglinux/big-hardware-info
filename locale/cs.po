@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-hardware-info\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 21:52-0300\n"
+"POT-Creation-Date: 2026-11-27 22:59-0300\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: cs\n"
@@ -367,6 +367,9 @@ msgstr "Navštivte webové stránky BigLinux"
 msgid "Main Navigation"
 msgstr "Hlavní navigace"
 
+msgid "This section could not be shown."
+msgstr "Tuto sekci nelze zobrazit."
+
 msgid ""
 "View device info on Linux Hardware Database\n"
 "See driver compatibility and troubleshooting tips"
@@ -419,8 +422,8 @@ msgstr "Zranitelnosti CPU"
 msgid "Advanced Information"
 msgstr "Pokročilé informace"
 
-msgid "No graphics devices found"
-msgstr "Žádná grafická zařízení nebyla nalezena"
+msgid "No GPU devices found"
+msgstr "Žádná GPU zařízení nebyla nalezena"
 
 msgid "Unknown GPU"
 msgstr "Neznámá GPU"
@@ -443,6 +446,12 @@ msgstr "Obecné informace"
 msgid "Memory Modules"
 msgstr "Paměťové moduly"
 
+msgid "Swap / ZRAM"
+msgstr "Swap / ZRAM"
+
+msgid "Kernel Settings"
+msgstr "Nastavení jádra"
+
 msgid "No storage drives found"
 msgstr "Nebyly nalezeny žádné úložné disky"
 
@@ -455,14 +464,26 @@ msgstr "Úložná zařízení"
 msgid "Unknown Drive"
 msgstr "Neznámý disk"
 
-msgid "Disk Partitions"
-msgstr "Diskové oddíly"
+msgid "Mounted Partitions"
+msgstr "Připojené oddíly"
+
+msgid "Compilers"
+msgstr "Kompilátory"
+
+msgid "Top Processes"
+msgstr "Hlavní procesy"
+
+msgid "Active Repositories"
+msgstr "Aktivní repozitáře"
+
+msgid "Packages & Repositories"
+msgstr "Balíčky a repozitáře"
 
 msgid "No audio devices found"
 msgstr "Žádná audio zařízení nebyla nalezena"
 
-msgid "No network interfaces found"
-msgstr "Nebyla nalezena žádná síťová rozhraní"
+msgid "No network devices found"
+msgstr "Nebyla nalezena žádná síťová zařízení"
 
 #, python-brace-format
 msgid "Virtual Networks ({count})"
@@ -471,8 +492,8 @@ msgstr "Virtuální sítě ({count})"
 msgid "No battery detected (Desktop system)"
 msgstr "Žádná baterie nebyla detekována (desktopový systém)"
 
-msgid "No Bluetooth devices found"
-msgstr "Žádná zařízení Bluetooth nebyla nalezena"
+msgid "No Bluetooth devices detected"
+msgstr "Žádná Bluetooth zařízení nebyla nalezena"
 
 msgid "Connected Devices"
 msgstr "Připojená zařízení"
@@ -490,8 +511,8 @@ msgstr[0] "Systémové řadiče USB ({count} zařízení)"
 msgstr[1] "Systémové řadiče USB ({count} zařízení)"
 msgstr[2] "Systémové řadiče USB ({count} zařízení)"
 
-msgid "No PCI devices found"
-msgstr "Žádná PCI zařízení nebyla nalezena"
+msgid "No PCI devices detected"
+msgstr "Žádná PCI zařízení nebyla detekována"
 
 #, python-brace-format
 msgid "System Controllers & Bridges ({count} device)"
@@ -500,8 +521,8 @@ msgstr[0] "Systémové řadiče a můstky ({count} zařízení)"
 msgstr[1] "Systémové řadiče a můstky ({count} zařízení)"
 msgstr[2] "Systémové řadiče a můstky ({count} zařízení)"
 
-msgid "No webcams found"
-msgstr "Žádné webkamery nenalezeny"
+msgid "No webcams detected"
+msgstr "Žádné webkamery nebyly detekovány"
 
 msgid "No printers configured"
 msgstr "Žádné tiskárny nejsou nakonfigurovány"
@@ -521,8 +542,8 @@ msgstr "Výchozí"
 msgid "Printer Details"
 msgstr "Podrobnosti o tiskárně"
 
-msgid "No sensors detected"
-msgstr "Žádné senzory nebyly detekovány"
+msgid "No sensor data available"
+msgstr "Žádná data senzoru nejsou k dispozici"
 
 msgid "System Temperatures"
 msgstr "Teploty systému"
@@ -859,6 +880,27 @@ msgstr "Výrobce"
 msgid "Part Number"
 msgstr "Číslo dílu"
 
+msgid "Swappiness"
+msgstr "Swappiness"
+
+msgid "Cache Pressure"
+msgstr "Tlak na mezipaměť"
+
+msgid "ZSwap"
+msgstr "ZSwap"
+
+msgid "Compressor"
+msgstr "Kompresor"
+
+msgid "Swap"
+msgstr "Swap"
+
+msgid "Priority"
+msgstr "Priorita"
+
+msgid "Compression"
+msgstr "Komprese"
+
 msgid "Lanes"
 msgstr "Linky"
 
@@ -877,9 +919,6 @@ msgstr "Správce oken"
 msgid "Shell"
 msgstr "Shell"
 
-msgid "Terminal"
-msgstr "Terminál"
-
 msgid "Init System"
 msgstr "Inicializační systém"
 
@@ -895,8 +934,8 @@ msgstr "Procesy"
 msgid "Packages"
 msgstr "Balíčky"
 
-msgid "Locale"
-msgstr "Národní prostředí"
+msgid "CPU Usage"
+msgstr "Využití CPU"
 
 msgid "BIOS Vendor"
 msgstr "Dodavatel BIOSu"
@@ -1167,8 +1206,8 @@ msgstr "Hlavní nabídka"
 msgid "Collecting hardware information..."
 msgstr "Shromažďování informací o hardwaru..."
 
-msgid "This section could not be shown."
-msgstr "Tuto sekci nelze zobrazit."
+msgid "Could not collect hardware information"
+msgstr "Informace o hardwaru se nepodařilo shromáždit"
 
 msgid "Failed to open browser"
 msgstr "Nepodařilo se otevřít prohlížeč"
@@ -1238,23 +1277,14 @@ msgstr "Obnovit původní šablonu"
 msgid "Copy"
 msgstr "Kopírovat"
 
-msgid "No Bluetooth devices detected"
-msgstr "Žádná Bluetooth zařízení nebyla nalezena"
-
 msgid "No motherboard information available"
 msgstr "Žádné informace o základní desce nejsou k dispozici"
-
-msgid "No PCI devices detected"
-msgstr "Žádná PCI zařízení nebyla detekována"
 
 msgid "Hardware Devices"
 msgstr "Hardwarová zařízení"
 
 msgid "Configure printers in System Settings"
 msgstr "Nastavte tiskárny v systémových nastaveních"
-
-msgid "No sensor data available"
-msgstr "Žádná data senzoru nejsou k dispozici"
 
 msgid ""
 "Save a complete HTML report of your hardware to share with support or keep "
@@ -1276,36 +1306,12 @@ msgstr "Využití"
 msgid "No system information available"
 msgstr "Žádné informace o systému nejsou k dispozici"
 
-msgid "Compilers"
-msgstr "Kompilátory"
-
-msgid "Flatpak Packages"
-msgstr "Balíčky Flatpak"
-
-msgid "Linux"
-msgstr "Linux"
-
-msgid "Top Processes"
-msgstr "Hlavní procesy"
-
-msgid "CPU Usage"
-msgstr "Využití CPU"
-
-msgid "Packages & Repositories"
-msgstr "Balíčky a repozitáře"
-
-msgid "Active Repositories"
-msgstr "Aktivní repozitáře"
-
 #, python-brace-format
 msgid "{count} port"
 msgid_plural "{count} ports"
 msgstr[0] "{count} port"
 msgstr[1] "{count} porty"
 msgstr[2] "{count} portů"
-
-msgid "No webcams detected"
-msgstr "Žádné webkamery nebyly detekovány"
 
 #, python-format
 msgid "Driver: %s"
@@ -1368,9 +1374,6 @@ msgstr[2] "Zobrazeno všech %d řádků"
 msgid "No audio information available"
 msgstr "Žádné zvukové informace nejsou k dispozici"
 
-msgid "No data available"
-msgstr "Žádná data nejsou k dispozici"
-
 msgid "No CPU information available"
 msgstr "Žádné informace o CPU nejsou k dispozici"
 
@@ -1380,17 +1383,8 @@ msgstr "Kopírovat informace o CPU"
 msgid "No disk information available"
 msgstr "Žádné informace o disku nejsou k dispozici"
 
-msgid "Mounted Partitions"
-msgstr "Připojené oddíly"
-
-msgid "Mounted at"
-msgstr "Připojeno na"
-
 msgid "No GPU information available"
 msgstr "Žádné informace o GPU nejsou k dispozici"
-
-msgid "No GPU devices found"
-msgstr "Žádná GPU zařízení nebyla nalezena"
 
 msgid "No memory information available"
 msgstr "Žádné informace o paměti nejsou k dispozici"
@@ -1405,32 +1399,5 @@ msgstr "Kopírovat informace o paměti"
 msgid "{percent}% in use"
 msgstr "Využito {percent} %"
 
-msgid "Swap / ZRAM"
-msgstr "Swap / ZRAM"
-
-msgid "Kernel Settings"
-msgstr "Nastavení jádra"
-
-msgid "Swappiness"
-msgstr "Swappiness"
-
-msgid "Cache Pressure"
-msgstr "Tlak na mezipaměť"
-
-msgid "ZSwap"
-msgstr "ZSwap"
-
-msgid "Compressor"
-msgstr "Kompresor"
-
-msgid "Priority"
-msgstr "Priorita"
-
-msgid "Compression"
-msgstr "Komprese"
-
 msgid "No network information available"
 msgstr "Žádné informace o síti nejsou k dispozici"
-
-msgid "No network devices found"
-msgstr "Nebyla nalezena žádná síťová zařízení"

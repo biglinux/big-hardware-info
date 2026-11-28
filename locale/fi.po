@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-hardware-info\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 21:52-0300\n"
+"POT-Creation-Date: 2026-11-27 22:59-0300\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: fi\n"
@@ -370,6 +370,9 @@ msgstr "Vieraile BigLinux-verkkosivustolla"
 msgid "Main Navigation"
 msgstr "Päänavigointi"
 
+msgid "This section could not be shown."
+msgstr "Tätä osiota ei voitu näyttää."
+
 msgid ""
 "View device info on Linux Hardware Database\n"
 "See driver compatibility and troubleshooting tips"
@@ -422,8 +425,8 @@ msgstr "CPU-haavoittuvuudet"
 msgid "Advanced Information"
 msgstr "Edistyneet tiedot"
 
-msgid "No graphics devices found"
-msgstr "Ei grafiikkalaitteita löytynyt"
+msgid "No GPU devices found"
+msgstr "GPU-laitteita ei löytynyt"
 
 msgid "Unknown GPU"
 msgstr "Tuntematon GPU"
@@ -446,6 +449,12 @@ msgstr "Yleiset tiedot"
 msgid "Memory Modules"
 msgstr "Muistimoduulit"
 
+msgid "Swap / ZRAM"
+msgstr "Sivutustila / ZRAM"
+
+msgid "Kernel Settings"
+msgstr "Ydinasetukset"
+
 msgid "No storage drives found"
 msgstr "Ei tallennuslevyjä löytynyt"
 
@@ -458,14 +467,26 @@ msgstr "Tallennuslaitteet"
 msgid "Unknown Drive"
 msgstr "Tuntematon asema"
 
-msgid "Disk Partitions"
-msgstr "Levyosiot"
+msgid "Mounted Partitions"
+msgstr "Liitetyt osiot"
+
+msgid "Compilers"
+msgstr "Kääntäjät"
+
+msgid "Top Processes"
+msgstr "Kuormittavimmat prosessit"
+
+msgid "Active Repositories"
+msgstr "Käytössä olevat ohjelmistolähteet"
+
+msgid "Packages & Repositories"
+msgstr "Paketit ja ohjelmistolähteet"
 
 msgid "No audio devices found"
 msgstr "Äänilaitteita ei löytynyt"
 
-msgid "No network interfaces found"
-msgstr "Verkkoliitäntöjä ei löytynyt"
+msgid "No network devices found"
+msgstr "Verkkolaitteita ei löytynyt"
 
 #, python-brace-format
 msgid "Virtual Networks ({count})"
@@ -474,8 +495,8 @@ msgstr "Virtuaaliverkot ({count})"
 msgid "No battery detected (Desktop system)"
 msgstr "Akkua ei havaittu (pöytäkone)"
 
-msgid "No Bluetooth devices found"
-msgstr "Bluetooth-laitteita ei löytynyt"
+msgid "No Bluetooth devices detected"
+msgstr "Ei Bluetooth-laitteita havaittu"
 
 msgid "Connected Devices"
 msgstr "Yhdistetyt laitteet"
@@ -492,8 +513,8 @@ msgid_plural "System USB Controllers ({count} devices)"
 msgstr[0] "Järjestelmän USB-ohjaimet ({count} laite)"
 msgstr[1] "Järjestelmän USB-ohjaimet ({count} laitetta)"
 
-msgid "No PCI devices found"
-msgstr "Ei PCI-laitteita löytynyt"
+msgid "No PCI devices detected"
+msgstr "Ei PCI-laitteita havaittu"
 
 #, python-brace-format
 msgid "System Controllers & Bridges ({count} device)"
@@ -501,8 +522,8 @@ msgid_plural "System Controllers & Bridges ({count} devices)"
 msgstr[0] "Järjestelmäohjaimet ja sillat ({count} laite)"
 msgstr[1] "Järjestelmäohjaimet ja sillat ({count} laitetta)"
 
-msgid "No webcams found"
-msgstr "Verkkokameroita ei löytynyt"
+msgid "No webcams detected"
+msgstr "Ei verkkokameroita havaittu"
 
 msgid "No printers configured"
 msgstr "Tulostimia ei ole määritetty"
@@ -522,8 +543,8 @@ msgstr "Oletus"
 msgid "Printer Details"
 msgstr "Tulostimen tiedot"
 
-msgid "No sensors detected"
-msgstr "Ei antureita havaittu"
+msgid "No sensor data available"
+msgstr "Anturitietoja ei ole saatavilla"
 
 msgid "System Temperatures"
 msgstr "Järjestelmän lämpötilat"
@@ -861,6 +882,27 @@ msgstr "Valmistaja"
 msgid "Part Number"
 msgstr "Osanumero"
 
+msgid "Swappiness"
+msgstr "Swappiness"
+
+msgid "Cache Pressure"
+msgstr "Välimuistin paine"
+
+msgid "ZSwap"
+msgstr "ZSwap"
+
+msgid "Compressor"
+msgstr "Pakkausalgoritmi"
+
+msgid "Swap"
+msgstr "Sivutustila"
+
+msgid "Priority"
+msgstr "Prioriteetti"
+
+msgid "Compression"
+msgstr "Pakkaus"
+
 msgid "Lanes"
 msgstr "Kaistat"
 
@@ -879,9 +921,6 @@ msgstr "Ikkunanhallinta"
 msgid "Shell"
 msgstr "Kuori"
 
-msgid "Terminal"
-msgstr "Pääte"
-
 msgid "Init System"
 msgstr "Init-järjestelmä"
 
@@ -897,8 +936,8 @@ msgstr "Prosessit"
 msgid "Packages"
 msgstr "Paketit"
 
-msgid "Locale"
-msgstr "Maa-asetus"
+msgid "CPU Usage"
+msgstr "CPU-käyttö"
 
 msgid "BIOS Vendor"
 msgstr "BIOS-toimittaja"
@@ -1171,8 +1210,8 @@ msgstr "Päävalikko"
 msgid "Collecting hardware information..."
 msgstr "Kerätään laitteistotietoja..."
 
-msgid "This section could not be shown."
-msgstr "Tätä osiota ei voitu näyttää."
+msgid "Could not collect hardware information"
+msgstr "Laitteistotietoja ei voitu kerätä"
 
 msgid "Failed to open browser"
 msgstr "Selaimen avaaminen epäonnistui"
@@ -1242,23 +1281,14 @@ msgstr "Palauta alkuperäinen malli"
 msgid "Copy"
 msgstr "Kopioi"
 
-msgid "No Bluetooth devices detected"
-msgstr "Ei Bluetooth-laitteita havaittu"
-
 msgid "No motherboard information available"
 msgstr "Emolevytietoja ei ole saatavilla."
-
-msgid "No PCI devices detected"
-msgstr "Ei PCI-laitteita havaittu"
 
 msgid "Hardware Devices"
 msgstr "Laitteet"
 
 msgid "Configure printers in System Settings"
 msgstr "Määritä tulostimet järjestelmäasetuksissa"
-
-msgid "No sensor data available"
-msgstr "Anturitietoja ei ole saatavilla"
 
 msgid ""
 "Save a complete HTML report of your hardware to share with support or keep "
@@ -1280,35 +1310,11 @@ msgstr "Käyttö"
 msgid "No system information available"
 msgstr "Ei järjestelmätietoja saatavilla"
 
-msgid "Compilers"
-msgstr "Kääntäjät"
-
-msgid "Flatpak Packages"
-msgstr "Flatpak-paketit"
-
-msgid "Linux"
-msgstr "Linux"
-
-msgid "Top Processes"
-msgstr "Kuormittavimmat prosessit"
-
-msgid "CPU Usage"
-msgstr "CPU-käyttö"
-
-msgid "Packages & Repositories"
-msgstr "Paketit ja ohjelmistolähteet"
-
-msgid "Active Repositories"
-msgstr "Käytössä olevat ohjelmistolähteet"
-
 #, python-brace-format
 msgid "{count} port"
 msgid_plural "{count} ports"
 msgstr[0] "{count} portti"
 msgstr[1] "{count} porttia"
-
-msgid "No webcams detected"
-msgstr "Ei verkkokameroita havaittu"
 
 #, python-format
 msgid "Driver: %s"
@@ -1369,9 +1375,6 @@ msgstr[1] "Näytetään kaikki %d riviä"
 msgid "No audio information available"
 msgstr "Äänitietoja ei ole saatavilla"
 
-msgid "No data available"
-msgstr "Ei tietoja saatavilla"
-
 msgid "No CPU information available"
 msgstr "Ei CPU-tietoja saatavilla"
 
@@ -1381,17 +1384,8 @@ msgstr "Kopioi CPU-tiedot"
 msgid "No disk information available"
 msgstr "Levytietoja ei ole saatavilla"
 
-msgid "Mounted Partitions"
-msgstr "Liitetyt osiot"
-
-msgid "Mounted at"
-msgstr "Liitospiste"
-
 msgid "No GPU information available"
 msgstr "Ei GPU-tietoja saatavilla"
-
-msgid "No GPU devices found"
-msgstr "GPU-laitteita ei löytynyt"
 
 msgid "No memory information available"
 msgstr "Muistitietoja ei ole saatavilla"
@@ -1406,32 +1400,5 @@ msgstr "Kopioi muistitiedot"
 msgid "{percent}% in use"
 msgstr "{percent} % käytössä"
 
-msgid "Swap / ZRAM"
-msgstr "Sivutustila / ZRAM"
-
-msgid "Kernel Settings"
-msgstr "Ydinasetukset"
-
-msgid "Swappiness"
-msgstr "Swappiness"
-
-msgid "Cache Pressure"
-msgstr "Välimuistin paine"
-
-msgid "ZSwap"
-msgstr "ZSwap"
-
-msgid "Compressor"
-msgstr "Pakkausalgoritmi"
-
-msgid "Priority"
-msgstr "Prioriteetti"
-
-msgid "Compression"
-msgstr "Pakkaus"
-
 msgid "No network information available"
 msgstr "Verkkotietoja ei ole saatavilla"
-
-msgid "No network devices found"
-msgstr "Verkkolaitteita ei löytynyt"

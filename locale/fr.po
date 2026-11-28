@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-hardware-info\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 21:52-0300\n"
+"POT-Creation-Date: 2026-11-27 22:59-0300\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: fr\n"
@@ -373,6 +373,9 @@ msgstr "Visiter le site web de BigLinux"
 msgid "Main Navigation"
 msgstr "Navigation principale"
 
+msgid "This section could not be shown."
+msgstr "Impossible d'afficher cette section."
+
 msgid ""
 "View device info on Linux Hardware Database\n"
 "See driver compatibility and troubleshooting tips"
@@ -426,8 +429,8 @@ msgstr "Vulnérabilités du processeur"
 msgid "Advanced Information"
 msgstr "Informations avancées"
 
-msgid "No graphics devices found"
-msgstr "Aucun périphérique graphique trouvé"
+msgid "No GPU devices found"
+msgstr "Aucun périphérique GPU trouvé"
 
 msgid "Unknown GPU"
 msgstr "GPU inconnu"
@@ -450,6 +453,12 @@ msgstr "Informations générales"
 msgid "Memory Modules"
 msgstr "Modules de mémoire"
 
+msgid "Swap / ZRAM"
+msgstr "Swap / ZRAM"
+
+msgid "Kernel Settings"
+msgstr "Paramètres du noyau"
+
 msgid "No storage drives found"
 msgstr "Aucun disque de stockage trouvé"
 
@@ -462,14 +471,26 @@ msgstr "Périphériques de stockage"
 msgid "Unknown Drive"
 msgstr "Lecteur inconnu"
 
-msgid "Disk Partitions"
-msgstr "Partitions de disque"
+msgid "Mounted Partitions"
+msgstr "Partitions montées"
+
+msgid "Compilers"
+msgstr "Compilateurs"
+
+msgid "Top Processes"
+msgstr "Processus les plus gourmands"
+
+msgid "Active Repositories"
+msgstr "Dépôts actifs"
+
+msgid "Packages & Repositories"
+msgstr "Paquets et dépôts"
 
 msgid "No audio devices found"
 msgstr "Aucun périphérique audio trouvé"
 
-msgid "No network interfaces found"
-msgstr "Aucune interface réseau trouvée"
+msgid "No network devices found"
+msgstr "Aucun périphérique réseau trouvé"
 
 #, python-brace-format
 msgid "Virtual Networks ({count})"
@@ -478,8 +499,8 @@ msgstr "Réseaux virtuels ({count})"
 msgid "No battery detected (Desktop system)"
 msgstr "Aucune batterie détectée (système de bureau)"
 
-msgid "No Bluetooth devices found"
-msgstr "Aucun périphérique Bluetooth trouvé"
+msgid "No Bluetooth devices detected"
+msgstr "Aucun appareil Bluetooth détecté"
 
 msgid "Connected Devices"
 msgstr "Périphériques connectés"
@@ -496,8 +517,8 @@ msgid_plural "System USB Controllers ({count} devices)"
 msgstr[0] "Contrôleurs USB système ({count} périphérique)"
 msgstr[1] "Contrôleurs USB système ({count} périphériques)"
 
-msgid "No PCI devices found"
-msgstr "Aucun périphérique PCI trouvé"
+msgid "No PCI devices detected"
+msgstr "Aucun périphérique PCI détecté"
 
 #, python-brace-format
 msgid "System Controllers & Bridges ({count} device)"
@@ -505,8 +526,8 @@ msgid_plural "System Controllers & Bridges ({count} devices)"
 msgstr[0] "Contrôleurs système et ponts ({count} périphérique)"
 msgstr[1] "Contrôleurs système et ponts ({count} périphériques)"
 
-msgid "No webcams found"
-msgstr "Aucune webcam trouvée"
+msgid "No webcams detected"
+msgstr "Aucune webcam détectée"
 
 msgid "No printers configured"
 msgstr "Aucune imprimante configurée"
@@ -526,8 +547,8 @@ msgstr "Par défaut"
 msgid "Printer Details"
 msgstr "Détails de l'imprimante"
 
-msgid "No sensors detected"
-msgstr "Aucun capteur détecté"
+msgid "No sensor data available"
+msgstr "Aucune donnée de capteur disponible"
 
 msgid "System Temperatures"
 msgstr "Températures du système"
@@ -867,6 +888,27 @@ msgstr "Fabricant"
 msgid "Part Number"
 msgstr "Référence"
 
+msgid "Swappiness"
+msgstr "Swappiness"
+
+msgid "Cache Pressure"
+msgstr "Pression du cache"
+
+msgid "ZSwap"
+msgstr "ZSwap"
+
+msgid "Compressor"
+msgstr "Compresseur"
+
+msgid "Swap"
+msgstr "Swap"
+
+msgid "Priority"
+msgstr "Priorité"
+
+msgid "Compression"
+msgstr "Compression"
+
 msgid "Lanes"
 msgstr "Voies"
 
@@ -885,9 +927,6 @@ msgstr "Gestionnaire de fenêtres"
 msgid "Shell"
 msgstr "Shell"
 
-msgid "Terminal"
-msgstr "Terminal"
-
 msgid "Init System"
 msgstr "Système d'initialisation"
 
@@ -903,8 +942,8 @@ msgstr "Processus"
 msgid "Packages"
 msgstr "Paquets"
 
-msgid "Locale"
-msgstr "Paramètres régionaux"
+msgid "CPU Usage"
+msgstr "Utilisation du processeur"
 
 msgid "BIOS Vendor"
 msgstr "Fournisseur de BIOS"
@@ -1179,8 +1218,8 @@ msgstr "Menu principal"
 msgid "Collecting hardware information..."
 msgstr "Collecte des informations matérielles..."
 
-msgid "This section could not be shown."
-msgstr "Impossible d'afficher cette section."
+msgid "Could not collect hardware information"
+msgstr "Impossible de collecter les informations matérielles"
 
 msgid "Failed to open browser"
 msgstr "Échec de l'ouverture du navigateur"
@@ -1250,23 +1289,14 @@ msgstr "Restaurer le modèle original"
 msgid "Copy"
 msgstr "Copier"
 
-msgid "No Bluetooth devices detected"
-msgstr "Aucun appareil Bluetooth détecté"
-
 msgid "No motherboard information available"
 msgstr "Aucune information sur la carte mère disponible"
-
-msgid "No PCI devices detected"
-msgstr "Aucun périphérique PCI détecté"
 
 msgid "Hardware Devices"
 msgstr "Périphériques matériels"
 
 msgid "Configure printers in System Settings"
 msgstr "Configurer les imprimantes dans les paramètres système"
-
-msgid "No sensor data available"
-msgstr "Aucune donnée de capteur disponible"
 
 msgid ""
 "Save a complete HTML report of your hardware to share with support or keep "
@@ -1288,35 +1318,11 @@ msgstr "Utilisation"
 msgid "No system information available"
 msgstr "Aucune information système disponible"
 
-msgid "Compilers"
-msgstr "Compilateurs"
-
-msgid "Flatpak Packages"
-msgstr "Paquets Flatpak"
-
-msgid "Linux"
-msgstr "Linux"
-
-msgid "Top Processes"
-msgstr "Processus les plus gourmands"
-
-msgid "CPU Usage"
-msgstr "Utilisation du processeur"
-
-msgid "Packages & Repositories"
-msgstr "Paquets et dépôts"
-
-msgid "Active Repositories"
-msgstr "Dépôts actifs"
-
 #, python-brace-format
 msgid "{count} port"
 msgid_plural "{count} ports"
 msgstr[0] "{count} port"
 msgstr[1] "{count} ports"
-
-msgid "No webcams detected"
-msgstr "Aucune webcam détectée"
 
 #, python-format
 msgid "Driver: %s"
@@ -1377,9 +1383,6 @@ msgstr[1] "Affichage des %d lignes"
 msgid "No audio information available"
 msgstr "Aucune information audio disponible"
 
-msgid "No data available"
-msgstr "Aucune donnée disponible"
-
 msgid "No CPU information available"
 msgstr "Aucune information sur le processeur disponible"
 
@@ -1389,17 +1392,8 @@ msgstr "Copier les informations du processeur"
 msgid "No disk information available"
 msgstr "Aucune information sur le disque disponible"
 
-msgid "Mounted Partitions"
-msgstr "Partitions montées"
-
-msgid "Mounted at"
-msgstr "Point de montage"
-
 msgid "No GPU information available"
 msgstr "Aucune information GPU disponible"
-
-msgid "No GPU devices found"
-msgstr "Aucun périphérique GPU trouvé"
 
 msgid "No memory information available"
 msgstr "Aucune information sur la mémoire disponible"
@@ -1414,32 +1408,5 @@ msgstr "Copier les informations de mémoire"
 msgid "{percent}% in use"
 msgstr "{percent} % utilisés"
 
-msgid "Swap / ZRAM"
-msgstr "Swap / ZRAM"
-
-msgid "Kernel Settings"
-msgstr "Paramètres du noyau"
-
-msgid "Swappiness"
-msgstr "Swappiness"
-
-msgid "Cache Pressure"
-msgstr "Pression du cache"
-
-msgid "ZSwap"
-msgstr "ZSwap"
-
-msgid "Compressor"
-msgstr "Compresseur"
-
-msgid "Priority"
-msgstr "Priorité"
-
-msgid "Compression"
-msgstr "Compression"
-
 msgid "No network information available"
 msgstr "Aucune information réseau disponible"
-
-msgid "No network devices found"
-msgstr "Aucun périphérique réseau trouvé"

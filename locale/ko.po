@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-hardware-info\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 21:52-0300\n"
+"POT-Creation-Date: 2026-11-27 22:59-0300\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: ko\n"
@@ -361,6 +361,9 @@ msgstr "BigLinux 웹사이트 방문"
 msgid "Main Navigation"
 msgstr "주 탐색"
 
+msgid "This section could not be shown."
+msgstr "이 섹션을 표시할 수 없습니다."
+
 msgid ""
 "View device info on Linux Hardware Database\n"
 "See driver compatibility and troubleshooting tips"
@@ -413,8 +416,8 @@ msgstr "CPU 취약점"
 msgid "Advanced Information"
 msgstr "고급 정보"
 
-msgid "No graphics devices found"
-msgstr "그래픽 장치를 찾을 수 없습니다"
+msgid "No GPU devices found"
+msgstr "GPU 장치를 찾을 수 없습니다"
 
 msgid "Unknown GPU"
 msgstr "알 수 없는 GPU"
@@ -437,6 +440,12 @@ msgstr "일반 정보"
 msgid "Memory Modules"
 msgstr "메모리 모듈"
 
+msgid "Swap / ZRAM"
+msgstr "스왑 / ZRAM"
+
+msgid "Kernel Settings"
+msgstr "커널 설정"
+
 msgid "No storage drives found"
 msgstr "저장 드라이브를 찾을 수 없습니다"
 
@@ -449,14 +458,26 @@ msgstr "저장 장치"
 msgid "Unknown Drive"
 msgstr "알 수 없는 드라이브"
 
-msgid "Disk Partitions"
-msgstr "디스크 파티션"
+msgid "Mounted Partitions"
+msgstr "마운트된 파티션"
+
+msgid "Compilers"
+msgstr "컴파일러"
+
+msgid "Top Processes"
+msgstr "상위 프로세스"
+
+msgid "Active Repositories"
+msgstr "활성 리포지토리"
+
+msgid "Packages & Repositories"
+msgstr "패키지 및 리포지토리"
 
 msgid "No audio devices found"
 msgstr "오디오 장치를 찾을 수 없습니다"
 
-msgid "No network interfaces found"
-msgstr "네트워크 인터페이스를 찾을 수 없습니다"
+msgid "No network devices found"
+msgstr "네트워크 장치를 찾을 수 없습니다"
 
 #, python-brace-format
 msgid "Virtual Networks ({count})"
@@ -465,8 +486,8 @@ msgstr "가상 네트워크 ({count})"
 msgid "No battery detected (Desktop system)"
 msgstr "배터리가 감지되지 않음 (데스크톱 시스템)"
 
-msgid "No Bluetooth devices found"
-msgstr "블루투스 장치를 찾을 수 없습니다"
+msgid "No Bluetooth devices detected"
+msgstr "블루투스 장치가 감지되지 않았습니다"
 
 msgid "Connected Devices"
 msgstr "연결된 장치"
@@ -482,16 +503,16 @@ msgid "System USB Controllers ({count} device)"
 msgid_plural "System USB Controllers ({count} devices)"
 msgstr[0] "시스템 USB 컨트롤러 (장치 {count}개)"
 
-msgid "No PCI devices found"
-msgstr "PCI 장치를 찾을 수 없습니다"
+msgid "No PCI devices detected"
+msgstr "PCI 장치가 감지되지 않았습니다"
 
 #, python-brace-format
 msgid "System Controllers & Bridges ({count} device)"
 msgid_plural "System Controllers & Bridges ({count} devices)"
 msgstr[0] "시스템 컨트롤러 및 브리지 (장치 {count}개)"
 
-msgid "No webcams found"
-msgstr "웹캠을 찾을 수 없습니다"
+msgid "No webcams detected"
+msgstr "웹캠이 감지되지 않았습니다"
 
 msgid "No printers configured"
 msgstr "구성된 프린터가 없습니다"
@@ -511,8 +532,8 @@ msgstr "기본"
 msgid "Printer Details"
 msgstr "프린터 세부정보"
 
-msgid "No sensors detected"
-msgstr "센서가 감지되지 않았습니다"
+msgid "No sensor data available"
+msgstr "센서 데이터가 없습니다"
 
 msgid "System Temperatures"
 msgstr "시스템 온도"
@@ -846,6 +867,27 @@ msgstr "제조업체"
 msgid "Part Number"
 msgstr "부품 번호"
 
+msgid "Swappiness"
+msgstr "스와핑 비율"
+
+msgid "Cache Pressure"
+msgstr "캐시 압력"
+
+msgid "ZSwap"
+msgstr "ZSwap"
+
+msgid "Compressor"
+msgstr "압축 알고리즘"
+
+msgid "Swap"
+msgstr "스왑"
+
+msgid "Priority"
+msgstr "우선순위"
+
+msgid "Compression"
+msgstr "압축"
+
 msgid "Lanes"
 msgstr "레인"
 
@@ -864,9 +906,6 @@ msgstr "창 관리자"
 msgid "Shell"
 msgstr "셸"
 
-msgid "Terminal"
-msgstr "터미널"
-
 msgid "Init System"
 msgstr "init 시스템"
 
@@ -882,8 +921,8 @@ msgstr "프로세스"
 msgid "Packages"
 msgstr "패키지"
 
-msgid "Locale"
-msgstr "로케일"
+msgid "CPU Usage"
+msgstr "CPU 사용량"
 
 msgid "BIOS Vendor"
 msgstr "BIOS 공급업체"
@@ -994,7 +1033,7 @@ msgid "Hide"
 msgstr "숨기기"
 
 msgid "Failed to collect admin data"
-msgstr "관리자 데이터를 수집하지 못했습니다."
+msgstr "관리자 데이터를 수집하지 못했습니다"
 
 msgid "Could not collect the data that needs administrator access."
 msgstr "관리자 권한이 필요한 데이터를 수집할 수 없습니다."
@@ -1152,8 +1191,8 @@ msgstr "주 메뉴"
 msgid "Collecting hardware information..."
 msgstr "하드웨어 정보 수집 중..."
 
-msgid "This section could not be shown."
-msgstr "이 섹션을 표시할 수 없습니다."
+msgid "Could not collect hardware information"
+msgstr "하드웨어 정보를 수집할 수 없습니다"
 
 msgid "Failed to open browser"
 msgstr "브라우저를 열지 못했습니다"
@@ -1223,23 +1262,14 @@ msgstr "원래 템플릿 복원"
 msgid "Copy"
 msgstr "복사"
 
-msgid "No Bluetooth devices detected"
-msgstr "블루투스 장치가 감지되지 않았습니다"
-
 msgid "No motherboard information available"
 msgstr "메인보드 정보가 없습니다"
-
-msgid "No PCI devices detected"
-msgstr "PCI 장치가 감지되지 않았습니다"
 
 msgid "Hardware Devices"
 msgstr "하드웨어 장치"
 
 msgid "Configure printers in System Settings"
 msgstr "시스템 설정에서 프린터 구성"
-
-msgid "No sensor data available"
-msgstr "센서 데이터가 없습니다"
 
 msgid ""
 "Save a complete HTML report of your hardware to share with support or keep "
@@ -1261,34 +1291,10 @@ msgstr "사용률"
 msgid "No system information available"
 msgstr "시스템 정보가 없습니다"
 
-msgid "Compilers"
-msgstr "컴파일러"
-
-msgid "Flatpak Packages"
-msgstr "Flatpak 패키지"
-
-msgid "Linux"
-msgstr "Linux"
-
-msgid "Top Processes"
-msgstr "상위 프로세스"
-
-msgid "CPU Usage"
-msgstr "CPU 사용량"
-
-msgid "Packages & Repositories"
-msgstr "패키지 및 리포지토리"
-
-msgid "Active Repositories"
-msgstr "활성 리포지토리"
-
 #, python-brace-format
 msgid "{count} port"
 msgid_plural "{count} ports"
 msgstr[0] "포트 {count}개"
-
-msgid "No webcams detected"
-msgstr "웹캠이 감지되지 않았습니다"
 
 #, python-format
 msgid "Driver: %s"
@@ -1347,9 +1353,6 @@ msgstr[0] "전체 %d줄 표시 중"
 msgid "No audio information available"
 msgstr "오디오 정보가 없습니다"
 
-msgid "No data available"
-msgstr "데이터가 없습니다"
-
 msgid "No CPU information available"
 msgstr "CPU 정보가 없습니다"
 
@@ -1359,17 +1362,8 @@ msgstr "CPU 정보 복사"
 msgid "No disk information available"
 msgstr "디스크 정보가 없습니다"
 
-msgid "Mounted Partitions"
-msgstr "마운트된 파티션"
-
-msgid "Mounted at"
-msgstr "마운트 위치"
-
 msgid "No GPU information available"
 msgstr "GPU 정보가 없습니다"
-
-msgid "No GPU devices found"
-msgstr "GPU 장치를 찾을 수 없습니다"
 
 msgid "No memory information available"
 msgstr "메모리 정보가 없습니다"
@@ -1384,32 +1378,5 @@ msgstr "메모리 정보 복사"
 msgid "{percent}% in use"
 msgstr "{percent}% 사용 중"
 
-msgid "Swap / ZRAM"
-msgstr "스왑 / ZRAM"
-
-msgid "Kernel Settings"
-msgstr "커널 설정"
-
-msgid "Swappiness"
-msgstr "스와핑 비율"
-
-msgid "Cache Pressure"
-msgstr "캐시 압력"
-
-msgid "ZSwap"
-msgstr "ZSwap"
-
-msgid "Compressor"
-msgstr "압축 알고리즘"
-
-msgid "Priority"
-msgstr "우선순위"
-
-msgid "Compression"
-msgstr "압축"
-
 msgid "No network information available"
 msgstr "네트워크 정보가 없습니다"
-
-msgid "No network devices found"
-msgstr "네트워크 장치를 찾을 수 없습니다"

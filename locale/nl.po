@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-hardware-info\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 21:52-0300\n"
+"POT-Creation-Date: 2026-11-27 22:59-0300\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: nl\n"
@@ -368,6 +368,9 @@ msgstr "Bezoek de BigLinux-website"
 msgid "Main Navigation"
 msgstr "Hoofdnavigatie"
 
+msgid "This section could not be shown."
+msgstr "Deze sectie kan niet worden weergegeven."
+
 msgid ""
 "View device info on Linux Hardware Database\n"
 "See driver compatibility and troubleshooting tips"
@@ -420,8 +423,8 @@ msgstr "CPU-kwetsbaarheden"
 msgid "Advanced Information"
 msgstr "Geavanceerde informatie"
 
-msgid "No graphics devices found"
-msgstr "Geen grafische apparaten gevonden"
+msgid "No GPU devices found"
+msgstr "Geen GPU-apparaten gevonden"
 
 msgid "Unknown GPU"
 msgstr "Onbekende GPU"
@@ -444,6 +447,12 @@ msgstr "Algemene informatie"
 msgid "Memory Modules"
 msgstr "Geheugenmodules"
 
+msgid "Swap / ZRAM"
+msgstr "Swap / ZRAM"
+
+msgid "Kernel Settings"
+msgstr "Kernelinstellingen"
+
 msgid "No storage drives found"
 msgstr "Geen opslagstations gevonden"
 
@@ -456,14 +465,26 @@ msgstr "Opslagapparaten"
 msgid "Unknown Drive"
 msgstr "Onbekende schijf"
 
-msgid "Disk Partitions"
-msgstr "Schijfpartities"
+msgid "Mounted Partitions"
+msgstr "Aangekoppelde partities"
+
+msgid "Compilers"
+msgstr "Compilers"
+
+msgid "Top Processes"
+msgstr "Topprocessen"
+
+msgid "Active Repositories"
+msgstr "Actieve softwarebronnen"
+
+msgid "Packages & Repositories"
+msgstr "Pakketten & softwarebronnen"
 
 msgid "No audio devices found"
 msgstr "Geen audioapparaten gevonden"
 
-msgid "No network interfaces found"
-msgstr "Geen netwerkinterfaces gevonden"
+msgid "No network devices found"
+msgstr "Geen netwerkapparaten gevonden"
 
 #, python-brace-format
 msgid "Virtual Networks ({count})"
@@ -472,8 +493,8 @@ msgstr "Virtuele netwerken ({count})"
 msgid "No battery detected (Desktop system)"
 msgstr "Geen batterij gedetecteerd (desktopsysteem)"
 
-msgid "No Bluetooth devices found"
-msgstr "Geen Bluetooth-apparaten gevonden"
+msgid "No Bluetooth devices detected"
+msgstr "Geen Bluetooth-apparaten gedetecteerd"
 
 msgid "Connected Devices"
 msgstr "Verbonden apparaten"
@@ -490,8 +511,8 @@ msgid_plural "System USB Controllers ({count} devices)"
 msgstr[0] "USB-systeemcontrollers ({count} apparaat)"
 msgstr[1] "USB-systeemcontrollers ({count} apparaten)"
 
-msgid "No PCI devices found"
-msgstr "Geen PCI-apparaten gevonden"
+msgid "No PCI devices detected"
+msgstr "Geen PCI-apparaten gedetecteerd"
 
 #, python-brace-format
 msgid "System Controllers & Bridges ({count} device)"
@@ -499,8 +520,8 @@ msgid_plural "System Controllers & Bridges ({count} devices)"
 msgstr[0] "Systeemcontrollers en -bruggen ({count} apparaat)"
 msgstr[1] "Systeemcontrollers en -bruggen ({count} apparaten)"
 
-msgid "No webcams found"
-msgstr "Geen webcams gevonden"
+msgid "No webcams detected"
+msgstr "Geen webcams gedetecteerd"
 
 msgid "No printers configured"
 msgstr "Geen printers geconfigureerd"
@@ -520,8 +541,8 @@ msgstr "Standaard"
 msgid "Printer Details"
 msgstr "Printerdetails"
 
-msgid "No sensors detected"
-msgstr "Geen sensoren gedetecteerd"
+msgid "No sensor data available"
+msgstr "Geen sensorgegevens beschikbaar"
 
 msgid "System Temperatures"
 msgstr "Systeemtemperaturen"
@@ -860,6 +881,27 @@ msgstr "Fabrikant"
 msgid "Part Number"
 msgstr "Onderdeelnummer"
 
+msgid "Swappiness"
+msgstr "Swappiness"
+
+msgid "Cache Pressure"
+msgstr "Cachedruk"
+
+msgid "ZSwap"
+msgstr "ZSwap"
+
+msgid "Compressor"
+msgstr "Compressor"
+
+msgid "Swap"
+msgstr "Swap"
+
+msgid "Priority"
+msgstr "Prioriteit"
+
+msgid "Compression"
+msgstr "Compressie"
+
 msgid "Lanes"
 msgstr "Lanes"
 
@@ -878,9 +920,6 @@ msgstr "Vensterbeheerder"
 msgid "Shell"
 msgstr "Shell"
 
-msgid "Terminal"
-msgstr "Terminal"
-
 msgid "Init System"
 msgstr "Init-systeem"
 
@@ -896,8 +935,8 @@ msgstr "Processen"
 msgid "Packages"
 msgstr "Pakketten"
 
-msgid "Locale"
-msgstr "Locale"
+msgid "CPU Usage"
+msgstr "CPU-gebruik"
 
 msgid "BIOS Vendor"
 msgstr "BIOS-leverancier"
@@ -1167,8 +1206,8 @@ msgstr "Hoofdmenu"
 msgid "Collecting hardware information..."
 msgstr "Hardware-informatie verzamelen..."
 
-msgid "This section could not be shown."
-msgstr "Deze sectie kan niet worden weergegeven."
+msgid "Could not collect hardware information"
+msgstr "Kon de hardware-informatie niet verzamelen"
 
 msgid "Failed to open browser"
 msgstr "Kan browser niet openen"
@@ -1238,23 +1277,14 @@ msgstr "Het oorspronkelijke sjabloon herstellen"
 msgid "Copy"
 msgstr "Kopiëren"
 
-msgid "No Bluetooth devices detected"
-msgstr "Geen Bluetooth-apparaten gedetecteerd"
-
 msgid "No motherboard information available"
 msgstr "Geen moederbordinformatie beschikbaar"
-
-msgid "No PCI devices detected"
-msgstr "Geen PCI-apparaten gedetecteerd"
 
 msgid "Hardware Devices"
 msgstr "Hardware-apparaten"
 
 msgid "Configure printers in System Settings"
 msgstr "Printers configureren in Systeeminstellingen"
-
-msgid "No sensor data available"
-msgstr "Geen sensorgegevens beschikbaar"
 
 msgid ""
 "Save a complete HTML report of your hardware to share with support or keep "
@@ -1276,35 +1306,11 @@ msgstr "Gebruik"
 msgid "No system information available"
 msgstr "Geen systeeminformatie beschikbaar"
 
-msgid "Compilers"
-msgstr "Compilers"
-
-msgid "Flatpak Packages"
-msgstr "Flatpak-pakketten"
-
-msgid "Linux"
-msgstr "Linux"
-
-msgid "Top Processes"
-msgstr "Topprocessen"
-
-msgid "CPU Usage"
-msgstr "CPU-gebruik"
-
-msgid "Packages & Repositories"
-msgstr "Pakketten & softwarebronnen"
-
-msgid "Active Repositories"
-msgstr "Actieve softwarebronnen"
-
 #, python-brace-format
 msgid "{count} port"
 msgid_plural "{count} ports"
 msgstr[0] "{count} poort"
 msgstr[1] "{count} poorten"
-
-msgid "No webcams detected"
-msgstr "Geen webcams gedetecteerd"
 
 #, python-format
 msgid "Driver: %s"
@@ -1365,9 +1371,6 @@ msgstr[1] "Alle %d regels weergegeven"
 msgid "No audio information available"
 msgstr "Geen audio-informatie beschikbaar"
 
-msgid "No data available"
-msgstr "Geen gegevens beschikbaar"
-
 msgid "No CPU information available"
 msgstr "Geen CPU-informatie beschikbaar"
 
@@ -1377,17 +1380,8 @@ msgstr "Kopieer CPU-informatie"
 msgid "No disk information available"
 msgstr "Geen schijfinformatie beschikbaar"
 
-msgid "Mounted Partitions"
-msgstr "Aangekoppelde partities"
-
-msgid "Mounted at"
-msgstr "Aangekoppeld op"
-
 msgid "No GPU information available"
 msgstr "Geen GPU-informatie beschikbaar"
-
-msgid "No GPU devices found"
-msgstr "Geen GPU-apparaten gevonden"
 
 msgid "No memory information available"
 msgstr "Geen geheugeninformatie beschikbaar"
@@ -1402,32 +1396,5 @@ msgstr "Geheugeninformatie kopiëren"
 msgid "{percent}% in use"
 msgstr "{percent}% in gebruik"
 
-msgid "Swap / ZRAM"
-msgstr "Swap / ZRAM"
-
-msgid "Kernel Settings"
-msgstr "Kernelinstellingen"
-
-msgid "Swappiness"
-msgstr "Swappiness"
-
-msgid "Cache Pressure"
-msgstr "Cachedruk"
-
-msgid "ZSwap"
-msgstr "ZSwap"
-
-msgid "Compressor"
-msgstr "Compressor"
-
-msgid "Priority"
-msgstr "Prioriteit"
-
-msgid "Compression"
-msgstr "Compressie"
-
 msgid "No network information available"
 msgstr "Geen netwerkinformatie beschikbaar"
-
-msgid "No network devices found"
-msgstr "Geen netwerkapparaten gevonden"

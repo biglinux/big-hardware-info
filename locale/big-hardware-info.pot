@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-hardware-info\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 21:52-0300\n"
+"POT-Creation-Date: 2026-11-27 22:59-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -363,6 +363,9 @@ msgstr ""
 msgid "Main Navigation"
 msgstr ""
 
+msgid "This section could not be shown."
+msgstr ""
+
 msgid ""
 "View device info on Linux Hardware Database\n"
 "See driver compatibility and troubleshooting tips"
@@ -413,7 +416,7 @@ msgstr ""
 msgid "Advanced Information"
 msgstr ""
 
-msgid "No graphics devices found"
+msgid "No GPU devices found"
 msgstr ""
 
 msgid "Unknown GPU"
@@ -437,6 +440,12 @@ msgstr ""
 msgid "Memory Modules"
 msgstr ""
 
+msgid "Swap / ZRAM"
+msgstr ""
+
+msgid "Kernel Settings"
+msgstr ""
+
 msgid "No storage drives found"
 msgstr ""
 
@@ -449,13 +458,25 @@ msgstr ""
 msgid "Unknown Drive"
 msgstr ""
 
-msgid "Disk Partitions"
+msgid "Mounted Partitions"
+msgstr ""
+
+msgid "Compilers"
+msgstr ""
+
+msgid "Top Processes"
+msgstr ""
+
+msgid "Active Repositories"
+msgstr ""
+
+msgid "Packages & Repositories"
 msgstr ""
 
 msgid "No audio devices found"
 msgstr ""
 
-msgid "No network interfaces found"
+msgid "No network devices found"
 msgstr ""
 
 #, python-brace-format
@@ -465,7 +486,7 @@ msgstr ""
 msgid "No battery detected (Desktop system)"
 msgstr ""
 
-msgid "No Bluetooth devices found"
+msgid "No Bluetooth devices detected"
 msgstr ""
 
 msgid "Connected Devices"
@@ -483,7 +504,7 @@ msgid_plural "System USB Controllers ({count} devices)"
 msgstr[0] ""
 msgstr[1] ""
 
-msgid "No PCI devices found"
+msgid "No PCI devices detected"
 msgstr ""
 
 #, python-brace-format
@@ -492,7 +513,7 @@ msgid_plural "System Controllers & Bridges ({count} devices)"
 msgstr[0] ""
 msgstr[1] ""
 
-msgid "No webcams found"
+msgid "No webcams detected"
 msgstr ""
 
 msgid "No printers configured"
@@ -513,7 +534,7 @@ msgstr ""
 msgid "Printer Details"
 msgstr ""
 
-msgid "No sensors detected"
+msgid "No sensor data available"
 msgstr ""
 
 msgid "System Temperatures"
@@ -831,6 +852,27 @@ msgstr ""
 msgid "Part Number"
 msgstr ""
 
+msgid "Swappiness"
+msgstr ""
+
+msgid "Cache Pressure"
+msgstr ""
+
+msgid "ZSwap"
+msgstr ""
+
+msgid "Compressor"
+msgstr ""
+
+msgid "Swap"
+msgstr ""
+
+msgid "Priority"
+msgstr ""
+
+msgid "Compression"
+msgstr ""
+
 msgid "Lanes"
 msgstr ""
 
@@ -849,9 +891,6 @@ msgstr ""
 msgid "Shell"
 msgstr ""
 
-msgid "Terminal"
-msgstr ""
-
 msgid "Init System"
 msgstr ""
 
@@ -867,7 +906,7 @@ msgstr ""
 msgid "Packages"
 msgstr ""
 
-msgid "Locale"
+msgid "CPU Usage"
 msgstr ""
 
 msgid "BIOS Vendor"
@@ -1126,7 +1165,7 @@ msgstr ""
 msgid "Collecting hardware information..."
 msgstr ""
 
-msgid "This section could not be shown."
+msgid "Could not collect hardware information"
 msgstr ""
 
 msgid "Failed to open browser"
@@ -1189,22 +1228,13 @@ msgstr ""
 msgid "Copy"
 msgstr ""
 
-msgid "No Bluetooth devices detected"
-msgstr ""
-
 msgid "No motherboard information available"
-msgstr ""
-
-msgid "No PCI devices detected"
 msgstr ""
 
 msgid "Hardware Devices"
 msgstr ""
 
 msgid "Configure printers in System Settings"
-msgstr ""
-
-msgid "No sensor data available"
 msgstr ""
 
 msgid ""
@@ -1223,35 +1253,11 @@ msgstr ""
 msgid "No system information available"
 msgstr ""
 
-msgid "Compilers"
-msgstr ""
-
-msgid "Flatpak Packages"
-msgstr ""
-
-msgid "Linux"
-msgstr ""
-
-msgid "Top Processes"
-msgstr ""
-
-msgid "CPU Usage"
-msgstr ""
-
-msgid "Packages & Repositories"
-msgstr ""
-
-msgid "Active Repositories"
-msgstr ""
-
 #, python-brace-format
 msgid "{count} port"
 msgid_plural "{count} ports"
 msgstr[0] ""
 msgstr[1] ""
-
-msgid "No webcams detected"
-msgstr ""
 
 #, python-format
 msgid "Driver: %s"
@@ -1312,9 +1318,6 @@ msgstr[1] ""
 msgid "No audio information available"
 msgstr ""
 
-msgid "No data available"
-msgstr ""
-
 msgid "No CPU information available"
 msgstr ""
 
@@ -1324,16 +1327,7 @@ msgstr ""
 msgid "No disk information available"
 msgstr ""
 
-msgid "Mounted Partitions"
-msgstr ""
-
-msgid "Mounted at"
-msgstr ""
-
 msgid "No GPU information available"
-msgstr ""
-
-msgid "No GPU devices found"
 msgstr ""
 
 msgid "No memory information available"
@@ -1349,32 +1343,5 @@ msgstr ""
 msgid "{percent}% in use"
 msgstr ""
 
-msgid "Swap / ZRAM"
-msgstr ""
-
-msgid "Kernel Settings"
-msgstr ""
-
-msgid "Swappiness"
-msgstr ""
-
-msgid "Cache Pressure"
-msgstr ""
-
-msgid "ZSwap"
-msgstr ""
-
-msgid "Compressor"
-msgstr ""
-
-msgid "Priority"
-msgstr ""
-
-msgid "Compression"
-msgstr ""
-
 msgid "No network information available"
-msgstr ""
-
-msgid "No network devices found"
 msgstr ""

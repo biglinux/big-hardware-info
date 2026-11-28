@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-hardware-info\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 21:52-0300\n"
+"POT-Creation-Date: 2026-11-27 22:59-0300\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: hr\n"
@@ -373,6 +373,9 @@ msgstr "Posjeti web-stranicu BigLinuxa"
 msgid "Main Navigation"
 msgstr "Glavna navigacija"
 
+msgid "This section could not be shown."
+msgstr "Ovaj odjeljak nije bilo moguće prikazati."
+
 msgid ""
 "View device info on Linux Hardware Database\n"
 "See driver compatibility and troubleshooting tips"
@@ -426,8 +429,8 @@ msgstr "CPU ranjivosti"
 msgid "Advanced Information"
 msgstr "Napredne informacije"
 
-msgid "No graphics devices found"
-msgstr "Nema pronađenih grafičkih uređaja"
+msgid "No GPU devices found"
+msgstr "Nema pronađenih GPU uređaja"
 
 msgid "Unknown GPU"
 msgstr "Nepoznati GPU"
@@ -450,6 +453,12 @@ msgstr "Opće informacije"
 msgid "Memory Modules"
 msgstr "Memorijski moduli"
 
+msgid "Swap / ZRAM"
+msgstr "Swap / ZRAM"
+
+msgid "Kernel Settings"
+msgstr "Postavke jezgre"
+
 msgid "No storage drives found"
 msgstr "Nema pronađenih pogona za pohranu"
 
@@ -462,14 +471,26 @@ msgstr "Uređaji za pohranu"
 msgid "Unknown Drive"
 msgstr "Nepoznati pogon"
 
-msgid "Disk Partitions"
-msgstr "Particije diska"
+msgid "Mounted Partitions"
+msgstr "Montirane particije"
+
+msgid "Compilers"
+msgstr "Kompajleri"
+
+msgid "Top Processes"
+msgstr "Najzahtjevniji procesi"
+
+msgid "Active Repositories"
+msgstr "Aktivni repozitoriji"
+
+msgid "Packages & Repositories"
+msgstr "Paketi i repozitoriji"
 
 msgid "No audio devices found"
 msgstr "Nema pronađenih audio uređaja"
 
-msgid "No network interfaces found"
-msgstr "Nema pronađenih mrežnih sučelja"
+msgid "No network devices found"
+msgstr "Nema pronađenih mrežnih uređaja"
 
 #, python-brace-format
 msgid "Virtual Networks ({count})"
@@ -478,8 +499,8 @@ msgstr "Virtualne mreže ({count})"
 msgid "No battery detected (Desktop system)"
 msgstr "Baterija nije otkrivena (stolno računalo)"
 
-msgid "No Bluetooth devices found"
-msgstr "Nema pronađenih Bluetooth uređaja"
+msgid "No Bluetooth devices detected"
+msgstr "Nema otkrivenih Bluetooth uređaja"
 
 msgid "Connected Devices"
 msgstr "Povezani uređaji"
@@ -497,8 +518,8 @@ msgstr[0] "USB kontroleri sustava ({count} uređaj)"
 msgstr[1] "USB kontroleri sustava ({count} uređaja)"
 msgstr[2] "USB kontroleri sustava ({count} uređaja)"
 
-msgid "No PCI devices found"
-msgstr "Nema pronađenih PCI uređaja"
+msgid "No PCI devices detected"
+msgstr "Nema PCI uređaja."
 
 #, python-brace-format
 msgid "System Controllers & Bridges ({count} device)"
@@ -507,8 +528,8 @@ msgstr[0] "Kontroleri sustava i mostovi ({count} uređaj)"
 msgstr[1] "Kontroleri sustava i mostovi ({count} uređaja)"
 msgstr[2] "Kontroleri sustava i mostovi ({count} uređaja)"
 
-msgid "No webcams found"
-msgstr "Nema pronađenih web kamera"
+msgid "No webcams detected"
+msgstr "Nema otkrivenih web kamera"
 
 msgid "No printers configured"
 msgstr "Nema konfiguriranih pisača"
@@ -528,8 +549,8 @@ msgstr "Zadani"
 msgid "Printer Details"
 msgstr "Detalji pisača"
 
-msgid "No sensors detected"
-msgstr "Nema otkrivenih senzora"
+msgid "No sensor data available"
+msgstr "Nema dostupnih podataka senzora"
 
 msgid "System Temperatures"
 msgstr "Temperature sustava"
@@ -869,6 +890,27 @@ msgstr "Proizvođač"
 msgid "Part Number"
 msgstr "Broj dijela"
 
+msgid "Swappiness"
+msgstr "Swappiness"
+
+msgid "Cache Pressure"
+msgstr "Pritisak predmemorije"
+
+msgid "ZSwap"
+msgstr "ZSwap"
+
+msgid "Compressor"
+msgstr "Kompresor"
+
+msgid "Swap"
+msgstr "Swap"
+
+msgid "Priority"
+msgstr "Prioritet"
+
+msgid "Compression"
+msgstr "Komprimiranje"
+
 msgid "Lanes"
 msgstr "Linije"
 
@@ -887,9 +929,6 @@ msgstr "Upravitelj prozora"
 msgid "Shell"
 msgstr "Ljuska"
 
-msgid "Terminal"
-msgstr "Terminal"
-
 msgid "Init System"
 msgstr "Inicijalizacijski sustav"
 
@@ -905,8 +944,8 @@ msgstr "Procesi"
 msgid "Packages"
 msgstr "Paketi"
 
-msgid "Locale"
-msgstr "Regionalne postavke"
+msgid "CPU Usage"
+msgstr "Korištenje CPU-a"
 
 msgid "BIOS Vendor"
 msgstr "Dobavljač BIOS-a"
@@ -1178,8 +1217,8 @@ msgstr "Glavni izbornik"
 msgid "Collecting hardware information..."
 msgstr "Prikupljanje informacija o hardveru..."
 
-msgid "This section could not be shown."
-msgstr "Ovaj odjeljak nije bilo moguće prikazati."
+msgid "Could not collect hardware information"
+msgstr "Nije moguće prikupiti informacije o hardveru"
 
 msgid "Failed to open browser"
 msgstr "Nije moguće otvoriti preglednik"
@@ -1249,23 +1288,14 @@ msgstr "Vrati izvorni predložak"
 msgid "Copy"
 msgstr "Kopiraj"
 
-msgid "No Bluetooth devices detected"
-msgstr "Nema otkrivenih Bluetooth uređaja"
-
 msgid "No motherboard information available"
 msgstr "Nema dostupnih informacija o matičnoj ploči"
-
-msgid "No PCI devices detected"
-msgstr "Nema PCI uređaja."
 
 msgid "Hardware Devices"
 msgstr "Hardverski uređaji"
 
 msgid "Configure printers in System Settings"
 msgstr "Konfigurirajte pisače u Postavkama sustava"
-
-msgid "No sensor data available"
-msgstr "Nema dostupnih podataka senzora"
 
 msgid ""
 "Save a complete HTML report of your hardware to share with support or keep "
@@ -1287,36 +1317,12 @@ msgstr "Korištenje"
 msgid "No system information available"
 msgstr "Nema dostupnih informacija o sustavu"
 
-msgid "Compilers"
-msgstr "Kompajleri"
-
-msgid "Flatpak Packages"
-msgstr "Flatpak paketi"
-
-msgid "Linux"
-msgstr "Linux"
-
-msgid "Top Processes"
-msgstr "Najzahtjevniji procesi"
-
-msgid "CPU Usage"
-msgstr "Korištenje CPU-a"
-
-msgid "Packages & Repositories"
-msgstr "Paketi i repozitoriji"
-
-msgid "Active Repositories"
-msgstr "Aktivni repozitoriji"
-
 #, python-brace-format
 msgid "{count} port"
 msgid_plural "{count} ports"
 msgstr[0] "{count} port"
 msgstr[1] "{count} porta"
 msgstr[2] "{count} portova"
-
-msgid "No webcams detected"
-msgstr "Nema otkrivenih web kamera"
 
 #, python-format
 msgid "Driver: %s"
@@ -1379,9 +1385,6 @@ msgstr[2] "Prikazano je svih %d redaka"
 msgid "No audio information available"
 msgstr "Nema dostupnih audio informacija"
 
-msgid "No data available"
-msgstr "Nema dostupnih podataka"
-
 msgid "No CPU information available"
 msgstr "Nema dostupnih informacija o CPU-u"
 
@@ -1391,17 +1394,8 @@ msgstr "Kopiraj informacije o CPU-u"
 msgid "No disk information available"
 msgstr "Nema dostupnih informacija o disku"
 
-msgid "Mounted Partitions"
-msgstr "Montirane particije"
-
-msgid "Mounted at"
-msgstr "Montirano na"
-
 msgid "No GPU information available"
 msgstr "Nema dostupnih informacija o GPU-u"
-
-msgid "No GPU devices found"
-msgstr "Nema pronađenih GPU uređaja"
 
 msgid "No memory information available"
 msgstr "Nema dostupnih informacija o memoriji"
@@ -1416,32 +1410,5 @@ msgstr "Kopiraj informacije o memoriji"
 msgid "{percent}% in use"
 msgstr "{percent} % zauzeto"
 
-msgid "Swap / ZRAM"
-msgstr "Swap / ZRAM"
-
-msgid "Kernel Settings"
-msgstr "Postavke jezgre"
-
-msgid "Swappiness"
-msgstr "Swappiness"
-
-msgid "Cache Pressure"
-msgstr "Pritisak predmemorije"
-
-msgid "ZSwap"
-msgstr "ZSwap"
-
-msgid "Compressor"
-msgstr "Kompresor"
-
-msgid "Priority"
-msgstr "Prioritet"
-
-msgid "Compression"
-msgstr "Komprimiranje"
-
 msgid "No network information available"
 msgstr "Nema dostupnih informacija o mreži"
-
-msgid "No network devices found"
-msgstr "Nema pronađenih mrežnih uređaja"
