@@ -14,6 +14,8 @@ from big_hardware_info.section_fields import (
     copy_text,
     memory_array,
     memory_module,
+    swap_area,
+    swap_settings,
     usage_level,
     without_percent,
 )
@@ -208,14 +210,15 @@ class MemorySectionView(HardwareSectionView):
         self.append(title)
 
         # Kernel settings card
-        if swap_kernel and any(swap_kernel.values()):
-            self._render_swap_kernel_settings(swap_kernel)
+        settings = swap_settings(swap_kernel)
+        if settings:
+            self._render_swap_kernel_settings(settings)
 
         # Swap entries
         for swap in swap_entries:
             self._render_swap_entry(swap)
 
-    def _render_swap_kernel_settings(self, swap_kernel: dict[str, Any]) -> None:
+    def _render_swap_kernel_settings(self, settings: list[tuple[str, str]]) -> None:
         """Render swap kernel settings card."""
         settings_card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
         settings_card.add_css_class("card")
@@ -225,16 +228,7 @@ class MemorySectionView(HardwareSectionView):
         settings_header.set_halign(Gtk.Align.START)
         settings_card.append(settings_header)
 
-        settings_items = [
-            (_("Swappiness"), swap_kernel.get("swappiness", "")),
-            (_("Cache Pressure"), swap_kernel.get("cache_pressure", "")),
-            (_("ZSwap"), swap_kernel.get("zswap", "")),
-            (_("Compressor"), swap_kernel.get("compressor", "")),
-        ]
-
-        settings_grid = self.create_info_grid(
-            settings_items, columns=2, column_spacing=32
-        )
+        settings_grid = self.create_info_grid(settings, columns=2, column_spacing=32)
         settings_card.append(settings_grid)
 
         self.append(settings_card)
@@ -259,10 +253,8 @@ class MemorySectionView(HardwareSectionView):
         swap_icon.add_css_class("accent")
         swap_header.append(swap_icon)
 
-        # Title
-        swap_id = swap.get("id", "Swap")
-        swap_type_display = swap.get("type", "").upper()
-        swap_title = Gtk.Label(label=f"{swap_id} ({swap_type_display})")
+        title, details = swap_area(swap)
+        swap_title = Gtk.Label(label=title)
         swap_title.add_css_class("device-title")
         swap_header.append(swap_title)
 
@@ -300,17 +292,12 @@ class MemorySectionView(HardwareSectionView):
 
             swap_card.append(bar_container)
 
-        # Details
-        details = []
-        if swap.get("priority"):
-            details.append(labeled(_("Priority")) + " " + str(swap["priority"]))
-        if swap.get("comp"):
-            details.append(labeled(_("Compression")) + " " + str(swap["comp"]))
-        if swap.get("dev"):
-            details.append(labeled(_("Device")) + " " + str(swap["dev"]))
-
         if details:
-            detail_label = Gtk.Label(label=" | ".join(details))
+            detail_label = Gtk.Label(
+                label=" | ".join(
+                    f"{labeled(label)} {value}" for label, value in details
+                )
+            )
             detail_label.add_css_class("device-subtitle")
             detail_label.set_halign(Gtk.Align.START)
             swap_card.append(detail_label)

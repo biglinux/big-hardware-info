@@ -19,6 +19,7 @@ from big_hardware_info.export.report_markup import (
     spec_columns,
     spec_item,
     terminal_block,
+    usage_bar,
 )
 from big_hardware_info.i18n import _, labeled, ngettext
 from big_hardware_info.section_fields import (
@@ -29,6 +30,7 @@ from big_hardware_info.section_fields import (
     bluetooth_device,
     charge_level,
     command_outputs,
+    compilers,
     cpu_overview,
     cpu_technical,
     gpu_device,
@@ -44,13 +46,19 @@ from big_hardware_info.section_fields import (
     mounted_partitions,
     network_device,
     network_groups,
+    package_counts,
     pci_device,
     pci_inxi_lookup,
+    repository_urls,
+    swap_area,
+    swap_settings,
     system_overview,
+    top_processes,
     usage_level,
     usb_device,
     webcam,
     webcams,
+    without_percent,
 )
 from big_hardware_info.section_fields import drive as drive_fields
 
@@ -78,9 +86,6 @@ def summary_section(data: dict[str, Any], report: dict[str, Any]) -> str:
         with contextlib.suppress(ValueError):
             ram_percent = float(ram_used_str.split("(")[1].split("%")[0])
 
-    # Generate RAM progress bar color
-    ram_color_var = f"--{usage_level(ram_percent)}-color"
-
     # Parse partition usage
     partition = disk_usage.get("device", "") or disk_usage.get("mount_point", "/")
     part_size = disk_usage.get("size", "Unknown")
@@ -91,8 +96,6 @@ def summary_section(data: dict[str, Any], report: dict[str, Any]) -> str:
     if part_percent_str:
         with contextlib.suppress(ValueError):
             part_percent = float(str(part_percent_str).replace("%", "").strip())
-
-    part_color_var = f"--{usage_level(part_percent)}-color"
 
     # Get Video info
     gpu_devices = gpu.get("devices", [])
@@ -127,9 +130,7 @@ def summary_section(data: dict[str, Any], report: dict[str, Any]) -> str:
                 <div class="box-horizontal" style="font-size: 0.85em; gap: 12px; margin-top: 4px;">
                     <span class="dim-label">{labeled(_("Used"))} {ram_used_str.split("(")[0].strip() if "(" in str(ram_used_str) else ram_used_str}</span>
                 </div>
-                <div class="usage-bar" style="background: var(--track); border-radius: 4px; height: 8px; margin-top: 6px;">
-                    <div class="progress" style="width: {ram_percent}%; background-color: var({ram_color_var}); height: 100%; border-radius: 4px;"></div>
-                </div>
+                <div style="margin-top: 6px;">{usage_bar(ram_percent, usage_level(ram_percent))}</div>
                 <div class="caption dim-label" style="text-align: right; margin-top: 2px;">{ram_percent:.1f}%</div>
             </div>
             
@@ -146,9 +147,7 @@ def summary_section(data: dict[str, Any], report: dict[str, Any]) -> str:
                     <span class="dim-label">{labeled(_("Used"))} {part_used}</span>
                     <span class="dim-label">{labeled(_("Free"))} {part_free}</span>
                 </div>
-                <div class="usage-bar" style="background: var(--track); border-radius: 4px; height: 8px; margin-top: 6px;">
-                    <div class="progress" style="width: {part_percent}%; background-color: var({part_color_var}); height: 100%; border-radius: 4px;"></div>
-                </div>
+                <div style="margin-top: 6px;">{usage_bar(part_percent, usage_level(part_percent))}</div>
                 <div class="caption dim-label" style="text-align: right; margin-top: 2px;">{part_percent:.1f}%</div>
             </div>
         </div>
@@ -359,9 +358,6 @@ def memory_section(data: dict[str, Any], report: dict[str, Any]) -> str:
     used = data.get("used", _("N/A"))
     percent = data.get("used_percent", 0)
 
-    # Determine bar color
-    bar_color = f"var(--{usage_level(percent)}-color)"
-
     # 1. Usage Bar Section
     html.append(f"""
     <div class="card" style="margin-bottom: 24px;">
@@ -370,9 +366,7 @@ def memory_section(data: dict[str, Any], report: dict[str, Any]) -> str:
             <div class="heading">{percent}%</div>
         </div>
         
-        <div class="usage-bar" style="background: var(--track); border-radius: 4px; height: 12px; margin-bottom: 12px; overflow: hidden;">
-            <div class="progress" style="width: {percent}%; background: {bar_color}; height: 100%; border-radius: 4px;"></div>
-        </div>
+        <div style="margin-bottom: 12px;">{usage_bar(percent, usage_level(percent), 12)}</div>
         
         <div class="box-horizontal" style="gap: 16px; font-size: 0.9em;">
             <span class="dim-label">{labeled(_("Total"))} <span style="color: var(--text-primary);">{total}</span></span>
@@ -413,6 +407,50 @@ def memory_section(data: dict[str, Any], report: dict[str, Any]) -> str:
             )
         )
 
+    html.append(swap_cards(report.get("disk", {})))
+    return "\n".join(html)
+
+
+def swap_cards(disk: dict[str, Any]) -> str:
+    """The kernel's swap settings and one card per swap area, as in the window."""
+    settings = swap_settings(disk.get("swap_kernel", {}))
+    areas = disk.get("swap", [])
+    if not settings and not areas:
+        return ""
+    html = [
+        f'<div class="title-4" style="margin: 16px 0 8px;">{_("Swap / ZRAM")}</div>'
+    ]
+    if settings:
+        html.append(f"""
+        <div class="card" style="margin-bottom: 8px;">
+            <div class="device-title" style="margin-bottom: 8px;">{_("Kernel Settings")}</div>
+            {info_rows(settings)}
+        </div>
+        """)
+    for swap in areas:
+        title, details = swap_area(swap)
+        size = swap.get("size", "")
+        size_badge = f'<div class="device-badge">{size}</div>' if size else ""
+        percent = swap.get("used_percent", 0)
+        usage = ""
+        if isinstance(percent, (int, float)):
+            used = without_percent(swap.get("used", ""))
+            usage = f"""
+            <div class="box-horizontal" style="align-items: center; gap: 12px; margin: 8px 0;">
+                {usage_bar(percent, usage_level(percent))}
+                <div class="dim-label">{labeled(_("Used"))} {used} ({percent:.1f}%)</div>
+            </div>
+            """
+        html.append(f"""
+        <div class="card" style="margin-bottom: 8px;">
+            <div class="box-horizontal" style="justify-content: space-between; align-items: center;">
+                <div class="device-title">{title}</div>
+                {size_badge}
+            </div>
+            {usage}
+            {info_rows(details)}
+        </div>
+        """)
     return "\n".join(html)
 
 
@@ -421,9 +459,9 @@ def disk_section(data: dict[str, Any], report: dict[str, Any]) -> str:
     html = []
     drives = data.get("drives", [])
 
-    partitions = data.get("partitions", [])
+    partitions = mounted_partitions(data.get("partitions", []))
 
-    if not drives:
+    if not drives and not partitions:
         return no_data(_("No storage drives found"))
 
     # Total Storage Summary
@@ -432,25 +470,21 @@ def disk_section(data: dict[str, Any], report: dict[str, Any]) -> str:
     used_percent = data.get("used_percent", 0)
 
     if total_size or used:
-        bar_color = f"{usage_level(used_percent)}-color"
-
         html.append(f"""
         <div class="card" style="margin-bottom: 24px;">
             <div class="title-4" style="margin-bottom: 8px;">{labeled(_("Total Storage"))} {total_size}</div>
             <div class="box-horizontal" style="align-items: center; gap: 12px; margin-bottom: 4px;">
-                <div style="flex: 1; background: var(--track); border-radius: 4px; height: 8px; overflow: hidden;">
-                    <div style="width: {used_percent}%; height: 100%; background: var(--{bar_color}); border-radius: 4px;"></div>
-                </div>
+                {usage_bar(used_percent, usage_level(used_percent))}
                 <div class="heading">{used_percent:.0f}%</div>
             </div>
             <div class="dim-label">{labeled(_("Used"))} {used}</div>
         </div>
         """)
 
-    # Section title
-    html.append(
-        f'<div class="title-4" style="margin-bottom: 12px; margin-top: 16px;">{_("Storage Devices")}</div>'
-    )
+    if drives:
+        html.append(
+            f'<div class="title-4" style="margin-bottom: 12px; margin-top: 16px;">{_("Storage Devices")}</div>'
+        )
 
     for drive in drives:
         model = drive.get("model", _("Unknown Drive"))
@@ -480,12 +514,13 @@ def disk_section(data: dict[str, Any], report: dict[str, Any]) -> str:
         </div>
         """)
 
-    # Render Partitions in Expander
     if partitions:
-        part_html = [partition_item(part) for part in mounted_partitions(partitions)]
-
-        if part_html:
-            html.append(expander(_("Mounted Partitions"), "\n".join(part_html)))
+        html.append(
+            expander(
+                _("Mounted Partitions"),
+                "\n".join(partition_item(part) for part in partitions),
+            )
+        )
 
     return "\n".join(html)
 
@@ -501,6 +536,43 @@ def system_section(data: dict[str, Any], report: dict[str, Any]) -> str:
         {spec_columns(*system_overview(data, report.get("kernel", {})))}
     </div>
     """)
+
+    compilers_text = compilers(data)
+    if compilers_text:
+        html.append(
+            f'<div class="card">{spec_item(_("Compilers"), compilers_text)}</div>'
+        )
+
+    process_lists = top_processes(report.get("processes", {}))
+    if process_lists:
+        html.append(
+            expander(
+                _("Top Processes"),
+                "".join(
+                    f'<div class="heading" style="margin: 8px 0;">{title}</div>'
+                    + info_rows(processes)
+                    for title, processes in process_lists
+                ),
+            )
+        )
+
+    repos = report.get("repos", {})
+    packages = package_counts(repos)
+    urls = repository_urls(repos)
+    if packages or urls:
+        url_list = "".join(
+            f'<div class="caption dim-label">{url}</div>' for url in urls
+        )
+        repository_list = (
+            f'<div class="heading" style="margin: 8px 0;">{_("Active Repositories")}</div>{url_list}'
+            if urls
+            else ""
+        )
+        html.append(
+            expander(
+                _("Packages & Repositories"), info_rows(packages) + repository_list
+            )
+        )
 
     return "\n".join(html)
 
@@ -568,9 +640,7 @@ def battery_section(data: dict[str, Any], report: dict[str, Any]) -> str:
                 {badge}
             </div>
             <div class="box-horizontal" style="align-items: center; gap: 12px; margin-bottom: 12px;">
-                <div style="flex: 1; background: var(--track); border-radius: 4px; height: 8px; overflow: hidden;">
-                    <div style="width: {charge}%; height: 100%; background: var(--{charge_level(charge)}-color); border-radius: 4px;"></div>
-                </div>
+                {usage_bar(charge, charge_level(charge))}
                 <div class="stat-value">{charge:.0f}%</div>
             </div>
             {spec_columns(left, right)}
@@ -702,7 +772,6 @@ def printer_section(data: dict[str, Any], report: dict[str, Any]) -> str:
         html.append(f"""
         <div class="card device-card" style="margin-bottom: 8px;">
             <div class="box-horizontal" style="align-items: center; gap: 16px;">
-                <div style="font-size: 1.5em; opacity: 0.7;" aria-hidden="true">🖨️</div>
                 <div class="box-vertical" style="flex: 1;">
                     <div class="device-title">{printer["name"]}</div>
                 </div>
@@ -815,8 +884,6 @@ def partition_item(part: dict[str, Any]) -> str:
     if part["mount_points"]:
         mount_display = f'<div class="box-horizontal" style="margin-top: 4px;"><span class="caption dim-label" style="margin-right: 8px;">{labeled(_("Mounted on"))}</span><span>{", ".join(part["mount_points"])}</span></div>'
 
-    bar_color = f"{usage_level(used_percent)}-color"
-
     # Build badges HTML
     badges_html = ""
     if label:
@@ -846,9 +913,7 @@ def partition_item(part: dict[str, Any]) -> str:
         
         <!-- Usage bar -->
         <div class="box-horizontal" style="align-items: center; gap: 12px;">
-            <div style="flex: 1; background: var(--track); border-radius: 4px; height: 6px; overflow: hidden;">
-                <div style="width: {used_percent}%; height: 100%; background: var(--{bar_color}); border-radius: 4px;"></div>
-            </div>
+            {usage_bar(used_percent, usage_level(used_percent), 6)}
             <div class="dim-label" style="min-width: 100px; text-align: right;">{usage_display}</div>
         </div>
     </div>

@@ -88,6 +88,15 @@ def spec_columns(left: list[tuple[str, str]], right: list[tuple[str, str]]) -> s
     )
 
 
+def usage_bar(percent: float, level: str, height: int = 8) -> str:
+    """A bar filled to percent in level's color ("success", "warning", "error")."""
+    return (
+        f'<div class="usage-bar" style="flex: 1; height: {height}px;">'
+        f'<div class="progress" style="width: {percent}%; height: 100%; '
+        f'background: var(--{level}-color);"></div></div>'
+    )
+
+
 def info_rows(fields: list[tuple[str, str]]) -> str:
     """One "label  value" line per field."""
     return "".join(

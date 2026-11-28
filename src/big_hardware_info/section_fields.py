@@ -359,6 +359,30 @@ def memory_module(module: dict[str, Any]) -> tuple[str, list[Field]]:
     )
 
 
+def swap_settings(swap_kernel: dict[str, Any]) -> list[Field]:
+    """The kernel's swap settings."""
+    return shown(
+        [
+            (_("Swappiness"), swap_kernel.get("swappiness", "")),
+            (_("Cache Pressure"), swap_kernel.get("cache_pressure", "")),
+            (_("ZSwap"), swap_kernel.get("zswap", "")),
+            (_("Compressor"), swap_kernel.get("compressor", "")),
+        ]
+    )
+
+
+def swap_area(swap: dict[str, Any]) -> tuple[str, list[Field]]:
+    """A swap area's title ("zram0 (ZRAM)") and details."""
+    title = f"{swap.get('id') or _('Swap')} ({swap.get('type', '').upper()})"
+    return title, shown(
+        [
+            (_("Priority"), swap.get("priority", "")),
+            (_("Compression"), swap.get("comp", "")),
+            (_("Device"), swap.get("dev", "")),
+        ]
+    )
+
+
 _PERCENT_IN_TEXT = re.compile(r"\s*\(([0-9.]+)%\)")
 
 
@@ -467,6 +491,47 @@ def system_overview(
         ]
     )
     return left, right
+
+
+def compilers(data: dict[str, Any]) -> str:
+    """The installed compilers: "gcc: 15.2.1, clang: 21.1.6"."""
+    return ", ".join(
+        f"{name}: {data[key]}"
+        for name, key in (("gcc", "gcc_version"), ("clang", "clang_version"))
+        if data.get(key)
+    )
+
+
+def top_processes(processes_data: dict[str, Any]) -> list[tuple[str, list[Field]]]:
+    """The five processes using the most CPU and memory, as (command, share) under a title."""
+    return [
+        (
+            title,
+            [
+                (process.get("command", ""), str(process.get(key, "")))
+                for process in processes[:5]
+            ],
+        )
+        for title, processes, key in (
+            (_("CPU Usage"), processes_data.get("cpu_top", []), "cpu"),
+            (_("Memory Usage"), processes_data.get("memory_top", []), "mem"),
+        )
+        if processes
+    ]
+
+
+def package_counts(repos_data: dict[str, Any]) -> list[Field]:
+    """Installed packages per package manager that has any."""
+    return [
+        (name, str(count))
+        for name, count in repos_data.get("packages", {}).items()
+        if count and str(count) != "0"
+    ]
+
+
+def repository_urls(repos_data: dict[str, Any]) -> list[str]:
+    """The first ten active repositories' addresses."""
+    return [repo["url"] for repo in repos_data.get("repos", [])[:10] if repo.get("url")]
 
 
 def machine(data: dict[str, Any]) -> tuple[str, list[Field], list[Field]]:

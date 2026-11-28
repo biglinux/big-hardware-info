@@ -42,6 +42,7 @@ class HardwareInfo:
     # System
     system: dict[str, Any] = field(default_factory=dict)
     repos: dict[str, Any] = field(default_factory=dict)
+    processes: dict[str, Any] = field(default_factory=dict)
 
     # Devices
     sdio: dict[str, Any] = field(default_factory=dict)
