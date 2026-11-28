@@ -1,12 +1,9 @@
-"""
-Hardware data collectors package.
+"""Hardware data collectors.
 
-This module provides unified access to all hardware information collectors.
-Architecture:
-- InxiCollector: Executes inxi command ONCE and returns raw JSON
-- InxiParser: Parses JSON data into structured dictionaries, adding what
-  inxi lacks (addresses, uptime, shell, sensors) from its own commands
-- HardwareCollector: Orchestrates collection using both classes
+InxiCollector runs inxi once and returns its JSON, InxiParser turns that
+into categories, host_details adds what inxi leaves out (addresses, routes,
+uptime, shell, sensors output), and HardwareCollector runs them with the
+other collectors.
 """
 
 import logging
