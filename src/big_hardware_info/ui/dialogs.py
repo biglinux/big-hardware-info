@@ -432,9 +432,7 @@ def _on_export_complete(
 
     dialog = Adw.AlertDialog()
     dialog.set_heading(_("Report Exported"))
-    dialog.set_body(
-        _("Report saved successfully to:\n\n") + os.path.basename(file_path)
-    )
+    dialog.set_body(_("Report saved successfully to:\n\n") + file_path)
 
     dialog.add_response("close", _("Close"))
     dialog.add_response("open", _("Open in Browser"))
@@ -444,18 +442,8 @@ def _on_export_complete(
 
     def on_response(dlg: Adw.AlertDialog, response: str) -> None:
         dlg.close()
-        if response != "open":
-            return
-        import subprocess
-
-        try:
-            subprocess.Popen(["xdg-open", file_path])
-        except OSError as exc:
-            logger.error("Failed to open browser: %s", exc)
-            error_toast = Adw.Toast.new(_("Failed to open browser"))
-            error_toast.set_timeout(3)
-            if hasattr(window, "toast_overlay"):
-                window.toast_overlay.add_toast(error_toast)
+        if response == "open":
+            window._open_file(file_path)
 
     dialog.connect("response", on_response)
     dialog.present(window)

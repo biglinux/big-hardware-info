@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import logging
-import subprocess
 import threading
 from collections.abc import Callable
 from typing import Any
@@ -441,12 +440,20 @@ class MainWindow(Adw.ApplicationWindow):
     # Helpers used by renderers
     # ------------------------------------------------------------------
     def _open_url(self, url: str) -> None:
-        """Open ``url`` in the system's default browser."""
-        subprocess.Popen(
-            ["xdg-open", url],
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-        )
+        """Open ``url`` in the default browser, raised above this window."""
+        Gtk.UriLauncher.new(url).launch(self, None, self._on_launch_finished)
+
+    def _open_file(self, path: str) -> None:
+        """Open the file at ``path`` in its default application."""
+        launcher = Gtk.FileLauncher.new(Gio.File.new_for_path(path))
+        launcher.launch(self, None, self._on_launch_finished)
+
+    def _on_launch_finished(self, launcher, result: Gio.AsyncResult) -> None:
+        try:
+            launcher.launch_finish(result)
+        except GLib.Error as error:
+            logger.error("Failed to open in browser: %s", error.message)
+            self._show_toast(_("Failed to open browser"), 3)
 
     def _open_url_with_toast(self, url: str) -> None:
         """Open ``url`` and show a brief toast notification."""
