@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-hardware-info\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 19:34-0300\n"
+"POT-Creation-Date: 2026-11-27 21:52-0300\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: sk\n"
@@ -16,1393 +16,74 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n==1) ? 1 : (n>=2 && n<=4) ? 2 : 0;\n"
 "X-Generator: attranslate\n"
 
-msgid "Skip to content"
-msgstr "Preskočiť na obsah"
-
-msgid "Hardware Report"
-msgstr "Správa o hardvéri"
-
-msgid "Search sections..."
-msgstr "Hľadať sekcie..."
-
-msgid "Generated:"
-msgstr "Vygenerované:"
-
-msgid "Visit BigLinux website"
-msgstr "Navštívte webovú stránku BigLinux"
-
-msgid "Main Navigation"
-msgstr "Hlavná navigácia"
-
-msgid "Usage Overview"
-msgstr "Prehľad využitia"
-
-msgid "Memory RAM:"
-msgstr "Pamäť RAM:"
-
-msgid "Used:"
-msgstr "Použité:"
-
-msgid "Root Partition:"
-msgstr "Koreňový oddiel:"
-
-msgid "Size:"
-msgstr "Veľkosť:"
-
-msgid "Free:"
-msgstr "Voľné:"
-
-msgid "System Info"
-msgstr "Informácie o systéme"
-
-msgid "Distro"
-msgstr "Distro"
-
-msgid "Video"
-msgstr "Video"
-
-msgid "Install Date"
-msgstr "Dátum inštalácie"
-
-msgid "Kernel"
-msgstr "Jadro"
-
-msgid "Cores"
-msgstr "Jadrá"
-
-#, python-format
-msgid "%(cores)s cores, %(threads)s threads"
-msgstr "Jadrá: %(cores)s, vlákna: %(threads)s"
-
-msgid "Architecture"
-msgstr "Architektúra"
-
-msgid "Bits"
-msgstr "Bity"
-
-msgid "Speed"
-msgstr "Rýchlosť"
-
-msgid "Generation"
-msgstr "Generácia"
-
-msgid "Process"
-msgstr "Výrobný proces"
-
-msgid "Built"
-msgstr "Vyrobené"
-
-msgid "Scaling"
-msgstr "Škálovanie"
-
-msgid "Cache"
-msgstr "Vyrovnávacia pamäť"
-
-msgid "Type"
-msgstr "Typ"
-
-msgid "Family"
-msgstr "Rodina"
-
-msgid "Model ID"
-msgstr "ID modelu"
-
-msgid "Stepping"
-msgstr "Stepping"
-
-msgid "Microcode"
-msgstr "Mikrokód"
-
-msgid "Technical Details"
-msgstr "Technické podrobnosti"
-
-msgid "Thread"
-msgstr "Vlákno"
-
-msgid "Thread Speeds"
-msgstr "Rýchlosti vlákien"
-
-msgid "CPU Flags"
-msgstr "Príznaky CPU"
-
-msgid "CPU Vulnerabilities"
-msgstr "Zraniteľnosti CPU"
-
-msgid "Advanced Information"
-msgstr "Pokročilé informácie"
-
-msgid "No graphics devices found"
-msgstr "Neboli nájdené žiadne grafické zariadenia"
-
-msgid "Shared"
-msgstr "Zdieľaná"
-
-msgid "Vendor"
-msgstr "Dodávateľ"
-
-msgid "Driver"
-msgstr "Ovládač"
-
-msgid "Driver Version"
-msgstr "Verzia ovládača"
-
-msgid "Video Memory"
-msgstr "Video pamäť"
-
-msgid "Bus ID"
-msgstr "ID zbernice"
-
-msgid "Chip ID"
-msgstr "ID čipu"
-
-msgid "Active Ports"
-msgstr "Aktívne porty"
-
-msgid "Empty Ports"
-msgstr "Prázdne porty"
-
-msgid "Unknown GPU"
-msgstr "Neznáma GPU"
-
-msgid "Monitors"
-msgstr "Monitory"
-
-msgid "Monitor"
-msgstr "Monitor"
-
-msgid "Model"
-msgstr "Model"
-
-msgid "Resolution"
-msgstr "Rozlíšenie"
-
-msgid "Refresh Rate"
-msgstr "Obnovovacia frekvencia"
-
-msgid "Size"
-msgstr "Veľkosť"
-
-msgid "Diagonal"
-msgstr "Diagonála"
-
-msgid "Aspect Ratio"
-msgstr "Pomer strán"
-
-msgid "Gamma"
-msgstr "Gamma"
-
-msgid "Built Year"
-msgstr "Rok výroby"
-
-msgid "Max Resolution"
-msgstr "Maximálne rozlíšenie"
-
-msgid "Min Resolution"
-msgstr "Minimálne rozlíšenie"
-
-msgid "Serial"
-msgstr "Sériové číslo"
-
-msgid "Mapped"
-msgstr "Výstup"
-
-msgid "Display"
-msgstr "Zobrazovací server"
-
-msgid "With"
-msgstr "S použitím"
-
-msgid "Compositor"
-msgstr "Kompozitor"
-
-msgid "Driver Loaded"
-msgstr "Načítaný ovládač"
-
-msgid "Display Server"
-msgstr "Zobrazovací server"
-
-msgid "Version"
-msgstr "Verzia"
-
-msgid "Compatibility"
-msgstr "Kompatibilita"
-
-msgid "GLX Version"
-msgstr "Verzia GLX"
-
-msgid "Direct Render"
-msgstr "Priame vykreslenie"
-
-msgid "Renderer"
-msgstr "Renderer"
-
-msgid "OpenGL"
-msgstr "OpenGL"
-
-msgid "Device"
-msgstr "Zariadenie"
-
-msgid "Vulkan"
-msgstr "Vulkan"
-
-msgid "EGL"
-msgstr "EGL"
-
-msgid "N/A"
-msgstr "N/A"
-
-msgid "Memory Usage"
-msgstr "Využitie pamäte"
-
-msgid "Total:"
-msgstr "Celkom:"
-
-msgid "General Information"
-msgstr "Všeobecné informácie"
-
-msgid "Capacity"
-msgstr "Kapacita"
-
-msgid "Modules"
-msgstr "Moduly"
-
-msgid "Max Module Size"
-msgstr "Maximálna veľkosť modulu"
-
-msgid "Slots"
-msgstr "Sloty"
-
-msgid "Slot"
-msgstr "Slot"
-
-msgid "Volts"
-msgstr "Volty"
-
-msgid "Manufacturer"
-msgstr "Výrobca"
-
-msgid "Memory Modules"
-msgstr "Pamäťové moduly"
-
-msgid "No storage drives found"
-msgstr "Neboli nájdené žiadne úložné disky"
-
-msgid "Total Storage:"
-msgstr "Celková kapacita úložiska:"
-
-msgid "Storage Devices"
-msgstr "Úložné zariadenia"
-
-msgid "Unknown Drive"
-msgstr "Neznámy disk"
-
-msgid "Lanes"
-msgstr "Linky"
-
-msgid "Temp"
-msgstr "Teplota"
-
-msgid "Firmware"
-msgstr "Firmvér"
-
-msgid "Disk Partitions"
-msgstr "Diskové oddiely"
-
-msgid "Mounted on:"
-msgstr "Pripojené do:"
-
-msgid "Hostname"
-msgstr "Názov hostiteľa"
-
-msgid "Desktop"
-msgstr "Pracovné prostredie"
-
-msgid "Window Manager"
-msgstr "Správca okien"
-
-msgid "Shell"
-msgstr "Shell"
-
-msgid "Terminal"
-msgstr "Terminál"
-
-msgid "Init System"
-msgstr "Systém init"
-
-msgid "Session Type"
-msgstr "Typ relácie"
-
-msgid "Display Manager"
-msgstr "Správca displeja"
-
-msgid "Uptime"
-msgstr "Doba prevádzky"
-
-msgid "Processes"
-msgstr "Procesy"
-
-msgid "Packages"
-msgstr "Balíky"
-
-msgid "Locale"
-msgstr "Lokalizácia"
-
-msgid "Motherboard"
-msgstr "Základná doska"
-
-msgid "Firmware Vendor"
-msgstr "Dodávateľ firmvéru"
-
-msgid "Firmware Version"
-msgstr "Verzia firmvéru"
-
-msgid "Date"
-msgstr "Dátum"
-
-msgid "Board Serial"
-msgstr "Sériové číslo dosky"
-
-msgid "No audio devices found"
-msgstr "Neboli nájdené žiadne zvukové zariadenia"
-
-msgid "Unknown Audio Device"
-msgstr "Neznáme zvukové zariadenie"
-
-msgid "Connection"
-msgstr "Pripojenie"
-
-msgid "No network interfaces found"
-msgstr "Neboli nájdené žiadne sieťové rozhrania"
-
-msgid "Virtual Networks"
-msgstr "Virtuálne siete"
-
-msgid "Interface"
-msgstr "Rozhranie"
-
-msgid "Battery"
-msgstr "Batéria"
-
-msgid "No battery detected (Desktop system)"
-msgstr "Žiadna batéria nebola zistená (desktopový systém)"
-
-msgid "Condition"
-msgstr "Kondícia"
-
-msgid "Cycles"
-msgstr "Cykly"
-
-msgid "Voltage"
-msgstr "Napätie"
-
-msgid "Min Voltage"
-msgstr "Minimálne napätie"
-
-msgid "No Bluetooth devices found"
-msgstr "Neboli nájdené žiadne zariadenia Bluetooth"
-
-msgid "Unknown Device"
-msgstr "Neznáme zariadenie"
-
-msgid "Connected Devices"
-msgstr "Pripojené zariadenia"
-
-msgid "USB Hubs & Controllers"
-msgstr "USB rozbočovače a radiče"
-
-msgid "No USB devices found"
-msgstr "Neboli nájdené žiadne zariadenia USB"
-
-msgid "USB Hubs"
-msgstr "USB rozbočovače"
-
-msgid "Mode"
-msgstr "Režim"
-
-msgid "No PCI devices found"
-msgstr "Neboli nájdené žiadne zariadenia PCI"
-
-#, python-brace-format
-msgid "System Controllers & Bridges ({count} device)"
-msgid_plural "System Controllers & Bridges ({count} devices)"
-msgstr[0] "Systémové radiče a mosty ({count} zariadení)"
-msgstr[1] "Systémové radiče a mosty ({count} zariadenie)"
-msgstr[2] "Systémové radiče a mosty ({count} zariadenia)"
-
-msgid "Category"
-msgstr "Kategória"
-
-msgid "Class ID"
-msgstr "ID triedy"
-
-msgid "No webcams found"
-msgstr "Neboli nájdené žiadne webkamery"
-
-msgid "Format"
-msgstr "Formát"
-
-msgid "Colorspace"
-msgstr "Farebný priestor"
-
-msgid "Max FPS"
-msgstr "Max FPS"
-
-msgid "No printers configured"
-msgstr "Nie sú nakonfigurované žiadne tlačiarne"
-
-msgid "Printing"
-msgstr "Tlačí"
-
-msgid "Disabled"
-msgstr "Zakázaná"
-
-msgid "Idle"
-msgstr "Nečinná"
-
-msgid "Default"
-msgstr "Predvolená"
-
-msgid "Printer Details"
-msgstr "Podrobnosti o tlačiarni"
-
-msgid "No sensors detected"
-msgstr "Neboli zistené žiadne senzory"
-
-msgid "System Temperatures"
-msgstr "Teploty systému"
-
-msgid "Fan Speeds"
-msgstr "Rýchlosti ventilátorov"
-
-msgid "Detailed Sensor Data (sensors)"
-msgstr "Podrobné údaje senzorov (sensors)"
-
-msgid "No SDIO devices detected"
-msgstr "Neboli zistené žiadne zariadenia SDIO"
-
-msgid "SDIO"
-msgstr "SDIO"
-
-msgid "Mhwd driver"
-msgstr "Ovládač Mhwd"
-
-msgid "Mhwd kernel"
-msgstr "Jadro Mhwd"
-
-msgid "Cmdline"
-msgstr "Príkazový riadok jadra"
-
-msgid "ACPI Interrupts"
-msgstr "ACPI prerušenia"
-
-msgid "dmesg (errors)"
-msgstr "dmesg (chyby)"
-
-msgid "journalctl (errors)"
-msgstr "journalctl (chyby)"
-
-msgid "No additional information available"
-msgstr "Nie sú k dispozícii žiadne ďalšie informácie"
-
-msgid "Upload timed out. Please check your internet connection and try again."
-msgstr ""
-"Čas nahrávania vypršal. Skontrolujte svoje internetové pripojenie a skúste "
-"to znova."
-
-msgid "The curl command was not found. Please install curl."
-msgstr "Príkaz curl nebol nájdený. Prosím, nainštalujte curl."
-
-msgid "Failed to upload the file. Please check your internet connection."
-msgstr "Nahrávanie súboru zlyhalo. Skontrolujte svoje internetové pripojenie."
-
-msgid "The server did not return a valid URL. Please try again."
-msgstr "Server nevrátil platnú URL adresu. Skúste to prosím znova."
-
-msgid ""
-"The filebin.net service is temporarily under maintenance. Please try again "
-"in a few minutes or use the HTML export option."
-msgstr ""
-"Služba filebin.net je dočasne mimo prevádzky. Skúste to znova o niekoľko "
-"minút alebo použite možnosť exportu do HTML."
-
-msgid ""
-"The filebin.net server is temporarily unavailable. Please try again later or "
-"use the HTML export option."
-msgstr ""
-"Server filebin.net je dočasne nedostupný. Skúste to znova neskôr alebo "
-"použite možnosť exportu do HTML."
-
-msgid ""
-"The filebin.net server returned an unexpected response. Please try again "
-"later or use the HTML export option."
-msgstr ""
-"Server filebin.net vrátil neočakávanú odpoveď. Skúste to znova neskôr alebo "
-"použite možnosť exportu do HTML."
-
-msgid ""
-"Upload the hardware report, without serial numbers, MAC or IP addresses, to "
-"filebin.net and print its link"
-msgstr ""
-"Nahrať správu o hardvéri bez sériových čísel a adries MAC či IP na "
-"filebin.net a vypísať jej odkaz"
-
-msgid ""
-"Save the hardware report, without serial numbers, MAC or IP addresses, to "
-"FILE"
-msgstr ""
-"Uložiť správu o hardvéri bez sériových čísel a adries MAC či IP do súboru "
-"SÚBOR"
-
-msgid "FILE"
-msgstr "SÚBOR"
-
-msgid ""
-"View detailed hardware information and share diagnostic reports.\n"
-"\n"
-"Collect comprehensive system data including CPU, GPU, memory, storage, "
-"network, and more. Export reports to HTML or share online."
-msgstr ""
-"Zobrazte podrobné informácie o hardvéri a zdieľajte diagnostické správy.\n"
-"\n"
-"Zbierajte komplexné systémové údaje vrátane CPU, GPU, pamäte, úložiska, "
-"siete a ďalších. Exportujte správy do formátu HTML alebo zdieľajte online."
-
-msgid "Special Thanks"
-msgstr "Špeciálne poďakovanie"
-
-#, python-brace-format
-msgid ""
-"<p>Big Hardware Info {version} - Complete Rewrite:</p><ul><li>Comprehensive "
-"hardware detection</li><li>Export to HTML with modern design</li><li>Online "
-"sharing via filebin.net</li><li>Syntax highlighting for system files</"
-"li><li>USB/PCIe device distinction</li></ul>"
-msgstr ""
-"<p>Big Hardware Info {version} – kompletné prepracovanie:</"
-"p><ul><li>Komplexná detekcia hardvéru</li><li>Export do HTML s moderným "
-"dizajnom</li><li>Online zdieľanie cez filebin.net</li><li>Zvýrazňovanie "
-"syntaxe systémových súborov</li><li>Rozlíšenie zariadení USB a PCIe</li></ul>"
-
-msgid "Summary"
-msgstr "Súhrn"
-
-msgid "Overview of main hardware"
-msgstr "Prehľad hlavných hardvérových komponentov"
-
-msgid "AI Help"
-msgstr "Pomoc AI"
-
-msgid "Pre-built prompts to ask an AI chatbot for help"
-msgstr "Pripravené výzvy, ktorými požiadate AI chatbota o pomoc"
-
-msgid "Processor"
-msgstr "Procesor"
-
-msgid "CPU information"
-msgstr "Informácie o CPU"
-
-msgid "Graphics"
-msgstr "Grafika"
-
-msgid "Video card information"
-msgstr "Informácie o grafickej karte"
-
-msgid "Webcams"
-msgstr "Webkamery"
-
-msgid "Camera devices"
-msgstr "Kamerové zariadenia"
-
-msgid "Motherboard and BIOS information"
-msgstr "Informácie o základnej doske a BIOSe"
-
-msgid "Memory"
-msgstr "Pamäť"
-
-msgid "RAM information"
-msgstr "Informácie o pamäti RAM"
-
-msgid "Audio"
-msgstr "Zvuk"
-
-msgid "Sound devices"
-msgstr "Zvukové zariadenia"
-
-msgid "Network"
-msgstr "Sieť"
-
-msgid "Network devices and connections"
-msgstr "Sieťové zariadenia a pripojenia"
-
-msgid "Storage"
-msgstr "Úložisko"
-
-msgid "Storage devices"
-msgstr "Úložné zariadenia"
-
-msgid "Battery status"
-msgstr "Stav batérie"
-
-msgid "Bluetooth"
-msgstr "Bluetooth"
-
-msgid "Bluetooth devices"
-msgstr "Zariadenia Bluetooth"
-
-msgid "USB Components"
-msgstr "Komponenty USB"
-
-msgid "USB devices"
-msgstr "Zariadenia USB"
-
-msgid "PCI Devices"
-msgstr "PCI zariadenia"
-
-msgid "PCI devices"
-msgstr "Zariadenia PCI"
-
-msgid "System"
-msgstr "Systém"
-
-msgid "System information"
-msgstr "Informácie o systéme"
-
-msgid "Printers"
-msgstr "Tlačiarne"
-
-msgid "Printer devices"
-msgstr "Tlačové zariadenia"
-
-msgid "Sensors"
-msgstr "Senzory"
-
-msgid "Temperature and fan sensors"
-msgstr "Senzory teploty a ventilátorov"
-
-msgid "More Info"
-msgstr "Ďalšie informácie"
-
-msgid "Raw system data and logs"
-msgstr "Nespracované systémové údaje a záznamy"
-
-msgid "Collecting Administrator Data"
-msgstr "Zber údajov s oprávneniami správcu"
-
-msgid "Reading the hardware details only the administrator can see..."
-msgstr "Načítavajú sa podrobnosti o hardvéri, ktoré môže vidieť iba správca..."
-
-msgid "Hide"
-msgstr "Skryť"
-
-msgid "Admin data collected successfully"
-msgstr "Údaje s oprávneniami správcu boli úspešne zozbierané"
-
-msgid "Failed to collect admin data"
-msgstr "Nepodarilo sa zozbierať údaje s oprávneniami správcu"
-
-msgid "Admin Access Unavailable"
-msgstr "Prístup správcu nie je k dispozícii"
-
-msgid "The pkexec command is not available on this system."
-msgstr "Príkaz pkexec nie je na tomto systéme k dispozícii."
-
-msgid "OK"
-msgstr "OK"
-
-msgid "Copy to clipboard"
-msgstr "Kopírovať do schránky"
-
-msgid "Share Report Online"
-msgstr "Zdieľať správu online"
-
-msgid ""
-"Your hardware report will be uploaded to filebin.net, a public file hosting "
-"service.\n"
-"\n"
-"The generated link will be publicly accessible for 7 days."
-msgstr ""
-"Vaša správa o hardvéri bude nahraná na filebin.net, verejnú službu na "
-"hosťovanie súborov.\n"
-"\n"
-"Vygenerovaný odkaz bude verejne prístupný 7 dní."
-
-msgid "Export Hardware Report"
-msgstr "Exportovať správu o hardvéri"
-
-msgid "Your hardware report will be saved as an HTML file."
-msgstr "Vaša správa o hardvéri bude uložená ako súbor HTML."
-
-msgid ""
-"Sensitive data (serial numbers, MAC addresses) can be included. For privacy, "
-"it's recommended to exclude them when sharing."
-msgstr ""
-"Citlivé údaje (sériové čísla, MAC adresy) môžu byť zahrnuté. Pre ochranu "
-"súkromia sa odporúča vylúčiť ich pri zdieľaní."
-
-msgid "Include sensitive information"
-msgstr "Zahrnúť citlivé informácie"
-
-msgid "Cancel"
-msgstr "Zrušiť"
-
-msgid "Share"
-msgstr "Zdieľať"
-
-msgid "Export"
-msgstr "Exportovať"
-
-msgid "HTML files"
-msgstr "HTML súbory"
-
-msgid "Uploading Report"
-msgstr "Nahrávanie správy"
-
-msgid "Generating and uploading your hardware report..."
-msgstr "Generovanie a nahrávanie vašej správy o hardvéri..."
-
-msgid "Could not collect the data that needs administrator access."
-msgstr "Nepodarilo sa zozbierať údaje, ktoré vyžadujú prístup správcu."
-
-msgid "Nothing Was Shared"
-msgstr "Nič sa nezdieľalo"
-
-msgid "Close"
-msgstr "Zavrieť"
-
-msgid "Report Uploaded Successfully"
-msgstr "Správa bola úspešne nahraná"
-
-msgid "Your report has been uploaded. The link is available for 7 days."
-msgstr "Vaša správa bola nahraná. Odkaz je k dispozícii 7 dní."
-
-msgid "Copy URL to clipboard"
-msgstr "Kopírovať URL do schránky"
-
-msgid "Tip: Click the copy button or select the URL to copy it."
-msgstr "Tip: URL skopírujete tlačidlom kopírovania alebo jej označením."
-
-msgid "Open in Browser"
-msgstr "Otvoriť v prehliadači"
-
-msgid "Upload Failed"
-msgstr "Nahrávanie zlyhalo"
-
-msgid ""
-"Could not upload the report:\n"
-"\n"
-msgstr ""
-"Nemožno nahrať správu:\n"
-"\n"
-
-msgid "Exporting Report"
-msgstr "Exportuje sa správa"
-
-msgid "Collecting the hardware data and writing the report..."
-msgstr "Zbierajú sa údaje o hardvéri a zapisuje sa správa..."
-
-msgid "Export Failed"
-msgstr "Export zlyhal"
-
-msgid ""
-"Could not export the report:\n"
-"\n"
-msgstr ""
-"Nemožno exportovať správu:\n"
-"\n"
-
-msgid "Report Exported"
-msgstr "Správa exportovaná"
-
-msgid ""
-"Report saved successfully to:\n"
-"\n"
-msgstr ""
-"Správa bola úspešne uložená do:\n"
-"\n"
-
-msgid "Failed to open browser"
-msgstr "Nepodarilo sa otvoriť prehliadač"
-
-msgid "About"
-msgstr "O aplikácii"
-
-msgid "Categories"
-msgstr "Kategórie"
-
-msgid "Refresh hardware information (Ctrl+R)"
-msgstr "Obnoviť informácie o hardvéri (Ctrl+R)"
-
-msgid "Collect restricted data (requires admin)"
-msgstr "Zozbierať údaje s obmedzeným prístupom (vyžaduje oprávnenia správcu)"
-
-msgid "Search..."
-msgstr "Hľadať..."
-
-msgid "Export Report"
-msgstr "Exportovať správu"
-
-msgid "Share Online"
-msgstr "Zdieľať online"
-
-msgid "Main Menu"
-msgstr "Hlavná ponuka"
-
-msgid "Collecting hardware information..."
-msgstr "Zbieranie informácií o hardvéri..."
-
-msgid "Opening in browser..."
-msgstr "Otvára sa v prehliadači..."
-
-msgid "Copied:"
-msgstr "Skopírované:"
-
-msgid "Copied to clipboard"
-msgstr "Skopírované do schránky"
-
-msgid "Requires Administrator"
-msgstr "Vyžaduje oprávnenia správcu"
-
-#, python-brace-format
-msgid "Click to run as administrator and show {field}"
-msgstr "Kliknutím spustíte s oprávneniami správcu a zobrazíte: {field}"
-
-msgid "Administrator Access Required"
-msgstr "Vyžaduje sa prístup správcu"
-
-msgid ""
-"Some hardware information requires administrator privileges to access. Do "
-"you want to reload with elevated access?"
-msgstr ""
-"Niektoré informácie o hardvéri sú prístupné iba s oprávneniami správcu. "
-"Chcete ich znova načítať so zvýšenými oprávneniami?"
-
-msgid "Reload as Admin"
-msgstr "Znova načítať ako správca"
-
-msgid "Copy category data to clipboard"
-msgstr "Kopírovať údaje kategórie do schránky"
-
-msgid "No data to copy"
-msgstr "Žiadne údaje na kopírovanie"
-
-msgid "Data copied to clipboard"
-msgstr "Údaje skopírované do schránky"
-
-#, python-format
-msgid "Show prompt list (%d available)"
-msgstr "Zobraziť zoznam výziev (dostupné: %d)"
-
-msgid "AI Help — Ready Prompts"
-msgstr "Pomoc AI — pripravené výzvy"
-
-#, python-format
-msgid ""
-"%(n)d ready prompts for common Linux desktop issues (Wi-Fi, suspend, GPU, "
-"audio, updates…). Click a row to review and copy. Replies in %(lang)s; "
-"sensitive data (MAC, IP, serial) is removed before sharing."
-msgstr ""
-"Pripravené výzvy na bežné problémy Linuxu na počítači (Wi-Fi, uspanie, GPU, "
-"zvuk, aktualizácie…): %(n)d. Kliknutím na riadok si výzvu prezriete a "
-"skopírujete. Odpovede v jazyku %(lang)s; citlivé údaje (MAC, IP, sériové "
-"číslo) sa pred zdieľaním odstránia."
-
-msgid "Filter prompts (e.g. wifi, suspend, nvidia, pacman)…"
-msgstr "Filtrovať výzvy (napr. wifi, uspanie, nvidia, pacman)…"
-
-msgid "Copy prompt to clipboard"
-msgstr "Kopírovať výzvu do schránky"
-
-msgid "Open editor / preview"
-msgstr "Otvoriť editor / náhľad"
-
-#, python-format
-msgid "Edit the <fill in> placeholders, then press Copy. Reply in %(lang)s."
-msgstr ""
-"Upravte zástupné značky <fill in> a potom stlačte Kopírovať. Odpoveď v "
-"jazyku %(lang)s."
-
-msgid "Reset"
-msgstr "Resetovať"
-
-msgid "Restore the original template"
-msgstr "Obnoviť pôvodnú šablónu"
-
-msgid "Copy"
-msgstr "Kopírovať"
-
-msgid "Charging"
-msgstr "Nabíja sa"
-
-msgid "Discharging"
-msgstr "Vybíja sa"
-
-msgid "Full"
-msgstr "Nabitá"
-
-msgid "Not charging"
-msgstr "Nenabíja sa"
-
-msgid "No Bluetooth devices detected"
-msgstr "Neboli zistené žiadne zariadenia Bluetooth"
-
-msgid "Unknown Bluetooth Device"
-msgstr "Neznáme zariadenie Bluetooth"
-
-msgid "info"
-msgstr "informácie"
-
-msgid "View device info on Linux Hardware Database"
-msgstr "Zobraziť informácie o zariadení v databáze hardvéru Linuxu"
-
-msgid "No motherboard information available"
-msgstr "Nie sú k dispozícii žiadne informácie o základnej doske"
-
-msgid "BIOS Vendor"
-msgstr "Dodávateľ BIOSu"
-
-msgid "BIOS Version"
-msgstr "Verzia BIOSu"
-
-msgid "BIOS Date"
-msgstr "Dátum BIOSu"
-
-msgid "UUID"
-msgstr "UUID"
-
-msgid "No PCI devices detected"
-msgstr "Neboli zistené žiadne zariadenia PCI"
-
-msgid "Hardware Devices"
-msgstr "Hardvérové zariadenia"
-
-msgid "Rev"
-msgstr "Rev"
-
-msgid "Kernel Module"
-msgstr "Modul jadra"
-
-#, python-format
-msgid "Bus: %s"
-msgstr "Zbernica: %s"
-
-#, python-format
-msgid "Class: %s"
-msgstr "Trieda: %s"
-
-msgid "Configure printers in System Settings"
-msgstr "Nastavte tlačiarne v systémových nastaveniach"
-
-msgid "No sensor data available"
-msgstr "Nie sú k dispozícii žiadne údaje senzorov"
-
-msgid ""
-"Save a complete HTML report of your hardware to share with support or keep "
-"for reference."
-msgstr ""
-"Uložte kompletnú správu o hardvéri vo formáte HTML, ktorú môžete zdieľať s "
-"podporou alebo si ju ponechať na neskoršie použitie."
-
-msgid ""
-"Upload your hardware report to get a shareable link for forums or support "
-"tickets."
-msgstr ""
-"Nahrajte správu o hardvéri a získate odkaz na zdieľanie vo fórach alebo v "
-"žiadostiach o podporu."
-
-msgid "Used"
-msgstr "Použité"
-
-msgid "Free"
-msgstr "Voľné"
-
-msgid "=== Usage Overview ==="
-msgstr "=== Prehľad využitia ==="
-
-msgid "  Used:"
-msgstr "  Použité:"
-
-msgid "  Usage:"
-msgstr "  Využitie:"
-
-msgid "  Size:"
-msgstr "  Veľkosť:"
-
-msgid "  Free:"
-msgstr "  Voľné:"
-
-msgid "=== System Info ==="
-msgstr "=== Informácie o systéme ==="
-
-msgid "Distro:"
-msgstr "Distro:"
-
-msgid "Video:"
-msgstr "Video:"
-
-msgid "Install Date:"
-msgstr "Dátum inštalácie:"
-
-msgid "Kernel:"
-msgstr "Jadro:"
-
-msgid "No system information available"
-msgstr "Nie sú k dispozícii žiadne informácie o systéme"
-
-msgid "Compilers"
-msgstr "Kompilátory"
-
-msgid "Flatpak Packages"
-msgstr "Flatpak balíky"
-
-msgid "Linux"
-msgstr "Linux"
-
-msgid "Top Processes"
-msgstr "Najnáročnejšie procesy"
-
-msgid "CPU Usage"
-msgstr "Využitie CPU"
-
-msgid "Packages & Repositories"
-msgstr "Balíky a repozitáre"
-
-msgid "Active Repositories"
-msgstr "Aktívne repozitáre"
-
-msgid "Name"
-msgstr "Názov"
-
-msgid "Class"
-msgstr "Trieda"
-
-msgid "Ports"
-msgstr "Porty"
-
-msgid "Device ID"
-msgstr "ID zariadenia"
-
-msgid "Bus"
-msgstr "Zbernica"
-
-msgid "Hub"
-msgstr "Rozbočovač"
-
-#, python-brace-format
-msgid "{count} port"
-msgid_plural "{count} ports"
-msgstr[0] "{count} portov"
-msgstr[1] "{count} port"
-msgstr[2] "{count} porty"
-
-#, python-brace-format
-msgid "System USB Controllers ({count} device)"
-msgid_plural "System USB Controllers ({count} devices)"
-msgstr[0] "Systémové radiče USB ({count} zariadení)"
-msgstr[1] "Systémové radiče USB ({count} zariadenie)"
-msgstr[2] "Systémové radiče USB ({count} zariadenia)"
-
-msgid "No webcams detected"
-msgstr "Neboli zistené žiadne webkamery"
-
-msgid ""
-"View device info on Linux Hardware Database\n"
-"See driver compatibility and troubleshooting tips"
-msgstr ""
-"Zobraziť informácie o zariadení v databáze hardvéru Linuxu\n"
-"Pozrite si kompatibilitu ovládača a tipy na riešenie problémov"
-
-#, python-format
-msgid "Driver: %s"
-msgstr "Ovládač: %s"
-
-#, python-format
-msgid "Search Results for \"%s\""
-msgstr "Výsledky hľadania pre „%s“"
-
-msgid "System Memory"
-msgstr "Systémová pamäť"
-
-msgid "Part Number"
-msgstr "Číslo dielu"
-
-msgid "System Information"
-msgstr "Informácie o systéme"
-
-#, python-format
-msgid "Interface: %s"
-msgstr "Rozhranie: %s"
-
-#, python-format
-msgid "Size: %s"
-msgstr "Veľkosť: %s"
-
-msgid "Distribution"
-msgstr "Distribúcia"
-
-#, python-format
-msgid "Kernel: %s"
-msgstr "Jadro: %s"
-
-msgid "No results found"
-msgstr "Nenašli sa žiadne výsledky"
-
-msgid "Try a different search term"
-msgstr "Skúste iný vyhľadávací výraz"
-
-msgid "Copy content to clipboard"
-msgstr "Kopírovať obsah do schránky"
-
-#, python-format
-msgid "... %d more line hidden"
-msgid_plural "... %d more lines hidden"
-msgstr[0] "... ďalších %d riadkov je skrytých"
-msgstr[1] "... ďalší %d riadok je skrytý"
-msgstr[2] "... ďalšie %d riadky sú skryté"
-
-msgid "Show all"
-msgstr "Zobraziť všetko"
-
-msgid "Show less"
-msgstr "Zobraziť menej"
-
-#, python-format
-msgid "Showing all %d line"
-msgid_plural "Showing all %d lines"
-msgstr[0] "Zobrazuje sa všetkých %d riadkov"
-msgstr[1] "Zobrazuje sa %d riadok"
-msgstr[2] "Zobrazujú sa všetky %d riadky"
-
-msgid "No audio information available"
-msgstr "Nie sú k dispozícii žiadne informácie o zvuku"
-
-msgid "USB"
-msgstr "USB"
-
-msgid "PCIe"
-msgstr "PCIe"
-
-msgid "Copy device info"
-msgstr "Kopírovať informácie o zariadení"
-
-msgid "No data available"
-msgstr "Nie sú k dispozícii žiadne údaje"
-
-msgid "No CPU information available"
-msgstr "Nie sú k dispozícii žiadne informácie o CPU"
-
-msgid "Copy CPU info"
-msgstr "Kopírovať informácie o CPU"
-
-msgid "Bogomips"
-msgstr "Bogomips"
-
-msgid "=== Processor ==="
-msgstr "=== Procesor ==="
-
-msgid "Model:"
-msgstr "Model:"
-
-msgid "Cores/Threads:"
-msgstr "Jadrá/vlákna:"
-
-msgid "Architecture:"
-msgstr "Architektúra:"
-
-msgid "Bits:"
-msgstr "Bity:"
-
-msgid "Max Speed:"
-msgstr "Maximálna rýchlosť:"
-
-msgid "L3 Cache:"
-msgstr "Vyrovnávacia pamäť L3:"
-
-msgid "No disk information available"
-msgstr "Nie sú k dispozícii žiadne informácie o diskoch"
-
-msgid "Mounted Partitions"
-msgstr "Pripojené oddiely"
-
-msgid "Mounted at"
-msgstr "Pripojené na"
-
-msgid "No GPU information available"
-msgstr "Nie sú k dispozícii žiadne informácie o GPU"
-
-msgid "No GPU devices found"
-msgstr "Neboli nájdené žiadne zariadenia GPU"
-
-msgid "DPI"
-msgstr "DPI"
-
-msgid "GPU"
-msgstr "GPU"
-
-msgid "Device Type"
-msgstr "Typ zariadenia"
-
-msgid "No memory information available"
-msgstr "Nie sú k dispozícii žiadne informácie o pamäti"
-
-msgid "Total Memory:"
-msgstr "Celková pamäť:"
-
-msgid "Copy memory info"
-msgstr "Kopírovať informácie o pamäti"
-
-msgid "used"
-msgstr "využité"
-
-msgid "ECC"
-msgstr "ECC"
-
-msgid "Swap / ZRAM"
-msgstr "Výmenný priestor / ZRAM"
-
-msgid "Kernel Settings"
-msgstr "Nastavenia jadra"
-
-msgid "Swappiness"
-msgstr "Swappiness"
-
-msgid "Cache Pressure"
-msgstr "Tlak na vyrovnávaciu pamäť"
-
-msgid "ZSwap"
-msgstr "ZSwap"
-
-msgid "Compressor"
-msgstr "Kompresor"
-
-msgid "Priority:"
-msgstr "Priorita:"
-
-msgid "Compression:"
-msgstr "Komprimácia:"
-
-msgid "Device:"
-msgstr "Zariadenie:"
-
-msgid "=== Memory ==="
-msgstr "=== Pamäť ==="
-
-msgid "Usage:"
-msgstr "Použitie:"
-
-msgid "Capacity:"
-msgstr "Kapacita:"
-
-msgid "Modules:"
-msgstr "Moduly:"
-
-msgid "Slots:"
-msgstr "Sloty:"
-
-msgid "No network information available"
-msgstr "Nie sú k dispozícii žiadne informácie o sieti"
-
-msgid "No network devices found"
-msgstr "Neboli nájdené žiadne sieťové zariadenia"
-
-msgid "Unknown Network Device"
-msgstr "Neznáme sieťové zariadenie"
-
-msgid "MAC"
-msgstr "MAC"
-
-msgid "IPv4"
-msgstr "IPv4"
-
-msgid "IPv6"
-msgstr "IPv6"
-
-#, python-brace-format
-msgid "Virtual Networks ({count})"
-msgstr "Virtuálne siete ({count})"
-
-msgid "Virtual"
-msgstr "Virtuálna"
-
-msgid "Type:"
-msgstr "Typ:"
-
-msgid "Driver:"
-msgstr "Ovládač:"
-
-msgid "MAC:"
-msgstr "MAC:"
-
-msgid "IPv4:"
-msgstr "IPv4:"
-
-msgid "IPv6:"
-msgstr "IPv6:"
-
-msgid "Speed:"
-msgstr "Rýchlosť:"
-
-msgid "Bus ID:"
-msgstr "ID zbernice:"
-
 msgid "=== AI Support Context ==="
 msgstr "=== Kontext podpory AI ==="
+
+msgid "Generated"
+msgstr "Vygenerované"
 
 msgid "Paste this below your problem description."
 msgstr "Vložte to pod popis vášho problému."
 
-msgid "[System]"
-msgstr "[Systém]"
+msgid "System"
+msgstr "Systém"
 
-msgid "Desktop:"
-msgstr "Pracovné prostredie:"
+msgid "Distro"
+msgstr "Distro"
 
-msgid "Package Manager:"
-msgstr "Správca balíkov:"
+msgid "Kernel"
+msgstr "Jadro"
 
-msgid "Uptime:"
-msgstr "Doba prevádzky:"
+msgid "Desktop"
+msgstr "Pracovné prostredie"
 
-msgid "[Hardware]"
-msgstr "[Hardvér]"
+msgid "Package Manager"
+msgstr "Správca balíkov"
 
-msgid "CPU:"
-msgstr "CPU:"
+msgid "Install Date"
+msgstr "Dátum inštalácie"
 
-msgid "RAM:"
-msgstr "RAM:"
+msgid "Uptime"
+msgstr "Doba prevádzky"
 
-msgid "GPU:"
-msgstr "GPU:"
+msgid "Hardware"
+msgstr "Hardvér"
 
-#, python-format
-msgid "GPU#%d:"
-msgstr "GPU#%d:"
+msgid "CPU"
+msgstr "CPU"
 
-msgid "Display:"
-msgstr "Zobrazovací server:"
+msgid "RAM"
+msgstr "RAM"
 
-msgid "OpenGL:"
-msgstr "OpenGL:"
+msgid "GPU"
+msgstr "GPU"
 
-msgid "Disk:"
-msgstr "Disk:"
+msgid "Display"
+msgstr "Zobrazovací server"
 
-msgid "Root:"
-msgstr "Koreňový oddiel:"
+msgid "OpenGL"
+msgstr "OpenGL"
 
-msgid "Audio Server:"
-msgstr "Zvukový server:"
+msgid "Disk"
+msgstr "Disk"
 
-msgid "Battery:"
-msgstr "Batéria:"
+msgid "Root Partition"
+msgstr "Koreňový oddiel"
 
-msgid "Machine:"
-msgstr "Počítač:"
+msgid "Audio Server"
+msgstr "Zvukový server"
 
-msgid "[Network & Bluetooth]"
-msgstr "[Sieť a Bluetooth]"
+msgid "Battery"
+msgstr "Batéria"
 
-msgid "Bluetooth:"
-msgstr "Bluetooth:"
+msgid "Machine"
+msgstr "Počítač"
+
+msgid "Network & Bluetooth"
+msgstr "Sieť a Bluetooth"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
@@ -1410,14 +91,17 @@ msgstr "Wi-Fi"
 msgid "Ethernet"
 msgstr "Ethernet"
 
-msgid "[Drivers]"
-msgstr "[Ovládače]"
+msgid "Network"
+msgstr "Sieť"
+
+msgid "Drivers"
+msgstr "Ovládače"
 
 msgid "mhwd:"
 msgstr "mhwd:"
 
-msgid "Kernels:"
-msgstr "Jadrá:"
+msgid "Kernels"
+msgstr "Jadrá"
 
 msgid "[PCI Bus — lspci]"
 msgstr "[PCI zbernica — lspci]"
@@ -1431,9 +115,6 @@ msgstr "[Posledné chyby — dmesg]"
 msgid "[Recent Errors — journal]"
 msgstr "[Posledné chyby — denník]"
 
-msgid "Network & Bluetooth"
-msgstr "Sieť a Bluetooth"
-
 msgid "Wi-Fi, Ethernet, Bluetooth pairing/audio."
 msgstr "Wi-Fi, Ethernet, párovanie Bluetooth/zvuk."
 
@@ -1442,6 +123,9 @@ msgstr "Grafika a zobrazenie"
 
 msgid "GPU drivers, hybrid graphics, scaling, multi-monitor."
 msgstr "Ovládače GPU, hybridná grafika, škálovanie, viac monitorov."
+
+msgid "Audio"
+msgstr "Zvuk"
 
 msgid "Sound, microphone, PipeWire/PulseAudio."
 msgstr "Zvuk, mikrofón, PipeWire/PulseAudio."
@@ -1668,3 +352,1085 @@ msgstr "Všeobecný problém (úplný prehľad systému)"
 
 msgid "Anything not covered — includes full report"
 msgstr "Čokoľvek, čo nie je pokryté — obsahuje úplnú správu"
+
+msgid "Skip to content"
+msgstr "Preskočiť na obsah"
+
+msgid "Hardware Report"
+msgstr "Správa o hardvéri"
+
+msgid "Search sections..."
+msgstr "Hľadať sekcie..."
+
+msgid "Visit BigLinux website"
+msgstr "Navštívte webovú stránku BigLinux"
+
+msgid "Main Navigation"
+msgstr "Hlavná navigácia"
+
+msgid ""
+"View device info on Linux Hardware Database\n"
+"See driver compatibility and troubleshooting tips"
+msgstr ""
+"Zobraziť informácie o zariadení v databáze hardvéru Linuxu\n"
+"Pozrite si kompatibilitu ovládača a tipy na riešenie problémov"
+
+msgid "info"
+msgstr "informácie"
+
+msgid "Usage Overview"
+msgstr "Prehľad využitia"
+
+msgid "Memory RAM"
+msgstr "Pamäť RAM"
+
+msgid "Used"
+msgstr "Použité"
+
+msgid "Size"
+msgstr "Veľkosť"
+
+msgid "Free"
+msgstr "Voľné"
+
+msgid "System Info"
+msgstr "Informácie o systéme"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "Cache"
+msgstr "Vyrovnávacia pamäť"
+
+msgid "Technical Details"
+msgstr "Technické podrobnosti"
+
+msgid "Thread"
+msgstr "Vlákno"
+
+msgid "Thread Speeds"
+msgstr "Rýchlosti vlákien"
+
+msgid "CPU Flags"
+msgstr "Príznaky CPU"
+
+msgid "CPU Vulnerabilities"
+msgstr "Zraniteľnosti CPU"
+
+msgid "Advanced Information"
+msgstr "Pokročilé informácie"
+
+msgid "No graphics devices found"
+msgstr "Neboli nájdené žiadne grafické zariadenia"
+
+msgid "Unknown GPU"
+msgstr "Neznáma GPU"
+
+msgid "Monitors"
+msgstr "Monitory"
+
+msgid "N/A"
+msgstr "N/A"
+
+msgid "Memory Usage"
+msgstr "Využitie pamäte"
+
+msgid "Total"
+msgstr "Celkom"
+
+msgid "General Information"
+msgstr "Všeobecné informácie"
+
+msgid "Memory Modules"
+msgstr "Pamäťové moduly"
+
+msgid "No storage drives found"
+msgstr "Neboli nájdené žiadne úložné disky"
+
+msgid "Total Storage"
+msgstr "Celková kapacita úložiska"
+
+msgid "Storage Devices"
+msgstr "Úložné zariadenia"
+
+msgid "Unknown Drive"
+msgstr "Neznámy disk"
+
+msgid "Disk Partitions"
+msgstr "Diskové oddiely"
+
+msgid "No audio devices found"
+msgstr "Neboli nájdené žiadne zvukové zariadenia"
+
+msgid "No network interfaces found"
+msgstr "Neboli nájdené žiadne sieťové rozhrania"
+
+#, python-brace-format
+msgid "Virtual Networks ({count})"
+msgstr "Virtuálne siete ({count})"
+
+msgid "No battery detected (Desktop system)"
+msgstr "Žiadna batéria nebola zistená (desktopový systém)"
+
+msgid "No Bluetooth devices found"
+msgstr "Neboli nájdené žiadne zariadenia Bluetooth"
+
+msgid "Connected Devices"
+msgstr "Pripojené zariadenia"
+
+msgid "USB Hubs & Controllers"
+msgstr "USB rozbočovače a radiče"
+
+msgid "No USB devices found"
+msgstr "Neboli nájdené žiadne zariadenia USB"
+
+#, python-brace-format
+msgid "System USB Controllers ({count} device)"
+msgid_plural "System USB Controllers ({count} devices)"
+msgstr[0] "Systémové radiče USB ({count} zariadení)"
+msgstr[1] "Systémové radiče USB ({count} zariadenie)"
+msgstr[2] "Systémové radiče USB ({count} zariadenia)"
+
+msgid "No PCI devices found"
+msgstr "Neboli nájdené žiadne zariadenia PCI"
+
+#, python-brace-format
+msgid "System Controllers & Bridges ({count} device)"
+msgid_plural "System Controllers & Bridges ({count} devices)"
+msgstr[0] "Systémové radiče a mosty ({count} zariadení)"
+msgstr[1] "Systémové radiče a mosty ({count} zariadenie)"
+msgstr[2] "Systémové radiče a mosty ({count} zariadenia)"
+
+msgid "No webcams found"
+msgstr "Neboli nájdené žiadne webkamery"
+
+msgid "No printers configured"
+msgstr "Nie sú nakonfigurované žiadne tlačiarne"
+
+msgid "Printing"
+msgstr "Tlačí"
+
+msgid "Disabled"
+msgstr "Zakázaná"
+
+msgid "Idle"
+msgstr "Nečinná"
+
+msgid "Default"
+msgstr "Predvolená"
+
+msgid "Printer Details"
+msgstr "Podrobnosti o tlačiarni"
+
+msgid "No sensors detected"
+msgstr "Neboli zistené žiadne senzory"
+
+msgid "System Temperatures"
+msgstr "Teploty systému"
+
+msgid "Fan Speeds"
+msgstr "Rýchlosti ventilátorov"
+
+msgid "Detailed Sensor Data (sensors)"
+msgstr "Podrobné údaje senzorov (sensors)"
+
+msgid "No additional information available"
+msgstr "Nie sú k dispozícii žiadne ďalšie informácie"
+
+msgid "Mounted on"
+msgstr "Pripojené do"
+
+msgid "Upload timed out. Please check your internet connection and try again."
+msgstr ""
+"Čas nahrávania vypršal. Skontrolujte svoje internetové pripojenie a skúste "
+"to znova."
+
+msgid "The curl command was not found. Please install curl."
+msgstr "Príkaz curl nebol nájdený. Prosím, nainštalujte curl."
+
+msgid "Failed to upload the file. Please check your internet connection."
+msgstr "Nahrávanie súboru zlyhalo. Skontrolujte svoje internetové pripojenie."
+
+msgid "The server did not return a valid URL. Please try again."
+msgstr "Server nevrátil platnú URL adresu. Skúste to prosím znova."
+
+msgid ""
+"The filebin.net service is temporarily under maintenance. Please try again "
+"in a few minutes or use the HTML export option."
+msgstr ""
+"Služba filebin.net je dočasne mimo prevádzky. Skúste to znova o niekoľko "
+"minút alebo použite možnosť exportu do HTML."
+
+msgid ""
+"The filebin.net server is temporarily unavailable. Please try again later or "
+"use the HTML export option."
+msgstr ""
+"Server filebin.net je dočasne nedostupný. Skúste to znova neskôr alebo "
+"použite možnosť exportu do HTML."
+
+msgid ""
+"The filebin.net server returned an unexpected response. Please try again "
+"later or use the HTML export option."
+msgstr ""
+"Server filebin.net vrátil neočakávanú odpoveď. Skúste to znova neskôr alebo "
+"použite možnosť exportu do HTML."
+
+#, python-brace-format
+msgid "{label}:"
+msgstr "{label}:"
+
+msgid ""
+"Upload the hardware report, without serial numbers, MAC or IP addresses, to "
+"filebin.net and print its link"
+msgstr ""
+"Nahrať správu o hardvéri bez sériových čísel a adries MAC či IP na "
+"filebin.net a vypísať jej odkaz"
+
+msgid ""
+"Save the hardware report, without serial numbers, MAC or IP addresses, to "
+"FILE"
+msgstr ""
+"Uložiť správu o hardvéri bez sériových čísel a adries MAC či IP do súboru "
+"SÚBOR"
+
+msgid "FILE"
+msgstr "SÚBOR"
+
+msgid ""
+"View detailed hardware information and share diagnostic reports.\n"
+"\n"
+"Collect comprehensive system data including CPU, GPU, memory, storage, "
+"network, and more. Export reports to HTML or share online."
+msgstr ""
+"Zobrazte podrobné informácie o hardvéri a zdieľajte diagnostické správy.\n"
+"\n"
+"Zbierajte komplexné systémové údaje vrátane CPU, GPU, pamäte, úložiska, "
+"siete a ďalších. Exportujte správy do formátu HTML alebo zdieľajte online."
+
+msgid "Special Thanks"
+msgstr "Špeciálne poďakovanie"
+
+#, python-brace-format
+msgid ""
+"<p>Big Hardware Info {version} - Complete Rewrite:</p><ul><li>Comprehensive "
+"hardware detection</li><li>Export to HTML with modern design</li><li>Online "
+"sharing via filebin.net</li><li>Syntax highlighting for system files</"
+"li><li>USB/PCIe device distinction</li></ul>"
+msgstr ""
+"<p>Big Hardware Info {version} – kompletné prepracovanie:</"
+"p><ul><li>Komplexná detekcia hardvéru</li><li>Export do HTML s moderným "
+"dizajnom</li><li>Online zdieľanie cez filebin.net</li><li>Zvýrazňovanie "
+"syntaxe systémových súborov</li><li>Rozlíšenie zariadení USB a PCIe</li></ul>"
+
+msgid "Summary"
+msgstr "Súhrn"
+
+msgid "AI Help"
+msgstr "Pomoc AI"
+
+msgid "Processor"
+msgstr "Procesor"
+
+msgid "Graphics"
+msgstr "Grafika"
+
+msgid "Webcams"
+msgstr "Webkamery"
+
+msgid "Motherboard"
+msgstr "Základná doska"
+
+msgid "Memory"
+msgstr "Pamäť"
+
+msgid "Storage"
+msgstr "Úložisko"
+
+msgid "USB Components"
+msgstr "Komponenty USB"
+
+msgid "PCI Devices"
+msgstr "PCI zariadenia"
+
+msgid "Printers"
+msgstr "Tlačiarne"
+
+msgid "Sensors"
+msgstr "Senzory"
+
+msgid "More Info"
+msgstr "Ďalšie informácie"
+
+msgid "Unknown Device"
+msgstr "Neznáme zariadenie"
+
+msgid "Category"
+msgstr "Kategória"
+
+msgid "Driver"
+msgstr "Ovládač"
+
+msgid "Kernel Module"
+msgstr "Modul jadra"
+
+msgid "Class ID"
+msgstr "ID triedy"
+
+msgid "Bus ID"
+msgstr "ID zbernice"
+
+msgid "Chip ID"
+msgstr "ID čipu"
+
+msgid "Rev"
+msgstr "Rev"
+
+#, python-format
+msgid "%(cores)s cores, %(threads)s threads"
+msgstr "Jadrá: %(cores)s, vlákna: %(threads)s"
+
+#, python-format
+msgid "%(base)s/%(boost)s MHz (base/boost)"
+msgstr "%(base)s/%(boost)s MHz (základná/boost)"
+
+#, python-format
+msgid "Max: %s MHz"
+msgstr "Max.: %s MHz"
+
+msgid "Cores"
+msgstr "Jadrá"
+
+msgid "Architecture"
+msgstr "Architektúra"
+
+msgid "Bits"
+msgstr "Bity"
+
+msgid "Speed"
+msgstr "Rýchlosť"
+
+msgid "Generation"
+msgstr "Generácia"
+
+msgid "Process"
+msgstr "Výrobný proces"
+
+msgid "Built"
+msgstr "Vyrobené"
+
+msgid "Scaling"
+msgstr "Škálovanie"
+
+msgid "Type"
+msgstr "Typ"
+
+msgid "Family"
+msgstr "Rodina"
+
+msgid "Model ID"
+msgstr "ID modelu"
+
+msgid "Stepping"
+msgstr "Stepping"
+
+msgid "Microcode"
+msgstr "Mikrokód"
+
+msgid "Shared"
+msgstr "Zdieľaná"
+
+msgid "Vendor"
+msgstr "Dodávateľ"
+
+msgid "Driver Version"
+msgstr "Verzia ovládača"
+
+msgid "Video Memory"
+msgstr "Video pamäť"
+
+msgid "Active Ports"
+msgstr "Aktívne porty"
+
+msgid "Empty Ports"
+msgstr "Prázdne porty"
+
+msgid "Monitor"
+msgstr "Monitor"
+
+msgid "Model"
+msgstr "Model"
+
+msgid "Resolution"
+msgstr "Rozlíšenie"
+
+msgid "Refresh Rate"
+msgstr "Obnovovacia frekvencia"
+
+msgid "Diagonal"
+msgstr "Diagonála"
+
+msgid "Aspect Ratio"
+msgstr "Pomer strán"
+
+msgid "Gamma"
+msgstr "Gamma"
+
+msgid "Built Year"
+msgstr "Rok výroby"
+
+msgid "Max Resolution"
+msgstr "Maximálne rozlíšenie"
+
+msgid "Min Resolution"
+msgstr "Minimálne rozlíšenie"
+
+msgid "Serial"
+msgstr "Sériové číslo"
+
+msgid "Mapped"
+msgstr "Výstup"
+
+msgid "Version"
+msgstr "Verzia"
+
+msgid "Layers"
+msgstr "Vrstvy"
+
+msgid "Device"
+msgstr "Zariadenie"
+
+msgid "Device Type"
+msgstr "Typ zariadenia"
+
+msgid "Display Server"
+msgstr "Zobrazovací server"
+
+msgid "With"
+msgstr "S použitím"
+
+msgid "Compositor"
+msgstr "Kompozitor"
+
+msgid "Driver Loaded"
+msgstr "Načítaný ovládač"
+
+msgid "Compatibility"
+msgstr "Kompatibilita"
+
+msgid "GLX Version"
+msgstr "Verzia GLX"
+
+msgid "Direct Render"
+msgstr "Priame vykreslenie"
+
+msgid "Renderer"
+msgstr "Renderer"
+
+msgid "Platforms"
+msgstr "Platformy"
+
+msgid "Capacity"
+msgstr "Kapacita"
+
+msgid "Modules"
+msgstr "Moduly"
+
+msgid "Slots"
+msgstr "Sloty"
+
+msgid "Max Module Size"
+msgstr "Maximálna veľkosť modulu"
+
+#, python-format
+msgid "%(actual)s (Spec: %(spec)s)"
+msgstr "%(actual)s (Špecifikácia: %(spec)s)"
+
+msgid "Unknown"
+msgstr "Neznáme"
+
+msgid "Slot"
+msgstr "Slot"
+
+msgid "Volts"
+msgstr "Volty"
+
+msgid "Manufacturer"
+msgstr "Výrobca"
+
+msgid "Part Number"
+msgstr "Číslo dielu"
+
+msgid "Lanes"
+msgstr "Linky"
+
+msgid "Temp"
+msgstr "Teplota"
+
+msgid "Firmware"
+msgstr "Firmvér"
+
+msgid "Hostname"
+msgstr "Názov hostiteľa"
+
+msgid "Window Manager"
+msgstr "Správca okien"
+
+msgid "Shell"
+msgstr "Shell"
+
+msgid "Terminal"
+msgstr "Terminál"
+
+msgid "Init System"
+msgstr "Systém init"
+
+msgid "Session Type"
+msgstr "Typ relácie"
+
+msgid "Display Manager"
+msgstr "Správca displeja"
+
+msgid "Processes"
+msgstr "Procesy"
+
+msgid "Packages"
+msgstr "Balíky"
+
+msgid "Locale"
+msgstr "Lokalizácia"
+
+msgid "BIOS Vendor"
+msgstr "Dodávateľ BIOSu"
+
+msgid "BIOS Version"
+msgstr "Verzia BIOSu"
+
+msgid "BIOS Date"
+msgstr "Dátum BIOSu"
+
+msgid "Board Serial"
+msgstr "Sériové číslo dosky"
+
+msgid "Charging"
+msgstr "Nabíja sa"
+
+msgid "Discharging"
+msgstr "Vybíja sa"
+
+msgid "Full"
+msgstr "Nabitá"
+
+msgid "Not charging"
+msgstr "Nenabíja sa"
+
+msgid "Condition"
+msgstr "Kondícia"
+
+msgid "Cycles"
+msgstr "Cykly"
+
+msgid "Voltage"
+msgstr "Napätie"
+
+msgid "Min Voltage"
+msgstr "Minimálne napätie"
+
+msgid "Unknown Audio Device"
+msgstr "Neznáme zvukové zariadenie"
+
+msgid "Unknown Network Device"
+msgstr "Neznáme sieťové zariadenie"
+
+msgid "Interface"
+msgstr "Rozhranie"
+
+msgid "Unknown Bluetooth Device"
+msgstr "Neznáme zariadenie Bluetooth"
+
+msgid "Class"
+msgstr "Trieda"
+
+msgid "Mode"
+msgstr "Režim"
+
+msgid "Ports"
+msgstr "Porty"
+
+msgid "Power"
+msgstr "Odber"
+
+msgid "Device ID"
+msgstr "ID zariadenia"
+
+msgid "Bus"
+msgstr "Zbernica"
+
+msgid "Format"
+msgstr "Formát"
+
+msgid "Colorspace"
+msgstr "Farebný priestor"
+
+msgid "Max FPS"
+msgstr "Max FPS"
+
+msgid "No SDIO devices detected"
+msgstr "Neboli zistené žiadne zariadenia SDIO"
+
+msgid "SDIO"
+msgstr "SDIO"
+
+msgid "Mhwd driver"
+msgstr "Ovládač Mhwd"
+
+msgid "Mhwd kernel"
+msgstr "Jadro Mhwd"
+
+msgid "Cmdline"
+msgstr "Príkazový riadok jadra"
+
+msgid "ACPI Interrupts"
+msgstr "ACPI prerušenia"
+
+msgid "dmesg (errors)"
+msgstr "dmesg (chyby)"
+
+msgid "journalctl (errors)"
+msgstr "journalctl (chyby)"
+
+msgid "Collecting Administrator Data"
+msgstr "Zber údajov s oprávneniami správcu"
+
+msgid "Reading the hardware details only the administrator can see..."
+msgstr "Načítavajú sa podrobnosti o hardvéri, ktoré môže vidieť iba správca..."
+
+msgid "Hide"
+msgstr "Skryť"
+
+msgid "Failed to collect admin data"
+msgstr "Nepodarilo sa zozbierať údaje s oprávneniami správcu"
+
+msgid "Could not collect the data that needs administrator access."
+msgstr "Nepodarilo sa zozbierať údaje, ktoré vyžadujú prístup správcu."
+
+msgid "Close"
+msgstr "Zavrieť"
+
+msgid "Admin Access Unavailable"
+msgstr "Prístup správcu nie je k dispozícii"
+
+msgid "The pkexec command is not available on this system."
+msgstr "Príkaz pkexec nie je na tomto systéme k dispozícii."
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Copy to clipboard"
+msgstr "Kopírovať do schránky"
+
+msgid "Copied to clipboard"
+msgstr "Skopírované do schránky"
+
+msgid "Copy device info"
+msgstr "Kopírovať informácie o zariadení"
+
+msgid "Share Report Online"
+msgstr "Zdieľať správu online"
+
+msgid ""
+"Your hardware report will be uploaded to filebin.net, a public file hosting "
+"service.\n"
+"\n"
+"The generated link will be publicly accessible for 7 days."
+msgstr ""
+"Vaša správa o hardvéri bude nahraná na filebin.net, verejnú službu na "
+"hosťovanie súborov.\n"
+"\n"
+"Vygenerovaný odkaz bude verejne prístupný 7 dní."
+
+msgid "Export Hardware Report"
+msgstr "Exportovať správu o hardvéri"
+
+msgid "Your hardware report will be saved as an HTML file."
+msgstr "Vaša správa o hardvéri bude uložená ako súbor HTML."
+
+msgid ""
+"Sensitive data (serial numbers, MAC addresses) can be included. For privacy, "
+"it's recommended to exclude them when sharing."
+msgstr ""
+"Citlivé údaje (sériové čísla, MAC adresy) môžu byť zahrnuté. Pre ochranu "
+"súkromia sa odporúča vylúčiť ich pri zdieľaní."
+
+msgid "Include sensitive information"
+msgstr "Zahrnúť citlivé informácie"
+
+msgid "Cancel"
+msgstr "Zrušiť"
+
+msgid "Share"
+msgstr "Zdieľať"
+
+msgid "Export"
+msgstr "Exportovať"
+
+msgid "HTML files"
+msgstr "HTML súbory"
+
+msgid "Uploading Report"
+msgstr "Nahrávanie správy"
+
+msgid "Generating and uploading your hardware report..."
+msgstr "Generovanie a nahrávanie vašej správy o hardvéri..."
+
+msgid "Nothing Was Shared"
+msgstr "Nič sa nezdieľalo"
+
+msgid "Report Uploaded Successfully"
+msgstr "Správa bola úspešne nahraná"
+
+msgid "Your report has been uploaded. The link is available for 7 days."
+msgstr "Vaša správa bola nahraná. Odkaz je k dispozícii 7 dní."
+
+msgid "Copy URL to clipboard"
+msgstr "Kopírovať URL do schránky"
+
+msgid "Tip: Click the copy button or select the URL to copy it."
+msgstr "Tip: URL skopírujete tlačidlom kopírovania alebo jej označením."
+
+msgid "Open in Browser"
+msgstr "Otvoriť v prehliadači"
+
+msgid "Upload Failed"
+msgstr "Nahrávanie zlyhalo"
+
+msgid ""
+"Could not upload the report:\n"
+"\n"
+msgstr ""
+"Nemožno nahrať správu:\n"
+"\n"
+
+msgid "Exporting Report"
+msgstr "Exportuje sa správa"
+
+msgid "Collecting the hardware data and writing the report..."
+msgstr "Zbierajú sa údaje o hardvéri a zapisuje sa správa..."
+
+msgid "Export Failed"
+msgstr "Export zlyhal"
+
+msgid ""
+"Could not export the report:\n"
+"\n"
+msgstr ""
+"Nemožno exportovať správu:\n"
+"\n"
+
+msgid "Report Exported"
+msgstr "Správa exportovaná"
+
+msgid ""
+"Report saved successfully to:\n"
+"\n"
+msgstr ""
+"Správa bola úspešne uložená do:\n"
+"\n"
+
+#, python-format
+msgid "About %s"
+msgstr "O aplikácii %s"
+
+msgid "Categories"
+msgstr "Kategórie"
+
+msgid "Refresh hardware information (Ctrl+R)"
+msgstr "Obnoviť informácie o hardvéri (Ctrl+R)"
+
+msgid "Collect restricted data (requires admin)"
+msgstr "Zozbierať údaje s obmedzeným prístupom (vyžaduje oprávnenia správcu)"
+
+msgid "Search..."
+msgstr "Hľadať..."
+
+msgid "Export Report"
+msgstr "Exportovať správu"
+
+msgid "Share Online"
+msgstr "Zdieľať online"
+
+msgid "About"
+msgstr "O aplikácii"
+
+msgid "Main Menu"
+msgstr "Hlavná ponuka"
+
+msgid "Collecting hardware information..."
+msgstr "Zbieranie informácií o hardvéri..."
+
+msgid "This section could not be shown."
+msgstr "Túto sekciu sa nepodarilo zobraziť."
+
+msgid "Failed to open browser"
+msgstr "Nepodarilo sa otvoriť prehliadač"
+
+msgid "Requires Administrator"
+msgstr "Vyžaduje oprávnenia správcu"
+
+#, python-brace-format
+msgid "Click to run as administrator and show {field}"
+msgstr "Kliknutím spustíte s oprávneniami správcu a zobrazíte: {field}"
+
+msgid "Administrator Access Required"
+msgstr "Vyžaduje sa prístup správcu"
+
+msgid ""
+"Some hardware information requires administrator privileges to access. Do "
+"you want to reload with elevated access?"
+msgstr ""
+"Niektoré informácie o hardvéri sú prístupné iba s oprávneniami správcu. "
+"Chcete ich znova načítať so zvýšenými oprávneniami?"
+
+msgid "Reload as Admin"
+msgstr "Znova načítať ako správca"
+
+msgid "Copy category data to clipboard"
+msgstr "Kopírovať údaje kategórie do schránky"
+
+#, python-format
+msgid "Show prompt list (%d available)"
+msgstr "Zobraziť zoznam výziev (dostupné: %d)"
+
+msgid "AI Help — Ready Prompts"
+msgstr "Pomoc AI — pripravené výzvy"
+
+#, python-format
+msgid ""
+"%(n)d ready prompts for common Linux desktop issues (Wi-Fi, suspend, GPU, "
+"audio, updates…). Click a row to review and copy. Replies in %(lang)s; "
+"sensitive data (MAC, IP, serial) is removed before sharing."
+msgstr ""
+"Pripravené výzvy na bežné problémy Linuxu na počítači (Wi-Fi, uspanie, GPU, "
+"zvuk, aktualizácie…): %(n)d. Kliknutím na riadok si výzvu prezriete a "
+"skopírujete. Odpovede v jazyku %(lang)s; citlivé údaje (MAC, IP, sériové "
+"číslo) sa pred zdieľaním odstránia."
+
+msgid "Filter prompts (e.g. wifi, suspend, nvidia, pacman)…"
+msgstr "Filtrovať výzvy (napr. wifi, uspanie, nvidia, pacman)…"
+
+msgid "Copy prompt to clipboard"
+msgstr "Kopírovať výzvu do schránky"
+
+msgid "Open editor / preview"
+msgstr "Otvoriť editor / náhľad"
+
+#, python-format
+msgid "Edit the <fill in> placeholders, then press Copy. Reply in %(lang)s."
+msgstr ""
+"Upravte zástupné značky <fill in> a potom stlačte Kopírovať. Odpoveď v "
+"jazyku %(lang)s."
+
+msgid "Reset"
+msgstr "Resetovať"
+
+msgid "Restore the original template"
+msgstr "Obnoviť pôvodnú šablónu"
+
+msgid "Copy"
+msgstr "Kopírovať"
+
+msgid "No Bluetooth devices detected"
+msgstr "Neboli zistené žiadne zariadenia Bluetooth"
+
+msgid "No motherboard information available"
+msgstr "Nie sú k dispozícii žiadne informácie o základnej doske"
+
+msgid "No PCI devices detected"
+msgstr "Neboli zistené žiadne zariadenia PCI"
+
+msgid "Hardware Devices"
+msgstr "Hardvérové zariadenia"
+
+msgid "Configure printers in System Settings"
+msgstr "Nastavte tlačiarne v systémových nastaveniach"
+
+msgid "No sensor data available"
+msgstr "Nie sú k dispozícii žiadne údaje senzorov"
+
+msgid ""
+"Save a complete HTML report of your hardware to share with support or keep "
+"for reference."
+msgstr ""
+"Uložte kompletnú správu o hardvéri vo formáte HTML, ktorú môžete zdieľať s "
+"podporou alebo si ju ponechať na neskoršie použitie."
+
+msgid ""
+"Upload your hardware report to get a shareable link for forums or support "
+"tickets."
+msgstr ""
+"Nahrajte správu o hardvéri a získate odkaz na zdieľanie vo fórach alebo v "
+"žiadostiach o podporu."
+
+msgid "Usage"
+msgstr "Použitie"
+
+msgid "No system information available"
+msgstr "Nie sú k dispozícii žiadne informácie o systéme"
+
+msgid "Compilers"
+msgstr "Kompilátory"
+
+msgid "Flatpak Packages"
+msgstr "Flatpak balíky"
+
+msgid "Linux"
+msgstr "Linux"
+
+msgid "Top Processes"
+msgstr "Najnáročnejšie procesy"
+
+msgid "CPU Usage"
+msgstr "Využitie CPU"
+
+msgid "Packages & Repositories"
+msgstr "Balíky a repozitáre"
+
+msgid "Active Repositories"
+msgstr "Aktívne repozitáre"
+
+#, python-brace-format
+msgid "{count} port"
+msgid_plural "{count} ports"
+msgstr[0] "{count} portov"
+msgstr[1] "{count} port"
+msgstr[2] "{count} porty"
+
+msgid "No webcams detected"
+msgstr "Neboli zistené žiadne webkamery"
+
+#, python-format
+msgid "Driver: %s"
+msgstr "Ovládač: %s"
+
+#, python-format
+msgid "Search Results for \"%s\""
+msgstr "Výsledky hľadania pre „%s“"
+
+msgid "System Memory"
+msgstr "Systémová pamäť"
+
+msgid "System Information"
+msgstr "Informácie o systéme"
+
+#, python-format
+msgid "Interface: %s"
+msgstr "Rozhranie: %s"
+
+#, python-format
+msgid "Size: %s"
+msgstr "Veľkosť: %s"
+
+msgid "Distribution"
+msgstr "Distribúcia"
+
+#, python-format
+msgid "Kernel: %s"
+msgstr "Jadro: %s"
+
+msgid "No results found"
+msgstr "Nenašli sa žiadne výsledky"
+
+msgid "Try a different search term"
+msgstr "Skúste iný vyhľadávací výraz"
+
+msgid "Copy content to clipboard"
+msgstr "Kopírovať obsah do schránky"
+
+#, python-format
+msgid "... %d more line hidden"
+msgid_plural "... %d more lines hidden"
+msgstr[0] "... ďalších %d riadkov je skrytých"
+msgstr[1] "... ďalší %d riadok je skrytý"
+msgstr[2] "... ďalšie %d riadky sú skryté"
+
+msgid "Show all"
+msgstr "Zobraziť všetko"
+
+msgid "Show less"
+msgstr "Zobraziť menej"
+
+#, python-format
+msgid "Showing all %d line"
+msgid_plural "Showing all %d lines"
+msgstr[0] "Zobrazuje sa všetkých %d riadkov"
+msgstr[1] "Zobrazuje sa %d riadok"
+msgstr[2] "Zobrazujú sa všetky %d riadky"
+
+msgid "No audio information available"
+msgstr "Nie sú k dispozícii žiadne informácie o zvuku"
+
+msgid "No data available"
+msgstr "Nie sú k dispozícii žiadne údaje"
+
+msgid "No CPU information available"
+msgstr "Nie sú k dispozícii žiadne informácie o CPU"
+
+msgid "Copy CPU info"
+msgstr "Kopírovať informácie o CPU"
+
+msgid "No disk information available"
+msgstr "Nie sú k dispozícii žiadne informácie o diskoch"
+
+msgid "Mounted Partitions"
+msgstr "Pripojené oddiely"
+
+msgid "Mounted at"
+msgstr "Pripojené na"
+
+msgid "No GPU information available"
+msgstr "Nie sú k dispozícii žiadne informácie o GPU"
+
+msgid "No GPU devices found"
+msgstr "Neboli nájdené žiadne zariadenia GPU"
+
+msgid "No memory information available"
+msgstr "Nie sú k dispozícii žiadne informácie o pamäti"
+
+msgid "Total Memory"
+msgstr "Celková pamäť"
+
+msgid "Copy memory info"
+msgstr "Kopírovať informácie o pamäti"
+
+#, python-brace-format
+msgid "{percent}% in use"
+msgstr "Využité: {percent} %"
+
+msgid "Swap / ZRAM"
+msgstr "Výmenný priestor / ZRAM"
+
+msgid "Kernel Settings"
+msgstr "Nastavenia jadra"
+
+msgid "Swappiness"
+msgstr "Swappiness"
+
+msgid "Cache Pressure"
+msgstr "Tlak na vyrovnávaciu pamäť"
+
+msgid "ZSwap"
+msgstr "ZSwap"
+
+msgid "Compressor"
+msgstr "Kompresor"
+
+msgid "Priority"
+msgstr "Priorita"
+
+msgid "Compression"
+msgstr "Komprimácia"
+
+msgid "No network information available"
+msgstr "Nie sú k dispozícii žiadne informácie o sieti"
+
+msgid "No network devices found"
+msgstr "Neboli nájdené žiadne sieťové zariadenia"

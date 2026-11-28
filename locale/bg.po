@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-hardware-info\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 19:34-0300\n"
+"POT-Creation-Date: 2026-11-27 21:52-0300\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: bg\n"
@@ -16,1393 +16,74 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: attranslate\n"
 
-msgid "Skip to content"
-msgstr "Към съдържанието"
-
-msgid "Hardware Report"
-msgstr "Отчет за хардуера"
-
-msgid "Search sections..."
-msgstr "Търсене на секции..."
-
-msgid "Generated:"
-msgstr "Генерирано:"
-
-msgid "Visit BigLinux website"
-msgstr "Посетете уебсайта на BigLinux"
-
-msgid "Main Navigation"
-msgstr "Основна навигация"
-
-msgid "Usage Overview"
-msgstr "Общ преглед на използването"
-
-msgid "Memory RAM:"
-msgstr "Памет RAM:"
-
-msgid "Used:"
-msgstr "Използвано:"
-
-msgid "Root Partition:"
-msgstr "Коренов дял:"
-
-msgid "Size:"
-msgstr "Размер:"
-
-msgid "Free:"
-msgstr "Свободно:"
-
-msgid "System Info"
-msgstr "Информация за системата"
-
-msgid "Distro"
-msgstr "Дистрибуция"
-
-msgid "Video"
-msgstr "Видео"
-
-msgid "Install Date"
-msgstr "Дата на инсталиране"
-
-msgid "Kernel"
-msgstr "Ядро"
-
-msgid "Cores"
-msgstr "Ядра"
-
-#, python-format
-msgid "%(cores)s cores, %(threads)s threads"
-msgstr "Ядра: %(cores)s, нишки: %(threads)s"
-
-msgid "Architecture"
-msgstr "Архитектура"
-
-msgid "Bits"
-msgstr "Битове"
-
-msgid "Speed"
-msgstr "Скорост"
-
-msgid "Generation"
-msgstr "Поколение"
-
-msgid "Process"
-msgstr "Технологичен процес"
-
-msgid "Built"
-msgstr "Произведен"
-
-msgid "Scaling"
-msgstr "Мащабиране"
-
-msgid "Cache"
-msgstr "Кеш"
-
-msgid "Type"
-msgstr "Тип"
-
-msgid "Family"
-msgstr "Семейство"
-
-msgid "Model ID"
-msgstr "Идентификатор на модела"
-
-msgid "Stepping"
-msgstr "Stepping"
-
-msgid "Microcode"
-msgstr "Микрокод"
-
-msgid "Technical Details"
-msgstr "Технически детайли"
-
-msgid "Thread"
-msgstr "Нишка"
-
-msgid "Thread Speeds"
-msgstr "Скорости на нишките"
-
-msgid "CPU Flags"
-msgstr "CPU флагове"
-
-msgid "CPU Vulnerabilities"
-msgstr "Уязвимости на процесора"
-
-msgid "Advanced Information"
-msgstr "Разширена информация"
-
-msgid "No graphics devices found"
-msgstr "Не са намерени графични устройства"
-
-msgid "Shared"
-msgstr "Споделена"
-
-msgid "Vendor"
-msgstr "Доставчик"
-
-msgid "Driver"
-msgstr "Драйвер"
-
-msgid "Driver Version"
-msgstr "Версия на драйвера"
-
-msgid "Video Memory"
-msgstr "Видео памет"
-
-msgid "Bus ID"
-msgstr "Идентификатор на шина"
-
-msgid "Chip ID"
-msgstr "Идентификатор на чипа"
-
-msgid "Active Ports"
-msgstr "Активни портове"
-
-msgid "Empty Ports"
-msgstr "Празни портове"
-
-msgid "Unknown GPU"
-msgstr "Неизвестен GPU"
-
-msgid "Monitors"
-msgstr "Монитори"
-
-msgid "Monitor"
-msgstr "Монитор"
-
-msgid "Model"
-msgstr "Модел"
-
-msgid "Resolution"
-msgstr "Разделителна способност"
-
-msgid "Refresh Rate"
-msgstr "Честота на опресняване"
-
-msgid "Size"
-msgstr "Размер"
-
-msgid "Diagonal"
-msgstr "Диагонал"
-
-msgid "Aspect Ratio"
-msgstr "Съотношение на страните"
-
-msgid "Gamma"
-msgstr "Гама"
-
-msgid "Built Year"
-msgstr "Година на производство"
-
-msgid "Max Resolution"
-msgstr "Максимална разделителна способност"
-
-msgid "Min Resolution"
-msgstr "Минимална разделителна способност"
-
-msgid "Serial"
-msgstr "Сериен номер"
-
-msgid "Mapped"
-msgstr "Съпоставен"
-
-msgid "Display"
-msgstr "Дисплей"
-
-msgid "With"
-msgstr "Със"
-
-msgid "Compositor"
-msgstr "Композитор"
-
-msgid "Driver Loaded"
-msgstr "Драйверът е зареден"
-
-msgid "Display Server"
-msgstr "Дисплеен сървър"
-
-msgid "Version"
-msgstr "Версия"
-
-msgid "Compatibility"
-msgstr "Съвместимост"
-
-msgid "GLX Version"
-msgstr "GLX версия"
-
-msgid "Direct Render"
-msgstr "Директно рендериране"
-
-msgid "Renderer"
-msgstr "Рендерер"
-
-msgid "OpenGL"
-msgstr "OpenGL"
-
-msgid "Device"
-msgstr "Устройство"
-
-msgid "Vulkan"
-msgstr "Vulkan"
-
-msgid "EGL"
-msgstr "EGL"
-
-msgid "N/A"
-msgstr "Н/Д"
-
-msgid "Memory Usage"
-msgstr "Използване на паметта"
-
-msgid "Total:"
-msgstr "Общо:"
-
-msgid "General Information"
-msgstr "Обща информация"
-
-msgid "Capacity"
-msgstr "Капацитет"
-
-msgid "Modules"
-msgstr "Модули"
-
-msgid "Max Module Size"
-msgstr "Максимален размер на модула"
-
-msgid "Slots"
-msgstr "Слотове"
-
-msgid "Slot"
-msgstr "Слот"
-
-msgid "Volts"
-msgstr "Волтове"
-
-msgid "Manufacturer"
-msgstr "Производител"
-
-msgid "Memory Modules"
-msgstr "Модули памет"
-
-msgid "No storage drives found"
-msgstr "Не са намерени устройства за съхранение"
-
-msgid "Total Storage:"
-msgstr "Общ капацитет за съхранение:"
-
-msgid "Storage Devices"
-msgstr "Устройства за съхранение"
-
-msgid "Unknown Drive"
-msgstr "Неизвестен диск"
-
-msgid "Lanes"
-msgstr "Линии"
-
-msgid "Temp"
-msgstr "Температура"
-
-msgid "Firmware"
-msgstr "Фърмуер"
-
-msgid "Disk Partitions"
-msgstr "Дискови дялове"
-
-msgid "Mounted on:"
-msgstr "Монтирано в:"
-
-msgid "Hostname"
-msgstr "Име на хост"
-
-msgid "Desktop"
-msgstr "Работна среда"
-
-msgid "Window Manager"
-msgstr "Мениджър на прозорци"
-
-msgid "Shell"
-msgstr "Обвивка"
-
-msgid "Terminal"
-msgstr "Терминал"
-
-msgid "Init System"
-msgstr "Система за инициализация"
-
-msgid "Session Type"
-msgstr "Тип сесия"
-
-msgid "Display Manager"
-msgstr "Дисплей мениджър"
-
-msgid "Uptime"
-msgstr "Време на работа"
-
-msgid "Processes"
-msgstr "Процеси"
-
-msgid "Packages"
-msgstr "Пакети"
-
-msgid "Locale"
-msgstr "Локализация"
-
-msgid "Motherboard"
-msgstr "Дънна платка"
-
-msgid "Firmware Vendor"
-msgstr "Доставчик на фърмуера"
-
-msgid "Firmware Version"
-msgstr "Версия на фърмуера"
-
-msgid "Date"
-msgstr "Дата"
-
-msgid "Board Serial"
-msgstr "Сериен номер на дънната платка"
-
-msgid "No audio devices found"
-msgstr "Не са намерени аудио устройства"
-
-msgid "Unknown Audio Device"
-msgstr "Неизвестно аудио устройство"
-
-msgid "Connection"
-msgstr "Връзка"
-
-msgid "No network interfaces found"
-msgstr "Не са намерени мрежови интерфейси"
-
-msgid "Virtual Networks"
-msgstr "Виртуални мрежи"
-
-msgid "Interface"
-msgstr "Интерфейс"
-
-msgid "Battery"
-msgstr "Батерия"
-
-msgid "No battery detected (Desktop system)"
-msgstr "Не е открита батерия (десктоп система)"
-
-msgid "Condition"
-msgstr "Състояние"
-
-msgid "Cycles"
-msgstr "Цикли"
-
-msgid "Voltage"
-msgstr "Напрежение"
-
-msgid "Min Voltage"
-msgstr "Минимално напрежение"
-
-msgid "No Bluetooth devices found"
-msgstr "Не са намерени Bluetooth устройства"
-
-msgid "Unknown Device"
-msgstr "Неизвестно устройство"
-
-msgid "Connected Devices"
-msgstr "Свързани устройства"
-
-msgid "USB Hubs & Controllers"
-msgstr "USB хъбове и контролери"
-
-msgid "No USB devices found"
-msgstr "Не са намерени USB устройства"
-
-msgid "USB Hubs"
-msgstr "USB хъбове"
-
-msgid "Mode"
-msgstr "Режим"
-
-msgid "No PCI devices found"
-msgstr "Не са намерени PCI устройства"
-
-#, python-brace-format
-msgid "System Controllers & Bridges ({count} device)"
-msgid_plural "System Controllers & Bridges ({count} devices)"
-msgstr[0] "Системни контролери и мостове ({count} устройство)"
-msgstr[1] "Системни контролери и мостове ({count} устройства)"
-
-msgid "Category"
-msgstr "Категория"
-
-msgid "Class ID"
-msgstr "Идентификатор на класа"
-
-msgid "No webcams found"
-msgstr "Не са намерени уебкамери"
-
-msgid "Format"
-msgstr "Формат"
-
-msgid "Colorspace"
-msgstr "Цветово пространство"
-
-msgid "Max FPS"
-msgstr "Максимални FPS"
-
-msgid "No printers configured"
-msgstr "Няма конфигурирани принтери"
-
-msgid "Printing"
-msgstr "Печата"
-
-msgid "Disabled"
-msgstr "Деактивиран"
-
-msgid "Idle"
-msgstr "Неактивен"
-
-msgid "Default"
-msgstr "По подразбиране"
-
-msgid "Printer Details"
-msgstr "Детайли на принтера"
-
-msgid "No sensors detected"
-msgstr "Не са открити сензори"
-
-msgid "System Temperatures"
-msgstr "Температури на системата"
-
-msgid "Fan Speeds"
-msgstr "Скорости на вентилатора"
-
-msgid "Detailed Sensor Data (sensors)"
-msgstr "Подробни данни от сензорите (sensors)"
-
-msgid "No SDIO devices detected"
-msgstr "Не са открити SDIO устройства"
-
-msgid "SDIO"
-msgstr "SDIO"
-
-msgid "Mhwd driver"
-msgstr "Драйвер Mhwd"
-
-msgid "Mhwd kernel"
-msgstr "Ядро Mhwd"
-
-msgid "Cmdline"
-msgstr "Команден ред"
-
-msgid "ACPI Interrupts"
-msgstr "ACPI прекъсвания"
-
-msgid "dmesg (errors)"
-msgstr "dmesg (грешки)"
-
-msgid "journalctl (errors)"
-msgstr "journalctl (грешки)"
-
-msgid "No additional information available"
-msgstr "Няма налична допълнителна информация"
-
-msgid "Upload timed out. Please check your internet connection and try again."
-msgstr ""
-"Времето за качване изтече. Моля, проверете интернет връзката си и опитайте "
-"отново."
-
-msgid "The curl command was not found. Please install curl."
-msgstr "Командата curl не беше намерена. Моля, инсталирайте curl."
-
-msgid "Failed to upload the file. Please check your internet connection."
-msgstr "Неуспешно качване на файла. Моля, проверете интернет връзката си."
-
-msgid "The server did not return a valid URL. Please try again."
-msgstr "Сървърът не върна валиден URL. Моля, опитайте отново."
-
-msgid ""
-"The filebin.net service is temporarily under maintenance. Please try again "
-"in a few minutes or use the HTML export option."
-msgstr ""
-"Услугата filebin.net е временно в профилактика. Моля, опитайте отново след "
-"няколко минути или използвайте опцията за HTML експортиране."
-
-msgid ""
-"The filebin.net server is temporarily unavailable. Please try again later or "
-"use the HTML export option."
-msgstr ""
-"Сървърът filebin.net в момента не е наличен. Моля, опитайте отново по-късно "
-"или използвайте опцията за HTML експортиране."
-
-msgid ""
-"The filebin.net server returned an unexpected response. Please try again "
-"later or use the HTML export option."
-msgstr ""
-"Сървърът filebin.net върна неочакван отговор. Моля, опитайте отново по-късно "
-"или използвайте опцията за HTML експортиране."
-
-msgid ""
-"Upload the hardware report, without serial numbers, MAC or IP addresses, to "
-"filebin.net and print its link"
-msgstr ""
-"Качване на отчета за хардуера, без серийни номера, MAC и IP адреси, във "
-"filebin.net и извеждане на връзката към него"
-
-msgid ""
-"Save the hardware report, without serial numbers, MAC or IP addresses, to "
-"FILE"
-msgstr ""
-"Запазване на отчета за хардуера, без серийни номера, MAC и IP адреси, във "
-"ФАЙЛ"
-
-msgid "FILE"
-msgstr "ФАЙЛ"
-
-msgid ""
-"View detailed hardware information and share diagnostic reports.\n"
-"\n"
-"Collect comprehensive system data including CPU, GPU, memory, storage, "
-"network, and more. Export reports to HTML or share online."
-msgstr ""
-"Прегледайте подробна информация за хардуера и споделете диагностични "
-"отчети.\n"
-"\n"
-"Съберете обширни системни данни, включително CPU, GPU, памет, съхранение, "
-"мрежа и др. Експортирайте отчети в HTML или споделете онлайн."
-
-msgid "Special Thanks"
-msgstr "Специални благодарности"
-
-#, python-brace-format
-msgid ""
-"<p>Big Hardware Info {version} - Complete Rewrite:</p><ul><li>Comprehensive "
-"hardware detection</li><li>Export to HTML with modern design</li><li>Online "
-"sharing via filebin.net</li><li>Syntax highlighting for system files</"
-"li><li>USB/PCIe device distinction</li></ul>"
-msgstr ""
-"<p>Big Hardware Info {version} - Пълна преработка:</p><ul><li>Обширно "
-"откриване на хардуер</li><li>Експорт в HTML с модерен дизайн</li><li>Онлайн "
-"споделяне чрез filebin.net</li><li>Оцветяване на синтаксиса за системни "
-"файлове</li><li>Разграничаване на USB/PCIe устройства</li></ul>"
-
-msgid "Summary"
-msgstr "Обобщение"
-
-msgid "Overview of main hardware"
-msgstr "Преглед на основния хардуер"
-
-msgid "AI Help"
-msgstr "AI помощ"
-
-msgid "Pre-built prompts to ask an AI chatbot for help"
-msgstr "Готови подкани, с които да помолите AI чатбот за помощ"
-
-msgid "Processor"
-msgstr "Процесор"
-
-msgid "CPU information"
-msgstr "Информация за процесора"
-
-msgid "Graphics"
-msgstr "Графика"
-
-msgid "Video card information"
-msgstr "Информация за видеокартата"
-
-msgid "Webcams"
-msgstr "Уеб камери"
-
-msgid "Camera devices"
-msgstr "Камерни устройства"
-
-msgid "Motherboard and BIOS information"
-msgstr "Информация за дънната платка и BIOS"
-
-msgid "Memory"
-msgstr "Памет"
-
-msgid "RAM information"
-msgstr "Информация за RAM паметта"
-
-msgid "Audio"
-msgstr "Аудио"
-
-msgid "Sound devices"
-msgstr "Звукови устройства"
-
-msgid "Network"
-msgstr "Мрежа"
-
-msgid "Network devices and connections"
-msgstr "Мрежови устройства и връзки"
-
-msgid "Storage"
-msgstr "Съхранение"
-
-msgid "Storage devices"
-msgstr "Устройства за съхранение"
-
-msgid "Battery status"
-msgstr "Състояние на батерията"
-
-msgid "Bluetooth"
-msgstr "Bluetooth"
-
-msgid "Bluetooth devices"
-msgstr "Bluetooth устройства"
-
-msgid "USB Components"
-msgstr "USB компоненти"
-
-msgid "USB devices"
-msgstr "USB устройства"
-
-msgid "PCI Devices"
-msgstr "PCI устройства"
-
-msgid "PCI devices"
-msgstr "PCI устройства"
-
-msgid "System"
-msgstr "Система"
-
-msgid "System information"
-msgstr "Системна информация"
-
-msgid "Printers"
-msgstr "Принтери"
-
-msgid "Printer devices"
-msgstr "Печатащи устройства"
-
-msgid "Sensors"
-msgstr "Сензори"
-
-msgid "Temperature and fan sensors"
-msgstr "Сензори за температура и вентилатори"
-
-msgid "More Info"
-msgstr "Още информация"
-
-msgid "Raw system data and logs"
-msgstr "Необработени системни данни и журнали"
-
-msgid "Collecting Administrator Data"
-msgstr "Събиране на администраторски данни"
-
-msgid "Reading the hardware details only the administrator can see..."
-msgstr "Четене на хардуерните данни, видими само за администратора..."
-
-msgid "Hide"
-msgstr "Скриване"
-
-msgid "Admin data collected successfully"
-msgstr "Администраторските данни са събрани успешно"
-
-msgid "Failed to collect admin data"
-msgstr "Неуспешно събиране на администраторски данни"
-
-msgid "Admin Access Unavailable"
-msgstr "Няма достъп с администраторски права"
-
-msgid "The pkexec command is not available on this system."
-msgstr "Командата pkexec не е налична в тази система."
-
-msgid "OK"
-msgstr "ОК"
-
-msgid "Copy to clipboard"
-msgstr "Копиране в клипборда"
-
-msgid "Share Report Online"
-msgstr "Споделяне на отчета онлайн"
-
-msgid ""
-"Your hardware report will be uploaded to filebin.net, a public file hosting "
-"service.\n"
-"\n"
-"The generated link will be publicly accessible for 7 days."
-msgstr ""
-"Вашият отчет за хардуера ще бъде качен във filebin.net, публична услуга за "
-"хостинг на файлове.\n"
-"\n"
-"Създадената връзка ще бъде публично достъпна 7 дни."
-
-msgid "Export Hardware Report"
-msgstr "Експортиране на отчет за хардуера"
-
-msgid "Your hardware report will be saved as an HTML file."
-msgstr "Вашият отчет за хардуера ще бъде запазен като HTML файл."
-
-msgid ""
-"Sensitive data (serial numbers, MAC addresses) can be included. For privacy, "
-"it's recommended to exclude them when sharing."
-msgstr ""
-"Чувствителни данни (серийни номера, MAC адреси) могат да бъдат включени. За "
-"защита на личните данни се препоръчва да ги изключите при споделяне."
-
-msgid "Include sensitive information"
-msgstr "Включване на чувствителна информация"
-
-msgid "Cancel"
-msgstr "Отмяна"
-
-msgid "Share"
-msgstr "Сподели"
-
-msgid "Export"
-msgstr "Експорт"
-
-msgid "HTML files"
-msgstr "HTML файлове"
-
-msgid "Uploading Report"
-msgstr "Качване на отчета"
-
-msgid "Generating and uploading your hardware report..."
-msgstr "Генериране и качване на вашия отчет за хардуера..."
-
-msgid "Could not collect the data that needs administrator access."
-msgstr ""
-"Данните, които изискват администраторски достъп, не можаха да бъдат събрани."
-
-msgid "Nothing Was Shared"
-msgstr "Нищо не е споделено"
-
-msgid "Close"
-msgstr "Затвори"
-
-msgid "Report Uploaded Successfully"
-msgstr "Отчетът е качен успешно"
-
-msgid "Your report has been uploaded. The link is available for 7 days."
-msgstr "Вашият отчет е качен. Връзката е налична за 7 дни."
-
-msgid "Copy URL to clipboard"
-msgstr "Копиране на URL адреса в клипборда"
-
-msgid "Tip: Click the copy button or select the URL to copy it."
-msgstr ""
-"Съвет: Щракнете бутона за копиране или изберете URL адреса, за да го "
-"копирате."
-
-msgid "Open in Browser"
-msgstr "Отвори в браузъра"
-
-msgid "Upload Failed"
-msgstr "Неуспешно качване"
-
-msgid ""
-"Could not upload the report:\n"
-"\n"
-msgstr ""
-"Отчетът не можа да бъде качен:\n"
-"\n"
-
-msgid "Exporting Report"
-msgstr "Експортиране на отчета"
-
-msgid "Collecting the hardware data and writing the report..."
-msgstr "Събиране на хардуерните данни и записване на отчета..."
-
-msgid "Export Failed"
-msgstr "Експортът не успя"
-
-msgid ""
-"Could not export the report:\n"
-"\n"
-msgstr ""
-"Отчетът не можа да бъде експортиран:\n"
-"\n"
-
-msgid "Report Exported"
-msgstr "Отчетът е експортиран"
-
-msgid ""
-"Report saved successfully to:\n"
-"\n"
-msgstr ""
-"Отчетът е запазен успешно в:\n"
-"\n"
-
-msgid "Failed to open browser"
-msgstr "Неуспешно отваряне на браузъра"
-
-msgid "About"
-msgstr "За програмата"
-
-msgid "Categories"
-msgstr "Категории"
-
-msgid "Refresh hardware information (Ctrl+R)"
-msgstr "Обнови информацията за хардуера (Ctrl+R)"
-
-msgid "Collect restricted data (requires admin)"
-msgstr "Събиране на ограничени данни (изисква администраторски права)"
-
-msgid "Search..."
-msgstr "Търсене..."
-
-msgid "Export Report"
-msgstr "Експорт на отчет"
-
-msgid "Share Online"
-msgstr "Сподели онлайн"
-
-msgid "Main Menu"
-msgstr "Главно меню"
-
-msgid "Collecting hardware information..."
-msgstr "Събиране на информация за хардуер..."
-
-msgid "Opening in browser..."
-msgstr "Отваряне в браузъра..."
-
-msgid "Copied:"
-msgstr "Копирано:"
-
-msgid "Copied to clipboard"
-msgstr "Копирано в клипборда"
-
-msgid "Requires Administrator"
-msgstr "Изисква администраторски права"
-
-#, python-brace-format
-msgid "Click to run as administrator and show {field}"
-msgstr "Щракнете, за да стартирате като администратор и да покажете {field}"
-
-msgid "Administrator Access Required"
-msgstr "Изисква се администраторски достъп"
-
-msgid ""
-"Some hardware information requires administrator privileges to access. Do "
-"you want to reload with elevated access?"
-msgstr ""
-"Някои хардуерни данни изискват администраторски права за достъп. Искате ли "
-"да презаредите с повишени права?"
-
-msgid "Reload as Admin"
-msgstr "Презареди като администратор"
-
-msgid "Copy category data to clipboard"
-msgstr "Копиране на данните от категорията в клипборда"
-
-msgid "No data to copy"
-msgstr "Няма данни за копиране"
-
-msgid "Data copied to clipboard"
-msgstr "Данните са копирани в клипборда"
-
-#, python-format
-msgid "Show prompt list (%d available)"
-msgstr "Показване на списъка с подкани (%d налични)"
-
-msgid "AI Help — Ready Prompts"
-msgstr "AI помощ — готови подкани"
-
-#, python-format
-msgid ""
-"%(n)d ready prompts for common Linux desktop issues (Wi-Fi, suspend, GPU, "
-"audio, updates…). Click a row to review and copy. Replies in %(lang)s; "
-"sensitive data (MAC, IP, serial) is removed before sharing."
-msgstr ""
-"%(n)d готови подкани за чести проблеми с Linux на настолен компютър (Wi-Fi, "
-"заспиване, GPU, аудио, актуализации…). Щракнете върху ред, за да го "
-"прегледате и копирате. Език на отговорите: %(lang)s; чувствителните данни "
-"(MAC, IP, сериен номер) се премахват преди споделяне."
-
-msgid "Filter prompts (e.g. wifi, suspend, nvidia, pacman)…"
-msgstr "Филтриране на подканите (напр. wifi, заспиване, nvidia, pacman)…"
-
-msgid "Copy prompt to clipboard"
-msgstr "Копиране на подканата в клипборда"
-
-msgid "Open editor / preview"
-msgstr "Отваряне на редактора / прегледа"
-
-#, python-format
-msgid "Edit the <fill in> placeholders, then press Copy. Reply in %(lang)s."
-msgstr ""
-"Попълнете полетата <fill in>, след което натиснете „Копиране“. Език на "
-"отговора: %(lang)s."
-
-msgid "Reset"
-msgstr "Нулиране"
-
-msgid "Restore the original template"
-msgstr "Възстановяване на оригиналния шаблон"
-
-msgid "Copy"
-msgstr "Копиране"
-
-msgid "Charging"
-msgstr "Зарежда се"
-
-msgid "Discharging"
-msgstr "Разрежда се"
-
-msgid "Full"
-msgstr "Напълно заредена"
-
-msgid "Not charging"
-msgstr "Не се зарежда"
-
-msgid "No Bluetooth devices detected"
-msgstr "Не са открити Bluetooth устройства"
-
-msgid "Unknown Bluetooth Device"
-msgstr "Неизвестно Bluetooth устройство"
-
-msgid "info"
-msgstr "информация"
-
-msgid "View device info on Linux Hardware Database"
-msgstr ""
-"Преглед на информация за устройството в базата данни за хардуер на Linux"
-
-msgid "No motherboard information available"
-msgstr "Няма налична информация за дънната платка"
-
-msgid "BIOS Vendor"
-msgstr "Доставчик на BIOS"
-
-msgid "BIOS Version"
-msgstr "Версия на BIOS"
-
-msgid "BIOS Date"
-msgstr "Дата на BIOS"
-
-msgid "UUID"
-msgstr "UUID"
-
-msgid "No PCI devices detected"
-msgstr "Не са открити PCI устройства"
-
-msgid "Hardware Devices"
-msgstr "Хардуерни устройства"
-
-msgid "Rev"
-msgstr "Ревизия"
-
-msgid "Kernel Module"
-msgstr "Ядрен модул"
-
-#, python-format
-msgid "Bus: %s"
-msgstr "Шина: %s"
-
-#, python-format
-msgid "Class: %s"
-msgstr "Клас: %s"
-
-msgid "Configure printers in System Settings"
-msgstr "Конфигурирайте принтери в Настройки на системата"
-
-msgid "No sensor data available"
-msgstr "Няма налични данни от сензора"
-
-msgid ""
-"Save a complete HTML report of your hardware to share with support or keep "
-"for reference."
-msgstr ""
-"Запазете пълен HTML отчет за вашия хардуер, за да го споделите с поддръжката "
-"или да го запазите за справка."
-
-msgid ""
-"Upload your hardware report to get a shareable link for forums or support "
-"tickets."
-msgstr ""
-"Качете отчета за хардуера си, за да получите връзка за споделяне във форуми "
-"или в заявки за поддръжка."
-
-msgid "Used"
-msgstr "Използвано"
-
-msgid "Free"
-msgstr "Свободно"
-
-msgid "=== Usage Overview ==="
-msgstr "=== Общ преглед на използването ==="
-
-msgid "  Used:"
-msgstr "  Използвано:"
-
-msgid "  Usage:"
-msgstr "  Използване:"
-
-msgid "  Size:"
-msgstr "  Размер:"
-
-msgid "  Free:"
-msgstr "  Свободно:"
-
-msgid "=== System Info ==="
-msgstr "=== Информация за системата ==="
-
-msgid "Distro:"
-msgstr "Дистрибуция:"
-
-msgid "Video:"
-msgstr "Видео:"
-
-msgid "Install Date:"
-msgstr "Дата на инсталиране:"
-
-msgid "Kernel:"
-msgstr "Ядро:"
-
-msgid "No system information available"
-msgstr "Няма налична системна информация"
-
-msgid "Compilers"
-msgstr "Компилатори"
-
-msgid "Flatpak Packages"
-msgstr "Flatpak пакети"
-
-msgid "Linux"
-msgstr "Linux"
-
-msgid "Top Processes"
-msgstr "Най-натоварващи процеси"
-
-msgid "CPU Usage"
-msgstr "Използване на процесора"
-
-msgid "Packages & Repositories"
-msgstr "Пакети и хранилища"
-
-msgid "Active Repositories"
-msgstr "Активни хранилища"
-
-msgid "Name"
-msgstr "Име"
-
-msgid "Class"
-msgstr "Клас"
-
-msgid "Ports"
-msgstr "Портове"
-
-msgid "Device ID"
-msgstr "Идентификатор на устройството"
-
-msgid "Bus"
-msgstr "Шина"
-
-msgid "Hub"
-msgstr "Хъб"
-
-#, python-brace-format
-msgid "{count} port"
-msgid_plural "{count} ports"
-msgstr[0] "{count} порт"
-msgstr[1] "{count} порта"
-
-#, python-brace-format
-msgid "System USB Controllers ({count} device)"
-msgid_plural "System USB Controllers ({count} devices)"
-msgstr[0] "Системни USB контролери ({count} устройство)"
-msgstr[1] "Системни USB контролери ({count} устройства)"
-
-msgid "No webcams detected"
-msgstr "Не са открити уебкамери"
-
-msgid ""
-"View device info on Linux Hardware Database\n"
-"See driver compatibility and troubleshooting tips"
-msgstr ""
-"Преглед на информация за устройството в базата данни за хардуер на Linux\n"
-"Вижте съвместимостта на драйверите и съвети за отстраняване на проблеми"
-
-#, python-format
-msgid "Driver: %s"
-msgstr "Драйвер: %s"
-
-#, python-format
-msgid "Search Results for \"%s\""
-msgstr "Резултати от търсенето за „%s“"
-
-msgid "System Memory"
-msgstr "Системна памет"
-
-msgid "Part Number"
-msgstr "Номер на частта"
-
-msgid "System Information"
-msgstr "Информация за системата"
-
-#, python-format
-msgid "Interface: %s"
-msgstr "Интерфейс: %s"
-
-#, python-format
-msgid "Size: %s"
-msgstr "Размер: %s"
-
-msgid "Distribution"
-msgstr "Дистрибуция"
-
-#, python-format
-msgid "Kernel: %s"
-msgstr "Ядро: %s"
-
-msgid "No results found"
-msgstr "Няма намерени резултати"
-
-msgid "Try a different search term"
-msgstr "Опитайте с друг термин за търсене"
-
-msgid "Copy content to clipboard"
-msgstr "Копиране на съдържанието в клипборда"
-
-#, python-format
-msgid "... %d more line hidden"
-msgid_plural "... %d more lines hidden"
-msgstr[0] "... още %d скрит ред"
-msgstr[1] "... още %d скрити реда"
-
-msgid "Show all"
-msgstr "Показване на всичко"
-
-msgid "Show less"
-msgstr "Показване на по-малко"
-
-#, python-format
-msgid "Showing all %d line"
-msgid_plural "Showing all %d lines"
-msgstr[0] "Показан е %d ред"
-msgstr[1] "Показани са всички %d реда"
-
-msgid "No audio information available"
-msgstr "Няма налична аудио информация"
-
-msgid "USB"
-msgstr "USB"
-
-msgid "PCIe"
-msgstr "PCIe"
-
-msgid "Copy device info"
-msgstr "Копиране на информацията за устройството"
-
-msgid "No data available"
-msgstr "Няма налични данни"
-
-msgid "No CPU information available"
-msgstr "Няма налична информация за процесора"
-
-msgid "Copy CPU info"
-msgstr "Копиране на информацията за процесора"
-
-msgid "Bogomips"
-msgstr "Bogomips"
-
-msgid "=== Processor ==="
-msgstr "=== Процесор ==="
-
-msgid "Model:"
-msgstr "Модел:"
-
-msgid "Cores/Threads:"
-msgstr "Ядра/нишки:"
-
-msgid "Architecture:"
-msgstr "Архитектура:"
-
-msgid "Bits:"
-msgstr "Битове:"
-
-msgid "Max Speed:"
-msgstr "Максимална скорост:"
-
-msgid "L3 Cache:"
-msgstr "L3 кеш:"
-
-msgid "No disk information available"
-msgstr "Няма налична информация за диска"
-
-msgid "Mounted Partitions"
-msgstr "Монтирани дялове"
-
-msgid "Mounted at"
-msgstr "Монтирано на"
-
-msgid "No GPU information available"
-msgstr "Няма налична информация за GPU"
-
-msgid "No GPU devices found"
-msgstr "Не са намерени GPU устройства"
-
-msgid "DPI"
-msgstr "DPI"
-
-msgid "GPU"
-msgstr "GPU"
-
-msgid "Device Type"
-msgstr "Тип на устройството"
-
-msgid "No memory information available"
-msgstr "Няма налична информация за паметта"
-
-msgid "Total Memory:"
-msgstr "Обща памет:"
-
-msgid "Copy memory info"
-msgstr "Копиране на информацията за паметта"
-
-msgid "used"
-msgstr "използвани"
-
-msgid "ECC"
-msgstr "ECC"
-
-msgid "Swap / ZRAM"
-msgstr "Swap / ZRAM"
-
-msgid "Kernel Settings"
-msgstr "Настройки на ядрото"
-
-msgid "Swappiness"
-msgstr "Swappiness"
-
-msgid "Cache Pressure"
-msgstr "Натиск върху кеша"
-
-msgid "ZSwap"
-msgstr "ZSwap"
-
-msgid "Compressor"
-msgstr "Компресор"
-
-msgid "Priority:"
-msgstr "Приоритет:"
-
-msgid "Compression:"
-msgstr "Компресия:"
-
-msgid "Device:"
-msgstr "Устройство:"
-
-msgid "=== Memory ==="
-msgstr "=== Памет ==="
-
-msgid "Usage:"
-msgstr "Използване:"
-
-msgid "Capacity:"
-msgstr "Капацитет:"
-
-msgid "Modules:"
-msgstr "Модули:"
-
-msgid "Slots:"
-msgstr "Слотове:"
-
-msgid "No network information available"
-msgstr "Няма налична информация за мрежата"
-
-msgid "No network devices found"
-msgstr "Не са намерени мрежови устройства"
-
-msgid "Unknown Network Device"
-msgstr "Неизвестно мрежово устройство"
-
-msgid "MAC"
-msgstr "MAC"
-
-msgid "IPv4"
-msgstr "IPv4"
-
-msgid "IPv6"
-msgstr "IPv6"
-
-#, python-brace-format
-msgid "Virtual Networks ({count})"
-msgstr "Виртуални мрежи ({count})"
-
-msgid "Virtual"
-msgstr "Виртуален"
-
-msgid "Type:"
-msgstr "Тип:"
-
-msgid "Driver:"
-msgstr "Драйвер:"
-
-msgid "MAC:"
-msgstr "MAC:"
-
-msgid "IPv4:"
-msgstr "IPv4:"
-
-msgid "IPv6:"
-msgstr "IPv6:"
-
-msgid "Speed:"
-msgstr "Скорост:"
-
-msgid "Bus ID:"
-msgstr "Идентификатор на шина:"
-
 msgid "=== AI Support Context ==="
 msgstr "=== Контекст за AI поддръжка ==="
+
+msgid "Generated"
+msgstr "Генерирано"
 
 msgid "Paste this below your problem description."
 msgstr "Поставете това под описанието на проблема си."
 
-msgid "[System]"
-msgstr "[Система]"
+msgid "System"
+msgstr "Система"
 
-msgid "Desktop:"
-msgstr "Работна среда:"
+msgid "Distro"
+msgstr "Дистрибуция"
 
-msgid "Package Manager:"
-msgstr "Мениджър на пакети:"
+msgid "Kernel"
+msgstr "Ядро"
 
-msgid "Uptime:"
-msgstr "Време на работа:"
+msgid "Desktop"
+msgstr "Работна среда"
 
-msgid "[Hardware]"
-msgstr "[Хардуер]"
+msgid "Package Manager"
+msgstr "Мениджър на пакети"
 
-msgid "CPU:"
-msgstr "CPU:"
+msgid "Install Date"
+msgstr "Дата на инсталиране"
 
-msgid "RAM:"
-msgstr "RAM:"
+msgid "Uptime"
+msgstr "Време на работа"
 
-msgid "GPU:"
-msgstr "GPU:"
+msgid "Hardware"
+msgstr "Хардуер"
 
-#, python-format
-msgid "GPU#%d:"
-msgstr "GPU#%d:"
+msgid "CPU"
+msgstr "CPU"
 
-msgid "Display:"
-msgstr "Дисплей:"
+msgid "RAM"
+msgstr "RAM"
 
-msgid "OpenGL:"
-msgstr "OpenGL:"
+msgid "GPU"
+msgstr "GPU"
 
-msgid "Disk:"
-msgstr "Диск:"
+msgid "Display"
+msgstr "Дисплей"
 
-msgid "Root:"
-msgstr "Коренов дял:"
+msgid "OpenGL"
+msgstr "OpenGL"
 
-msgid "Audio Server:"
-msgstr "Аудиосървър:"
+msgid "Disk"
+msgstr "Диск"
 
-msgid "Battery:"
-msgstr "Батерия:"
+msgid "Root Partition"
+msgstr "Коренов дял"
 
-msgid "Machine:"
-msgstr "Компютър:"
+msgid "Audio Server"
+msgstr "Аудиосървър"
 
-msgid "[Network & Bluetooth]"
-msgstr "[Мрежа и Bluetooth]"
+msgid "Battery"
+msgstr "Батерия"
 
-msgid "Bluetooth:"
-msgstr "Bluetooth:"
+msgid "Machine"
+msgstr "Компютър"
+
+msgid "Network & Bluetooth"
+msgstr "Мрежа и Bluetooth"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
@@ -1410,14 +91,17 @@ msgstr "Wi-Fi"
 msgid "Ethernet"
 msgstr "Ethernet"
 
-msgid "[Drivers]"
-msgstr "[Драйвери]"
+msgid "Network"
+msgstr "Мрежа"
+
+msgid "Drivers"
+msgstr "Драйвери"
 
 msgid "mhwd:"
 msgstr "mhwd:"
 
-msgid "Kernels:"
-msgstr "Ядра:"
+msgid "Kernels"
+msgstr "Ядра"
 
 msgid "[PCI Bus — lspci]"
 msgstr "[PCI шина — lspci]"
@@ -1431,9 +115,6 @@ msgstr "[Наскоро срещнати грешки — dmesg]"
 msgid "[Recent Errors — journal]"
 msgstr "[Наскоро срещнати грешки — журнал]"
 
-msgid "Network & Bluetooth"
-msgstr "Мрежа и Bluetooth"
-
 msgid "Wi-Fi, Ethernet, Bluetooth pairing/audio."
 msgstr "Wi-Fi, Ethernet, сдвояване/аудио при Bluetooth."
 
@@ -1442,6 +123,9 @@ msgstr "Графика и дисплей"
 
 msgid "GPU drivers, hybrid graphics, scaling, multi-monitor."
 msgstr "Драйвери за GPU, хибридна графика, мащабиране, няколко монитора."
+
+msgid "Audio"
+msgstr "Аудио"
 
 msgid "Sound, microphone, PipeWire/PulseAudio."
 msgstr "Звук, микрофон, PipeWire/PulseAudio."
@@ -1672,3 +356,1084 @@ msgstr "Общ проблем (пълна моментна снимка)"
 
 msgid "Anything not covered — includes full report"
 msgstr "Всичко останало — включва пълен отчет"
+
+msgid "Skip to content"
+msgstr "Към съдържанието"
+
+msgid "Hardware Report"
+msgstr "Отчет за хардуера"
+
+msgid "Search sections..."
+msgstr "Търсене на секции..."
+
+msgid "Visit BigLinux website"
+msgstr "Посетете уебсайта на BigLinux"
+
+msgid "Main Navigation"
+msgstr "Основна навигация"
+
+msgid ""
+"View device info on Linux Hardware Database\n"
+"See driver compatibility and troubleshooting tips"
+msgstr ""
+"Преглед на информация за устройството в базата данни за хардуер на Linux\n"
+"Вижте съвместимостта на драйверите и съвети за отстраняване на проблеми"
+
+msgid "info"
+msgstr "информация"
+
+msgid "Usage Overview"
+msgstr "Общ преглед на използването"
+
+msgid "Memory RAM"
+msgstr "Памет RAM"
+
+msgid "Used"
+msgstr "Използвано"
+
+msgid "Size"
+msgstr "Размер"
+
+msgid "Free"
+msgstr "Свободно"
+
+msgid "System Info"
+msgstr "Информация за системата"
+
+msgid "Video"
+msgstr "Видео"
+
+msgid "Cache"
+msgstr "Кеш"
+
+msgid "Technical Details"
+msgstr "Технически детайли"
+
+msgid "Thread"
+msgstr "Нишка"
+
+msgid "Thread Speeds"
+msgstr "Скорости на нишките"
+
+msgid "CPU Flags"
+msgstr "CPU флагове"
+
+msgid "CPU Vulnerabilities"
+msgstr "Уязвимости на процесора"
+
+msgid "Advanced Information"
+msgstr "Разширена информация"
+
+msgid "No graphics devices found"
+msgstr "Не са намерени графични устройства"
+
+msgid "Unknown GPU"
+msgstr "Неизвестен GPU"
+
+msgid "Monitors"
+msgstr "Монитори"
+
+msgid "N/A"
+msgstr "Н/Д"
+
+msgid "Memory Usage"
+msgstr "Използване на паметта"
+
+msgid "Total"
+msgstr "Общо"
+
+msgid "General Information"
+msgstr "Обща информация"
+
+msgid "Memory Modules"
+msgstr "Модули памет"
+
+msgid "No storage drives found"
+msgstr "Не са намерени устройства за съхранение"
+
+msgid "Total Storage"
+msgstr "Общ капацитет за съхранение"
+
+msgid "Storage Devices"
+msgstr "Устройства за съхранение"
+
+msgid "Unknown Drive"
+msgstr "Неизвестен диск"
+
+msgid "Disk Partitions"
+msgstr "Дискови дялове"
+
+msgid "No audio devices found"
+msgstr "Не са намерени аудио устройства"
+
+msgid "No network interfaces found"
+msgstr "Не са намерени мрежови интерфейси"
+
+#, python-brace-format
+msgid "Virtual Networks ({count})"
+msgstr "Виртуални мрежи ({count})"
+
+msgid "No battery detected (Desktop system)"
+msgstr "Не е открита батерия (десктоп система)"
+
+msgid "No Bluetooth devices found"
+msgstr "Не са намерени Bluetooth устройства"
+
+msgid "Connected Devices"
+msgstr "Свързани устройства"
+
+msgid "USB Hubs & Controllers"
+msgstr "USB хъбове и контролери"
+
+msgid "No USB devices found"
+msgstr "Не са намерени USB устройства"
+
+#, python-brace-format
+msgid "System USB Controllers ({count} device)"
+msgid_plural "System USB Controllers ({count} devices)"
+msgstr[0] "Системни USB контролери ({count} устройство)"
+msgstr[1] "Системни USB контролери ({count} устройства)"
+
+msgid "No PCI devices found"
+msgstr "Не са намерени PCI устройства"
+
+#, python-brace-format
+msgid "System Controllers & Bridges ({count} device)"
+msgid_plural "System Controllers & Bridges ({count} devices)"
+msgstr[0] "Системни контролери и мостове ({count} устройство)"
+msgstr[1] "Системни контролери и мостове ({count} устройства)"
+
+msgid "No webcams found"
+msgstr "Не са намерени уебкамери"
+
+msgid "No printers configured"
+msgstr "Няма конфигурирани принтери"
+
+msgid "Printing"
+msgstr "Печата"
+
+msgid "Disabled"
+msgstr "Деактивиран"
+
+msgid "Idle"
+msgstr "Неактивен"
+
+msgid "Default"
+msgstr "По подразбиране"
+
+msgid "Printer Details"
+msgstr "Детайли на принтера"
+
+msgid "No sensors detected"
+msgstr "Не са открити сензори"
+
+msgid "System Temperatures"
+msgstr "Температури на системата"
+
+msgid "Fan Speeds"
+msgstr "Скорости на вентилатора"
+
+msgid "Detailed Sensor Data (sensors)"
+msgstr "Подробни данни от сензорите (sensors)"
+
+msgid "No additional information available"
+msgstr "Няма налична допълнителна информация"
+
+msgid "Mounted on"
+msgstr "Монтирано в"
+
+msgid "Upload timed out. Please check your internet connection and try again."
+msgstr ""
+"Времето за качване изтече. Моля, проверете интернет връзката си и опитайте "
+"отново."
+
+msgid "The curl command was not found. Please install curl."
+msgstr "Командата curl не беше намерена. Моля, инсталирайте curl."
+
+msgid "Failed to upload the file. Please check your internet connection."
+msgstr "Неуспешно качване на файла. Моля, проверете интернет връзката си."
+
+msgid "The server did not return a valid URL. Please try again."
+msgstr "Сървърът не върна валиден URL. Моля, опитайте отново."
+
+msgid ""
+"The filebin.net service is temporarily under maintenance. Please try again "
+"in a few minutes or use the HTML export option."
+msgstr ""
+"Услугата filebin.net е временно в профилактика. Моля, опитайте отново след "
+"няколко минути или използвайте опцията за HTML експортиране."
+
+msgid ""
+"The filebin.net server is temporarily unavailable. Please try again later or "
+"use the HTML export option."
+msgstr ""
+"Сървърът filebin.net в момента не е наличен. Моля, опитайте отново по-късно "
+"или използвайте опцията за HTML експортиране."
+
+msgid ""
+"The filebin.net server returned an unexpected response. Please try again "
+"later or use the HTML export option."
+msgstr ""
+"Сървърът filebin.net върна неочакван отговор. Моля, опитайте отново по-късно "
+"или използвайте опцията за HTML експортиране."
+
+#, python-brace-format
+msgid "{label}:"
+msgstr "{label}:"
+
+msgid ""
+"Upload the hardware report, without serial numbers, MAC or IP addresses, to "
+"filebin.net and print its link"
+msgstr ""
+"Качване на отчета за хардуера, без серийни номера, MAC и IP адреси, във "
+"filebin.net и извеждане на връзката към него"
+
+msgid ""
+"Save the hardware report, without serial numbers, MAC or IP addresses, to "
+"FILE"
+msgstr ""
+"Запазване на отчета за хардуера, без серийни номера, MAC и IP адреси, във "
+"ФАЙЛ"
+
+msgid "FILE"
+msgstr "ФАЙЛ"
+
+msgid ""
+"View detailed hardware information and share diagnostic reports.\n"
+"\n"
+"Collect comprehensive system data including CPU, GPU, memory, storage, "
+"network, and more. Export reports to HTML or share online."
+msgstr ""
+"Прегледайте подробна информация за хардуера и споделете диагностични "
+"отчети.\n"
+"\n"
+"Съберете обширни системни данни, включително CPU, GPU, памет, съхранение, "
+"мрежа и др. Експортирайте отчети в HTML или споделете онлайн."
+
+msgid "Special Thanks"
+msgstr "Специални благодарности"
+
+#, python-brace-format
+msgid ""
+"<p>Big Hardware Info {version} - Complete Rewrite:</p><ul><li>Comprehensive "
+"hardware detection</li><li>Export to HTML with modern design</li><li>Online "
+"sharing via filebin.net</li><li>Syntax highlighting for system files</"
+"li><li>USB/PCIe device distinction</li></ul>"
+msgstr ""
+"<p>Big Hardware Info {version} - Пълна преработка:</p><ul><li>Обширно "
+"откриване на хардуер</li><li>Експорт в HTML с модерен дизайн</li><li>Онлайн "
+"споделяне чрез filebin.net</li><li>Оцветяване на синтаксиса за системни "
+"файлове</li><li>Разграничаване на USB/PCIe устройства</li></ul>"
+
+msgid "Summary"
+msgstr "Обобщение"
+
+msgid "AI Help"
+msgstr "AI помощ"
+
+msgid "Processor"
+msgstr "Процесор"
+
+msgid "Graphics"
+msgstr "Графика"
+
+msgid "Webcams"
+msgstr "Уеб камери"
+
+msgid "Motherboard"
+msgstr "Дънна платка"
+
+msgid "Memory"
+msgstr "Памет"
+
+msgid "Storage"
+msgstr "Съхранение"
+
+msgid "USB Components"
+msgstr "USB компоненти"
+
+msgid "PCI Devices"
+msgstr "PCI устройства"
+
+msgid "Printers"
+msgstr "Принтери"
+
+msgid "Sensors"
+msgstr "Сензори"
+
+msgid "More Info"
+msgstr "Още информация"
+
+msgid "Unknown Device"
+msgstr "Неизвестно устройство"
+
+msgid "Category"
+msgstr "Категория"
+
+msgid "Driver"
+msgstr "Драйвер"
+
+msgid "Kernel Module"
+msgstr "Ядрен модул"
+
+msgid "Class ID"
+msgstr "Идентификатор на класа"
+
+msgid "Bus ID"
+msgstr "Идентификатор на шина"
+
+msgid "Chip ID"
+msgstr "Идентификатор на чипа"
+
+msgid "Rev"
+msgstr "Ревизия"
+
+#, python-format
+msgid "%(cores)s cores, %(threads)s threads"
+msgstr "Ядра: %(cores)s, нишки: %(threads)s"
+
+#, python-format
+msgid "%(base)s/%(boost)s MHz (base/boost)"
+msgstr "%(base)s/%(boost)s MHz (базова/турбо)"
+
+#, python-format
+msgid "Max: %s MHz"
+msgstr "Макс.: %s MHz"
+
+msgid "Cores"
+msgstr "Ядра"
+
+msgid "Architecture"
+msgstr "Архитектура"
+
+msgid "Bits"
+msgstr "Битове"
+
+msgid "Speed"
+msgstr "Скорост"
+
+msgid "Generation"
+msgstr "Поколение"
+
+msgid "Process"
+msgstr "Технологичен процес"
+
+msgid "Built"
+msgstr "Произведен"
+
+msgid "Scaling"
+msgstr "Мащабиране"
+
+msgid "Type"
+msgstr "Тип"
+
+msgid "Family"
+msgstr "Семейство"
+
+msgid "Model ID"
+msgstr "Идентификатор на модела"
+
+msgid "Stepping"
+msgstr "Stepping"
+
+msgid "Microcode"
+msgstr "Микрокод"
+
+msgid "Shared"
+msgstr "Споделена"
+
+msgid "Vendor"
+msgstr "Доставчик"
+
+msgid "Driver Version"
+msgstr "Версия на драйвера"
+
+msgid "Video Memory"
+msgstr "Видео памет"
+
+msgid "Active Ports"
+msgstr "Активни портове"
+
+msgid "Empty Ports"
+msgstr "Празни портове"
+
+msgid "Monitor"
+msgstr "Монитор"
+
+msgid "Model"
+msgstr "Модел"
+
+msgid "Resolution"
+msgstr "Разделителна способност"
+
+msgid "Refresh Rate"
+msgstr "Честота на опресняване"
+
+msgid "Diagonal"
+msgstr "Диагонал"
+
+msgid "Aspect Ratio"
+msgstr "Съотношение на страните"
+
+msgid "Gamma"
+msgstr "Гама"
+
+msgid "Built Year"
+msgstr "Година на производство"
+
+msgid "Max Resolution"
+msgstr "Максимална разделителна способност"
+
+msgid "Min Resolution"
+msgstr "Минимална разделителна способност"
+
+msgid "Serial"
+msgstr "Сериен номер"
+
+msgid "Mapped"
+msgstr "Съпоставен"
+
+msgid "Version"
+msgstr "Версия"
+
+msgid "Layers"
+msgstr "Слоеве"
+
+msgid "Device"
+msgstr "Устройство"
+
+msgid "Device Type"
+msgstr "Тип на устройството"
+
+msgid "Display Server"
+msgstr "Дисплеен сървър"
+
+msgid "With"
+msgstr "Със"
+
+msgid "Compositor"
+msgstr "Композитор"
+
+msgid "Driver Loaded"
+msgstr "Драйверът е зареден"
+
+msgid "Compatibility"
+msgstr "Съвместимост"
+
+msgid "GLX Version"
+msgstr "GLX версия"
+
+msgid "Direct Render"
+msgstr "Директно рендериране"
+
+msgid "Renderer"
+msgstr "Рендерер"
+
+msgid "Platforms"
+msgstr "Платформи"
+
+msgid "Capacity"
+msgstr "Капацитет"
+
+msgid "Modules"
+msgstr "Модули"
+
+msgid "Slots"
+msgstr "Слотове"
+
+msgid "Max Module Size"
+msgstr "Максимален размер на модула"
+
+#, python-format
+msgid "%(actual)s (Spec: %(spec)s)"
+msgstr "%(actual)s (номинално: %(spec)s)"
+
+msgid "Unknown"
+msgstr "Неизвестно"
+
+msgid "Slot"
+msgstr "Слот"
+
+msgid "Volts"
+msgstr "Волтове"
+
+msgid "Manufacturer"
+msgstr "Производител"
+
+msgid "Part Number"
+msgstr "Номер на частта"
+
+msgid "Lanes"
+msgstr "Линии"
+
+msgid "Temp"
+msgstr "Температура"
+
+msgid "Firmware"
+msgstr "Фърмуер"
+
+msgid "Hostname"
+msgstr "Име на хост"
+
+msgid "Window Manager"
+msgstr "Мениджър на прозорци"
+
+msgid "Shell"
+msgstr "Обвивка"
+
+msgid "Terminal"
+msgstr "Терминал"
+
+msgid "Init System"
+msgstr "Система за инициализация"
+
+msgid "Session Type"
+msgstr "Тип сесия"
+
+msgid "Display Manager"
+msgstr "Дисплей мениджър"
+
+msgid "Processes"
+msgstr "Процеси"
+
+msgid "Packages"
+msgstr "Пакети"
+
+msgid "Locale"
+msgstr "Локализация"
+
+msgid "BIOS Vendor"
+msgstr "Доставчик на BIOS"
+
+msgid "BIOS Version"
+msgstr "Версия на BIOS"
+
+msgid "BIOS Date"
+msgstr "Дата на BIOS"
+
+msgid "Board Serial"
+msgstr "Сериен номер на дънната платка"
+
+msgid "Charging"
+msgstr "Зарежда се"
+
+msgid "Discharging"
+msgstr "Разрежда се"
+
+msgid "Full"
+msgstr "Напълно заредена"
+
+msgid "Not charging"
+msgstr "Не се зарежда"
+
+msgid "Condition"
+msgstr "Състояние"
+
+msgid "Cycles"
+msgstr "Цикли"
+
+msgid "Voltage"
+msgstr "Напрежение"
+
+msgid "Min Voltage"
+msgstr "Минимално напрежение"
+
+msgid "Unknown Audio Device"
+msgstr "Неизвестно аудио устройство"
+
+msgid "Unknown Network Device"
+msgstr "Неизвестно мрежово устройство"
+
+msgid "Interface"
+msgstr "Интерфейс"
+
+msgid "Unknown Bluetooth Device"
+msgstr "Неизвестно Bluetooth устройство"
+
+msgid "Class"
+msgstr "Клас"
+
+msgid "Mode"
+msgstr "Режим"
+
+msgid "Ports"
+msgstr "Портове"
+
+msgid "Power"
+msgstr "Консумация"
+
+msgid "Device ID"
+msgstr "Идентификатор на устройството"
+
+msgid "Bus"
+msgstr "Шина"
+
+msgid "Format"
+msgstr "Формат"
+
+msgid "Colorspace"
+msgstr "Цветово пространство"
+
+msgid "Max FPS"
+msgstr "Максимални FPS"
+
+msgid "No SDIO devices detected"
+msgstr "Не са открити SDIO устройства"
+
+msgid "SDIO"
+msgstr "SDIO"
+
+msgid "Mhwd driver"
+msgstr "Драйвер Mhwd"
+
+msgid "Mhwd kernel"
+msgstr "Ядро Mhwd"
+
+msgid "Cmdline"
+msgstr "Команден ред"
+
+msgid "ACPI Interrupts"
+msgstr "ACPI прекъсвания"
+
+msgid "dmesg (errors)"
+msgstr "dmesg (грешки)"
+
+msgid "journalctl (errors)"
+msgstr "journalctl (грешки)"
+
+msgid "Collecting Administrator Data"
+msgstr "Събиране на администраторски данни"
+
+msgid "Reading the hardware details only the administrator can see..."
+msgstr "Четене на хардуерните данни, видими само за администратора..."
+
+msgid "Hide"
+msgstr "Скриване"
+
+msgid "Failed to collect admin data"
+msgstr "Неуспешно събиране на администраторски данни"
+
+msgid "Could not collect the data that needs administrator access."
+msgstr ""
+"Данните, които изискват администраторски достъп, не можаха да бъдат събрани."
+
+msgid "Close"
+msgstr "Затвори"
+
+msgid "Admin Access Unavailable"
+msgstr "Няма достъп с администраторски права"
+
+msgid "The pkexec command is not available on this system."
+msgstr "Командата pkexec не е налична в тази система."
+
+msgid "OK"
+msgstr "ОК"
+
+msgid "Copy to clipboard"
+msgstr "Копиране в клипборда"
+
+msgid "Copied to clipboard"
+msgstr "Копирано в клипборда"
+
+msgid "Copy device info"
+msgstr "Копиране на информацията за устройството"
+
+msgid "Share Report Online"
+msgstr "Споделяне на отчета онлайн"
+
+msgid ""
+"Your hardware report will be uploaded to filebin.net, a public file hosting "
+"service.\n"
+"\n"
+"The generated link will be publicly accessible for 7 days."
+msgstr ""
+"Вашият отчет за хардуера ще бъде качен във filebin.net, публична услуга за "
+"хостинг на файлове.\n"
+"\n"
+"Създадената връзка ще бъде публично достъпна 7 дни."
+
+msgid "Export Hardware Report"
+msgstr "Експортиране на отчет за хардуера"
+
+msgid "Your hardware report will be saved as an HTML file."
+msgstr "Вашият отчет за хардуера ще бъде запазен като HTML файл."
+
+msgid ""
+"Sensitive data (serial numbers, MAC addresses) can be included. For privacy, "
+"it's recommended to exclude them when sharing."
+msgstr ""
+"Чувствителни данни (серийни номера, MAC адреси) могат да бъдат включени. За "
+"защита на личните данни се препоръчва да ги изключите при споделяне."
+
+msgid "Include sensitive information"
+msgstr "Включване на чувствителна информация"
+
+msgid "Cancel"
+msgstr "Отмяна"
+
+msgid "Share"
+msgstr "Сподели"
+
+msgid "Export"
+msgstr "Експорт"
+
+msgid "HTML files"
+msgstr "HTML файлове"
+
+msgid "Uploading Report"
+msgstr "Качване на отчета"
+
+msgid "Generating and uploading your hardware report..."
+msgstr "Генериране и качване на вашия отчет за хардуера..."
+
+msgid "Nothing Was Shared"
+msgstr "Нищо не е споделено"
+
+msgid "Report Uploaded Successfully"
+msgstr "Отчетът е качен успешно"
+
+msgid "Your report has been uploaded. The link is available for 7 days."
+msgstr "Вашият отчет е качен. Връзката е налична за 7 дни."
+
+msgid "Copy URL to clipboard"
+msgstr "Копиране на URL адреса в клипборда"
+
+msgid "Tip: Click the copy button or select the URL to copy it."
+msgstr ""
+"Съвет: Щракнете бутона за копиране или изберете URL адреса, за да го "
+"копирате."
+
+msgid "Open in Browser"
+msgstr "Отвори в браузъра"
+
+msgid "Upload Failed"
+msgstr "Неуспешно качване"
+
+msgid ""
+"Could not upload the report:\n"
+"\n"
+msgstr ""
+"Отчетът не можа да бъде качен:\n"
+"\n"
+
+msgid "Exporting Report"
+msgstr "Експортиране на отчета"
+
+msgid "Collecting the hardware data and writing the report..."
+msgstr "Събиране на хардуерните данни и записване на отчета..."
+
+msgid "Export Failed"
+msgstr "Експортът не успя"
+
+msgid ""
+"Could not export the report:\n"
+"\n"
+msgstr ""
+"Отчетът не можа да бъде експортиран:\n"
+"\n"
+
+msgid "Report Exported"
+msgstr "Отчетът е експортиран"
+
+msgid ""
+"Report saved successfully to:\n"
+"\n"
+msgstr ""
+"Отчетът е запазен успешно в:\n"
+"\n"
+
+#, python-format
+msgid "About %s"
+msgstr "За %s"
+
+msgid "Categories"
+msgstr "Категории"
+
+msgid "Refresh hardware information (Ctrl+R)"
+msgstr "Обнови информацията за хардуера (Ctrl+R)"
+
+msgid "Collect restricted data (requires admin)"
+msgstr "Събиране на ограничени данни (изисква администраторски права)"
+
+msgid "Search..."
+msgstr "Търсене..."
+
+msgid "Export Report"
+msgstr "Експорт на отчет"
+
+msgid "Share Online"
+msgstr "Сподели онлайн"
+
+msgid "About"
+msgstr "За програмата"
+
+msgid "Main Menu"
+msgstr "Главно меню"
+
+msgid "Collecting hardware information..."
+msgstr "Събиране на информация за хардуер..."
+
+msgid "This section could not be shown."
+msgstr "Тази секция не може да бъде показана."
+
+msgid "Failed to open browser"
+msgstr "Неуспешно отваряне на браузъра"
+
+msgid "Requires Administrator"
+msgstr "Изисква администраторски права"
+
+#, python-brace-format
+msgid "Click to run as administrator and show {field}"
+msgstr "Щракнете, за да стартирате като администратор и да покажете {field}"
+
+msgid "Administrator Access Required"
+msgstr "Изисква се администраторски достъп"
+
+msgid ""
+"Some hardware information requires administrator privileges to access. Do "
+"you want to reload with elevated access?"
+msgstr ""
+"Някои хардуерни данни изискват администраторски права за достъп. Искате ли "
+"да презаредите с повишени права?"
+
+msgid "Reload as Admin"
+msgstr "Презареди като администратор"
+
+msgid "Copy category data to clipboard"
+msgstr "Копиране на данните от категорията в клипборда"
+
+#, python-format
+msgid "Show prompt list (%d available)"
+msgstr "Показване на списъка с подкани (%d налични)"
+
+msgid "AI Help — Ready Prompts"
+msgstr "AI помощ — готови подкани"
+
+#, python-format
+msgid ""
+"%(n)d ready prompts for common Linux desktop issues (Wi-Fi, suspend, GPU, "
+"audio, updates…). Click a row to review and copy. Replies in %(lang)s; "
+"sensitive data (MAC, IP, serial) is removed before sharing."
+msgstr ""
+"%(n)d готови подкани за чести проблеми с Linux на настолен компютър (Wi-Fi, "
+"заспиване, GPU, аудио, актуализации…). Щракнете върху ред, за да го "
+"прегледате и копирате. Език на отговорите: %(lang)s; чувствителните данни "
+"(MAC, IP, сериен номер) се премахват преди споделяне."
+
+msgid "Filter prompts (e.g. wifi, suspend, nvidia, pacman)…"
+msgstr "Филтриране на подканите (напр. wifi, заспиване, nvidia, pacman)…"
+
+msgid "Copy prompt to clipboard"
+msgstr "Копиране на подканата в клипборда"
+
+msgid "Open editor / preview"
+msgstr "Отваряне на редактора / прегледа"
+
+#, python-format
+msgid "Edit the <fill in> placeholders, then press Copy. Reply in %(lang)s."
+msgstr ""
+"Попълнете полетата <fill in>, след което натиснете „Копиране“. Език на "
+"отговора: %(lang)s."
+
+msgid "Reset"
+msgstr "Нулиране"
+
+msgid "Restore the original template"
+msgstr "Възстановяване на оригиналния шаблон"
+
+msgid "Copy"
+msgstr "Копиране"
+
+msgid "No Bluetooth devices detected"
+msgstr "Не са открити Bluetooth устройства"
+
+msgid "No motherboard information available"
+msgstr "Няма налична информация за дънната платка"
+
+msgid "No PCI devices detected"
+msgstr "Не са открити PCI устройства"
+
+msgid "Hardware Devices"
+msgstr "Хардуерни устройства"
+
+msgid "Configure printers in System Settings"
+msgstr "Конфигурирайте принтери в Настройки на системата"
+
+msgid "No sensor data available"
+msgstr "Няма налични данни от сензора"
+
+msgid ""
+"Save a complete HTML report of your hardware to share with support or keep "
+"for reference."
+msgstr ""
+"Запазете пълен HTML отчет за вашия хардуер, за да го споделите с поддръжката "
+"или да го запазите за справка."
+
+msgid ""
+"Upload your hardware report to get a shareable link for forums or support "
+"tickets."
+msgstr ""
+"Качете отчета за хардуера си, за да получите връзка за споделяне във форуми "
+"или в заявки за поддръжка."
+
+msgid "Usage"
+msgstr "Използване"
+
+msgid "No system information available"
+msgstr "Няма налична системна информация"
+
+msgid "Compilers"
+msgstr "Компилатори"
+
+msgid "Flatpak Packages"
+msgstr "Flatpak пакети"
+
+msgid "Linux"
+msgstr "Linux"
+
+msgid "Top Processes"
+msgstr "Най-натоварващи процеси"
+
+msgid "CPU Usage"
+msgstr "Използване на процесора"
+
+msgid "Packages & Repositories"
+msgstr "Пакети и хранилища"
+
+msgid "Active Repositories"
+msgstr "Активни хранилища"
+
+#, python-brace-format
+msgid "{count} port"
+msgid_plural "{count} ports"
+msgstr[0] "{count} порт"
+msgstr[1] "{count} порта"
+
+msgid "No webcams detected"
+msgstr "Не са открити уебкамери"
+
+#, python-format
+msgid "Driver: %s"
+msgstr "Драйвер: %s"
+
+#, python-format
+msgid "Search Results for \"%s\""
+msgstr "Резултати от търсенето за „%s“"
+
+msgid "System Memory"
+msgstr "Системна памет"
+
+msgid "System Information"
+msgstr "Информация за системата"
+
+#, python-format
+msgid "Interface: %s"
+msgstr "Интерфейс: %s"
+
+#, python-format
+msgid "Size: %s"
+msgstr "Размер: %s"
+
+msgid "Distribution"
+msgstr "Дистрибуция"
+
+#, python-format
+msgid "Kernel: %s"
+msgstr "Ядро: %s"
+
+msgid "No results found"
+msgstr "Няма намерени резултати"
+
+msgid "Try a different search term"
+msgstr "Опитайте с друг термин за търсене"
+
+msgid "Copy content to clipboard"
+msgstr "Копиране на съдържанието в клипборда"
+
+#, python-format
+msgid "... %d more line hidden"
+msgid_plural "... %d more lines hidden"
+msgstr[0] "... още %d скрит ред"
+msgstr[1] "... още %d скрити реда"
+
+msgid "Show all"
+msgstr "Показване на всичко"
+
+msgid "Show less"
+msgstr "Показване на по-малко"
+
+#, python-format
+msgid "Showing all %d line"
+msgid_plural "Showing all %d lines"
+msgstr[0] "Показан е %d ред"
+msgstr[1] "Показани са всички %d реда"
+
+msgid "No audio information available"
+msgstr "Няма налична аудио информация"
+
+msgid "No data available"
+msgstr "Няма налични данни"
+
+msgid "No CPU information available"
+msgstr "Няма налична информация за процесора"
+
+msgid "Copy CPU info"
+msgstr "Копиране на информацията за процесора"
+
+msgid "No disk information available"
+msgstr "Няма налична информация за диска"
+
+msgid "Mounted Partitions"
+msgstr "Монтирани дялове"
+
+msgid "Mounted at"
+msgstr "Монтирано на"
+
+msgid "No GPU information available"
+msgstr "Няма налична информация за GPU"
+
+msgid "No GPU devices found"
+msgstr "Не са намерени GPU устройства"
+
+msgid "No memory information available"
+msgstr "Няма налична информация за паметта"
+
+msgid "Total Memory"
+msgstr "Обща памет"
+
+msgid "Copy memory info"
+msgstr "Копиране на информацията за паметта"
+
+#, python-brace-format
+msgid "{percent}% in use"
+msgstr "{percent}% използвани"
+
+msgid "Swap / ZRAM"
+msgstr "Swap / ZRAM"
+
+msgid "Kernel Settings"
+msgstr "Настройки на ядрото"
+
+msgid "Swappiness"
+msgstr "Swappiness"
+
+msgid "Cache Pressure"
+msgstr "Натиск върху кеша"
+
+msgid "ZSwap"
+msgstr "ZSwap"
+
+msgid "Compressor"
+msgstr "Компресор"
+
+msgid "Priority"
+msgstr "Приоритет"
+
+msgid "Compression"
+msgstr "Компресия"
+
+msgid "No network information available"
+msgstr "Няма налична информация за мрежата"
+
+msgid "No network devices found"
+msgstr "Не са намерени мрежови устройства"

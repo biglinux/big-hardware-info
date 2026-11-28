@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-hardware-info\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 19:34-0300\n"
+"POT-Creation-Date: 2026-11-27 21:52-0300\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: ko\n"
@@ -16,1379 +16,74 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: attranslate\n"
 
-msgid "Skip to content"
-msgstr "본문으로 건너뛰기"
-
-msgid "Hardware Report"
-msgstr "하드웨어 보고서"
-
-msgid "Search sections..."
-msgstr "섹션 검색..."
-
-msgid "Generated:"
-msgstr "생성됨:"
-
-msgid "Visit BigLinux website"
-msgstr "BigLinux 웹사이트 방문"
-
-msgid "Main Navigation"
-msgstr "주 탐색"
-
-msgid "Usage Overview"
-msgstr "사용량 개요"
-
-msgid "Memory RAM:"
-msgstr "메모리 RAM:"
-
-msgid "Used:"
-msgstr "사용됨:"
-
-msgid "Root Partition:"
-msgstr "루트 파티션:"
-
-msgid "Size:"
-msgstr "크기:"
-
-msgid "Free:"
-msgstr "여유:"
-
-msgid "System Info"
-msgstr "시스템 정보"
-
-msgid "Distro"
-msgstr "배포판"
-
-msgid "Video"
-msgstr "비디오"
-
-msgid "Install Date"
-msgstr "설치 날짜"
-
-msgid "Kernel"
-msgstr "커널"
-
-msgid "Cores"
-msgstr "코어"
-
-#, python-format
-msgid "%(cores)s cores, %(threads)s threads"
-msgstr "코어 %(cores)s개, 스레드 %(threads)s개"
-
-msgid "Architecture"
-msgstr "아키텍처"
-
-msgid "Bits"
-msgstr "비트"
-
-msgid "Speed"
-msgstr "속도"
-
-msgid "Generation"
-msgstr "세대"
-
-msgid "Process"
-msgstr "제조 공정"
-
-msgid "Built"
-msgstr "제조 시기"
-
-msgid "Scaling"
-msgstr "스케일링"
-
-msgid "Cache"
-msgstr "캐시"
-
-msgid "Type"
-msgstr "유형"
-
-msgid "Family"
-msgstr "패밀리"
-
-msgid "Model ID"
-msgstr "모델 ID"
-
-msgid "Stepping"
-msgstr "스테핑"
-
-msgid "Microcode"
-msgstr "마이크로코드"
-
-msgid "Technical Details"
-msgstr "기술 세부정보"
-
-msgid "Thread"
-msgstr "스레드"
-
-msgid "Thread Speeds"
-msgstr "스레드 속도"
-
-msgid "CPU Flags"
-msgstr "CPU 플래그"
-
-msgid "CPU Vulnerabilities"
-msgstr "CPU 취약점"
-
-msgid "Advanced Information"
-msgstr "고급 정보"
-
-msgid "No graphics devices found"
-msgstr "그래픽 장치를 찾을 수 없습니다"
-
-msgid "Shared"
-msgstr "공유됨"
-
-msgid "Vendor"
-msgstr "공급업체"
-
-msgid "Driver"
-msgstr "드라이버"
-
-msgid "Driver Version"
-msgstr "드라이버 버전"
-
-msgid "Video Memory"
-msgstr "비디오 메모리"
-
-msgid "Bus ID"
-msgstr "버스 ID"
-
-msgid "Chip ID"
-msgstr "칩 ID"
-
-msgid "Active Ports"
-msgstr "활성 포트"
-
-msgid "Empty Ports"
-msgstr "빈 포트"
-
-msgid "Unknown GPU"
-msgstr "알 수 없는 GPU"
-
-msgid "Monitors"
-msgstr "모니터"
-
-msgid "Monitor"
-msgstr "모니터"
-
-msgid "Model"
-msgstr "모델"
-
-msgid "Resolution"
-msgstr "해상도"
-
-msgid "Refresh Rate"
-msgstr "새로 고침 빈도"
-
-msgid "Size"
-msgstr "크기"
-
-msgid "Diagonal"
-msgstr "대각 크기"
-
-msgid "Aspect Ratio"
-msgstr "종횡비"
-
-msgid "Gamma"
-msgstr "감마"
-
-msgid "Built Year"
-msgstr "제작 연도"
-
-msgid "Max Resolution"
-msgstr "최대 해상도"
-
-msgid "Min Resolution"
-msgstr "최소 해상도"
-
-msgid "Serial"
-msgstr "일련번호"
-
-msgid "Mapped"
-msgstr "매핑됨"
-
-msgid "Display"
-msgstr "디스플레이"
-
-msgid "With"
-msgstr "함께 사용"
-
-msgid "Compositor"
-msgstr "컴포지터"
-
-msgid "Driver Loaded"
-msgstr "드라이버 로드됨"
-
-msgid "Display Server"
-msgstr "디스플레이 서버"
-
-msgid "Version"
-msgstr "버전"
-
-msgid "Compatibility"
-msgstr "호환성"
-
-msgid "GLX Version"
-msgstr "GLX 버전"
-
-msgid "Direct Render"
-msgstr "직접 렌더링"
-
-msgid "Renderer"
-msgstr "렌더러"
-
-msgid "OpenGL"
-msgstr "OpenGL"
-
-msgid "Device"
-msgstr "장치"
-
-msgid "Vulkan"
-msgstr "Vulkan"
-
-msgid "EGL"
-msgstr "EGL"
-
-msgid "N/A"
-msgstr "N/A"
-
-msgid "Memory Usage"
-msgstr "메모리 사용량"
-
-msgid "Total:"
-msgstr "합계:"
-
-msgid "General Information"
-msgstr "일반 정보"
-
-msgid "Capacity"
-msgstr "용량"
-
-msgid "Modules"
-msgstr "모듈"
-
-msgid "Max Module Size"
-msgstr "최대 모듈 크기"
-
-msgid "Slots"
-msgstr "슬롯"
-
-msgid "Slot"
-msgstr "슬롯"
-
-msgid "Volts"
-msgstr "볼트"
-
-msgid "Manufacturer"
-msgstr "제조업체"
-
-msgid "Memory Modules"
-msgstr "메모리 모듈"
-
-msgid "No storage drives found"
-msgstr "저장 드라이브를 찾을 수 없습니다"
-
-msgid "Total Storage:"
-msgstr "총 저장 용량:"
-
-msgid "Storage Devices"
-msgstr "저장 장치"
-
-msgid "Unknown Drive"
-msgstr "알 수 없는 드라이브"
-
-msgid "Lanes"
-msgstr "레인"
-
-msgid "Temp"
-msgstr "온도"
-
-msgid "Firmware"
-msgstr "펌웨어"
-
-msgid "Disk Partitions"
-msgstr "디스크 파티션"
-
-msgid "Mounted on:"
-msgstr "마운트 위치:"
-
-msgid "Hostname"
-msgstr "호스트 이름"
-
-msgid "Desktop"
-msgstr "데스크톱"
-
-msgid "Window Manager"
-msgstr "창 관리자"
-
-msgid "Shell"
-msgstr "셸"
-
-msgid "Terminal"
-msgstr "터미널"
-
-msgid "Init System"
-msgstr "init 시스템"
-
-msgid "Session Type"
-msgstr "세션 유형"
-
-msgid "Display Manager"
-msgstr "디스플레이 관리자"
-
-msgid "Uptime"
-msgstr "가동 시간"
-
-msgid "Processes"
-msgstr "프로세스"
-
-msgid "Packages"
-msgstr "패키지"
-
-msgid "Locale"
-msgstr "로케일"
-
-msgid "Motherboard"
-msgstr "메인보드"
-
-msgid "Firmware Vendor"
-msgstr "펌웨어 공급업체"
-
-msgid "Firmware Version"
-msgstr "펌웨어 버전"
-
-msgid "Date"
-msgstr "날짜"
-
-msgid "Board Serial"
-msgstr "보드 일련번호"
-
-msgid "No audio devices found"
-msgstr "오디오 장치를 찾을 수 없습니다"
-
-msgid "Unknown Audio Device"
-msgstr "알 수 없는 오디오 장치"
-
-msgid "Connection"
-msgstr "연결"
-
-msgid "No network interfaces found"
-msgstr "네트워크 인터페이스를 찾을 수 없습니다"
-
-msgid "Virtual Networks"
-msgstr "가상 네트워크"
-
-msgid "Interface"
-msgstr "인터페이스"
-
-msgid "Battery"
-msgstr "배터리"
-
-msgid "No battery detected (Desktop system)"
-msgstr "배터리가 감지되지 않음 (데스크톱 시스템)"
-
-msgid "Condition"
-msgstr "성능 상태"
-
-msgid "Cycles"
-msgstr "충전 횟수"
-
-msgid "Voltage"
-msgstr "전압"
-
-msgid "Min Voltage"
-msgstr "최소 전압"
-
-msgid "No Bluetooth devices found"
-msgstr "블루투스 장치를 찾을 수 없습니다"
-
-msgid "Unknown Device"
-msgstr "알 수 없는 장치"
-
-msgid "Connected Devices"
-msgstr "연결된 장치"
-
-msgid "USB Hubs & Controllers"
-msgstr "USB 허브 및 컨트롤러"
-
-msgid "No USB devices found"
-msgstr "USB 장치를 찾을 수 없습니다"
-
-msgid "USB Hubs"
-msgstr "USB 허브"
-
-msgid "Mode"
-msgstr "모드"
-
-msgid "No PCI devices found"
-msgstr "PCI 장치를 찾을 수 없습니다"
-
-#, python-brace-format
-msgid "System Controllers & Bridges ({count} device)"
-msgid_plural "System Controllers & Bridges ({count} devices)"
-msgstr[0] "시스템 컨트롤러 및 브리지 (장치 {count}개)"
-
-msgid "Category"
-msgstr "카테고리"
-
-msgid "Class ID"
-msgstr "클래스 ID"
-
-msgid "No webcams found"
-msgstr "웹캠을 찾을 수 없습니다"
-
-msgid "Format"
-msgstr "형식"
-
-msgid "Colorspace"
-msgstr "색공간"
-
-msgid "Max FPS"
-msgstr "최대 FPS"
-
-msgid "No printers configured"
-msgstr "구성된 프린터가 없습니다"
-
-msgid "Printing"
-msgstr "인쇄 중"
-
-msgid "Disabled"
-msgstr "비활성화됨"
-
-msgid "Idle"
-msgstr "유휴"
-
-msgid "Default"
-msgstr "기본"
-
-msgid "Printer Details"
-msgstr "프린터 세부정보"
-
-msgid "No sensors detected"
-msgstr "센서가 감지되지 않았습니다"
-
-msgid "System Temperatures"
-msgstr "시스템 온도"
-
-msgid "Fan Speeds"
-msgstr "팬 속도"
-
-msgid "Detailed Sensor Data (sensors)"
-msgstr "상세 센서 데이터 (sensors)"
-
-msgid "No SDIO devices detected"
-msgstr "SDIO 장치가 감지되지 않았습니다"
-
-msgid "SDIO"
-msgstr "SDIO"
-
-msgid "Mhwd driver"
-msgstr "Mhwd 드라이버"
-
-msgid "Mhwd kernel"
-msgstr "Mhwd 커널"
-
-msgid "Cmdline"
-msgstr "명령줄"
-
-msgid "ACPI Interrupts"
-msgstr "ACPI 인터럽트"
-
-msgid "dmesg (errors)"
-msgstr "dmesg (오류)"
-
-msgid "journalctl (errors)"
-msgstr "journalctl (오류)"
-
-msgid "No additional information available"
-msgstr "추가 정보가 없습니다"
-
-msgid "Upload timed out. Please check your internet connection and try again."
-msgstr "업로드 시간이 초과되었습니다. 인터넷 연결을 확인하고 다시 시도하세요."
-
-msgid "The curl command was not found. Please install curl."
-msgstr "curl 명령을 찾을 수 없습니다. curl을 설치하세요."
-
-msgid "Failed to upload the file. Please check your internet connection."
-msgstr "파일 업로드에 실패했습니다. 인터넷 연결을 확인하세요."
-
-msgid "The server did not return a valid URL. Please try again."
-msgstr "서버가 유효한 URL을 반환하지 않았습니다. 다시 시도해 주세요."
-
-msgid ""
-"The filebin.net service is temporarily under maintenance. Please try again "
-"in a few minutes or use the HTML export option."
-msgstr ""
-"filebin.net 서비스가 일시적으로 유지보수 중입니다. 몇 분 후에 다시 시도하거"
-"나 HTML 내보내기 옵션을 사용하세요."
-
-msgid ""
-"The filebin.net server is temporarily unavailable. Please try again later or "
-"use the HTML export option."
-msgstr ""
-"filebin.net 서버를 일시적으로 사용할 수 없습니다. 나중에 다시 시도하거나 "
-"HTML 내보내기 옵션을 사용하세요."
-
-msgid ""
-"The filebin.net server returned an unexpected response. Please try again "
-"later or use the HTML export option."
-msgstr ""
-"filebin.net 서버가 예기치 않은 응답을 반환했습니다. 나중에 다시 시도하거나 "
-"HTML 내보내기 옵션을 사용하세요."
-
-msgid ""
-"Upload the hardware report, without serial numbers, MAC or IP addresses, to "
-"filebin.net and print its link"
-msgstr ""
-"일련번호, MAC 주소, IP 주소를 제외한 하드웨어 보고서를 filebin.net에 업로드하"
-"고 링크를 출력합니다"
-
-msgid ""
-"Save the hardware report, without serial numbers, MAC or IP addresses, to "
-"FILE"
-msgstr ""
-"일련번호, MAC 주소, IP 주소를 제외한 하드웨어 보고서를 파일에 저장합니다"
-
-msgid "FILE"
-msgstr "파일"
-
-msgid ""
-"View detailed hardware information and share diagnostic reports.\n"
-"\n"
-"Collect comprehensive system data including CPU, GPU, memory, storage, "
-"network, and more. Export reports to HTML or share online."
-msgstr ""
-"하드웨어 정보를 자세히 보고 진단 보고서를 공유합니다.\n"
-"\n"
-"CPU, GPU, 메모리, 저장소, 네트워크 등 포괄적인 시스템 데이터를 수집합니다. 보"
-"고서를 HTML로 내보내거나 온라인으로 공유합니다."
-
-msgid "Special Thanks"
-msgstr "감사의 말"
-
-#, python-brace-format
-msgid ""
-"<p>Big Hardware Info {version} - Complete Rewrite:</p><ul><li>Comprehensive "
-"hardware detection</li><li>Export to HTML with modern design</li><li>Online "
-"sharing via filebin.net</li><li>Syntax highlighting for system files</"
-"li><li>USB/PCIe device distinction</li></ul>"
-msgstr ""
-"<p>Big Hardware Info {version} - 완전히 새로 작성:</p><ul><li>포괄적인 하드웨"
-"어 감지</li><li>현대적인 디자인의 HTML로 내보내기</li><li>filebin.net을 통한 "
-"온라인 공유</li><li>시스템 파일 구문 강조</li><li>USB/PCIe 장치 구분</li></"
-"ul>"
-
-msgid "Summary"
-msgstr "요약"
-
-msgid "Overview of main hardware"
-msgstr "주요 하드웨어 개요"
-
-msgid "AI Help"
-msgstr "AI 도움말"
-
-msgid "Pre-built prompts to ask an AI chatbot for help"
-msgstr "AI 챗봇에 도움을 요청하는 미리 만든 프롬프트"
-
-msgid "Processor"
-msgstr "프로세서"
-
-msgid "CPU information"
-msgstr "CPU 정보"
-
-msgid "Graphics"
-msgstr "그래픽스"
-
-msgid "Video card information"
-msgstr "비디오 카드 정보"
-
-msgid "Webcams"
-msgstr "웹캠"
-
-msgid "Camera devices"
-msgstr "카메라 장치"
-
-msgid "Motherboard and BIOS information"
-msgstr "메인보드 및 BIOS 정보"
-
-msgid "Memory"
-msgstr "메모리"
-
-msgid "RAM information"
-msgstr "RAM 정보"
-
-msgid "Audio"
-msgstr "오디오"
-
-msgid "Sound devices"
-msgstr "사운드 장치"
-
-msgid "Network"
-msgstr "네트워크"
-
-msgid "Network devices and connections"
-msgstr "네트워크 장치 및 연결"
-
-msgid "Storage"
-msgstr "저장소"
-
-msgid "Storage devices"
-msgstr "저장 장치"
-
-msgid "Battery status"
-msgstr "배터리 상태"
-
-msgid "Bluetooth"
-msgstr "블루투스"
-
-msgid "Bluetooth devices"
-msgstr "블루투스 장치"
-
-msgid "USB Components"
-msgstr "USB 구성 요소"
-
-msgid "USB devices"
-msgstr "USB 장치"
-
-msgid "PCI Devices"
-msgstr "PCI 장치"
-
-msgid "PCI devices"
-msgstr "PCI 장치"
-
-msgid "System"
-msgstr "시스템"
-
-msgid "System information"
-msgstr "시스템 정보"
-
-msgid "Printers"
-msgstr "프린터"
-
-msgid "Printer devices"
-msgstr "프린터 장치"
-
-msgid "Sensors"
-msgstr "센서"
-
-msgid "Temperature and fan sensors"
-msgstr "온도 및 팬 센서"
-
-msgid "More Info"
-msgstr "추가 정보"
-
-msgid "Raw system data and logs"
-msgstr "원시 시스템 데이터 및 로그"
-
-msgid "Collecting Administrator Data"
-msgstr "관리자 데이터 수집 중"
-
-msgid "Reading the hardware details only the administrator can see..."
-msgstr "관리자만 볼 수 있는 하드웨어 정보를 읽는 중..."
-
-msgid "Hide"
-msgstr "숨기기"
-
-msgid "Admin data collected successfully"
-msgstr "관리자 데이터를 수집했습니다"
-
-msgid "Failed to collect admin data"
-msgstr "관리자 데이터를 수집하지 못했습니다."
-
-msgid "Admin Access Unavailable"
-msgstr "관리자 액세스 사용 불가"
-
-msgid "The pkexec command is not available on this system."
-msgstr "이 시스템에서는 pkexec 명령을 사용할 수 없습니다."
-
-msgid "OK"
-msgstr "확인"
-
-msgid "Copy to clipboard"
-msgstr "클립보드에 복사"
-
-msgid "Share Report Online"
-msgstr "보고서 온라인 공유"
-
-msgid ""
-"Your hardware report will be uploaded to filebin.net, a public file hosting "
-"service.\n"
-"\n"
-"The generated link will be publicly accessible for 7 days."
-msgstr ""
-"하드웨어 보고서는 공개 파일 호스팅 서비스인 filebin.net에 업로드됩니다.\n"
-"\n"
-"생성된 링크는 7일 동안 누구나 접근할 수 있습니다."
-
-msgid "Export Hardware Report"
-msgstr "하드웨어 보고서 내보내기"
-
-msgid "Your hardware report will be saved as an HTML file."
-msgstr "하드웨어 보고서는 HTML 파일로 저장됩니다."
-
-msgid ""
-"Sensitive data (serial numbers, MAC addresses) can be included. For privacy, "
-"it's recommended to exclude them when sharing."
-msgstr ""
-"민감한 데이터(일련 번호, MAC 주소)를 포함할 수 있습니다. 개인 정보 보호를 위"
-"해 공유할 때는 이를 제외하는 것이 좋습니다."
-
-msgid "Include sensitive information"
-msgstr "민감한 정보 포함"
-
-msgid "Cancel"
-msgstr "취소"
-
-msgid "Share"
-msgstr "공유"
-
-msgid "Export"
-msgstr "내보내기"
-
-msgid "HTML files"
-msgstr "HTML 파일"
-
-msgid "Uploading Report"
-msgstr "보고서 업로드 중"
-
-msgid "Generating and uploading your hardware report..."
-msgstr "하드웨어 보고서를 생성하고 업로드하는 중입니다..."
-
-msgid "Could not collect the data that needs administrator access."
-msgstr "관리자 권한이 필요한 데이터를 수집할 수 없습니다."
-
-msgid "Nothing Was Shared"
-msgstr "공유된 항목 없음"
-
-msgid "Close"
-msgstr "닫기"
-
-msgid "Report Uploaded Successfully"
-msgstr "보고서 업로드 완료"
-
-msgid "Your report has been uploaded. The link is available for 7 days."
-msgstr "보고서가 업로드되었습니다. 링크는 7일 동안 유효합니다."
-
-msgid "Copy URL to clipboard"
-msgstr "클립보드에 URL 복사"
-
-msgid "Tip: Click the copy button or select the URL to copy it."
-msgstr "팁: 복사 버튼을 클릭하거나 URL을 선택하여 복사하세요."
-
-msgid "Open in Browser"
-msgstr "브라우저에서 열기"
-
-msgid "Upload Failed"
-msgstr "업로드 실패"
-
-msgid ""
-"Could not upload the report:\n"
-"\n"
-msgstr ""
-"보고서를 업로드할 수 없습니다:\n"
-"\n"
-
-msgid "Exporting Report"
-msgstr "보고서 내보내는 중"
-
-msgid "Collecting the hardware data and writing the report..."
-msgstr "하드웨어 데이터를 수집하고 보고서를 작성하는 중..."
-
-msgid "Export Failed"
-msgstr "내보내기 실패"
-
-msgid ""
-"Could not export the report:\n"
-"\n"
-msgstr ""
-"보고서를 내보낼 수 없습니다:\n"
-"\n"
-
-msgid "Report Exported"
-msgstr "보고서 내보내기 완료"
-
-msgid ""
-"Report saved successfully to:\n"
-"\n"
-msgstr ""
-"보고서를 다음 위치에 저장했습니다:\n"
-"\n"
-
-msgid "Failed to open browser"
-msgstr "브라우저를 열지 못했습니다"
-
-msgid "About"
-msgstr "정보"
-
-msgid "Categories"
-msgstr "카테고리"
-
-msgid "Refresh hardware information (Ctrl+R)"
-msgstr "하드웨어 정보 새로 고침 (Ctrl+R)"
-
-msgid "Collect restricted data (requires admin)"
-msgstr "제한된 데이터 수집 (관리자 권한 필요)"
-
-msgid "Search..."
-msgstr "검색..."
-
-msgid "Export Report"
-msgstr "보고서 내보내기"
-
-msgid "Share Online"
-msgstr "온라인 공유"
-
-msgid "Main Menu"
-msgstr "주 메뉴"
-
-msgid "Collecting hardware information..."
-msgstr "하드웨어 정보 수집 중..."
-
-msgid "Opening in browser..."
-msgstr "브라우저에서 여는 중..."
-
-msgid "Copied:"
-msgstr "복사됨:"
-
-msgid "Copied to clipboard"
-msgstr "클립보드에 복사됨"
-
-msgid "Requires Administrator"
-msgstr "관리자 권한 필요"
-
-#, python-brace-format
-msgid "Click to run as administrator and show {field}"
-msgstr "클릭하여 관리자로 실행하고 다음 항목 표시: {field}"
-
-msgid "Administrator Access Required"
-msgstr "관리자 액세스 필요"
-
-msgid ""
-"Some hardware information requires administrator privileges to access. Do "
-"you want to reload with elevated access?"
-msgstr ""
-"일부 하드웨어 정보에 접근하려면 관리자 권한이 필요합니다. 상승된 권한으로 다"
-"시 로드하시겠습니까?"
-
-msgid "Reload as Admin"
-msgstr "관리자로 다시 로드"
-
-msgid "Copy category data to clipboard"
-msgstr "카테고리 데이터를 클립보드에 복사"
-
-msgid "No data to copy"
-msgstr "복사할 데이터가 없습니다"
-
-msgid "Data copied to clipboard"
-msgstr "데이터를 클립보드에 복사했습니다"
-
-#, python-format
-msgid "Show prompt list (%d available)"
-msgstr "프롬프트 목록 표시 (%d개)"
-
-msgid "AI Help — Ready Prompts"
-msgstr "AI 도움말 — 미리 만든 프롬프트"
-
-#, python-format
-msgid ""
-"%(n)d ready prompts for common Linux desktop issues (Wi-Fi, suspend, GPU, "
-"audio, updates…). Click a row to review and copy. Replies in %(lang)s; "
-"sensitive data (MAC, IP, serial) is removed before sharing."
-msgstr ""
-"일반적인 Linux 데스크톱 문제(Wi-Fi, 절전, GPU, 오디오, 업데이트 등)를 위한 미"
-"리 만든 프롬프트 %(n)d개. 행을 클릭하면 검토하고 복사할 수 있습니다. 답변은 "
-"%(lang)s(으)로 요청합니다. 민감한 데이터(MAC, IP, 일련번호)는 공유 전에 제거"
-"됩니다."
-
-msgid "Filter prompts (e.g. wifi, suspend, nvidia, pacman)…"
-msgstr "프롬프트 필터(예: wifi, 절전, nvidia, pacman)…"
-
-msgid "Copy prompt to clipboard"
-msgstr "클립보드에 프롬프트 복사"
-
-msgid "Open editor / preview"
-msgstr "편집기 / 미리보기 열기"
-
-#, python-format
-msgid "Edit the <fill in> placeholders, then press Copy. Reply in %(lang)s."
-msgstr ""
-"<fill in> 자리를 수정한 다음 '복사'를 누르세요. 프롬프트는 %(lang)s(으)로 답"
-"변하도록 요청합니다."
-
-msgid "Reset"
-msgstr "재설정"
-
-msgid "Restore the original template"
-msgstr "원래 템플릿 복원"
-
-msgid "Copy"
-msgstr "복사"
-
-msgid "Charging"
-msgstr "충전 중"
-
-msgid "Discharging"
-msgstr "방전 중"
-
-msgid "Full"
-msgstr "완충됨"
-
-msgid "Not charging"
-msgstr "충전 안 함"
-
-msgid "No Bluetooth devices detected"
-msgstr "블루투스 장치가 감지되지 않았습니다"
-
-msgid "Unknown Bluetooth Device"
-msgstr "알 수 없는 블루투스 장치"
-
-msgid "info"
-msgstr "정보"
-
-msgid "View device info on Linux Hardware Database"
-msgstr "Linux 하드웨어 데이터베이스에서 장치 정보 보기"
-
-msgid "No motherboard information available"
-msgstr "메인보드 정보가 없습니다"
-
-msgid "BIOS Vendor"
-msgstr "BIOS 공급업체"
-
-msgid "BIOS Version"
-msgstr "BIOS 버전"
-
-msgid "BIOS Date"
-msgstr "BIOS 날짜"
-
-msgid "UUID"
-msgstr "UUID"
-
-msgid "No PCI devices detected"
-msgstr "PCI 장치가 감지되지 않았습니다"
-
-msgid "Hardware Devices"
-msgstr "하드웨어 장치"
-
-msgid "Rev"
-msgstr "리비전"
-
-msgid "Kernel Module"
-msgstr "커널 모듈"
-
-#, python-format
-msgid "Bus: %s"
-msgstr "버스: %s"
-
-#, python-format
-msgid "Class: %s"
-msgstr "클래스: %s"
-
-msgid "Configure printers in System Settings"
-msgstr "시스템 설정에서 프린터 구성"
-
-msgid "No sensor data available"
-msgstr "센서 데이터가 없습니다"
-
-msgid ""
-"Save a complete HTML report of your hardware to share with support or keep "
-"for reference."
-msgstr ""
-"하드웨어의 전체 HTML 보고서를 저장하여 지원팀과 공유하거나 참조용으로 보관하"
-"세요."
-
-msgid ""
-"Upload your hardware report to get a shareable link for forums or support "
-"tickets."
-msgstr ""
-"하드웨어 보고서를 업로드하여 포럼이나 지원 티켓을 위한 공유 가능한 링크를 얻"
-"으세요."
-
-msgid "Used"
-msgstr "사용됨"
-
-msgid "Free"
-msgstr "여유 공간"
-
-msgid "=== Usage Overview ==="
-msgstr "=== 사용량 개요 ==="
-
-msgid "  Used:"
-msgstr "  사용됨:"
-
-msgid "  Usage:"
-msgstr "  사용률:"
-
-msgid "  Size:"
-msgstr "  크기:"
-
-msgid "  Free:"
-msgstr "  여유 공간:"
-
-msgid "=== System Info ==="
-msgstr "=== 시스템 정보 ==="
-
-msgid "Distro:"
-msgstr "배포판:"
-
-msgid "Video:"
-msgstr "비디오:"
-
-msgid "Install Date:"
-msgstr "설치 날짜:"
-
-msgid "Kernel:"
-msgstr "커널:"
-
-msgid "No system information available"
-msgstr "시스템 정보가 없습니다"
-
-msgid "Compilers"
-msgstr "컴파일러"
-
-msgid "Flatpak Packages"
-msgstr "Flatpak 패키지"
-
-msgid "Linux"
-msgstr "Linux"
-
-msgid "Top Processes"
-msgstr "상위 프로세스"
-
-msgid "CPU Usage"
-msgstr "CPU 사용량"
-
-msgid "Packages & Repositories"
-msgstr "패키지 및 리포지토리"
-
-msgid "Active Repositories"
-msgstr "활성 리포지토리"
-
-msgid "Name"
-msgstr "이름"
-
-msgid "Class"
-msgstr "클래스"
-
-msgid "Ports"
-msgstr "포트"
-
-msgid "Device ID"
-msgstr "장치 ID"
-
-msgid "Bus"
-msgstr "버스"
-
-msgid "Hub"
-msgstr "허브"
-
-#, python-brace-format
-msgid "{count} port"
-msgid_plural "{count} ports"
-msgstr[0] "포트 {count}개"
-
-#, python-brace-format
-msgid "System USB Controllers ({count} device)"
-msgid_plural "System USB Controllers ({count} devices)"
-msgstr[0] "시스템 USB 컨트롤러 (장치 {count}개)"
-
-msgid "No webcams detected"
-msgstr "웹캠이 감지되지 않았습니다"
-
-msgid ""
-"View device info on Linux Hardware Database\n"
-"See driver compatibility and troubleshooting tips"
-msgstr ""
-"Linux 하드웨어 데이터베이스에서 장치 정보 보기\n"
-"드라이버 호환성 및 문제 해결 팁 보기"
-
-#, python-format
-msgid "Driver: %s"
-msgstr "드라이버: %s"
-
-#, python-format
-msgid "Search Results for \"%s\""
-msgstr "\"%s\" 검색 결과"
-
-msgid "System Memory"
-msgstr "시스템 메모리"
-
-msgid "Part Number"
-msgstr "부품 번호"
-
-msgid "System Information"
-msgstr "시스템 정보"
-
-#, python-format
-msgid "Interface: %s"
-msgstr "인터페이스: %s"
-
-#, python-format
-msgid "Size: %s"
-msgstr "크기: %s"
-
-msgid "Distribution"
-msgstr "배포판"
-
-#, python-format
-msgid "Kernel: %s"
-msgstr "커널: %s"
-
-msgid "No results found"
-msgstr "결과가 없습니다"
-
-msgid "Try a different search term"
-msgstr "다른 검색어를 시도해 보세요"
-
-msgid "Copy content to clipboard"
-msgstr "클립보드에 내용 복사"
-
-#, python-format
-msgid "... %d more line hidden"
-msgid_plural "... %d more lines hidden"
-msgstr[0] "... %d줄 더 숨겨짐"
-
-msgid "Show all"
-msgstr "모두 표시"
-
-msgid "Show less"
-msgstr "간단히 보기"
-
-#, python-format
-msgid "Showing all %d line"
-msgid_plural "Showing all %d lines"
-msgstr[0] "전체 %d줄 표시 중"
-
-msgid "No audio information available"
-msgstr "오디오 정보가 없습니다"
-
-msgid "USB"
-msgstr "USB"
-
-msgid "PCIe"
-msgstr "PCIe"
-
-msgid "Copy device info"
-msgstr "장치 정보 복사"
-
-msgid "No data available"
-msgstr "데이터가 없습니다"
-
-msgid "No CPU information available"
-msgstr "CPU 정보가 없습니다"
-
-msgid "Copy CPU info"
-msgstr "CPU 정보 복사"
-
-msgid "Bogomips"
-msgstr "BogoMIPS"
-
-msgid "=== Processor ==="
-msgstr "=== 프로세서 ==="
-
-msgid "Model:"
-msgstr "모델:"
-
-msgid "Cores/Threads:"
-msgstr "코어/스레드:"
-
-msgid "Architecture:"
-msgstr "아키텍처:"
-
-msgid "Bits:"
-msgstr "비트:"
-
-msgid "Max Speed:"
-msgstr "최대 속도:"
-
-msgid "L3 Cache:"
-msgstr "L3 캐시:"
-
-msgid "No disk information available"
-msgstr "디스크 정보가 없습니다"
-
-msgid "Mounted Partitions"
-msgstr "마운트된 파티션"
-
-msgid "Mounted at"
-msgstr "마운트 위치"
-
-msgid "No GPU information available"
-msgstr "GPU 정보가 없습니다"
-
-msgid "No GPU devices found"
-msgstr "GPU 장치를 찾을 수 없습니다"
-
-msgid "DPI"
-msgstr "DPI"
-
-msgid "GPU"
-msgstr "GPU"
-
-msgid "Device Type"
-msgstr "장치 유형"
-
-msgid "No memory information available"
-msgstr "메모리 정보가 없습니다"
-
-msgid "Total Memory:"
-msgstr "총 메모리:"
-
-msgid "Copy memory info"
-msgstr "메모리 정보 복사"
-
-msgid "used"
-msgstr "사용됨"
-
-msgid "ECC"
-msgstr "ECC"
-
-msgid "Swap / ZRAM"
-msgstr "스왑 / ZRAM"
-
-msgid "Kernel Settings"
-msgstr "커널 설정"
-
-msgid "Swappiness"
-msgstr "스와핑 비율"
-
-msgid "Cache Pressure"
-msgstr "캐시 압력"
-
-msgid "ZSwap"
-msgstr "ZSwap"
-
-msgid "Compressor"
-msgstr "압축 알고리즘"
-
-msgid "Priority:"
-msgstr "우선순위:"
-
-msgid "Compression:"
-msgstr "압축:"
-
-msgid "Device:"
-msgstr "장치:"
-
-msgid "=== Memory ==="
-msgstr "=== 메모리 ==="
-
-msgid "Usage:"
-msgstr "사용률:"
-
-msgid "Capacity:"
-msgstr "용량:"
-
-msgid "Modules:"
-msgstr "모듈:"
-
-msgid "Slots:"
-msgstr "슬롯:"
-
-msgid "No network information available"
-msgstr "네트워크 정보가 없습니다"
-
-msgid "No network devices found"
-msgstr "네트워크 장치를 찾을 수 없습니다"
-
-msgid "Unknown Network Device"
-msgstr "알 수 없는 네트워크 장치"
-
-msgid "MAC"
-msgstr "MAC"
-
-msgid "IPv4"
-msgstr "IPv4"
-
-msgid "IPv6"
-msgstr "IPv6"
-
-#, python-brace-format
-msgid "Virtual Networks ({count})"
-msgstr "가상 네트워크 ({count})"
-
-msgid "Virtual"
-msgstr "가상"
-
-msgid "Type:"
-msgstr "유형:"
-
-msgid "Driver:"
-msgstr "드라이버:"
-
-msgid "MAC:"
-msgstr "MAC:"
-
-msgid "IPv4:"
-msgstr "IPv4:"
-
-msgid "IPv6:"
-msgstr "IPv6:"
-
-msgid "Speed:"
-msgstr "속도:"
-
-msgid "Bus ID:"
-msgstr "버스 ID:"
-
 msgid "=== AI Support Context ==="
 msgstr "=== AI 지원 컨텍스트 ==="
+
+msgid "Generated"
+msgstr "생성됨"
 
 msgid "Paste this below your problem description."
 msgstr "문제 설명 아래에 이것을 붙여넣으세요."
 
-msgid "[System]"
-msgstr "[시스템]"
+msgid "System"
+msgstr "시스템"
 
-msgid "Desktop:"
-msgstr "데스크톱:"
+msgid "Distro"
+msgstr "배포판"
 
-msgid "Package Manager:"
-msgstr "패키지 관리자:"
+msgid "Kernel"
+msgstr "커널"
 
-msgid "Uptime:"
-msgstr "가동 시간:"
+msgid "Desktop"
+msgstr "데스크톱"
 
-msgid "[Hardware]"
-msgstr "[하드웨어]"
+msgid "Package Manager"
+msgstr "패키지 관리자"
 
-msgid "CPU:"
-msgstr "CPU:"
+msgid "Install Date"
+msgstr "설치 날짜"
 
-msgid "RAM:"
-msgstr "RAM:"
+msgid "Uptime"
+msgstr "가동 시간"
 
-msgid "GPU:"
-msgstr "GPU:"
+msgid "Hardware"
+msgstr "하드웨어"
 
-#, python-format
-msgid "GPU#%d:"
-msgstr "GPU#%d:"
+msgid "CPU"
+msgstr "CPU"
 
-msgid "Display:"
-msgstr "디스플레이:"
+msgid "RAM"
+msgstr "RAM"
 
-msgid "OpenGL:"
-msgstr "OpenGL:"
+msgid "GPU"
+msgstr "GPU"
 
-msgid "Disk:"
-msgstr "디스크:"
+msgid "Display"
+msgstr "디스플레이"
 
-msgid "Root:"
-msgstr "루트:"
+msgid "OpenGL"
+msgstr "OpenGL"
 
-msgid "Audio Server:"
-msgstr "오디오 서버:"
+msgid "Disk"
+msgstr "디스크"
 
-msgid "Battery:"
-msgstr "배터리:"
+msgid "Root Partition"
+msgstr "루트 파티션"
 
-msgid "Machine:"
-msgstr "기기:"
+msgid "Audio Server"
+msgstr "오디오 서버"
 
-msgid "[Network & Bluetooth]"
-msgstr "[네트워크 및 블루투스]"
+msgid "Battery"
+msgstr "배터리"
 
-msgid "Bluetooth:"
-msgstr "Bluetooth:"
+msgid "Machine"
+msgstr "기기"
+
+msgid "Network & Bluetooth"
+msgstr "네트워크 및 블루투스"
+
+msgid "Bluetooth"
+msgstr "블루투스"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
@@ -1396,14 +91,17 @@ msgstr "Wi-Fi"
 msgid "Ethernet"
 msgstr "이더넷"
 
-msgid "[Drivers]"
-msgstr "[드라이버]"
+msgid "Network"
+msgstr "네트워크"
+
+msgid "Drivers"
+msgstr "드라이버"
 
 msgid "mhwd:"
 msgstr "mhwd:"
 
-msgid "Kernels:"
-msgstr "커널:"
+msgid "Kernels"
+msgstr "커널"
 
 msgid "[PCI Bus — lspci]"
 msgstr "[PCI 버스 — lspci]"
@@ -1417,9 +115,6 @@ msgstr "[최근 오류 — dmesg]"
 msgid "[Recent Errors — journal]"
 msgstr "[최근 오류 — 저널]"
 
-msgid "Network & Bluetooth"
-msgstr "네트워크 및 블루투스"
-
 msgid "Wi-Fi, Ethernet, Bluetooth pairing/audio."
 msgstr "Wi-Fi, 이더넷, 블루투스 페어링/오디오."
 
@@ -1428,6 +123,9 @@ msgstr "그래픽 및 디스플레이"
 
 msgid "GPU drivers, hybrid graphics, scaling, multi-monitor."
 msgstr "GPU 드라이버, 하이브리드 그래픽, 스케일링, 다중 모니터."
+
+msgid "Audio"
+msgstr "오디오"
 
 msgid "Sound, microphone, PipeWire/PulseAudio."
 msgstr "사운드, 마이크, PipeWire/PulseAudio."
@@ -1647,3 +345,1071 @@ msgstr "일반적인 문제 (전체 스냅샷)"
 
 msgid "Anything not covered — includes full report"
 msgstr "그 밖의 모든 문제 — 전체 보고서 포함"
+
+msgid "Skip to content"
+msgstr "본문으로 건너뛰기"
+
+msgid "Hardware Report"
+msgstr "하드웨어 보고서"
+
+msgid "Search sections..."
+msgstr "섹션 검색..."
+
+msgid "Visit BigLinux website"
+msgstr "BigLinux 웹사이트 방문"
+
+msgid "Main Navigation"
+msgstr "주 탐색"
+
+msgid ""
+"View device info on Linux Hardware Database\n"
+"See driver compatibility and troubleshooting tips"
+msgstr ""
+"Linux 하드웨어 데이터베이스에서 장치 정보 보기\n"
+"드라이버 호환성 및 문제 해결 팁 보기"
+
+msgid "info"
+msgstr "정보"
+
+msgid "Usage Overview"
+msgstr "사용량 개요"
+
+msgid "Memory RAM"
+msgstr "메모리 RAM"
+
+msgid "Used"
+msgstr "사용됨"
+
+msgid "Size"
+msgstr "크기"
+
+msgid "Free"
+msgstr "여유 공간"
+
+msgid "System Info"
+msgstr "시스템 정보"
+
+msgid "Video"
+msgstr "비디오"
+
+msgid "Cache"
+msgstr "캐시"
+
+msgid "Technical Details"
+msgstr "기술 세부정보"
+
+msgid "Thread"
+msgstr "스레드"
+
+msgid "Thread Speeds"
+msgstr "스레드 속도"
+
+msgid "CPU Flags"
+msgstr "CPU 플래그"
+
+msgid "CPU Vulnerabilities"
+msgstr "CPU 취약점"
+
+msgid "Advanced Information"
+msgstr "고급 정보"
+
+msgid "No graphics devices found"
+msgstr "그래픽 장치를 찾을 수 없습니다"
+
+msgid "Unknown GPU"
+msgstr "알 수 없는 GPU"
+
+msgid "Monitors"
+msgstr "모니터"
+
+msgid "N/A"
+msgstr "N/A"
+
+msgid "Memory Usage"
+msgstr "메모리 사용량"
+
+msgid "Total"
+msgstr "합계"
+
+msgid "General Information"
+msgstr "일반 정보"
+
+msgid "Memory Modules"
+msgstr "메모리 모듈"
+
+msgid "No storage drives found"
+msgstr "저장 드라이브를 찾을 수 없습니다"
+
+msgid "Total Storage"
+msgstr "총 저장 용량"
+
+msgid "Storage Devices"
+msgstr "저장 장치"
+
+msgid "Unknown Drive"
+msgstr "알 수 없는 드라이브"
+
+msgid "Disk Partitions"
+msgstr "디스크 파티션"
+
+msgid "No audio devices found"
+msgstr "오디오 장치를 찾을 수 없습니다"
+
+msgid "No network interfaces found"
+msgstr "네트워크 인터페이스를 찾을 수 없습니다"
+
+#, python-brace-format
+msgid "Virtual Networks ({count})"
+msgstr "가상 네트워크 ({count})"
+
+msgid "No battery detected (Desktop system)"
+msgstr "배터리가 감지되지 않음 (데스크톱 시스템)"
+
+msgid "No Bluetooth devices found"
+msgstr "블루투스 장치를 찾을 수 없습니다"
+
+msgid "Connected Devices"
+msgstr "연결된 장치"
+
+msgid "USB Hubs & Controllers"
+msgstr "USB 허브 및 컨트롤러"
+
+msgid "No USB devices found"
+msgstr "USB 장치를 찾을 수 없습니다"
+
+#, python-brace-format
+msgid "System USB Controllers ({count} device)"
+msgid_plural "System USB Controllers ({count} devices)"
+msgstr[0] "시스템 USB 컨트롤러 (장치 {count}개)"
+
+msgid "No PCI devices found"
+msgstr "PCI 장치를 찾을 수 없습니다"
+
+#, python-brace-format
+msgid "System Controllers & Bridges ({count} device)"
+msgid_plural "System Controllers & Bridges ({count} devices)"
+msgstr[0] "시스템 컨트롤러 및 브리지 (장치 {count}개)"
+
+msgid "No webcams found"
+msgstr "웹캠을 찾을 수 없습니다"
+
+msgid "No printers configured"
+msgstr "구성된 프린터가 없습니다"
+
+msgid "Printing"
+msgstr "인쇄 중"
+
+msgid "Disabled"
+msgstr "비활성화됨"
+
+msgid "Idle"
+msgstr "유휴"
+
+msgid "Default"
+msgstr "기본"
+
+msgid "Printer Details"
+msgstr "프린터 세부정보"
+
+msgid "No sensors detected"
+msgstr "센서가 감지되지 않았습니다"
+
+msgid "System Temperatures"
+msgstr "시스템 온도"
+
+msgid "Fan Speeds"
+msgstr "팬 속도"
+
+msgid "Detailed Sensor Data (sensors)"
+msgstr "상세 센서 데이터 (sensors)"
+
+msgid "No additional information available"
+msgstr "추가 정보가 없습니다"
+
+msgid "Mounted on"
+msgstr "마운트 위치"
+
+msgid "Upload timed out. Please check your internet connection and try again."
+msgstr "업로드 시간이 초과되었습니다. 인터넷 연결을 확인하고 다시 시도하세요."
+
+msgid "The curl command was not found. Please install curl."
+msgstr "curl 명령을 찾을 수 없습니다. curl을 설치하세요."
+
+msgid "Failed to upload the file. Please check your internet connection."
+msgstr "파일 업로드에 실패했습니다. 인터넷 연결을 확인하세요."
+
+msgid "The server did not return a valid URL. Please try again."
+msgstr "서버가 유효한 URL을 반환하지 않았습니다. 다시 시도해 주세요."
+
+msgid ""
+"The filebin.net service is temporarily under maintenance. Please try again "
+"in a few minutes or use the HTML export option."
+msgstr ""
+"filebin.net 서비스가 일시적으로 유지보수 중입니다. 몇 분 후에 다시 시도하거"
+"나 HTML 내보내기 옵션을 사용하세요."
+
+msgid ""
+"The filebin.net server is temporarily unavailable. Please try again later or "
+"use the HTML export option."
+msgstr ""
+"filebin.net 서버를 일시적으로 사용할 수 없습니다. 나중에 다시 시도하거나 "
+"HTML 내보내기 옵션을 사용하세요."
+
+msgid ""
+"The filebin.net server returned an unexpected response. Please try again "
+"later or use the HTML export option."
+msgstr ""
+"filebin.net 서버가 예기치 않은 응답을 반환했습니다. 나중에 다시 시도하거나 "
+"HTML 내보내기 옵션을 사용하세요."
+
+#, python-brace-format
+msgid "{label}:"
+msgstr "{label}:"
+
+msgid ""
+"Upload the hardware report, without serial numbers, MAC or IP addresses, to "
+"filebin.net and print its link"
+msgstr ""
+"일련번호, MAC 주소, IP 주소를 제외한 하드웨어 보고서를 filebin.net에 업로드하"
+"고 링크를 출력합니다"
+
+msgid ""
+"Save the hardware report, without serial numbers, MAC or IP addresses, to "
+"FILE"
+msgstr ""
+"일련번호, MAC 주소, IP 주소를 제외한 하드웨어 보고서를 파일에 저장합니다"
+
+msgid "FILE"
+msgstr "파일"
+
+msgid ""
+"View detailed hardware information and share diagnostic reports.\n"
+"\n"
+"Collect comprehensive system data including CPU, GPU, memory, storage, "
+"network, and more. Export reports to HTML or share online."
+msgstr ""
+"하드웨어 정보를 자세히 보고 진단 보고서를 공유합니다.\n"
+"\n"
+"CPU, GPU, 메모리, 저장소, 네트워크 등 포괄적인 시스템 데이터를 수집합니다. 보"
+"고서를 HTML로 내보내거나 온라인으로 공유합니다."
+
+msgid "Special Thanks"
+msgstr "감사의 말"
+
+#, python-brace-format
+msgid ""
+"<p>Big Hardware Info {version} - Complete Rewrite:</p><ul><li>Comprehensive "
+"hardware detection</li><li>Export to HTML with modern design</li><li>Online "
+"sharing via filebin.net</li><li>Syntax highlighting for system files</"
+"li><li>USB/PCIe device distinction</li></ul>"
+msgstr ""
+"<p>Big Hardware Info {version} - 완전히 새로 작성:</p><ul><li>포괄적인 하드웨"
+"어 감지</li><li>현대적인 디자인의 HTML로 내보내기</li><li>filebin.net을 통한 "
+"온라인 공유</li><li>시스템 파일 구문 강조</li><li>USB/PCIe 장치 구분</li></"
+"ul>"
+
+msgid "Summary"
+msgstr "요약"
+
+msgid "AI Help"
+msgstr "AI 도움말"
+
+msgid "Processor"
+msgstr "프로세서"
+
+msgid "Graphics"
+msgstr "그래픽스"
+
+msgid "Webcams"
+msgstr "웹캠"
+
+msgid "Motherboard"
+msgstr "메인보드"
+
+msgid "Memory"
+msgstr "메모리"
+
+msgid "Storage"
+msgstr "저장소"
+
+msgid "USB Components"
+msgstr "USB 구성 요소"
+
+msgid "PCI Devices"
+msgstr "PCI 장치"
+
+msgid "Printers"
+msgstr "프린터"
+
+msgid "Sensors"
+msgstr "센서"
+
+msgid "More Info"
+msgstr "추가 정보"
+
+msgid "Unknown Device"
+msgstr "알 수 없는 장치"
+
+msgid "Category"
+msgstr "카테고리"
+
+msgid "Driver"
+msgstr "드라이버"
+
+msgid "Kernel Module"
+msgstr "커널 모듈"
+
+msgid "Class ID"
+msgstr "클래스 ID"
+
+msgid "Bus ID"
+msgstr "버스 ID"
+
+msgid "Chip ID"
+msgstr "칩 ID"
+
+msgid "Rev"
+msgstr "리비전"
+
+#, python-format
+msgid "%(cores)s cores, %(threads)s threads"
+msgstr "코어 %(cores)s개, 스레드 %(threads)s개"
+
+#, python-format
+msgid "%(base)s/%(boost)s MHz (base/boost)"
+msgstr "%(base)s/%(boost)s MHz (기본/부스트)"
+
+#, python-format
+msgid "Max: %s MHz"
+msgstr "최대: %s MHz"
+
+msgid "Cores"
+msgstr "코어"
+
+msgid "Architecture"
+msgstr "아키텍처"
+
+msgid "Bits"
+msgstr "비트"
+
+msgid "Speed"
+msgstr "속도"
+
+msgid "Generation"
+msgstr "세대"
+
+msgid "Process"
+msgstr "제조 공정"
+
+msgid "Built"
+msgstr "제조 시기"
+
+msgid "Scaling"
+msgstr "스케일링"
+
+msgid "Type"
+msgstr "유형"
+
+msgid "Family"
+msgstr "패밀리"
+
+msgid "Model ID"
+msgstr "모델 ID"
+
+msgid "Stepping"
+msgstr "스테핑"
+
+msgid "Microcode"
+msgstr "마이크로코드"
+
+msgid "Shared"
+msgstr "공유됨"
+
+msgid "Vendor"
+msgstr "공급업체"
+
+msgid "Driver Version"
+msgstr "드라이버 버전"
+
+msgid "Video Memory"
+msgstr "비디오 메모리"
+
+msgid "Active Ports"
+msgstr "활성 포트"
+
+msgid "Empty Ports"
+msgstr "빈 포트"
+
+msgid "Monitor"
+msgstr "모니터"
+
+msgid "Model"
+msgstr "모델"
+
+msgid "Resolution"
+msgstr "해상도"
+
+msgid "Refresh Rate"
+msgstr "새로 고침 빈도"
+
+msgid "Diagonal"
+msgstr "대각 크기"
+
+msgid "Aspect Ratio"
+msgstr "종횡비"
+
+msgid "Gamma"
+msgstr "감마"
+
+msgid "Built Year"
+msgstr "제작 연도"
+
+msgid "Max Resolution"
+msgstr "최대 해상도"
+
+msgid "Min Resolution"
+msgstr "최소 해상도"
+
+msgid "Serial"
+msgstr "일련번호"
+
+msgid "Mapped"
+msgstr "매핑됨"
+
+msgid "Version"
+msgstr "버전"
+
+msgid "Layers"
+msgstr "레이어"
+
+msgid "Device"
+msgstr "장치"
+
+msgid "Device Type"
+msgstr "장치 유형"
+
+msgid "Display Server"
+msgstr "디스플레이 서버"
+
+msgid "With"
+msgstr "함께 사용"
+
+msgid "Compositor"
+msgstr "컴포지터"
+
+msgid "Driver Loaded"
+msgstr "드라이버 로드됨"
+
+msgid "Compatibility"
+msgstr "호환성"
+
+msgid "GLX Version"
+msgstr "GLX 버전"
+
+msgid "Direct Render"
+msgstr "직접 렌더링"
+
+msgid "Renderer"
+msgstr "렌더러"
+
+msgid "Platforms"
+msgstr "플랫폼"
+
+msgid "Capacity"
+msgstr "용량"
+
+msgid "Modules"
+msgstr "모듈"
+
+msgid "Slots"
+msgstr "슬롯"
+
+msgid "Max Module Size"
+msgstr "최대 모듈 크기"
+
+#, python-format
+msgid "%(actual)s (Spec: %(spec)s)"
+msgstr "%(actual)s (사양: %(spec)s)"
+
+msgid "Unknown"
+msgstr "알 수 없음"
+
+msgid "Slot"
+msgstr "슬롯"
+
+msgid "Volts"
+msgstr "볼트"
+
+msgid "Manufacturer"
+msgstr "제조업체"
+
+msgid "Part Number"
+msgstr "부품 번호"
+
+msgid "Lanes"
+msgstr "레인"
+
+msgid "Temp"
+msgstr "온도"
+
+msgid "Firmware"
+msgstr "펌웨어"
+
+msgid "Hostname"
+msgstr "호스트 이름"
+
+msgid "Window Manager"
+msgstr "창 관리자"
+
+msgid "Shell"
+msgstr "셸"
+
+msgid "Terminal"
+msgstr "터미널"
+
+msgid "Init System"
+msgstr "init 시스템"
+
+msgid "Session Type"
+msgstr "세션 유형"
+
+msgid "Display Manager"
+msgstr "디스플레이 관리자"
+
+msgid "Processes"
+msgstr "프로세스"
+
+msgid "Packages"
+msgstr "패키지"
+
+msgid "Locale"
+msgstr "로케일"
+
+msgid "BIOS Vendor"
+msgstr "BIOS 공급업체"
+
+msgid "BIOS Version"
+msgstr "BIOS 버전"
+
+msgid "BIOS Date"
+msgstr "BIOS 날짜"
+
+msgid "Board Serial"
+msgstr "보드 일련번호"
+
+msgid "Charging"
+msgstr "충전 중"
+
+msgid "Discharging"
+msgstr "방전 중"
+
+msgid "Full"
+msgstr "완충됨"
+
+msgid "Not charging"
+msgstr "충전 안 함"
+
+msgid "Condition"
+msgstr "성능 상태"
+
+msgid "Cycles"
+msgstr "충전 횟수"
+
+msgid "Voltage"
+msgstr "전압"
+
+msgid "Min Voltage"
+msgstr "최소 전압"
+
+msgid "Unknown Audio Device"
+msgstr "알 수 없는 오디오 장치"
+
+msgid "Unknown Network Device"
+msgstr "알 수 없는 네트워크 장치"
+
+msgid "Interface"
+msgstr "인터페이스"
+
+msgid "Unknown Bluetooth Device"
+msgstr "알 수 없는 블루투스 장치"
+
+msgid "Class"
+msgstr "클래스"
+
+msgid "Mode"
+msgstr "모드"
+
+msgid "Ports"
+msgstr "포트"
+
+msgid "Power"
+msgstr "전력"
+
+msgid "Device ID"
+msgstr "장치 ID"
+
+msgid "Bus"
+msgstr "버스"
+
+msgid "Format"
+msgstr "형식"
+
+msgid "Colorspace"
+msgstr "색공간"
+
+msgid "Max FPS"
+msgstr "최대 FPS"
+
+msgid "No SDIO devices detected"
+msgstr "SDIO 장치가 감지되지 않았습니다"
+
+msgid "SDIO"
+msgstr "SDIO"
+
+msgid "Mhwd driver"
+msgstr "Mhwd 드라이버"
+
+msgid "Mhwd kernel"
+msgstr "Mhwd 커널"
+
+msgid "Cmdline"
+msgstr "명령줄"
+
+msgid "ACPI Interrupts"
+msgstr "ACPI 인터럽트"
+
+msgid "dmesg (errors)"
+msgstr "dmesg (오류)"
+
+msgid "journalctl (errors)"
+msgstr "journalctl (오류)"
+
+msgid "Collecting Administrator Data"
+msgstr "관리자 데이터 수집 중"
+
+msgid "Reading the hardware details only the administrator can see..."
+msgstr "관리자만 볼 수 있는 하드웨어 정보를 읽는 중..."
+
+msgid "Hide"
+msgstr "숨기기"
+
+msgid "Failed to collect admin data"
+msgstr "관리자 데이터를 수집하지 못했습니다."
+
+msgid "Could not collect the data that needs administrator access."
+msgstr "관리자 권한이 필요한 데이터를 수집할 수 없습니다."
+
+msgid "Close"
+msgstr "닫기"
+
+msgid "Admin Access Unavailable"
+msgstr "관리자 액세스 사용 불가"
+
+msgid "The pkexec command is not available on this system."
+msgstr "이 시스템에서는 pkexec 명령을 사용할 수 없습니다."
+
+msgid "OK"
+msgstr "확인"
+
+msgid "Copy to clipboard"
+msgstr "클립보드에 복사"
+
+msgid "Copied to clipboard"
+msgstr "클립보드에 복사됨"
+
+msgid "Copy device info"
+msgstr "장치 정보 복사"
+
+msgid "Share Report Online"
+msgstr "보고서 온라인 공유"
+
+msgid ""
+"Your hardware report will be uploaded to filebin.net, a public file hosting "
+"service.\n"
+"\n"
+"The generated link will be publicly accessible for 7 days."
+msgstr ""
+"하드웨어 보고서는 공개 파일 호스팅 서비스인 filebin.net에 업로드됩니다.\n"
+"\n"
+"생성된 링크는 7일 동안 누구나 접근할 수 있습니다."
+
+msgid "Export Hardware Report"
+msgstr "하드웨어 보고서 내보내기"
+
+msgid "Your hardware report will be saved as an HTML file."
+msgstr "하드웨어 보고서는 HTML 파일로 저장됩니다."
+
+msgid ""
+"Sensitive data (serial numbers, MAC addresses) can be included. For privacy, "
+"it's recommended to exclude them when sharing."
+msgstr ""
+"민감한 데이터(일련 번호, MAC 주소)를 포함할 수 있습니다. 개인 정보 보호를 위"
+"해 공유할 때는 이를 제외하는 것이 좋습니다."
+
+msgid "Include sensitive information"
+msgstr "민감한 정보 포함"
+
+msgid "Cancel"
+msgstr "취소"
+
+msgid "Share"
+msgstr "공유"
+
+msgid "Export"
+msgstr "내보내기"
+
+msgid "HTML files"
+msgstr "HTML 파일"
+
+msgid "Uploading Report"
+msgstr "보고서 업로드 중"
+
+msgid "Generating and uploading your hardware report..."
+msgstr "하드웨어 보고서를 생성하고 업로드하는 중입니다..."
+
+msgid "Nothing Was Shared"
+msgstr "공유된 항목 없음"
+
+msgid "Report Uploaded Successfully"
+msgstr "보고서 업로드 완료"
+
+msgid "Your report has been uploaded. The link is available for 7 days."
+msgstr "보고서가 업로드되었습니다. 링크는 7일 동안 유효합니다."
+
+msgid "Copy URL to clipboard"
+msgstr "클립보드에 URL 복사"
+
+msgid "Tip: Click the copy button or select the URL to copy it."
+msgstr "팁: 복사 버튼을 클릭하거나 URL을 선택하여 복사하세요."
+
+msgid "Open in Browser"
+msgstr "브라우저에서 열기"
+
+msgid "Upload Failed"
+msgstr "업로드 실패"
+
+msgid ""
+"Could not upload the report:\n"
+"\n"
+msgstr ""
+"보고서를 업로드할 수 없습니다:\n"
+"\n"
+
+msgid "Exporting Report"
+msgstr "보고서 내보내는 중"
+
+msgid "Collecting the hardware data and writing the report..."
+msgstr "하드웨어 데이터를 수집하고 보고서를 작성하는 중..."
+
+msgid "Export Failed"
+msgstr "내보내기 실패"
+
+msgid ""
+"Could not export the report:\n"
+"\n"
+msgstr ""
+"보고서를 내보낼 수 없습니다:\n"
+"\n"
+
+msgid "Report Exported"
+msgstr "보고서 내보내기 완료"
+
+msgid ""
+"Report saved successfully to:\n"
+"\n"
+msgstr ""
+"보고서를 다음 위치에 저장했습니다:\n"
+"\n"
+
+#, python-format
+msgid "About %s"
+msgstr "%s 정보"
+
+msgid "Categories"
+msgstr "카테고리"
+
+msgid "Refresh hardware information (Ctrl+R)"
+msgstr "하드웨어 정보 새로 고침 (Ctrl+R)"
+
+msgid "Collect restricted data (requires admin)"
+msgstr "제한된 데이터 수집 (관리자 권한 필요)"
+
+msgid "Search..."
+msgstr "검색..."
+
+msgid "Export Report"
+msgstr "보고서 내보내기"
+
+msgid "Share Online"
+msgstr "온라인 공유"
+
+msgid "About"
+msgstr "정보"
+
+msgid "Main Menu"
+msgstr "주 메뉴"
+
+msgid "Collecting hardware information..."
+msgstr "하드웨어 정보 수집 중..."
+
+msgid "This section could not be shown."
+msgstr "이 섹션을 표시할 수 없습니다."
+
+msgid "Failed to open browser"
+msgstr "브라우저를 열지 못했습니다"
+
+msgid "Requires Administrator"
+msgstr "관리자 권한 필요"
+
+#, python-brace-format
+msgid "Click to run as administrator and show {field}"
+msgstr "클릭하여 관리자로 실행하고 다음 항목 표시: {field}"
+
+msgid "Administrator Access Required"
+msgstr "관리자 액세스 필요"
+
+msgid ""
+"Some hardware information requires administrator privileges to access. Do "
+"you want to reload with elevated access?"
+msgstr ""
+"일부 하드웨어 정보에 접근하려면 관리자 권한이 필요합니다. 상승된 권한으로 다"
+"시 로드하시겠습니까?"
+
+msgid "Reload as Admin"
+msgstr "관리자로 다시 로드"
+
+msgid "Copy category data to clipboard"
+msgstr "카테고리 데이터를 클립보드에 복사"
+
+#, python-format
+msgid "Show prompt list (%d available)"
+msgstr "프롬프트 목록 표시 (%d개)"
+
+msgid "AI Help — Ready Prompts"
+msgstr "AI 도움말 — 미리 만든 프롬프트"
+
+#, python-format
+msgid ""
+"%(n)d ready prompts for common Linux desktop issues (Wi-Fi, suspend, GPU, "
+"audio, updates…). Click a row to review and copy. Replies in %(lang)s; "
+"sensitive data (MAC, IP, serial) is removed before sharing."
+msgstr ""
+"일반적인 Linux 데스크톱 문제(Wi-Fi, 절전, GPU, 오디오, 업데이트 등)를 위한 미"
+"리 만든 프롬프트 %(n)d개. 행을 클릭하면 검토하고 복사할 수 있습니다. 답변은 "
+"%(lang)s(으)로 요청합니다. 민감한 데이터(MAC, IP, 일련번호)는 공유 전에 제거"
+"됩니다."
+
+msgid "Filter prompts (e.g. wifi, suspend, nvidia, pacman)…"
+msgstr "프롬프트 필터(예: wifi, 절전, nvidia, pacman)…"
+
+msgid "Copy prompt to clipboard"
+msgstr "클립보드에 프롬프트 복사"
+
+msgid "Open editor / preview"
+msgstr "편집기 / 미리보기 열기"
+
+#, python-format
+msgid "Edit the <fill in> placeholders, then press Copy. Reply in %(lang)s."
+msgstr ""
+"<fill in> 자리를 수정한 다음 '복사'를 누르세요. 프롬프트는 %(lang)s(으)로 답"
+"변하도록 요청합니다."
+
+msgid "Reset"
+msgstr "재설정"
+
+msgid "Restore the original template"
+msgstr "원래 템플릿 복원"
+
+msgid "Copy"
+msgstr "복사"
+
+msgid "No Bluetooth devices detected"
+msgstr "블루투스 장치가 감지되지 않았습니다"
+
+msgid "No motherboard information available"
+msgstr "메인보드 정보가 없습니다"
+
+msgid "No PCI devices detected"
+msgstr "PCI 장치가 감지되지 않았습니다"
+
+msgid "Hardware Devices"
+msgstr "하드웨어 장치"
+
+msgid "Configure printers in System Settings"
+msgstr "시스템 설정에서 프린터 구성"
+
+msgid "No sensor data available"
+msgstr "센서 데이터가 없습니다"
+
+msgid ""
+"Save a complete HTML report of your hardware to share with support or keep "
+"for reference."
+msgstr ""
+"하드웨어의 전체 HTML 보고서를 저장하여 지원팀과 공유하거나 참조용으로 보관하"
+"세요."
+
+msgid ""
+"Upload your hardware report to get a shareable link for forums or support "
+"tickets."
+msgstr ""
+"하드웨어 보고서를 업로드하여 포럼이나 지원 티켓을 위한 공유 가능한 링크를 얻"
+"으세요."
+
+msgid "Usage"
+msgstr "사용률"
+
+msgid "No system information available"
+msgstr "시스템 정보가 없습니다"
+
+msgid "Compilers"
+msgstr "컴파일러"
+
+msgid "Flatpak Packages"
+msgstr "Flatpak 패키지"
+
+msgid "Linux"
+msgstr "Linux"
+
+msgid "Top Processes"
+msgstr "상위 프로세스"
+
+msgid "CPU Usage"
+msgstr "CPU 사용량"
+
+msgid "Packages & Repositories"
+msgstr "패키지 및 리포지토리"
+
+msgid "Active Repositories"
+msgstr "활성 리포지토리"
+
+#, python-brace-format
+msgid "{count} port"
+msgid_plural "{count} ports"
+msgstr[0] "포트 {count}개"
+
+msgid "No webcams detected"
+msgstr "웹캠이 감지되지 않았습니다"
+
+#, python-format
+msgid "Driver: %s"
+msgstr "드라이버: %s"
+
+#, python-format
+msgid "Search Results for \"%s\""
+msgstr "\"%s\" 검색 결과"
+
+msgid "System Memory"
+msgstr "시스템 메모리"
+
+msgid "System Information"
+msgstr "시스템 정보"
+
+#, python-format
+msgid "Interface: %s"
+msgstr "인터페이스: %s"
+
+#, python-format
+msgid "Size: %s"
+msgstr "크기: %s"
+
+msgid "Distribution"
+msgstr "배포판"
+
+#, python-format
+msgid "Kernel: %s"
+msgstr "커널: %s"
+
+msgid "No results found"
+msgstr "결과가 없습니다"
+
+msgid "Try a different search term"
+msgstr "다른 검색어를 시도해 보세요"
+
+msgid "Copy content to clipboard"
+msgstr "클립보드에 내용 복사"
+
+#, python-format
+msgid "... %d more line hidden"
+msgid_plural "... %d more lines hidden"
+msgstr[0] "... %d줄 더 숨겨짐"
+
+msgid "Show all"
+msgstr "모두 표시"
+
+msgid "Show less"
+msgstr "간단히 보기"
+
+#, python-format
+msgid "Showing all %d line"
+msgid_plural "Showing all %d lines"
+msgstr[0] "전체 %d줄 표시 중"
+
+msgid "No audio information available"
+msgstr "오디오 정보가 없습니다"
+
+msgid "No data available"
+msgstr "데이터가 없습니다"
+
+msgid "No CPU information available"
+msgstr "CPU 정보가 없습니다"
+
+msgid "Copy CPU info"
+msgstr "CPU 정보 복사"
+
+msgid "No disk information available"
+msgstr "디스크 정보가 없습니다"
+
+msgid "Mounted Partitions"
+msgstr "마운트된 파티션"
+
+msgid "Mounted at"
+msgstr "마운트 위치"
+
+msgid "No GPU information available"
+msgstr "GPU 정보가 없습니다"
+
+msgid "No GPU devices found"
+msgstr "GPU 장치를 찾을 수 없습니다"
+
+msgid "No memory information available"
+msgstr "메모리 정보가 없습니다"
+
+msgid "Total Memory"
+msgstr "총 메모리"
+
+msgid "Copy memory info"
+msgstr "메모리 정보 복사"
+
+#, python-brace-format
+msgid "{percent}% in use"
+msgstr "{percent}% 사용 중"
+
+msgid "Swap / ZRAM"
+msgstr "스왑 / ZRAM"
+
+msgid "Kernel Settings"
+msgstr "커널 설정"
+
+msgid "Swappiness"
+msgstr "스와핑 비율"
+
+msgid "Cache Pressure"
+msgstr "캐시 압력"
+
+msgid "ZSwap"
+msgstr "ZSwap"
+
+msgid "Compressor"
+msgstr "압축 알고리즘"
+
+msgid "Priority"
+msgstr "우선순위"
+
+msgid "Compression"
+msgstr "압축"
+
+msgid "No network information available"
+msgstr "네트워크 정보가 없습니다"
+
+msgid "No network devices found"
+msgstr "네트워크 장치를 찾을 수 없습니다"

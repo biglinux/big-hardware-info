@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-hardware-info\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 19:34-0300\n"
+"POT-Creation-Date: 2026-11-27 21:52-0300\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: uk\n"
@@ -17,1406 +17,74 @@ msgstr ""
 "n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
 "X-Generator: attranslate\n"
 
-msgid "Skip to content"
-msgstr "Перейти до вмісту"
-
-msgid "Hardware Report"
-msgstr "Звіт про апаратне забезпечення"
-
-msgid "Search sections..."
-msgstr "Шукати розділи..."
-
-msgid "Generated:"
-msgstr "Згенеровано:"
-
-msgid "Visit BigLinux website"
-msgstr "Відвідайте веб-сайт BigLinux"
-
-msgid "Main Navigation"
-msgstr "Головна навігація"
-
-msgid "Usage Overview"
-msgstr "Огляд використання"
-
-msgid "Memory RAM:"
-msgstr "Оперативна пам'ять (RAM):"
-
-msgid "Used:"
-msgstr "Використано:"
-
-msgid "Root Partition:"
-msgstr "Кореневий розділ:"
-
-msgid "Size:"
-msgstr "Розмір:"
-
-msgid "Free:"
-msgstr "Вільно:"
-
-msgid "System Info"
-msgstr "Інформація про систему"
-
-msgid "Distro"
-msgstr "Дистрибутив"
-
-msgid "Video"
-msgstr "Відео"
-
-msgid "Install Date"
-msgstr "Дата встановлення"
-
-msgid "Kernel"
-msgstr "Ядро"
-
-msgid "Cores"
-msgstr "Ядра"
-
-#, python-format
-msgid "%(cores)s cores, %(threads)s threads"
-msgstr "Ядер: %(cores)s, потоків: %(threads)s"
-
-msgid "Architecture"
-msgstr "Архітектура"
-
-msgid "Bits"
-msgstr "Розрядність"
-
-msgid "Speed"
-msgstr "Швидкість"
-
-msgid "Generation"
-msgstr "Покоління"
-
-msgid "Process"
-msgstr "Техпроцес"
-
-msgid "Built"
-msgstr "Випущено"
-
-msgid "Scaling"
-msgstr "Масштабування"
-
-msgid "Cache"
-msgstr "Кеш"
-
-msgid "Type"
-msgstr "Тип"
-
-msgid "Family"
-msgstr "Сімейство"
-
-msgid "Model ID"
-msgstr "Ідентифікатор моделі"
-
-msgid "Stepping"
-msgstr "Степінг"
-
-msgid "Microcode"
-msgstr "Мікрокод"
-
-msgid "Technical Details"
-msgstr "Технічні деталі"
-
-msgid "Thread"
-msgstr "Потік"
-
-msgid "Thread Speeds"
-msgstr "Швидкості потоків"
-
-msgid "CPU Flags"
-msgstr "Прапорці процесора"
-
-msgid "CPU Vulnerabilities"
-msgstr "Вразливості процесора"
-
-msgid "Advanced Information"
-msgstr "Розширена інформація"
-
-msgid "No graphics devices found"
-msgstr "Не знайдено графічних пристроїв"
-
-msgid "Shared"
-msgstr "Спільна"
-
-msgid "Vendor"
-msgstr "Постачальник"
-
-msgid "Driver"
-msgstr "Драйвер"
-
-msgid "Driver Version"
-msgstr "Версія драйвера"
-
-msgid "Video Memory"
-msgstr "Відеопам'ять"
-
-msgid "Bus ID"
-msgstr "Ідентифікатор шини"
-
-msgid "Chip ID"
-msgstr "Ідентифікатор чіпа"
-
-msgid "Active Ports"
-msgstr "Активні порти"
-
-msgid "Empty Ports"
-msgstr "Порожні порти"
-
-msgid "Unknown GPU"
-msgstr "Невідомий GPU"
-
-msgid "Monitors"
-msgstr "Монітори"
-
-msgid "Monitor"
-msgstr "Монітор"
-
-msgid "Model"
-msgstr "Модель"
-
-msgid "Resolution"
-msgstr "Роздільна здатність"
-
-msgid "Refresh Rate"
-msgstr "Частота оновлення"
-
-msgid "Size"
-msgstr "Розмір"
-
-msgid "Diagonal"
-msgstr "Діагональ"
-
-msgid "Aspect Ratio"
-msgstr "Співвідношення сторін"
-
-msgid "Gamma"
-msgstr "Гамма"
-
-msgid "Built Year"
-msgstr "Рік випуску"
-
-msgid "Max Resolution"
-msgstr "Максимальна роздільна здатність"
-
-msgid "Min Resolution"
-msgstr "Мінімальна роздільна здатність"
-
-msgid "Serial"
-msgstr "Серійний номер"
-
-msgid "Mapped"
-msgstr "Вихід"
-
-msgid "Display"
-msgstr "Графічний сервер"
-
-msgid "With"
-msgstr "З"
-
-msgid "Compositor"
-msgstr "Композитор"
-
-msgid "Driver Loaded"
-msgstr "Завантажений драйвер"
-
-msgid "Display Server"
-msgstr "Сервер відображення"
-
-msgid "Version"
-msgstr "Версія"
-
-msgid "Compatibility"
-msgstr "Сумісність"
-
-msgid "GLX Version"
-msgstr "Версія GLX"
-
-msgid "Direct Render"
-msgstr "Прямий рендеринг"
-
-msgid "Renderer"
-msgstr "Рендерер"
-
-msgid "OpenGL"
-msgstr "OpenGL"
-
-msgid "Device"
-msgstr "Пристрій"
-
-msgid "Vulkan"
-msgstr "Vulkan"
-
-msgid "EGL"
-msgstr "EGL"
-
-msgid "N/A"
-msgstr "Н/Д"
-
-msgid "Memory Usage"
-msgstr "Використання пам'яті"
-
-msgid "Total:"
-msgstr "Всього:"
-
-msgid "General Information"
-msgstr "Загальна інформація"
-
-msgid "Capacity"
-msgstr "Ємність"
-
-msgid "Modules"
-msgstr "Модулі"
-
-msgid "Max Module Size"
-msgstr "Максимальний розмір модуля"
-
-msgid "Slots"
-msgstr "Слоти"
-
-msgid "Slot"
-msgstr "Слот"
-
-msgid "Volts"
-msgstr "Вольти"
-
-msgid "Manufacturer"
-msgstr "Виробник"
-
-msgid "Memory Modules"
-msgstr "Модулі пам'яті"
-
-msgid "No storage drives found"
-msgstr "Не знайдено накопичувачів"
-
-msgid "Total Storage:"
-msgstr "Загальний обсяг накопичувачів:"
-
-msgid "Storage Devices"
-msgstr "Сховища даних"
-
-msgid "Unknown Drive"
-msgstr "Невідомий диск"
-
-msgid "Lanes"
-msgstr "Лінії"
-
-msgid "Temp"
-msgstr "Температура"
-
-msgid "Firmware"
-msgstr "Мікропрограма"
-
-msgid "Disk Partitions"
-msgstr "Дискові розділи"
-
-msgid "Mounted on:"
-msgstr "Змонтовано в:"
-
-msgid "Hostname"
-msgstr "Ім'я хоста"
-
-msgid "Desktop"
-msgstr "Робоче середовище"
-
-msgid "Window Manager"
-msgstr "Менеджер вікон"
-
-msgid "Shell"
-msgstr "Оболонка"
-
-msgid "Terminal"
-msgstr "Термінал"
-
-msgid "Init System"
-msgstr "Система ініціалізації"
-
-msgid "Session Type"
-msgstr "Тип сесії"
-
-msgid "Display Manager"
-msgstr "Менеджер дисплея"
-
-msgid "Uptime"
-msgstr "Час роботи"
-
-msgid "Processes"
-msgstr "Процеси"
-
-msgid "Packages"
-msgstr "Пакунки"
-
-msgid "Locale"
-msgstr "Локаль"
-
-msgid "Motherboard"
-msgstr "Материнська плата"
-
-msgid "Firmware Vendor"
-msgstr "Виробник мікропрограми"
-
-msgid "Firmware Version"
-msgstr "Версія мікропрограми"
-
-msgid "Date"
-msgstr "Дата"
-
-msgid "Board Serial"
-msgstr "Серійний номер плати"
-
-msgid "No audio devices found"
-msgstr "Не знайдено аудіопристроїв"
-
-msgid "Unknown Audio Device"
-msgstr "Невідомий аудіопристрій"
-
-msgid "Connection"
-msgstr "Підключення"
-
-msgid "No network interfaces found"
-msgstr "Не знайдено мережевих інтерфейсів"
-
-msgid "Virtual Networks"
-msgstr "Віртуальні мережі"
-
-msgid "Interface"
-msgstr "Інтерфейс"
-
-msgid "Battery"
-msgstr "Акумулятор"
-
-msgid "No battery detected (Desktop system)"
-msgstr "Акумулятор не виявлено (настільна система)"
-
-msgid "Condition"
-msgstr "Справність"
-
-msgid "Cycles"
-msgstr "Цикли"
-
-msgid "Voltage"
-msgstr "Напруга"
-
-msgid "Min Voltage"
-msgstr "Мінімальна напруга"
-
-msgid "No Bluetooth devices found"
-msgstr "Не знайдено пристроїв Bluetooth"
-
-msgid "Unknown Device"
-msgstr "Невідомий пристрій"
-
-msgid "Connected Devices"
-msgstr "Підключені пристрої"
-
-msgid "USB Hubs & Controllers"
-msgstr "USB-концентратори та контролери"
-
-msgid "No USB devices found"
-msgstr "Не знайдено USB-пристроїв"
-
-msgid "USB Hubs"
-msgstr "USB-концентратори"
-
-msgid "Mode"
-msgstr "Режим"
-
-msgid "No PCI devices found"
-msgstr "Не знайдено пристроїв PCI"
-
-#, python-brace-format
-msgid "System Controllers & Bridges ({count} device)"
-msgid_plural "System Controllers & Bridges ({count} devices)"
-msgstr[0] "Системні контролери та мости ({count} пристрій)"
-msgstr[1] "Системні контролери та мости ({count} пристрої)"
-msgstr[2] "Системні контролери та мости ({count} пристроїв)"
-msgstr[3] "Системні контролери та мости ({count} пристрій)"
-
-msgid "Category"
-msgstr "Категорія"
-
-msgid "Class ID"
-msgstr "Ідентифікатор класу"
-
-msgid "No webcams found"
-msgstr "Не знайдено вебкамер"
-
-msgid "Format"
-msgstr "Формат"
-
-msgid "Colorspace"
-msgstr "Колірний простір"
-
-msgid "Max FPS"
-msgstr "Макс. FPS"
-
-msgid "No printers configured"
-msgstr "Немає налаштованих принтерів"
-
-msgid "Printing"
-msgstr "Друкує"
-
-msgid "Disabled"
-msgstr "Вимкнено"
-
-msgid "Idle"
-msgstr "Очікує"
-
-msgid "Default"
-msgstr "Типовий"
-
-msgid "Printer Details"
-msgstr "Деталі принтера"
-
-msgid "No sensors detected"
-msgstr "Не виявлено датчиків"
-
-msgid "System Temperatures"
-msgstr "Температури системи"
-
-msgid "Fan Speeds"
-msgstr "Швидкості вентиляторів"
-
-msgid "Detailed Sensor Data (sensors)"
-msgstr "Детальні дані датчиків (sensors)"
-
-msgid "No SDIO devices detected"
-msgstr "Не виявлено пристроїв SDIO"
-
-msgid "SDIO"
-msgstr "SDIO"
-
-msgid "Mhwd driver"
-msgstr "Драйвер Mhwd"
-
-msgid "Mhwd kernel"
-msgstr "Ядро Mhwd"
-
-msgid "Cmdline"
-msgstr "Командний рядок ядра"
-
-msgid "ACPI Interrupts"
-msgstr "Переривання ACPI"
-
-msgid "dmesg (errors)"
-msgstr "dmesg (помилки)"
-
-msgid "journalctl (errors)"
-msgstr "journalctl (помилки)"
-
-msgid "No additional information available"
-msgstr "Немає додаткової інформації"
-
-msgid "Upload timed out. Please check your internet connection and try again."
-msgstr ""
-"Час очікування вивантаження вичерпано. Будь ласка, перевірте своє інтернет-"
-"з'єднання та спробуйте ще раз."
-
-msgid "The curl command was not found. Please install curl."
-msgstr "Команда curl не знайдена. Будь ласка, встановіть curl."
-
-msgid "Failed to upload the file. Please check your internet connection."
-msgstr ""
-"Не вдалося вивантажити файл. Будь ласка, перевірте своє інтернет-з'єднання."
-
-msgid "The server did not return a valid URL. Please try again."
-msgstr "Сервер не повернув дійсний URL. Будь ласка, спробуйте ще раз."
-
-msgid ""
-"The filebin.net service is temporarily under maintenance. Please try again "
-"in a few minutes or use the HTML export option."
-msgstr ""
-"Сервіс filebin.net тимчасово на обслуговуванні. Будь ласка, спробуйте ще раз "
-"через кілька хвилин або скористайтеся опцією експорту в HTML."
-
-msgid ""
-"The filebin.net server is temporarily unavailable. Please try again later or "
-"use the HTML export option."
-msgstr ""
-"Сервер filebin.net тимчасово недоступний. Будь ласка, спробуйте ще раз "
-"пізніше або скористайтеся опцією експорту в HTML."
-
-msgid ""
-"The filebin.net server returned an unexpected response. Please try again "
-"later or use the HTML export option."
-msgstr ""
-"Сервер filebin.net повернув несподівану відповідь. Будь ласка, спробуйте ще "
-"раз пізніше або скористайтеся опцією експорту в HTML."
-
-msgid ""
-"Upload the hardware report, without serial numbers, MAC or IP addresses, to "
-"filebin.net and print its link"
-msgstr ""
-"Надіслати звіт про апаратне забезпечення без серійних номерів, MAC- та IP-"
-"адрес на filebin.net і вивести посилання на нього"
-
-msgid ""
-"Save the hardware report, without serial numbers, MAC or IP addresses, to "
-"FILE"
-msgstr ""
-"Зберегти звіт про апаратне забезпечення без серійних номерів, MAC- та IP-"
-"адрес у файл ФАЙЛ"
-
-msgid "FILE"
-msgstr "ФАЙЛ"
-
-msgid ""
-"View detailed hardware information and share diagnostic reports.\n"
-"\n"
-"Collect comprehensive system data including CPU, GPU, memory, storage, "
-"network, and more. Export reports to HTML or share online."
-msgstr ""
-"Перегляньте детальну інформацію про апаратне забезпечення та поділіться "
-"діагностичними звітами.\n"
-"\n"
-"Збирайте всебічні дані системи, включаючи ЦП, ГП, пам'ять, зберігання, "
-"мережу та інше. Експортуйте звіти у форматі HTML або діліться ними онлайн."
-
-msgid "Special Thanks"
-msgstr "Особлива подяка"
-
-#, python-brace-format
-msgid ""
-"<p>Big Hardware Info {version} - Complete Rewrite:</p><ul><li>Comprehensive "
-"hardware detection</li><li>Export to HTML with modern design</li><li>Online "
-"sharing via filebin.net</li><li>Syntax highlighting for system files</"
-"li><li>USB/PCIe device distinction</li></ul>"
-msgstr ""
-"<p>Big Hardware Info {version} — повністю переписано:</p><ul><li>Всебічне "
-"виявлення обладнання</li><li>Експорт у HTML із сучасним дизайном</"
-"li><li>Поширення онлайн через filebin.net</li><li>Підсвічування синтаксису "
-"системних файлів</li><li>Розрізнення пристроїв USB і PCIe</li></ul>"
-
-msgid "Summary"
-msgstr "Зведення"
-
-msgid "Overview of main hardware"
-msgstr "Огляд основного обладнання"
-
-msgid "AI Help"
-msgstr "Допомога ШІ"
-
-msgid "Pre-built prompts to ask an AI chatbot for help"
-msgstr "Готові запити, щоб попросити ШІ-чатбота про допомогу"
-
-msgid "Processor"
-msgstr "Процесор"
-
-msgid "CPU information"
-msgstr "Інформація про процесор"
-
-msgid "Graphics"
-msgstr "Графіка"
-
-msgid "Video card information"
-msgstr "Інформація про відеокарту"
-
-msgid "Webcams"
-msgstr "Вебкамери"
-
-msgid "Camera devices"
-msgstr "Пристрої камер"
-
-msgid "Motherboard and BIOS information"
-msgstr "Інформація про материнську плату та BIOS"
-
-msgid "Memory"
-msgstr "Пам'ять"
-
-msgid "RAM information"
-msgstr "Інформація про оперативну пам'ять"
-
-msgid "Audio"
-msgstr "Аудіо"
-
-msgid "Sound devices"
-msgstr "Звукові пристрої"
-
-msgid "Network"
-msgstr "Мережа"
-
-msgid "Network devices and connections"
-msgstr "Мережеві пристрої та з'єднання"
-
-msgid "Storage"
-msgstr "Сховище"
-
-msgid "Storage devices"
-msgstr "Накопичувачі"
-
-msgid "Battery status"
-msgstr "Стан акумулятора"
-
-msgid "Bluetooth"
-msgstr "Bluetooth"
-
-msgid "Bluetooth devices"
-msgstr "Пристрої Bluetooth"
-
-msgid "USB Components"
-msgstr "Компоненти USB"
-
-msgid "USB devices"
-msgstr "Пристрої USB"
-
-msgid "PCI Devices"
-msgstr "Пристрої PCI"
-
-msgid "PCI devices"
-msgstr "Пристрої PCI"
-
-msgid "System"
-msgstr "Система"
-
-msgid "System information"
-msgstr "Інформація про систему"
-
-msgid "Printers"
-msgstr "Принтери"
-
-msgid "Printer devices"
-msgstr "Пристрої друку"
-
-msgid "Sensors"
-msgstr "Датчики"
-
-msgid "Temperature and fan sensors"
-msgstr "Датчики температури та вентиляторів"
-
-msgid "More Info"
-msgstr "Додаткова інформація"
-
-msgid "Raw system data and logs"
-msgstr "Необроблені системні дані та журнали"
-
-msgid "Collecting Administrator Data"
-msgstr "Збирання даних, доступних адміністраторові"
-
-msgid "Reading the hardware details only the administrator can see..."
-msgstr ""
-"Зчитування відомостей про обладнання, доступних лише адміністраторові..."
-
-msgid "Hide"
-msgstr "Сховати"
-
-msgid "Admin data collected successfully"
-msgstr "Дані, доступні адміністраторові, успішно зібрано"
-
-msgid "Failed to collect admin data"
-msgstr "Не вдалося зібрати дані, доступні адміністраторові"
-
-msgid "Admin Access Unavailable"
-msgstr "Права адміністратора недоступні"
-
-msgid "The pkexec command is not available on this system."
-msgstr "Команда pkexec недоступна в цій системі."
-
-msgid "OK"
-msgstr "ОК"
-
-msgid "Copy to clipboard"
-msgstr "Скопіювати в буфер обміну"
-
-msgid "Share Report Online"
-msgstr "Поділитися звітом онлайн"
-
-msgid ""
-"Your hardware report will be uploaded to filebin.net, a public file hosting "
-"service.\n"
-"\n"
-"The generated link will be publicly accessible for 7 days."
-msgstr ""
-"Ваш звіт про апаратне забезпечення буде вивантажено на filebin.net, "
-"публічний сервіс хостингу файлів.\n"
-"\n"
-"Згенероване посилання буде загальнодоступним протягом 7 днів."
-
-msgid "Export Hardware Report"
-msgstr "Експортувати звіт про апаратне забезпечення"
-
-msgid "Your hardware report will be saved as an HTML file."
-msgstr "Ваш звіт про апаратне забезпечення буде збережено у файлі HTML."
-
-msgid ""
-"Sensitive data (serial numbers, MAC addresses) can be included. For privacy, "
-"it's recommended to exclude them when sharing."
-msgstr ""
-"Звіт може містити конфіденційні дані (серійні номери, MAC-адреси). Для "
-"приватності радимо виключати їх, коли ділитеся звітом."
-
-msgid "Include sensitive information"
-msgstr "Включити конфіденційні дані"
-
-msgid "Cancel"
-msgstr "Скасувати"
-
-msgid "Share"
-msgstr "Поділитися"
-
-msgid "Export"
-msgstr "Експорт"
-
-msgid "HTML files"
-msgstr "Файли HTML"
-
-msgid "Uploading Report"
-msgstr "Вивантаження звіту"
-
-msgid "Generating and uploading your hardware report..."
-msgstr "Створення та вивантаження звіту про апаратне забезпечення..."
-
-msgid "Could not collect the data that needs administrator access."
-msgstr "Не вдалося зібрати дані, для яких потрібен доступ адміністратора."
-
-msgid "Nothing Was Shared"
-msgstr "Нічого не поширено"
-
-msgid "Close"
-msgstr "Закрити"
-
-msgid "Report Uploaded Successfully"
-msgstr "Звіт успішно вивантажено"
-
-msgid "Your report has been uploaded. The link is available for 7 days."
-msgstr "Ваш звіт вивантажено. Посилання доступне протягом 7 днів."
-
-msgid "Copy URL to clipboard"
-msgstr "Скопіювати URL в буфер обміну"
-
-msgid "Tip: Click the copy button or select the URL to copy it."
-msgstr ""
-"Порада: Натисніть кнопку копіювання або виберіть URL-адресу, щоб скопіювати "
-"її."
-
-msgid "Open in Browser"
-msgstr "Відкрити в браузері"
-
-msgid "Upload Failed"
-msgstr "Не вдалося вивантажити"
-
-msgid ""
-"Could not upload the report:\n"
-"\n"
-msgstr ""
-"Не вдалося вивантажити звіт:\n"
-"\n"
-
-msgid "Exporting Report"
-msgstr "Експортування звіту"
-
-msgid "Collecting the hardware data and writing the report..."
-msgstr "Збирання даних про обладнання та запис звіту..."
-
-msgid "Export Failed"
-msgstr "Експорт не вдався"
-
-msgid ""
-"Could not export the report:\n"
-"\n"
-msgstr ""
-"Не вдалося експортувати звіт:\n"
-"\n"
-
-msgid "Report Exported"
-msgstr "Звіт експортовано"
-
-msgid ""
-"Report saved successfully to:\n"
-"\n"
-msgstr ""
-"Звіт успішно збережено за адресою:\n"
-"\n"
-
-msgid "Failed to open browser"
-msgstr "Не вдалося відкрити браузер"
-
-msgid "About"
-msgstr "Про програму"
-
-msgid "Categories"
-msgstr "Категорії"
-
-msgid "Refresh hardware information (Ctrl+R)"
-msgstr "Оновити інформацію про апаратне забезпечення (Ctrl+R)"
-
-msgid "Collect restricted data (requires admin)"
-msgstr "Зібрати дані з обмеженим доступом (потрібні права адміністратора)"
-
-msgid "Search..."
-msgstr "Пошук..."
-
-msgid "Export Report"
-msgstr "Експортувати звіт"
-
-msgid "Share Online"
-msgstr "Поділитися онлайн"
-
-msgid "Main Menu"
-msgstr "Головне меню"
-
-msgid "Collecting hardware information..."
-msgstr "Збирання інформації про апаратне забезпечення..."
-
-msgid "Opening in browser..."
-msgstr "Відкриття в браузері..."
-
-msgid "Copied:"
-msgstr "Скопійовано:"
-
-msgid "Copied to clipboard"
-msgstr "Скопійовано в буфер обміну"
-
-msgid "Requires Administrator"
-msgstr "Потрібні права адміністратора"
-
-#, python-brace-format
-msgid "Click to run as administrator and show {field}"
-msgstr "Натисніть, щоб запустити від імені адміністратора та показати {field}"
-
-msgid "Administrator Access Required"
-msgstr "Потрібен доступ адміністратора"
-
-msgid ""
-"Some hardware information requires administrator privileges to access. Do "
-"you want to reload with elevated access?"
-msgstr ""
-"Частина інформації про апаратне забезпечення доступна лише з правами "
-"адміністратора. Оновити дані з підвищеними правами?"
-
-msgid "Reload as Admin"
-msgstr "Оновити від імені адміністратора"
-
-msgid "Copy category data to clipboard"
-msgstr "Скопіювати дані категорії в буфер обміну"
-
-msgid "No data to copy"
-msgstr "Немає даних для копіювання"
-
-msgid "Data copied to clipboard"
-msgstr "Дані скопійовано в буфер обміну"
-
-#, python-format
-msgid "Show prompt list (%d available)"
-msgstr "Показати список запитів (доступно: %d)"
-
-msgid "AI Help — Ready Prompts"
-msgstr "Допомога ШІ — готові запити"
-
-#, python-format
-msgid ""
-"%(n)d ready prompts for common Linux desktop issues (Wi-Fi, suspend, GPU, "
-"audio, updates…). Click a row to review and copy. Replies in %(lang)s; "
-"sensitive data (MAC, IP, serial) is removed before sharing."
-msgstr ""
-"Готові запити (%(n)d) для поширених проблем Linux на робочому столі (Wi-Fi, "
-"сон, GPU, звук, оновлення…). Натисніть рядок, щоб переглянути й скопіювати "
-"запит. Мова відповідей: %(lang)s; чутливі дані (MAC, IP, серійний номер) "
-"вилучаються перед надсиланням."
-
-msgid "Filter prompts (e.g. wifi, suspend, nvidia, pacman)…"
-msgstr "Фільтрувати запити (наприклад, wifi, сон, nvidia, pacman)…"
-
-msgid "Copy prompt to clipboard"
-msgstr "Скопіювати запит в буфер обміну"
-
-msgid "Open editor / preview"
-msgstr "Відкрити редактор / попередній перегляд"
-
-#, python-format
-msgid "Edit the <fill in> placeholders, then press Copy. Reply in %(lang)s."
-msgstr ""
-"Замініть заповнювачі <fill in> своїми даними й натисніть «Копіювати». Мова "
-"відповіді: %(lang)s."
-
-msgid "Reset"
-msgstr "Скинути"
-
-msgid "Restore the original template"
-msgstr "Відновити оригінальний шаблон"
-
-msgid "Copy"
-msgstr "Копіювати"
-
-msgid "Charging"
-msgstr "Заряджається"
-
-msgid "Discharging"
-msgstr "Розряджається"
-
-msgid "Full"
-msgstr "Повністю заряджений"
-
-msgid "Not charging"
-msgstr "Не заряджається"
-
-msgid "No Bluetooth devices detected"
-msgstr "Не виявлено Bluetooth-пристроїв"
-
-msgid "Unknown Bluetooth Device"
-msgstr "Невідомий пристрій Bluetooth"
-
-msgid "info"
-msgstr "інформація"
-
-msgid "View device info on Linux Hardware Database"
-msgstr ""
-"Переглянути інформацію про пристрій у базі даних апаратного забезпечення "
-"Linux"
-
-msgid "No motherboard information available"
-msgstr "Немає інформації про материнську плату"
-
-msgid "BIOS Vendor"
-msgstr "Виробник BIOS"
-
-msgid "BIOS Version"
-msgstr "Версія BIOS"
-
-msgid "BIOS Date"
-msgstr "Дата BIOS"
-
-msgid "UUID"
-msgstr "UUID"
-
-msgid "No PCI devices detected"
-msgstr "Не виявлено пристроїв PCI"
-
-msgid "Hardware Devices"
-msgstr "Апаратні пристрої"
-
-msgid "Rev"
-msgstr "Ревізія"
-
-msgid "Kernel Module"
-msgstr "Модуль ядра"
-
-#, python-format
-msgid "Bus: %s"
-msgstr "Шина: %s"
-
-#, python-format
-msgid "Class: %s"
-msgstr "Клас: %s"
-
-msgid "Configure printers in System Settings"
-msgstr "Налаштуйте принтери в Налаштуваннях системи"
-
-msgid "No sensor data available"
-msgstr "Немає доступних даних датчика"
-
-msgid ""
-"Save a complete HTML report of your hardware to share with support or keep "
-"for reference."
-msgstr ""
-"Збережіть повний HTML-звіт про ваше обладнання, щоб поділитися з підтримкою "
-"або зберегти для довідки."
-
-msgid ""
-"Upload your hardware report to get a shareable link for forums or support "
-"tickets."
-msgstr ""
-"Вивантажте звіт про апаратне забезпечення, щоб отримати посилання для "
-"форумів або запитів на підтримку."
-
-msgid "Used"
-msgstr "Використано"
-
-msgid "Free"
-msgstr "Вільно"
-
-msgid "=== Usage Overview ==="
-msgstr "=== Огляд використання ==="
-
-msgid "  Used:"
-msgstr "  Використано:"
-
-msgid "  Usage:"
-msgstr "  Використання:"
-
-msgid "  Size:"
-msgstr "  Розмір:"
-
-msgid "  Free:"
-msgstr "  Вільно:"
-
-msgid "=== System Info ==="
-msgstr "=== Інформація про систему ==="
-
-msgid "Distro:"
-msgstr "Дистрибутив:"
-
-msgid "Video:"
-msgstr "Відео:"
-
-msgid "Install Date:"
-msgstr "Дата встановлення:"
-
-msgid "Kernel:"
-msgstr "Ядро:"
-
-msgid "No system information available"
-msgstr "Немає доступної інформації про систему"
-
-msgid "Compilers"
-msgstr "Компілятори"
-
-msgid "Flatpak Packages"
-msgstr "Пакунки Flatpak"
-
-msgid "Linux"
-msgstr "Linux"
-
-msgid "Top Processes"
-msgstr "Найактивніші процеси"
-
-msgid "CPU Usage"
-msgstr "Використання процесора"
-
-msgid "Packages & Repositories"
-msgstr "Пакунки та репозиторії"
-
-msgid "Active Repositories"
-msgstr "Активні репозиторії"
-
-msgid "Name"
-msgstr "Назва"
-
-msgid "Class"
-msgstr "Клас"
-
-msgid "Ports"
-msgstr "Порти"
-
-msgid "Device ID"
-msgstr "Ідентифікатор пристрою"
-
-msgid "Bus"
-msgstr "Шина"
-
-msgid "Hub"
-msgstr "Концентратор"
-
-#, python-brace-format
-msgid "{count} port"
-msgid_plural "{count} ports"
-msgstr[0] "{count} порт"
-msgstr[1] "{count} порти"
-msgstr[2] "{count} портів"
-msgstr[3] "{count} порт"
-
-#, python-brace-format
-msgid "System USB Controllers ({count} device)"
-msgid_plural "System USB Controllers ({count} devices)"
-msgstr[0] "Системні USB-контролери ({count} пристрій)"
-msgstr[1] "Системні USB-контролери ({count} пристрої)"
-msgstr[2] "Системні USB-контролери ({count} пристроїв)"
-msgstr[3] "Системні USB-контролери ({count} пристрій)"
-
-msgid "No webcams detected"
-msgstr "Не виявлено вебкамер"
-
-msgid ""
-"View device info on Linux Hardware Database\n"
-"See driver compatibility and troubleshooting tips"
-msgstr ""
-"Переглянути інформацію про пристрій у базі даних апаратного забезпечення "
-"Linux\n"
-"Сумісність драйверів і поради з усунення несправностей"
-
-#, python-format
-msgid "Driver: %s"
-msgstr "Драйвер: %s"
-
-#, python-format
-msgid "Search Results for \"%s\""
-msgstr "Результати пошуку «%s»"
-
-msgid "System Memory"
-msgstr "Системна пам'ять"
-
-msgid "Part Number"
-msgstr "Каталожний номер"
-
-msgid "System Information"
-msgstr "Інформація про систему"
-
-#, python-format
-msgid "Interface: %s"
-msgstr "Інтерфейс: %s"
-
-#, python-format
-msgid "Size: %s"
-msgstr "Розмір: %s"
-
-msgid "Distribution"
-msgstr "Дистрибутив"
-
-#, python-format
-msgid "Kernel: %s"
-msgstr "Ядро: %s"
-
-msgid "No results found"
-msgstr "Не знайдено результатів"
-
-msgid "Try a different search term"
-msgstr "Спробуйте інший пошуковий запит"
-
-msgid "Copy content to clipboard"
-msgstr "Скопіювати вміст в буфер обміну"
-
-#, python-format
-msgid "... %d more line hidden"
-msgid_plural "... %d more lines hidden"
-msgstr[0] "... ще %d рядок приховано"
-msgstr[1] "... ще %d рядки приховано"
-msgstr[2] "... ще %d рядків приховано"
-msgstr[3] "... ще %d рядок приховано"
-
-msgid "Show all"
-msgstr "Показати все"
-
-msgid "Show less"
-msgstr "Показати менше"
-
-#, python-format
-msgid "Showing all %d line"
-msgid_plural "Showing all %d lines"
-msgstr[0] "Показано всі %d рядок"
-msgstr[1] "Показано всі %d рядки"
-msgstr[2] "Показано всі %d рядків"
-msgstr[3] "Показано %d рядок"
-
-msgid "No audio information available"
-msgstr "Немає доступної аудіоінформації"
-
-msgid "USB"
-msgstr "USB"
-
-msgid "PCIe"
-msgstr "PCIe"
-
-msgid "Copy device info"
-msgstr "Скопіювати інформацію про пристрій"
-
-msgid "No data available"
-msgstr "Немає доступних даних"
-
-msgid "No CPU information available"
-msgstr "Немає інформації про процесор"
-
-msgid "Copy CPU info"
-msgstr "Скопіювати інформацію про процесор"
-
-msgid "Bogomips"
-msgstr "Bogomips"
-
-msgid "=== Processor ==="
-msgstr "=== Процесор ==="
-
-msgid "Model:"
-msgstr "Модель:"
-
-msgid "Cores/Threads:"
-msgstr "Ядра/потоки:"
-
-msgid "Architecture:"
-msgstr "Архітектура:"
-
-msgid "Bits:"
-msgstr "Розрядність:"
-
-msgid "Max Speed:"
-msgstr "Максимальна швидкість:"
-
-msgid "L3 Cache:"
-msgstr "Кеш L3:"
-
-msgid "No disk information available"
-msgstr "Немає інформації про диск"
-
-msgid "Mounted Partitions"
-msgstr "Змонтовані розділи"
-
-msgid "Mounted at"
-msgstr "Змонтовано в"
-
-msgid "No GPU information available"
-msgstr "Немає інформації про GPU"
-
-msgid "No GPU devices found"
-msgstr "Не знайдено жодних пристроїв GPU"
-
-msgid "DPI"
-msgstr "DPI"
-
-msgid "GPU"
-msgstr "GPU"
-
-msgid "Device Type"
-msgstr "Тип пристрою"
-
-msgid "No memory information available"
-msgstr "Немає доступної інформації про пам'ять"
-
-msgid "Total Memory:"
-msgstr "Загальна пам'ять:"
-
-msgid "Copy memory info"
-msgstr "Скопіювати інформацію про пам'ять"
-
-msgid "used"
-msgstr "використано"
-
-msgid "ECC"
-msgstr "ECC"
-
-msgid "Swap / ZRAM"
-msgstr "Підкачка / ZRAM"
-
-msgid "Kernel Settings"
-msgstr "Налаштування ядра"
-
-msgid "Swappiness"
-msgstr "Swappiness"
-
-msgid "Cache Pressure"
-msgstr "Тиск кешу"
-
-msgid "ZSwap"
-msgstr "ZSwap"
-
-msgid "Compressor"
-msgstr "Компресор"
-
-msgid "Priority:"
-msgstr "Пріоритет:"
-
-msgid "Compression:"
-msgstr "Стиснення:"
-
-msgid "Device:"
-msgstr "Пристрій:"
-
-msgid "=== Memory ==="
-msgstr "=== Пам'ять ==="
-
-msgid "Usage:"
-msgstr "Використання:"
-
-msgid "Capacity:"
-msgstr "Ємність:"
-
-msgid "Modules:"
-msgstr "Модулі:"
-
-msgid "Slots:"
-msgstr "Слоти:"
-
-msgid "No network information available"
-msgstr "Немає доступної інформації про мережу"
-
-msgid "No network devices found"
-msgstr "Не знайдено мережевих пристроїв"
-
-msgid "Unknown Network Device"
-msgstr "Невідомий мережевий пристрій"
-
-msgid "MAC"
-msgstr "MAC"
-
-msgid "IPv4"
-msgstr "IPv4"
-
-msgid "IPv6"
-msgstr "IPv6"
-
-#, python-brace-format
-msgid "Virtual Networks ({count})"
-msgstr "Віртуальні мережі ({count})"
-
-msgid "Virtual"
-msgstr "Віртуальна"
-
-msgid "Type:"
-msgstr "Тип:"
-
-msgid "Driver:"
-msgstr "Драйвер:"
-
-msgid "MAC:"
-msgstr "MAC:"
-
-msgid "IPv4:"
-msgstr "IPv4:"
-
-msgid "IPv6:"
-msgstr "IPv6:"
-
-msgid "Speed:"
-msgstr "Швидкість:"
-
-msgid "Bus ID:"
-msgstr "Ідентифікатор шини:"
-
 msgid "=== AI Support Context ==="
 msgstr "=== Контекст для підтримки ШІ ==="
+
+msgid "Generated"
+msgstr "Згенеровано"
 
 msgid "Paste this below your problem description."
 msgstr "Вставте це нижче опису вашої проблеми."
 
-msgid "[System]"
-msgstr "[Система]"
+msgid "System"
+msgstr "Система"
 
-msgid "Desktop:"
-msgstr "Робоче середовище:"
+msgid "Distro"
+msgstr "Дистрибутив"
 
-msgid "Package Manager:"
-msgstr "Менеджер пакунків:"
+msgid "Kernel"
+msgstr "Ядро"
 
-msgid "Uptime:"
-msgstr "Час роботи:"
+msgid "Desktop"
+msgstr "Робоче середовище"
 
-msgid "[Hardware]"
-msgstr "[Обладнання]"
+msgid "Package Manager"
+msgstr "Менеджер пакунків"
 
-msgid "CPU:"
-msgstr "CPU:"
+msgid "Install Date"
+msgstr "Дата встановлення"
 
-msgid "RAM:"
-msgstr "RAM:"
+msgid "Uptime"
+msgstr "Час роботи"
 
-msgid "GPU:"
-msgstr "GPU:"
+msgid "Hardware"
+msgstr "Обладнання"
 
-#, python-format
-msgid "GPU#%d:"
-msgstr "GPU#%d:"
+msgid "CPU"
+msgstr "CPU"
 
-msgid "Display:"
-msgstr "Графічний сервер:"
+msgid "RAM"
+msgstr "RAM"
 
-msgid "OpenGL:"
-msgstr "OpenGL:"
+msgid "GPU"
+msgstr "GPU"
 
-msgid "Disk:"
-msgstr "Диск:"
+msgid "Display"
+msgstr "Графічний сервер"
 
-msgid "Root:"
-msgstr "Кореневий розділ:"
+msgid "OpenGL"
+msgstr "OpenGL"
 
-msgid "Audio Server:"
-msgstr "Звуковий сервер:"
+msgid "Disk"
+msgstr "Диск"
 
-msgid "Battery:"
-msgstr "Акумулятор:"
+msgid "Root Partition"
+msgstr "Кореневий розділ"
 
-msgid "Machine:"
-msgstr "Комп'ютер:"
+msgid "Audio Server"
+msgstr "Звуковий сервер"
 
-msgid "[Network & Bluetooth]"
-msgstr "[Мережа та Bluetooth]"
+msgid "Battery"
+msgstr "Акумулятор"
 
-msgid "Bluetooth:"
-msgstr "Bluetooth:"
+msgid "Machine"
+msgstr "Комп'ютер"
+
+msgid "Network & Bluetooth"
+msgstr "Мережа та Bluetooth"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
@@ -1424,14 +92,17 @@ msgstr "Wi-Fi"
 msgid "Ethernet"
 msgstr "Ethernet"
 
-msgid "[Drivers]"
-msgstr "[Драйвери]"
+msgid "Network"
+msgstr "Мережа"
+
+msgid "Drivers"
+msgstr "Драйвери"
 
 msgid "mhwd:"
 msgstr "mhwd:"
 
-msgid "Kernels:"
-msgstr "Ядра:"
+msgid "Kernels"
+msgstr "Ядра"
 
 msgid "[PCI Bus — lspci]"
 msgstr "[Шина PCI — lspci]"
@@ -1445,9 +116,6 @@ msgstr "[Останні помилки — dmesg]"
 msgid "[Recent Errors — journal]"
 msgstr "[Останні помилки — журнал]"
 
-msgid "Network & Bluetooth"
-msgstr "Мережа та Bluetooth"
-
 msgid "Wi-Fi, Ethernet, Bluetooth pairing/audio."
 msgstr "Wi-Fi, Ethernet, сполучення/звук Bluetooth."
 
@@ -1456,6 +124,9 @@ msgstr "Графіка та відображення"
 
 msgid "GPU drivers, hybrid graphics, scaling, multi-monitor."
 msgstr "Драйвери GPU, гібридна графіка, масштабування, кілька моніторів."
+
+msgid "Audio"
+msgstr "Аудіо"
 
 msgid "Sound, microphone, PipeWire/PulseAudio."
 msgstr "Звук, мікрофон, PipeWire/PulseAudio."
@@ -1691,3 +362,1096 @@ msgstr "Загальна проблема (повний знімок систе�
 
 msgid "Anything not covered — includes full report"
 msgstr "Усе, що не охоплено — містить повний звіт"
+
+msgid "Skip to content"
+msgstr "Перейти до вмісту"
+
+msgid "Hardware Report"
+msgstr "Звіт про апаратне забезпечення"
+
+msgid "Search sections..."
+msgstr "Шукати розділи..."
+
+msgid "Visit BigLinux website"
+msgstr "Відвідайте веб-сайт BigLinux"
+
+msgid "Main Navigation"
+msgstr "Головна навігація"
+
+msgid ""
+"View device info on Linux Hardware Database\n"
+"See driver compatibility and troubleshooting tips"
+msgstr ""
+"Переглянути інформацію про пристрій у базі даних апаратного забезпечення "
+"Linux\n"
+"Сумісність драйверів і поради з усунення несправностей"
+
+msgid "info"
+msgstr "інформація"
+
+msgid "Usage Overview"
+msgstr "Огляд використання"
+
+msgid "Memory RAM"
+msgstr "Оперативна пам'ять (RAM)"
+
+msgid "Used"
+msgstr "Використано"
+
+msgid "Size"
+msgstr "Розмір"
+
+msgid "Free"
+msgstr "Вільно"
+
+msgid "System Info"
+msgstr "Інформація про систему"
+
+msgid "Video"
+msgstr "Відео"
+
+msgid "Cache"
+msgstr "Кеш"
+
+msgid "Technical Details"
+msgstr "Технічні деталі"
+
+msgid "Thread"
+msgstr "Потік"
+
+msgid "Thread Speeds"
+msgstr "Швидкості потоків"
+
+msgid "CPU Flags"
+msgstr "Прапорці процесора"
+
+msgid "CPU Vulnerabilities"
+msgstr "Вразливості процесора"
+
+msgid "Advanced Information"
+msgstr "Розширена інформація"
+
+msgid "No graphics devices found"
+msgstr "Не знайдено графічних пристроїв"
+
+msgid "Unknown GPU"
+msgstr "Невідомий GPU"
+
+msgid "Monitors"
+msgstr "Монітори"
+
+msgid "N/A"
+msgstr "Н/Д"
+
+msgid "Memory Usage"
+msgstr "Використання пам'яті"
+
+msgid "Total"
+msgstr "Всього"
+
+msgid "General Information"
+msgstr "Загальна інформація"
+
+msgid "Memory Modules"
+msgstr "Модулі пам'яті"
+
+msgid "No storage drives found"
+msgstr "Не знайдено накопичувачів"
+
+msgid "Total Storage"
+msgstr "Загальний обсяг накопичувачів"
+
+msgid "Storage Devices"
+msgstr "Сховища даних"
+
+msgid "Unknown Drive"
+msgstr "Невідомий диск"
+
+msgid "Disk Partitions"
+msgstr "Дискові розділи"
+
+msgid "No audio devices found"
+msgstr "Не знайдено аудіопристроїв"
+
+msgid "No network interfaces found"
+msgstr "Не знайдено мережевих інтерфейсів"
+
+#, python-brace-format
+msgid "Virtual Networks ({count})"
+msgstr "Віртуальні мережі ({count})"
+
+msgid "No battery detected (Desktop system)"
+msgstr "Акумулятор не виявлено (настільна система)"
+
+msgid "No Bluetooth devices found"
+msgstr "Не знайдено пристроїв Bluetooth"
+
+msgid "Connected Devices"
+msgstr "Підключені пристрої"
+
+msgid "USB Hubs & Controllers"
+msgstr "USB-концентратори та контролери"
+
+msgid "No USB devices found"
+msgstr "Не знайдено USB-пристроїв"
+
+#, python-brace-format
+msgid "System USB Controllers ({count} device)"
+msgid_plural "System USB Controllers ({count} devices)"
+msgstr[0] "Системні USB-контролери ({count} пристрій)"
+msgstr[1] "Системні USB-контролери ({count} пристрої)"
+msgstr[2] "Системні USB-контролери ({count} пристроїв)"
+msgstr[3] "Системні USB-контролери ({count} пристрій)"
+
+msgid "No PCI devices found"
+msgstr "Не знайдено пристроїв PCI"
+
+#, python-brace-format
+msgid "System Controllers & Bridges ({count} device)"
+msgid_plural "System Controllers & Bridges ({count} devices)"
+msgstr[0] "Системні контролери та мости ({count} пристрій)"
+msgstr[1] "Системні контролери та мости ({count} пристрої)"
+msgstr[2] "Системні контролери та мости ({count} пристроїв)"
+msgstr[3] "Системні контролери та мости ({count} пристрій)"
+
+msgid "No webcams found"
+msgstr "Не знайдено вебкамер"
+
+msgid "No printers configured"
+msgstr "Немає налаштованих принтерів"
+
+msgid "Printing"
+msgstr "Друкує"
+
+msgid "Disabled"
+msgstr "Вимкнено"
+
+msgid "Idle"
+msgstr "Очікує"
+
+msgid "Default"
+msgstr "Типовий"
+
+msgid "Printer Details"
+msgstr "Деталі принтера"
+
+msgid "No sensors detected"
+msgstr "Не виявлено датчиків"
+
+msgid "System Temperatures"
+msgstr "Температури системи"
+
+msgid "Fan Speeds"
+msgstr "Швидкості вентиляторів"
+
+msgid "Detailed Sensor Data (sensors)"
+msgstr "Детальні дані датчиків (sensors)"
+
+msgid "No additional information available"
+msgstr "Немає додаткової інформації"
+
+msgid "Mounted on"
+msgstr "Змонтовано в"
+
+msgid "Upload timed out. Please check your internet connection and try again."
+msgstr ""
+"Час очікування вивантаження вичерпано. Будь ласка, перевірте своє інтернет-"
+"з'єднання та спробуйте ще раз."
+
+msgid "The curl command was not found. Please install curl."
+msgstr "Команда curl не знайдена. Будь ласка, встановіть curl."
+
+msgid "Failed to upload the file. Please check your internet connection."
+msgstr ""
+"Не вдалося вивантажити файл. Будь ласка, перевірте своє інтернет-з'єднання."
+
+msgid "The server did not return a valid URL. Please try again."
+msgstr "Сервер не повернув дійсний URL. Будь ласка, спробуйте ще раз."
+
+msgid ""
+"The filebin.net service is temporarily under maintenance. Please try again "
+"in a few minutes or use the HTML export option."
+msgstr ""
+"Сервіс filebin.net тимчасово на обслуговуванні. Будь ласка, спробуйте ще раз "
+"через кілька хвилин або скористайтеся опцією експорту в HTML."
+
+msgid ""
+"The filebin.net server is temporarily unavailable. Please try again later or "
+"use the HTML export option."
+msgstr ""
+"Сервер filebin.net тимчасово недоступний. Будь ласка, спробуйте ще раз "
+"пізніше або скористайтеся опцією експорту в HTML."
+
+msgid ""
+"The filebin.net server returned an unexpected response. Please try again "
+"later or use the HTML export option."
+msgstr ""
+"Сервер filebin.net повернув несподівану відповідь. Будь ласка, спробуйте ще "
+"раз пізніше або скористайтеся опцією експорту в HTML."
+
+#, python-brace-format
+msgid "{label}:"
+msgstr "{label}:"
+
+msgid ""
+"Upload the hardware report, without serial numbers, MAC or IP addresses, to "
+"filebin.net and print its link"
+msgstr ""
+"Надіслати звіт про апаратне забезпечення без серійних номерів, MAC- та IP-"
+"адрес на filebin.net і вивести посилання на нього"
+
+msgid ""
+"Save the hardware report, without serial numbers, MAC or IP addresses, to "
+"FILE"
+msgstr ""
+"Зберегти звіт про апаратне забезпечення без серійних номерів, MAC- та IP-"
+"адрес у файл ФАЙЛ"
+
+msgid "FILE"
+msgstr "ФАЙЛ"
+
+msgid ""
+"View detailed hardware information and share diagnostic reports.\n"
+"\n"
+"Collect comprehensive system data including CPU, GPU, memory, storage, "
+"network, and more. Export reports to HTML or share online."
+msgstr ""
+"Перегляньте детальну інформацію про апаратне забезпечення та поділіться "
+"діагностичними звітами.\n"
+"\n"
+"Збирайте всебічні дані системи, включаючи ЦП, ГП, пам'ять, зберігання, "
+"мережу та інше. Експортуйте звіти у форматі HTML або діліться ними онлайн."
+
+msgid "Special Thanks"
+msgstr "Особлива подяка"
+
+#, python-brace-format
+msgid ""
+"<p>Big Hardware Info {version} - Complete Rewrite:</p><ul><li>Comprehensive "
+"hardware detection</li><li>Export to HTML with modern design</li><li>Online "
+"sharing via filebin.net</li><li>Syntax highlighting for system files</"
+"li><li>USB/PCIe device distinction</li></ul>"
+msgstr ""
+"<p>Big Hardware Info {version} — повністю переписано:</p><ul><li>Всебічне "
+"виявлення обладнання</li><li>Експорт у HTML із сучасним дизайном</"
+"li><li>Поширення онлайн через filebin.net</li><li>Підсвічування синтаксису "
+"системних файлів</li><li>Розрізнення пристроїв USB і PCIe</li></ul>"
+
+msgid "Summary"
+msgstr "Зведення"
+
+msgid "AI Help"
+msgstr "Допомога ШІ"
+
+msgid "Processor"
+msgstr "Процесор"
+
+msgid "Graphics"
+msgstr "Графіка"
+
+msgid "Webcams"
+msgstr "Вебкамери"
+
+msgid "Motherboard"
+msgstr "Материнська плата"
+
+msgid "Memory"
+msgstr "Пам'ять"
+
+msgid "Storage"
+msgstr "Сховище"
+
+msgid "USB Components"
+msgstr "Компоненти USB"
+
+msgid "PCI Devices"
+msgstr "Пристрої PCI"
+
+msgid "Printers"
+msgstr "Принтери"
+
+msgid "Sensors"
+msgstr "Датчики"
+
+msgid "More Info"
+msgstr "Додаткова інформація"
+
+msgid "Unknown Device"
+msgstr "Невідомий пристрій"
+
+msgid "Category"
+msgstr "Категорія"
+
+msgid "Driver"
+msgstr "Драйвер"
+
+msgid "Kernel Module"
+msgstr "Модуль ядра"
+
+msgid "Class ID"
+msgstr "Ідентифікатор класу"
+
+msgid "Bus ID"
+msgstr "Ідентифікатор шини"
+
+msgid "Chip ID"
+msgstr "Ідентифікатор чіпа"
+
+msgid "Rev"
+msgstr "Ревізія"
+
+#, python-format
+msgid "%(cores)s cores, %(threads)s threads"
+msgstr "Ядер: %(cores)s, потоків: %(threads)s"
+
+#, python-format
+msgid "%(base)s/%(boost)s MHz (base/boost)"
+msgstr "%(base)s/%(boost)s MHz (базова/турбо)"
+
+#, python-format
+msgid "Max: %s MHz"
+msgstr "Макс.: %s MHz"
+
+msgid "Cores"
+msgstr "Ядра"
+
+msgid "Architecture"
+msgstr "Архітектура"
+
+msgid "Bits"
+msgstr "Розрядність"
+
+msgid "Speed"
+msgstr "Швидкість"
+
+msgid "Generation"
+msgstr "Покоління"
+
+msgid "Process"
+msgstr "Техпроцес"
+
+msgid "Built"
+msgstr "Випущено"
+
+msgid "Scaling"
+msgstr "Масштабування"
+
+msgid "Type"
+msgstr "Тип"
+
+msgid "Family"
+msgstr "Сімейство"
+
+msgid "Model ID"
+msgstr "Ідентифікатор моделі"
+
+msgid "Stepping"
+msgstr "Степінг"
+
+msgid "Microcode"
+msgstr "Мікрокод"
+
+msgid "Shared"
+msgstr "Спільна"
+
+msgid "Vendor"
+msgstr "Постачальник"
+
+msgid "Driver Version"
+msgstr "Версія драйвера"
+
+msgid "Video Memory"
+msgstr "Відеопам'ять"
+
+msgid "Active Ports"
+msgstr "Активні порти"
+
+msgid "Empty Ports"
+msgstr "Порожні порти"
+
+msgid "Monitor"
+msgstr "Монітор"
+
+msgid "Model"
+msgstr "Модель"
+
+msgid "Resolution"
+msgstr "Роздільна здатність"
+
+msgid "Refresh Rate"
+msgstr "Частота оновлення"
+
+msgid "Diagonal"
+msgstr "Діагональ"
+
+msgid "Aspect Ratio"
+msgstr "Співвідношення сторін"
+
+msgid "Gamma"
+msgstr "Гамма"
+
+msgid "Built Year"
+msgstr "Рік випуску"
+
+msgid "Max Resolution"
+msgstr "Максимальна роздільна здатність"
+
+msgid "Min Resolution"
+msgstr "Мінімальна роздільна здатність"
+
+msgid "Serial"
+msgstr "Серійний номер"
+
+msgid "Mapped"
+msgstr "Вихід"
+
+msgid "Version"
+msgstr "Версія"
+
+msgid "Layers"
+msgstr "Шари"
+
+msgid "Device"
+msgstr "Пристрій"
+
+msgid "Device Type"
+msgstr "Тип пристрою"
+
+msgid "Display Server"
+msgstr "Сервер відображення"
+
+msgid "With"
+msgstr "З"
+
+msgid "Compositor"
+msgstr "Композитор"
+
+msgid "Driver Loaded"
+msgstr "Завантажений драйвер"
+
+msgid "Compatibility"
+msgstr "Сумісність"
+
+msgid "GLX Version"
+msgstr "Версія GLX"
+
+msgid "Direct Render"
+msgstr "Прямий рендеринг"
+
+msgid "Renderer"
+msgstr "Рендерер"
+
+msgid "Platforms"
+msgstr "Платформи"
+
+msgid "Capacity"
+msgstr "Ємність"
+
+msgid "Modules"
+msgstr "Модулі"
+
+msgid "Slots"
+msgstr "Слоти"
+
+msgid "Max Module Size"
+msgstr "Максимальний розмір модуля"
+
+#, python-format
+msgid "%(actual)s (Spec: %(spec)s)"
+msgstr "%(actual)s (за специфікацією: %(spec)s)"
+
+msgid "Unknown"
+msgstr "Невідомо"
+
+msgid "Slot"
+msgstr "Слот"
+
+msgid "Volts"
+msgstr "Вольти"
+
+msgid "Manufacturer"
+msgstr "Виробник"
+
+msgid "Part Number"
+msgstr "Каталожний номер"
+
+msgid "Lanes"
+msgstr "Лінії"
+
+msgid "Temp"
+msgstr "Температура"
+
+msgid "Firmware"
+msgstr "Мікропрограма"
+
+msgid "Hostname"
+msgstr "Ім'я хоста"
+
+msgid "Window Manager"
+msgstr "Менеджер вікон"
+
+msgid "Shell"
+msgstr "Оболонка"
+
+msgid "Terminal"
+msgstr "Термінал"
+
+msgid "Init System"
+msgstr "Система ініціалізації"
+
+msgid "Session Type"
+msgstr "Тип сесії"
+
+msgid "Display Manager"
+msgstr "Менеджер дисплея"
+
+msgid "Processes"
+msgstr "Процеси"
+
+msgid "Packages"
+msgstr "Пакунки"
+
+msgid "Locale"
+msgstr "Локаль"
+
+msgid "BIOS Vendor"
+msgstr "Виробник BIOS"
+
+msgid "BIOS Version"
+msgstr "Версія BIOS"
+
+msgid "BIOS Date"
+msgstr "Дата BIOS"
+
+msgid "Board Serial"
+msgstr "Серійний номер плати"
+
+msgid "Charging"
+msgstr "Заряджається"
+
+msgid "Discharging"
+msgstr "Розряджається"
+
+msgid "Full"
+msgstr "Повністю заряджений"
+
+msgid "Not charging"
+msgstr "Не заряджається"
+
+msgid "Condition"
+msgstr "Справність"
+
+msgid "Cycles"
+msgstr "Цикли"
+
+msgid "Voltage"
+msgstr "Напруга"
+
+msgid "Min Voltage"
+msgstr "Мінімальна напруга"
+
+msgid "Unknown Audio Device"
+msgstr "Невідомий аудіопристрій"
+
+msgid "Unknown Network Device"
+msgstr "Невідомий мережевий пристрій"
+
+msgid "Interface"
+msgstr "Інтерфейс"
+
+msgid "Unknown Bluetooth Device"
+msgstr "Невідомий пристрій Bluetooth"
+
+msgid "Class"
+msgstr "Клас"
+
+msgid "Mode"
+msgstr "Режим"
+
+msgid "Ports"
+msgstr "Порти"
+
+msgid "Power"
+msgstr "Споживання"
+
+msgid "Device ID"
+msgstr "Ідентифікатор пристрою"
+
+msgid "Bus"
+msgstr "Шина"
+
+msgid "Format"
+msgstr "Формат"
+
+msgid "Colorspace"
+msgstr "Колірний простір"
+
+msgid "Max FPS"
+msgstr "Макс. FPS"
+
+msgid "No SDIO devices detected"
+msgstr "Не виявлено пристроїв SDIO"
+
+msgid "SDIO"
+msgstr "SDIO"
+
+msgid "Mhwd driver"
+msgstr "Драйвер Mhwd"
+
+msgid "Mhwd kernel"
+msgstr "Ядро Mhwd"
+
+msgid "Cmdline"
+msgstr "Командний рядок ядра"
+
+msgid "ACPI Interrupts"
+msgstr "Переривання ACPI"
+
+msgid "dmesg (errors)"
+msgstr "dmesg (помилки)"
+
+msgid "journalctl (errors)"
+msgstr "journalctl (помилки)"
+
+msgid "Collecting Administrator Data"
+msgstr "Збирання даних, доступних адміністраторові"
+
+msgid "Reading the hardware details only the administrator can see..."
+msgstr ""
+"Зчитування відомостей про обладнання, доступних лише адміністраторові..."
+
+msgid "Hide"
+msgstr "Сховати"
+
+msgid "Failed to collect admin data"
+msgstr "Не вдалося зібрати дані, доступні адміністраторові"
+
+msgid "Could not collect the data that needs administrator access."
+msgstr "Не вдалося зібрати дані, для яких потрібен доступ адміністратора."
+
+msgid "Close"
+msgstr "Закрити"
+
+msgid "Admin Access Unavailable"
+msgstr "Права адміністратора недоступні"
+
+msgid "The pkexec command is not available on this system."
+msgstr "Команда pkexec недоступна в цій системі."
+
+msgid "OK"
+msgstr "ОК"
+
+msgid "Copy to clipboard"
+msgstr "Скопіювати в буфер обміну"
+
+msgid "Copied to clipboard"
+msgstr "Скопійовано в буфер обміну"
+
+msgid "Copy device info"
+msgstr "Скопіювати інформацію про пристрій"
+
+msgid "Share Report Online"
+msgstr "Поділитися звітом онлайн"
+
+msgid ""
+"Your hardware report will be uploaded to filebin.net, a public file hosting "
+"service.\n"
+"\n"
+"The generated link will be publicly accessible for 7 days."
+msgstr ""
+"Ваш звіт про апаратне забезпечення буде вивантажено на filebin.net, "
+"публічний сервіс хостингу файлів.\n"
+"\n"
+"Згенероване посилання буде загальнодоступним протягом 7 днів."
+
+msgid "Export Hardware Report"
+msgstr "Експортувати звіт про апаратне забезпечення"
+
+msgid "Your hardware report will be saved as an HTML file."
+msgstr "Ваш звіт про апаратне забезпечення буде збережено у файлі HTML."
+
+msgid ""
+"Sensitive data (serial numbers, MAC addresses) can be included. For privacy, "
+"it's recommended to exclude them when sharing."
+msgstr ""
+"Звіт може містити конфіденційні дані (серійні номери, MAC-адреси). Для "
+"приватності радимо виключати їх, коли ділитеся звітом."
+
+msgid "Include sensitive information"
+msgstr "Включити конфіденційні дані"
+
+msgid "Cancel"
+msgstr "Скасувати"
+
+msgid "Share"
+msgstr "Поділитися"
+
+msgid "Export"
+msgstr "Експорт"
+
+msgid "HTML files"
+msgstr "Файли HTML"
+
+msgid "Uploading Report"
+msgstr "Вивантаження звіту"
+
+msgid "Generating and uploading your hardware report..."
+msgstr "Створення та вивантаження звіту про апаратне забезпечення..."
+
+msgid "Nothing Was Shared"
+msgstr "Нічого не поширено"
+
+msgid "Report Uploaded Successfully"
+msgstr "Звіт успішно вивантажено"
+
+msgid "Your report has been uploaded. The link is available for 7 days."
+msgstr "Ваш звіт вивантажено. Посилання доступне протягом 7 днів."
+
+msgid "Copy URL to clipboard"
+msgstr "Скопіювати URL в буфер обміну"
+
+msgid "Tip: Click the copy button or select the URL to copy it."
+msgstr ""
+"Порада: Натисніть кнопку копіювання або виберіть URL-адресу, щоб скопіювати "
+"її."
+
+msgid "Open in Browser"
+msgstr "Відкрити в браузері"
+
+msgid "Upload Failed"
+msgstr "Не вдалося вивантажити"
+
+msgid ""
+"Could not upload the report:\n"
+"\n"
+msgstr ""
+"Не вдалося вивантажити звіт:\n"
+"\n"
+
+msgid "Exporting Report"
+msgstr "Експортування звіту"
+
+msgid "Collecting the hardware data and writing the report..."
+msgstr "Збирання даних про обладнання та запис звіту..."
+
+msgid "Export Failed"
+msgstr "Експорт не вдався"
+
+msgid ""
+"Could not export the report:\n"
+"\n"
+msgstr ""
+"Не вдалося експортувати звіт:\n"
+"\n"
+
+msgid "Report Exported"
+msgstr "Звіт експортовано"
+
+msgid ""
+"Report saved successfully to:\n"
+"\n"
+msgstr ""
+"Звіт успішно збережено за адресою:\n"
+"\n"
+
+#, python-format
+msgid "About %s"
+msgstr "Про програму %s"
+
+msgid "Categories"
+msgstr "Категорії"
+
+msgid "Refresh hardware information (Ctrl+R)"
+msgstr "Оновити інформацію про апаратне забезпечення (Ctrl+R)"
+
+msgid "Collect restricted data (requires admin)"
+msgstr "Зібрати дані з обмеженим доступом (потрібні права адміністратора)"
+
+msgid "Search..."
+msgstr "Пошук..."
+
+msgid "Export Report"
+msgstr "Експортувати звіт"
+
+msgid "Share Online"
+msgstr "Поділитися онлайн"
+
+msgid "About"
+msgstr "Про програму"
+
+msgid "Main Menu"
+msgstr "Головне меню"
+
+msgid "Collecting hardware information..."
+msgstr "Збирання інформації про апаратне забезпечення..."
+
+msgid "This section could not be shown."
+msgstr "Не вдалося показати цей розділ."
+
+msgid "Failed to open browser"
+msgstr "Не вдалося відкрити браузер"
+
+msgid "Requires Administrator"
+msgstr "Потрібні права адміністратора"
+
+#, python-brace-format
+msgid "Click to run as administrator and show {field}"
+msgstr "Натисніть, щоб запустити від імені адміністратора та показати {field}"
+
+msgid "Administrator Access Required"
+msgstr "Потрібен доступ адміністратора"
+
+msgid ""
+"Some hardware information requires administrator privileges to access. Do "
+"you want to reload with elevated access?"
+msgstr ""
+"Частина інформації про апаратне забезпечення доступна лише з правами "
+"адміністратора. Оновити дані з підвищеними правами?"
+
+msgid "Reload as Admin"
+msgstr "Оновити від імені адміністратора"
+
+msgid "Copy category data to clipboard"
+msgstr "Скопіювати дані категорії в буфер обміну"
+
+#, python-format
+msgid "Show prompt list (%d available)"
+msgstr "Показати список запитів (доступно: %d)"
+
+msgid "AI Help — Ready Prompts"
+msgstr "Допомога ШІ — готові запити"
+
+#, python-format
+msgid ""
+"%(n)d ready prompts for common Linux desktop issues (Wi-Fi, suspend, GPU, "
+"audio, updates…). Click a row to review and copy. Replies in %(lang)s; "
+"sensitive data (MAC, IP, serial) is removed before sharing."
+msgstr ""
+"Готові запити (%(n)d) для поширених проблем Linux на робочому столі (Wi-Fi, "
+"сон, GPU, звук, оновлення…). Натисніть рядок, щоб переглянути й скопіювати "
+"запит. Мова відповідей: %(lang)s; чутливі дані (MAC, IP, серійний номер) "
+"вилучаються перед надсиланням."
+
+msgid "Filter prompts (e.g. wifi, suspend, nvidia, pacman)…"
+msgstr "Фільтрувати запити (наприклад, wifi, сон, nvidia, pacman)…"
+
+msgid "Copy prompt to clipboard"
+msgstr "Скопіювати запит в буфер обміну"
+
+msgid "Open editor / preview"
+msgstr "Відкрити редактор / попередній перегляд"
+
+#, python-format
+msgid "Edit the <fill in> placeholders, then press Copy. Reply in %(lang)s."
+msgstr ""
+"Замініть заповнювачі <fill in> своїми даними й натисніть «Копіювати». Мова "
+"відповіді: %(lang)s."
+
+msgid "Reset"
+msgstr "Скинути"
+
+msgid "Restore the original template"
+msgstr "Відновити оригінальний шаблон"
+
+msgid "Copy"
+msgstr "Копіювати"
+
+msgid "No Bluetooth devices detected"
+msgstr "Не виявлено Bluetooth-пристроїв"
+
+msgid "No motherboard information available"
+msgstr "Немає інформації про материнську плату"
+
+msgid "No PCI devices detected"
+msgstr "Не виявлено пристроїв PCI"
+
+msgid "Hardware Devices"
+msgstr "Апаратні пристрої"
+
+msgid "Configure printers in System Settings"
+msgstr "Налаштуйте принтери в Налаштуваннях системи"
+
+msgid "No sensor data available"
+msgstr "Немає доступних даних датчика"
+
+msgid ""
+"Save a complete HTML report of your hardware to share with support or keep "
+"for reference."
+msgstr ""
+"Збережіть повний HTML-звіт про ваше обладнання, щоб поділитися з підтримкою "
+"або зберегти для довідки."
+
+msgid ""
+"Upload your hardware report to get a shareable link for forums or support "
+"tickets."
+msgstr ""
+"Вивантажте звіт про апаратне забезпечення, щоб отримати посилання для "
+"форумів або запитів на підтримку."
+
+msgid "Usage"
+msgstr "Використання"
+
+msgid "No system information available"
+msgstr "Немає доступної інформації про систему"
+
+msgid "Compilers"
+msgstr "Компілятори"
+
+msgid "Flatpak Packages"
+msgstr "Пакунки Flatpak"
+
+msgid "Linux"
+msgstr "Linux"
+
+msgid "Top Processes"
+msgstr "Найактивніші процеси"
+
+msgid "CPU Usage"
+msgstr "Використання процесора"
+
+msgid "Packages & Repositories"
+msgstr "Пакунки та репозиторії"
+
+msgid "Active Repositories"
+msgstr "Активні репозиторії"
+
+#, python-brace-format
+msgid "{count} port"
+msgid_plural "{count} ports"
+msgstr[0] "{count} порт"
+msgstr[1] "{count} порти"
+msgstr[2] "{count} портів"
+msgstr[3] "{count} порт"
+
+msgid "No webcams detected"
+msgstr "Не виявлено вебкамер"
+
+#, python-format
+msgid "Driver: %s"
+msgstr "Драйвер: %s"
+
+#, python-format
+msgid "Search Results for \"%s\""
+msgstr "Результати пошуку «%s»"
+
+msgid "System Memory"
+msgstr "Системна пам'ять"
+
+msgid "System Information"
+msgstr "Інформація про систему"
+
+#, python-format
+msgid "Interface: %s"
+msgstr "Інтерфейс: %s"
+
+#, python-format
+msgid "Size: %s"
+msgstr "Розмір: %s"
+
+msgid "Distribution"
+msgstr "Дистрибутив"
+
+#, python-format
+msgid "Kernel: %s"
+msgstr "Ядро: %s"
+
+msgid "No results found"
+msgstr "Не знайдено результатів"
+
+msgid "Try a different search term"
+msgstr "Спробуйте інший пошуковий запит"
+
+msgid "Copy content to clipboard"
+msgstr "Скопіювати вміст в буфер обміну"
+
+#, python-format
+msgid "... %d more line hidden"
+msgid_plural "... %d more lines hidden"
+msgstr[0] "... ще %d рядок приховано"
+msgstr[1] "... ще %d рядки приховано"
+msgstr[2] "... ще %d рядків приховано"
+msgstr[3] "... ще %d рядок приховано"
+
+msgid "Show all"
+msgstr "Показати все"
+
+msgid "Show less"
+msgstr "Показати менше"
+
+#, python-format
+msgid "Showing all %d line"
+msgid_plural "Showing all %d lines"
+msgstr[0] "Показано всі %d рядок"
+msgstr[1] "Показано всі %d рядки"
+msgstr[2] "Показано всі %d рядків"
+msgstr[3] "Показано %d рядок"
+
+msgid "No audio information available"
+msgstr "Немає доступної аудіоінформації"
+
+msgid "No data available"
+msgstr "Немає доступних даних"
+
+msgid "No CPU information available"
+msgstr "Немає інформації про процесор"
+
+msgid "Copy CPU info"
+msgstr "Скопіювати інформацію про процесор"
+
+msgid "No disk information available"
+msgstr "Немає інформації про диск"
+
+msgid "Mounted Partitions"
+msgstr "Змонтовані розділи"
+
+msgid "Mounted at"
+msgstr "Змонтовано в"
+
+msgid "No GPU information available"
+msgstr "Немає інформації про GPU"
+
+msgid "No GPU devices found"
+msgstr "Не знайдено жодних пристроїв GPU"
+
+msgid "No memory information available"
+msgstr "Немає доступної інформації про пам'ять"
+
+msgid "Total Memory"
+msgstr "Загальна пам'ять"
+
+msgid "Copy memory info"
+msgstr "Скопіювати інформацію про пам'ять"
+
+#, python-brace-format
+msgid "{percent}% in use"
+msgstr "Використовується {percent}%"
+
+msgid "Swap / ZRAM"
+msgstr "Підкачка / ZRAM"
+
+msgid "Kernel Settings"
+msgstr "Налаштування ядра"
+
+msgid "Swappiness"
+msgstr "Swappiness"
+
+msgid "Cache Pressure"
+msgstr "Тиск кешу"
+
+msgid "ZSwap"
+msgstr "ZSwap"
+
+msgid "Compressor"
+msgstr "Компресор"
+
+msgid "Priority"
+msgstr "Пріоритет"
+
+msgid "Compression"
+msgstr "Стиснення"
+
+msgid "No network information available"
+msgstr "Немає доступної інформації про мережу"
+
+msgid "No network devices found"
+msgstr "Не знайдено мережевих пристроїв"

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-hardware-info\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 19:34-0300\n"
+"POT-Creation-Date: 2026-11-27 21:52-0300\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: it\n"
@@ -16,1393 +16,74 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: attranslate\n"
 
-msgid "Skip to content"
-msgstr "Vai al contenuto"
-
-msgid "Hardware Report"
-msgstr "Rapporto hardware"
-
-msgid "Search sections..."
-msgstr "Cerca nelle sezioni..."
-
-msgid "Generated:"
-msgstr "Generato:"
-
-msgid "Visit BigLinux website"
-msgstr "Visita il sito web di BigLinux"
-
-msgid "Main Navigation"
-msgstr "Navigazione principale"
-
-msgid "Usage Overview"
-msgstr "Panoramica dell'uso"
-
-msgid "Memory RAM:"
-msgstr "Memoria RAM:"
-
-msgid "Used:"
-msgstr "Utilizzato:"
-
-msgid "Root Partition:"
-msgstr "Partizione Radice:"
-
-msgid "Size:"
-msgstr "Partizione root:"
-
-msgid "Free:"
-msgstr "Libero:"
-
-msgid "System Info"
-msgstr "Informazioni di sistema"
-
-msgid "Distro"
-msgstr "Distribuzione"
-
-msgid "Video"
-msgstr "Video"
-
-msgid "Install Date"
-msgstr "Data di installazione"
-
-msgid "Kernel"
-msgstr "Kernel"
-
-msgid "Cores"
-msgstr "Core"
-
-#, python-format
-msgid "%(cores)s cores, %(threads)s threads"
-msgstr "%(cores)s core, %(threads)s thread"
-
-msgid "Architecture"
-msgstr "Architettura"
-
-msgid "Bits"
-msgstr "Bit"
-
-msgid "Speed"
-msgstr "Velocità"
-
-msgid "Generation"
-msgstr "Generazione"
-
-msgid "Process"
-msgstr "Processo produttivo"
-
-msgid "Built"
-msgstr "Produzione"
-
-msgid "Scaling"
-msgstr "Scalatura della frequenza"
-
-msgid "Cache"
-msgstr "Cache"
-
-msgid "Type"
-msgstr "Tipo"
-
-msgid "Family"
-msgstr "Famiglia"
-
-msgid "Model ID"
-msgstr "ID modello"
-
-msgid "Stepping"
-msgstr "Stepping"
-
-msgid "Microcode"
-msgstr "Microcodice"
-
-msgid "Technical Details"
-msgstr "Dettagli tecnici"
-
-msgid "Thread"
-msgstr "Thread"
-
-msgid "Thread Speeds"
-msgstr "Velocità dei thread"
-
-msgid "CPU Flags"
-msgstr "Flag CPU"
-
-msgid "CPU Vulnerabilities"
-msgstr "Vulnerabilità della CPU"
-
-msgid "Advanced Information"
-msgstr "Informazioni avanzate"
-
-msgid "No graphics devices found"
-msgstr "Nessun dispositivo grafico trovato"
-
-msgid "Shared"
-msgstr "Condiviso"
-
-msgid "Vendor"
-msgstr "Fornitore"
-
-msgid "Driver"
-msgstr "Driver"
-
-msgid "Driver Version"
-msgstr "Versione del driver"
-
-msgid "Video Memory"
-msgstr "Memoria video"
-
-msgid "Bus ID"
-msgstr "ID del bus"
-
-msgid "Chip ID"
-msgstr "ID chip"
-
-msgid "Active Ports"
-msgstr "Porte attive"
-
-msgid "Empty Ports"
-msgstr "Porte vuote"
-
-msgid "Unknown GPU"
-msgstr "GPU sconosciuta"
-
-msgid "Monitors"
-msgstr "Monitor"
-
-msgid "Monitor"
-msgstr "Monitor"
-
-msgid "Model"
-msgstr "Modello"
-
-msgid "Resolution"
-msgstr "Risoluzione"
-
-msgid "Refresh Rate"
-msgstr "Frequenza di aggiornamento"
-
-msgid "Size"
-msgstr "Dimensione"
-
-msgid "Diagonal"
-msgstr "Diagonale"
-
-msgid "Aspect Ratio"
-msgstr "Rapporto d'aspetto"
-
-msgid "Gamma"
-msgstr "Gamma"
-
-msgid "Built Year"
-msgstr "Anno di produzione"
-
-msgid "Max Resolution"
-msgstr "Risoluzione massima"
-
-msgid "Min Resolution"
-msgstr "Risoluzione minima"
-
-msgid "Serial"
-msgstr "Numero di serie"
-
-msgid "Mapped"
-msgstr "Uscita"
-
-msgid "Display"
-msgstr "Display"
-
-msgid "With"
-msgstr "Con"
-
-msgid "Compositor"
-msgstr "Compositore"
-
-msgid "Driver Loaded"
-msgstr "Driver caricato"
-
-msgid "Display Server"
-msgstr "Server di visualizzazione"
-
-msgid "Version"
-msgstr "Versione"
-
-msgid "Compatibility"
-msgstr "Compatibilità"
-
-msgid "GLX Version"
-msgstr "Versione GLX"
-
-msgid "Direct Render"
-msgstr "Rendering diretto"
-
-msgid "Renderer"
-msgstr "Renderer"
-
-msgid "OpenGL"
-msgstr "OpenGL"
-
-msgid "Device"
-msgstr "Dispositivo"
-
-msgid "Vulkan"
-msgstr "Vulkan"
-
-msgid "EGL"
-msgstr "EGL"
-
-msgid "N/A"
-msgstr "N/D"
-
-msgid "Memory Usage"
-msgstr "Utilizzo della memoria"
-
-msgid "Total:"
-msgstr "Totale:"
-
-msgid "General Information"
-msgstr "Informazioni generali"
-
-msgid "Capacity"
-msgstr "Capacità"
-
-msgid "Modules"
-msgstr "Moduli"
-
-msgid "Max Module Size"
-msgstr "Dimensione massima del modulo"
-
-msgid "Slots"
-msgstr "Slot"
-
-msgid "Slot"
-msgstr "Slot"
-
-msgid "Volts"
-msgstr "Volt"
-
-msgid "Manufacturer"
-msgstr "Produttore"
-
-msgid "Memory Modules"
-msgstr "Moduli di memoria"
-
-msgid "No storage drives found"
-msgstr "Nessun disco di archiviazione trovato"
-
-msgid "Total Storage:"
-msgstr "Spazio di archiviazione totale:"
-
-msgid "Storage Devices"
-msgstr "Dispositivi di archiviazione"
-
-msgid "Unknown Drive"
-msgstr "Unità sconosciuta"
-
-msgid "Lanes"
-msgstr "Linee"
-
-msgid "Temp"
-msgstr "Temp"
-
-msgid "Firmware"
-msgstr "Firmware"
-
-msgid "Disk Partitions"
-msgstr "Partizioni del disco"
-
-msgid "Mounted on:"
-msgstr "Montato su:"
-
-msgid "Hostname"
-msgstr "Nome host"
-
-msgid "Desktop"
-msgstr "Desktop"
-
-msgid "Window Manager"
-msgstr "Gestore delle finestre"
-
-msgid "Shell"
-msgstr "Shell"
-
-msgid "Terminal"
-msgstr "Terminale"
-
-msgid "Init System"
-msgstr "Sistema di init"
-
-msgid "Session Type"
-msgstr "Tipo di sessione"
-
-msgid "Display Manager"
-msgstr "Display manager"
-
-msgid "Uptime"
-msgstr "Tempo di attività"
-
-msgid "Processes"
-msgstr "Processi"
-
-msgid "Packages"
-msgstr "Pacchetti"
-
-msgid "Locale"
-msgstr "Impostazioni locali"
-
-msgid "Motherboard"
-msgstr "Scheda madre"
-
-msgid "Firmware Vendor"
-msgstr "Fornitore firmware"
-
-msgid "Firmware Version"
-msgstr "Versione firmware"
-
-msgid "Date"
-msgstr "Data"
-
-msgid "Board Serial"
-msgstr "Numero di serie della scheda madre"
-
-msgid "No audio devices found"
-msgstr "Nessun dispositivo audio trovato"
-
-msgid "Unknown Audio Device"
-msgstr "Dispositivo audio sconosciuto"
-
-msgid "Connection"
-msgstr "Connessione"
-
-msgid "No network interfaces found"
-msgstr "Nessuna interfaccia di rete trovata"
-
-msgid "Virtual Networks"
-msgstr "Reti virtuali"
-
-msgid "Interface"
-msgstr "Interfaccia"
-
-msgid "Battery"
-msgstr "Batteria"
-
-msgid "No battery detected (Desktop system)"
-msgstr "Nessuna batteria rilevata (sistema desktop)"
-
-msgid "Condition"
-msgstr "Condizione"
-
-msgid "Cycles"
-msgstr "Cicli"
-
-msgid "Voltage"
-msgstr "Tensione"
-
-msgid "Min Voltage"
-msgstr "Tensione minima"
-
-msgid "No Bluetooth devices found"
-msgstr "Nessun dispositivo Bluetooth trovato"
-
-msgid "Unknown Device"
-msgstr "Dispositivo sconosciuto"
-
-msgid "Connected Devices"
-msgstr "Dispositivi Connessi"
-
-msgid "USB Hubs & Controllers"
-msgstr "Dispositivi connessi"
-
-msgid "No USB devices found"
-msgstr "Nessun dispositivo USB trovato"
-
-msgid "USB Hubs"
-msgstr "Hub USB"
-
-msgid "Mode"
-msgstr "Modalità"
-
-msgid "No PCI devices found"
-msgstr "Nessun dispositivo PCI trovato"
-
-#, python-brace-format
-msgid "System Controllers & Bridges ({count} device)"
-msgid_plural "System Controllers & Bridges ({count} devices)"
-msgstr[0] "Controller e bridge di sistema ({count} dispositivo)"
-msgstr[1] "Controller e bridge di sistema ({count} dispositivi)"
-
-msgid "Category"
-msgstr "Categoria"
-
-msgid "Class ID"
-msgstr "ID classe"
-
-msgid "No webcams found"
-msgstr "Nessuna webcam trovata"
-
-msgid "Format"
-msgstr "Formato"
-
-msgid "Colorspace"
-msgstr "Spazio colore"
-
-msgid "Max FPS"
-msgstr "FPS massimi"
-
-msgid "No printers configured"
-msgstr "Nessuna stampante configurata"
-
-msgid "Printing"
-msgstr "Stampa"
-
-msgid "Disabled"
-msgstr "Disabilitata"
-
-msgid "Idle"
-msgstr "Inattiva"
-
-msgid "Default"
-msgstr "Predefinita"
-
-msgid "Printer Details"
-msgstr "Dettagli della stampante"
-
-msgid "No sensors detected"
-msgstr "Nessun sensore rilevato"
-
-msgid "System Temperatures"
-msgstr "Temperature di sistema"
-
-msgid "Fan Speeds"
-msgstr "Velocità delle ventole"
-
-msgid "Detailed Sensor Data (sensors)"
-msgstr "Dati dettagliati dei sensori (sensors)"
-
-msgid "No SDIO devices detected"
-msgstr "Nessun dispositivo SDIO rilevato"
-
-msgid "SDIO"
-msgstr "SDIO"
-
-msgid "Mhwd driver"
-msgstr "Driver Mhwd"
-
-msgid "Mhwd kernel"
-msgstr "Kernel Mhwd"
-
-msgid "Cmdline"
-msgstr "Riga dei comandi"
-
-msgid "ACPI Interrupts"
-msgstr "Interrupt ACPI"
-
-msgid "dmesg (errors)"
-msgstr "dmesg (errori)"
-
-msgid "journalctl (errors)"
-msgstr "journalctl (errori)"
-
-msgid "No additional information available"
-msgstr "Nessuna informazione aggiuntiva disponibile"
-
-msgid "Upload timed out. Please check your internet connection and try again."
-msgstr ""
-"Tempo scaduto per il caricamento. Controlla la connessione a Internet e "
-"riprova."
-
-msgid "The curl command was not found. Please install curl."
-msgstr "Il comando curl non è stato trovato. Installa curl."
-
-msgid "Failed to upload the file. Please check your internet connection."
-msgstr "Impossibile caricare il file. Controlla la tua connessione a Internet."
-
-msgid "The server did not return a valid URL. Please try again."
-msgstr "Il server non ha restituito un URL valido. Riprova."
-
-msgid ""
-"The filebin.net service is temporarily under maintenance. Please try again "
-"in a few minutes or use the HTML export option."
-msgstr ""
-"Il servizio filebin.net è temporaneamente in manutenzione. Riprova tra "
-"qualche minuto o usa l'esportazione HTML."
-
-msgid ""
-"The filebin.net server is temporarily unavailable. Please try again later or "
-"use the HTML export option."
-msgstr ""
-"Il server filebin.net non è temporaneamente disponibile. Riprova più tardi o "
-"usa l'esportazione HTML."
-
-msgid ""
-"The filebin.net server returned an unexpected response. Please try again "
-"later or use the HTML export option."
-msgstr ""
-"Il server filebin.net ha restituito una risposta imprevista. Riprova più "
-"tardi o usa l'esportazione HTML."
-
-msgid ""
-"Upload the hardware report, without serial numbers, MAC or IP addresses, to "
-"filebin.net and print its link"
-msgstr ""
-"Carica il rapporto hardware, senza numeri di serie né indirizzi MAC o IP, su "
-"filebin.net e mostrane il link"
-
-msgid ""
-"Save the hardware report, without serial numbers, MAC or IP addresses, to "
-"FILE"
-msgstr ""
-"Salva il rapporto hardware, senza numeri di serie né indirizzi MAC o IP, in "
-"FILE"
-
-msgid "FILE"
-msgstr "FILE"
-
-msgid ""
-"View detailed hardware information and share diagnostic reports.\n"
-"\n"
-"Collect comprehensive system data including CPU, GPU, memory, storage, "
-"network, and more. Export reports to HTML or share online."
-msgstr ""
-"Visualizza informazioni dettagliate sull'hardware e condivide rapporti "
-"diagnostici.\n"
-"\n"
-"Raccoglie dati di sistema completi, tra cui CPU, GPU, memoria, "
-"archiviazione, rete e altro. Esporta i rapporti in HTML o li condivide "
-"online."
-
-msgid "Special Thanks"
-msgstr "Ringraziamenti speciali"
-
-#, python-brace-format
-msgid ""
-"<p>Big Hardware Info {version} - Complete Rewrite:</p><ul><li>Comprehensive "
-"hardware detection</li><li>Export to HTML with modern design</li><li>Online "
-"sharing via filebin.net</li><li>Syntax highlighting for system files</"
-"li><li>USB/PCIe device distinction</li></ul>"
-msgstr ""
-"<p>Big Hardware Info {version} - Riscrittura completa:</"
-"p><ul><li>Rilevamento hardware completo</li><li>Esportazione in HTML con "
-"design moderno</li><li>Condivisione online tramite filebin.net</"
-"li><li>Evidenziazione della sintassi per i file di sistema</"
-"li><li>Distinzione tra dispositivi USB e PCIe</li></ul>"
-
-msgid "Summary"
-msgstr "Riepilogo"
-
-msgid "Overview of main hardware"
-msgstr "Panoramica dell'hardware principale"
-
-msgid "AI Help"
-msgstr "Aiuto IA"
-
-msgid "Pre-built prompts to ask an AI chatbot for help"
-msgstr "Prompt pronti per chiedere aiuto a un chatbot IA"
-
-msgid "Processor"
-msgstr "Processore"
-
-msgid "CPU information"
-msgstr "Informazioni sulla CPU"
-
-msgid "Graphics"
-msgstr "Grafica"
-
-msgid "Video card information"
-msgstr "Informazioni sulla scheda video"
-
-msgid "Webcams"
-msgstr "Webcam"
-
-msgid "Camera devices"
-msgstr "Videocamere"
-
-msgid "Motherboard and BIOS information"
-msgstr "Informazioni su scheda madre e BIOS"
-
-msgid "Memory"
-msgstr "Memoria"
-
-msgid "RAM information"
-msgstr "Informazioni sulla RAM"
-
-msgid "Audio"
-msgstr "Audio"
-
-msgid "Sound devices"
-msgstr "Dispositivi audio"
-
-msgid "Network"
-msgstr "Rete"
-
-msgid "Network devices and connections"
-msgstr "Dispositivi e connessioni di rete"
-
-msgid "Storage"
-msgstr "Archiviazione"
-
-msgid "Storage devices"
-msgstr "Dispositivi di archiviazione"
-
-msgid "Battery status"
-msgstr "Stato della batteria"
-
-msgid "Bluetooth"
-msgstr "Bluetooth"
-
-msgid "Bluetooth devices"
-msgstr "Dispositivi Bluetooth"
-
-msgid "USB Components"
-msgstr "Componenti USB"
-
-msgid "USB devices"
-msgstr "Dispositivi USB"
-
-msgid "PCI Devices"
-msgstr "Dispositivi PCI"
-
-msgid "PCI devices"
-msgstr "Dispositivi PCI"
-
-msgid "System"
-msgstr "Sistema"
-
-msgid "System information"
-msgstr "Informazioni di sistema"
-
-msgid "Printers"
-msgstr "Stampanti"
-
-msgid "Printer devices"
-msgstr "Dispositivi di stampa"
-
-msgid "Sensors"
-msgstr "Sensori"
-
-msgid "Temperature and fan sensors"
-msgstr "Sensori di temperatura e delle ventole"
-
-msgid "More Info"
-msgstr "Altre informazioni"
-
-msgid "Raw system data and logs"
-msgstr "Dati di sistema grezzi e log"
-
-msgid "Collecting Administrator Data"
-msgstr "Raccolta dei dati riservati all'amministratore"
-
-msgid "Reading the hardware details only the administrator can see..."
-msgstr "Lettura dei dettagli hardware visibili solo all'amministratore..."
-
-msgid "Hide"
-msgstr "Nascondi"
-
-msgid "Admin data collected successfully"
-msgstr "Dati dell'amministratore raccolti con successo"
-
-msgid "Failed to collect admin data"
-msgstr "Impossibile raccogliere i dati dell'amministratore"
-
-msgid "Admin Access Unavailable"
-msgstr "Accesso amministrativo non disponibile"
-
-msgid "The pkexec command is not available on this system."
-msgstr "Il comando pkexec non è disponibile su questo sistema."
-
-msgid "OK"
-msgstr "OK"
-
-msgid "Copy to clipboard"
-msgstr "Copia negli appunti"
-
-msgid "Share Report Online"
-msgstr "Condividi rapporto online"
-
-msgid ""
-"Your hardware report will be uploaded to filebin.net, a public file hosting "
-"service.\n"
-"\n"
-"The generated link will be publicly accessible for 7 days."
-msgstr ""
-"Il tuo rapporto hardware verrà caricato su filebin.net, un servizio pubblico "
-"di hosting di file.\n"
-"\n"
-"Il link generato sarà accessibile pubblicamente per 7 giorni."
-
-msgid "Export Hardware Report"
-msgstr "Esporta rapporto hardware"
-
-msgid "Your hardware report will be saved as an HTML file."
-msgstr "Il tuo rapporto hardware verrà salvato come file HTML."
-
-msgid ""
-"Sensitive data (serial numbers, MAC addresses) can be included. For privacy, "
-"it's recommended to exclude them when sharing."
-msgstr ""
-"I dati sensibili (numeri di serie, indirizzi MAC) possono essere inclusi. "
-"Per motivi di privacy, si consiglia di escluderli quando si condivide."
-
-msgid "Include sensitive information"
-msgstr "Includi informazioni sensibili"
-
-msgid "Cancel"
-msgstr "Annulla"
-
-msgid "Share"
-msgstr "Condividi"
-
-msgid "Export"
-msgstr "Esporta"
-
-msgid "HTML files"
-msgstr "File HTML"
-
-msgid "Uploading Report"
-msgstr "Caricamento del rapporto"
-
-msgid "Generating and uploading your hardware report..."
-msgstr "Generazione e caricamento del tuo rapporto hardware..."
-
-msgid "Could not collect the data that needs administrator access."
-msgstr ""
-"Impossibile raccogliere i dati che richiedono l'accesso da amministratore."
-
-msgid "Nothing Was Shared"
-msgstr "Non è stato condiviso nulla"
-
-msgid "Close"
-msgstr "Chiudi"
-
-msgid "Report Uploaded Successfully"
-msgstr "Rapporto caricato con successo"
-
-msgid "Your report has been uploaded. The link is available for 7 days."
-msgstr "Il tuo rapporto è stato caricato. Il link è disponibile per 7 giorni."
-
-msgid "Copy URL to clipboard"
-msgstr "Copia URL negli appunti"
-
-msgid "Tip: Click the copy button or select the URL to copy it."
-msgstr ""
-"Suggerimento: fai clic sul pulsante Copia o seleziona l'URL per copiarlo."
-
-msgid "Open in Browser"
-msgstr "Apri nel browser"
-
-msgid "Upload Failed"
-msgstr "Caricamento non riuscito"
-
-msgid ""
-"Could not upload the report:\n"
-"\n"
-msgstr ""
-"Impossibile caricare il rapporto:\n"
-"\n"
-
-msgid "Exporting Report"
-msgstr "Esportazione del rapporto"
-
-msgid "Collecting the hardware data and writing the report..."
-msgstr "Raccolta dei dati hardware e scrittura del rapporto..."
-
-msgid "Export Failed"
-msgstr "Esportazione non riuscita"
-
-msgid ""
-"Could not export the report:\n"
-"\n"
-msgstr ""
-"Impossibile esportare il rapporto:\n"
-"\n"
-
-msgid "Report Exported"
-msgstr "Rapporto esportato"
-
-msgid ""
-"Report saved successfully to:\n"
-"\n"
-msgstr ""
-"Rapporto salvato con successo in:\n"
-"\n"
-
-msgid "Failed to open browser"
-msgstr "Impossibile aprire il browser"
-
-msgid "About"
-msgstr "Informazioni"
-
-msgid "Categories"
-msgstr "Categorie"
-
-msgid "Refresh hardware information (Ctrl+R)"
-msgstr "Aggiorna le informazioni hardware (Ctrl+R)"
-
-msgid "Collect restricted data (requires admin)"
-msgstr "Raccogli dati riservati (richiede privilegi di amministratore)"
-
-msgid "Search..."
-msgstr "Cerca..."
-
-msgid "Export Report"
-msgstr "Esporta rapporto"
-
-msgid "Share Online"
-msgstr "Condividi online"
-
-msgid "Main Menu"
-msgstr "Menu principale"
-
-msgid "Collecting hardware information..."
-msgstr "Raccolta delle informazioni hardware..."
-
-msgid "Opening in browser..."
-msgstr "Apertura nel browser..."
-
-msgid "Copied:"
-msgstr "Copiato:"
-
-msgid "Copied to clipboard"
-msgstr "Copiato negli appunti"
-
-msgid "Requires Administrator"
-msgstr "Richiede privilegi di amministratore"
-
-#, python-brace-format
-msgid "Click to run as administrator and show {field}"
-msgstr "Fai clic per eseguire come amministratore e mostrare {field}"
-
-msgid "Administrator Access Required"
-msgstr "Accesso di amministratore richiesto"
-
-msgid ""
-"Some hardware information requires administrator privileges to access. Do "
-"you want to reload with elevated access?"
-msgstr ""
-"Alcune informazioni hardware richiedono privilegi di amministratore per "
-"essere accessibili. Vuoi ricaricare con accesso elevato?"
-
-msgid "Reload as Admin"
-msgstr "Ricarica come amministratore"
-
-msgid "Copy category data to clipboard"
-msgstr "Copia i dati della categoria negli appunti"
-
-msgid "No data to copy"
-msgstr "Nessun dato da copiare"
-
-msgid "Data copied to clipboard"
-msgstr "Dati copiati negli appunti"
-
-#, python-format
-msgid "Show prompt list (%d available)"
-msgstr "Mostra l'elenco dei prompt (%d disponibili)"
-
-msgid "AI Help — Ready Prompts"
-msgstr "Aiuto IA — Prompt pronti"
-
-#, python-format
-msgid ""
-"%(n)d ready prompts for common Linux desktop issues (Wi-Fi, suspend, GPU, "
-"audio, updates…). Click a row to review and copy. Replies in %(lang)s; "
-"sensitive data (MAC, IP, serial) is removed before sharing."
-msgstr ""
-"%(n)d prompt pronti per problemi comuni del desktop Linux (Wi-Fi, "
-"sospensione, GPU, audio, aggiornamenti…). Fai clic su una riga per "
-"esaminarlo e copiarlo. Risposte in %(lang)s; i dati sensibili (MAC, IP, "
-"numero di serie) vengono rimossi prima della condivisione."
-
-msgid "Filter prompts (e.g. wifi, suspend, nvidia, pacman)…"
-msgstr "Filtra i prompt (ad es. wifi, sospensione, nvidia, pacman)…"
-
-msgid "Copy prompt to clipboard"
-msgstr "Copia il prompt negli appunti"
-
-msgid "Open editor / preview"
-msgstr "Apri editor / anteprima"
-
-#, python-format
-msgid "Edit the <fill in> placeholders, then press Copy. Reply in %(lang)s."
-msgstr ""
-"Modifica i segnaposto <fill in>, quindi premi Copia. Risposta in %(lang)s."
-
-msgid "Reset"
-msgstr "Ripristina"
-
-msgid "Restore the original template"
-msgstr "Ripristina il modello originale"
-
-msgid "Copy"
-msgstr "Copia"
-
-msgid "Charging"
-msgstr "In carica"
-
-msgid "Discharging"
-msgstr "In scarica"
-
-msgid "Full"
-msgstr "Carica completa"
-
-msgid "Not charging"
-msgstr "Non in carica"
-
-msgid "No Bluetooth devices detected"
-msgstr "Nessun dispositivo Bluetooth rilevato"
-
-msgid "Unknown Bluetooth Device"
-msgstr "Dispositivo Bluetooth sconosciuto"
-
-msgid "info"
-msgstr "informazioni"
-
-msgid "View device info on Linux Hardware Database"
-msgstr "Visualizza le informazioni sul dispositivo su Linux Hardware Database"
-
-msgid "No motherboard information available"
-msgstr "Nessuna informazione sulla scheda madre disponibile"
-
-msgid "BIOS Vendor"
-msgstr "Fornitore BIOS"
-
-msgid "BIOS Version"
-msgstr "Versione BIOS"
-
-msgid "BIOS Date"
-msgstr "Data del BIOS"
-
-msgid "UUID"
-msgstr "UUID"
-
-msgid "No PCI devices detected"
-msgstr "Nessun dispositivo PCI rilevato"
-
-msgid "Hardware Devices"
-msgstr "Dispositivi hardware"
-
-msgid "Rev"
-msgstr "Revisione"
-
-msgid "Kernel Module"
-msgstr "Modulo del kernel"
-
-#, python-format
-msgid "Bus: %s"
-msgstr "Bus: %s"
-
-#, python-format
-msgid "Class: %s"
-msgstr "Classe: %s"
-
-msgid "Configure printers in System Settings"
-msgstr "Configura le stampanti nelle Impostazioni di sistema"
-
-msgid "No sensor data available"
-msgstr "Nessun dato del sensore disponibile"
-
-msgid ""
-"Save a complete HTML report of your hardware to share with support or keep "
-"for reference."
-msgstr ""
-"Salva un rapporto HTML completo del tuo hardware da condividere con "
-"l'assistenza o da conservare come riferimento."
-
-msgid ""
-"Upload your hardware report to get a shareable link for forums or support "
-"tickets."
-msgstr ""
-"Carica il tuo rapporto hardware per ottenere un link condivisibile per forum "
-"o ticket di supporto."
-
-msgid "Used"
-msgstr "Usato"
-
-msgid "Free"
-msgstr "Libero"
-
-msgid "=== Usage Overview ==="
-msgstr "=== Panoramica dell'uso ==="
-
-msgid "  Used:"
-msgstr "  Utilizzato:"
-
-msgid "  Usage:"
-msgstr "  Utilizzo:"
-
-msgid "  Size:"
-msgstr "  Dimensione:"
-
-msgid "  Free:"
-msgstr "  Libero:"
-
-msgid "=== System Info ==="
-msgstr "=== Informazioni di sistema ==="
-
-msgid "Distro:"
-msgstr "Distribuzione:"
-
-msgid "Video:"
-msgstr "Video:"
-
-msgid "Install Date:"
-msgstr "Data di installazione:"
-
-msgid "Kernel:"
-msgstr "Kernel:"
-
-msgid "No system information available"
-msgstr "Nessuna informazione di sistema disponibile"
-
-msgid "Compilers"
-msgstr "Compilatori"
-
-msgid "Flatpak Packages"
-msgstr "Pacchetti Flatpak"
-
-msgid "Linux"
-msgstr "Linux"
-
-msgid "Top Processes"
-msgstr "Processi più attivi"
-
-msgid "CPU Usage"
-msgstr "Utilizzo CPU"
-
-msgid "Packages & Repositories"
-msgstr "Pacchetti e repository"
-
-msgid "Active Repositories"
-msgstr "Repository attivi"
-
-msgid "Name"
-msgstr "Nome"
-
-msgid "Class"
-msgstr "Classe"
-
-msgid "Ports"
-msgstr "Porte"
-
-msgid "Device ID"
-msgstr "ID dispositivo"
-
-msgid "Bus"
-msgstr "Bus"
-
-msgid "Hub"
-msgstr "Hub"
-
-#, python-brace-format
-msgid "{count} port"
-msgid_plural "{count} ports"
-msgstr[0] "{count} porta"
-msgstr[1] "{count} porte"
-
-#, python-brace-format
-msgid "System USB Controllers ({count} device)"
-msgid_plural "System USB Controllers ({count} devices)"
-msgstr[0] "Controller USB di sistema ({count} dispositivo)"
-msgstr[1] "Controller USB di sistema ({count} dispositivi)"
-
-msgid "No webcams detected"
-msgstr "Nessuna webcam rilevata"
-
-msgid ""
-"View device info on Linux Hardware Database\n"
-"See driver compatibility and troubleshooting tips"
-msgstr ""
-"Visualizza le informazioni sul dispositivo su Linux Hardware Database\n"
-"Consulta la compatibilità dei driver e i suggerimenti per la risoluzione dei "
-"problemi"
-
-#, python-format
-msgid "Driver: %s"
-msgstr "Driver: %s"
-
-#, python-format
-msgid "Search Results for \"%s\""
-msgstr "Risultati della ricerca per «%s»"
-
-msgid "System Memory"
-msgstr "Memoria di sistema"
-
-msgid "Part Number"
-msgstr "Codice articolo"
-
-msgid "System Information"
-msgstr "Informazioni di sistema"
-
-#, python-format
-msgid "Interface: %s"
-msgstr "Interfaccia: %s"
-
-#, python-format
-msgid "Size: %s"
-msgstr "Dimensione: %s"
-
-msgid "Distribution"
-msgstr "Distribuzione"
-
-#, python-format
-msgid "Kernel: %s"
-msgstr "Kernel: %s"
-
-msgid "No results found"
-msgstr "Nessun risultato trovato"
-
-msgid "Try a different search term"
-msgstr "Prova un termine di ricerca diverso"
-
-msgid "Copy content to clipboard"
-msgstr "Copia il contenuto negli appunti"
-
-#, python-format
-msgid "... %d more line hidden"
-msgid_plural "... %d more lines hidden"
-msgstr[0] "... %d altra riga nascosta"
-msgstr[1] "... altre %d righe nascoste"
-
-msgid "Show all"
-msgstr "Mostra tutto"
-
-msgid "Show less"
-msgstr "Mostra meno"
-
-#, python-format
-msgid "Showing all %d line"
-msgid_plural "Showing all %d lines"
-msgstr[0] "Visualizzazione di %d riga"
-msgstr[1] "Visualizzazione di tutte le %d righe"
-
-msgid "No audio information available"
-msgstr "Nessuna informazione audio disponibile"
-
-msgid "USB"
-msgstr "USB"
-
-msgid "PCIe"
-msgstr "PCIe"
-
-msgid "Copy device info"
-msgstr "Copia informazioni dispositivo"
-
-msgid "No data available"
-msgstr "Nessun dato disponibile"
-
-msgid "No CPU information available"
-msgstr "Nessuna informazione sulla CPU disponibile"
-
-msgid "Copy CPU info"
-msgstr "Copia informazioni CPU"
-
-msgid "Bogomips"
-msgstr "Bogomips"
-
-msgid "=== Processor ==="
-msgstr "=== Processore ==="
-
-msgid "Model:"
-msgstr "Modello:"
-
-msgid "Cores/Threads:"
-msgstr "Core/thread:"
-
-msgid "Architecture:"
-msgstr "Architettura:"
-
-msgid "Bits:"
-msgstr "Bit:"
-
-msgid "Max Speed:"
-msgstr "Velocità massima:"
-
-msgid "L3 Cache:"
-msgstr "Cache L3:"
-
-msgid "No disk information available"
-msgstr "Nessuna informazione sul disco disponibile"
-
-msgid "Mounted Partitions"
-msgstr "Partizioni montate"
-
-msgid "Mounted at"
-msgstr "Montato su"
-
-msgid "No GPU information available"
-msgstr "Nessuna informazione GPU disponibile"
-
-msgid "No GPU devices found"
-msgstr "Nessun dispositivo GPU trovato"
-
-msgid "DPI"
-msgstr "DPI"
-
-msgid "GPU"
-msgstr "GPU"
-
-msgid "Device Type"
-msgstr "Tipo di dispositivo"
-
-msgid "No memory information available"
-msgstr "Nessuna informazione sulla memoria disponibile"
-
-msgid "Total Memory:"
-msgstr "Memoria totale:"
-
-msgid "Copy memory info"
-msgstr "Copia informazioni sulla memoria"
-
-msgid "used"
-msgstr "utilizzato"
-
-msgid "ECC"
-msgstr "ECC"
-
-msgid "Swap / ZRAM"
-msgstr "Swap / ZRAM"
-
-msgid "Kernel Settings"
-msgstr "Impostazioni del kernel"
-
-msgid "Swappiness"
-msgstr "Swappiness"
-
-msgid "Cache Pressure"
-msgstr "Pressione della cache"
-
-msgid "ZSwap"
-msgstr "ZSwap"
-
-msgid "Compressor"
-msgstr "Compressore"
-
-msgid "Priority:"
-msgstr "Priorità:"
-
-msgid "Compression:"
-msgstr "Compressione:"
-
-msgid "Device:"
-msgstr "Dispositivo:"
-
-msgid "=== Memory ==="
-msgstr "=== Memoria ==="
-
-msgid "Usage:"
-msgstr "Utilizzo:"
-
-msgid "Capacity:"
-msgstr "Capacità:"
-
-msgid "Modules:"
-msgstr "Moduli:"
-
-msgid "Slots:"
-msgstr "Slot:"
-
-msgid "No network information available"
-msgstr "Nessuna informazione di rete disponibile"
-
-msgid "No network devices found"
-msgstr "Nessun dispositivo di rete trovato"
-
-msgid "Unknown Network Device"
-msgstr "Dispositivo di rete sconosciuto"
-
-msgid "MAC"
-msgstr "MAC"
-
-msgid "IPv4"
-msgstr "IPv4"
-
-msgid "IPv6"
-msgstr "IPv6"
-
-#, python-brace-format
-msgid "Virtual Networks ({count})"
-msgstr "Reti virtuali ({count})"
-
-msgid "Virtual"
-msgstr "Virtuale"
-
-msgid "Type:"
-msgstr "Tipo:"
-
-msgid "Driver:"
-msgstr "Driver:"
-
-msgid "MAC:"
-msgstr "MAC:"
-
-msgid "IPv4:"
-msgstr "IPv4:"
-
-msgid "IPv6:"
-msgstr "IPv6:"
-
-msgid "Speed:"
-msgstr "Velocità:"
-
-msgid "Bus ID:"
-msgstr "ID del bus:"
-
 msgid "=== AI Support Context ==="
 msgstr "=== Contesto per il supporto IA ==="
+
+msgid "Generated"
+msgstr "Generato"
 
 msgid "Paste this below your problem description."
 msgstr "Incolla questo sotto la descrizione del tuo problema."
 
-msgid "[System]"
-msgstr "[Sistema]"
+msgid "System"
+msgstr "Sistema"
 
-msgid "Desktop:"
-msgstr "Desktop:"
+msgid "Distro"
+msgstr "Distribuzione"
 
-msgid "Package Manager:"
-msgstr "Gestore dei pacchetti:"
+msgid "Kernel"
+msgstr "Kernel"
 
-msgid "Uptime:"
-msgstr "Tempo di attività:"
+msgid "Desktop"
+msgstr "Desktop"
 
-msgid "[Hardware]"
-msgstr "[Hardware]"
+msgid "Package Manager"
+msgstr "Gestore dei pacchetti"
 
-msgid "CPU:"
-msgstr "CPU:"
+msgid "Install Date"
+msgstr "Data di installazione"
 
-msgid "RAM:"
-msgstr "RAM:"
+msgid "Uptime"
+msgstr "Tempo di attività"
 
-msgid "GPU:"
-msgstr "GPU:"
+msgid "Hardware"
+msgstr "Hardware"
 
-#, python-format
-msgid "GPU#%d:"
-msgstr "GPU#%d:"
+msgid "CPU"
+msgstr "CPU"
 
-msgid "Display:"
-msgstr "Schermo:"
+msgid "RAM"
+msgstr "RAM"
 
-msgid "OpenGL:"
-msgstr "OpenGL:"
+msgid "GPU"
+msgstr "GPU"
 
-msgid "Disk:"
-msgstr "Disco:"
+msgid "Display"
+msgstr "Display"
 
-msgid "Root:"
-msgstr "Root:"
+msgid "OpenGL"
+msgstr "OpenGL"
 
-msgid "Audio Server:"
-msgstr "Server audio:"
+msgid "Disk"
+msgstr "Disco"
 
-msgid "Battery:"
-msgstr "Batteria:"
+msgid "Root Partition"
+msgstr "Partizione radice"
 
-msgid "Machine:"
-msgstr "Macchina:"
+msgid "Audio Server"
+msgstr "Server audio"
 
-msgid "[Network & Bluetooth]"
-msgstr "[Rete e Bluetooth]"
+msgid "Battery"
+msgstr "Batteria"
 
-msgid "Bluetooth:"
-msgstr "Bluetooth:"
+msgid "Machine"
+msgstr "Macchina"
+
+msgid "Network & Bluetooth"
+msgstr "Rete e Bluetooth"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
@@ -1410,14 +91,17 @@ msgstr "Wi-Fi"
 msgid "Ethernet"
 msgstr "Ethernet"
 
-msgid "[Drivers]"
-msgstr "[Driver]"
+msgid "Network"
+msgstr "Rete"
+
+msgid "Drivers"
+msgstr "Driver"
 
 msgid "mhwd:"
 msgstr "mhwd:"
 
-msgid "Kernels:"
-msgstr "Kernel:"
+msgid "Kernels"
+msgstr "Kernel"
 
 msgid "[PCI Bus — lspci]"
 msgstr "[Bus PCI — lspci]"
@@ -1431,9 +115,6 @@ msgstr "[Errori recenti — dmesg]"
 msgid "[Recent Errors — journal]"
 msgstr "[Errori recenti — journal]"
 
-msgid "Network & Bluetooth"
-msgstr "Rete e Bluetooth"
-
 msgid "Wi-Fi, Ethernet, Bluetooth pairing/audio."
 msgstr "Wi-Fi, Ethernet, accoppiamento/audio Bluetooth."
 
@@ -1442,6 +123,9 @@ msgstr "Grafica e schermi"
 
 msgid "GPU drivers, hybrid graphics, scaling, multi-monitor."
 msgstr "Driver GPU, grafica ibrida, scalatura, più monitor."
+
+msgid "Audio"
+msgstr "Audio"
 
 msgid "Sound, microphone, PipeWire/PulseAudio."
 msgstr "Suono, microfono, PipeWire/PulseAudio."
@@ -1669,3 +353,1085 @@ msgstr "Problema generico (snapshot completo)"
 
 msgid "Anything not covered — includes full report"
 msgstr "Tutto il resto — include il rapporto completo"
+
+msgid "Skip to content"
+msgstr "Vai al contenuto"
+
+msgid "Hardware Report"
+msgstr "Rapporto hardware"
+
+msgid "Search sections..."
+msgstr "Cerca nelle sezioni..."
+
+msgid "Visit BigLinux website"
+msgstr "Visita il sito web di BigLinux"
+
+msgid "Main Navigation"
+msgstr "Navigazione principale"
+
+msgid ""
+"View device info on Linux Hardware Database\n"
+"See driver compatibility and troubleshooting tips"
+msgstr ""
+"Visualizza le informazioni sul dispositivo su Linux Hardware Database\n"
+"Consulta la compatibilità dei driver e i suggerimenti per la risoluzione dei "
+"problemi"
+
+msgid "info"
+msgstr "informazioni"
+
+msgid "Usage Overview"
+msgstr "Panoramica dell'uso"
+
+msgid "Memory RAM"
+msgstr "Memoria RAM"
+
+msgid "Used"
+msgstr "Usato"
+
+msgid "Size"
+msgstr "Dimensione"
+
+msgid "Free"
+msgstr "Libero"
+
+msgid "System Info"
+msgstr "Informazioni di sistema"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "Cache"
+msgstr "Cache"
+
+msgid "Technical Details"
+msgstr "Dettagli tecnici"
+
+msgid "Thread"
+msgstr "Thread"
+
+msgid "Thread Speeds"
+msgstr "Velocità dei thread"
+
+msgid "CPU Flags"
+msgstr "Flag CPU"
+
+msgid "CPU Vulnerabilities"
+msgstr "Vulnerabilità della CPU"
+
+msgid "Advanced Information"
+msgstr "Informazioni avanzate"
+
+msgid "No graphics devices found"
+msgstr "Nessun dispositivo grafico trovato"
+
+msgid "Unknown GPU"
+msgstr "GPU sconosciuta"
+
+msgid "Monitors"
+msgstr "Monitor"
+
+msgid "N/A"
+msgstr "N/D"
+
+msgid "Memory Usage"
+msgstr "Utilizzo della memoria"
+
+msgid "Total"
+msgstr "Totale"
+
+msgid "General Information"
+msgstr "Informazioni generali"
+
+msgid "Memory Modules"
+msgstr "Moduli di memoria"
+
+msgid "No storage drives found"
+msgstr "Nessun disco di archiviazione trovato"
+
+msgid "Total Storage"
+msgstr "Spazio di archiviazione totale"
+
+msgid "Storage Devices"
+msgstr "Dispositivi di archiviazione"
+
+msgid "Unknown Drive"
+msgstr "Unità sconosciuta"
+
+msgid "Disk Partitions"
+msgstr "Partizioni del disco"
+
+msgid "No audio devices found"
+msgstr "Nessun dispositivo audio trovato"
+
+msgid "No network interfaces found"
+msgstr "Nessuna interfaccia di rete trovata"
+
+#, python-brace-format
+msgid "Virtual Networks ({count})"
+msgstr "Reti virtuali ({count})"
+
+msgid "No battery detected (Desktop system)"
+msgstr "Nessuna batteria rilevata (sistema desktop)"
+
+msgid "No Bluetooth devices found"
+msgstr "Nessun dispositivo Bluetooth trovato"
+
+msgid "Connected Devices"
+msgstr "Dispositivi Connessi"
+
+msgid "USB Hubs & Controllers"
+msgstr "Dispositivi connessi"
+
+msgid "No USB devices found"
+msgstr "Nessun dispositivo USB trovato"
+
+#, python-brace-format
+msgid "System USB Controllers ({count} device)"
+msgid_plural "System USB Controllers ({count} devices)"
+msgstr[0] "Controller USB di sistema ({count} dispositivo)"
+msgstr[1] "Controller USB di sistema ({count} dispositivi)"
+
+msgid "No PCI devices found"
+msgstr "Nessun dispositivo PCI trovato"
+
+#, python-brace-format
+msgid "System Controllers & Bridges ({count} device)"
+msgid_plural "System Controllers & Bridges ({count} devices)"
+msgstr[0] "Controller e bridge di sistema ({count} dispositivo)"
+msgstr[1] "Controller e bridge di sistema ({count} dispositivi)"
+
+msgid "No webcams found"
+msgstr "Nessuna webcam trovata"
+
+msgid "No printers configured"
+msgstr "Nessuna stampante configurata"
+
+msgid "Printing"
+msgstr "Stampa"
+
+msgid "Disabled"
+msgstr "Disabilitata"
+
+msgid "Idle"
+msgstr "Inattiva"
+
+msgid "Default"
+msgstr "Predefinita"
+
+msgid "Printer Details"
+msgstr "Dettagli della stampante"
+
+msgid "No sensors detected"
+msgstr "Nessun sensore rilevato"
+
+msgid "System Temperatures"
+msgstr "Temperature di sistema"
+
+msgid "Fan Speeds"
+msgstr "Velocità delle ventole"
+
+msgid "Detailed Sensor Data (sensors)"
+msgstr "Dati dettagliati dei sensori (sensors)"
+
+msgid "No additional information available"
+msgstr "Nessuna informazione aggiuntiva disponibile"
+
+msgid "Mounted on"
+msgstr "Montato su"
+
+msgid "Upload timed out. Please check your internet connection and try again."
+msgstr ""
+"Tempo scaduto per il caricamento. Controlla la connessione a Internet e "
+"riprova."
+
+msgid "The curl command was not found. Please install curl."
+msgstr "Il comando curl non è stato trovato. Installa curl."
+
+msgid "Failed to upload the file. Please check your internet connection."
+msgstr "Impossibile caricare il file. Controlla la tua connessione a Internet."
+
+msgid "The server did not return a valid URL. Please try again."
+msgstr "Il server non ha restituito un URL valido. Riprova."
+
+msgid ""
+"The filebin.net service is temporarily under maintenance. Please try again "
+"in a few minutes or use the HTML export option."
+msgstr ""
+"Il servizio filebin.net è temporaneamente in manutenzione. Riprova tra "
+"qualche minuto o usa l'esportazione HTML."
+
+msgid ""
+"The filebin.net server is temporarily unavailable. Please try again later or "
+"use the HTML export option."
+msgstr ""
+"Il server filebin.net non è temporaneamente disponibile. Riprova più tardi o "
+"usa l'esportazione HTML."
+
+msgid ""
+"The filebin.net server returned an unexpected response. Please try again "
+"later or use the HTML export option."
+msgstr ""
+"Il server filebin.net ha restituito una risposta imprevista. Riprova più "
+"tardi o usa l'esportazione HTML."
+
+#, python-brace-format
+msgid "{label}:"
+msgstr "{label}:"
+
+msgid ""
+"Upload the hardware report, without serial numbers, MAC or IP addresses, to "
+"filebin.net and print its link"
+msgstr ""
+"Carica il rapporto hardware, senza numeri di serie né indirizzi MAC o IP, su "
+"filebin.net e mostrane il link"
+
+msgid ""
+"Save the hardware report, without serial numbers, MAC or IP addresses, to "
+"FILE"
+msgstr ""
+"Salva il rapporto hardware, senza numeri di serie né indirizzi MAC o IP, in "
+"FILE"
+
+msgid "FILE"
+msgstr "FILE"
+
+msgid ""
+"View detailed hardware information and share diagnostic reports.\n"
+"\n"
+"Collect comprehensive system data including CPU, GPU, memory, storage, "
+"network, and more. Export reports to HTML or share online."
+msgstr ""
+"Visualizza informazioni dettagliate sull'hardware e condivide rapporti "
+"diagnostici.\n"
+"\n"
+"Raccoglie dati di sistema completi, tra cui CPU, GPU, memoria, "
+"archiviazione, rete e altro. Esporta i rapporti in HTML o li condivide "
+"online."
+
+msgid "Special Thanks"
+msgstr "Ringraziamenti speciali"
+
+#, python-brace-format
+msgid ""
+"<p>Big Hardware Info {version} - Complete Rewrite:</p><ul><li>Comprehensive "
+"hardware detection</li><li>Export to HTML with modern design</li><li>Online "
+"sharing via filebin.net</li><li>Syntax highlighting for system files</"
+"li><li>USB/PCIe device distinction</li></ul>"
+msgstr ""
+"<p>Big Hardware Info {version} - Riscrittura completa:</"
+"p><ul><li>Rilevamento hardware completo</li><li>Esportazione in HTML con "
+"design moderno</li><li>Condivisione online tramite filebin.net</"
+"li><li>Evidenziazione della sintassi per i file di sistema</"
+"li><li>Distinzione tra dispositivi USB e PCIe</li></ul>"
+
+msgid "Summary"
+msgstr "Riepilogo"
+
+msgid "AI Help"
+msgstr "Aiuto IA"
+
+msgid "Processor"
+msgstr "Processore"
+
+msgid "Graphics"
+msgstr "Grafica"
+
+msgid "Webcams"
+msgstr "Webcam"
+
+msgid "Motherboard"
+msgstr "Scheda madre"
+
+msgid "Memory"
+msgstr "Memoria"
+
+msgid "Storage"
+msgstr "Archiviazione"
+
+msgid "USB Components"
+msgstr "Componenti USB"
+
+msgid "PCI Devices"
+msgstr "Dispositivi PCI"
+
+msgid "Printers"
+msgstr "Stampanti"
+
+msgid "Sensors"
+msgstr "Sensori"
+
+msgid "More Info"
+msgstr "Altre informazioni"
+
+msgid "Unknown Device"
+msgstr "Dispositivo sconosciuto"
+
+msgid "Category"
+msgstr "Categoria"
+
+msgid "Driver"
+msgstr "Driver"
+
+msgid "Kernel Module"
+msgstr "Modulo del kernel"
+
+msgid "Class ID"
+msgstr "ID classe"
+
+msgid "Bus ID"
+msgstr "ID del bus"
+
+msgid "Chip ID"
+msgstr "ID chip"
+
+msgid "Rev"
+msgstr "Revisione"
+
+#, python-format
+msgid "%(cores)s cores, %(threads)s threads"
+msgstr "%(cores)s core, %(threads)s thread"
+
+#, python-format
+msgid "%(base)s/%(boost)s MHz (base/boost)"
+msgstr "%(base)s/%(boost)s MHz (base/boost)"
+
+#, python-format
+msgid "Max: %s MHz"
+msgstr "Max: %s MHz"
+
+msgid "Cores"
+msgstr "Core"
+
+msgid "Architecture"
+msgstr "Architettura"
+
+msgid "Bits"
+msgstr "Bit"
+
+msgid "Speed"
+msgstr "Velocità"
+
+msgid "Generation"
+msgstr "Generazione"
+
+msgid "Process"
+msgstr "Processo produttivo"
+
+msgid "Built"
+msgstr "Produzione"
+
+msgid "Scaling"
+msgstr "Scalatura della frequenza"
+
+msgid "Type"
+msgstr "Tipo"
+
+msgid "Family"
+msgstr "Famiglia"
+
+msgid "Model ID"
+msgstr "ID modello"
+
+msgid "Stepping"
+msgstr "Stepping"
+
+msgid "Microcode"
+msgstr "Microcodice"
+
+msgid "Shared"
+msgstr "Condiviso"
+
+msgid "Vendor"
+msgstr "Fornitore"
+
+msgid "Driver Version"
+msgstr "Versione del driver"
+
+msgid "Video Memory"
+msgstr "Memoria video"
+
+msgid "Active Ports"
+msgstr "Porte attive"
+
+msgid "Empty Ports"
+msgstr "Porte vuote"
+
+msgid "Monitor"
+msgstr "Monitor"
+
+msgid "Model"
+msgstr "Modello"
+
+msgid "Resolution"
+msgstr "Risoluzione"
+
+msgid "Refresh Rate"
+msgstr "Frequenza di aggiornamento"
+
+msgid "Diagonal"
+msgstr "Diagonale"
+
+msgid "Aspect Ratio"
+msgstr "Rapporto d'aspetto"
+
+msgid "Gamma"
+msgstr "Gamma"
+
+msgid "Built Year"
+msgstr "Anno di produzione"
+
+msgid "Max Resolution"
+msgstr "Risoluzione massima"
+
+msgid "Min Resolution"
+msgstr "Risoluzione minima"
+
+msgid "Serial"
+msgstr "Numero di serie"
+
+msgid "Mapped"
+msgstr "Uscita"
+
+msgid "Version"
+msgstr "Versione"
+
+msgid "Layers"
+msgstr "Livelli"
+
+msgid "Device"
+msgstr "Dispositivo"
+
+msgid "Device Type"
+msgstr "Tipo di dispositivo"
+
+msgid "Display Server"
+msgstr "Server di visualizzazione"
+
+msgid "With"
+msgstr "Con"
+
+msgid "Compositor"
+msgstr "Compositore"
+
+msgid "Driver Loaded"
+msgstr "Driver caricato"
+
+msgid "Compatibility"
+msgstr "Compatibilità"
+
+msgid "GLX Version"
+msgstr "Versione GLX"
+
+msgid "Direct Render"
+msgstr "Rendering diretto"
+
+msgid "Renderer"
+msgstr "Renderer"
+
+msgid "Platforms"
+msgstr "Piattaforme"
+
+msgid "Capacity"
+msgstr "Capacità"
+
+msgid "Modules"
+msgstr "Moduli"
+
+msgid "Slots"
+msgstr "Slot"
+
+msgid "Max Module Size"
+msgstr "Dimensione massima del modulo"
+
+#, python-format
+msgid "%(actual)s (Spec: %(spec)s)"
+msgstr "%(actual)s (nominale: %(spec)s)"
+
+msgid "Unknown"
+msgstr "Sconosciuto"
+
+msgid "Slot"
+msgstr "Slot"
+
+msgid "Volts"
+msgstr "Volt"
+
+msgid "Manufacturer"
+msgstr "Produttore"
+
+msgid "Part Number"
+msgstr "Codice articolo"
+
+msgid "Lanes"
+msgstr "Linee"
+
+msgid "Temp"
+msgstr "Temp"
+
+msgid "Firmware"
+msgstr "Firmware"
+
+msgid "Hostname"
+msgstr "Nome host"
+
+msgid "Window Manager"
+msgstr "Gestore delle finestre"
+
+msgid "Shell"
+msgstr "Shell"
+
+msgid "Terminal"
+msgstr "Terminale"
+
+msgid "Init System"
+msgstr "Sistema di init"
+
+msgid "Session Type"
+msgstr "Tipo di sessione"
+
+msgid "Display Manager"
+msgstr "Display manager"
+
+msgid "Processes"
+msgstr "Processi"
+
+msgid "Packages"
+msgstr "Pacchetti"
+
+msgid "Locale"
+msgstr "Impostazioni locali"
+
+msgid "BIOS Vendor"
+msgstr "Fornitore BIOS"
+
+msgid "BIOS Version"
+msgstr "Versione BIOS"
+
+msgid "BIOS Date"
+msgstr "Data del BIOS"
+
+msgid "Board Serial"
+msgstr "Numero di serie della scheda madre"
+
+msgid "Charging"
+msgstr "In carica"
+
+msgid "Discharging"
+msgstr "In scarica"
+
+msgid "Full"
+msgstr "Carica completa"
+
+msgid "Not charging"
+msgstr "Non in carica"
+
+msgid "Condition"
+msgstr "Condizione"
+
+msgid "Cycles"
+msgstr "Cicli"
+
+msgid "Voltage"
+msgstr "Tensione"
+
+msgid "Min Voltage"
+msgstr "Tensione minima"
+
+msgid "Unknown Audio Device"
+msgstr "Dispositivo audio sconosciuto"
+
+msgid "Unknown Network Device"
+msgstr "Dispositivo di rete sconosciuto"
+
+msgid "Interface"
+msgstr "Interfaccia"
+
+msgid "Unknown Bluetooth Device"
+msgstr "Dispositivo Bluetooth sconosciuto"
+
+msgid "Class"
+msgstr "Classe"
+
+msgid "Mode"
+msgstr "Modalità"
+
+msgid "Ports"
+msgstr "Porte"
+
+msgid "Power"
+msgstr "Assorbimento"
+
+msgid "Device ID"
+msgstr "ID dispositivo"
+
+msgid "Bus"
+msgstr "Bus"
+
+msgid "Format"
+msgstr "Formato"
+
+msgid "Colorspace"
+msgstr "Spazio colore"
+
+msgid "Max FPS"
+msgstr "FPS massimi"
+
+msgid "No SDIO devices detected"
+msgstr "Nessun dispositivo SDIO rilevato"
+
+msgid "SDIO"
+msgstr "SDIO"
+
+msgid "Mhwd driver"
+msgstr "Driver Mhwd"
+
+msgid "Mhwd kernel"
+msgstr "Kernel Mhwd"
+
+msgid "Cmdline"
+msgstr "Riga dei comandi"
+
+msgid "ACPI Interrupts"
+msgstr "Interrupt ACPI"
+
+msgid "dmesg (errors)"
+msgstr "dmesg (errori)"
+
+msgid "journalctl (errors)"
+msgstr "journalctl (errori)"
+
+msgid "Collecting Administrator Data"
+msgstr "Raccolta dei dati riservati all'amministratore"
+
+msgid "Reading the hardware details only the administrator can see..."
+msgstr "Lettura dei dettagli hardware visibili solo all'amministratore..."
+
+msgid "Hide"
+msgstr "Nascondi"
+
+msgid "Failed to collect admin data"
+msgstr "Impossibile raccogliere i dati dell'amministratore"
+
+msgid "Could not collect the data that needs administrator access."
+msgstr ""
+"Impossibile raccogliere i dati che richiedono l'accesso da amministratore."
+
+msgid "Close"
+msgstr "Chiudi"
+
+msgid "Admin Access Unavailable"
+msgstr "Accesso amministrativo non disponibile"
+
+msgid "The pkexec command is not available on this system."
+msgstr "Il comando pkexec non è disponibile su questo sistema."
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Copy to clipboard"
+msgstr "Copia negli appunti"
+
+msgid "Copied to clipboard"
+msgstr "Copiato negli appunti"
+
+msgid "Copy device info"
+msgstr "Copia informazioni dispositivo"
+
+msgid "Share Report Online"
+msgstr "Condividi rapporto online"
+
+msgid ""
+"Your hardware report will be uploaded to filebin.net, a public file hosting "
+"service.\n"
+"\n"
+"The generated link will be publicly accessible for 7 days."
+msgstr ""
+"Il tuo rapporto hardware verrà caricato su filebin.net, un servizio pubblico "
+"di hosting di file.\n"
+"\n"
+"Il link generato sarà accessibile pubblicamente per 7 giorni."
+
+msgid "Export Hardware Report"
+msgstr "Esporta rapporto hardware"
+
+msgid "Your hardware report will be saved as an HTML file."
+msgstr "Il tuo rapporto hardware verrà salvato come file HTML."
+
+msgid ""
+"Sensitive data (serial numbers, MAC addresses) can be included. For privacy, "
+"it's recommended to exclude them when sharing."
+msgstr ""
+"I dati sensibili (numeri di serie, indirizzi MAC) possono essere inclusi. "
+"Per motivi di privacy, si consiglia di escluderli quando si condivide."
+
+msgid "Include sensitive information"
+msgstr "Includi informazioni sensibili"
+
+msgid "Cancel"
+msgstr "Annulla"
+
+msgid "Share"
+msgstr "Condividi"
+
+msgid "Export"
+msgstr "Esporta"
+
+msgid "HTML files"
+msgstr "File HTML"
+
+msgid "Uploading Report"
+msgstr "Caricamento del rapporto"
+
+msgid "Generating and uploading your hardware report..."
+msgstr "Generazione e caricamento del tuo rapporto hardware..."
+
+msgid "Nothing Was Shared"
+msgstr "Non è stato condiviso nulla"
+
+msgid "Report Uploaded Successfully"
+msgstr "Rapporto caricato con successo"
+
+msgid "Your report has been uploaded. The link is available for 7 days."
+msgstr "Il tuo rapporto è stato caricato. Il link è disponibile per 7 giorni."
+
+msgid "Copy URL to clipboard"
+msgstr "Copia URL negli appunti"
+
+msgid "Tip: Click the copy button or select the URL to copy it."
+msgstr ""
+"Suggerimento: fai clic sul pulsante Copia o seleziona l'URL per copiarlo."
+
+msgid "Open in Browser"
+msgstr "Apri nel browser"
+
+msgid "Upload Failed"
+msgstr "Caricamento non riuscito"
+
+msgid ""
+"Could not upload the report:\n"
+"\n"
+msgstr ""
+"Impossibile caricare il rapporto:\n"
+"\n"
+
+msgid "Exporting Report"
+msgstr "Esportazione del rapporto"
+
+msgid "Collecting the hardware data and writing the report..."
+msgstr "Raccolta dei dati hardware e scrittura del rapporto..."
+
+msgid "Export Failed"
+msgstr "Esportazione non riuscita"
+
+msgid ""
+"Could not export the report:\n"
+"\n"
+msgstr ""
+"Impossibile esportare il rapporto:\n"
+"\n"
+
+msgid "Report Exported"
+msgstr "Rapporto esportato"
+
+msgid ""
+"Report saved successfully to:\n"
+"\n"
+msgstr ""
+"Rapporto salvato con successo in:\n"
+"\n"
+
+#, python-format
+msgid "About %s"
+msgstr "Informazioni su %s"
+
+msgid "Categories"
+msgstr "Categorie"
+
+msgid "Refresh hardware information (Ctrl+R)"
+msgstr "Aggiorna le informazioni hardware (Ctrl+R)"
+
+msgid "Collect restricted data (requires admin)"
+msgstr "Raccogli dati riservati (richiede privilegi di amministratore)"
+
+msgid "Search..."
+msgstr "Cerca..."
+
+msgid "Export Report"
+msgstr "Esporta rapporto"
+
+msgid "Share Online"
+msgstr "Condividi online"
+
+msgid "About"
+msgstr "Informazioni"
+
+msgid "Main Menu"
+msgstr "Menu principale"
+
+msgid "Collecting hardware information..."
+msgstr "Raccolta delle informazioni hardware..."
+
+msgid "This section could not be shown."
+msgstr "Impossibile mostrare questa sezione."
+
+msgid "Failed to open browser"
+msgstr "Impossibile aprire il browser"
+
+msgid "Requires Administrator"
+msgstr "Richiede privilegi di amministratore"
+
+#, python-brace-format
+msgid "Click to run as administrator and show {field}"
+msgstr "Fai clic per eseguire come amministratore e mostrare {field}"
+
+msgid "Administrator Access Required"
+msgstr "Accesso di amministratore richiesto"
+
+msgid ""
+"Some hardware information requires administrator privileges to access. Do "
+"you want to reload with elevated access?"
+msgstr ""
+"Alcune informazioni hardware richiedono privilegi di amministratore per "
+"essere accessibili. Vuoi ricaricare con accesso elevato?"
+
+msgid "Reload as Admin"
+msgstr "Ricarica come amministratore"
+
+msgid "Copy category data to clipboard"
+msgstr "Copia i dati della categoria negli appunti"
+
+#, python-format
+msgid "Show prompt list (%d available)"
+msgstr "Mostra l'elenco dei prompt (%d disponibili)"
+
+msgid "AI Help — Ready Prompts"
+msgstr "Aiuto IA — Prompt pronti"
+
+#, python-format
+msgid ""
+"%(n)d ready prompts for common Linux desktop issues (Wi-Fi, suspend, GPU, "
+"audio, updates…). Click a row to review and copy. Replies in %(lang)s; "
+"sensitive data (MAC, IP, serial) is removed before sharing."
+msgstr ""
+"%(n)d prompt pronti per problemi comuni del desktop Linux (Wi-Fi, "
+"sospensione, GPU, audio, aggiornamenti…). Fai clic su una riga per "
+"esaminarlo e copiarlo. Risposte in %(lang)s; i dati sensibili (MAC, IP, "
+"numero di serie) vengono rimossi prima della condivisione."
+
+msgid "Filter prompts (e.g. wifi, suspend, nvidia, pacman)…"
+msgstr "Filtra i prompt (ad es. wifi, sospensione, nvidia, pacman)…"
+
+msgid "Copy prompt to clipboard"
+msgstr "Copia il prompt negli appunti"
+
+msgid "Open editor / preview"
+msgstr "Apri editor / anteprima"
+
+#, python-format
+msgid "Edit the <fill in> placeholders, then press Copy. Reply in %(lang)s."
+msgstr ""
+"Modifica i segnaposto <fill in>, quindi premi Copia. Risposta in %(lang)s."
+
+msgid "Reset"
+msgstr "Ripristina"
+
+msgid "Restore the original template"
+msgstr "Ripristina il modello originale"
+
+msgid "Copy"
+msgstr "Copia"
+
+msgid "No Bluetooth devices detected"
+msgstr "Nessun dispositivo Bluetooth rilevato"
+
+msgid "No motherboard information available"
+msgstr "Nessuna informazione sulla scheda madre disponibile"
+
+msgid "No PCI devices detected"
+msgstr "Nessun dispositivo PCI rilevato"
+
+msgid "Hardware Devices"
+msgstr "Dispositivi hardware"
+
+msgid "Configure printers in System Settings"
+msgstr "Configura le stampanti nelle Impostazioni di sistema"
+
+msgid "No sensor data available"
+msgstr "Nessun dato del sensore disponibile"
+
+msgid ""
+"Save a complete HTML report of your hardware to share with support or keep "
+"for reference."
+msgstr ""
+"Salva un rapporto HTML completo del tuo hardware da condividere con "
+"l'assistenza o da conservare come riferimento."
+
+msgid ""
+"Upload your hardware report to get a shareable link for forums or support "
+"tickets."
+msgstr ""
+"Carica il tuo rapporto hardware per ottenere un link condivisibile per forum "
+"o ticket di supporto."
+
+msgid "Usage"
+msgstr "Utilizzo"
+
+msgid "No system information available"
+msgstr "Nessuna informazione di sistema disponibile"
+
+msgid "Compilers"
+msgstr "Compilatori"
+
+msgid "Flatpak Packages"
+msgstr "Pacchetti Flatpak"
+
+msgid "Linux"
+msgstr "Linux"
+
+msgid "Top Processes"
+msgstr "Processi più attivi"
+
+msgid "CPU Usage"
+msgstr "Utilizzo CPU"
+
+msgid "Packages & Repositories"
+msgstr "Pacchetti e repository"
+
+msgid "Active Repositories"
+msgstr "Repository attivi"
+
+#, python-brace-format
+msgid "{count} port"
+msgid_plural "{count} ports"
+msgstr[0] "{count} porta"
+msgstr[1] "{count} porte"
+
+msgid "No webcams detected"
+msgstr "Nessuna webcam rilevata"
+
+#, python-format
+msgid "Driver: %s"
+msgstr "Driver: %s"
+
+#, python-format
+msgid "Search Results for \"%s\""
+msgstr "Risultati della ricerca per «%s»"
+
+msgid "System Memory"
+msgstr "Memoria di sistema"
+
+msgid "System Information"
+msgstr "Informazioni di sistema"
+
+#, python-format
+msgid "Interface: %s"
+msgstr "Interfaccia: %s"
+
+#, python-format
+msgid "Size: %s"
+msgstr "Dimensione: %s"
+
+msgid "Distribution"
+msgstr "Distribuzione"
+
+#, python-format
+msgid "Kernel: %s"
+msgstr "Kernel: %s"
+
+msgid "No results found"
+msgstr "Nessun risultato trovato"
+
+msgid "Try a different search term"
+msgstr "Prova un termine di ricerca diverso"
+
+msgid "Copy content to clipboard"
+msgstr "Copia il contenuto negli appunti"
+
+#, python-format
+msgid "... %d more line hidden"
+msgid_plural "... %d more lines hidden"
+msgstr[0] "... %d altra riga nascosta"
+msgstr[1] "... altre %d righe nascoste"
+
+msgid "Show all"
+msgstr "Mostra tutto"
+
+msgid "Show less"
+msgstr "Mostra meno"
+
+#, python-format
+msgid "Showing all %d line"
+msgid_plural "Showing all %d lines"
+msgstr[0] "Visualizzazione di %d riga"
+msgstr[1] "Visualizzazione di tutte le %d righe"
+
+msgid "No audio information available"
+msgstr "Nessuna informazione audio disponibile"
+
+msgid "No data available"
+msgstr "Nessun dato disponibile"
+
+msgid "No CPU information available"
+msgstr "Nessuna informazione sulla CPU disponibile"
+
+msgid "Copy CPU info"
+msgstr "Copia informazioni CPU"
+
+msgid "No disk information available"
+msgstr "Nessuna informazione sul disco disponibile"
+
+msgid "Mounted Partitions"
+msgstr "Partizioni montate"
+
+msgid "Mounted at"
+msgstr "Montato su"
+
+msgid "No GPU information available"
+msgstr "Nessuna informazione GPU disponibile"
+
+msgid "No GPU devices found"
+msgstr "Nessun dispositivo GPU trovato"
+
+msgid "No memory information available"
+msgstr "Nessuna informazione sulla memoria disponibile"
+
+msgid "Total Memory"
+msgstr "Memoria totale"
+
+msgid "Copy memory info"
+msgstr "Copia informazioni sulla memoria"
+
+#, python-brace-format
+msgid "{percent}% in use"
+msgstr "{percent}% in uso"
+
+msgid "Swap / ZRAM"
+msgstr "Swap / ZRAM"
+
+msgid "Kernel Settings"
+msgstr "Impostazioni del kernel"
+
+msgid "Swappiness"
+msgstr "Swappiness"
+
+msgid "Cache Pressure"
+msgstr "Pressione della cache"
+
+msgid "ZSwap"
+msgstr "ZSwap"
+
+msgid "Compressor"
+msgstr "Compressore"
+
+msgid "Priority"
+msgstr "Priorità"
+
+msgid "Compression"
+msgstr "Compressione"
+
+msgid "No network information available"
+msgstr "Nessuna informazione di rete disponibile"
+
+msgid "No network devices found"
+msgstr "Nessun dispositivo di rete trovato"

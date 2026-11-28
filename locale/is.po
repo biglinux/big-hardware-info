@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-hardware-info\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 19:34-0300\n"
+"POT-Creation-Date: 2026-11-27 21:52-0300\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: is\n"
@@ -16,1385 +16,74 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: attranslate\n"
 
-msgid "Skip to content"
-msgstr "Fara í efni"
-
-msgid "Hardware Report"
-msgstr "Vélbúnaðarskýrsla"
-
-msgid "Search sections..."
-msgstr "Leita í köflum..."
-
-msgid "Generated:"
-msgstr "Búið til:"
-
-msgid "Visit BigLinux website"
-msgstr "Fara á vefsvæði BigLinux"
-
-msgid "Main Navigation"
-msgstr "Aðalleiðsögn"
-
-msgid "Usage Overview"
-msgstr "Yfirlit yfir notkun"
-
-msgid "Memory RAM:"
-msgstr "Vinnsluminni (RAM):"
-
-msgid "Used:"
-msgstr "Notað:"
-
-msgid "Root Partition:"
-msgstr "Rótardisksneið:"
-
-msgid "Size:"
-msgstr "Stærð:"
-
-msgid "Free:"
-msgstr "Laust:"
-
-msgid "System Info"
-msgstr "Kerfisupplýsingar"
-
-msgid "Distro"
-msgstr "Dreifing"
-
-msgid "Video"
-msgstr "Skjákort"
-
-msgid "Install Date"
-msgstr "Dagsetning uppsetningar"
-
-msgid "Kernel"
-msgstr "Kjarni"
-
-msgid "Cores"
-msgstr "Kjarnar"
-
-#, python-format
-msgid "%(cores)s cores, %(threads)s threads"
-msgstr "%(cores)s kjarnar, %(threads)s þræðir"
-
-msgid "Architecture"
-msgstr "Arkitektúr"
-
-msgid "Bits"
-msgstr "Bitar"
-
-msgid "Speed"
-msgstr "Hraði"
-
-msgid "Generation"
-msgstr "Kynslóð"
-
-msgid "Process"
-msgstr "Framleiðsluferli"
-
-msgid "Built"
-msgstr "Framleitt"
-
-msgid "Scaling"
-msgstr "Tíðnistýring"
-
-msgid "Cache"
-msgstr "Skyndiminni"
-
-msgid "Type"
-msgstr "Tegund"
-
-msgid "Family"
-msgstr "Fjölskylda"
-
-msgid "Model ID"
-msgstr "Auðkenni gerðar"
-
-msgid "Stepping"
-msgstr "Útgáfuþrep"
-
-msgid "Microcode"
-msgstr "Örkóði"
-
-msgid "Technical Details"
-msgstr "Tæknilegar upplýsingar"
-
-msgid "Thread"
-msgstr "Þráður"
-
-msgid "Thread Speeds"
-msgstr "Hraði þráða"
-
-msgid "CPU Flags"
-msgstr "CPU-flögg"
-
-msgid "CPU Vulnerabilities"
-msgstr "CPU-veikleikar"
-
-msgid "Advanced Information"
-msgstr "Ítarlegar upplýsingar"
-
-msgid "No graphics devices found"
-msgstr "Engin grafíktæki fundust"
-
-msgid "Shared"
-msgstr "Samnýtt"
-
-msgid "Vendor"
-msgstr "Framleiðandi"
-
-msgid "Driver"
-msgstr "Rekill"
-
-msgid "Driver Version"
-msgstr "Útgáfa rekils"
-
-msgid "Video Memory"
-msgstr "Skjáminni"
-
-msgid "Bus ID"
-msgstr "Auðkenni gagnabrautar"
-
-msgid "Chip ID"
-msgstr "Auðkenni kubbs"
-
-msgid "Active Ports"
-msgstr "Virk tengi"
-
-msgid "Empty Ports"
-msgstr "Tóm tengi"
-
-msgid "Unknown GPU"
-msgstr "Óþekkt GPU"
-
-msgid "Monitors"
-msgstr "Skjáir"
-
-msgid "Monitor"
-msgstr "Skjár"
-
-msgid "Model"
-msgstr "Gerð"
-
-msgid "Resolution"
-msgstr "Upplausn"
-
-msgid "Refresh Rate"
-msgstr "Endurnýjunartíðni"
-
-msgid "Size"
-msgstr "Stærð"
-
-msgid "Diagonal"
-msgstr "Hornalína"
-
-msgid "Aspect Ratio"
-msgstr "Myndhlutfall"
-
-msgid "Gamma"
-msgstr "Gamma"
-
-msgid "Built Year"
-msgstr "Framleiðsluár"
-
-msgid "Max Resolution"
-msgstr "Hámarksupplausn"
-
-msgid "Min Resolution"
-msgstr "Lágmarksupplausn"
-
-msgid "Serial"
-msgstr "Raðnúmer"
-
-msgid "Mapped"
-msgstr "Úttak"
-
-msgid "Display"
-msgstr "Skjákerfi"
-
-msgid "With"
-msgstr "Með"
-
-msgid "Compositor"
-msgstr "Skjásamsetning"
-
-msgid "Driver Loaded"
-msgstr "Rekill hlaðinn"
-
-msgid "Display Server"
-msgstr "Skjáþjónn"
-
-msgid "Version"
-msgstr "Útgáfa"
-
-msgid "Compatibility"
-msgstr "Samhæfni"
-
-msgid "GLX Version"
-msgstr "GLX-útgáfa"
-
-msgid "Direct Render"
-msgstr "Bein myndgerð"
-
-msgid "Renderer"
-msgstr "Myndgerðarvél"
-
-msgid "OpenGL"
-msgstr "OpenGL"
-
-msgid "Device"
-msgstr "Tæki"
-
-msgid "Vulkan"
-msgstr "Vulkan"
-
-msgid "EGL"
-msgstr "EGL"
-
-msgid "N/A"
-msgstr "Ekki tiltækt"
-
-msgid "Memory Usage"
-msgstr "Minnisnotkun"
-
-msgid "Total:"
-msgstr "Samtals:"
-
-msgid "General Information"
-msgstr "Almennar upplýsingar"
-
-msgid "Capacity"
-msgstr "Rúmtak"
-
-msgid "Modules"
-msgstr "Einingar"
-
-msgid "Max Module Size"
-msgstr "Hámarksstærð einingar"
-
-msgid "Slots"
-msgstr "Raufar"
-
-msgid "Slot"
-msgstr "Rauf"
-
-msgid "Volts"
-msgstr "Volt"
-
-msgid "Manufacturer"
-msgstr "Framleiðandi"
-
-msgid "Memory Modules"
-msgstr "Minniseiningar"
-
-msgid "No storage drives found"
-msgstr "Engin geymsludrif fundust"
-
-msgid "Total Storage:"
-msgstr "Heildargeymslurými:"
-
-msgid "Storage Devices"
-msgstr "Geymslutæki"
-
-msgid "Unknown Drive"
-msgstr "Óþekkt drif"
-
-msgid "Lanes"
-msgstr "Rásir"
-
-msgid "Temp"
-msgstr "Hiti"
-
-msgid "Firmware"
-msgstr "Fastbúnaður"
-
-msgid "Disk Partitions"
-msgstr "Disksneiðar"
-
-msgid "Mounted on:"
-msgstr "Tengipunktur:"
-
-msgid "Hostname"
-msgstr "Vélarheiti"
-
-msgid "Desktop"
-msgstr "Skjáborð"
-
-msgid "Window Manager"
-msgstr "Gluggastjóri"
-
-msgid "Shell"
-msgstr "Skel"
-
-msgid "Terminal"
-msgstr "Skjáhermir"
-
-msgid "Init System"
-msgstr "Ræsikerfi"
-
-msgid "Session Type"
-msgstr "Tegund setu"
-
-msgid "Display Manager"
-msgstr "Innskráningarstjóri"
-
-msgid "Uptime"
-msgstr "Uppitími"
-
-msgid "Processes"
-msgstr "Ferli"
-
-msgid "Packages"
-msgstr "Pakkar"
-
-msgid "Locale"
-msgstr "Staðfærsla"
-
-msgid "Motherboard"
-msgstr "Móðurborð"
-
-msgid "Firmware Vendor"
-msgstr "Framleiðandi fastbúnaðar"
-
-msgid "Firmware Version"
-msgstr "Útgáfa fastbúnaðar"
-
-msgid "Date"
-msgstr "Dagsetning"
-
-msgid "Board Serial"
-msgstr "Raðnúmer móðurborðs"
-
-msgid "No audio devices found"
-msgstr "Engin hljóðtæki fundust"
-
-msgid "Unknown Audio Device"
-msgstr "Óþekkt hljóðtæki"
-
-msgid "Connection"
-msgstr "Tenging"
-
-msgid "No network interfaces found"
-msgstr "Engin netviðmót fundust"
-
-msgid "Virtual Networks"
-msgstr "Sýndarnet"
-
-msgid "Interface"
-msgstr "Viðmót"
-
-msgid "Battery"
-msgstr "Rafhlaða"
-
-msgid "No battery detected (Desktop system)"
-msgstr "Engin rafhlaða fannst (borðtölva)"
-
-msgid "Condition"
-msgstr "Ástand"
-
-msgid "Cycles"
-msgstr "Hleðslulotur"
-
-msgid "Voltage"
-msgstr "Spenna"
-
-msgid "Min Voltage"
-msgstr "Lágmarksspenna"
-
-msgid "No Bluetooth devices found"
-msgstr "Engin Bluetooth-tæki fundust"
-
-msgid "Unknown Device"
-msgstr "Óþekkt tæki"
-
-msgid "Connected Devices"
-msgstr "Tengd tæki"
-
-msgid "USB Hubs & Controllers"
-msgstr "USB-fjöltengi og -stýringar"
-
-msgid "No USB devices found"
-msgstr "Engin USB-tæki fundust"
-
-msgid "USB Hubs"
-msgstr "USB-fjöltengi"
-
-msgid "Mode"
-msgstr "Hamur"
-
-msgid "No PCI devices found"
-msgstr "Engin PCI-tæki fundust"
-
-#, python-brace-format
-msgid "System Controllers & Bridges ({count} device)"
-msgid_plural "System Controllers & Bridges ({count} devices)"
-msgstr[0] "Kerfisstýringar og brýr ({count} tæki)"
-msgstr[1] "Kerfisstýringar og brýr ({count} tæki)"
-
-msgid "Category"
-msgstr "Flokkur"
-
-msgid "Class ID"
-msgstr "Auðkenni flokks"
-
-msgid "No webcams found"
-msgstr "Engar vefmyndavélar fundust"
-
-msgid "Format"
-msgstr "Snið"
-
-msgid "Colorspace"
-msgstr "Litrými"
-
-msgid "Max FPS"
-msgstr "Hámarks-FPS"
-
-msgid "No printers configured"
-msgstr "Engir prentarar uppsettir"
-
-msgid "Printing"
-msgstr "Prentun"
-
-msgid "Disabled"
-msgstr "Óvirkur"
-
-msgid "Idle"
-msgstr "Aðgerðalaus"
-
-msgid "Default"
-msgstr "Sjálfgefinn"
-
-msgid "Printer Details"
-msgstr "Prentaraupplýsingar"
-
-msgid "No sensors detected"
-msgstr "Engir skynjarar fundust"
-
-msgid "System Temperatures"
-msgstr "Hitastig kerfis"
-
-msgid "Fan Speeds"
-msgstr "Snúningshraði viftna"
-
-msgid "Detailed Sensor Data (sensors)"
-msgstr "Ítarleg skynjaragögn (sensors)"
-
-msgid "No SDIO devices detected"
-msgstr "Engin SDIO-tæki fundust"
-
-msgid "SDIO"
-msgstr "SDIO"
-
-msgid "Mhwd driver"
-msgstr "Mhwd-rekill"
-
-msgid "Mhwd kernel"
-msgstr "Mhwd-kjarni"
-
-msgid "Cmdline"
-msgstr "Skipanalína"
-
-msgid "ACPI Interrupts"
-msgstr "ACPI-truflanir"
-
-msgid "dmesg (errors)"
-msgstr "dmesg (villur)"
-
-msgid "journalctl (errors)"
-msgstr "journalctl (villur)"
-
-msgid "No additional information available"
-msgstr "Engar frekari upplýsingar í boði"
-
-msgid "Upload timed out. Please check your internet connection and try again."
-msgstr "Tími upphleðslu rann út. Athugaðu nettenginguna og reyndu aftur."
-
-msgid "The curl command was not found. Please install curl."
-msgstr "Skipunin curl fannst ekki. Settu upp curl."
-
-msgid "Failed to upload the file. Please check your internet connection."
-msgstr "Ekki tókst að hlaða skránni upp. Athugaðu nettenginguna."
-
-msgid "The server did not return a valid URL. Please try again."
-msgstr "Þjónninn skilaði ekki gildri slóð. Reyndu aftur."
-
-msgid ""
-"The filebin.net service is temporarily under maintenance. Please try again "
-"in a few minutes or use the HTML export option."
-msgstr ""
-"Þjónustan filebin.net er tímabundið í viðhaldi. Reyndu aftur eftir nokkrar "
-"mínútur eða notaðu útflutning í HTML."
-
-msgid ""
-"The filebin.net server is temporarily unavailable. Please try again later or "
-"use the HTML export option."
-msgstr ""
-"Þjónn filebin.net er tímabundið ekki tiltækur. Reyndu aftur síðar eða notaðu "
-"útflutning í HTML."
-
-msgid ""
-"The filebin.net server returned an unexpected response. Please try again "
-"later or use the HTML export option."
-msgstr ""
-"Þjónn filebin.net skilaði óvæntu svari. Reyndu aftur síðar eða notaðu "
-"útflutning í HTML."
-
-msgid ""
-"Upload the hardware report, without serial numbers, MAC or IP addresses, to "
-"filebin.net and print its link"
-msgstr ""
-"Hlaða vélbúnaðarskýrslunni upp á filebin.net, án raðnúmera og MAC- eða IP-"
-"vistfanga, og birta tengil á hana"
-
-msgid ""
-"Save the hardware report, without serial numbers, MAC or IP addresses, to "
-"FILE"
-msgstr ""
-"Vista vélbúnaðarskýrsluna, án raðnúmera og MAC- eða IP-vistfanga, í SKRÁ"
-
-msgid "FILE"
-msgstr "SKRÁ"
-
-msgid ""
-"View detailed hardware information and share diagnostic reports.\n"
-"\n"
-"Collect comprehensive system data including CPU, GPU, memory, storage, "
-"network, and more. Export reports to HTML or share online."
-msgstr ""
-"Skoða ítarlegar vélbúnaðarupplýsingar og deila greiningarskýrslum.\n"
-"\n"
-"Safna heildstæðum kerfisgögnum, þar á meðal um CPU, GPU, minni, geymslu, net "
-"og fleira. Flytja skýrslur út í HTML eða deila þeim á netinu."
-
-msgid "Special Thanks"
-msgstr "Sérstakar þakkir"
-
-#, python-brace-format
-msgid ""
-"<p>Big Hardware Info {version} - Complete Rewrite:</p><ul><li>Comprehensive "
-"hardware detection</li><li>Export to HTML with modern design</li><li>Online "
-"sharing via filebin.net</li><li>Syntax highlighting for system files</"
-"li><li>USB/PCIe device distinction</li></ul>"
-msgstr ""
-"<p>Big Hardware Info {version} - Algjör endurskrifun:</p><ul><li>Ítarleg "
-"greining vélbúnaðar</li><li>Útflutningur í HTML með nútímalegu útliti</"
-"li><li>Deiling á netinu í gegnum filebin.net</li><li>Málskipanarlitun fyrir "
-"kerfisskrár</li><li>Aðgreining USB- og PCIe-tækja</li></ul>"
-
-msgid "Summary"
-msgstr "Samantekt"
-
-msgid "Overview of main hardware"
-msgstr "Yfirlit yfir helsta vélbúnað"
-
-msgid "AI Help"
-msgstr "Gervigreindaraðstoð"
-
-msgid "Pre-built prompts to ask an AI chatbot for help"
-msgstr "Tilbúin fyrirmæli til að biðja gervigreindarspjallmenni um aðstoð"
-
-msgid "Processor"
-msgstr "Örgjörvi"
-
-msgid "CPU information"
-msgstr "Upplýsingar um örgjörva"
-
-msgid "Graphics"
-msgstr "Grafík"
-
-msgid "Video card information"
-msgstr "Upplýsingar um skjákort"
-
-msgid "Webcams"
-msgstr "Vefmyndavélar"
-
-msgid "Camera devices"
-msgstr "Myndavélatæki"
-
-msgid "Motherboard and BIOS information"
-msgstr "Upplýsingar um móðurborð og BIOS"
-
-msgid "Memory"
-msgstr "Minni"
-
-msgid "RAM information"
-msgstr "Upplýsingar um vinnsluminni (RAM)"
-
-msgid "Audio"
-msgstr "Hljóð"
-
-msgid "Sound devices"
-msgstr "Hljóðtæki"
-
-msgid "Network"
-msgstr "Netkerfi"
-
-msgid "Network devices and connections"
-msgstr "Nettæki og tengingar"
-
-msgid "Storage"
-msgstr "Geymsla"
-
-msgid "Storage devices"
-msgstr "Geymslutæki"
-
-msgid "Battery status"
-msgstr "Staða rafhlöðu"
-
-msgid "Bluetooth"
-msgstr "Bluetooth"
-
-msgid "Bluetooth devices"
-msgstr "Bluetooth-tæki"
-
-msgid "USB Components"
-msgstr "USB-íhlutir"
-
-msgid "USB devices"
-msgstr "USB-tæki"
-
-msgid "PCI Devices"
-msgstr "PCI-tæki"
-
-msgid "PCI devices"
-msgstr "PCI-tæki"
-
-msgid "System"
-msgstr "Kerfi"
-
-msgid "System information"
-msgstr "Kerfisupplýsingar"
-
-msgid "Printers"
-msgstr "Prentarar"
-
-msgid "Printer devices"
-msgstr "Prenttæki"
-
-msgid "Sensors"
-msgstr "Skynjarar"
-
-msgid "Temperature and fan sensors"
-msgstr "Hita- og viftuskynjarar"
-
-msgid "More Info"
-msgstr "Nánari upplýsingar"
-
-msgid "Raw system data and logs"
-msgstr "Óunnin kerfisgögn og annálar"
-
-msgid "Collecting Administrator Data"
-msgstr "Safna gögnum sem krefjast kerfisstjóraréttinda"
-
-msgid "Reading the hardware details only the administrator can see..."
-msgstr "Les vélbúnaðarupplýsingar sem aðeins kerfisstjóri getur séð..."
-
-msgid "Hide"
-msgstr "Fela"
-
-msgid "Admin data collected successfully"
-msgstr "Kerfisstjóragögnum safnað"
-
-msgid "Failed to collect admin data"
-msgstr "Ekki tókst að safna kerfisstjóragögnum"
-
-msgid "Admin Access Unavailable"
-msgstr "Kerfisstjóraaðgangur ekki tiltækur"
-
-msgid "The pkexec command is not available on this system."
-msgstr "Skipunin pkexec er ekki tiltæk á þessu kerfi."
-
-msgid "OK"
-msgstr "Í lagi"
-
-msgid "Copy to clipboard"
-msgstr "Afrita á klippispjald"
-
-msgid "Share Report Online"
-msgstr "Deila skýrslu á netinu"
-
-msgid ""
-"Your hardware report will be uploaded to filebin.net, a public file hosting "
-"service.\n"
-"\n"
-"The generated link will be publicly accessible for 7 days."
-msgstr ""
-"Vélbúnaðarskýrslan þín verður hlaðin upp á filebin.net, opinbera "
-"skráhýsingarþjónustu.\n"
-"\n"
-"Tengillinn sem verður til verður öllum aðgengilegur í 7 daga."
-
-msgid "Export Hardware Report"
-msgstr "Flytja út vélbúnaðarskýrslu"
-
-msgid "Your hardware report will be saved as an HTML file."
-msgstr "Vélbúnaðarskýrslan þín verður vistuð sem HTML-skrá."
-
-msgid ""
-"Sensitive data (serial numbers, MAC addresses) can be included. For privacy, "
-"it's recommended to exclude them when sharing."
-msgstr ""
-"Hægt er að hafa viðkvæm gögn (raðnúmer, MAC-vistföng) með. Til að vernda "
-"persónuupplýsingar er mælt með að sleppa þeim þegar deilt er."
-
-msgid "Include sensitive information"
-msgstr "Hafa viðkvæm gögn með"
-
-msgid "Cancel"
-msgstr "Hætta við"
-
-msgid "Share"
-msgstr "Deila"
-
-msgid "Export"
-msgstr "Flytja út"
-
-msgid "HTML files"
-msgstr "HTML-skrár"
-
-msgid "Uploading Report"
-msgstr "Hleð upp skýrslu"
-
-msgid "Generating and uploading your hardware report..."
-msgstr "Bý til vélbúnaðarskýrsluna og hleð henni upp..."
-
-msgid "Could not collect the data that needs administrator access."
-msgstr "Ekki tókst að safna gögnunum sem krefjast kerfisstjóraaðgangs."
-
-msgid "Nothing Was Shared"
-msgstr "Engu var deilt"
-
-msgid "Close"
-msgstr "Loka"
-
-msgid "Report Uploaded Successfully"
-msgstr "Skýrslunni var hlaðið upp"
-
-msgid "Your report has been uploaded. The link is available for 7 days."
-msgstr ""
-"Skýrslan þín hefur verið hlaðin upp. Tengillinn er aðgengilegur í 7 daga."
-
-msgid "Copy URL to clipboard"
-msgstr "Afrita slóð á klippispjald"
-
-msgid "Tip: Click the copy button or select the URL to copy it."
-msgstr ""
-"Ábending: Smelltu á afritunarhnappinn eða veldu slóðina til að afrita hana."
-
-msgid "Open in Browser"
-msgstr "Opna í vafra"
-
-msgid "Upload Failed"
-msgstr "Upphleðsla mistókst"
-
-msgid ""
-"Could not upload the report:\n"
-"\n"
-msgstr ""
-"Ekki tókst að hlaða skýrslunni upp:\n"
-"\n"
-
-msgid "Exporting Report"
-msgstr "Flyt út skýrslu"
-
-msgid "Collecting the hardware data and writing the report..."
-msgstr "Safna vélbúnaðargögnum og skrifa skýrsluna..."
-
-msgid "Export Failed"
-msgstr "Útflutningur mistókst"
-
-msgid ""
-"Could not export the report:\n"
-"\n"
-msgstr ""
-"Ekki tókst að flytja skýrsluna út:\n"
-"\n"
-
-msgid "Report Exported"
-msgstr "Skýrsla flutt út"
-
-msgid ""
-"Report saved successfully to:\n"
-"\n"
-msgstr ""
-"Skýrslan var vistuð í:\n"
-"\n"
-
-msgid "Failed to open browser"
-msgstr "Ekki tókst að opna vafra"
-
-msgid "About"
-msgstr "Um forritið"
-
-msgid "Categories"
-msgstr "Flokkar"
-
-msgid "Refresh hardware information (Ctrl+R)"
-msgstr "Endurnýja vélbúnaðarupplýsingar (Ctrl+R)"
-
-msgid "Collect restricted data (requires admin)"
-msgstr "Safna aðgangsstýrðum gögnum (krefst kerfisstjóraréttinda)"
-
-msgid "Search..."
-msgstr "Leita..."
-
-msgid "Export Report"
-msgstr "Flytja út skýrslu"
-
-msgid "Share Online"
-msgstr "Deila á netinu"
-
-msgid "Main Menu"
-msgstr "Aðalvalmynd"
-
-msgid "Collecting hardware information..."
-msgstr "Safna vélbúnaðarupplýsingum..."
-
-msgid "Opening in browser..."
-msgstr "Opna í vafra..."
-
-msgid "Copied:"
-msgstr "Afritað:"
-
-msgid "Copied to clipboard"
-msgstr "Afritað á klippispjald"
-
-msgid "Requires Administrator"
-msgstr "Krefst kerfisstjóraréttinda"
-
-#, python-brace-format
-msgid "Click to run as administrator and show {field}"
-msgstr "Smelltu til að keyra sem kerfisstjóri og sýna {field}"
-
-msgid "Administrator Access Required"
-msgstr "Kerfisstjóraaðgangs krafist"
-
-msgid ""
-"Some hardware information requires administrator privileges to access. Do "
-"you want to reload with elevated access?"
-msgstr ""
-"Sumar vélbúnaðarupplýsingar krefjast kerfisstjóraréttinda. Viltu endurhlaða "
-"með auknum réttindum?"
-
-msgid "Reload as Admin"
-msgstr "Endurhlaða sem kerfisstjóri"
-
-msgid "Copy category data to clipboard"
-msgstr "Afrita gögn flokks á klippispjald"
-
-msgid "No data to copy"
-msgstr "Engin gögn til að afrita"
-
-msgid "Data copied to clipboard"
-msgstr "Gögn afrituð á klippispjald"
-
-#, python-format
-msgid "Show prompt list (%d available)"
-msgstr "Sýna lista yfir fyrirmæli (%d í boði)"
-
-msgid "AI Help — Ready Prompts"
-msgstr "Gervigreindaraðstoð — tilbúin fyrirmæli"
-
-#, python-format
-msgid ""
-"%(n)d ready prompts for common Linux desktop issues (Wi-Fi, suspend, GPU, "
-"audio, updates…). Click a row to review and copy. Replies in %(lang)s; "
-"sensitive data (MAC, IP, serial) is removed before sharing."
-msgstr ""
-"%(n)d tilbúin fyrirmæli fyrir algeng vandamál á Linux-skjáborði (Wi-Fi, "
-"svæfing, GPU, hljóð, uppfærslur…). Smelltu á línu til að skoða og afrita. "
-"Svör á %(lang)s; viðkvæm gögn (MAC, IP, raðnúmer) eru fjarlægð áður en deilt "
-"er."
-
-msgid "Filter prompts (e.g. wifi, suspend, nvidia, pacman)…"
-msgstr "Sía fyrirmæli (t.d. wifi, svæfing, nvidia, pacman)…"
-
-msgid "Copy prompt to clipboard"
-msgstr "Afrita fyrirmæli á klippispjald"
-
-msgid "Open editor / preview"
-msgstr "Opna ritil / forskoðun"
-
-#, python-format
-msgid "Edit the <fill in> placeholders, then press Copy. Reply in %(lang)s."
-msgstr "Breyttu <fill in>-reitunum og ýttu svo á Afrita. Svör á %(lang)s."
-
-msgid "Reset"
-msgstr "Endurstilla"
-
-msgid "Restore the original template"
-msgstr "Endurheimta upprunalega sniðmátið"
-
-msgid "Copy"
-msgstr "Afrita"
-
-msgid "Charging"
-msgstr "Í hleðslu"
-
-msgid "Discharging"
-msgstr "Í afhleðslu"
-
-msgid "Full"
-msgstr "Fullhlaðin"
-
-msgid "Not charging"
-msgstr "Ekki í hleðslu"
-
-msgid "No Bluetooth devices detected"
-msgstr "Engin Bluetooth-tæki fundust"
-
-msgid "Unknown Bluetooth Device"
-msgstr "Óþekkt Bluetooth-tæki"
-
-msgid "info"
-msgstr "upplýsingar"
-
-msgid "View device info on Linux Hardware Database"
-msgstr "Skoða upplýsingar um tækið í Linux Hardware Database"
-
-msgid "No motherboard information available"
-msgstr "Engar upplýsingar um móðurborð tiltækar"
-
-msgid "BIOS Vendor"
-msgstr "Framleiðandi BIOS"
-
-msgid "BIOS Version"
-msgstr "BIOS-útgáfa"
-
-msgid "BIOS Date"
-msgstr "BIOS-dagsetning"
-
-msgid "UUID"
-msgstr "UUID"
-
-msgid "No PCI devices detected"
-msgstr "Engin PCI-tæki fundust"
-
-msgid "Hardware Devices"
-msgstr "Vélbúnaðartæki"
-
-msgid "Rev"
-msgstr "Útgáfa"
-
-msgid "Kernel Module"
-msgstr "Kjarnaeining"
-
-#, python-format
-msgid "Bus: %s"
-msgstr "Gagnabraut: %s"
-
-#, python-format
-msgid "Class: %s"
-msgstr "Flokkur: %s"
-
-msgid "Configure printers in System Settings"
-msgstr "Stilltu prentara í kerfisstillingum"
-
-msgid "No sensor data available"
-msgstr "Engin skynjaragögn tiltæk"
-
-msgid ""
-"Save a complete HTML report of your hardware to share with support or keep "
-"for reference."
-msgstr ""
-"Vistaðu heildstæða HTML-skýrslu um vélbúnaðinn þinn til að deila með "
-"þjónustuaðilum eða geyma til viðmiðunar."
-
-msgid ""
-"Upload your hardware report to get a shareable link for forums or support "
-"tickets."
-msgstr ""
-"Hladdu vélbúnaðarskýrslunni upp til að fá tengil sem hægt er að deila á "
-"spjallborðum eða í þjónustubeiðnum."
-
-msgid "Used"
-msgstr "Notað"
-
-msgid "Free"
-msgstr "Laust"
-
-msgid "=== Usage Overview ==="
-msgstr "=== Yfirlit yfir notkun ==="
-
-msgid "  Used:"
-msgstr "  Notað:"
-
-msgid "  Usage:"
-msgstr "  Notkun:"
-
-msgid "  Size:"
-msgstr "  Stærð:"
-
-msgid "  Free:"
-msgstr "  Laust:"
-
-msgid "=== System Info ==="
-msgstr "=== Kerfisupplýsingar ==="
-
-msgid "Distro:"
-msgstr "Dreifing:"
-
-msgid "Video:"
-msgstr "Skjákort:"
-
-msgid "Install Date:"
-msgstr "Dagsetning uppsetningar:"
-
-msgid "Kernel:"
-msgstr "Kjarni:"
-
-msgid "No system information available"
-msgstr "Engar kerfisupplýsingar tiltækar"
-
-msgid "Compilers"
-msgstr "Þýðendur"
-
-msgid "Flatpak Packages"
-msgstr "Flatpak-pakkar"
-
-msgid "Linux"
-msgstr "Linux"
-
-msgid "Top Processes"
-msgstr "Auðlindafrekustu ferli"
-
-msgid "CPU Usage"
-msgstr "CPU-notkun"
-
-msgid "Packages & Repositories"
-msgstr "Pakkar og hugbúnaðarsöfn"
-
-msgid "Active Repositories"
-msgstr "Virk hugbúnaðarsöfn"
-
-msgid "Name"
-msgstr "Heiti"
-
-msgid "Class"
-msgstr "Flokkur"
-
-msgid "Ports"
-msgstr "Tengi"
-
-msgid "Device ID"
-msgstr "Auðkenni tækis"
-
-msgid "Bus"
-msgstr "Gagnabraut"
-
-msgid "Hub"
-msgstr "Fjöltengi"
-
-#, python-brace-format
-msgid "{count} port"
-msgid_plural "{count} ports"
-msgstr[0] "{count} tengi"
-msgstr[1] "{count} tengi"
-
-#, python-brace-format
-msgid "System USB Controllers ({count} device)"
-msgid_plural "System USB Controllers ({count} devices)"
-msgstr[0] "USB-stýringar kerfisins ({count} tæki)"
-msgstr[1] "USB-stýringar kerfisins ({count} tæki)"
-
-msgid "No webcams detected"
-msgstr "Engar vefmyndavélar fundust"
-
-msgid ""
-"View device info on Linux Hardware Database\n"
-"See driver compatibility and troubleshooting tips"
-msgstr ""
-"Skoða upplýsingar um tækið í Linux Hardware Database\n"
-"Sjá samhæfni rekla og ráð við bilanaleit"
-
-#, python-format
-msgid "Driver: %s"
-msgstr "Rekill: %s"
-
-#, python-format
-msgid "Search Results for \"%s\""
-msgstr "Leitarniðurstöður fyrir „%s“"
-
-msgid "System Memory"
-msgstr "Kerfisminni"
-
-msgid "Part Number"
-msgstr "Hlutanúmer"
-
-msgid "System Information"
-msgstr "Kerfisupplýsingar"
-
-#, python-format
-msgid "Interface: %s"
-msgstr "Viðmót: %s"
-
-#, python-format
-msgid "Size: %s"
-msgstr "Stærð: %s"
-
-msgid "Distribution"
-msgstr "Dreifing"
-
-#, python-format
-msgid "Kernel: %s"
-msgstr "Kjarni: %s"
-
-msgid "No results found"
-msgstr "Engar niðurstöður fundust"
-
-msgid "Try a different search term"
-msgstr "Reyndu annað leitarorð"
-
-msgid "Copy content to clipboard"
-msgstr "Afrita efni á klippispjald"
-
-#, python-format
-msgid "... %d more line hidden"
-msgid_plural "... %d more lines hidden"
-msgstr[0] "... %d lína til viðbótar falin"
-msgstr[1] "... %d línur til viðbótar faldar"
-
-msgid "Show all"
-msgstr "Sýna allt"
-
-msgid "Show less"
-msgstr "Sýna minna"
-
-#, python-format
-msgid "Showing all %d line"
-msgid_plural "Showing all %d lines"
-msgstr[0] "Sýni %d línu"
-msgstr[1] "Sýni allar %d línurnar"
-
-msgid "No audio information available"
-msgstr "Engar hljóðupplýsingar tiltækar"
-
-msgid "USB"
-msgstr "USB"
-
-msgid "PCIe"
-msgstr "PCIe"
-
-msgid "Copy device info"
-msgstr "Afrita upplýsingar um tæki"
-
-msgid "No data available"
-msgstr "Engin gögn tiltæk"
-
-msgid "No CPU information available"
-msgstr "Engar CPU-upplýsingar tiltækar"
-
-msgid "Copy CPU info"
-msgstr "Afrita CPU-upplýsingar"
-
-msgid "Bogomips"
-msgstr "Bogomips"
-
-msgid "=== Processor ==="
-msgstr "=== Örgjörvi ==="
-
-msgid "Model:"
-msgstr "Gerð:"
-
-msgid "Cores/Threads:"
-msgstr "Kjarnar/þræðir:"
-
-msgid "Architecture:"
-msgstr "Arkitektúr:"
-
-msgid "Bits:"
-msgstr "Bitar:"
-
-msgid "Max Speed:"
-msgstr "Hámarkshraði:"
-
-msgid "L3 Cache:"
-msgstr "L3-skyndiminni:"
-
-msgid "No disk information available"
-msgstr "Engar upplýsingar um disk tiltækar"
-
-msgid "Mounted Partitions"
-msgstr "Tengdar disksneiðar"
-
-msgid "Mounted at"
-msgstr "Tengt í"
-
-msgid "No GPU information available"
-msgstr "Engar GPU-upplýsingar tiltækar"
-
-msgid "No GPU devices found"
-msgstr "Engin GPU-tæki fundust"
-
-msgid "DPI"
-msgstr "DPI"
-
-msgid "GPU"
-msgstr "GPU"
-
-msgid "Device Type"
-msgstr "Tegund tækis"
-
-msgid "No memory information available"
-msgstr "Engar minnisupplýsingar tiltækar"
-
-msgid "Total Memory:"
-msgstr "Heildarminni:"
-
-msgid "Copy memory info"
-msgstr "Afrita minnisupplýsingar"
-
-msgid "used"
-msgstr "notað"
-
-msgid "ECC"
-msgstr "ECC"
-
-msgid "Swap / ZRAM"
-msgstr "Skiptiminni / ZRAM"
-
-msgid "Kernel Settings"
-msgstr "Kjarnastillingar"
-
-msgid "Swappiness"
-msgstr "Swappiness"
-
-msgid "Cache Pressure"
-msgstr "Þrýstingur á skyndiminni"
-
-msgid "ZSwap"
-msgstr "ZSwap"
-
-msgid "Compressor"
-msgstr "Þjöppunaralgrím"
-
-msgid "Priority:"
-msgstr "Forgangur:"
-
-msgid "Compression:"
-msgstr "Þjöppun:"
-
-msgid "Device:"
-msgstr "Tæki:"
-
-msgid "=== Memory ==="
-msgstr "=== Minni ==="
-
-msgid "Usage:"
-msgstr "Notkun:"
-
-msgid "Capacity:"
-msgstr "Rúmtak:"
-
-msgid "Modules:"
-msgstr "Einingar:"
-
-msgid "Slots:"
-msgstr "Raufar:"
-
-msgid "No network information available"
-msgstr "Engar netupplýsingar tiltækar"
-
-msgid "No network devices found"
-msgstr "Engin nettæki fundust"
-
-msgid "Unknown Network Device"
-msgstr "Óþekkt nettæki"
-
-msgid "MAC"
-msgstr "MAC"
-
-msgid "IPv4"
-msgstr "IPv4"
-
-msgid "IPv6"
-msgstr "IPv6"
-
-#, python-brace-format
-msgid "Virtual Networks ({count})"
-msgstr "Sýndarnet ({count})"
-
-msgid "Virtual"
-msgstr "Sýndarnet"
-
-msgid "Type:"
-msgstr "Tegund:"
-
-msgid "Driver:"
-msgstr "Rekill:"
-
-msgid "MAC:"
-msgstr "MAC:"
-
-msgid "IPv4:"
-msgstr "IPv4:"
-
-msgid "IPv6:"
-msgstr "IPv6:"
-
-msgid "Speed:"
-msgstr "Hraði:"
-
-msgid "Bus ID:"
-msgstr "Auðkenni gagnabrautar:"
-
 msgid "=== AI Support Context ==="
 msgstr "=== Samhengi fyrir gervigreindaraðstoð ==="
+
+msgid "Generated"
+msgstr "Búið til"
 
 msgid "Paste this below your problem description."
 msgstr "Límdu þetta fyrir neðan lýsinguna á vandamálinu."
 
-msgid "[System]"
-msgstr "[Kerfi]"
+msgid "System"
+msgstr "Kerfi"
 
-msgid "Desktop:"
-msgstr "Skjáborð:"
+msgid "Distro"
+msgstr "Dreifing"
 
-msgid "Package Manager:"
-msgstr "Pakkastjóri:"
+msgid "Kernel"
+msgstr "Kjarni"
 
-msgid "Uptime:"
-msgstr "Uppitími:"
+msgid "Desktop"
+msgstr "Skjáborð"
 
-msgid "[Hardware]"
-msgstr "[Vélbúnaður]"
+msgid "Package Manager"
+msgstr "Pakkastjóri"
 
-msgid "CPU:"
-msgstr "CPU:"
+msgid "Install Date"
+msgstr "Dagsetning uppsetningar"
 
-msgid "RAM:"
-msgstr "RAM:"
+msgid "Uptime"
+msgstr "Uppitími"
 
-msgid "GPU:"
-msgstr "GPU:"
+msgid "Hardware"
+msgstr "Vélbúnaður"
 
-#, python-format
-msgid "GPU#%d:"
-msgstr "GPU#%d:"
+msgid "CPU"
+msgstr "CPU"
 
-msgid "Display:"
-msgstr "Skjákerfi:"
+msgid "RAM"
+msgstr "RAM"
 
-msgid "OpenGL:"
-msgstr "OpenGL:"
+msgid "GPU"
+msgstr "GPU"
 
-msgid "Disk:"
-msgstr "Diskur:"
+msgid "Display"
+msgstr "Skjákerfi"
 
-msgid "Root:"
-msgstr "Rót:"
+msgid "OpenGL"
+msgstr "OpenGL"
 
-msgid "Audio Server:"
-msgstr "Hljóðþjónn:"
+msgid "Disk"
+msgstr "Diskur"
 
-msgid "Battery:"
-msgstr "Rafhlaða:"
+msgid "Root Partition"
+msgstr "Rótardisksneið"
 
-msgid "Machine:"
-msgstr "Vél:"
+msgid "Audio Server"
+msgstr "Hljóðþjónn"
 
-msgid "[Network & Bluetooth]"
-msgstr "[Netkerfi og Bluetooth]"
+msgid "Battery"
+msgstr "Rafhlaða"
 
-msgid "Bluetooth:"
-msgstr "Bluetooth:"
+msgid "Machine"
+msgstr "Vél"
+
+msgid "Network & Bluetooth"
+msgstr "Netkerfi og Bluetooth"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
@@ -1402,14 +91,17 @@ msgstr "Wi-Fi"
 msgid "Ethernet"
 msgstr "Ethernet"
 
-msgid "[Drivers]"
-msgstr "[Reklar]"
+msgid "Network"
+msgstr "Netkerfi"
+
+msgid "Drivers"
+msgstr "Reklar"
 
 msgid "mhwd:"
 msgstr "mhwd:"
 
-msgid "Kernels:"
-msgstr "Kjarnar:"
+msgid "Kernels"
+msgstr "Kjarnar"
 
 msgid "[PCI Bus — lspci]"
 msgstr "[PCI-gagnabraut — lspci]"
@@ -1423,9 +115,6 @@ msgstr "[Nýlegar villur — dmesg]"
 msgid "[Recent Errors — journal]"
 msgstr "[Nýlegar villur — dagbók]"
 
-msgid "Network & Bluetooth"
-msgstr "Netkerfi og Bluetooth"
-
 msgid "Wi-Fi, Ethernet, Bluetooth pairing/audio."
 msgstr "Wi-Fi, Ethernet, Bluetooth-pörun/-hljóð."
 
@@ -1434,6 +123,9 @@ msgstr "Grafík og skjáir"
 
 msgid "GPU drivers, hybrid graphics, scaling, multi-monitor."
 msgstr "GPU-reklar, blönduð grafík, skölun, fleiri skjáir."
+
+msgid "Audio"
+msgstr "Hljóð"
 
 msgid "Sound, microphone, PipeWire/PulseAudio."
 msgstr "Hljóð, hljóðnemi, PipeWire/PulseAudio."
@@ -1653,3 +345,1077 @@ msgstr "Almennt vandamál (heildarmynd)"
 
 msgid "Anything not covered — includes full report"
 msgstr "Allt annað — inniheldur heildarskýrslu"
+
+msgid "Skip to content"
+msgstr "Fara í efni"
+
+msgid "Hardware Report"
+msgstr "Vélbúnaðarskýrsla"
+
+msgid "Search sections..."
+msgstr "Leita í köflum..."
+
+msgid "Visit BigLinux website"
+msgstr "Fara á vefsvæði BigLinux"
+
+msgid "Main Navigation"
+msgstr "Aðalleiðsögn"
+
+msgid ""
+"View device info on Linux Hardware Database\n"
+"See driver compatibility and troubleshooting tips"
+msgstr ""
+"Skoða upplýsingar um tækið í Linux Hardware Database\n"
+"Sjá samhæfni rekla og ráð við bilanaleit"
+
+msgid "info"
+msgstr "upplýsingar"
+
+msgid "Usage Overview"
+msgstr "Yfirlit yfir notkun"
+
+msgid "Memory RAM"
+msgstr "Vinnsluminni (RAM)"
+
+msgid "Used"
+msgstr "Notað"
+
+msgid "Size"
+msgstr "Stærð"
+
+msgid "Free"
+msgstr "Laust"
+
+msgid "System Info"
+msgstr "Kerfisupplýsingar"
+
+msgid "Video"
+msgstr "Skjákort"
+
+msgid "Cache"
+msgstr "Skyndiminni"
+
+msgid "Technical Details"
+msgstr "Tæknilegar upplýsingar"
+
+msgid "Thread"
+msgstr "Þráður"
+
+msgid "Thread Speeds"
+msgstr "Hraði þráða"
+
+msgid "CPU Flags"
+msgstr "CPU-flögg"
+
+msgid "CPU Vulnerabilities"
+msgstr "CPU-veikleikar"
+
+msgid "Advanced Information"
+msgstr "Ítarlegar upplýsingar"
+
+msgid "No graphics devices found"
+msgstr "Engin grafíktæki fundust"
+
+msgid "Unknown GPU"
+msgstr "Óþekkt GPU"
+
+msgid "Monitors"
+msgstr "Skjáir"
+
+msgid "N/A"
+msgstr "Ekki tiltækt"
+
+msgid "Memory Usage"
+msgstr "Minnisnotkun"
+
+msgid "Total"
+msgstr "Samtals"
+
+msgid "General Information"
+msgstr "Almennar upplýsingar"
+
+msgid "Memory Modules"
+msgstr "Minniseiningar"
+
+msgid "No storage drives found"
+msgstr "Engin geymsludrif fundust"
+
+msgid "Total Storage"
+msgstr "Heildargeymslurými"
+
+msgid "Storage Devices"
+msgstr "Geymslutæki"
+
+msgid "Unknown Drive"
+msgstr "Óþekkt drif"
+
+msgid "Disk Partitions"
+msgstr "Disksneiðar"
+
+msgid "No audio devices found"
+msgstr "Engin hljóðtæki fundust"
+
+msgid "No network interfaces found"
+msgstr "Engin netviðmót fundust"
+
+#, python-brace-format
+msgid "Virtual Networks ({count})"
+msgstr "Sýndarnet ({count})"
+
+msgid "No battery detected (Desktop system)"
+msgstr "Engin rafhlaða fannst (borðtölva)"
+
+msgid "No Bluetooth devices found"
+msgstr "Engin Bluetooth-tæki fundust"
+
+msgid "Connected Devices"
+msgstr "Tengd tæki"
+
+msgid "USB Hubs & Controllers"
+msgstr "USB-fjöltengi og -stýringar"
+
+msgid "No USB devices found"
+msgstr "Engin USB-tæki fundust"
+
+#, python-brace-format
+msgid "System USB Controllers ({count} device)"
+msgid_plural "System USB Controllers ({count} devices)"
+msgstr[0] "USB-stýringar kerfisins ({count} tæki)"
+msgstr[1] "USB-stýringar kerfisins ({count} tæki)"
+
+msgid "No PCI devices found"
+msgstr "Engin PCI-tæki fundust"
+
+#, python-brace-format
+msgid "System Controllers & Bridges ({count} device)"
+msgid_plural "System Controllers & Bridges ({count} devices)"
+msgstr[0] "Kerfisstýringar og brýr ({count} tæki)"
+msgstr[1] "Kerfisstýringar og brýr ({count} tæki)"
+
+msgid "No webcams found"
+msgstr "Engar vefmyndavélar fundust"
+
+msgid "No printers configured"
+msgstr "Engir prentarar uppsettir"
+
+msgid "Printing"
+msgstr "Prentun"
+
+msgid "Disabled"
+msgstr "Óvirkur"
+
+msgid "Idle"
+msgstr "Aðgerðalaus"
+
+msgid "Default"
+msgstr "Sjálfgefinn"
+
+msgid "Printer Details"
+msgstr "Prentaraupplýsingar"
+
+msgid "No sensors detected"
+msgstr "Engir skynjarar fundust"
+
+msgid "System Temperatures"
+msgstr "Hitastig kerfis"
+
+msgid "Fan Speeds"
+msgstr "Snúningshraði viftna"
+
+msgid "Detailed Sensor Data (sensors)"
+msgstr "Ítarleg skynjaragögn (sensors)"
+
+msgid "No additional information available"
+msgstr "Engar frekari upplýsingar í boði"
+
+msgid "Mounted on"
+msgstr "Tengipunktur"
+
+msgid "Upload timed out. Please check your internet connection and try again."
+msgstr "Tími upphleðslu rann út. Athugaðu nettenginguna og reyndu aftur."
+
+msgid "The curl command was not found. Please install curl."
+msgstr "Skipunin curl fannst ekki. Settu upp curl."
+
+msgid "Failed to upload the file. Please check your internet connection."
+msgstr "Ekki tókst að hlaða skránni upp. Athugaðu nettenginguna."
+
+msgid "The server did not return a valid URL. Please try again."
+msgstr "Þjónninn skilaði ekki gildri slóð. Reyndu aftur."
+
+msgid ""
+"The filebin.net service is temporarily under maintenance. Please try again "
+"in a few minutes or use the HTML export option."
+msgstr ""
+"Þjónustan filebin.net er tímabundið í viðhaldi. Reyndu aftur eftir nokkrar "
+"mínútur eða notaðu útflutning í HTML."
+
+msgid ""
+"The filebin.net server is temporarily unavailable. Please try again later or "
+"use the HTML export option."
+msgstr ""
+"Þjónn filebin.net er tímabundið ekki tiltækur. Reyndu aftur síðar eða notaðu "
+"útflutning í HTML."
+
+msgid ""
+"The filebin.net server returned an unexpected response. Please try again "
+"later or use the HTML export option."
+msgstr ""
+"Þjónn filebin.net skilaði óvæntu svari. Reyndu aftur síðar eða notaðu "
+"útflutning í HTML."
+
+#, python-brace-format
+msgid "{label}:"
+msgstr "{label}:"
+
+msgid ""
+"Upload the hardware report, without serial numbers, MAC or IP addresses, to "
+"filebin.net and print its link"
+msgstr ""
+"Hlaða vélbúnaðarskýrslunni upp á filebin.net, án raðnúmera og MAC- eða IP-"
+"vistfanga, og birta tengil á hana"
+
+msgid ""
+"Save the hardware report, without serial numbers, MAC or IP addresses, to "
+"FILE"
+msgstr ""
+"Vista vélbúnaðarskýrsluna, án raðnúmera og MAC- eða IP-vistfanga, í SKRÁ"
+
+msgid "FILE"
+msgstr "SKRÁ"
+
+msgid ""
+"View detailed hardware information and share diagnostic reports.\n"
+"\n"
+"Collect comprehensive system data including CPU, GPU, memory, storage, "
+"network, and more. Export reports to HTML or share online."
+msgstr ""
+"Skoða ítarlegar vélbúnaðarupplýsingar og deila greiningarskýrslum.\n"
+"\n"
+"Safna heildstæðum kerfisgögnum, þar á meðal um CPU, GPU, minni, geymslu, net "
+"og fleira. Flytja skýrslur út í HTML eða deila þeim á netinu."
+
+msgid "Special Thanks"
+msgstr "Sérstakar þakkir"
+
+#, python-brace-format
+msgid ""
+"<p>Big Hardware Info {version} - Complete Rewrite:</p><ul><li>Comprehensive "
+"hardware detection</li><li>Export to HTML with modern design</li><li>Online "
+"sharing via filebin.net</li><li>Syntax highlighting for system files</"
+"li><li>USB/PCIe device distinction</li></ul>"
+msgstr ""
+"<p>Big Hardware Info {version} - Algjör endurskrifun:</p><ul><li>Ítarleg "
+"greining vélbúnaðar</li><li>Útflutningur í HTML með nútímalegu útliti</"
+"li><li>Deiling á netinu í gegnum filebin.net</li><li>Málskipanarlitun fyrir "
+"kerfisskrár</li><li>Aðgreining USB- og PCIe-tækja</li></ul>"
+
+msgid "Summary"
+msgstr "Samantekt"
+
+msgid "AI Help"
+msgstr "Gervigreindaraðstoð"
+
+msgid "Processor"
+msgstr "Örgjörvi"
+
+msgid "Graphics"
+msgstr "Grafík"
+
+msgid "Webcams"
+msgstr "Vefmyndavélar"
+
+msgid "Motherboard"
+msgstr "Móðurborð"
+
+msgid "Memory"
+msgstr "Minni"
+
+msgid "Storage"
+msgstr "Geymsla"
+
+msgid "USB Components"
+msgstr "USB-íhlutir"
+
+msgid "PCI Devices"
+msgstr "PCI-tæki"
+
+msgid "Printers"
+msgstr "Prentarar"
+
+msgid "Sensors"
+msgstr "Skynjarar"
+
+msgid "More Info"
+msgstr "Nánari upplýsingar"
+
+msgid "Unknown Device"
+msgstr "Óþekkt tæki"
+
+msgid "Category"
+msgstr "Flokkur"
+
+msgid "Driver"
+msgstr "Rekill"
+
+msgid "Kernel Module"
+msgstr "Kjarnaeining"
+
+msgid "Class ID"
+msgstr "Auðkenni flokks"
+
+msgid "Bus ID"
+msgstr "Auðkenni gagnabrautar"
+
+msgid "Chip ID"
+msgstr "Auðkenni kubbs"
+
+msgid "Rev"
+msgstr "Útgáfa"
+
+#, python-format
+msgid "%(cores)s cores, %(threads)s threads"
+msgstr "%(cores)s kjarnar, %(threads)s þræðir"
+
+#, python-format
+msgid "%(base)s/%(boost)s MHz (base/boost)"
+msgstr "%(base)s/%(boost)s MHz (grunn/túrbó)"
+
+#, python-format
+msgid "Max: %s MHz"
+msgstr "Hám.: %s MHz"
+
+msgid "Cores"
+msgstr "Kjarnar"
+
+msgid "Architecture"
+msgstr "Arkitektúr"
+
+msgid "Bits"
+msgstr "Bitar"
+
+msgid "Speed"
+msgstr "Hraði"
+
+msgid "Generation"
+msgstr "Kynslóð"
+
+msgid "Process"
+msgstr "Framleiðsluferli"
+
+msgid "Built"
+msgstr "Framleitt"
+
+msgid "Scaling"
+msgstr "Tíðnistýring"
+
+msgid "Type"
+msgstr "Tegund"
+
+msgid "Family"
+msgstr "Fjölskylda"
+
+msgid "Model ID"
+msgstr "Auðkenni gerðar"
+
+msgid "Stepping"
+msgstr "Útgáfuþrep"
+
+msgid "Microcode"
+msgstr "Örkóði"
+
+msgid "Shared"
+msgstr "Samnýtt"
+
+msgid "Vendor"
+msgstr "Framleiðandi"
+
+msgid "Driver Version"
+msgstr "Útgáfa rekils"
+
+msgid "Video Memory"
+msgstr "Skjáminni"
+
+msgid "Active Ports"
+msgstr "Virk tengi"
+
+msgid "Empty Ports"
+msgstr "Tóm tengi"
+
+msgid "Monitor"
+msgstr "Skjár"
+
+msgid "Model"
+msgstr "Gerð"
+
+msgid "Resolution"
+msgstr "Upplausn"
+
+msgid "Refresh Rate"
+msgstr "Endurnýjunartíðni"
+
+msgid "Diagonal"
+msgstr "Hornalína"
+
+msgid "Aspect Ratio"
+msgstr "Myndhlutfall"
+
+msgid "Gamma"
+msgstr "Gamma"
+
+msgid "Built Year"
+msgstr "Framleiðsluár"
+
+msgid "Max Resolution"
+msgstr "Hámarksupplausn"
+
+msgid "Min Resolution"
+msgstr "Lágmarksupplausn"
+
+msgid "Serial"
+msgstr "Raðnúmer"
+
+msgid "Mapped"
+msgstr "Úttak"
+
+msgid "Version"
+msgstr "Útgáfa"
+
+msgid "Layers"
+msgstr "Lög"
+
+msgid "Device"
+msgstr "Tæki"
+
+msgid "Device Type"
+msgstr "Tegund tækis"
+
+msgid "Display Server"
+msgstr "Skjáþjónn"
+
+msgid "With"
+msgstr "Með"
+
+msgid "Compositor"
+msgstr "Skjásamsetning"
+
+msgid "Driver Loaded"
+msgstr "Rekill hlaðinn"
+
+msgid "Compatibility"
+msgstr "Samhæfni"
+
+msgid "GLX Version"
+msgstr "GLX-útgáfa"
+
+msgid "Direct Render"
+msgstr "Bein myndgerð"
+
+msgid "Renderer"
+msgstr "Myndgerðarvél"
+
+msgid "Platforms"
+msgstr "Verkvangar"
+
+msgid "Capacity"
+msgstr "Rúmtak"
+
+msgid "Modules"
+msgstr "Einingar"
+
+msgid "Slots"
+msgstr "Raufar"
+
+msgid "Max Module Size"
+msgstr "Hámarksstærð einingar"
+
+#, python-format
+msgid "%(actual)s (Spec: %(spec)s)"
+msgstr "%(actual)s (forskrift: %(spec)s)"
+
+msgid "Unknown"
+msgstr "Óþekkt"
+
+msgid "Slot"
+msgstr "Rauf"
+
+msgid "Volts"
+msgstr "Volt"
+
+msgid "Manufacturer"
+msgstr "Framleiðandi"
+
+msgid "Part Number"
+msgstr "Hlutanúmer"
+
+msgid "Lanes"
+msgstr "Rásir"
+
+msgid "Temp"
+msgstr "Hiti"
+
+msgid "Firmware"
+msgstr "Fastbúnaður"
+
+msgid "Hostname"
+msgstr "Vélarheiti"
+
+msgid "Window Manager"
+msgstr "Gluggastjóri"
+
+msgid "Shell"
+msgstr "Skel"
+
+msgid "Terminal"
+msgstr "Skjáhermir"
+
+msgid "Init System"
+msgstr "Ræsikerfi"
+
+msgid "Session Type"
+msgstr "Tegund setu"
+
+msgid "Display Manager"
+msgstr "Innskráningarstjóri"
+
+msgid "Processes"
+msgstr "Ferli"
+
+msgid "Packages"
+msgstr "Pakkar"
+
+msgid "Locale"
+msgstr "Staðfærsla"
+
+msgid "BIOS Vendor"
+msgstr "Framleiðandi BIOS"
+
+msgid "BIOS Version"
+msgstr "BIOS-útgáfa"
+
+msgid "BIOS Date"
+msgstr "BIOS-dagsetning"
+
+msgid "Board Serial"
+msgstr "Raðnúmer móðurborðs"
+
+msgid "Charging"
+msgstr "Í hleðslu"
+
+msgid "Discharging"
+msgstr "Í afhleðslu"
+
+msgid "Full"
+msgstr "Fullhlaðin"
+
+msgid "Not charging"
+msgstr "Ekki í hleðslu"
+
+msgid "Condition"
+msgstr "Ástand"
+
+msgid "Cycles"
+msgstr "Hleðslulotur"
+
+msgid "Voltage"
+msgstr "Spenna"
+
+msgid "Min Voltage"
+msgstr "Lágmarksspenna"
+
+msgid "Unknown Audio Device"
+msgstr "Óþekkt hljóðtæki"
+
+msgid "Unknown Network Device"
+msgstr "Óþekkt nettæki"
+
+msgid "Interface"
+msgstr "Viðmót"
+
+msgid "Unknown Bluetooth Device"
+msgstr "Óþekkt Bluetooth-tæki"
+
+msgid "Class"
+msgstr "Flokkur"
+
+msgid "Mode"
+msgstr "Hamur"
+
+msgid "Ports"
+msgstr "Tengi"
+
+msgid "Power"
+msgstr "Orkunotkun"
+
+msgid "Device ID"
+msgstr "Auðkenni tækis"
+
+msgid "Bus"
+msgstr "Gagnabraut"
+
+msgid "Format"
+msgstr "Snið"
+
+msgid "Colorspace"
+msgstr "Litrými"
+
+msgid "Max FPS"
+msgstr "Hámarks-FPS"
+
+msgid "No SDIO devices detected"
+msgstr "Engin SDIO-tæki fundust"
+
+msgid "SDIO"
+msgstr "SDIO"
+
+msgid "Mhwd driver"
+msgstr "Mhwd-rekill"
+
+msgid "Mhwd kernel"
+msgstr "Mhwd-kjarni"
+
+msgid "Cmdline"
+msgstr "Skipanalína"
+
+msgid "ACPI Interrupts"
+msgstr "ACPI-truflanir"
+
+msgid "dmesg (errors)"
+msgstr "dmesg (villur)"
+
+msgid "journalctl (errors)"
+msgstr "journalctl (villur)"
+
+msgid "Collecting Administrator Data"
+msgstr "Safna gögnum sem krefjast kerfisstjóraréttinda"
+
+msgid "Reading the hardware details only the administrator can see..."
+msgstr "Les vélbúnaðarupplýsingar sem aðeins kerfisstjóri getur séð..."
+
+msgid "Hide"
+msgstr "Fela"
+
+msgid "Failed to collect admin data"
+msgstr "Ekki tókst að safna kerfisstjóragögnum"
+
+msgid "Could not collect the data that needs administrator access."
+msgstr "Ekki tókst að safna gögnunum sem krefjast kerfisstjóraaðgangs."
+
+msgid "Close"
+msgstr "Loka"
+
+msgid "Admin Access Unavailable"
+msgstr "Kerfisstjóraaðgangur ekki tiltækur"
+
+msgid "The pkexec command is not available on this system."
+msgstr "Skipunin pkexec er ekki tiltæk á þessu kerfi."
+
+msgid "OK"
+msgstr "Í lagi"
+
+msgid "Copy to clipboard"
+msgstr "Afrita á klippispjald"
+
+msgid "Copied to clipboard"
+msgstr "Afritað á klippispjald"
+
+msgid "Copy device info"
+msgstr "Afrita upplýsingar um tæki"
+
+msgid "Share Report Online"
+msgstr "Deila skýrslu á netinu"
+
+msgid ""
+"Your hardware report will be uploaded to filebin.net, a public file hosting "
+"service.\n"
+"\n"
+"The generated link will be publicly accessible for 7 days."
+msgstr ""
+"Vélbúnaðarskýrslan þín verður hlaðin upp á filebin.net, opinbera "
+"skráhýsingarþjónustu.\n"
+"\n"
+"Tengillinn sem verður til verður öllum aðgengilegur í 7 daga."
+
+msgid "Export Hardware Report"
+msgstr "Flytja út vélbúnaðarskýrslu"
+
+msgid "Your hardware report will be saved as an HTML file."
+msgstr "Vélbúnaðarskýrslan þín verður vistuð sem HTML-skrá."
+
+msgid ""
+"Sensitive data (serial numbers, MAC addresses) can be included. For privacy, "
+"it's recommended to exclude them when sharing."
+msgstr ""
+"Hægt er að hafa viðkvæm gögn (raðnúmer, MAC-vistföng) með. Til að vernda "
+"persónuupplýsingar er mælt með að sleppa þeim þegar deilt er."
+
+msgid "Include sensitive information"
+msgstr "Hafa viðkvæm gögn með"
+
+msgid "Cancel"
+msgstr "Hætta við"
+
+msgid "Share"
+msgstr "Deila"
+
+msgid "Export"
+msgstr "Flytja út"
+
+msgid "HTML files"
+msgstr "HTML-skrár"
+
+msgid "Uploading Report"
+msgstr "Hleð upp skýrslu"
+
+msgid "Generating and uploading your hardware report..."
+msgstr "Bý til vélbúnaðarskýrsluna og hleð henni upp..."
+
+msgid "Nothing Was Shared"
+msgstr "Engu var deilt"
+
+msgid "Report Uploaded Successfully"
+msgstr "Skýrslunni var hlaðið upp"
+
+msgid "Your report has been uploaded. The link is available for 7 days."
+msgstr ""
+"Skýrslan þín hefur verið hlaðin upp. Tengillinn er aðgengilegur í 7 daga."
+
+msgid "Copy URL to clipboard"
+msgstr "Afrita slóð á klippispjald"
+
+msgid "Tip: Click the copy button or select the URL to copy it."
+msgstr ""
+"Ábending: Smelltu á afritunarhnappinn eða veldu slóðina til að afrita hana."
+
+msgid "Open in Browser"
+msgstr "Opna í vafra"
+
+msgid "Upload Failed"
+msgstr "Upphleðsla mistókst"
+
+msgid ""
+"Could not upload the report:\n"
+"\n"
+msgstr ""
+"Ekki tókst að hlaða skýrslunni upp:\n"
+"\n"
+
+msgid "Exporting Report"
+msgstr "Flyt út skýrslu"
+
+msgid "Collecting the hardware data and writing the report..."
+msgstr "Safna vélbúnaðargögnum og skrifa skýrsluna..."
+
+msgid "Export Failed"
+msgstr "Útflutningur mistókst"
+
+msgid ""
+"Could not export the report:\n"
+"\n"
+msgstr ""
+"Ekki tókst að flytja skýrsluna út:\n"
+"\n"
+
+msgid "Report Exported"
+msgstr "Skýrsla flutt út"
+
+msgid ""
+"Report saved successfully to:\n"
+"\n"
+msgstr ""
+"Skýrslan var vistuð í:\n"
+"\n"
+
+#, python-format
+msgid "About %s"
+msgstr "Um %s"
+
+msgid "Categories"
+msgstr "Flokkar"
+
+msgid "Refresh hardware information (Ctrl+R)"
+msgstr "Endurnýja vélbúnaðarupplýsingar (Ctrl+R)"
+
+msgid "Collect restricted data (requires admin)"
+msgstr "Safna aðgangsstýrðum gögnum (krefst kerfisstjóraréttinda)"
+
+msgid "Search..."
+msgstr "Leita..."
+
+msgid "Export Report"
+msgstr "Flytja út skýrslu"
+
+msgid "Share Online"
+msgstr "Deila á netinu"
+
+msgid "About"
+msgstr "Um forritið"
+
+msgid "Main Menu"
+msgstr "Aðalvalmynd"
+
+msgid "Collecting hardware information..."
+msgstr "Safna vélbúnaðarupplýsingum..."
+
+msgid "This section could not be shown."
+msgstr "Ekki var hægt að birta þennan kafla."
+
+msgid "Failed to open browser"
+msgstr "Ekki tókst að opna vafra"
+
+msgid "Requires Administrator"
+msgstr "Krefst kerfisstjóraréttinda"
+
+#, python-brace-format
+msgid "Click to run as administrator and show {field}"
+msgstr "Smelltu til að keyra sem kerfisstjóri og sýna {field}"
+
+msgid "Administrator Access Required"
+msgstr "Kerfisstjóraaðgangs krafist"
+
+msgid ""
+"Some hardware information requires administrator privileges to access. Do "
+"you want to reload with elevated access?"
+msgstr ""
+"Sumar vélbúnaðarupplýsingar krefjast kerfisstjóraréttinda. Viltu endurhlaða "
+"með auknum réttindum?"
+
+msgid "Reload as Admin"
+msgstr "Endurhlaða sem kerfisstjóri"
+
+msgid "Copy category data to clipboard"
+msgstr "Afrita gögn flokks á klippispjald"
+
+#, python-format
+msgid "Show prompt list (%d available)"
+msgstr "Sýna lista yfir fyrirmæli (%d í boði)"
+
+msgid "AI Help — Ready Prompts"
+msgstr "Gervigreindaraðstoð — tilbúin fyrirmæli"
+
+#, python-format
+msgid ""
+"%(n)d ready prompts for common Linux desktop issues (Wi-Fi, suspend, GPU, "
+"audio, updates…). Click a row to review and copy. Replies in %(lang)s; "
+"sensitive data (MAC, IP, serial) is removed before sharing."
+msgstr ""
+"%(n)d tilbúin fyrirmæli fyrir algeng vandamál á Linux-skjáborði (Wi-Fi, "
+"svæfing, GPU, hljóð, uppfærslur…). Smelltu á línu til að skoða og afrita. "
+"Svör á %(lang)s; viðkvæm gögn (MAC, IP, raðnúmer) eru fjarlægð áður en deilt "
+"er."
+
+msgid "Filter prompts (e.g. wifi, suspend, nvidia, pacman)…"
+msgstr "Sía fyrirmæli (t.d. wifi, svæfing, nvidia, pacman)…"
+
+msgid "Copy prompt to clipboard"
+msgstr "Afrita fyrirmæli á klippispjald"
+
+msgid "Open editor / preview"
+msgstr "Opna ritil / forskoðun"
+
+#, python-format
+msgid "Edit the <fill in> placeholders, then press Copy. Reply in %(lang)s."
+msgstr "Breyttu <fill in>-reitunum og ýttu svo á Afrita. Svör á %(lang)s."
+
+msgid "Reset"
+msgstr "Endurstilla"
+
+msgid "Restore the original template"
+msgstr "Endurheimta upprunalega sniðmátið"
+
+msgid "Copy"
+msgstr "Afrita"
+
+msgid "No Bluetooth devices detected"
+msgstr "Engin Bluetooth-tæki fundust"
+
+msgid "No motherboard information available"
+msgstr "Engar upplýsingar um móðurborð tiltækar"
+
+msgid "No PCI devices detected"
+msgstr "Engin PCI-tæki fundust"
+
+msgid "Hardware Devices"
+msgstr "Vélbúnaðartæki"
+
+msgid "Configure printers in System Settings"
+msgstr "Stilltu prentara í kerfisstillingum"
+
+msgid "No sensor data available"
+msgstr "Engin skynjaragögn tiltæk"
+
+msgid ""
+"Save a complete HTML report of your hardware to share with support or keep "
+"for reference."
+msgstr ""
+"Vistaðu heildstæða HTML-skýrslu um vélbúnaðinn þinn til að deila með "
+"þjónustuaðilum eða geyma til viðmiðunar."
+
+msgid ""
+"Upload your hardware report to get a shareable link for forums or support "
+"tickets."
+msgstr ""
+"Hladdu vélbúnaðarskýrslunni upp til að fá tengil sem hægt er að deila á "
+"spjallborðum eða í þjónustubeiðnum."
+
+msgid "Usage"
+msgstr "Notkun"
+
+msgid "No system information available"
+msgstr "Engar kerfisupplýsingar tiltækar"
+
+msgid "Compilers"
+msgstr "Þýðendur"
+
+msgid "Flatpak Packages"
+msgstr "Flatpak-pakkar"
+
+msgid "Linux"
+msgstr "Linux"
+
+msgid "Top Processes"
+msgstr "Auðlindafrekustu ferli"
+
+msgid "CPU Usage"
+msgstr "CPU-notkun"
+
+msgid "Packages & Repositories"
+msgstr "Pakkar og hugbúnaðarsöfn"
+
+msgid "Active Repositories"
+msgstr "Virk hugbúnaðarsöfn"
+
+#, python-brace-format
+msgid "{count} port"
+msgid_plural "{count} ports"
+msgstr[0] "{count} tengi"
+msgstr[1] "{count} tengi"
+
+msgid "No webcams detected"
+msgstr "Engar vefmyndavélar fundust"
+
+#, python-format
+msgid "Driver: %s"
+msgstr "Rekill: %s"
+
+#, python-format
+msgid "Search Results for \"%s\""
+msgstr "Leitarniðurstöður fyrir „%s“"
+
+msgid "System Memory"
+msgstr "Kerfisminni"
+
+msgid "System Information"
+msgstr "Kerfisupplýsingar"
+
+#, python-format
+msgid "Interface: %s"
+msgstr "Viðmót: %s"
+
+#, python-format
+msgid "Size: %s"
+msgstr "Stærð: %s"
+
+msgid "Distribution"
+msgstr "Dreifing"
+
+#, python-format
+msgid "Kernel: %s"
+msgstr "Kjarni: %s"
+
+msgid "No results found"
+msgstr "Engar niðurstöður fundust"
+
+msgid "Try a different search term"
+msgstr "Reyndu annað leitarorð"
+
+msgid "Copy content to clipboard"
+msgstr "Afrita efni á klippispjald"
+
+#, python-format
+msgid "... %d more line hidden"
+msgid_plural "... %d more lines hidden"
+msgstr[0] "... %d lína til viðbótar falin"
+msgstr[1] "... %d línur til viðbótar faldar"
+
+msgid "Show all"
+msgstr "Sýna allt"
+
+msgid "Show less"
+msgstr "Sýna minna"
+
+#, python-format
+msgid "Showing all %d line"
+msgid_plural "Showing all %d lines"
+msgstr[0] "Sýni %d línu"
+msgstr[1] "Sýni allar %d línurnar"
+
+msgid "No audio information available"
+msgstr "Engar hljóðupplýsingar tiltækar"
+
+msgid "No data available"
+msgstr "Engin gögn tiltæk"
+
+msgid "No CPU information available"
+msgstr "Engar CPU-upplýsingar tiltækar"
+
+msgid "Copy CPU info"
+msgstr "Afrita CPU-upplýsingar"
+
+msgid "No disk information available"
+msgstr "Engar upplýsingar um disk tiltækar"
+
+msgid "Mounted Partitions"
+msgstr "Tengdar disksneiðar"
+
+msgid "Mounted at"
+msgstr "Tengt í"
+
+msgid "No GPU information available"
+msgstr "Engar GPU-upplýsingar tiltækar"
+
+msgid "No GPU devices found"
+msgstr "Engin GPU-tæki fundust"
+
+msgid "No memory information available"
+msgstr "Engar minnisupplýsingar tiltækar"
+
+msgid "Total Memory"
+msgstr "Heildarminni"
+
+msgid "Copy memory info"
+msgstr "Afrita minnisupplýsingar"
+
+#, python-brace-format
+msgid "{percent}% in use"
+msgstr "{percent}% í notkun"
+
+msgid "Swap / ZRAM"
+msgstr "Skiptiminni / ZRAM"
+
+msgid "Kernel Settings"
+msgstr "Kjarnastillingar"
+
+msgid "Swappiness"
+msgstr "Swappiness"
+
+msgid "Cache Pressure"
+msgstr "Þrýstingur á skyndiminni"
+
+msgid "ZSwap"
+msgstr "ZSwap"
+
+msgid "Compressor"
+msgstr "Þjöppunaralgrím"
+
+msgid "Priority"
+msgstr "Forgangur"
+
+msgid "Compression"
+msgstr "Þjöppun"
+
+msgid "No network information available"
+msgstr "Engar netupplýsingar tiltækar"
+
+msgid "No network devices found"
+msgstr "Engin nettæki fundust"

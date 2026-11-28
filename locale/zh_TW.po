@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-hardware-info\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 19:34-0300\n"
+"POT-Creation-Date: 2026-11-27 21:52-0300\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: zh_TW\n"
@@ -16,1360 +16,74 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: attranslate\n"
 
-msgid "Skip to content"
-msgstr "跳至內容"
-
-msgid "Hardware Report"
-msgstr "硬體報告"
-
-msgid "Search sections..."
-msgstr "搜尋區段..."
-
-msgid "Generated:"
-msgstr "產生時間："
-
-msgid "Visit BigLinux website"
-msgstr "造訪 BigLinux 網站"
-
-msgid "Main Navigation"
-msgstr "主要導覽"
-
-msgid "Usage Overview"
-msgstr "使用量概覽"
-
-msgid "Memory RAM:"
-msgstr "記憶體 RAM："
-
-msgid "Used:"
-msgstr "已使用："
-
-msgid "Root Partition:"
-msgstr "根分割區："
-
-msgid "Size:"
-msgstr "大小："
-
-msgid "Free:"
-msgstr "可用："
-
-msgid "System Info"
-msgstr "系統資訊"
-
-msgid "Distro"
-msgstr "發行版"
-
-msgid "Video"
-msgstr "顯示卡"
-
-msgid "Install Date"
-msgstr "安裝日期"
-
-msgid "Kernel"
-msgstr "核心"
-
-msgid "Cores"
-msgstr "核心"
-
-#, python-format
-msgid "%(cores)s cores, %(threads)s threads"
-msgstr "%(cores)s 核心，%(threads)s 執行緒"
-
-msgid "Architecture"
-msgstr "架構"
-
-msgid "Bits"
-msgstr "位元"
-
-msgid "Speed"
-msgstr "速度"
-
-msgid "Generation"
-msgstr "世代"
-
-msgid "Process"
-msgstr "製程"
-
-msgid "Built"
-msgstr "推出年份"
-
-msgid "Scaling"
-msgstr "頻率調節"
-
-msgid "Cache"
-msgstr "快取"
-
-msgid "Type"
-msgstr "類型"
-
-msgid "Family"
-msgstr "家族"
-
-msgid "Model ID"
-msgstr "型號 ID"
-
-msgid "Stepping"
-msgstr "步進"
-
-msgid "Microcode"
-msgstr "微碼"
-
-msgid "Technical Details"
-msgstr "技術細節"
-
-msgid "Thread"
-msgstr "執行緒"
-
-msgid "Thread Speeds"
-msgstr "執行緒速度"
-
-msgid "CPU Flags"
-msgstr "CPU 旗標"
-
-msgid "CPU Vulnerabilities"
-msgstr "CPU 漏洞"
-
-msgid "Advanced Information"
-msgstr "進階資訊"
-
-msgid "No graphics devices found"
-msgstr "找不到圖形裝置"
-
-msgid "Shared"
-msgstr "共用"
-
-msgid "Vendor"
-msgstr "廠商"
-
-msgid "Driver"
-msgstr "驅動程式"
-
-msgid "Driver Version"
-msgstr "驅動程式版本"
-
-msgid "Video Memory"
-msgstr "顯示記憶體"
-
-msgid "Bus ID"
-msgstr "匯流排 ID"
-
-msgid "Chip ID"
-msgstr "晶片 ID"
-
-msgid "Active Ports"
-msgstr "使用中的連接埠"
-
-msgid "Empty Ports"
-msgstr "未使用的連接埠"
-
-msgid "Unknown GPU"
-msgstr "未知 GPU"
-
-msgid "Monitors"
-msgstr "螢幕"
-
-msgid "Monitor"
-msgstr "螢幕"
-
-msgid "Model"
-msgstr "型號"
-
-msgid "Resolution"
-msgstr "解析度"
-
-msgid "Refresh Rate"
-msgstr "更新率"
-
-msgid "Size"
-msgstr "大小"
-
-msgid "Diagonal"
-msgstr "對角線"
-
-msgid "Aspect Ratio"
-msgstr "長寬比"
-
-msgid "Gamma"
-msgstr "Gamma"
-
-msgid "Built Year"
-msgstr "製造年份"
-
-msgid "Max Resolution"
-msgstr "最大解析度"
-
-msgid "Min Resolution"
-msgstr "最小解析度"
-
-msgid "Serial"
-msgstr "序號"
-
-msgid "Mapped"
-msgstr "對應"
-
-msgid "Display"
-msgstr "顯示"
-
-msgid "With"
-msgstr "搭配"
-
-msgid "Compositor"
-msgstr "合成器"
-
-msgid "Driver Loaded"
-msgstr "驅動程式已載入"
-
-msgid "Display Server"
-msgstr "顯示伺服器"
-
-msgid "Version"
-msgstr "版本"
-
-msgid "Compatibility"
-msgstr "相容性"
-
-msgid "GLX Version"
-msgstr "GLX 版本"
-
-msgid "Direct Render"
-msgstr "直接渲染"
-
-msgid "Renderer"
-msgstr "渲染器"
-
-msgid "OpenGL"
-msgstr "OpenGL"
-
-msgid "Device"
-msgstr "裝置"
-
-msgid "Vulkan"
-msgstr "Vulkan"
-
-msgid "EGL"
-msgstr "EGL"
-
-msgid "N/A"
-msgstr "N/A"
-
-msgid "Memory Usage"
-msgstr "記憶體使用量"
-
-msgid "Total:"
-msgstr "總計："
-
-msgid "General Information"
-msgstr "基本資訊"
-
-msgid "Capacity"
-msgstr "容量"
-
-msgid "Modules"
-msgstr "模組"
-
-msgid "Max Module Size"
-msgstr "最大模組大小"
-
-msgid "Slots"
-msgstr "插槽"
-
-msgid "Slot"
-msgstr "插槽"
-
-msgid "Volts"
-msgstr "伏特"
-
-msgid "Manufacturer"
-msgstr "製造商"
-
-msgid "Memory Modules"
-msgstr "記憶體模組"
-
-msgid "No storage drives found"
-msgstr "找不到儲存磁碟機"
-
-msgid "Total Storage:"
-msgstr "總儲存空間："
-
-msgid "Storage Devices"
-msgstr "儲存裝置"
-
-msgid "Unknown Drive"
-msgstr "未知磁碟機"
-
-msgid "Lanes"
-msgstr "通道"
-
-msgid "Temp"
-msgstr "溫度"
-
-msgid "Firmware"
-msgstr "韌體"
-
-msgid "Disk Partitions"
-msgstr "磁碟分割區"
-
-msgid "Mounted on:"
-msgstr "掛載於："
-
-msgid "Hostname"
-msgstr "主機名稱"
-
-msgid "Desktop"
-msgstr "桌面"
-
-msgid "Window Manager"
-msgstr "視窗管理器"
-
-msgid "Shell"
-msgstr "Shell"
-
-msgid "Terminal"
-msgstr "終端機"
-
-msgid "Init System"
-msgstr "初始化系統"
-
-msgid "Session Type"
-msgstr "工作階段類型"
-
-msgid "Display Manager"
-msgstr "顯示管理器"
-
-msgid "Uptime"
-msgstr "運作時間"
-
-msgid "Processes"
-msgstr "處理程序"
-
-msgid "Packages"
-msgstr "套件"
-
-msgid "Locale"
-msgstr "區域設定"
-
-msgid "Motherboard"
-msgstr "主機板"
-
-msgid "Firmware Vendor"
-msgstr "韌體廠商"
-
-msgid "Firmware Version"
-msgstr "韌體版本"
-
-msgid "Date"
-msgstr "日期"
-
-msgid "Board Serial"
-msgstr "主機板序號"
-
-msgid "No audio devices found"
-msgstr "找不到音訊裝置"
-
-msgid "Unknown Audio Device"
-msgstr "未知音訊裝置"
-
-msgid "Connection"
-msgstr "連接"
-
-msgid "No network interfaces found"
-msgstr "找不到網路介面"
-
-msgid "Virtual Networks"
-msgstr "虛擬網路"
-
-msgid "Interface"
-msgstr "介面"
-
-msgid "Battery"
-msgstr "電池"
-
-msgid "No battery detected (Desktop system)"
-msgstr "未偵測到電池（桌上型電腦）"
-
-msgid "Condition"
-msgstr "狀況"
-
-msgid "Cycles"
-msgstr "循環次數"
-
-msgid "Voltage"
-msgstr "電壓"
-
-msgid "Min Voltage"
-msgstr "最小電壓"
-
-msgid "No Bluetooth devices found"
-msgstr "找不到藍牙裝置"
-
-msgid "Unknown Device"
-msgstr "未知裝置"
-
-msgid "Connected Devices"
-msgstr "已連線的裝置"
-
-msgid "USB Hubs & Controllers"
-msgstr "USB 集線器與控制器"
-
-msgid "No USB devices found"
-msgstr "找不到 USB 裝置"
-
-msgid "USB Hubs"
-msgstr "USB 集線器"
-
-msgid "Mode"
-msgstr "模式"
-
-msgid "No PCI devices found"
-msgstr "找不到 PCI 裝置"
-
-#, python-brace-format
-msgid "System Controllers & Bridges ({count} device)"
-msgid_plural "System Controllers & Bridges ({count} devices)"
-msgstr[0] "系統控制器與橋接器（{count} 個裝置）"
-
-msgid "Category"
-msgstr "類別"
-
-msgid "Class ID"
-msgstr "類別 ID"
-
-msgid "No webcams found"
-msgstr "找不到網路攝影機"
-
-msgid "Format"
-msgstr "格式"
-
-msgid "Colorspace"
-msgstr "色彩空間"
-
-msgid "Max FPS"
-msgstr "最大影格率"
-
-msgid "No printers configured"
-msgstr "尚未設定印表機"
-
-msgid "Printing"
-msgstr "列印"
-
-msgid "Disabled"
-msgstr "已停用"
-
-msgid "Idle"
-msgstr "閒置"
-
-msgid "Default"
-msgstr "預設"
-
-msgid "Printer Details"
-msgstr "印表機詳細資訊"
-
-msgid "No sensors detected"
-msgstr "未偵測到感測器"
-
-msgid "System Temperatures"
-msgstr "系統溫度"
-
-msgid "Fan Speeds"
-msgstr "風扇轉速"
-
-msgid "Detailed Sensor Data (sensors)"
-msgstr "詳細感測器資料（sensors）"
-
-msgid "No SDIO devices detected"
-msgstr "未偵測到 SDIO 裝置"
-
-msgid "SDIO"
-msgstr "SDIO"
-
-msgid "Mhwd driver"
-msgstr "Mhwd 驅動程式"
-
-msgid "Mhwd kernel"
-msgstr "Mhwd 核心"
-
-msgid "Cmdline"
-msgstr "命令列"
-
-msgid "ACPI Interrupts"
-msgstr "ACPI 中斷"
-
-msgid "dmesg (errors)"
-msgstr "dmesg（錯誤）"
-
-msgid "journalctl (errors)"
-msgstr "journalctl（錯誤）"
-
-msgid "No additional information available"
-msgstr "沒有其他可用資訊"
-
-msgid "Upload timed out. Please check your internet connection and try again."
-msgstr "上傳逾時。請檢查網際網路連線後再試一次。"
-
-msgid "The curl command was not found. Please install curl."
-msgstr "找不到 curl 指令。請安裝 curl。"
-
-msgid "Failed to upload the file. Please check your internet connection."
-msgstr "檔案上傳失敗。請檢查您的網際網路連線。"
-
-msgid "The server did not return a valid URL. Please try again."
-msgstr "伺服器未傳回有效的 URL。請再試一次。"
-
-msgid ""
-"The filebin.net service is temporarily under maintenance. Please try again "
-"in a few minutes or use the HTML export option."
-msgstr "filebin.net 服務暫時維護中。請在幾分鐘後再試或使用 HTML 匯出選項。"
-
-msgid ""
-"The filebin.net server is temporarily unavailable. Please try again later or "
-"use the HTML export option."
-msgstr "filebin.net 伺服器暫時無法使用。請稍後再試，或使用 HTML 匯出選項。"
-
-msgid ""
-"The filebin.net server returned an unexpected response. Please try again "
-"later or use the HTML export option."
-msgstr ""
-"filebin.net 伺服器傳回了非預期的回應。請稍後再試，或使用 HTML 匯出選項。"
-
-msgid ""
-"Upload the hardware report, without serial numbers, MAC or IP addresses, to "
-"filebin.net and print its link"
-msgstr "將不含序號、MAC 與 IP 位址的硬體報告上傳至 filebin.net，並輸出其連結"
-
-msgid ""
-"Save the hardware report, without serial numbers, MAC or IP addresses, to "
-"FILE"
-msgstr "將不含序號、MAC 與 IP 位址的硬體報告儲存至 FILE"
-
-msgid "FILE"
-msgstr "FILE"
-
-msgid ""
-"View detailed hardware information and share diagnostic reports.\n"
-"\n"
-"Collect comprehensive system data including CPU, GPU, memory, storage, "
-"network, and more. Export reports to HTML or share online."
-msgstr ""
-"檢視詳細的硬體資訊並分享診斷報告。\n"
-"\n"
-"收集全面的系統資料，包括 CPU、GPU、記憶體、儲存、網路等。將報告匯出為 HTML 或"
-"線上分享。"
-
-msgid "Special Thanks"
-msgstr "特別感謝"
-
-#, python-brace-format
-msgid ""
-"<p>Big Hardware Info {version} - Complete Rewrite:</p><ul><li>Comprehensive "
-"hardware detection</li><li>Export to HTML with modern design</li><li>Online "
-"sharing via filebin.net</li><li>Syntax highlighting for system files</"
-"li><li>USB/PCIe device distinction</li></ul>"
-msgstr ""
-"<p>Big Hardware Info {version} - 全面改寫：</p><ul><li>全面的硬體偵測</"
-"li><li>以現代化設計匯出為 HTML</li><li>透過 filebin.net 線上分享</li><li>系統"
-"檔案語法突顯</li><li>區分 USB/PCIe 裝置</li></ul>"
-
-msgid "Summary"
-msgstr "摘要"
-
-msgid "Overview of main hardware"
-msgstr "主要硬體概覽"
-
-msgid "AI Help"
-msgstr "AI 協助"
-
-msgid "Pre-built prompts to ask an AI chatbot for help"
-msgstr "向 AI 聊天機器人求助的現成提示詞"
-
-msgid "Processor"
-msgstr "處理器"
-
-msgid "CPU information"
-msgstr "CPU 資訊"
-
-msgid "Graphics"
-msgstr "圖形"
-
-msgid "Video card information"
-msgstr "顯示卡資訊"
-
-msgid "Webcams"
-msgstr "網路攝影機"
-
-msgid "Camera devices"
-msgstr "攝影機裝置"
-
-msgid "Motherboard and BIOS information"
-msgstr "主機板與 BIOS 資訊"
-
-msgid "Memory"
-msgstr "記憶體"
-
-msgid "RAM information"
-msgstr "記憶體資訊"
-
-msgid "Audio"
-msgstr "音訊"
-
-msgid "Sound devices"
-msgstr "音訊裝置"
-
-msgid "Network"
-msgstr "網路"
-
-msgid "Network devices and connections"
-msgstr "網路裝置與連線"
-
-msgid "Storage"
-msgstr "儲存"
-
-msgid "Storage devices"
-msgstr "儲存裝置"
-
-msgid "Battery status"
-msgstr "電池狀態"
-
-msgid "Bluetooth"
-msgstr "藍牙"
-
-msgid "Bluetooth devices"
-msgstr "藍牙裝置"
-
-msgid "USB Components"
-msgstr "USB 元件"
-
-msgid "USB devices"
-msgstr "USB 裝置"
-
-msgid "PCI Devices"
-msgstr "PCI 裝置"
-
-msgid "PCI devices"
-msgstr "PCI 裝置"
-
-msgid "System"
-msgstr "系統"
-
-msgid "System information"
-msgstr "系統資訊"
-
-msgid "Printers"
-msgstr "印表機"
-
-msgid "Printer devices"
-msgstr "列印裝置"
-
-msgid "Sensors"
-msgstr "感測器"
-
-msgid "Temperature and fan sensors"
-msgstr "溫度與風扇感測器"
-
-msgid "More Info"
-msgstr "更多資訊"
-
-msgid "Raw system data and logs"
-msgstr "原始系統資料與日誌"
-
-msgid "Collecting Administrator Data"
-msgstr "正在收集需要管理員權限的資料"
-
-msgid "Reading the hardware details only the administrator can see..."
-msgstr "正在讀取只有管理員才能檢視的硬體詳細資訊..."
-
-msgid "Hide"
-msgstr "隱藏"
-
-msgid "Admin data collected successfully"
-msgstr "已成功收集管理員資料"
-
-msgid "Failed to collect admin data"
-msgstr "無法收集管理員資料"
-
-msgid "Admin Access Unavailable"
-msgstr "無法取得管理員權限"
-
-msgid "The pkexec command is not available on this system."
-msgstr "此系統上沒有 pkexec 指令。"
-
-msgid "OK"
-msgstr "確定"
-
-msgid "Copy to clipboard"
-msgstr "複製到剪貼簿"
-
-msgid "Share Report Online"
-msgstr "線上分享報告"
-
-msgid ""
-"Your hardware report will be uploaded to filebin.net, a public file hosting "
-"service.\n"
-"\n"
-"The generated link will be publicly accessible for 7 days."
-msgstr ""
-"您的硬體報告將上傳到 filebin.net，這是公開的檔案託管服務。\n"
-"\n"
-"產生的連結在 7 天內可公開存取。"
-
-msgid "Export Hardware Report"
-msgstr "匯出硬體報告"
-
-msgid "Your hardware report will be saved as an HTML file."
-msgstr "您的硬體報告將儲存為 HTML 檔案。"
-
-msgid ""
-"Sensitive data (serial numbers, MAC addresses) can be included. For privacy, "
-"it's recommended to exclude them when sharing."
-msgstr ""
-"可以包含敏感資料（序號、MAC 位址）。為保護隱私，建議分享時排除這些資料。"
-
-msgid "Include sensitive information"
-msgstr "包含敏感資訊"
-
-msgid "Cancel"
-msgstr "取消"
-
-msgid "Share"
-msgstr "分享"
-
-msgid "Export"
-msgstr "匯出"
-
-msgid "HTML files"
-msgstr "HTML 檔案"
-
-msgid "Uploading Report"
-msgstr "正在上傳報告"
-
-msgid "Generating and uploading your hardware report..."
-msgstr "正在產生並上傳您的硬體報告..."
-
-msgid "Could not collect the data that needs administrator access."
-msgstr "無法收集需要管理員權限的資料。"
-
-msgid "Nothing Was Shared"
-msgstr "未分享任何內容"
-
-msgid "Close"
-msgstr "關閉"
-
-msgid "Report Uploaded Successfully"
-msgstr "報告上傳成功"
-
-msgid "Your report has been uploaded. The link is available for 7 days."
-msgstr "您的報告已上傳。連結有效期為 7 天。"
-
-msgid "Copy URL to clipboard"
-msgstr "複製網址到剪貼簿"
-
-msgid "Tip: Click the copy button or select the URL to copy it."
-msgstr "提示：點選複製按鈕，或選取網址來複製。"
-
-msgid "Open in Browser"
-msgstr "在瀏覽器中開啟"
-
-msgid "Upload Failed"
-msgstr "上傳失敗"
-
-msgid ""
-"Could not upload the report:\n"
-"\n"
-msgstr ""
-"無法上傳報告：\n"
-"\n"
-
-msgid "Exporting Report"
-msgstr "正在匯出報告"
-
-msgid "Collecting the hardware data and writing the report..."
-msgstr "正在收集硬體資料並產生報告..."
-
-msgid "Export Failed"
-msgstr "匯出失敗"
-
-msgid ""
-"Could not export the report:\n"
-"\n"
-msgstr ""
-"無法匯出報告：\n"
-"\n"
-
-msgid "Report Exported"
-msgstr "報告已匯出"
-
-msgid ""
-"Report saved successfully to:\n"
-"\n"
-msgstr ""
-"報告已成功儲存到：\n"
-"\n"
-
-msgid "Failed to open browser"
-msgstr "無法開啟瀏覽器"
-
-msgid "About"
-msgstr "關於"
-
-msgid "Categories"
-msgstr "類別"
-
-msgid "Refresh hardware information (Ctrl+R)"
-msgstr "重新整理硬體資訊 (Ctrl+R)"
-
-msgid "Collect restricted data (requires admin)"
-msgstr "收集受限資料（需要管理員權限）"
-
-msgid "Search..."
-msgstr "搜尋..."
-
-msgid "Export Report"
-msgstr "匯出報告"
-
-msgid "Share Online"
-msgstr "線上分享"
-
-msgid "Main Menu"
-msgstr "主選單"
-
-msgid "Collecting hardware information..."
-msgstr "正在收集硬體資訊..."
-
-msgid "Opening in browser..."
-msgstr "正在瀏覽器中開啟..."
-
-msgid "Copied:"
-msgstr "已複製："
-
-msgid "Copied to clipboard"
-msgstr "已複製到剪貼簿"
-
-msgid "Requires Administrator"
-msgstr "需要管理員權限"
-
-#, python-brace-format
-msgid "Click to run as administrator and show {field}"
-msgstr "點選以管理員身分執行並顯示 {field}"
-
-msgid "Administrator Access Required"
-msgstr "需要管理員存取權限"
-
-msgid ""
-"Some hardware information requires administrator privileges to access. Do "
-"you want to reload with elevated access?"
-msgstr "某些硬體資訊需要管理員權限才能存取。要以管理員權限重新載入嗎？"
-
-msgid "Reload as Admin"
-msgstr "以管理員身分重新載入"
-
-msgid "Copy category data to clipboard"
-msgstr "將類別資料複製到剪貼簿"
-
-msgid "No data to copy"
-msgstr "沒有可複製的資料"
-
-msgid "Data copied to clipboard"
-msgstr "資料已複製到剪貼簿"
-
-#, python-format
-msgid "Show prompt list (%d available)"
-msgstr "顯示提示詞清單（%d 個可用）"
-
-msgid "AI Help — Ready Prompts"
-msgstr "AI 協助 — 現成提示詞"
-
-#, python-format
-msgid ""
-"%(n)d ready prompts for common Linux desktop issues (Wi-Fi, suspend, GPU, "
-"audio, updates…). Click a row to review and copy. Replies in %(lang)s; "
-"sensitive data (MAC, IP, serial) is removed before sharing."
-msgstr ""
-"%(n)d 個現成提示詞，涵蓋常見的 Linux 桌面問題（Wi-Fi、暫停、GPU、音訊、更"
-"新…）。點選一列即可檢視並複製。回覆語言為 %(lang)s；分享前會移除敏感資料"
-"（MAC、IP、序號）。"
-
-msgid "Filter prompts (e.g. wifi, suspend, nvidia, pacman)…"
-msgstr "篩選提示詞（例如 wifi、暫停、nvidia、pacman）…"
-
-msgid "Copy prompt to clipboard"
-msgstr "將提示詞複製到剪貼簿"
-
-msgid "Open editor / preview"
-msgstr "開啟編輯器 / 預覽"
-
-#, python-format
-msgid "Edit the <fill in> placeholders, then press Copy. Reply in %(lang)s."
-msgstr "編輯 <fill in> 預留位置，然後按「複製」。回覆語言：%(lang)s。"
-
-msgid "Reset"
-msgstr "重設"
-
-msgid "Restore the original template"
-msgstr "還原原始範本"
-
-msgid "Copy"
-msgstr "複製"
-
-msgid "Charging"
-msgstr "充電中"
-
-msgid "Discharging"
-msgstr "放電中"
-
-msgid "Full"
-msgstr "已充飽"
-
-msgid "Not charging"
-msgstr "未充電"
-
-msgid "No Bluetooth devices detected"
-msgstr "未偵測到藍牙裝置"
-
-msgid "Unknown Bluetooth Device"
-msgstr "未知的藍牙裝置"
-
-msgid "info"
-msgstr "資訊"
-
-msgid "View device info on Linux Hardware Database"
-msgstr "在 Linux 硬體資料庫中檢視裝置資訊"
-
-msgid "No motherboard information available"
-msgstr "沒有可用的主機板資訊"
-
-msgid "BIOS Vendor"
-msgstr "BIOS 廠商"
-
-msgid "BIOS Version"
-msgstr "BIOS 版本"
-
-msgid "BIOS Date"
-msgstr "BIOS 日期"
-
-msgid "UUID"
-msgstr "UUID"
-
-msgid "No PCI devices detected"
-msgstr "未偵測到 PCI 裝置"
-
-msgid "Hardware Devices"
-msgstr "硬體裝置"
-
-msgid "Rev"
-msgstr "修訂版"
-
-msgid "Kernel Module"
-msgstr "核心模組"
-
-#, python-format
-msgid "Bus: %s"
-msgstr "匯流排：%s"
-
-#, python-format
-msgid "Class: %s"
-msgstr "類別：%s"
-
-msgid "Configure printers in System Settings"
-msgstr "在系統設定中設定印表機"
-
-msgid "No sensor data available"
-msgstr "沒有可用的感測器資料"
-
-msgid ""
-"Save a complete HTML report of your hardware to share with support or keep "
-"for reference."
-msgstr "將完整的硬體 HTML 報告儲存下來，以便分享給支援人員或留存參考。"
-
-msgid ""
-"Upload your hardware report to get a shareable link for forums or support "
-"tickets."
-msgstr "上傳硬體報告以取得可分享的連結，用於論壇或支援請求。"
-
-msgid "Used"
-msgstr "已使用"
-
-msgid "Free"
-msgstr "可用"
-
-msgid "=== Usage Overview ==="
-msgstr "=== 使用量概覽 ==="
-
-msgid "  Used:"
-msgstr "  已使用："
-
-msgid "  Usage:"
-msgstr "  使用率："
-
-msgid "  Size:"
-msgstr "  大小："
-
-msgid "  Free:"
-msgstr "  可用："
-
-msgid "=== System Info ==="
-msgstr "=== 系統資訊 ==="
-
-msgid "Distro:"
-msgstr "發行版："
-
-msgid "Video:"
-msgstr "顯示卡："
-
-msgid "Install Date:"
-msgstr "安裝日期："
-
-msgid "Kernel:"
-msgstr "核心："
-
-msgid "No system information available"
-msgstr "沒有可用的系統資訊"
-
-msgid "Compilers"
-msgstr "編譯器"
-
-msgid "Flatpak Packages"
-msgstr "Flatpak 套件"
-
-msgid "Linux"
-msgstr "Linux"
-
-msgid "Top Processes"
-msgstr "最耗資源的處理程序"
-
-msgid "CPU Usage"
-msgstr "CPU 使用率"
-
-msgid "Packages & Repositories"
-msgstr "套件與軟體庫"
-
-msgid "Active Repositories"
-msgstr "已啟用的軟體庫"
-
-msgid "Name"
-msgstr "名稱"
-
-msgid "Class"
-msgstr "類別"
-
-msgid "Ports"
-msgstr "連接埠"
-
-msgid "Device ID"
-msgstr "裝置 ID"
-
-msgid "Bus"
-msgstr "匯流排"
-
-msgid "Hub"
-msgstr "集線器"
-
-#, python-brace-format
-msgid "{count} port"
-msgid_plural "{count} ports"
-msgstr[0] "{count} 個連接埠"
-
-#, python-brace-format
-msgid "System USB Controllers ({count} device)"
-msgid_plural "System USB Controllers ({count} devices)"
-msgstr[0] "系統 USB 控制器（{count} 個裝置）"
-
-msgid "No webcams detected"
-msgstr "未偵測到網路攝影機"
-
-msgid ""
-"View device info on Linux Hardware Database\n"
-"See driver compatibility and troubleshooting tips"
-msgstr ""
-"在 Linux 硬體資料庫中檢視裝置資訊\n"
-"查看驅動程式相容性與疑難排解提示"
-
-#, python-format
-msgid "Driver: %s"
-msgstr "驅動程式：%s"
-
-#, python-format
-msgid "Search Results for \"%s\""
-msgstr "「%s」的搜尋結果"
-
-msgid "System Memory"
-msgstr "系統記憶體"
-
-msgid "Part Number"
-msgstr "零件編號"
-
-msgid "System Information"
-msgstr "系統資訊"
-
-#, python-format
-msgid "Interface: %s"
-msgstr "介面：%s"
-
-#, python-format
-msgid "Size: %s"
-msgstr "大小：%s"
-
-msgid "Distribution"
-msgstr "發行版"
-
-#, python-format
-msgid "Kernel: %s"
-msgstr "核心：%s"
-
-msgid "No results found"
-msgstr "找不到結果"
-
-msgid "Try a different search term"
-msgstr "請嘗試其他搜尋字詞"
-
-msgid "Copy content to clipboard"
-msgstr "複製內容到剪貼簿"
-
-#, python-format
-msgid "... %d more line hidden"
-msgid_plural "... %d more lines hidden"
-msgstr[0] "... 另有 %d 行已隱藏"
-
-msgid "Show all"
-msgstr "顯示全部"
-
-msgid "Show less"
-msgstr "顯示較少"
-
-#, python-format
-msgid "Showing all %d line"
-msgid_plural "Showing all %d lines"
-msgstr[0] "顯示全部 %d 行"
-
-msgid "No audio information available"
-msgstr "沒有可用的音訊資訊"
-
-msgid "USB"
-msgstr "USB"
-
-msgid "PCIe"
-msgstr "PCIe"
-
-msgid "Copy device info"
-msgstr "複製裝置資訊"
-
-msgid "No data available"
-msgstr "沒有可用資料"
-
-msgid "No CPU information available"
-msgstr "沒有可用的 CPU 資訊"
-
-msgid "Copy CPU info"
-msgstr "複製 CPU 資訊"
-
-msgid "Bogomips"
-msgstr "BogoMIPS"
-
-msgid "=== Processor ==="
-msgstr "=== 處理器 ==="
-
-msgid "Model:"
-msgstr "型號："
-
-msgid "Cores/Threads:"
-msgstr "核心/執行緒："
-
-msgid "Architecture:"
-msgstr "架構："
-
-msgid "Bits:"
-msgstr "位元："
-
-msgid "Max Speed:"
-msgstr "最大速度："
-
-msgid "L3 Cache:"
-msgstr "L3 快取："
-
-msgid "No disk information available"
-msgstr "沒有可用的磁碟資訊"
-
-msgid "Mounted Partitions"
-msgstr "已掛載的分割區"
-
-msgid "Mounted at"
-msgstr "掛載於"
-
-msgid "No GPU information available"
-msgstr "沒有可用的 GPU 資訊"
-
-msgid "No GPU devices found"
-msgstr "找不到 GPU 裝置"
-
-msgid "DPI"
-msgstr "DPI"
-
-msgid "GPU"
-msgstr "GPU"
-
-msgid "Device Type"
-msgstr "裝置類型"
-
-msgid "No memory information available"
-msgstr "沒有可用的記憶體資訊"
-
-msgid "Total Memory:"
-msgstr "總記憶體："
-
-msgid "Copy memory info"
-msgstr "複製記憶體資訊"
-
-msgid "used"
-msgstr "已使用"
-
-msgid "ECC"
-msgstr "ECC"
-
-msgid "Swap / ZRAM"
-msgstr "交換空間 / ZRAM"
-
-msgid "Kernel Settings"
-msgstr "核心設定"
-
-msgid "Swappiness"
-msgstr "Swappiness"
-
-msgid "Cache Pressure"
-msgstr "快取壓力"
-
-msgid "ZSwap"
-msgstr "ZSwap"
-
-msgid "Compressor"
-msgstr "壓縮演算法"
-
-msgid "Priority:"
-msgstr "優先順序："
-
-msgid "Compression:"
-msgstr "壓縮："
-
-msgid "Device:"
-msgstr "裝置："
-
-msgid "=== Memory ==="
-msgstr "=== 記憶體 ==="
-
-msgid "Usage:"
-msgstr "使用率："
-
-msgid "Capacity:"
-msgstr "容量："
-
-msgid "Modules:"
-msgstr "模組："
-
-msgid "Slots:"
-msgstr "插槽："
-
-msgid "No network information available"
-msgstr "沒有可用的網路資訊"
-
-msgid "No network devices found"
-msgstr "找不到網路裝置"
-
-msgid "Unknown Network Device"
-msgstr "未知網路裝置"
-
-msgid "MAC"
-msgstr "MAC"
-
-msgid "IPv4"
-msgstr "IPv4"
-
-msgid "IPv6"
-msgstr "IPv6"
-
-#, python-brace-format
-msgid "Virtual Networks ({count})"
-msgstr "虛擬網路（{count}）"
-
-msgid "Virtual"
-msgstr "虛擬"
-
-msgid "Type:"
-msgstr "類型："
-
-msgid "Driver:"
-msgstr "驅動程式："
-
-msgid "MAC:"
-msgstr "MAC："
-
-msgid "IPv4:"
-msgstr "IPv4："
-
-msgid "IPv6:"
-msgstr "IPv6："
-
-msgid "Speed:"
-msgstr "速度："
-
-msgid "Bus ID:"
-msgstr "匯流排 ID："
-
 msgid "=== AI Support Context ==="
 msgstr "=== AI 支援背景資訊 ==="
+
+msgid "Generated"
+msgstr "產生時間"
 
 msgid "Paste this below your problem description."
 msgstr "請將此內容貼在問題描述下方。"
 
-msgid "[System]"
-msgstr "[系統]"
+msgid "System"
+msgstr "系統"
 
-msgid "Desktop:"
-msgstr "桌面環境："
+msgid "Distro"
+msgstr "發行版"
 
-msgid "Package Manager:"
-msgstr "套件管理器："
+msgid "Kernel"
+msgstr "核心"
 
-msgid "Uptime:"
-msgstr "運作時間："
+msgid "Desktop"
+msgstr "桌面"
 
-msgid "[Hardware]"
-msgstr "[硬體]"
+msgid "Package Manager"
+msgstr "套件管理器"
 
-msgid "CPU:"
-msgstr "CPU："
+msgid "Install Date"
+msgstr "安裝日期"
 
-msgid "RAM:"
-msgstr "RAM："
+msgid "Uptime"
+msgstr "運作時間"
 
-msgid "GPU:"
-msgstr "GPU："
+msgid "Hardware"
+msgstr "硬體"
 
-#, python-format
-msgid "GPU#%d:"
-msgstr "GPU#%d："
+msgid "CPU"
+msgstr "CPU"
 
-msgid "Display:"
-msgstr "顯示伺服器："
+msgid "RAM"
+msgstr "RAM"
 
-msgid "OpenGL:"
-msgstr "OpenGL："
+msgid "GPU"
+msgstr "GPU"
 
-msgid "Disk:"
-msgstr "磁碟："
+msgid "Display"
+msgstr "顯示"
 
-msgid "Root:"
-msgstr "根分割區："
+msgid "OpenGL"
+msgstr "OpenGL"
 
-msgid "Audio Server:"
-msgstr "音訊伺服器："
+msgid "Disk"
+msgstr "磁碟"
 
-msgid "Battery:"
-msgstr "電池："
+msgid "Root Partition"
+msgstr "根分割區"
 
-msgid "Machine:"
-msgstr "機型："
+msgid "Audio Server"
+msgstr "音訊伺服器"
 
-msgid "[Network & Bluetooth]"
-msgstr "[網路與藍牙]"
+msgid "Battery"
+msgstr "電池"
 
-msgid "Bluetooth:"
-msgstr "藍牙："
+msgid "Machine"
+msgstr "機型"
+
+msgid "Network & Bluetooth"
+msgstr "網路與藍牙"
+
+msgid "Bluetooth"
+msgstr "藍牙"
 
 msgid "Wi-Fi"
 msgstr "無線網路"
@@ -1377,14 +91,17 @@ msgstr "無線網路"
 msgid "Ethernet"
 msgstr "乙太網路"
 
-msgid "[Drivers]"
-msgstr "[驅動程式]"
+msgid "Network"
+msgstr "網路"
+
+msgid "Drivers"
+msgstr "驅動程式"
 
 msgid "mhwd:"
 msgstr "mhwd："
 
-msgid "Kernels:"
-msgstr "核心："
+msgid "Kernels"
+msgstr "核心"
 
 msgid "[PCI Bus — lspci]"
 msgstr "[PCI 匯流排 — lspci]"
@@ -1398,9 +115,6 @@ msgstr "[最近錯誤 — dmesg]"
 msgid "[Recent Errors — journal]"
 msgstr "[最近錯誤 — 日誌]"
 
-msgid "Network & Bluetooth"
-msgstr "網路與藍牙"
-
 msgid "Wi-Fi, Ethernet, Bluetooth pairing/audio."
 msgstr "Wi-Fi、乙太網路、藍牙配對/音訊。"
 
@@ -1409,6 +123,9 @@ msgstr "圖形與顯示"
 
 msgid "GPU drivers, hybrid graphics, scaling, multi-monitor."
 msgstr "GPU 驅動程式、混合顯示卡、縮放、多螢幕。"
+
+msgid "Audio"
+msgstr "音訊"
 
 msgid "Sound, microphone, PipeWire/PulseAudio."
 msgstr "聲音、麥克風、PipeWire/PulseAudio。"
@@ -1628,3 +345,1052 @@ msgstr "一般問題（完整快照）"
 
 msgid "Anything not covered — includes full report"
 msgstr "其他未涵蓋的問題 — 附完整報告"
+
+msgid "Skip to content"
+msgstr "跳至內容"
+
+msgid "Hardware Report"
+msgstr "硬體報告"
+
+msgid "Search sections..."
+msgstr "搜尋區段..."
+
+msgid "Visit BigLinux website"
+msgstr "造訪 BigLinux 網站"
+
+msgid "Main Navigation"
+msgstr "主要導覽"
+
+msgid ""
+"View device info on Linux Hardware Database\n"
+"See driver compatibility and troubleshooting tips"
+msgstr ""
+"在 Linux 硬體資料庫中檢視裝置資訊\n"
+"查看驅動程式相容性與疑難排解提示"
+
+msgid "info"
+msgstr "資訊"
+
+msgid "Usage Overview"
+msgstr "使用量概覽"
+
+msgid "Memory RAM"
+msgstr "記憶體 RAM"
+
+msgid "Used"
+msgstr "已使用"
+
+msgid "Size"
+msgstr "大小"
+
+msgid "Free"
+msgstr "可用"
+
+msgid "System Info"
+msgstr "系統資訊"
+
+msgid "Video"
+msgstr "顯示卡"
+
+msgid "Cache"
+msgstr "快取"
+
+msgid "Technical Details"
+msgstr "技術細節"
+
+msgid "Thread"
+msgstr "執行緒"
+
+msgid "Thread Speeds"
+msgstr "執行緒速度"
+
+msgid "CPU Flags"
+msgstr "CPU 旗標"
+
+msgid "CPU Vulnerabilities"
+msgstr "CPU 漏洞"
+
+msgid "Advanced Information"
+msgstr "進階資訊"
+
+msgid "No graphics devices found"
+msgstr "找不到圖形裝置"
+
+msgid "Unknown GPU"
+msgstr "未知 GPU"
+
+msgid "Monitors"
+msgstr "螢幕"
+
+msgid "N/A"
+msgstr "N/A"
+
+msgid "Memory Usage"
+msgstr "記憶體使用量"
+
+msgid "Total"
+msgstr "總計"
+
+msgid "General Information"
+msgstr "基本資訊"
+
+msgid "Memory Modules"
+msgstr "記憶體模組"
+
+msgid "No storage drives found"
+msgstr "找不到儲存磁碟機"
+
+msgid "Total Storage"
+msgstr "總儲存空間"
+
+msgid "Storage Devices"
+msgstr "儲存裝置"
+
+msgid "Unknown Drive"
+msgstr "未知磁碟機"
+
+msgid "Disk Partitions"
+msgstr "磁碟分割區"
+
+msgid "No audio devices found"
+msgstr "找不到音訊裝置"
+
+msgid "No network interfaces found"
+msgstr "找不到網路介面"
+
+#, python-brace-format
+msgid "Virtual Networks ({count})"
+msgstr "虛擬網路（{count}）"
+
+msgid "No battery detected (Desktop system)"
+msgstr "未偵測到電池（桌上型電腦）"
+
+msgid "No Bluetooth devices found"
+msgstr "找不到藍牙裝置"
+
+msgid "Connected Devices"
+msgstr "已連線的裝置"
+
+msgid "USB Hubs & Controllers"
+msgstr "USB 集線器與控制器"
+
+msgid "No USB devices found"
+msgstr "找不到 USB 裝置"
+
+#, python-brace-format
+msgid "System USB Controllers ({count} device)"
+msgid_plural "System USB Controllers ({count} devices)"
+msgstr[0] "系統 USB 控制器（{count} 個裝置）"
+
+msgid "No PCI devices found"
+msgstr "找不到 PCI 裝置"
+
+#, python-brace-format
+msgid "System Controllers & Bridges ({count} device)"
+msgid_plural "System Controllers & Bridges ({count} devices)"
+msgstr[0] "系統控制器與橋接器（{count} 個裝置）"
+
+msgid "No webcams found"
+msgstr "找不到網路攝影機"
+
+msgid "No printers configured"
+msgstr "尚未設定印表機"
+
+msgid "Printing"
+msgstr "列印"
+
+msgid "Disabled"
+msgstr "已停用"
+
+msgid "Idle"
+msgstr "閒置"
+
+msgid "Default"
+msgstr "預設"
+
+msgid "Printer Details"
+msgstr "印表機詳細資訊"
+
+msgid "No sensors detected"
+msgstr "未偵測到感測器"
+
+msgid "System Temperatures"
+msgstr "系統溫度"
+
+msgid "Fan Speeds"
+msgstr "風扇轉速"
+
+msgid "Detailed Sensor Data (sensors)"
+msgstr "詳細感測器資料（sensors）"
+
+msgid "No additional information available"
+msgstr "沒有其他可用資訊"
+
+msgid "Mounted on"
+msgstr "掛載於"
+
+msgid "Upload timed out. Please check your internet connection and try again."
+msgstr "上傳逾時。請檢查網際網路連線後再試一次。"
+
+msgid "The curl command was not found. Please install curl."
+msgstr "找不到 curl 指令。請安裝 curl。"
+
+msgid "Failed to upload the file. Please check your internet connection."
+msgstr "檔案上傳失敗。請檢查您的網際網路連線。"
+
+msgid "The server did not return a valid URL. Please try again."
+msgstr "伺服器未傳回有效的 URL。請再試一次。"
+
+msgid ""
+"The filebin.net service is temporarily under maintenance. Please try again "
+"in a few minutes or use the HTML export option."
+msgstr "filebin.net 服務暫時維護中。請在幾分鐘後再試或使用 HTML 匯出選項。"
+
+msgid ""
+"The filebin.net server is temporarily unavailable. Please try again later or "
+"use the HTML export option."
+msgstr "filebin.net 伺服器暫時無法使用。請稍後再試，或使用 HTML 匯出選項。"
+
+msgid ""
+"The filebin.net server returned an unexpected response. Please try again "
+"later or use the HTML export option."
+msgstr ""
+"filebin.net 伺服器傳回了非預期的回應。請稍後再試，或使用 HTML 匯出選項。"
+
+#, python-brace-format
+msgid "{label}:"
+msgstr "{label}："
+
+msgid ""
+"Upload the hardware report, without serial numbers, MAC or IP addresses, to "
+"filebin.net and print its link"
+msgstr "將不含序號、MAC 與 IP 位址的硬體報告上傳至 filebin.net，並輸出其連結"
+
+msgid ""
+"Save the hardware report, without serial numbers, MAC or IP addresses, to "
+"FILE"
+msgstr "將不含序號、MAC 與 IP 位址的硬體報告儲存至 FILE"
+
+msgid "FILE"
+msgstr "FILE"
+
+msgid ""
+"View detailed hardware information and share diagnostic reports.\n"
+"\n"
+"Collect comprehensive system data including CPU, GPU, memory, storage, "
+"network, and more. Export reports to HTML or share online."
+msgstr ""
+"檢視詳細的硬體資訊並分享診斷報告。\n"
+"\n"
+"收集全面的系統資料，包括 CPU、GPU、記憶體、儲存、網路等。將報告匯出為 HTML 或"
+"線上分享。"
+
+msgid "Special Thanks"
+msgstr "特別感謝"
+
+#, python-brace-format
+msgid ""
+"<p>Big Hardware Info {version} - Complete Rewrite:</p><ul><li>Comprehensive "
+"hardware detection</li><li>Export to HTML with modern design</li><li>Online "
+"sharing via filebin.net</li><li>Syntax highlighting for system files</"
+"li><li>USB/PCIe device distinction</li></ul>"
+msgstr ""
+"<p>Big Hardware Info {version} - 全面改寫：</p><ul><li>全面的硬體偵測</"
+"li><li>以現代化設計匯出為 HTML</li><li>透過 filebin.net 線上分享</li><li>系統"
+"檔案語法突顯</li><li>區分 USB/PCIe 裝置</li></ul>"
+
+msgid "Summary"
+msgstr "摘要"
+
+msgid "AI Help"
+msgstr "AI 協助"
+
+msgid "Processor"
+msgstr "處理器"
+
+msgid "Graphics"
+msgstr "圖形"
+
+msgid "Webcams"
+msgstr "網路攝影機"
+
+msgid "Motherboard"
+msgstr "主機板"
+
+msgid "Memory"
+msgstr "記憶體"
+
+msgid "Storage"
+msgstr "儲存"
+
+msgid "USB Components"
+msgstr "USB 元件"
+
+msgid "PCI Devices"
+msgstr "PCI 裝置"
+
+msgid "Printers"
+msgstr "印表機"
+
+msgid "Sensors"
+msgstr "感測器"
+
+msgid "More Info"
+msgstr "更多資訊"
+
+msgid "Unknown Device"
+msgstr "未知裝置"
+
+msgid "Category"
+msgstr "類別"
+
+msgid "Driver"
+msgstr "驅動程式"
+
+msgid "Kernel Module"
+msgstr "核心模組"
+
+msgid "Class ID"
+msgstr "類別 ID"
+
+msgid "Bus ID"
+msgstr "匯流排 ID"
+
+msgid "Chip ID"
+msgstr "晶片 ID"
+
+msgid "Rev"
+msgstr "修訂版"
+
+#, python-format
+msgid "%(cores)s cores, %(threads)s threads"
+msgstr "%(cores)s 核心，%(threads)s 執行緒"
+
+#, python-format
+msgid "%(base)s/%(boost)s MHz (base/boost)"
+msgstr "%(base)s/%(boost)s MHz（基礎/加速）"
+
+#, python-format
+msgid "Max: %s MHz"
+msgstr "最高：%s MHz"
+
+msgid "Cores"
+msgstr "核心"
+
+msgid "Architecture"
+msgstr "架構"
+
+msgid "Bits"
+msgstr "位元"
+
+msgid "Speed"
+msgstr "速度"
+
+msgid "Generation"
+msgstr "世代"
+
+msgid "Process"
+msgstr "製程"
+
+msgid "Built"
+msgstr "推出年份"
+
+msgid "Scaling"
+msgstr "頻率調節"
+
+msgid "Type"
+msgstr "類型"
+
+msgid "Family"
+msgstr "家族"
+
+msgid "Model ID"
+msgstr "型號 ID"
+
+msgid "Stepping"
+msgstr "步進"
+
+msgid "Microcode"
+msgstr "微碼"
+
+msgid "Shared"
+msgstr "共用"
+
+msgid "Vendor"
+msgstr "廠商"
+
+msgid "Driver Version"
+msgstr "驅動程式版本"
+
+msgid "Video Memory"
+msgstr "顯示記憶體"
+
+msgid "Active Ports"
+msgstr "使用中的連接埠"
+
+msgid "Empty Ports"
+msgstr "未使用的連接埠"
+
+msgid "Monitor"
+msgstr "螢幕"
+
+msgid "Model"
+msgstr "型號"
+
+msgid "Resolution"
+msgstr "解析度"
+
+msgid "Refresh Rate"
+msgstr "更新率"
+
+msgid "Diagonal"
+msgstr "對角線"
+
+msgid "Aspect Ratio"
+msgstr "長寬比"
+
+msgid "Gamma"
+msgstr "Gamma"
+
+msgid "Built Year"
+msgstr "製造年份"
+
+msgid "Max Resolution"
+msgstr "最大解析度"
+
+msgid "Min Resolution"
+msgstr "最小解析度"
+
+msgid "Serial"
+msgstr "序號"
+
+msgid "Mapped"
+msgstr "對應"
+
+msgid "Version"
+msgstr "版本"
+
+msgid "Layers"
+msgstr "層"
+
+msgid "Device"
+msgstr "裝置"
+
+msgid "Device Type"
+msgstr "裝置類型"
+
+msgid "Display Server"
+msgstr "顯示伺服器"
+
+msgid "With"
+msgstr "搭配"
+
+msgid "Compositor"
+msgstr "合成器"
+
+msgid "Driver Loaded"
+msgstr "驅動程式已載入"
+
+msgid "Compatibility"
+msgstr "相容性"
+
+msgid "GLX Version"
+msgstr "GLX 版本"
+
+msgid "Direct Render"
+msgstr "直接渲染"
+
+msgid "Renderer"
+msgstr "渲染器"
+
+msgid "Platforms"
+msgstr "平台"
+
+msgid "Capacity"
+msgstr "容量"
+
+msgid "Modules"
+msgstr "模組"
+
+msgid "Slots"
+msgstr "插槽"
+
+msgid "Max Module Size"
+msgstr "最大模組大小"
+
+#, python-format
+msgid "%(actual)s (Spec: %(spec)s)"
+msgstr "%(actual)s（規格：%(spec)s）"
+
+msgid "Unknown"
+msgstr "未知"
+
+msgid "Slot"
+msgstr "插槽"
+
+msgid "Volts"
+msgstr "伏特"
+
+msgid "Manufacturer"
+msgstr "製造商"
+
+msgid "Part Number"
+msgstr "零件編號"
+
+msgid "Lanes"
+msgstr "通道"
+
+msgid "Temp"
+msgstr "溫度"
+
+msgid "Firmware"
+msgstr "韌體"
+
+msgid "Hostname"
+msgstr "主機名稱"
+
+msgid "Window Manager"
+msgstr "視窗管理器"
+
+msgid "Shell"
+msgstr "Shell"
+
+msgid "Terminal"
+msgstr "終端機"
+
+msgid "Init System"
+msgstr "初始化系統"
+
+msgid "Session Type"
+msgstr "工作階段類型"
+
+msgid "Display Manager"
+msgstr "顯示管理器"
+
+msgid "Processes"
+msgstr "處理程序"
+
+msgid "Packages"
+msgstr "套件"
+
+msgid "Locale"
+msgstr "區域設定"
+
+msgid "BIOS Vendor"
+msgstr "BIOS 廠商"
+
+msgid "BIOS Version"
+msgstr "BIOS 版本"
+
+msgid "BIOS Date"
+msgstr "BIOS 日期"
+
+msgid "Board Serial"
+msgstr "主機板序號"
+
+msgid "Charging"
+msgstr "充電中"
+
+msgid "Discharging"
+msgstr "放電中"
+
+msgid "Full"
+msgstr "已充飽"
+
+msgid "Not charging"
+msgstr "未充電"
+
+msgid "Condition"
+msgstr "狀況"
+
+msgid "Cycles"
+msgstr "循環次數"
+
+msgid "Voltage"
+msgstr "電壓"
+
+msgid "Min Voltage"
+msgstr "最小電壓"
+
+msgid "Unknown Audio Device"
+msgstr "未知音訊裝置"
+
+msgid "Unknown Network Device"
+msgstr "未知網路裝置"
+
+msgid "Interface"
+msgstr "介面"
+
+msgid "Unknown Bluetooth Device"
+msgstr "未知的藍牙裝置"
+
+msgid "Class"
+msgstr "類別"
+
+msgid "Mode"
+msgstr "模式"
+
+msgid "Ports"
+msgstr "連接埠"
+
+msgid "Power"
+msgstr "功耗"
+
+msgid "Device ID"
+msgstr "裝置 ID"
+
+msgid "Bus"
+msgstr "匯流排"
+
+msgid "Format"
+msgstr "格式"
+
+msgid "Colorspace"
+msgstr "色彩空間"
+
+msgid "Max FPS"
+msgstr "最大影格率"
+
+msgid "No SDIO devices detected"
+msgstr "未偵測到 SDIO 裝置"
+
+msgid "SDIO"
+msgstr "SDIO"
+
+msgid "Mhwd driver"
+msgstr "Mhwd 驅動程式"
+
+msgid "Mhwd kernel"
+msgstr "Mhwd 核心"
+
+msgid "Cmdline"
+msgstr "命令列"
+
+msgid "ACPI Interrupts"
+msgstr "ACPI 中斷"
+
+msgid "dmesg (errors)"
+msgstr "dmesg（錯誤）"
+
+msgid "journalctl (errors)"
+msgstr "journalctl（錯誤）"
+
+msgid "Collecting Administrator Data"
+msgstr "正在收集需要管理員權限的資料"
+
+msgid "Reading the hardware details only the administrator can see..."
+msgstr "正在讀取只有管理員才能檢視的硬體詳細資訊..."
+
+msgid "Hide"
+msgstr "隱藏"
+
+msgid "Failed to collect admin data"
+msgstr "無法收集管理員資料"
+
+msgid "Could not collect the data that needs administrator access."
+msgstr "無法收集需要管理員權限的資料。"
+
+msgid "Close"
+msgstr "關閉"
+
+msgid "Admin Access Unavailable"
+msgstr "無法取得管理員權限"
+
+msgid "The pkexec command is not available on this system."
+msgstr "此系統上沒有 pkexec 指令。"
+
+msgid "OK"
+msgstr "確定"
+
+msgid "Copy to clipboard"
+msgstr "複製到剪貼簿"
+
+msgid "Copied to clipboard"
+msgstr "已複製到剪貼簿"
+
+msgid "Copy device info"
+msgstr "複製裝置資訊"
+
+msgid "Share Report Online"
+msgstr "線上分享報告"
+
+msgid ""
+"Your hardware report will be uploaded to filebin.net, a public file hosting "
+"service.\n"
+"\n"
+"The generated link will be publicly accessible for 7 days."
+msgstr ""
+"您的硬體報告將上傳到 filebin.net，這是公開的檔案託管服務。\n"
+"\n"
+"產生的連結在 7 天內可公開存取。"
+
+msgid "Export Hardware Report"
+msgstr "匯出硬體報告"
+
+msgid "Your hardware report will be saved as an HTML file."
+msgstr "您的硬體報告將儲存為 HTML 檔案。"
+
+msgid ""
+"Sensitive data (serial numbers, MAC addresses) can be included. For privacy, "
+"it's recommended to exclude them when sharing."
+msgstr ""
+"可以包含敏感資料（序號、MAC 位址）。為保護隱私，建議分享時排除這些資料。"
+
+msgid "Include sensitive information"
+msgstr "包含敏感資訊"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Share"
+msgstr "分享"
+
+msgid "Export"
+msgstr "匯出"
+
+msgid "HTML files"
+msgstr "HTML 檔案"
+
+msgid "Uploading Report"
+msgstr "正在上傳報告"
+
+msgid "Generating and uploading your hardware report..."
+msgstr "正在產生並上傳您的硬體報告..."
+
+msgid "Nothing Was Shared"
+msgstr "未分享任何內容"
+
+msgid "Report Uploaded Successfully"
+msgstr "報告上傳成功"
+
+msgid "Your report has been uploaded. The link is available for 7 days."
+msgstr "您的報告已上傳。連結有效期為 7 天。"
+
+msgid "Copy URL to clipboard"
+msgstr "複製網址到剪貼簿"
+
+msgid "Tip: Click the copy button or select the URL to copy it."
+msgstr "提示：點選複製按鈕，或選取網址來複製。"
+
+msgid "Open in Browser"
+msgstr "在瀏覽器中開啟"
+
+msgid "Upload Failed"
+msgstr "上傳失敗"
+
+msgid ""
+"Could not upload the report:\n"
+"\n"
+msgstr ""
+"無法上傳報告：\n"
+"\n"
+
+msgid "Exporting Report"
+msgstr "正在匯出報告"
+
+msgid "Collecting the hardware data and writing the report..."
+msgstr "正在收集硬體資料並產生報告..."
+
+msgid "Export Failed"
+msgstr "匯出失敗"
+
+msgid ""
+"Could not export the report:\n"
+"\n"
+msgstr ""
+"無法匯出報告：\n"
+"\n"
+
+msgid "Report Exported"
+msgstr "報告已匯出"
+
+msgid ""
+"Report saved successfully to:\n"
+"\n"
+msgstr ""
+"報告已成功儲存到：\n"
+"\n"
+
+#, python-format
+msgid "About %s"
+msgstr "關於 %s"
+
+msgid "Categories"
+msgstr "類別"
+
+msgid "Refresh hardware information (Ctrl+R)"
+msgstr "重新整理硬體資訊 (Ctrl+R)"
+
+msgid "Collect restricted data (requires admin)"
+msgstr "收集受限資料（需要管理員權限）"
+
+msgid "Search..."
+msgstr "搜尋..."
+
+msgid "Export Report"
+msgstr "匯出報告"
+
+msgid "Share Online"
+msgstr "線上分享"
+
+msgid "About"
+msgstr "關於"
+
+msgid "Main Menu"
+msgstr "主選單"
+
+msgid "Collecting hardware information..."
+msgstr "正在收集硬體資訊..."
+
+msgid "This section could not be shown."
+msgstr "無法顯示此區段。"
+
+msgid "Failed to open browser"
+msgstr "無法開啟瀏覽器"
+
+msgid "Requires Administrator"
+msgstr "需要管理員權限"
+
+#, python-brace-format
+msgid "Click to run as administrator and show {field}"
+msgstr "點選以管理員身分執行並顯示 {field}"
+
+msgid "Administrator Access Required"
+msgstr "需要管理員存取權限"
+
+msgid ""
+"Some hardware information requires administrator privileges to access. Do "
+"you want to reload with elevated access?"
+msgstr "某些硬體資訊需要管理員權限才能存取。要以管理員權限重新載入嗎？"
+
+msgid "Reload as Admin"
+msgstr "以管理員身分重新載入"
+
+msgid "Copy category data to clipboard"
+msgstr "將類別資料複製到剪貼簿"
+
+#, python-format
+msgid "Show prompt list (%d available)"
+msgstr "顯示提示詞清單（%d 個可用）"
+
+msgid "AI Help — Ready Prompts"
+msgstr "AI 協助 — 現成提示詞"
+
+#, python-format
+msgid ""
+"%(n)d ready prompts for common Linux desktop issues (Wi-Fi, suspend, GPU, "
+"audio, updates…). Click a row to review and copy. Replies in %(lang)s; "
+"sensitive data (MAC, IP, serial) is removed before sharing."
+msgstr ""
+"%(n)d 個現成提示詞，涵蓋常見的 Linux 桌面問題（Wi-Fi、暫停、GPU、音訊、更"
+"新…）。點選一列即可檢視並複製。回覆語言為 %(lang)s；分享前會移除敏感資料"
+"（MAC、IP、序號）。"
+
+msgid "Filter prompts (e.g. wifi, suspend, nvidia, pacman)…"
+msgstr "篩選提示詞（例如 wifi、暫停、nvidia、pacman）…"
+
+msgid "Copy prompt to clipboard"
+msgstr "將提示詞複製到剪貼簿"
+
+msgid "Open editor / preview"
+msgstr "開啟編輯器 / 預覽"
+
+#, python-format
+msgid "Edit the <fill in> placeholders, then press Copy. Reply in %(lang)s."
+msgstr "編輯 <fill in> 預留位置，然後按「複製」。回覆語言：%(lang)s。"
+
+msgid "Reset"
+msgstr "重設"
+
+msgid "Restore the original template"
+msgstr "還原原始範本"
+
+msgid "Copy"
+msgstr "複製"
+
+msgid "No Bluetooth devices detected"
+msgstr "未偵測到藍牙裝置"
+
+msgid "No motherboard information available"
+msgstr "沒有可用的主機板資訊"
+
+msgid "No PCI devices detected"
+msgstr "未偵測到 PCI 裝置"
+
+msgid "Hardware Devices"
+msgstr "硬體裝置"
+
+msgid "Configure printers in System Settings"
+msgstr "在系統設定中設定印表機"
+
+msgid "No sensor data available"
+msgstr "沒有可用的感測器資料"
+
+msgid ""
+"Save a complete HTML report of your hardware to share with support or keep "
+"for reference."
+msgstr "將完整的硬體 HTML 報告儲存下來，以便分享給支援人員或留存參考。"
+
+msgid ""
+"Upload your hardware report to get a shareable link for forums or support "
+"tickets."
+msgstr "上傳硬體報告以取得可分享的連結，用於論壇或支援請求。"
+
+msgid "Usage"
+msgstr "使用率"
+
+msgid "No system information available"
+msgstr "沒有可用的系統資訊"
+
+msgid "Compilers"
+msgstr "編譯器"
+
+msgid "Flatpak Packages"
+msgstr "Flatpak 套件"
+
+msgid "Linux"
+msgstr "Linux"
+
+msgid "Top Processes"
+msgstr "最耗資源的處理程序"
+
+msgid "CPU Usage"
+msgstr "CPU 使用率"
+
+msgid "Packages & Repositories"
+msgstr "套件與軟體庫"
+
+msgid "Active Repositories"
+msgstr "已啟用的軟體庫"
+
+#, python-brace-format
+msgid "{count} port"
+msgid_plural "{count} ports"
+msgstr[0] "{count} 個連接埠"
+
+msgid "No webcams detected"
+msgstr "未偵測到網路攝影機"
+
+#, python-format
+msgid "Driver: %s"
+msgstr "驅動程式：%s"
+
+#, python-format
+msgid "Search Results for \"%s\""
+msgstr "「%s」的搜尋結果"
+
+msgid "System Memory"
+msgstr "系統記憶體"
+
+msgid "System Information"
+msgstr "系統資訊"
+
+#, python-format
+msgid "Interface: %s"
+msgstr "介面：%s"
+
+#, python-format
+msgid "Size: %s"
+msgstr "大小：%s"
+
+msgid "Distribution"
+msgstr "發行版"
+
+#, python-format
+msgid "Kernel: %s"
+msgstr "核心：%s"
+
+msgid "No results found"
+msgstr "找不到結果"
+
+msgid "Try a different search term"
+msgstr "請嘗試其他搜尋字詞"
+
+msgid "Copy content to clipboard"
+msgstr "複製內容到剪貼簿"
+
+#, python-format
+msgid "... %d more line hidden"
+msgid_plural "... %d more lines hidden"
+msgstr[0] "... 另有 %d 行已隱藏"
+
+msgid "Show all"
+msgstr "顯示全部"
+
+msgid "Show less"
+msgstr "顯示較少"
+
+#, python-format
+msgid "Showing all %d line"
+msgid_plural "Showing all %d lines"
+msgstr[0] "顯示全部 %d 行"
+
+msgid "No audio information available"
+msgstr "沒有可用的音訊資訊"
+
+msgid "No data available"
+msgstr "沒有可用資料"
+
+msgid "No CPU information available"
+msgstr "沒有可用的 CPU 資訊"
+
+msgid "Copy CPU info"
+msgstr "複製 CPU 資訊"
+
+msgid "No disk information available"
+msgstr "沒有可用的磁碟資訊"
+
+msgid "Mounted Partitions"
+msgstr "已掛載的分割區"
+
+msgid "Mounted at"
+msgstr "掛載於"
+
+msgid "No GPU information available"
+msgstr "沒有可用的 GPU 資訊"
+
+msgid "No GPU devices found"
+msgstr "找不到 GPU 裝置"
+
+msgid "No memory information available"
+msgstr "沒有可用的記憶體資訊"
+
+msgid "Total Memory"
+msgstr "總記憶體"
+
+msgid "Copy memory info"
+msgstr "複製記憶體資訊"
+
+#, python-brace-format
+msgid "{percent}% in use"
+msgstr "已使用 {percent}%"
+
+msgid "Swap / ZRAM"
+msgstr "交換空間 / ZRAM"
+
+msgid "Kernel Settings"
+msgstr "核心設定"
+
+msgid "Swappiness"
+msgstr "Swappiness"
+
+msgid "Cache Pressure"
+msgstr "快取壓力"
+
+msgid "ZSwap"
+msgstr "ZSwap"
+
+msgid "Compressor"
+msgstr "壓縮演算法"
+
+msgid "Priority"
+msgstr "優先順序"
+
+msgid "Compression"
+msgstr "壓縮"
+
+msgid "No network information available"
+msgstr "沒有可用的網路資訊"
+
+msgid "No network devices found"
+msgstr "找不到網路裝置"

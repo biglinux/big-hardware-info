@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-hardware-info\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 19:34-0300\n"
+"POT-Creation-Date: 2026-11-27 21:52-0300\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: ro\n"
@@ -17,1400 +17,74 @@ msgstr ""
 "20)) ? 1 : 2);\n"
 "X-Generator: attranslate\n"
 
-msgid "Skip to content"
-msgstr "Salt la conținut"
-
-msgid "Hardware Report"
-msgstr "Raport hardware"
-
-msgid "Search sections..."
-msgstr "Caută secțiuni..."
-
-msgid "Generated:"
-msgstr "Generat:"
-
-msgid "Visit BigLinux website"
-msgstr "Vizitați site-ul BigLinux"
-
-msgid "Main Navigation"
-msgstr "Navigare principală"
-
-msgid "Usage Overview"
-msgstr "Prezentare generală a utilizării"
-
-msgid "Memory RAM:"
-msgstr "Memorie RAM:"
-
-msgid "Used:"
-msgstr "Utilizat:"
-
-msgid "Root Partition:"
-msgstr "Partiție rădăcină:"
-
-msgid "Size:"
-msgstr "Dimensiune:"
-
-msgid "Free:"
-msgstr "Liber:"
-
-msgid "System Info"
-msgstr "Informații sistem"
-
-msgid "Distro"
-msgstr "Distribuție"
-
-msgid "Video"
-msgstr "Video"
-
-msgid "Install Date"
-msgstr "Data instalării"
-
-msgid "Kernel"
-msgstr "Kernel"
-
-msgid "Cores"
-msgstr "Nuclee"
-
-#, python-format
-msgid "%(cores)s cores, %(threads)s threads"
-msgstr "Nuclee: %(cores)s, fire de execuție: %(threads)s"
-
-msgid "Architecture"
-msgstr "Arhitectură"
-
-msgid "Bits"
-msgstr "Biți"
-
-msgid "Speed"
-msgstr "Viteză"
-
-msgid "Generation"
-msgstr "Generație"
-
-msgid "Process"
-msgstr "Proces de fabricație"
-
-msgid "Built"
-msgstr "Fabricat"
-
-msgid "Scaling"
-msgstr "Scalarea frecvenței"
-
-msgid "Cache"
-msgstr "Cache"
-
-msgid "Type"
-msgstr "Tip"
-
-msgid "Family"
-msgstr "Familie"
-
-msgid "Model ID"
-msgstr "ID model"
-
-msgid "Stepping"
-msgstr "Stepping"
-
-msgid "Microcode"
-msgstr "Microcod"
-
-msgid "Technical Details"
-msgstr "Detalii tehnice"
-
-msgid "Thread"
-msgstr "Fir de execuție"
-
-msgid "Thread Speeds"
-msgstr "Vitezele firelor de execuție"
-
-msgid "CPU Flags"
-msgstr "Indicatoarele CPU"
-
-msgid "CPU Vulnerabilities"
-msgstr "Vulnerabilități CPU"
-
-msgid "Advanced Information"
-msgstr "Informații avansate"
-
-msgid "No graphics devices found"
-msgstr "Nu au fost găsite dispozitive grafice"
-
-msgid "Shared"
-msgstr "Partajat"
-
-msgid "Vendor"
-msgstr "Furnizor"
-
-msgid "Driver"
-msgstr "Driver"
-
-msgid "Driver Version"
-msgstr "Versiune driver"
-
-msgid "Video Memory"
-msgstr "Memorie video"
-
-msgid "Bus ID"
-msgstr "ID magistrală"
-
-msgid "Chip ID"
-msgstr "ID cip"
-
-msgid "Active Ports"
-msgstr "Porturi active"
-
-msgid "Empty Ports"
-msgstr "Porturi goale"
-
-msgid "Unknown GPU"
-msgstr "GPU necunoscut"
-
-msgid "Monitors"
-msgstr "Monitoare"
-
-msgid "Monitor"
-msgstr "Monitor"
-
-msgid "Model"
-msgstr "Model"
-
-msgid "Resolution"
-msgstr "Rezoluție"
-
-msgid "Refresh Rate"
-msgstr "Rată de reîmprospătare"
-
-msgid "Size"
-msgstr "Dimensiune"
-
-msgid "Diagonal"
-msgstr "Diagonală"
-
-msgid "Aspect Ratio"
-msgstr "Raport de aspect"
-
-msgid "Gamma"
-msgstr "Gamma"
-
-msgid "Built Year"
-msgstr "Anul fabricației"
-
-msgid "Max Resolution"
-msgstr "Rezoluție maximă"
-
-msgid "Min Resolution"
-msgstr "Rezoluție minimă"
-
-msgid "Serial"
-msgstr "Număr de serie"
-
-msgid "Mapped"
-msgstr "Mapat"
-
-msgid "Display"
-msgstr "Afișaj"
-
-msgid "With"
-msgstr "Cu"
-
-msgid "Compositor"
-msgstr "Compozitor"
-
-msgid "Driver Loaded"
-msgstr "Driver încărcat"
-
-msgid "Display Server"
-msgstr "Server de afișare"
-
-msgid "Version"
-msgstr "Versiune"
-
-msgid "Compatibility"
-msgstr "Compatibilitate"
-
-msgid "GLX Version"
-msgstr "Versiunea GLX"
-
-msgid "Direct Render"
-msgstr "Randare directă"
-
-msgid "Renderer"
-msgstr "Motor de randare"
-
-msgid "OpenGL"
-msgstr "OpenGL"
-
-msgid "Device"
-msgstr "Dispozitiv"
-
-msgid "Vulkan"
-msgstr "Vulkan"
-
-msgid "EGL"
-msgstr "EGL"
-
-msgid "N/A"
-msgstr "N/A"
-
-msgid "Memory Usage"
-msgstr "Utilizare memorie"
-
-msgid "Total:"
-msgstr "Total:"
-
-msgid "General Information"
-msgstr "Informații generale"
-
-msgid "Capacity"
-msgstr "Capacitate"
-
-msgid "Modules"
-msgstr "Module"
-
-msgid "Max Module Size"
-msgstr "Dimensiunea maximă a modulului"
-
-msgid "Slots"
-msgstr "Sloturi"
-
-msgid "Slot"
-msgstr "Slot"
-
-msgid "Volts"
-msgstr "Volți"
-
-msgid "Manufacturer"
-msgstr "Producător"
-
-msgid "Memory Modules"
-msgstr "Module de memorie"
-
-msgid "No storage drives found"
-msgstr "Nu au fost găsite unități de stocare"
-
-msgid "Total Storage:"
-msgstr "Stocare totală:"
-
-msgid "Storage Devices"
-msgstr "Dispozitive de stocare"
-
-msgid "Unknown Drive"
-msgstr "Unitate necunoscută"
-
-msgid "Lanes"
-msgstr "Linii"
-
-msgid "Temp"
-msgstr "Temp"
-
-msgid "Firmware"
-msgstr "Firmware"
-
-msgid "Disk Partitions"
-msgstr "Partiții de disc"
-
-msgid "Mounted on:"
-msgstr "Montat în:"
-
-msgid "Hostname"
-msgstr "Nume gazdă"
-
-msgid "Desktop"
-msgstr "Desktop"
-
-msgid "Window Manager"
-msgstr "Manager de ferestre"
-
-msgid "Shell"
-msgstr "Shell"
-
-msgid "Terminal"
-msgstr "Terminal"
-
-msgid "Init System"
-msgstr "Sistem de inițializare"
-
-msgid "Session Type"
-msgstr "Tip sesiune"
-
-msgid "Display Manager"
-msgstr "Manager de afișare"
-
-msgid "Uptime"
-msgstr "Timp de funcționare"
-
-msgid "Processes"
-msgstr "Procese"
-
-msgid "Packages"
-msgstr "Pachete"
-
-msgid "Locale"
-msgstr "Setări regionale"
-
-msgid "Motherboard"
-msgstr "Placă de bază"
-
-msgid "Firmware Vendor"
-msgstr "Furnizor firmware"
-
-msgid "Firmware Version"
-msgstr "Versiune firmware"
-
-msgid "Date"
-msgstr "Data"
-
-msgid "Board Serial"
-msgstr "Număr de serie al plăcii de bază"
-
-msgid "No audio devices found"
-msgstr "Nu au fost găsite dispozitive audio"
-
-msgid "Unknown Audio Device"
-msgstr "Dispozitiv audio necunoscut"
-
-msgid "Connection"
-msgstr "Conexiune"
-
-msgid "No network interfaces found"
-msgstr "Nu au fost găsite interfețe de rețea"
-
-msgid "Virtual Networks"
-msgstr "Rețele virtuale"
-
-msgid "Interface"
-msgstr "Interfață"
-
-msgid "Battery"
-msgstr "Baterie"
-
-msgid "No battery detected (Desktop system)"
-msgstr "Nicio baterie detectată (sistem desktop)"
-
-msgid "Condition"
-msgstr "Condiție"
-
-msgid "Cycles"
-msgstr "Cicluri"
-
-msgid "Voltage"
-msgstr "Tensiune"
-
-msgid "Min Voltage"
-msgstr "Tensiune minimă"
-
-msgid "No Bluetooth devices found"
-msgstr "Nu au fost găsite dispozitive Bluetooth"
-
-msgid "Unknown Device"
-msgstr "Dispozitiv necunoscut"
-
-msgid "Connected Devices"
-msgstr "Dispozitive conectate"
-
-msgid "USB Hubs & Controllers"
-msgstr "Hub-uri și controlere USB"
-
-msgid "No USB devices found"
-msgstr "Nu au fost găsite dispozitive USB"
-
-msgid "USB Hubs"
-msgstr "Hub-uri USB"
-
-msgid "Mode"
-msgstr "Mod"
-
-msgid "No PCI devices found"
-msgstr "Nu au fost găsite dispozitive PCI"
-
-#, python-brace-format
-msgid "System Controllers & Bridges ({count} device)"
-msgid_plural "System Controllers & Bridges ({count} devices)"
-msgstr[0] "Controlere de sistem și punți ({count} dispozitiv)"
-msgstr[1] "Controlere de sistem și punți ({count} dispozitive)"
-msgstr[2] "Controlere de sistem și punți ({count} de dispozitive)"
-
-msgid "Category"
-msgstr "Categorie"
-
-msgid "Class ID"
-msgstr "ID clasă"
-
-msgid "No webcams found"
-msgstr "Nu au fost găsite camere web"
-
-msgid "Format"
-msgstr "Format"
-
-msgid "Colorspace"
-msgstr "Spațiu de culori"
-
-msgid "Max FPS"
-msgstr "FPS maxim"
-
-msgid "No printers configured"
-msgstr "Nicio imprimantă configurată"
-
-msgid "Printing"
-msgstr "Tipărire"
-
-msgid "Disabled"
-msgstr "Dezactivat"
-
-msgid "Idle"
-msgstr "Inactivă"
-
-msgid "Default"
-msgstr "Implicită"
-
-msgid "Printer Details"
-msgstr "Detalii imprimantă"
-
-msgid "No sensors detected"
-msgstr "Niciun senzor detectat"
-
-msgid "System Temperatures"
-msgstr "Temperaturi ale sistemului"
-
-msgid "Fan Speeds"
-msgstr "Vitezele ventilatoarelor"
-
-msgid "Detailed Sensor Data (sensors)"
-msgstr "Date detaliate ale senzorilor (sensors)"
-
-msgid "No SDIO devices detected"
-msgstr "Niciun dispozitiv SDIO detectat"
-
-msgid "SDIO"
-msgstr "SDIO"
-
-msgid "Mhwd driver"
-msgstr "Driver Mhwd"
-
-msgid "Mhwd kernel"
-msgstr "Kernel Mhwd"
-
-msgid "Cmdline"
-msgstr "Linie de comandă"
-
-msgid "ACPI Interrupts"
-msgstr "Întreruperi ACPI"
-
-msgid "dmesg (errors)"
-msgstr "dmesg (erori)"
-
-msgid "journalctl (errors)"
-msgstr "journalctl (erori)"
-
-msgid "No additional information available"
-msgstr "Nu sunt disponibile informații suplimentare"
-
-msgid "Upload timed out. Please check your internet connection and try again."
-msgstr ""
-"Încărcarea a expirat. Vă rugăm să verificați conexiunea la internet și să "
-"încercați din nou."
-
-msgid "The curl command was not found. Please install curl."
-msgstr "Comanda curl nu a fost găsită. Vă rugăm să instalați curl."
-
-msgid "Failed to upload the file. Please check your internet connection."
-msgstr ""
-"Încărcarea fișierului a eșuat. Vă rugăm să verificați conexiunea la internet."
-
-msgid "The server did not return a valid URL. Please try again."
-msgstr "Serverul nu a returnat un URL valid. Vă rugăm să încercați din nou."
-
-msgid ""
-"The filebin.net service is temporarily under maintenance. Please try again "
-"in a few minutes or use the HTML export option."
-msgstr ""
-"Serviciul filebin.net este temporar în întreținere. Vă rugăm să încercați "
-"din nou în câteva minute sau să folosiți opțiunea de export HTML."
-
-msgid ""
-"The filebin.net server is temporarily unavailable. Please try again later or "
-"use the HTML export option."
-msgstr ""
-"Serverul filebin.net este temporar indisponibil. Vă rugăm să încercați din "
-"nou mai târziu sau să folosiți opțiunea de export HTML."
-
-msgid ""
-"The filebin.net server returned an unexpected response. Please try again "
-"later or use the HTML export option."
-msgstr ""
-"Serverul filebin.net a returnat un răspuns neașteptat. Vă rugăm să încercați "
-"din nou mai târziu sau să folosiți opțiunea de export HTML."
-
-msgid ""
-"Upload the hardware report, without serial numbers, MAC or IP addresses, to "
-"filebin.net and print its link"
-msgstr ""
-"Încarcă raportul hardware, fără numere de serie și adrese MAC sau IP, pe "
-"filebin.net și afișează linkul acestuia"
-
-msgid ""
-"Save the hardware report, without serial numbers, MAC or IP addresses, to "
-"FILE"
-msgstr ""
-"Salvează raportul hardware, fără numere de serie și adrese MAC sau IP, în "
-"FIȘIER"
-
-msgid "FILE"
-msgstr "FIȘIER"
-
-msgid ""
-"View detailed hardware information and share diagnostic reports.\n"
-"\n"
-"Collect comprehensive system data including CPU, GPU, memory, storage, "
-"network, and more. Export reports to HTML or share online."
-msgstr ""
-"Vizualizați informații detaliate despre hardware și partajați rapoarte de "
-"diagnosticare.\n"
-"\n"
-"Colectați date cuprinzătoare despre sistem, inclusiv CPU, GPU, memorie, "
-"stocare, rețea și altele. Exportați rapoartele în format HTML sau partajați "
-"online."
-
-msgid "Special Thanks"
-msgstr "Mulțumiri speciale"
-
-#, python-brace-format
-msgid ""
-"<p>Big Hardware Info {version} - Complete Rewrite:</p><ul><li>Comprehensive "
-"hardware detection</li><li>Export to HTML with modern design</li><li>Online "
-"sharing via filebin.net</li><li>Syntax highlighting for system files</"
-"li><li>USB/PCIe device distinction</li></ul>"
-msgstr ""
-"<p>Big Hardware Info {version} - Rescriere completă:</p><ul><li>Detectare "
-"completă a hardware-ului</li><li>Export în HTML cu design modern</"
-"li><li>Partajare online prin filebin.net</li><li>Evidențierea sintaxei "
-"pentru fișierele de sistem</li><li>Distincție între dispozitivele USB și "
-"PCIe</li></ul>"
-
-msgid "Summary"
-msgstr "Rezumat"
-
-msgid "Overview of main hardware"
-msgstr "Prezentare generală a componentelor hardware principale"
-
-msgid "AI Help"
-msgstr "Asistență AI"
-
-msgid "Pre-built prompts to ask an AI chatbot for help"
-msgstr "Prompturi predefinite pentru a cere ajutor unui chatbot AI"
-
-msgid "Processor"
-msgstr "Procesor"
-
-msgid "CPU information"
-msgstr "Informații despre CPU"
-
-msgid "Graphics"
-msgstr "Grafică"
-
-msgid "Video card information"
-msgstr "Informații despre placa video"
-
-msgid "Webcams"
-msgstr "Camere web"
-
-msgid "Camera devices"
-msgstr "Dispozitive de tip cameră"
-
-msgid "Motherboard and BIOS information"
-msgstr "Informații despre placa de bază și BIOS"
-
-msgid "Memory"
-msgstr "Memorie"
-
-msgid "RAM information"
-msgstr "Informații despre memoria RAM"
-
-msgid "Audio"
-msgstr "Audio"
-
-msgid "Sound devices"
-msgstr "Dispozitive audio"
-
-msgid "Network"
-msgstr "Rețea"
-
-msgid "Network devices and connections"
-msgstr "Dispozitive și conexiuni de rețea"
-
-msgid "Storage"
-msgstr "Stocare"
-
-msgid "Storage devices"
-msgstr "Dispozitive de stocare"
-
-msgid "Battery status"
-msgstr "Starea bateriei"
-
-msgid "Bluetooth"
-msgstr "Bluetooth"
-
-msgid "Bluetooth devices"
-msgstr "Dispozitive Bluetooth"
-
-msgid "USB Components"
-msgstr "Componente USB"
-
-msgid "USB devices"
-msgstr "Dispozitive USB"
-
-msgid "PCI Devices"
-msgstr "Dispozitive PCI"
-
-msgid "PCI devices"
-msgstr "Dispozitive PCI"
-
-msgid "System"
-msgstr "Sistem"
-
-msgid "System information"
-msgstr "Informații despre sistem"
-
-msgid "Printers"
-msgstr "Imprimante"
-
-msgid "Printer devices"
-msgstr "Dispozitive de imprimare"
-
-msgid "Sensors"
-msgstr "Senzori"
-
-msgid "Temperature and fan sensors"
-msgstr "Senzori de temperatură și ventilatoare"
-
-msgid "More Info"
-msgstr "Mai multe informații"
-
-msgid "Raw system data and logs"
-msgstr "Date brute de sistem și jurnale"
-
-msgid "Collecting Administrator Data"
-msgstr "Se colectează datele cu drepturi de administrator"
-
-msgid "Reading the hardware details only the administrator can see..."
-msgstr ""
-"Se citesc detaliile hardware pe care doar administratorul le poate vedea..."
-
-msgid "Hide"
-msgstr "Ascunde"
-
-msgid "Admin data collected successfully"
-msgstr "Datele de administrator au fost colectate"
-
-msgid "Failed to collect admin data"
-msgstr "Eșec la colectarea datelor de administrator"
-
-msgid "Admin Access Unavailable"
-msgstr "Acces de administrator indisponibil"
-
-msgid "The pkexec command is not available on this system."
-msgstr "Comanda pkexec nu este disponibilă pe acest sistem."
-
-msgid "OK"
-msgstr "OK"
-
-msgid "Copy to clipboard"
-msgstr "Copiază în clipboard"
-
-msgid "Share Report Online"
-msgstr "Partajează raportul online"
-
-msgid ""
-"Your hardware report will be uploaded to filebin.net, a public file hosting "
-"service.\n"
-"\n"
-"The generated link will be publicly accessible for 7 days."
-msgstr ""
-"Raportul hardware va fi încărcat pe filebin.net, un serviciu public de "
-"găzduire a fișierelor.\n"
-"\n"
-"Linkul generat va fi accesibil public timp de 7 zile."
-
-msgid "Export Hardware Report"
-msgstr "Exportă raportul hardware"
-
-msgid "Your hardware report will be saved as an HTML file."
-msgstr "Raportul hardware va fi salvat ca fișier HTML."
-
-msgid ""
-"Sensitive data (serial numbers, MAC addresses) can be included. For privacy, "
-"it's recommended to exclude them when sharing."
-msgstr ""
-"Date sensibile (numere de serie, adrese MAC) pot fi incluse. Pentru "
-"confidențialitate, se recomandă excluderea acestora la partajare."
-
-msgid "Include sensitive information"
-msgstr "Include informații sensibile"
-
-msgid "Cancel"
-msgstr "Anulează"
-
-msgid "Share"
-msgstr "Partajează"
-
-msgid "Export"
-msgstr "Exportă"
-
-msgid "HTML files"
-msgstr "Fișiere HTML"
-
-msgid "Uploading Report"
-msgstr "Încărcare raport"
-
-msgid "Generating and uploading your hardware report..."
-msgstr "Se generează și se încarcă raportul hardware..."
-
-msgid "Could not collect the data that needs administrator access."
-msgstr "Nu s-au putut colecta datele care necesită acces de administrator."
-
-msgid "Nothing Was Shared"
-msgstr "Nu s-a partajat nimic"
-
-msgid "Close"
-msgstr "Închide"
-
-msgid "Report Uploaded Successfully"
-msgstr "Raport încărcat cu succes"
-
-msgid "Your report has been uploaded. The link is available for 7 days."
-msgstr "Raportul a fost încărcat. Linkul este disponibil timp de 7 zile."
-
-msgid "Copy URL to clipboard"
-msgstr "Copiază URL-ul în clipboard"
-
-msgid "Tip: Click the copy button or select the URL to copy it."
-msgstr ""
-"Sfat: faceți clic pe butonul de copiere sau selectați URL-ul pentru a-l "
-"copia."
-
-msgid "Open in Browser"
-msgstr "Deschide în browser"
-
-msgid "Upload Failed"
-msgstr "Încărcare eșuată"
-
-msgid ""
-"Could not upload the report:\n"
-"\n"
-msgstr ""
-"Nu s-a putut încărca raportul:\n"
-"\n"
-
-msgid "Exporting Report"
-msgstr "Se exportă raportul"
-
-msgid "Collecting the hardware data and writing the report..."
-msgstr "Se colectează datele hardware și se scrie raportul..."
-
-msgid "Export Failed"
-msgstr "Export eșuat"
-
-msgid ""
-"Could not export the report:\n"
-"\n"
-msgstr ""
-"Nu s-a putut exporta raportul:\n"
-"\n"
-
-msgid "Report Exported"
-msgstr "Raport exportat"
-
-msgid ""
-"Report saved successfully to:\n"
-"\n"
-msgstr ""
-"Raport salvat cu succes în:\n"
-"\n"
-
-msgid "Failed to open browser"
-msgstr "Nu s-a putut deschide browserul"
-
-msgid "About"
-msgstr "Despre"
-
-msgid "Categories"
-msgstr "Categorii"
-
-msgid "Refresh hardware information (Ctrl+R)"
-msgstr "Actualizează informațiile hardware (Ctrl+R)"
-
-msgid "Collect restricted data (requires admin)"
-msgstr "Colectează date restricționate (necesită drepturi de administrator)"
-
-msgid "Search..."
-msgstr "Caută..."
-
-msgid "Export Report"
-msgstr "Exportă raportul"
-
-msgid "Share Online"
-msgstr "Partajează online"
-
-msgid "Main Menu"
-msgstr "Meniu principal"
-
-msgid "Collecting hardware information..."
-msgstr "Se colectează informațiile hardware..."
-
-msgid "Opening in browser..."
-msgstr "Se deschide în browser..."
-
-msgid "Copied:"
-msgstr "Copiat:"
-
-msgid "Copied to clipboard"
-msgstr "Copiat în clipboard"
-
-msgid "Requires Administrator"
-msgstr "Necesită administrator"
-
-#, python-brace-format
-msgid "Click to run as administrator and show {field}"
-msgstr "Faceți clic pentru a rula ca administrator și a arăta {field}"
-
-msgid "Administrator Access Required"
-msgstr "Este necesar accesul de administrator"
-
-msgid ""
-"Some hardware information requires administrator privileges to access. Do "
-"you want to reload with elevated access?"
-msgstr ""
-"Unele informații hardware necesită privilegii de administrator pentru a fi "
-"accesate. Doriți să reîncărcați cu drepturi ridicate?"
-
-msgid "Reload as Admin"
-msgstr "Reîncarcă ca administrator"
-
-msgid "Copy category data to clipboard"
-msgstr "Copiază datele categoriei în clipboard"
-
-msgid "No data to copy"
-msgstr "Nu există date de copiat"
-
-msgid "Data copied to clipboard"
-msgstr "Datele au fost copiate în clipboard"
-
-#, python-format
-msgid "Show prompt list (%d available)"
-msgstr "Afișează lista de prompturi (%d disponibile)"
-
-msgid "AI Help — Ready Prompts"
-msgstr "Asistență AI — Prompturi pregătite"
-
-#, python-format
-msgid ""
-"%(n)d ready prompts for common Linux desktop issues (Wi-Fi, suspend, GPU, "
-"audio, updates…). Click a row to review and copy. Replies in %(lang)s; "
-"sensitive data (MAC, IP, serial) is removed before sharing."
-msgstr ""
-"%(n)d prompturi gata făcute pentru probleme comune ale desktopului Linux (Wi-"
-"Fi, suspendare, GPU, audio, actualizări…). Faceți clic pe un rând pentru a-l "
-"revizui și copia. Răspunsuri în %(lang)s; datele sensibile (MAC, IP, număr "
-"de serie) sunt eliminate înainte de partajare."
-
-msgid "Filter prompts (e.g. wifi, suspend, nvidia, pacman)…"
-msgstr "Filtrează prompturile (de exemplu, wifi, suspendare, nvidia, pacman)…"
-
-msgid "Copy prompt to clipboard"
-msgstr "Copiază promptul în clipboard"
-
-msgid "Open editor / preview"
-msgstr "Deschide editorul / previzualizare"
-
-#, python-format
-msgid "Edit the <fill in> placeholders, then press Copy. Reply in %(lang)s."
-msgstr ""
-"Editați marcajele <fill in>, apoi apăsați Copiază. Promptul cere un răspuns "
-"în %(lang)s."
-
-msgid "Reset"
-msgstr "Resetează"
-
-msgid "Restore the original template"
-msgstr "Restaurează șablonul original"
-
-msgid "Copy"
-msgstr "Copiază"
-
-msgid "Charging"
-msgstr "Se încarcă"
-
-msgid "Discharging"
-msgstr "Se descarcă"
-
-msgid "Full"
-msgstr "Încărcată complet"
-
-msgid "Not charging"
-msgstr "Nu se încarcă"
-
-msgid "No Bluetooth devices detected"
-msgstr "Nu au fost detectate dispozitive Bluetooth"
-
-msgid "Unknown Bluetooth Device"
-msgstr "Dispozitiv Bluetooth necunoscut"
-
-msgid "info"
-msgstr "info"
-
-msgid "View device info on Linux Hardware Database"
-msgstr "Vezi informațiile dispozitivului în Linux Hardware Database"
-
-msgid "No motherboard information available"
-msgstr "Informații despre placa de bază indisponibile"
-
-msgid "BIOS Vendor"
-msgstr "Furnizor BIOS"
-
-msgid "BIOS Version"
-msgstr "Versiune BIOS"
-
-msgid "BIOS Date"
-msgstr "Data BIOS"
-
-msgid "UUID"
-msgstr "UUID"
-
-msgid "No PCI devices detected"
-msgstr "Nu au fost detectate dispozitive PCI"
-
-msgid "Hardware Devices"
-msgstr "Dispozitive hardware"
-
-msgid "Rev"
-msgstr "Revizie"
-
-msgid "Kernel Module"
-msgstr "Modul de kernel"
-
-#, python-format
-msgid "Bus: %s"
-msgstr "Magistrală: %s"
-
-#, python-format
-msgid "Class: %s"
-msgstr "Clasă: %s"
-
-msgid "Configure printers in System Settings"
-msgstr "Configurează imprimantele în Setările sistemului"
-
-msgid "No sensor data available"
-msgstr "Nu sunt disponibile date de la senzori"
-
-msgid ""
-"Save a complete HTML report of your hardware to share with support or keep "
-"for reference."
-msgstr ""
-"Salvați un raport HTML complet al hardware-ului pentru a-l trimite echipei "
-"de asistență sau pentru a-l păstra ca referință."
-
-msgid ""
-"Upload your hardware report to get a shareable link for forums or support "
-"tickets."
-msgstr ""
-"Încărcați raportul hardware pentru a obține un link de partajat pe forumuri "
-"sau în tichete de asistență."
-
-msgid "Used"
-msgstr "Utilizat"
-
-msgid "Free"
-msgstr "Liber"
-
-msgid "=== Usage Overview ==="
-msgstr "=== Prezentare generală a utilizării ==="
-
-msgid "  Used:"
-msgstr "  Utilizat:"
-
-msgid "  Usage:"
-msgstr "  Utilizare:"
-
-msgid "  Size:"
-msgstr "  Dimensiune:"
-
-msgid "  Free:"
-msgstr "  Liber:"
-
-msgid "=== System Info ==="
-msgstr "=== Informații sistem ==="
-
-msgid "Distro:"
-msgstr "Distribuție:"
-
-msgid "Video:"
-msgstr "Video:"
-
-msgid "Install Date:"
-msgstr "Data instalării:"
-
-msgid "Kernel:"
-msgstr "Kernel:"
-
-msgid "No system information available"
-msgstr "Informații despre sistem indisponibile"
-
-msgid "Compilers"
-msgstr "Compilatoare"
-
-msgid "Flatpak Packages"
-msgstr "Pachete Flatpak"
-
-msgid "Linux"
-msgstr "Linux"
-
-msgid "Top Processes"
-msgstr "Procese principale"
-
-msgid "CPU Usage"
-msgstr "Utilizare CPU"
-
-msgid "Packages & Repositories"
-msgstr "Pachete și depozite"
-
-msgid "Active Repositories"
-msgstr "Depozite active"
-
-msgid "Name"
-msgstr "Nume"
-
-msgid "Class"
-msgstr "Clasă"
-
-msgid "Ports"
-msgstr "Porturi"
-
-msgid "Device ID"
-msgstr "ID dispozitiv"
-
-msgid "Bus"
-msgstr "Magistrală"
-
-msgid "Hub"
-msgstr "Hub"
-
-#, python-brace-format
-msgid "{count} port"
-msgid_plural "{count} ports"
-msgstr[0] "{count} port"
-msgstr[1] "{count} porturi"
-msgstr[2] "{count} de porturi"
-
-#, python-brace-format
-msgid "System USB Controllers ({count} device)"
-msgid_plural "System USB Controllers ({count} devices)"
-msgstr[0] "Controlere USB de sistem ({count} dispozitiv)"
-msgstr[1] "Controlere USB de sistem ({count} dispozitive)"
-msgstr[2] "Controlere USB de sistem ({count} de dispozitive)"
-
-msgid "No webcams detected"
-msgstr "Nicio cameră web detectată"
-
-msgid ""
-"View device info on Linux Hardware Database\n"
-"See driver compatibility and troubleshooting tips"
-msgstr ""
-"Vezi informațiile dispozitivului în Linux Hardware Database\n"
-"Consultă compatibilitatea driverelor și sfaturi de depanare"
-
-#, python-format
-msgid "Driver: %s"
-msgstr "Driver: %s"
-
-#, python-format
-msgid "Search Results for \"%s\""
-msgstr "Rezultatele căutării pentru „%s”"
-
-msgid "System Memory"
-msgstr "Memorie de sistem"
-
-msgid "Part Number"
-msgstr "Cod piesă"
-
-msgid "System Information"
-msgstr "Informații sistem"
-
-#, python-format
-msgid "Interface: %s"
-msgstr "Interfață: %s"
-
-#, python-format
-msgid "Size: %s"
-msgstr "Dimensiune: %s"
-
-msgid "Distribution"
-msgstr "Distribuție"
-
-#, python-format
-msgid "Kernel: %s"
-msgstr "Kernel: %s"
-
-msgid "No results found"
-msgstr "Nu s-au găsit rezultate"
-
-msgid "Try a different search term"
-msgstr "Încercați alt termen de căutare"
-
-msgid "Copy content to clipboard"
-msgstr "Copiază conținutul în clipboard"
-
-#, python-format
-msgid "... %d more line hidden"
-msgid_plural "... %d more lines hidden"
-msgstr[0] "... încă %d linie ascunsă"
-msgstr[1] "... încă %d linii ascunse"
-msgstr[2] "... încă %d de linii ascunse"
-
-msgid "Show all"
-msgstr "Arată tot"
-
-msgid "Show less"
-msgstr "Arată mai puțin"
-
-#, python-format
-msgid "Showing all %d line"
-msgid_plural "Showing all %d lines"
-msgstr[0] "Se afișează %d linie"
-msgstr[1] "Se afișează toate cele %d linii"
-msgstr[2] "Se afișează toate cele %d de linii"
-
-msgid "No audio information available"
-msgstr "Informații audio indisponibile"
-
-msgid "USB"
-msgstr "USB"
-
-msgid "PCIe"
-msgstr "PCIe"
-
-msgid "Copy device info"
-msgstr "Copiază informațiile dispozitivului"
-
-msgid "No data available"
-msgstr "Nu sunt disponibile date"
-
-msgid "No CPU information available"
-msgstr "Informații despre CPU indisponibile"
-
-msgid "Copy CPU info"
-msgstr "Copiază informațiile CPU"
-
-msgid "Bogomips"
-msgstr "Bogomips"
-
-msgid "=== Processor ==="
-msgstr "=== Procesor ==="
-
-msgid "Model:"
-msgstr "Model:"
-
-msgid "Cores/Threads:"
-msgstr "Nuclee/fire de execuție:"
-
-msgid "Architecture:"
-msgstr "Arhitectură:"
-
-msgid "Bits:"
-msgstr "Biți:"
-
-msgid "Max Speed:"
-msgstr "Viteză maximă:"
-
-msgid "L3 Cache:"
-msgstr "Cache L3:"
-
-msgid "No disk information available"
-msgstr "Informații despre disc indisponibile"
-
-msgid "Mounted Partitions"
-msgstr "Partiții montate"
-
-msgid "Mounted at"
-msgstr "Montat în"
-
-msgid "No GPU information available"
-msgstr "Informații GPU indisponibile"
-
-msgid "No GPU devices found"
-msgstr "Nu au fost găsite dispozitive GPU"
-
-msgid "DPI"
-msgstr "DPI"
-
-msgid "GPU"
-msgstr "GPU"
-
-msgid "Device Type"
-msgstr "Tip de dispozitiv"
-
-msgid "No memory information available"
-msgstr "Informații despre memorie indisponibile"
-
-msgid "Total Memory:"
-msgstr "Memorie totală:"
-
-msgid "Copy memory info"
-msgstr "Copiază informațiile despre memorie"
-
-msgid "used"
-msgstr "în uz"
-
-msgid "ECC"
-msgstr "ECC"
-
-msgid "Swap / ZRAM"
-msgstr "Swap / ZRAM"
-
-msgid "Kernel Settings"
-msgstr "Setări kernel"
-
-msgid "Swappiness"
-msgstr "Swappiness"
-
-msgid "Cache Pressure"
-msgstr "Presiunea cache-ului"
-
-msgid "ZSwap"
-msgstr "ZSwap"
-
-msgid "Compressor"
-msgstr "Compresor"
-
-msgid "Priority:"
-msgstr "Prioritate:"
-
-msgid "Compression:"
-msgstr "Compresie:"
-
-msgid "Device:"
-msgstr "Dispozitiv:"
-
-msgid "=== Memory ==="
-msgstr "=== Memorie ==="
-
-msgid "Usage:"
-msgstr "Utilizare:"
-
-msgid "Capacity:"
-msgstr "Capacitate:"
-
-msgid "Modules:"
-msgstr "Module:"
-
-msgid "Slots:"
-msgstr "Sloturi:"
-
-msgid "No network information available"
-msgstr "Informații despre rețea indisponibile"
-
-msgid "No network devices found"
-msgstr "Nu au fost găsite dispozitive de rețea"
-
-msgid "Unknown Network Device"
-msgstr "Dispozitiv de rețea necunoscut"
-
-msgid "MAC"
-msgstr "MAC"
-
-msgid "IPv4"
-msgstr "IPv4"
-
-msgid "IPv6"
-msgstr "IPv6"
-
-#, python-brace-format
-msgid "Virtual Networks ({count})"
-msgstr "Rețele virtuale ({count})"
-
-msgid "Virtual"
-msgstr "Virtual"
-
-msgid "Type:"
-msgstr "Tip:"
-
-msgid "Driver:"
-msgstr "Driver:"
-
-msgid "MAC:"
-msgstr "MAC:"
-
-msgid "IPv4:"
-msgstr "IPv4:"
-
-msgid "IPv6:"
-msgstr "IPv6:"
-
-msgid "Speed:"
-msgstr "Viteză:"
-
-msgid "Bus ID:"
-msgstr "ID magistrală:"
-
 msgid "=== AI Support Context ==="
 msgstr "=== Context pentru asistența AI ==="
+
+msgid "Generated"
+msgstr "Generat"
 
 msgid "Paste this below your problem description."
 msgstr "Lipiți acest text sub descrierea problemei."
 
-msgid "[System]"
-msgstr "[Sistem]"
+msgid "System"
+msgstr "Sistem"
 
-msgid "Desktop:"
-msgstr "Desktop:"
+msgid "Distro"
+msgstr "Distribuție"
 
-msgid "Package Manager:"
-msgstr "Manager de pachete:"
+msgid "Kernel"
+msgstr "Kernel"
 
-msgid "Uptime:"
-msgstr "Timp de funcționare:"
+msgid "Desktop"
+msgstr "Desktop"
 
-msgid "[Hardware]"
-msgstr "[Hardware]"
+msgid "Package Manager"
+msgstr "Manager de pachete"
 
-msgid "CPU:"
-msgstr "CPU:"
+msgid "Install Date"
+msgstr "Data instalării"
 
-msgid "RAM:"
-msgstr "RAM:"
+msgid "Uptime"
+msgstr "Timp de funcționare"
 
-msgid "GPU:"
-msgstr "GPU:"
+msgid "Hardware"
+msgstr "Hardware"
 
-#, python-format
-msgid "GPU#%d:"
-msgstr "GPU#%d:"
+msgid "CPU"
+msgstr "CPU"
 
-msgid "Display:"
-msgstr "Afișaj:"
+msgid "RAM"
+msgstr "RAM"
 
-msgid "OpenGL:"
-msgstr "OpenGL:"
+msgid "GPU"
+msgstr "GPU"
 
-msgid "Disk:"
-msgstr "Disc:"
+msgid "Display"
+msgstr "Afișaj"
 
-msgid "Root:"
-msgstr "Partiția rădăcină:"
+msgid "OpenGL"
+msgstr "OpenGL"
 
-msgid "Audio Server:"
-msgstr "Server audio:"
+msgid "Disk"
+msgstr "Disc"
 
-msgid "Battery:"
-msgstr "Baterie:"
+msgid "Root Partition"
+msgstr "Partiție rădăcină"
 
-msgid "Machine:"
-msgstr "Calculator:"
+msgid "Audio Server"
+msgstr "Server audio"
 
-msgid "[Network & Bluetooth]"
-msgstr "[Rețea și Bluetooth]"
+msgid "Battery"
+msgstr "Baterie"
 
-msgid "Bluetooth:"
-msgstr "Bluetooth:"
+msgid "Machine"
+msgstr "Calculator"
+
+msgid "Network & Bluetooth"
+msgstr "Rețea și Bluetooth"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
@@ -1418,14 +92,17 @@ msgstr "Wi-Fi"
 msgid "Ethernet"
 msgstr "Ethernet"
 
-msgid "[Drivers]"
-msgstr "[Drivere]"
+msgid "Network"
+msgstr "Rețea"
+
+msgid "Drivers"
+msgstr "Drivere"
 
 msgid "mhwd:"
 msgstr "mhwd:"
 
-msgid "Kernels:"
-msgstr "Kerneluri:"
+msgid "Kernels"
+msgstr "Kerneluri"
 
 msgid "[PCI Bus — lspci]"
 msgstr "[Magistrala PCI — lspci]"
@@ -1439,9 +116,6 @@ msgstr "[Erori recente — dmesg]"
 msgid "[Recent Errors — journal]"
 msgstr "[Erori recente — journal]"
 
-msgid "Network & Bluetooth"
-msgstr "Rețea și Bluetooth"
-
 msgid "Wi-Fi, Ethernet, Bluetooth pairing/audio."
 msgstr "Wi-Fi, Ethernet, asociere/audio Bluetooth."
 
@@ -1450,6 +124,9 @@ msgstr "Grafică și afișaj"
 
 msgid "GPU drivers, hybrid graphics, scaling, multi-monitor."
 msgstr "Drivere GPU, grafică hibridă, scalare, monitoare multiple."
+
+msgid "Audio"
+msgstr "Audio"
 
 msgid "Sound, microphone, PipeWire/PulseAudio."
 msgstr "Sunet, microfon, PipeWire/PulseAudio."
@@ -1676,3 +353,1092 @@ msgstr "Problemă generică (instantaneu complet)"
 
 msgid "Anything not covered — includes full report"
 msgstr "Orice altă problemă — include raportul complet"
+
+msgid "Skip to content"
+msgstr "Salt la conținut"
+
+msgid "Hardware Report"
+msgstr "Raport hardware"
+
+msgid "Search sections..."
+msgstr "Caută secțiuni..."
+
+msgid "Visit BigLinux website"
+msgstr "Vizitați site-ul BigLinux"
+
+msgid "Main Navigation"
+msgstr "Navigare principală"
+
+msgid ""
+"View device info on Linux Hardware Database\n"
+"See driver compatibility and troubleshooting tips"
+msgstr ""
+"Vezi informațiile dispozitivului în Linux Hardware Database\n"
+"Consultă compatibilitatea driverelor și sfaturi de depanare"
+
+msgid "info"
+msgstr "info"
+
+msgid "Usage Overview"
+msgstr "Prezentare generală a utilizării"
+
+msgid "Memory RAM"
+msgstr "Memorie RAM"
+
+msgid "Used"
+msgstr "Utilizat"
+
+msgid "Size"
+msgstr "Dimensiune"
+
+msgid "Free"
+msgstr "Liber"
+
+msgid "System Info"
+msgstr "Informații sistem"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "Cache"
+msgstr "Cache"
+
+msgid "Technical Details"
+msgstr "Detalii tehnice"
+
+msgid "Thread"
+msgstr "Fir de execuție"
+
+msgid "Thread Speeds"
+msgstr "Vitezele firelor de execuție"
+
+msgid "CPU Flags"
+msgstr "Indicatoarele CPU"
+
+msgid "CPU Vulnerabilities"
+msgstr "Vulnerabilități CPU"
+
+msgid "Advanced Information"
+msgstr "Informații avansate"
+
+msgid "No graphics devices found"
+msgstr "Nu au fost găsite dispozitive grafice"
+
+msgid "Unknown GPU"
+msgstr "GPU necunoscut"
+
+msgid "Monitors"
+msgstr "Monitoare"
+
+msgid "N/A"
+msgstr "N/A"
+
+msgid "Memory Usage"
+msgstr "Utilizare memorie"
+
+msgid "Total"
+msgstr "Total"
+
+msgid "General Information"
+msgstr "Informații generale"
+
+msgid "Memory Modules"
+msgstr "Module de memorie"
+
+msgid "No storage drives found"
+msgstr "Nu au fost găsite unități de stocare"
+
+msgid "Total Storage"
+msgstr "Stocare totală"
+
+msgid "Storage Devices"
+msgstr "Dispozitive de stocare"
+
+msgid "Unknown Drive"
+msgstr "Unitate necunoscută"
+
+msgid "Disk Partitions"
+msgstr "Partiții de disc"
+
+msgid "No audio devices found"
+msgstr "Nu au fost găsite dispozitive audio"
+
+msgid "No network interfaces found"
+msgstr "Nu au fost găsite interfețe de rețea"
+
+#, python-brace-format
+msgid "Virtual Networks ({count})"
+msgstr "Rețele virtuale ({count})"
+
+msgid "No battery detected (Desktop system)"
+msgstr "Nicio baterie detectată (sistem desktop)"
+
+msgid "No Bluetooth devices found"
+msgstr "Nu au fost găsite dispozitive Bluetooth"
+
+msgid "Connected Devices"
+msgstr "Dispozitive conectate"
+
+msgid "USB Hubs & Controllers"
+msgstr "Hub-uri și controlere USB"
+
+msgid "No USB devices found"
+msgstr "Nu au fost găsite dispozitive USB"
+
+#, python-brace-format
+msgid "System USB Controllers ({count} device)"
+msgid_plural "System USB Controllers ({count} devices)"
+msgstr[0] "Controlere USB de sistem ({count} dispozitiv)"
+msgstr[1] "Controlere USB de sistem ({count} dispozitive)"
+msgstr[2] "Controlere USB de sistem ({count} de dispozitive)"
+
+msgid "No PCI devices found"
+msgstr "Nu au fost găsite dispozitive PCI"
+
+#, python-brace-format
+msgid "System Controllers & Bridges ({count} device)"
+msgid_plural "System Controllers & Bridges ({count} devices)"
+msgstr[0] "Controlere de sistem și punți ({count} dispozitiv)"
+msgstr[1] "Controlere de sistem și punți ({count} dispozitive)"
+msgstr[2] "Controlere de sistem și punți ({count} de dispozitive)"
+
+msgid "No webcams found"
+msgstr "Nu au fost găsite camere web"
+
+msgid "No printers configured"
+msgstr "Nicio imprimantă configurată"
+
+msgid "Printing"
+msgstr "Tipărire"
+
+msgid "Disabled"
+msgstr "Dezactivat"
+
+msgid "Idle"
+msgstr "Inactivă"
+
+msgid "Default"
+msgstr "Implicită"
+
+msgid "Printer Details"
+msgstr "Detalii imprimantă"
+
+msgid "No sensors detected"
+msgstr "Niciun senzor detectat"
+
+msgid "System Temperatures"
+msgstr "Temperaturi ale sistemului"
+
+msgid "Fan Speeds"
+msgstr "Vitezele ventilatoarelor"
+
+msgid "Detailed Sensor Data (sensors)"
+msgstr "Date detaliate ale senzorilor (sensors)"
+
+msgid "No additional information available"
+msgstr "Nu sunt disponibile informații suplimentare"
+
+msgid "Mounted on"
+msgstr "Montat în"
+
+msgid "Upload timed out. Please check your internet connection and try again."
+msgstr ""
+"Încărcarea a expirat. Vă rugăm să verificați conexiunea la internet și să "
+"încercați din nou."
+
+msgid "The curl command was not found. Please install curl."
+msgstr "Comanda curl nu a fost găsită. Vă rugăm să instalați curl."
+
+msgid "Failed to upload the file. Please check your internet connection."
+msgstr ""
+"Încărcarea fișierului a eșuat. Vă rugăm să verificați conexiunea la internet."
+
+msgid "The server did not return a valid URL. Please try again."
+msgstr "Serverul nu a returnat un URL valid. Vă rugăm să încercați din nou."
+
+msgid ""
+"The filebin.net service is temporarily under maintenance. Please try again "
+"in a few minutes or use the HTML export option."
+msgstr ""
+"Serviciul filebin.net este temporar în întreținere. Vă rugăm să încercați "
+"din nou în câteva minute sau să folosiți opțiunea de export HTML."
+
+msgid ""
+"The filebin.net server is temporarily unavailable. Please try again later or "
+"use the HTML export option."
+msgstr ""
+"Serverul filebin.net este temporar indisponibil. Vă rugăm să încercați din "
+"nou mai târziu sau să folosiți opțiunea de export HTML."
+
+msgid ""
+"The filebin.net server returned an unexpected response. Please try again "
+"later or use the HTML export option."
+msgstr ""
+"Serverul filebin.net a returnat un răspuns neașteptat. Vă rugăm să încercați "
+"din nou mai târziu sau să folosiți opțiunea de export HTML."
+
+#, python-brace-format
+msgid "{label}:"
+msgstr "{label}:"
+
+msgid ""
+"Upload the hardware report, without serial numbers, MAC or IP addresses, to "
+"filebin.net and print its link"
+msgstr ""
+"Încarcă raportul hardware, fără numere de serie și adrese MAC sau IP, pe "
+"filebin.net și afișează linkul acestuia"
+
+msgid ""
+"Save the hardware report, without serial numbers, MAC or IP addresses, to "
+"FILE"
+msgstr ""
+"Salvează raportul hardware, fără numere de serie și adrese MAC sau IP, în "
+"FIȘIER"
+
+msgid "FILE"
+msgstr "FIȘIER"
+
+msgid ""
+"View detailed hardware information and share diagnostic reports.\n"
+"\n"
+"Collect comprehensive system data including CPU, GPU, memory, storage, "
+"network, and more. Export reports to HTML or share online."
+msgstr ""
+"Vizualizați informații detaliate despre hardware și partajați rapoarte de "
+"diagnosticare.\n"
+"\n"
+"Colectați date cuprinzătoare despre sistem, inclusiv CPU, GPU, memorie, "
+"stocare, rețea și altele. Exportați rapoartele în format HTML sau partajați "
+"online."
+
+msgid "Special Thanks"
+msgstr "Mulțumiri speciale"
+
+#, python-brace-format
+msgid ""
+"<p>Big Hardware Info {version} - Complete Rewrite:</p><ul><li>Comprehensive "
+"hardware detection</li><li>Export to HTML with modern design</li><li>Online "
+"sharing via filebin.net</li><li>Syntax highlighting for system files</"
+"li><li>USB/PCIe device distinction</li></ul>"
+msgstr ""
+"<p>Big Hardware Info {version} - Rescriere completă:</p><ul><li>Detectare "
+"completă a hardware-ului</li><li>Export în HTML cu design modern</"
+"li><li>Partajare online prin filebin.net</li><li>Evidențierea sintaxei "
+"pentru fișierele de sistem</li><li>Distincție între dispozitivele USB și "
+"PCIe</li></ul>"
+
+msgid "Summary"
+msgstr "Rezumat"
+
+msgid "AI Help"
+msgstr "Asistență AI"
+
+msgid "Processor"
+msgstr "Procesor"
+
+msgid "Graphics"
+msgstr "Grafică"
+
+msgid "Webcams"
+msgstr "Camere web"
+
+msgid "Motherboard"
+msgstr "Placă de bază"
+
+msgid "Memory"
+msgstr "Memorie"
+
+msgid "Storage"
+msgstr "Stocare"
+
+msgid "USB Components"
+msgstr "Componente USB"
+
+msgid "PCI Devices"
+msgstr "Dispozitive PCI"
+
+msgid "Printers"
+msgstr "Imprimante"
+
+msgid "Sensors"
+msgstr "Senzori"
+
+msgid "More Info"
+msgstr "Mai multe informații"
+
+msgid "Unknown Device"
+msgstr "Dispozitiv necunoscut"
+
+msgid "Category"
+msgstr "Categorie"
+
+msgid "Driver"
+msgstr "Driver"
+
+msgid "Kernel Module"
+msgstr "Modul de kernel"
+
+msgid "Class ID"
+msgstr "ID clasă"
+
+msgid "Bus ID"
+msgstr "ID magistrală"
+
+msgid "Chip ID"
+msgstr "ID cip"
+
+msgid "Rev"
+msgstr "Revizie"
+
+#, python-format
+msgid "%(cores)s cores, %(threads)s threads"
+msgstr "Nuclee: %(cores)s, fire de execuție: %(threads)s"
+
+#, python-format
+msgid "%(base)s/%(boost)s MHz (base/boost)"
+msgstr "%(base)s/%(boost)s MHz (de bază/boost)"
+
+#, python-format
+msgid "Max: %s MHz"
+msgstr "Max.: %s MHz"
+
+msgid "Cores"
+msgstr "Nuclee"
+
+msgid "Architecture"
+msgstr "Arhitectură"
+
+msgid "Bits"
+msgstr "Biți"
+
+msgid "Speed"
+msgstr "Viteză"
+
+msgid "Generation"
+msgstr "Generație"
+
+msgid "Process"
+msgstr "Proces de fabricație"
+
+msgid "Built"
+msgstr "Fabricat"
+
+msgid "Scaling"
+msgstr "Scalarea frecvenței"
+
+msgid "Type"
+msgstr "Tip"
+
+msgid "Family"
+msgstr "Familie"
+
+msgid "Model ID"
+msgstr "ID model"
+
+msgid "Stepping"
+msgstr "Stepping"
+
+msgid "Microcode"
+msgstr "Microcod"
+
+msgid "Shared"
+msgstr "Partajat"
+
+msgid "Vendor"
+msgstr "Furnizor"
+
+msgid "Driver Version"
+msgstr "Versiune driver"
+
+msgid "Video Memory"
+msgstr "Memorie video"
+
+msgid "Active Ports"
+msgstr "Porturi active"
+
+msgid "Empty Ports"
+msgstr "Porturi goale"
+
+msgid "Monitor"
+msgstr "Monitor"
+
+msgid "Model"
+msgstr "Model"
+
+msgid "Resolution"
+msgstr "Rezoluție"
+
+msgid "Refresh Rate"
+msgstr "Rată de reîmprospătare"
+
+msgid "Diagonal"
+msgstr "Diagonală"
+
+msgid "Aspect Ratio"
+msgstr "Raport de aspect"
+
+msgid "Gamma"
+msgstr "Gamma"
+
+msgid "Built Year"
+msgstr "Anul fabricației"
+
+msgid "Max Resolution"
+msgstr "Rezoluție maximă"
+
+msgid "Min Resolution"
+msgstr "Rezoluție minimă"
+
+msgid "Serial"
+msgstr "Număr de serie"
+
+msgid "Mapped"
+msgstr "Mapat"
+
+msgid "Version"
+msgstr "Versiune"
+
+msgid "Layers"
+msgstr "Straturi"
+
+msgid "Device"
+msgstr "Dispozitiv"
+
+msgid "Device Type"
+msgstr "Tip de dispozitiv"
+
+msgid "Display Server"
+msgstr "Server de afișare"
+
+msgid "With"
+msgstr "Cu"
+
+msgid "Compositor"
+msgstr "Compozitor"
+
+msgid "Driver Loaded"
+msgstr "Driver încărcat"
+
+msgid "Compatibility"
+msgstr "Compatibilitate"
+
+msgid "GLX Version"
+msgstr "Versiunea GLX"
+
+msgid "Direct Render"
+msgstr "Randare directă"
+
+msgid "Renderer"
+msgstr "Motor de randare"
+
+msgid "Platforms"
+msgstr "Platforme"
+
+msgid "Capacity"
+msgstr "Capacitate"
+
+msgid "Modules"
+msgstr "Module"
+
+msgid "Slots"
+msgstr "Sloturi"
+
+msgid "Max Module Size"
+msgstr "Dimensiunea maximă a modulului"
+
+#, python-format
+msgid "%(actual)s (Spec: %(spec)s)"
+msgstr "%(actual)s (Specificație: %(spec)s)"
+
+msgid "Unknown"
+msgstr "Necunoscut"
+
+msgid "Slot"
+msgstr "Slot"
+
+msgid "Volts"
+msgstr "Volți"
+
+msgid "Manufacturer"
+msgstr "Producător"
+
+msgid "Part Number"
+msgstr "Cod piesă"
+
+msgid "Lanes"
+msgstr "Linii"
+
+msgid "Temp"
+msgstr "Temp"
+
+msgid "Firmware"
+msgstr "Firmware"
+
+msgid "Hostname"
+msgstr "Nume gazdă"
+
+msgid "Window Manager"
+msgstr "Manager de ferestre"
+
+msgid "Shell"
+msgstr "Shell"
+
+msgid "Terminal"
+msgstr "Terminal"
+
+msgid "Init System"
+msgstr "Sistem de inițializare"
+
+msgid "Session Type"
+msgstr "Tip sesiune"
+
+msgid "Display Manager"
+msgstr "Manager de afișare"
+
+msgid "Processes"
+msgstr "Procese"
+
+msgid "Packages"
+msgstr "Pachete"
+
+msgid "Locale"
+msgstr "Setări regionale"
+
+msgid "BIOS Vendor"
+msgstr "Furnizor BIOS"
+
+msgid "BIOS Version"
+msgstr "Versiune BIOS"
+
+msgid "BIOS Date"
+msgstr "Data BIOS"
+
+msgid "Board Serial"
+msgstr "Număr de serie al plăcii de bază"
+
+msgid "Charging"
+msgstr "Se încarcă"
+
+msgid "Discharging"
+msgstr "Se descarcă"
+
+msgid "Full"
+msgstr "Încărcată complet"
+
+msgid "Not charging"
+msgstr "Nu se încarcă"
+
+msgid "Condition"
+msgstr "Condiție"
+
+msgid "Cycles"
+msgstr "Cicluri"
+
+msgid "Voltage"
+msgstr "Tensiune"
+
+msgid "Min Voltage"
+msgstr "Tensiune minimă"
+
+msgid "Unknown Audio Device"
+msgstr "Dispozitiv audio necunoscut"
+
+msgid "Unknown Network Device"
+msgstr "Dispozitiv de rețea necunoscut"
+
+msgid "Interface"
+msgstr "Interfață"
+
+msgid "Unknown Bluetooth Device"
+msgstr "Dispozitiv Bluetooth necunoscut"
+
+msgid "Class"
+msgstr "Clasă"
+
+msgid "Mode"
+msgstr "Mod"
+
+msgid "Ports"
+msgstr "Porturi"
+
+msgid "Power"
+msgstr "Consum"
+
+msgid "Device ID"
+msgstr "ID dispozitiv"
+
+msgid "Bus"
+msgstr "Magistrală"
+
+msgid "Format"
+msgstr "Format"
+
+msgid "Colorspace"
+msgstr "Spațiu de culori"
+
+msgid "Max FPS"
+msgstr "FPS maxim"
+
+msgid "No SDIO devices detected"
+msgstr "Niciun dispozitiv SDIO detectat"
+
+msgid "SDIO"
+msgstr "SDIO"
+
+msgid "Mhwd driver"
+msgstr "Driver Mhwd"
+
+msgid "Mhwd kernel"
+msgstr "Kernel Mhwd"
+
+msgid "Cmdline"
+msgstr "Linie de comandă"
+
+msgid "ACPI Interrupts"
+msgstr "Întreruperi ACPI"
+
+msgid "dmesg (errors)"
+msgstr "dmesg (erori)"
+
+msgid "journalctl (errors)"
+msgstr "journalctl (erori)"
+
+msgid "Collecting Administrator Data"
+msgstr "Se colectează datele cu drepturi de administrator"
+
+msgid "Reading the hardware details only the administrator can see..."
+msgstr ""
+"Se citesc detaliile hardware pe care doar administratorul le poate vedea..."
+
+msgid "Hide"
+msgstr "Ascunde"
+
+msgid "Failed to collect admin data"
+msgstr "Eșec la colectarea datelor de administrator"
+
+msgid "Could not collect the data that needs administrator access."
+msgstr "Nu s-au putut colecta datele care necesită acces de administrator."
+
+msgid "Close"
+msgstr "Închide"
+
+msgid "Admin Access Unavailable"
+msgstr "Acces de administrator indisponibil"
+
+msgid "The pkexec command is not available on this system."
+msgstr "Comanda pkexec nu este disponibilă pe acest sistem."
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Copy to clipboard"
+msgstr "Copiază în clipboard"
+
+msgid "Copied to clipboard"
+msgstr "Copiat în clipboard"
+
+msgid "Copy device info"
+msgstr "Copiază informațiile dispozitivului"
+
+msgid "Share Report Online"
+msgstr "Partajează raportul online"
+
+msgid ""
+"Your hardware report will be uploaded to filebin.net, a public file hosting "
+"service.\n"
+"\n"
+"The generated link will be publicly accessible for 7 days."
+msgstr ""
+"Raportul hardware va fi încărcat pe filebin.net, un serviciu public de "
+"găzduire a fișierelor.\n"
+"\n"
+"Linkul generat va fi accesibil public timp de 7 zile."
+
+msgid "Export Hardware Report"
+msgstr "Exportă raportul hardware"
+
+msgid "Your hardware report will be saved as an HTML file."
+msgstr "Raportul hardware va fi salvat ca fișier HTML."
+
+msgid ""
+"Sensitive data (serial numbers, MAC addresses) can be included. For privacy, "
+"it's recommended to exclude them when sharing."
+msgstr ""
+"Date sensibile (numere de serie, adrese MAC) pot fi incluse. Pentru "
+"confidențialitate, se recomandă excluderea acestora la partajare."
+
+msgid "Include sensitive information"
+msgstr "Include informații sensibile"
+
+msgid "Cancel"
+msgstr "Anulează"
+
+msgid "Share"
+msgstr "Partajează"
+
+msgid "Export"
+msgstr "Exportă"
+
+msgid "HTML files"
+msgstr "Fișiere HTML"
+
+msgid "Uploading Report"
+msgstr "Încărcare raport"
+
+msgid "Generating and uploading your hardware report..."
+msgstr "Se generează și se încarcă raportul hardware..."
+
+msgid "Nothing Was Shared"
+msgstr "Nu s-a partajat nimic"
+
+msgid "Report Uploaded Successfully"
+msgstr "Raport încărcat cu succes"
+
+msgid "Your report has been uploaded. The link is available for 7 days."
+msgstr "Raportul a fost încărcat. Linkul este disponibil timp de 7 zile."
+
+msgid "Copy URL to clipboard"
+msgstr "Copiază URL-ul în clipboard"
+
+msgid "Tip: Click the copy button or select the URL to copy it."
+msgstr ""
+"Sfat: faceți clic pe butonul de copiere sau selectați URL-ul pentru a-l "
+"copia."
+
+msgid "Open in Browser"
+msgstr "Deschide în browser"
+
+msgid "Upload Failed"
+msgstr "Încărcare eșuată"
+
+msgid ""
+"Could not upload the report:\n"
+"\n"
+msgstr ""
+"Nu s-a putut încărca raportul:\n"
+"\n"
+
+msgid "Exporting Report"
+msgstr "Se exportă raportul"
+
+msgid "Collecting the hardware data and writing the report..."
+msgstr "Se colectează datele hardware și se scrie raportul..."
+
+msgid "Export Failed"
+msgstr "Export eșuat"
+
+msgid ""
+"Could not export the report:\n"
+"\n"
+msgstr ""
+"Nu s-a putut exporta raportul:\n"
+"\n"
+
+msgid "Report Exported"
+msgstr "Raport exportat"
+
+msgid ""
+"Report saved successfully to:\n"
+"\n"
+msgstr ""
+"Raport salvat cu succes în:\n"
+"\n"
+
+#, python-format
+msgid "About %s"
+msgstr "Despre %s"
+
+msgid "Categories"
+msgstr "Categorii"
+
+msgid "Refresh hardware information (Ctrl+R)"
+msgstr "Actualizează informațiile hardware (Ctrl+R)"
+
+msgid "Collect restricted data (requires admin)"
+msgstr "Colectează date restricționate (necesită drepturi de administrator)"
+
+msgid "Search..."
+msgstr "Caută..."
+
+msgid "Export Report"
+msgstr "Exportă raportul"
+
+msgid "Share Online"
+msgstr "Partajează online"
+
+msgid "About"
+msgstr "Despre"
+
+msgid "Main Menu"
+msgstr "Meniu principal"
+
+msgid "Collecting hardware information..."
+msgstr "Se colectează informațiile hardware..."
+
+msgid "This section could not be shown."
+msgstr "Această secțiune nu a putut fi afișată."
+
+msgid "Failed to open browser"
+msgstr "Nu s-a putut deschide browserul"
+
+msgid "Requires Administrator"
+msgstr "Necesită administrator"
+
+#, python-brace-format
+msgid "Click to run as administrator and show {field}"
+msgstr "Faceți clic pentru a rula ca administrator și a arăta {field}"
+
+msgid "Administrator Access Required"
+msgstr "Este necesar accesul de administrator"
+
+msgid ""
+"Some hardware information requires administrator privileges to access. Do "
+"you want to reload with elevated access?"
+msgstr ""
+"Unele informații hardware necesită privilegii de administrator pentru a fi "
+"accesate. Doriți să reîncărcați cu drepturi ridicate?"
+
+msgid "Reload as Admin"
+msgstr "Reîncarcă ca administrator"
+
+msgid "Copy category data to clipboard"
+msgstr "Copiază datele categoriei în clipboard"
+
+#, python-format
+msgid "Show prompt list (%d available)"
+msgstr "Afișează lista de prompturi (%d disponibile)"
+
+msgid "AI Help — Ready Prompts"
+msgstr "Asistență AI — Prompturi pregătite"
+
+#, python-format
+msgid ""
+"%(n)d ready prompts for common Linux desktop issues (Wi-Fi, suspend, GPU, "
+"audio, updates…). Click a row to review and copy. Replies in %(lang)s; "
+"sensitive data (MAC, IP, serial) is removed before sharing."
+msgstr ""
+"%(n)d prompturi gata făcute pentru probleme comune ale desktopului Linux (Wi-"
+"Fi, suspendare, GPU, audio, actualizări…). Faceți clic pe un rând pentru a-l "
+"revizui și copia. Răspunsuri în %(lang)s; datele sensibile (MAC, IP, număr "
+"de serie) sunt eliminate înainte de partajare."
+
+msgid "Filter prompts (e.g. wifi, suspend, nvidia, pacman)…"
+msgstr "Filtrează prompturile (de exemplu, wifi, suspendare, nvidia, pacman)…"
+
+msgid "Copy prompt to clipboard"
+msgstr "Copiază promptul în clipboard"
+
+msgid "Open editor / preview"
+msgstr "Deschide editorul / previzualizare"
+
+#, python-format
+msgid "Edit the <fill in> placeholders, then press Copy. Reply in %(lang)s."
+msgstr ""
+"Editați marcajele <fill in>, apoi apăsați Copiază. Promptul cere un răspuns "
+"în %(lang)s."
+
+msgid "Reset"
+msgstr "Resetează"
+
+msgid "Restore the original template"
+msgstr "Restaurează șablonul original"
+
+msgid "Copy"
+msgstr "Copiază"
+
+msgid "No Bluetooth devices detected"
+msgstr "Nu au fost detectate dispozitive Bluetooth"
+
+msgid "No motherboard information available"
+msgstr "Informații despre placa de bază indisponibile"
+
+msgid "No PCI devices detected"
+msgstr "Nu au fost detectate dispozitive PCI"
+
+msgid "Hardware Devices"
+msgstr "Dispozitive hardware"
+
+msgid "Configure printers in System Settings"
+msgstr "Configurează imprimantele în Setările sistemului"
+
+msgid "No sensor data available"
+msgstr "Nu sunt disponibile date de la senzori"
+
+msgid ""
+"Save a complete HTML report of your hardware to share with support or keep "
+"for reference."
+msgstr ""
+"Salvați un raport HTML complet al hardware-ului pentru a-l trimite echipei "
+"de asistență sau pentru a-l păstra ca referință."
+
+msgid ""
+"Upload your hardware report to get a shareable link for forums or support "
+"tickets."
+msgstr ""
+"Încărcați raportul hardware pentru a obține un link de partajat pe forumuri "
+"sau în tichete de asistență."
+
+msgid "Usage"
+msgstr "Utilizare"
+
+msgid "No system information available"
+msgstr "Informații despre sistem indisponibile"
+
+msgid "Compilers"
+msgstr "Compilatoare"
+
+msgid "Flatpak Packages"
+msgstr "Pachete Flatpak"
+
+msgid "Linux"
+msgstr "Linux"
+
+msgid "Top Processes"
+msgstr "Procese principale"
+
+msgid "CPU Usage"
+msgstr "Utilizare CPU"
+
+msgid "Packages & Repositories"
+msgstr "Pachete și depozite"
+
+msgid "Active Repositories"
+msgstr "Depozite active"
+
+#, python-brace-format
+msgid "{count} port"
+msgid_plural "{count} ports"
+msgstr[0] "{count} port"
+msgstr[1] "{count} porturi"
+msgstr[2] "{count} de porturi"
+
+msgid "No webcams detected"
+msgstr "Nicio cameră web detectată"
+
+#, python-format
+msgid "Driver: %s"
+msgstr "Driver: %s"
+
+#, python-format
+msgid "Search Results for \"%s\""
+msgstr "Rezultatele căutării pentru „%s”"
+
+msgid "System Memory"
+msgstr "Memorie de sistem"
+
+msgid "System Information"
+msgstr "Informații sistem"
+
+#, python-format
+msgid "Interface: %s"
+msgstr "Interfață: %s"
+
+#, python-format
+msgid "Size: %s"
+msgstr "Dimensiune: %s"
+
+msgid "Distribution"
+msgstr "Distribuție"
+
+#, python-format
+msgid "Kernel: %s"
+msgstr "Kernel: %s"
+
+msgid "No results found"
+msgstr "Nu s-au găsit rezultate"
+
+msgid "Try a different search term"
+msgstr "Încercați alt termen de căutare"
+
+msgid "Copy content to clipboard"
+msgstr "Copiază conținutul în clipboard"
+
+#, python-format
+msgid "... %d more line hidden"
+msgid_plural "... %d more lines hidden"
+msgstr[0] "... încă %d linie ascunsă"
+msgstr[1] "... încă %d linii ascunse"
+msgstr[2] "... încă %d de linii ascunse"
+
+msgid "Show all"
+msgstr "Arată tot"
+
+msgid "Show less"
+msgstr "Arată mai puțin"
+
+#, python-format
+msgid "Showing all %d line"
+msgid_plural "Showing all %d lines"
+msgstr[0] "Se afișează %d linie"
+msgstr[1] "Se afișează toate cele %d linii"
+msgstr[2] "Se afișează toate cele %d de linii"
+
+msgid "No audio information available"
+msgstr "Informații audio indisponibile"
+
+msgid "No data available"
+msgstr "Nu sunt disponibile date"
+
+msgid "No CPU information available"
+msgstr "Informații despre CPU indisponibile"
+
+msgid "Copy CPU info"
+msgstr "Copiază informațiile CPU"
+
+msgid "No disk information available"
+msgstr "Informații despre disc indisponibile"
+
+msgid "Mounted Partitions"
+msgstr "Partiții montate"
+
+msgid "Mounted at"
+msgstr "Montat în"
+
+msgid "No GPU information available"
+msgstr "Informații GPU indisponibile"
+
+msgid "No GPU devices found"
+msgstr "Nu au fost găsite dispozitive GPU"
+
+msgid "No memory information available"
+msgstr "Informații despre memorie indisponibile"
+
+msgid "Total Memory"
+msgstr "Memorie totală"
+
+msgid "Copy memory info"
+msgstr "Copiază informațiile despre memorie"
+
+#, python-brace-format
+msgid "{percent}% in use"
+msgstr "{percent}% în uz"
+
+msgid "Swap / ZRAM"
+msgstr "Swap / ZRAM"
+
+msgid "Kernel Settings"
+msgstr "Setări kernel"
+
+msgid "Swappiness"
+msgstr "Swappiness"
+
+msgid "Cache Pressure"
+msgstr "Presiunea cache-ului"
+
+msgid "ZSwap"
+msgstr "ZSwap"
+
+msgid "Compressor"
+msgstr "Compresor"
+
+msgid "Priority"
+msgstr "Prioritate"
+
+msgid "Compression"
+msgstr "Compresie"
+
+msgid "No network information available"
+msgstr "Informații despre rețea indisponibile"
+
+msgid "No network devices found"
+msgstr "Nu au fost găsite dispozitive de rețea"

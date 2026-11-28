@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-hardware-info\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 19:34-0300\n"
+"POT-Creation-Date: 2026-11-27 21:52-0300\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: he\n"
@@ -17,1386 +17,74 @@ msgstr ""
 "2 : 3);\n"
 "X-Generator: attranslate\n"
 
-msgid "Skip to content"
-msgstr "דילוג לתוכן"
-
-msgid "Hardware Report"
-msgstr "דוח חומרה"
-
-msgid "Search sections..."
-msgstr "חיפוש בסעיפים..."
-
-msgid "Generated:"
-msgstr "נוצר:"
-
-msgid "Visit BigLinux website"
-msgstr "ביקור באתר BigLinux"
-
-msgid "Main Navigation"
-msgstr "ניווט ראשי"
-
-msgid "Usage Overview"
-msgstr "סקירת שימוש"
-
-msgid "Memory RAM:"
-msgstr "זיכרון RAM:"
-
-msgid "Used:"
-msgstr "בשימוש:"
-
-msgid "Root Partition:"
-msgstr "מחיצת שורש:"
-
-msgid "Size:"
-msgstr "גודל:"
-
-msgid "Free:"
-msgstr "פנוי:"
-
-msgid "System Info"
-msgstr "מידע מערכת"
-
-msgid "Distro"
-msgstr "הפצה"
-
-msgid "Video"
-msgstr "כרטיס גרפי"
-
-msgid "Install Date"
-msgstr "תאריך התקנה"
-
-msgid "Kernel"
-msgstr "קרנל"
-
-msgid "Cores"
-msgstr "ליבות"
-
-#, python-format
-msgid "%(cores)s cores, %(threads)s threads"
-msgstr "%(cores)s ליבות, %(threads)s תהליכונים"
-
-msgid "Architecture"
-msgstr "ארכיטקטורה"
-
-msgid "Bits"
-msgstr "ביטים"
-
-msgid "Speed"
-msgstr "מהירות"
-
-msgid "Generation"
-msgstr "דור"
-
-msgid "Process"
-msgstr "תהליך ייצור"
-
-msgid "Built"
-msgstr "ייצור"
-
-msgid "Scaling"
-msgstr "ויסות תדר"
-
-msgid "Cache"
-msgstr "מטמון"
-
-msgid "Type"
-msgstr "סוג"
-
-msgid "Family"
-msgstr "משפחה"
-
-msgid "Model ID"
-msgstr "מזהה דגם"
-
-msgid "Stepping"
-msgstr "Stepping"
-
-msgid "Microcode"
-msgstr "מיקרוקוד"
-
-msgid "Technical Details"
-msgstr "פרטים טכניים"
-
-msgid "Thread"
-msgstr "תהליכון"
-
-msgid "Thread Speeds"
-msgstr "מהירויות תהליכונים"
-
-msgid "CPU Flags"
-msgstr "דגלי מעבד"
-
-msgid "CPU Vulnerabilities"
-msgstr "פגיעויות מעבד"
-
-msgid "Advanced Information"
-msgstr "מידע מתקדם"
-
-msgid "No graphics devices found"
-msgstr "לא נמצאו התקני גרפיקה"
-
-msgid "Shared"
-msgstr "משותף"
-
-msgid "Vendor"
-msgstr "ספק"
-
-msgid "Driver"
-msgstr "מנהל התקן"
-
-msgid "Driver Version"
-msgstr "גרסת מנהל התקן"
-
-msgid "Video Memory"
-msgstr "זיכרון וידאו"
-
-msgid "Bus ID"
-msgstr "מזהה אפיק"
-
-msgid "Chip ID"
-msgstr "מזהה שבב"
-
-msgid "Active Ports"
-msgstr "יציאות פעילות"
-
-msgid "Empty Ports"
-msgstr "יציאות ריקות"
-
-msgid "Unknown GPU"
-msgstr "כרטיס גרפי לא ידוע"
-
-msgid "Monitors"
-msgstr "מסכים"
-
-msgid "Monitor"
-msgstr "מסך"
-
-msgid "Model"
-msgstr "דגם"
-
-msgid "Resolution"
-msgstr "רזולוציה"
-
-msgid "Refresh Rate"
-msgstr "קצב רענון"
-
-msgid "Size"
-msgstr "גודל"
-
-msgid "Diagonal"
-msgstr "אלכסון"
-
-msgid "Aspect Ratio"
-msgstr "יחס תצוגה"
-
-msgid "Gamma"
-msgstr "גמא"
-
-msgid "Built Year"
-msgstr "שנת ייצור"
-
-msgid "Max Resolution"
-msgstr "רזולוציה מקסימלית"
-
-msgid "Min Resolution"
-msgstr "רזולוציה מינימלית"
-
-msgid "Serial"
-msgstr "מספר סידורי"
-
-msgid "Mapped"
-msgstr "יציאה משויכת"
-
-msgid "Display"
-msgstr "תצוגה"
-
-msgid "With"
-msgstr "עם"
-
-msgid "Compositor"
-msgstr "קומפוזיטור"
-
-msgid "Driver Loaded"
-msgstr "מנהל התקן טעון"
-
-msgid "Display Server"
-msgstr "שרת תצוגה"
-
-msgid "Version"
-msgstr "גרסה"
-
-msgid "Compatibility"
-msgstr "תאימות"
-
-msgid "GLX Version"
-msgstr "גרסת GLX"
-
-msgid "Direct Render"
-msgstr "רינדור ישיר"
-
-msgid "Renderer"
-msgstr "רנדרר"
-
-msgid "OpenGL"
-msgstr "OpenGL"
-
-msgid "Device"
-msgstr "התקן"
-
-msgid "Vulkan"
-msgstr "Vulkan"
-
-msgid "EGL"
-msgstr "EGL"
-
-msgid "N/A"
-msgstr "לא זמין"
-
-msgid "Memory Usage"
-msgstr "שימוש בזיכרון"
-
-msgid "Total:"
-msgstr "סך הכל:"
-
-msgid "General Information"
-msgstr "מידע כללי"
-
-msgid "Capacity"
-msgstr "קיבולת"
-
-msgid "Modules"
-msgstr "מודולים"
-
-msgid "Max Module Size"
-msgstr "גודל מודול מקסימלי"
-
-msgid "Slots"
-msgstr "חריצים"
-
-msgid "Slot"
-msgstr "חריץ"
-
-msgid "Volts"
-msgstr "וולט"
-
-msgid "Manufacturer"
-msgstr "יצרן"
-
-msgid "Memory Modules"
-msgstr "מודולי זיכרון"
-
-msgid "No storage drives found"
-msgstr "לא נמצאו כונני אחסון"
-
-msgid "Total Storage:"
-msgstr "אחסון כולל:"
-
-msgid "Storage Devices"
-msgstr "התקני אחסון"
-
-msgid "Unknown Drive"
-msgstr "כונן לא ידוע"
-
-msgid "Lanes"
-msgstr "נתיבים"
-
-msgid "Temp"
-msgstr "טמפרטורה"
-
-msgid "Firmware"
-msgstr "קושחה"
-
-msgid "Disk Partitions"
-msgstr "מחיצות דיסק"
-
-msgid "Mounted on:"
-msgstr "נקודת עיגון:"
-
-msgid "Hostname"
-msgstr "שם המחשב"
-
-msgid "Desktop"
-msgstr "שולחן עבודה"
-
-msgid "Window Manager"
-msgstr "מנהל חלונות"
-
-msgid "Shell"
-msgstr "מעטפת"
-
-msgid "Terminal"
-msgstr "טרמינל"
-
-msgid "Init System"
-msgstr "מערכת אתחול (init)"
-
-msgid "Session Type"
-msgstr "סוג הפעלה"
-
-msgid "Display Manager"
-msgstr "מנהל תצוגה"
-
-msgid "Uptime"
-msgstr "זמן פעולה"
-
-msgid "Processes"
-msgstr "תהליכים"
-
-msgid "Packages"
-msgstr "חבילות"
-
-msgid "Locale"
-msgstr "אזור ושפה"
-
-msgid "Motherboard"
-msgstr "לוח אם"
-
-msgid "Firmware Vendor"
-msgstr "ספק קושחה"
-
-msgid "Firmware Version"
-msgstr "גרסת קושחה"
-
-msgid "Date"
-msgstr "תאריך"
-
-msgid "Board Serial"
-msgstr "מספר סידורי של לוח האם"
-
-msgid "No audio devices found"
-msgstr "לא נמצאו התקני שמע"
-
-msgid "Unknown Audio Device"
-msgstr "התקן שמע לא ידוע"
-
-msgid "Connection"
-msgstr "חיבור"
-
-msgid "No network interfaces found"
-msgstr "לא נמצאו ממשקי רשת"
-
-msgid "Virtual Networks"
-msgstr "רשתות וירטואליות"
-
-msgid "Interface"
-msgstr "ממשק"
-
-msgid "Battery"
-msgstr "סוללה"
-
-msgid "No battery detected (Desktop system)"
-msgstr "לא זוהתה סוללה (מערכת שולחנית)"
-
-msgid "Condition"
-msgstr "תקינות"
-
-msgid "Cycles"
-msgstr "מחזורים"
-
-msgid "Voltage"
-msgstr "מתח"
-
-msgid "Min Voltage"
-msgstr "מתח מינימלי"
-
-msgid "No Bluetooth devices found"
-msgstr "לא נמצאו התקני בלוטות'"
-
-msgid "Unknown Device"
-msgstr "התקן לא ידוע"
-
-msgid "Connected Devices"
-msgstr "התקנים מחוברים"
-
-msgid "USB Hubs & Controllers"
-msgstr "רכזות ובקרים של USB"
-
-msgid "No USB devices found"
-msgstr "לא נמצאו התקני USB"
-
-msgid "USB Hubs"
-msgstr "רכזות USB"
-
-msgid "Mode"
-msgstr "מצב"
-
-msgid "No PCI devices found"
-msgstr "לא נמצאו התקני PCI"
-
-#, python-brace-format
-msgid "System Controllers & Bridges ({count} device)"
-msgid_plural "System Controllers & Bridges ({count} devices)"
-msgstr[0] "בקרי מערכת וגשרים ({count} התקן)"
-msgstr[1] "בקרי מערכת וגשרים ({count} התקנים)"
-msgstr[2] "בקרי מערכת וגשרים ({count} התקנים)"
-msgstr[3] "בקרי מערכת וגשרים ({count} התקנים)"
-
-msgid "Category"
-msgstr "קטגוריה"
-
-msgid "Class ID"
-msgstr "מזהה מחלקה"
-
-msgid "No webcams found"
-msgstr "לא נמצאו מצלמות רשת"
-
-msgid "Format"
-msgstr "פורמט"
-
-msgid "Colorspace"
-msgstr "מרחב צבעים"
-
-msgid "Max FPS"
-msgstr "מקסימום FPS"
-
-msgid "No printers configured"
-msgstr "אין מדפסות מוגדרות"
-
-msgid "Printing"
-msgstr "מדפיסה"
-
-msgid "Disabled"
-msgstr "מושבתת"
-
-msgid "Idle"
-msgstr "ממתינה"
-
-msgid "Default"
-msgstr "ברירת מחדל"
-
-msgid "Printer Details"
-msgstr "פרטי מדפסת"
-
-msgid "No sensors detected"
-msgstr "לא זוהו חיישנים"
-
-msgid "System Temperatures"
-msgstr "טמפרטורות מערכת"
-
-msgid "Fan Speeds"
-msgstr "מהירויות מאווררים"
-
-msgid "Detailed Sensor Data (sensors)"
-msgstr "נתוני חיישנים מפורטים (sensors)"
-
-msgid "No SDIO devices detected"
-msgstr "לא זוהו התקני SDIO"
-
-msgid "SDIO"
-msgstr "SDIO"
-
-msgid "Mhwd driver"
-msgstr "מנהל התקן Mhwd"
-
-msgid "Mhwd kernel"
-msgstr "קרנל Mhwd"
-
-msgid "Cmdline"
-msgstr "שורת פקודה"
-
-msgid "ACPI Interrupts"
-msgstr "הפרעות ACPI"
-
-msgid "dmesg (errors)"
-msgstr "שגיאות dmesg"
-
-msgid "journalctl (errors)"
-msgstr "שגיאות journalctl"
-
-msgid "No additional information available"
-msgstr "אין מידע נוסף זמין"
-
-msgid "Upload timed out. Please check your internet connection and try again."
-msgstr "זמן ההעלאה תם. נא לבדוק את החיבור לאינטרנט ולנסות שוב."
-
-msgid "The curl command was not found. Please install curl."
-msgstr "פקודת curl לא נמצאה. נא להתקין את curl."
-
-msgid "Failed to upload the file. Please check your internet connection."
-msgstr "העלאת הקובץ נכשלה. נא לבדוק את החיבור לאינטרנט."
-
-msgid "The server did not return a valid URL. Please try again."
-msgstr "השרת לא החזיר כתובת URL תקפה. נא לנסות שוב."
-
-msgid ""
-"The filebin.net service is temporarily under maintenance. Please try again "
-"in a few minutes or use the HTML export option."
-msgstr ""
-"שירות filebin.net נמצא כעת בתחזוקה זמנית. נא לנסות שוב בעוד כמה דקות או "
-"להשתמש באפשרות הייצוא ל־HTML."
-
-msgid ""
-"The filebin.net server is temporarily unavailable. Please try again later or "
-"use the HTML export option."
-msgstr ""
-"שרת filebin.net אינו זמין זמנית. נא לנסות שוב מאוחר יותר או להשתמש באפשרות "
-"הייצוא ל־HTML."
-
-msgid ""
-"The filebin.net server returned an unexpected response. Please try again "
-"later or use the HTML export option."
-msgstr ""
-"שרת filebin.net החזיר תגובה לא צפויה. נא לנסות שוב מאוחר יותר או להשתמש "
-"באפשרות הייצוא ל־HTML."
-
-msgid ""
-"Upload the hardware report, without serial numbers, MAC or IP addresses, to "
-"filebin.net and print its link"
-msgstr ""
-"העלאת דוח החומרה, ללא מספרים סידוריים וכתובות MAC או IP, אל filebin.net "
-"והדפסת הקישור אליו"
-
-msgid ""
-"Save the hardware report, without serial numbers, MAC or IP addresses, to "
-"FILE"
-msgstr "שמירת דוח החומרה, ללא מספרים סידוריים וכתובות MAC או IP, בקובץ FILE"
-
-msgid "FILE"
-msgstr "FILE"
-
-msgid ""
-"View detailed hardware information and share diagnostic reports.\n"
-"\n"
-"Collect comprehensive system data including CPU, GPU, memory, storage, "
-"network, and more. Export reports to HTML or share online."
-msgstr ""
-"צפייה במידע מפורט על החומרה ושיתוף דוחות אבחון.\n"
-"\n"
-"איסוף נתוני מערכת מקיפים, כולל מעבד, כרטיס גרפי, זיכרון, אחסון, רשת ועוד. "
-"ייצוא דוחות ל־HTML או שיתוף באינטרנט."
-
-msgid "Special Thanks"
-msgstr "תודות מיוחדות"
-
-#, python-brace-format
-msgid ""
-"<p>Big Hardware Info {version} - Complete Rewrite:</p><ul><li>Comprehensive "
-"hardware detection</li><li>Export to HTML with modern design</li><li>Online "
-"sharing via filebin.net</li><li>Syntax highlighting for system files</"
-"li><li>USB/PCIe device distinction</li></ul>"
-msgstr ""
-"<p>שכתוב מלא של Big Hardware Info {version}:</p><ul><li>זיהוי חומרה מקיף</"
-"li><li>ייצוא ל־HTML בעיצוב מודרני</li><li>שיתוף מקוון באמצעות filebin.net</"
-"li><li>הדגשת תחביר בקובצי מערכת</li><li>הבחנה בין התקני USB/PCIe</li></ul>"
-
-msgid "Summary"
-msgstr "סיכום"
-
-msgid "Overview of main hardware"
-msgstr "סקירה של רכיבי החומרה העיקריים"
-
-msgid "AI Help"
-msgstr "עזרת בינה מלאכותית"
-
-msgid "Pre-built prompts to ask an AI chatbot for help"
-msgstr "הנחיות מוכנות לבקשת עזרה מצ'אטבוט של בינה מלאכותית"
-
-msgid "Processor"
-msgstr "מעבד"
-
-msgid "CPU information"
-msgstr "מידע על המעבד"
-
-msgid "Graphics"
-msgstr "גרפיקה"
-
-msgid "Video card information"
-msgstr "מידע על הכרטיס הגרפי"
-
-msgid "Webcams"
-msgstr "מצלמות רשת"
-
-msgid "Camera devices"
-msgstr "התקני מצלמה"
-
-msgid "Motherboard and BIOS information"
-msgstr "מידע על לוח האם וה־BIOS"
-
-msgid "Memory"
-msgstr "זיכרון"
-
-msgid "RAM information"
-msgstr "מידע על זיכרון ה־RAM"
-
-msgid "Audio"
-msgstr "שמע"
-
-msgid "Sound devices"
-msgstr "התקני שמע"
-
-msgid "Network"
-msgstr "רשת"
-
-msgid "Network devices and connections"
-msgstr "התקני רשת וחיבורים"
-
-msgid "Storage"
-msgstr "אחסון"
-
-msgid "Storage devices"
-msgstr "התקני אחסון"
-
-msgid "Battery status"
-msgstr "מצב הסוללה"
-
-msgid "Bluetooth"
-msgstr "בלוטות'"
-
-msgid "Bluetooth devices"
-msgstr "התקני בלוטות'"
-
-msgid "USB Components"
-msgstr "רכיבי USB"
-
-msgid "USB devices"
-msgstr "התקני USB"
-
-msgid "PCI Devices"
-msgstr "התקני PCI"
-
-msgid "PCI devices"
-msgstr "התקני PCI"
-
-msgid "System"
-msgstr "מערכת"
-
-msgid "System information"
-msgstr "מידע מערכת"
-
-msgid "Printers"
-msgstr "מדפסות"
-
-msgid "Printer devices"
-msgstr "התקני הדפסה"
-
-msgid "Sensors"
-msgstr "חיישנים"
-
-msgid "Temperature and fan sensors"
-msgstr "חיישני טמפרטורה ומאווררים"
-
-msgid "More Info"
-msgstr "מידע נוסף"
-
-msgid "Raw system data and logs"
-msgstr "נתוני מערכת גולמיים ויומנים"
-
-msgid "Collecting Administrator Data"
-msgstr "איסוף נתונים הדורשים הרשאות מנהל"
-
-msgid "Reading the hardware details only the administrator can see..."
-msgstr "קריאת פרטי החומרה שרק מנהל המערכת יכול לראות..."
-
-msgid "Hide"
-msgstr "הסתרה"
-
-msgid "Admin data collected successfully"
-msgstr "נתוני מנהל המערכת נאספו בהצלחה"
-
-msgid "Failed to collect admin data"
-msgstr "איסוף נתוני מנהל המערכת נכשל"
-
-msgid "Admin Access Unavailable"
-msgstr "הרשאות מנהל אינן זמינות"
-
-msgid "The pkexec command is not available on this system."
-msgstr "פקודת pkexec אינה זמינה במערכת זו."
-
-msgid "OK"
-msgstr "אישור"
-
-msgid "Copy to clipboard"
-msgstr "העתקה ללוח הגזירים"
-
-msgid "Share Report Online"
-msgstr "שיתוף הדוח באינטרנט"
-
-msgid ""
-"Your hardware report will be uploaded to filebin.net, a public file hosting "
-"service.\n"
-"\n"
-"The generated link will be publicly accessible for 7 days."
-msgstr ""
-"דוח החומרה שלך יועלה ל־filebin.net, שירות ציבורי לאחסון קבצים.\n"
-"\n"
-"הקישור שנוצר יהיה נגיש לציבור במשך 7 ימים."
-
-msgid "Export Hardware Report"
-msgstr "ייצוא דוח חומרה"
-
-msgid "Your hardware report will be saved as an HTML file."
-msgstr "דוח החומרה שלך יישמר כקובץ HTML."
-
-msgid ""
-"Sensitive data (serial numbers, MAC addresses) can be included. For privacy, "
-"it's recommended to exclude them when sharing."
-msgstr ""
-"ניתן לכלול נתונים רגישים (מספרים סידוריים, כתובות MAC). לשמירה על הפרטיות, "
-"מומלץ לא לכלול אותם בעת שיתוף."
-
-msgid "Include sensitive information"
-msgstr "הכללת מידע רגיש"
-
-msgid "Cancel"
-msgstr "ביטול"
-
-msgid "Share"
-msgstr "שיתוף"
-
-msgid "Export"
-msgstr "ייצוא"
-
-msgid "HTML files"
-msgstr "קבצי HTML"
-
-msgid "Uploading Report"
-msgstr "מעלה דוח"
-
-msgid "Generating and uploading your hardware report..."
-msgstr "מייצר ומעלה את דוח החומרה שלך..."
-
-msgid "Could not collect the data that needs administrator access."
-msgstr "לא ניתן היה לאסוף את הנתונים הדורשים הרשאות מנהל."
-
-msgid "Nothing Was Shared"
-msgstr "לא שותף דבר"
-
-msgid "Close"
-msgstr "סגירה"
-
-msgid "Report Uploaded Successfully"
-msgstr "הדוח הועלה בהצלחה"
-
-msgid "Your report has been uploaded. The link is available for 7 days."
-msgstr "הדוח שלך הועלה. הקישור זמין למשך 7 ימים."
-
-msgid "Copy URL to clipboard"
-msgstr "העתקת הכתובת ללוח הגזירים"
-
-msgid "Tip: Click the copy button or select the URL to copy it."
-msgstr "טיפ: יש ללחוץ על כפתור ההעתקה או לבחור את ה־URL כדי להעתיק אותו."
-
-msgid "Open in Browser"
-msgstr "פתיחה בדפדפן"
-
-msgid "Upload Failed"
-msgstr "ההעלאה נכשלה"
-
-msgid ""
-"Could not upload the report:\n"
-"\n"
-msgstr ""
-"לא ניתן להעלות את הדוח:\n"
-"\n"
-
-msgid "Exporting Report"
-msgstr "מייצא דוח"
-
-msgid "Collecting the hardware data and writing the report..."
-msgstr "אוסף את נתוני החומרה וכותב את הדוח..."
-
-msgid "Export Failed"
-msgstr "הייצוא נכשל"
-
-msgid ""
-"Could not export the report:\n"
-"\n"
-msgstr ""
-"לא ניתן לייצא את הדוח:\n"
-"\n"
-
-msgid "Report Exported"
-msgstr "הדוח יוצא בהצלחה"
-
-msgid ""
-"Report saved successfully to:\n"
-"\n"
-msgstr ""
-"הדוח נשמר בהצלחה בנתיב:\n"
-"\n"
-
-msgid "Failed to open browser"
-msgstr "פתיחת הדפדפן נכשלה"
-
-msgid "About"
-msgstr "אודות"
-
-msgid "Categories"
-msgstr "קטגוריות"
-
-msgid "Refresh hardware information (Ctrl+R)"
-msgstr "רענון מידע החומרה (Ctrl+R)"
-
-msgid "Collect restricted data (requires admin)"
-msgstr "איסוף נתונים מוגבלים (דורש הרשאות מנהל)"
-
-msgid "Search..."
-msgstr "חיפוש..."
-
-msgid "Export Report"
-msgstr "ייצוא דוח"
-
-msgid "Share Online"
-msgstr "שיתוף באינטרנט"
-
-msgid "Main Menu"
-msgstr "תפריט ראשי"
-
-msgid "Collecting hardware information..."
-msgstr "איסוף מידע על חומרה..."
-
-msgid "Opening in browser..."
-msgstr "נפתח בדפדפן..."
-
-msgid "Copied:"
-msgstr "הועתק:"
-
-msgid "Copied to clipboard"
-msgstr "הועתק ללוח הגזירים"
-
-msgid "Requires Administrator"
-msgstr "דורש הרשאות מנהל"
-
-#, python-brace-format
-msgid "Click to run as administrator and show {field}"
-msgstr "יש ללחוץ כדי להריץ כמנהל מערכת ולהציג {field}"
-
-msgid "Administrator Access Required"
-msgstr "נדרשות הרשאות מנהל"
-
-msgid ""
-"Some hardware information requires administrator privileges to access. Do "
-"you want to reload with elevated access?"
-msgstr ""
-"הגישה לחלק ממידע החומרה דורשת הרשאות מנהל. לטעון מחדש עם הרשאות מוגברות?"
-
-msgid "Reload as Admin"
-msgstr "טעינה מחדש כמנהל מערכת"
-
-msgid "Copy category data to clipboard"
-msgstr "העתקת נתוני הקטגוריה ללוח הגזירים"
-
-msgid "No data to copy"
-msgstr "אין נתונים להעתקה"
-
-msgid "Data copied to clipboard"
-msgstr "הנתונים הועתקו ללוח הגזירים"
-
-#, python-format
-msgid "Show prompt list (%d available)"
-msgstr "הצגת רשימת ההנחיות (%d זמינות)"
-
-msgid "AI Help — Ready Prompts"
-msgstr "עזרת בינה מלאכותית — הנחיות מוכנות"
-
-#, python-format
-msgid ""
-"%(n)d ready prompts for common Linux desktop issues (Wi-Fi, suspend, GPU, "
-"audio, updates…). Click a row to review and copy. Replies in %(lang)s; "
-"sensitive data (MAC, IP, serial) is removed before sharing."
-msgstr ""
-"%(n)d הנחיות מוכנות לבעיות נפוצות בשולחן העבודה של לינוקס (Wi-Fi, השהיה, "
-"GPU, שמע, עדכונים…). יש ללחוץ על שורה כדי לעיין בה ולהעתיק אותה. התשובות "
-"בשפה %(lang)s; נתונים רגישים (MAC, IP, מספר סידורי) מוסרים לפני השיתוף."
-
-msgid "Filter prompts (e.g. wifi, suspend, nvidia, pacman)…"
-msgstr "סינון הנחיות (למשל wifi, השהיה, nvidia, pacman)…"
-
-msgid "Copy prompt to clipboard"
-msgstr "העתקת ההנחיה ללוח הגזירים"
-
-msgid "Open editor / preview"
-msgstr "פתיחת עורך / תצוגה מקדימה"
-
-#, python-format
-msgid "Edit the <fill in> placeholders, then press Copy. Reply in %(lang)s."
-msgstr ""
-"יש לערוך את מצייני המיקום <fill in> ואז ללחוץ על העתקה. התשובה תהיה בשפה "
-"%(lang)s."
-
-msgid "Reset"
-msgstr "איפוס"
-
-msgid "Restore the original template"
-msgstr "שחזור התבנית המקורית"
-
-msgid "Copy"
-msgstr "העתקה"
-
-msgid "Charging"
-msgstr "בטעינה"
-
-msgid "Discharging"
-msgstr "בפריקה"
-
-msgid "Full"
-msgstr "טעונה במלואה"
-
-msgid "Not charging"
-msgstr "לא בטעינה"
-
-msgid "No Bluetooth devices detected"
-msgstr "לא זוהו התקני בלוטות'"
-
-msgid "Unknown Bluetooth Device"
-msgstr "התקן בלוטות' לא ידוע"
-
-msgid "info"
-msgstr "מידע"
-
-msgid "View device info on Linux Hardware Database"
-msgstr "צפייה במידע על ההתקן במאגר החומרה של לינוקס"
-
-msgid "No motherboard information available"
-msgstr "אין מידע זמין על לוח האם"
-
-msgid "BIOS Vendor"
-msgstr "ספק BIOS"
-
-msgid "BIOS Version"
-msgstr "גרסת BIOS"
-
-msgid "BIOS Date"
-msgstr "תאריך BIOS"
-
-msgid "UUID"
-msgstr "UUID"
-
-msgid "No PCI devices detected"
-msgstr "לא זוהו התקני PCI"
-
-msgid "Hardware Devices"
-msgstr "התקני חומרה"
-
-msgid "Rev"
-msgstr "מהדורה"
-
-msgid "Kernel Module"
-msgstr "מודול קרנל"
-
-#, python-format
-msgid "Bus: %s"
-msgstr "אפיק: %s"
-
-#, python-format
-msgid "Class: %s"
-msgstr "מחלקה: %s"
-
-msgid "Configure printers in System Settings"
-msgstr "ניתן להגדיר מדפסות בהגדרות המערכת"
-
-msgid "No sensor data available"
-msgstr "אין נתוני חיישן זמינים"
-
-msgid ""
-"Save a complete HTML report of your hardware to share with support or keep "
-"for reference."
-msgstr "שמירת דוח HTML מלא של החומרה לשיתוף עם התמיכה או לשמירה לעיון."
-
-msgid ""
-"Upload your hardware report to get a shareable link for forums or support "
-"tickets."
-msgstr "העלאת דוח החומרה לקבלת קישור לשיתוף בפורומים או בפניות תמיכה."
-
-msgid "Used"
-msgstr "בשימוש"
-
-msgid "Free"
-msgstr "פנוי"
-
-msgid "=== Usage Overview ==="
-msgstr "=== סקירת שימוש ==="
-
-msgid "  Used:"
-msgstr "  בשימוש:"
-
-msgid "  Usage:"
-msgstr "  שימוש:"
-
-msgid "  Size:"
-msgstr "  גודל:"
-
-msgid "  Free:"
-msgstr "  פנוי:"
-
-msgid "=== System Info ==="
-msgstr "=== מידע מערכת ==="
-
-msgid "Distro:"
-msgstr "הפצה:"
-
-msgid "Video:"
-msgstr "כרטיס גרפי:"
-
-msgid "Install Date:"
-msgstr "תאריך התקנה:"
-
-msgid "Kernel:"
-msgstr "קרנל:"
-
-msgid "No system information available"
-msgstr "אין מידע זמין על המערכת"
-
-msgid "Compilers"
-msgstr "קומפילרים"
-
-msgid "Flatpak Packages"
-msgstr "חבילות Flatpak"
-
-msgid "Linux"
-msgstr "לינוקס"
-
-msgid "Top Processes"
-msgstr "התהליכים הכבדים ביותר"
-
-msgid "CPU Usage"
-msgstr "שימוש במעבד"
-
-msgid "Packages & Repositories"
-msgstr "חבילות ומאגרים"
-
-msgid "Active Repositories"
-msgstr "מאגרים פעילים"
-
-msgid "Name"
-msgstr "שם"
-
-msgid "Class"
-msgstr "מחלקה"
-
-msgid "Ports"
-msgstr "יציאות"
-
-msgid "Device ID"
-msgstr "מזהה התקן"
-
-msgid "Bus"
-msgstr "אפיק"
-
-msgid "Hub"
-msgstr "רכזת"
-
-#, python-brace-format
-msgid "{count} port"
-msgid_plural "{count} ports"
-msgstr[0] "{count} יציאה"
-msgstr[1] "{count} יציאות"
-msgstr[2] "{count} יציאות"
-msgstr[3] "{count} יציאות"
-
-#, python-brace-format
-msgid "System USB Controllers ({count} device)"
-msgid_plural "System USB Controllers ({count} devices)"
-msgstr[0] "בקרי USB של המערכת ({count} התקן)"
-msgstr[1] "בקרי USB של המערכת ({count} התקנים)"
-msgstr[2] "בקרי USB של המערכת ({count} התקנים)"
-msgstr[3] "בקרי USB של המערכת ({count} התקנים)"
-
-msgid "No webcams detected"
-msgstr "לא זוהו מצלמות רשת"
-
-msgid ""
-"View device info on Linux Hardware Database\n"
-"See driver compatibility and troubleshooting tips"
-msgstr ""
-"צפה במידע על ההתקן במאגר החומרה של לינוקס\n"
-"ראה תאימות מנהלי התקנים וטיפים לפתרון בעיות"
-
-#, python-format
-msgid "Driver: %s"
-msgstr "מנהל התקן: %s"
-
-#, python-format
-msgid "Search Results for \"%s\""
-msgstr "תוצאות חיפוש עבור \"%s\""
-
-msgid "System Memory"
-msgstr "זיכרון המערכת"
-
-msgid "Part Number"
-msgstr "מספר חלק"
-
-msgid "System Information"
-msgstr "מידע מערכת"
-
-#, python-format
-msgid "Interface: %s"
-msgstr "ממשק: %s"
-
-#, python-format
-msgid "Size: %s"
-msgstr "גודל: %s"
-
-msgid "Distribution"
-msgstr "הפצה"
-
-#, python-format
-msgid "Kernel: %s"
-msgstr "קרנל: %s"
-
-msgid "No results found"
-msgstr "לא נמצאו תוצאות"
-
-msgid "Try a different search term"
-msgstr "יש לנסות מונח חיפוש אחר"
-
-msgid "Copy content to clipboard"
-msgstr "העתקת התוכן ללוח הגזירים"
-
-#, python-format
-msgid "... %d more line hidden"
-msgid_plural "... %d more lines hidden"
-msgstr[0] "... עוד %d שורה מוסתרת"
-msgstr[1] "... עוד %d שורות מוסתרות"
-msgstr[2] "... עוד %d שורות מוסתרות"
-msgstr[3] "... עוד %d שורות מוסתרות"
-
-msgid "Show all"
-msgstr "הצגת הכול"
-
-msgid "Show less"
-msgstr "הצגת פחות"
-
-#, python-format
-msgid "Showing all %d line"
-msgid_plural "Showing all %d lines"
-msgstr[0] "מוצגת %d שורה"
-msgstr[1] "מוצגות כל %d השורות"
-msgstr[2] "מוצגות כל %d השורות"
-msgstr[3] "מוצגות כל %d השורות"
-
-msgid "No audio information available"
-msgstr "אין מידע זמין על השמע"
-
-msgid "USB"
-msgstr "USB"
-
-msgid "PCIe"
-msgstr "PCIe"
-
-msgid "Copy device info"
-msgstr "העתקת מידע ההתקן"
-
-msgid "No data available"
-msgstr "אין נתונים זמינים"
-
-msgid "No CPU information available"
-msgstr "אין מידע זמין על המעבד"
-
-msgid "Copy CPU info"
-msgstr "העתקת מידע המעבד"
-
-msgid "Bogomips"
-msgstr "Bogomips"
-
-msgid "=== Processor ==="
-msgstr "=== מעבד ==="
-
-msgid "Model:"
-msgstr "דגם:"
-
-msgid "Cores/Threads:"
-msgstr "ליבות/תהליכונים:"
-
-msgid "Architecture:"
-msgstr "ארכיטקטורה:"
-
-msgid "Bits:"
-msgstr "ביטים:"
-
-msgid "Max Speed:"
-msgstr "מהירות מקסימלית:"
-
-msgid "L3 Cache:"
-msgstr "מטמון L3:"
-
-msgid "No disk information available"
-msgstr "אין מידע זמין על הדיסק"
-
-msgid "Mounted Partitions"
-msgstr "מחיצות מעוגנות"
-
-msgid "Mounted at"
-msgstr "נקודת עיגון"
-
-msgid "No GPU information available"
-msgstr "אין מידע זמין על ה־GPU"
-
-msgid "No GPU devices found"
-msgstr "לא נמצאו התקני GPU"
-
-msgid "DPI"
-msgstr "DPI"
-
-msgid "GPU"
-msgstr "כרטיס גרפי"
-
-msgid "Device Type"
-msgstr "סוג התקן"
-
-msgid "No memory information available"
-msgstr "אין מידע זמין על הזיכרון"
-
-msgid "Total Memory:"
-msgstr "זיכרון כולל:"
-
-msgid "Copy memory info"
-msgstr "העתקת מידע הזיכרון"
-
-msgid "used"
-msgstr "בשימוש"
-
-msgid "ECC"
-msgstr "ECC"
-
-msgid "Swap / ZRAM"
-msgstr "שטח החלפה / ZRAM"
-
-msgid "Kernel Settings"
-msgstr "הגדרות קרנל"
-
-msgid "Swappiness"
-msgstr "Swappiness"
-
-msgid "Cache Pressure"
-msgstr "לחץ מטמון"
-
-msgid "ZSwap"
-msgstr "ZSwap"
-
-msgid "Compressor"
-msgstr "אלגוריתם דחיסה"
-
-msgid "Priority:"
-msgstr "עדיפות:"
-
-msgid "Compression:"
-msgstr "דחיסה:"
-
-msgid "Device:"
-msgstr "התקן:"
-
-msgid "=== Memory ==="
-msgstr "=== זיכרון ==="
-
-msgid "Usage:"
-msgstr "שימוש:"
-
-msgid "Capacity:"
-msgstr "קיבולת:"
-
-msgid "Modules:"
-msgstr "מודולים:"
-
-msgid "Slots:"
-msgstr "חריצים:"
-
-msgid "No network information available"
-msgstr "אין מידע זמין על הרשת"
-
-msgid "No network devices found"
-msgstr "לא נמצאו התקני רשת"
-
-msgid "Unknown Network Device"
-msgstr "התקן רשת לא ידוע"
-
-msgid "MAC"
-msgstr "MAC"
-
-msgid "IPv4"
-msgstr "IPv4"
-
-msgid "IPv6"
-msgstr "IPv6"
-
-#, python-brace-format
-msgid "Virtual Networks ({count})"
-msgstr "רשתות וירטואליות ({count})"
-
-msgid "Virtual"
-msgstr "וירטואלי"
-
-msgid "Type:"
-msgstr "סוג:"
-
-msgid "Driver:"
-msgstr "מנהל התקן:"
-
-msgid "MAC:"
-msgstr "MAC:"
-
-msgid "IPv4:"
-msgstr "IPv4:"
-
-msgid "IPv6:"
-msgstr "IPv6:"
-
-msgid "Speed:"
-msgstr "מהירות:"
-
-msgid "Bus ID:"
-msgstr "מזהה אפיק:"
-
 msgid "=== AI Support Context ==="
 msgstr "=== הקשר לתמיכת בינה מלאכותית ==="
+
+msgid "Generated"
+msgstr "נוצר"
 
 msgid "Paste this below your problem description."
 msgstr "יש להדביק זאת מתחת לתיאור הבעיה."
 
-msgid "[System]"
-msgstr "[מערכת]"
+msgid "System"
+msgstr "מערכת"
 
-msgid "Desktop:"
-msgstr "שולחן עבודה:"
+msgid "Distro"
+msgstr "הפצה"
 
-msgid "Package Manager:"
-msgstr "מנהל חבילות:"
+msgid "Kernel"
+msgstr "קרנל"
 
-msgid "Uptime:"
-msgstr "זמן פעולה:"
+msgid "Desktop"
+msgstr "שולחן עבודה"
 
-msgid "[Hardware]"
-msgstr "[חומרה]"
+msgid "Package Manager"
+msgstr "מנהל חבילות"
 
-msgid "CPU:"
-msgstr "CPU:"
+msgid "Install Date"
+msgstr "תאריך התקנה"
 
-msgid "RAM:"
-msgstr "RAM:"
+msgid "Uptime"
+msgstr "זמן פעולה"
 
-msgid "GPU:"
-msgstr "GPU:"
+msgid "Hardware"
+msgstr "חומרה"
 
-#, python-format
-msgid "GPU#%d:"
-msgstr "GPU#%d:"
+msgid "CPU"
+msgstr "CPU"
 
-msgid "Display:"
-msgstr "תצוגה:"
+msgid "RAM"
+msgstr "RAM"
 
-msgid "OpenGL:"
-msgstr "OpenGL:"
+msgid "GPU"
+msgstr "כרטיס גרפי"
 
-msgid "Disk:"
-msgstr "דיסק:"
+msgid "Display"
+msgstr "תצוגה"
 
-msgid "Root:"
-msgstr "מחיצת שורש:"
+msgid "OpenGL"
+msgstr "OpenGL"
 
-msgid "Audio Server:"
-msgstr "שרת שמע:"
+msgid "Disk"
+msgstr "דיסק"
 
-msgid "Battery:"
-msgstr "סוללה:"
+msgid "Root Partition"
+msgstr "מחיצת שורש"
 
-msgid "Machine:"
-msgstr "מחשב:"
+msgid "Audio Server"
+msgstr "שרת שמע"
 
-msgid "[Network & Bluetooth]"
-msgstr "[רשת ובלוטות']"
+msgid "Battery"
+msgstr "סוללה"
 
-msgid "Bluetooth:"
-msgstr "בלוטות':"
+msgid "Machine"
+msgstr "מחשב"
+
+msgid "Network & Bluetooth"
+msgstr "רשת ובלוטות'"
+
+msgid "Bluetooth"
+msgstr "בלוטות'"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
@@ -1404,14 +92,17 @@ msgstr "Wi-Fi"
 msgid "Ethernet"
 msgstr "אתרנט"
 
-msgid "[Drivers]"
-msgstr "[מנהלי התקנים]"
+msgid "Network"
+msgstr "רשת"
+
+msgid "Drivers"
+msgstr "מנהלי התקנים"
 
 msgid "mhwd:"
 msgstr "mhwd:"
 
-msgid "Kernels:"
-msgstr "קרנלים:"
+msgid "Kernels"
+msgstr "קרנלים"
 
 msgid "[PCI Bus — lspci]"
 msgstr "[אפיק PCI — lspci]"
@@ -1425,9 +116,6 @@ msgstr "[שגיאות אחרונות — dmesg]"
 msgid "[Recent Errors — journal]"
 msgstr "[שגיאות אחרונות — יומן]"
 
-msgid "Network & Bluetooth"
-msgstr "רשת ובלוטות'"
-
 msgid "Wi-Fi, Ethernet, Bluetooth pairing/audio."
 msgstr "רשת Wi-Fi, אתרנט, זיווג ושמע בבלוטות'."
 
@@ -1436,6 +124,9 @@ msgstr "גרפיקה ותצוגה"
 
 msgid "GPU drivers, hybrid graphics, scaling, multi-monitor."
 msgstr "מנהלי התקן של GPU, גרפיקה היברידית, שינוי קנה מידה, ריבוי מסכים."
+
+msgid "Audio"
+msgstr "שמע"
 
 msgid "Sound, microphone, PipeWire/PulseAudio."
 msgstr "שמע, מיקרופון, PipeWire/PulseAudio."
@@ -1655,3 +346,1078 @@ msgstr "בעיה כללית (תמונת מצב מלאה)"
 
 msgid "Anything not covered — includes full report"
 msgstr "כל מה שלא מכוסה — כולל דוח מלא"
+
+msgid "Skip to content"
+msgstr "דילוג לתוכן"
+
+msgid "Hardware Report"
+msgstr "דוח חומרה"
+
+msgid "Search sections..."
+msgstr "חיפוש בסעיפים..."
+
+msgid "Visit BigLinux website"
+msgstr "ביקור באתר BigLinux"
+
+msgid "Main Navigation"
+msgstr "ניווט ראשי"
+
+msgid ""
+"View device info on Linux Hardware Database\n"
+"See driver compatibility and troubleshooting tips"
+msgstr ""
+"צפה במידע על ההתקן במאגר החומרה של לינוקס\n"
+"ראה תאימות מנהלי התקנים וטיפים לפתרון בעיות"
+
+msgid "info"
+msgstr "מידע"
+
+msgid "Usage Overview"
+msgstr "סקירת שימוש"
+
+msgid "Memory RAM"
+msgstr "זיכרון RAM"
+
+msgid "Used"
+msgstr "בשימוש"
+
+msgid "Size"
+msgstr "גודל"
+
+msgid "Free"
+msgstr "פנוי"
+
+msgid "System Info"
+msgstr "מידע מערכת"
+
+msgid "Video"
+msgstr "כרטיס גרפי"
+
+msgid "Cache"
+msgstr "מטמון"
+
+msgid "Technical Details"
+msgstr "פרטים טכניים"
+
+msgid "Thread"
+msgstr "תהליכון"
+
+msgid "Thread Speeds"
+msgstr "מהירויות תהליכונים"
+
+msgid "CPU Flags"
+msgstr "דגלי מעבד"
+
+msgid "CPU Vulnerabilities"
+msgstr "פגיעויות מעבד"
+
+msgid "Advanced Information"
+msgstr "מידע מתקדם"
+
+msgid "No graphics devices found"
+msgstr "לא נמצאו התקני גרפיקה"
+
+msgid "Unknown GPU"
+msgstr "כרטיס גרפי לא ידוע"
+
+msgid "Monitors"
+msgstr "מסכים"
+
+msgid "N/A"
+msgstr "לא זמין"
+
+msgid "Memory Usage"
+msgstr "שימוש בזיכרון"
+
+msgid "Total"
+msgstr "סך הכל"
+
+msgid "General Information"
+msgstr "מידע כללי"
+
+msgid "Memory Modules"
+msgstr "מודולי זיכרון"
+
+msgid "No storage drives found"
+msgstr "לא נמצאו כונני אחסון"
+
+msgid "Total Storage"
+msgstr "אחסון כולל"
+
+msgid "Storage Devices"
+msgstr "התקני אחסון"
+
+msgid "Unknown Drive"
+msgstr "כונן לא ידוע"
+
+msgid "Disk Partitions"
+msgstr "מחיצות דיסק"
+
+msgid "No audio devices found"
+msgstr "לא נמצאו התקני שמע"
+
+msgid "No network interfaces found"
+msgstr "לא נמצאו ממשקי רשת"
+
+#, python-brace-format
+msgid "Virtual Networks ({count})"
+msgstr "רשתות וירטואליות ({count})"
+
+msgid "No battery detected (Desktop system)"
+msgstr "לא זוהתה סוללה (מערכת שולחנית)"
+
+msgid "No Bluetooth devices found"
+msgstr "לא נמצאו התקני בלוטות'"
+
+msgid "Connected Devices"
+msgstr "התקנים מחוברים"
+
+msgid "USB Hubs & Controllers"
+msgstr "רכזות ובקרים של USB"
+
+msgid "No USB devices found"
+msgstr "לא נמצאו התקני USB"
+
+#, python-brace-format
+msgid "System USB Controllers ({count} device)"
+msgid_plural "System USB Controllers ({count} devices)"
+msgstr[0] "בקרי USB של המערכת ({count} התקן)"
+msgstr[1] "בקרי USB של המערכת ({count} התקנים)"
+msgstr[2] "בקרי USB של המערכת ({count} התקנים)"
+msgstr[3] "בקרי USB של המערכת ({count} התקנים)"
+
+msgid "No PCI devices found"
+msgstr "לא נמצאו התקני PCI"
+
+#, python-brace-format
+msgid "System Controllers & Bridges ({count} device)"
+msgid_plural "System Controllers & Bridges ({count} devices)"
+msgstr[0] "בקרי מערכת וגשרים ({count} התקן)"
+msgstr[1] "בקרי מערכת וגשרים ({count} התקנים)"
+msgstr[2] "בקרי מערכת וגשרים ({count} התקנים)"
+msgstr[3] "בקרי מערכת וגשרים ({count} התקנים)"
+
+msgid "No webcams found"
+msgstr "לא נמצאו מצלמות רשת"
+
+msgid "No printers configured"
+msgstr "אין מדפסות מוגדרות"
+
+msgid "Printing"
+msgstr "מדפיסה"
+
+msgid "Disabled"
+msgstr "מושבתת"
+
+msgid "Idle"
+msgstr "ממתינה"
+
+msgid "Default"
+msgstr "ברירת מחדל"
+
+msgid "Printer Details"
+msgstr "פרטי מדפסת"
+
+msgid "No sensors detected"
+msgstr "לא זוהו חיישנים"
+
+msgid "System Temperatures"
+msgstr "טמפרטורות מערכת"
+
+msgid "Fan Speeds"
+msgstr "מהירויות מאווררים"
+
+msgid "Detailed Sensor Data (sensors)"
+msgstr "נתוני חיישנים מפורטים (sensors)"
+
+msgid "No additional information available"
+msgstr "אין מידע נוסף זמין"
+
+msgid "Mounted on"
+msgstr "נקודת עיגון"
+
+msgid "Upload timed out. Please check your internet connection and try again."
+msgstr "זמן ההעלאה תם. נא לבדוק את החיבור לאינטרנט ולנסות שוב."
+
+msgid "The curl command was not found. Please install curl."
+msgstr "פקודת curl לא נמצאה. נא להתקין את curl."
+
+msgid "Failed to upload the file. Please check your internet connection."
+msgstr "העלאת הקובץ נכשלה. נא לבדוק את החיבור לאינטרנט."
+
+msgid "The server did not return a valid URL. Please try again."
+msgstr "השרת לא החזיר כתובת URL תקפה. נא לנסות שוב."
+
+msgid ""
+"The filebin.net service is temporarily under maintenance. Please try again "
+"in a few minutes or use the HTML export option."
+msgstr ""
+"שירות filebin.net נמצא כעת בתחזוקה זמנית. נא לנסות שוב בעוד כמה דקות או "
+"להשתמש באפשרות הייצוא ל־HTML."
+
+msgid ""
+"The filebin.net server is temporarily unavailable. Please try again later or "
+"use the HTML export option."
+msgstr ""
+"שרת filebin.net אינו זמין זמנית. נא לנסות שוב מאוחר יותר או להשתמש באפשרות "
+"הייצוא ל־HTML."
+
+msgid ""
+"The filebin.net server returned an unexpected response. Please try again "
+"later or use the HTML export option."
+msgstr ""
+"שרת filebin.net החזיר תגובה לא צפויה. נא לנסות שוב מאוחר יותר או להשתמש "
+"באפשרות הייצוא ל־HTML."
+
+#, python-brace-format
+msgid "{label}:"
+msgstr "{label}:"
+
+msgid ""
+"Upload the hardware report, without serial numbers, MAC or IP addresses, to "
+"filebin.net and print its link"
+msgstr ""
+"העלאת דוח החומרה, ללא מספרים סידוריים וכתובות MAC או IP, אל filebin.net "
+"והדפסת הקישור אליו"
+
+msgid ""
+"Save the hardware report, without serial numbers, MAC or IP addresses, to "
+"FILE"
+msgstr "שמירת דוח החומרה, ללא מספרים סידוריים וכתובות MAC או IP, בקובץ FILE"
+
+msgid "FILE"
+msgstr "FILE"
+
+msgid ""
+"View detailed hardware information and share diagnostic reports.\n"
+"\n"
+"Collect comprehensive system data including CPU, GPU, memory, storage, "
+"network, and more. Export reports to HTML or share online."
+msgstr ""
+"צפייה במידע מפורט על החומרה ושיתוף דוחות אבחון.\n"
+"\n"
+"איסוף נתוני מערכת מקיפים, כולל מעבד, כרטיס גרפי, זיכרון, אחסון, רשת ועוד. "
+"ייצוא דוחות ל־HTML או שיתוף באינטרנט."
+
+msgid "Special Thanks"
+msgstr "תודות מיוחדות"
+
+#, python-brace-format
+msgid ""
+"<p>Big Hardware Info {version} - Complete Rewrite:</p><ul><li>Comprehensive "
+"hardware detection</li><li>Export to HTML with modern design</li><li>Online "
+"sharing via filebin.net</li><li>Syntax highlighting for system files</"
+"li><li>USB/PCIe device distinction</li></ul>"
+msgstr ""
+"<p>שכתוב מלא של Big Hardware Info {version}:</p><ul><li>זיהוי חומרה מקיף</"
+"li><li>ייצוא ל־HTML בעיצוב מודרני</li><li>שיתוף מקוון באמצעות filebin.net</"
+"li><li>הדגשת תחביר בקובצי מערכת</li><li>הבחנה בין התקני USB/PCIe</li></ul>"
+
+msgid "Summary"
+msgstr "סיכום"
+
+msgid "AI Help"
+msgstr "עזרת בינה מלאכותית"
+
+msgid "Processor"
+msgstr "מעבד"
+
+msgid "Graphics"
+msgstr "גרפיקה"
+
+msgid "Webcams"
+msgstr "מצלמות רשת"
+
+msgid "Motherboard"
+msgstr "לוח אם"
+
+msgid "Memory"
+msgstr "זיכרון"
+
+msgid "Storage"
+msgstr "אחסון"
+
+msgid "USB Components"
+msgstr "רכיבי USB"
+
+msgid "PCI Devices"
+msgstr "התקני PCI"
+
+msgid "Printers"
+msgstr "מדפסות"
+
+msgid "Sensors"
+msgstr "חיישנים"
+
+msgid "More Info"
+msgstr "מידע נוסף"
+
+msgid "Unknown Device"
+msgstr "התקן לא ידוע"
+
+msgid "Category"
+msgstr "קטגוריה"
+
+msgid "Driver"
+msgstr "מנהל התקן"
+
+msgid "Kernel Module"
+msgstr "מודול קרנל"
+
+msgid "Class ID"
+msgstr "מזהה מחלקה"
+
+msgid "Bus ID"
+msgstr "מזהה אפיק"
+
+msgid "Chip ID"
+msgstr "מזהה שבב"
+
+msgid "Rev"
+msgstr "מהדורה"
+
+#, python-format
+msgid "%(cores)s cores, %(threads)s threads"
+msgstr "%(cores)s ליבות, %(threads)s תהליכונים"
+
+#, python-format
+msgid "%(base)s/%(boost)s MHz (base/boost)"
+msgstr "%(base)s/%(boost)s MHz (בסיס/טורבו)"
+
+#, python-format
+msgid "Max: %s MHz"
+msgstr "מקס׳: %s MHz"
+
+msgid "Cores"
+msgstr "ליבות"
+
+msgid "Architecture"
+msgstr "ארכיטקטורה"
+
+msgid "Bits"
+msgstr "ביטים"
+
+msgid "Speed"
+msgstr "מהירות"
+
+msgid "Generation"
+msgstr "דור"
+
+msgid "Process"
+msgstr "תהליך ייצור"
+
+msgid "Built"
+msgstr "ייצור"
+
+msgid "Scaling"
+msgstr "ויסות תדר"
+
+msgid "Type"
+msgstr "סוג"
+
+msgid "Family"
+msgstr "משפחה"
+
+msgid "Model ID"
+msgstr "מזהה דגם"
+
+msgid "Stepping"
+msgstr "Stepping"
+
+msgid "Microcode"
+msgstr "מיקרוקוד"
+
+msgid "Shared"
+msgstr "משותף"
+
+msgid "Vendor"
+msgstr "ספק"
+
+msgid "Driver Version"
+msgstr "גרסת מנהל התקן"
+
+msgid "Video Memory"
+msgstr "זיכרון וידאו"
+
+msgid "Active Ports"
+msgstr "יציאות פעילות"
+
+msgid "Empty Ports"
+msgstr "יציאות ריקות"
+
+msgid "Monitor"
+msgstr "מסך"
+
+msgid "Model"
+msgstr "דגם"
+
+msgid "Resolution"
+msgstr "רזולוציה"
+
+msgid "Refresh Rate"
+msgstr "קצב רענון"
+
+msgid "Diagonal"
+msgstr "אלכסון"
+
+msgid "Aspect Ratio"
+msgstr "יחס תצוגה"
+
+msgid "Gamma"
+msgstr "גמא"
+
+msgid "Built Year"
+msgstr "שנת ייצור"
+
+msgid "Max Resolution"
+msgstr "רזולוציה מקסימלית"
+
+msgid "Min Resolution"
+msgstr "רזולוציה מינימלית"
+
+msgid "Serial"
+msgstr "מספר סידורי"
+
+msgid "Mapped"
+msgstr "יציאה משויכת"
+
+msgid "Version"
+msgstr "גרסה"
+
+msgid "Layers"
+msgstr "שכבות"
+
+msgid "Device"
+msgstr "התקן"
+
+msgid "Device Type"
+msgstr "סוג התקן"
+
+msgid "Display Server"
+msgstr "שרת תצוגה"
+
+msgid "With"
+msgstr "עם"
+
+msgid "Compositor"
+msgstr "קומפוזיטור"
+
+msgid "Driver Loaded"
+msgstr "מנהל התקן טעון"
+
+msgid "Compatibility"
+msgstr "תאימות"
+
+msgid "GLX Version"
+msgstr "גרסת GLX"
+
+msgid "Direct Render"
+msgstr "רינדור ישיר"
+
+msgid "Renderer"
+msgstr "רנדרר"
+
+msgid "Platforms"
+msgstr "פלטפורמות"
+
+msgid "Capacity"
+msgstr "קיבולת"
+
+msgid "Modules"
+msgstr "מודולים"
+
+msgid "Slots"
+msgstr "חריצים"
+
+msgid "Max Module Size"
+msgstr "גודל מודול מקסימלי"
+
+#, python-format
+msgid "%(actual)s (Spec: %(spec)s)"
+msgstr "%(actual)s (מפרט: %(spec)s)"
+
+msgid "Unknown"
+msgstr "לא ידוע"
+
+msgid "Slot"
+msgstr "חריץ"
+
+msgid "Volts"
+msgstr "וולט"
+
+msgid "Manufacturer"
+msgstr "יצרן"
+
+msgid "Part Number"
+msgstr "מספר חלק"
+
+msgid "Lanes"
+msgstr "נתיבים"
+
+msgid "Temp"
+msgstr "טמפרטורה"
+
+msgid "Firmware"
+msgstr "קושחה"
+
+msgid "Hostname"
+msgstr "שם המחשב"
+
+msgid "Window Manager"
+msgstr "מנהל חלונות"
+
+msgid "Shell"
+msgstr "מעטפת"
+
+msgid "Terminal"
+msgstr "טרמינל"
+
+msgid "Init System"
+msgstr "מערכת אתחול (init)"
+
+msgid "Session Type"
+msgstr "סוג הפעלה"
+
+msgid "Display Manager"
+msgstr "מנהל תצוגה"
+
+msgid "Processes"
+msgstr "תהליכים"
+
+msgid "Packages"
+msgstr "חבילות"
+
+msgid "Locale"
+msgstr "אזור ושפה"
+
+msgid "BIOS Vendor"
+msgstr "ספק BIOS"
+
+msgid "BIOS Version"
+msgstr "גרסת BIOS"
+
+msgid "BIOS Date"
+msgstr "תאריך BIOS"
+
+msgid "Board Serial"
+msgstr "מספר סידורי של לוח האם"
+
+msgid "Charging"
+msgstr "בטעינה"
+
+msgid "Discharging"
+msgstr "בפריקה"
+
+msgid "Full"
+msgstr "טעונה במלואה"
+
+msgid "Not charging"
+msgstr "לא בטעינה"
+
+msgid "Condition"
+msgstr "תקינות"
+
+msgid "Cycles"
+msgstr "מחזורים"
+
+msgid "Voltage"
+msgstr "מתח"
+
+msgid "Min Voltage"
+msgstr "מתח מינימלי"
+
+msgid "Unknown Audio Device"
+msgstr "התקן שמע לא ידוע"
+
+msgid "Unknown Network Device"
+msgstr "התקן רשת לא ידוע"
+
+msgid "Interface"
+msgstr "ממשק"
+
+msgid "Unknown Bluetooth Device"
+msgstr "התקן בלוטות' לא ידוע"
+
+msgid "Class"
+msgstr "מחלקה"
+
+msgid "Mode"
+msgstr "מצב"
+
+msgid "Ports"
+msgstr "יציאות"
+
+msgid "Power"
+msgstr "צריכת חשמל"
+
+msgid "Device ID"
+msgstr "מזהה התקן"
+
+msgid "Bus"
+msgstr "אפיק"
+
+msgid "Format"
+msgstr "פורמט"
+
+msgid "Colorspace"
+msgstr "מרחב צבעים"
+
+msgid "Max FPS"
+msgstr "מקסימום FPS"
+
+msgid "No SDIO devices detected"
+msgstr "לא זוהו התקני SDIO"
+
+msgid "SDIO"
+msgstr "SDIO"
+
+msgid "Mhwd driver"
+msgstr "מנהל התקן Mhwd"
+
+msgid "Mhwd kernel"
+msgstr "קרנל Mhwd"
+
+msgid "Cmdline"
+msgstr "שורת פקודה"
+
+msgid "ACPI Interrupts"
+msgstr "הפרעות ACPI"
+
+msgid "dmesg (errors)"
+msgstr "שגיאות dmesg"
+
+msgid "journalctl (errors)"
+msgstr "שגיאות journalctl"
+
+msgid "Collecting Administrator Data"
+msgstr "איסוף נתונים הדורשים הרשאות מנהל"
+
+msgid "Reading the hardware details only the administrator can see..."
+msgstr "קריאת פרטי החומרה שרק מנהל המערכת יכול לראות..."
+
+msgid "Hide"
+msgstr "הסתרה"
+
+msgid "Failed to collect admin data"
+msgstr "איסוף נתוני מנהל המערכת נכשל"
+
+msgid "Could not collect the data that needs administrator access."
+msgstr "לא ניתן היה לאסוף את הנתונים הדורשים הרשאות מנהל."
+
+msgid "Close"
+msgstr "סגירה"
+
+msgid "Admin Access Unavailable"
+msgstr "הרשאות מנהל אינן זמינות"
+
+msgid "The pkexec command is not available on this system."
+msgstr "פקודת pkexec אינה זמינה במערכת זו."
+
+msgid "OK"
+msgstr "אישור"
+
+msgid "Copy to clipboard"
+msgstr "העתקה ללוח הגזירים"
+
+msgid "Copied to clipboard"
+msgstr "הועתק ללוח הגזירים"
+
+msgid "Copy device info"
+msgstr "העתקת מידע ההתקן"
+
+msgid "Share Report Online"
+msgstr "שיתוף הדוח באינטרנט"
+
+msgid ""
+"Your hardware report will be uploaded to filebin.net, a public file hosting "
+"service.\n"
+"\n"
+"The generated link will be publicly accessible for 7 days."
+msgstr ""
+"דוח החומרה שלך יועלה ל־filebin.net, שירות ציבורי לאחסון קבצים.\n"
+"\n"
+"הקישור שנוצר יהיה נגיש לציבור במשך 7 ימים."
+
+msgid "Export Hardware Report"
+msgstr "ייצוא דוח חומרה"
+
+msgid "Your hardware report will be saved as an HTML file."
+msgstr "דוח החומרה שלך יישמר כקובץ HTML."
+
+msgid ""
+"Sensitive data (serial numbers, MAC addresses) can be included. For privacy, "
+"it's recommended to exclude them when sharing."
+msgstr ""
+"ניתן לכלול נתונים רגישים (מספרים סידוריים, כתובות MAC). לשמירה על הפרטיות, "
+"מומלץ לא לכלול אותם בעת שיתוף."
+
+msgid "Include sensitive information"
+msgstr "הכללת מידע רגיש"
+
+msgid "Cancel"
+msgstr "ביטול"
+
+msgid "Share"
+msgstr "שיתוף"
+
+msgid "Export"
+msgstr "ייצוא"
+
+msgid "HTML files"
+msgstr "קבצי HTML"
+
+msgid "Uploading Report"
+msgstr "מעלה דוח"
+
+msgid "Generating and uploading your hardware report..."
+msgstr "מייצר ומעלה את דוח החומרה שלך..."
+
+msgid "Nothing Was Shared"
+msgstr "לא שותף דבר"
+
+msgid "Report Uploaded Successfully"
+msgstr "הדוח הועלה בהצלחה"
+
+msgid "Your report has been uploaded. The link is available for 7 days."
+msgstr "הדוח שלך הועלה. הקישור זמין למשך 7 ימים."
+
+msgid "Copy URL to clipboard"
+msgstr "העתקת הכתובת ללוח הגזירים"
+
+msgid "Tip: Click the copy button or select the URL to copy it."
+msgstr "טיפ: יש ללחוץ על כפתור ההעתקה או לבחור את ה־URL כדי להעתיק אותו."
+
+msgid "Open in Browser"
+msgstr "פתיחה בדפדפן"
+
+msgid "Upload Failed"
+msgstr "ההעלאה נכשלה"
+
+msgid ""
+"Could not upload the report:\n"
+"\n"
+msgstr ""
+"לא ניתן להעלות את הדוח:\n"
+"\n"
+
+msgid "Exporting Report"
+msgstr "מייצא דוח"
+
+msgid "Collecting the hardware data and writing the report..."
+msgstr "אוסף את נתוני החומרה וכותב את הדוח..."
+
+msgid "Export Failed"
+msgstr "הייצוא נכשל"
+
+msgid ""
+"Could not export the report:\n"
+"\n"
+msgstr ""
+"לא ניתן לייצא את הדוח:\n"
+"\n"
+
+msgid "Report Exported"
+msgstr "הדוח יוצא בהצלחה"
+
+msgid ""
+"Report saved successfully to:\n"
+"\n"
+msgstr ""
+"הדוח נשמר בהצלחה בנתיב:\n"
+"\n"
+
+#, python-format
+msgid "About %s"
+msgstr "אודות %s"
+
+msgid "Categories"
+msgstr "קטגוריות"
+
+msgid "Refresh hardware information (Ctrl+R)"
+msgstr "רענון מידע החומרה (Ctrl+R)"
+
+msgid "Collect restricted data (requires admin)"
+msgstr "איסוף נתונים מוגבלים (דורש הרשאות מנהל)"
+
+msgid "Search..."
+msgstr "חיפוש..."
+
+msgid "Export Report"
+msgstr "ייצוא דוח"
+
+msgid "Share Online"
+msgstr "שיתוף באינטרנט"
+
+msgid "About"
+msgstr "אודות"
+
+msgid "Main Menu"
+msgstr "תפריט ראשי"
+
+msgid "Collecting hardware information..."
+msgstr "איסוף מידע על חומרה..."
+
+msgid "This section could not be shown."
+msgstr "לא ניתן היה להציג סעיף זה."
+
+msgid "Failed to open browser"
+msgstr "פתיחת הדפדפן נכשלה"
+
+msgid "Requires Administrator"
+msgstr "דורש הרשאות מנהל"
+
+#, python-brace-format
+msgid "Click to run as administrator and show {field}"
+msgstr "יש ללחוץ כדי להריץ כמנהל מערכת ולהציג {field}"
+
+msgid "Administrator Access Required"
+msgstr "נדרשות הרשאות מנהל"
+
+msgid ""
+"Some hardware information requires administrator privileges to access. Do "
+"you want to reload with elevated access?"
+msgstr ""
+"הגישה לחלק ממידע החומרה דורשת הרשאות מנהל. לטעון מחדש עם הרשאות מוגברות?"
+
+msgid "Reload as Admin"
+msgstr "טעינה מחדש כמנהל מערכת"
+
+msgid "Copy category data to clipboard"
+msgstr "העתקת נתוני הקטגוריה ללוח הגזירים"
+
+#, python-format
+msgid "Show prompt list (%d available)"
+msgstr "הצגת רשימת ההנחיות (%d זמינות)"
+
+msgid "AI Help — Ready Prompts"
+msgstr "עזרת בינה מלאכותית — הנחיות מוכנות"
+
+#, python-format
+msgid ""
+"%(n)d ready prompts for common Linux desktop issues (Wi-Fi, suspend, GPU, "
+"audio, updates…). Click a row to review and copy. Replies in %(lang)s; "
+"sensitive data (MAC, IP, serial) is removed before sharing."
+msgstr ""
+"%(n)d הנחיות מוכנות לבעיות נפוצות בשולחן העבודה של לינוקס (Wi-Fi, השהיה, "
+"GPU, שמע, עדכונים…). יש ללחוץ על שורה כדי לעיין בה ולהעתיק אותה. התשובות "
+"בשפה %(lang)s; נתונים רגישים (MAC, IP, מספר סידורי) מוסרים לפני השיתוף."
+
+msgid "Filter prompts (e.g. wifi, suspend, nvidia, pacman)…"
+msgstr "סינון הנחיות (למשל wifi, השהיה, nvidia, pacman)…"
+
+msgid "Copy prompt to clipboard"
+msgstr "העתקת ההנחיה ללוח הגזירים"
+
+msgid "Open editor / preview"
+msgstr "פתיחת עורך / תצוגה מקדימה"
+
+#, python-format
+msgid "Edit the <fill in> placeholders, then press Copy. Reply in %(lang)s."
+msgstr ""
+"יש לערוך את מצייני המיקום <fill in> ואז ללחוץ על העתקה. התשובה תהיה בשפה "
+"%(lang)s."
+
+msgid "Reset"
+msgstr "איפוס"
+
+msgid "Restore the original template"
+msgstr "שחזור התבנית המקורית"
+
+msgid "Copy"
+msgstr "העתקה"
+
+msgid "No Bluetooth devices detected"
+msgstr "לא זוהו התקני בלוטות'"
+
+msgid "No motherboard information available"
+msgstr "אין מידע זמין על לוח האם"
+
+msgid "No PCI devices detected"
+msgstr "לא זוהו התקני PCI"
+
+msgid "Hardware Devices"
+msgstr "התקני חומרה"
+
+msgid "Configure printers in System Settings"
+msgstr "ניתן להגדיר מדפסות בהגדרות המערכת"
+
+msgid "No sensor data available"
+msgstr "אין נתוני חיישן זמינים"
+
+msgid ""
+"Save a complete HTML report of your hardware to share with support or keep "
+"for reference."
+msgstr "שמירת דוח HTML מלא של החומרה לשיתוף עם התמיכה או לשמירה לעיון."
+
+msgid ""
+"Upload your hardware report to get a shareable link for forums or support "
+"tickets."
+msgstr "העלאת דוח החומרה לקבלת קישור לשיתוף בפורומים או בפניות תמיכה."
+
+msgid "Usage"
+msgstr "שימוש"
+
+msgid "No system information available"
+msgstr "אין מידע זמין על המערכת"
+
+msgid "Compilers"
+msgstr "קומפילרים"
+
+msgid "Flatpak Packages"
+msgstr "חבילות Flatpak"
+
+msgid "Linux"
+msgstr "לינוקס"
+
+msgid "Top Processes"
+msgstr "התהליכים הכבדים ביותר"
+
+msgid "CPU Usage"
+msgstr "שימוש במעבד"
+
+msgid "Packages & Repositories"
+msgstr "חבילות ומאגרים"
+
+msgid "Active Repositories"
+msgstr "מאגרים פעילים"
+
+#, python-brace-format
+msgid "{count} port"
+msgid_plural "{count} ports"
+msgstr[0] "{count} יציאה"
+msgstr[1] "{count} יציאות"
+msgstr[2] "{count} יציאות"
+msgstr[3] "{count} יציאות"
+
+msgid "No webcams detected"
+msgstr "לא זוהו מצלמות רשת"
+
+#, python-format
+msgid "Driver: %s"
+msgstr "מנהל התקן: %s"
+
+#, python-format
+msgid "Search Results for \"%s\""
+msgstr "תוצאות חיפוש עבור \"%s\""
+
+msgid "System Memory"
+msgstr "זיכרון המערכת"
+
+msgid "System Information"
+msgstr "מידע מערכת"
+
+#, python-format
+msgid "Interface: %s"
+msgstr "ממשק: %s"
+
+#, python-format
+msgid "Size: %s"
+msgstr "גודל: %s"
+
+msgid "Distribution"
+msgstr "הפצה"
+
+#, python-format
+msgid "Kernel: %s"
+msgstr "קרנל: %s"
+
+msgid "No results found"
+msgstr "לא נמצאו תוצאות"
+
+msgid "Try a different search term"
+msgstr "יש לנסות מונח חיפוש אחר"
+
+msgid "Copy content to clipboard"
+msgstr "העתקת התוכן ללוח הגזירים"
+
+#, python-format
+msgid "... %d more line hidden"
+msgid_plural "... %d more lines hidden"
+msgstr[0] "... עוד %d שורה מוסתרת"
+msgstr[1] "... עוד %d שורות מוסתרות"
+msgstr[2] "... עוד %d שורות מוסתרות"
+msgstr[3] "... עוד %d שורות מוסתרות"
+
+msgid "Show all"
+msgstr "הצגת הכול"
+
+msgid "Show less"
+msgstr "הצגת פחות"
+
+#, python-format
+msgid "Showing all %d line"
+msgid_plural "Showing all %d lines"
+msgstr[0] "מוצגת %d שורה"
+msgstr[1] "מוצגות כל %d השורות"
+msgstr[2] "מוצגות כל %d השורות"
+msgstr[3] "מוצגות כל %d השורות"
+
+msgid "No audio information available"
+msgstr "אין מידע זמין על השמע"
+
+msgid "No data available"
+msgstr "אין נתונים זמינים"
+
+msgid "No CPU information available"
+msgstr "אין מידע זמין על המעבד"
+
+msgid "Copy CPU info"
+msgstr "העתקת מידע המעבד"
+
+msgid "No disk information available"
+msgstr "אין מידע זמין על הדיסק"
+
+msgid "Mounted Partitions"
+msgstr "מחיצות מעוגנות"
+
+msgid "Mounted at"
+msgstr "נקודת עיגון"
+
+msgid "No GPU information available"
+msgstr "אין מידע זמין על ה־GPU"
+
+msgid "No GPU devices found"
+msgstr "לא נמצאו התקני GPU"
+
+msgid "No memory information available"
+msgstr "אין מידע זמין על הזיכרון"
+
+msgid "Total Memory"
+msgstr "זיכרון כולל"
+
+msgid "Copy memory info"
+msgstr "העתקת מידע הזיכרון"
+
+#, python-brace-format
+msgid "{percent}% in use"
+msgstr "{percent}% בשימוש"
+
+msgid "Swap / ZRAM"
+msgstr "שטח החלפה / ZRAM"
+
+msgid "Kernel Settings"
+msgstr "הגדרות קרנל"
+
+msgid "Swappiness"
+msgstr "Swappiness"
+
+msgid "Cache Pressure"
+msgstr "לחץ מטמון"
+
+msgid "ZSwap"
+msgstr "ZSwap"
+
+msgid "Compressor"
+msgstr "אלגוריתם דחיסה"
+
+msgid "Priority"
+msgstr "עדיפות"
+
+msgid "Compression"
+msgstr "דחיסה"
+
+msgid "No network information available"
+msgstr "אין מידע זמין על הרשת"
+
+msgid "No network devices found"
+msgstr "לא נמצאו התקני רשת"

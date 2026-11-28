@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-hardware-info\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 19:34-0300\n"
+"POT-Creation-Date: 2026-11-27 21:52-0300\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: et\n"
@@ -16,1390 +16,74 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n!=1);\n"
 "X-Generator: attranslate\n"
 
-msgid "Skip to content"
-msgstr "Liigu sisu juurde"
-
-msgid "Hardware Report"
-msgstr "Riistvaraaruanne"
-
-msgid "Search sections..."
-msgstr "Otsi sektsioone..."
-
-msgid "Generated:"
-msgstr "Genereeritud:"
-
-msgid "Visit BigLinux website"
-msgstr "Külastage BigLinuxi veebisaiti"
-
-msgid "Main Navigation"
-msgstr "Põhinavigatsioon"
-
-msgid "Usage Overview"
-msgstr "Kasutuse ülevaade"
-
-msgid "Memory RAM:"
-msgstr "Mälu RAM:"
-
-msgid "Used:"
-msgstr "Kasutatud:"
-
-msgid "Root Partition:"
-msgstr "Juurpartitsioon:"
-
-msgid "Size:"
-msgstr "Suurus:"
-
-msgid "Free:"
-msgstr "Vaba:"
-
-msgid "System Info"
-msgstr "Süsteemi teave"
-
-msgid "Distro"
-msgstr "Distro"
-
-msgid "Video"
-msgstr "Video"
-
-msgid "Install Date"
-msgstr "Installimise kuupäev"
-
-msgid "Kernel"
-msgstr "Kernel"
-
-msgid "Cores"
-msgstr "Tuumad"
-
-#, python-format
-msgid "%(cores)s cores, %(threads)s threads"
-msgstr "Tuumad: %(cores)s, lõimed: %(threads)s"
-
-msgid "Architecture"
-msgstr "Arhitektuur"
-
-msgid "Bits"
-msgstr "Bitid"
-
-msgid "Speed"
-msgstr "Kiirus"
-
-msgid "Generation"
-msgstr "Põlvkond"
-
-msgid "Process"
-msgstr "Tootmisprotsess"
-
-msgid "Built"
-msgstr "Valmistatud"
-
-msgid "Scaling"
-msgstr "Sageduse skaleerimine"
-
-msgid "Cache"
-msgstr "Vahemälu"
-
-msgid "Type"
-msgstr "Tüüp"
-
-msgid "Family"
-msgstr "Perekond"
-
-msgid "Model ID"
-msgstr "Mudeli ID"
-
-msgid "Stepping"
-msgstr "Stepping"
-
-msgid "Microcode"
-msgstr "Mikrokood"
-
-msgid "Technical Details"
-msgstr "Tehnilised üksikasjad"
-
-msgid "Thread"
-msgstr "Lõim"
-
-msgid "Thread Speeds"
-msgstr "Lõimede kiirused"
-
-msgid "CPU Flags"
-msgstr "CPU lipud"
-
-msgid "CPU Vulnerabilities"
-msgstr "CPU haavatavused"
-
-msgid "Advanced Information"
-msgstr "Täpsem teave"
-
-msgid "No graphics devices found"
-msgstr "Graafikaseadmeid ei leitud"
-
-msgid "Shared"
-msgstr "Jagatud"
-
-msgid "Vendor"
-msgstr "Tootja"
-
-msgid "Driver"
-msgstr "Draiver"
-
-msgid "Driver Version"
-msgstr "Draiveri versioon"
-
-msgid "Video Memory"
-msgstr "Videomälu"
-
-msgid "Bus ID"
-msgstr "Siini ID"
-
-msgid "Chip ID"
-msgstr "Kiibi ID"
-
-msgid "Active Ports"
-msgstr "Aktiivsed pordid"
-
-msgid "Empty Ports"
-msgstr "Tühjad pordid"
-
-msgid "Unknown GPU"
-msgstr "Tundmatu GPU"
-
-msgid "Monitors"
-msgstr "Monitorid"
-
-msgid "Monitor"
-msgstr "Monitor"
-
-msgid "Model"
-msgstr "Mudel"
-
-msgid "Resolution"
-msgstr "Eraldusvõime"
-
-msgid "Refresh Rate"
-msgstr "Värskendussagedus"
-
-msgid "Size"
-msgstr "Suurus"
-
-msgid "Diagonal"
-msgstr "Diagonaal"
-
-msgid "Aspect Ratio"
-msgstr "Kuvasuhe"
-
-msgid "Gamma"
-msgstr "Gamma"
-
-msgid "Built Year"
-msgstr "Valmistamisaasta"
-
-msgid "Max Resolution"
-msgstr "Maksimaalne eraldusvõime"
-
-msgid "Min Resolution"
-msgstr "Minimaalne eraldusvõime"
-
-msgid "Serial"
-msgstr "Seerianumber"
-
-msgid "Mapped"
-msgstr "Kaardistatud"
-
-msgid "Display"
-msgstr "Kuva"
-
-msgid "With"
-msgstr "Koos"
-
-msgid "Compositor"
-msgstr "Komposiitor"
-
-msgid "Driver Loaded"
-msgstr "Laaditud draiver"
-
-msgid "Display Server"
-msgstr "Kuvaserver"
-
-msgid "Version"
-msgstr "Versioon"
-
-msgid "Compatibility"
-msgstr "Ühilduvus"
-
-msgid "GLX Version"
-msgstr "GLX versioon"
-
-msgid "Direct Render"
-msgstr "Otsene renderdus"
-
-msgid "Renderer"
-msgstr "Renderdaja"
-
-msgid "OpenGL"
-msgstr "OpenGL"
-
-msgid "Device"
-msgstr "Seade"
-
-msgid "Vulkan"
-msgstr "Vulkan"
-
-msgid "EGL"
-msgstr "EGL"
-
-msgid "N/A"
-msgstr "N/A"
-
-msgid "Memory Usage"
-msgstr "Mälu kasutus"
-
-msgid "Total:"
-msgstr "Kokku:"
-
-msgid "General Information"
-msgstr "Üldteave"
-
-msgid "Capacity"
-msgstr "Maht"
-
-msgid "Modules"
-msgstr "Moodulid"
-
-msgid "Max Module Size"
-msgstr "Maksimaalne mooduli suurus"
-
-msgid "Slots"
-msgstr "Pesad"
-
-msgid "Slot"
-msgstr "Pesa"
-
-msgid "Volts"
-msgstr "Voldid"
-
-msgid "Manufacturer"
-msgstr "Tootja"
-
-msgid "Memory Modules"
-msgstr "Mälumoodulid"
-
-msgid "No storage drives found"
-msgstr "Salvestusseadmeid ei leitud"
-
-msgid "Total Storage:"
-msgstr "Kogumaht:"
-
-msgid "Storage Devices"
-msgstr "Salvestusseadmed"
-
-msgid "Unknown Drive"
-msgstr "Tundmatu ketas"
-
-msgid "Lanes"
-msgstr "Liinid"
-
-msgid "Temp"
-msgstr "Temp"
-
-msgid "Firmware"
-msgstr "Püsivara"
-
-msgid "Disk Partitions"
-msgstr "Kettapartitsioonid"
-
-msgid "Mounted on:"
-msgstr "Haakepunkt:"
-
-msgid "Hostname"
-msgstr "Hostinimi"
-
-msgid "Desktop"
-msgstr "Töölaud"
-
-msgid "Window Manager"
-msgstr "Aknahaldur"
-
-msgid "Shell"
-msgstr "Kest"
-
-msgid "Terminal"
-msgstr "Terminal"
-
-msgid "Init System"
-msgstr "Init-süsteem"
-
-msgid "Session Type"
-msgstr "Seansi tüüp"
-
-msgid "Display Manager"
-msgstr "Kuvahaldur"
-
-msgid "Uptime"
-msgstr "Tööaeg"
-
-msgid "Processes"
-msgstr "Protsessid"
-
-msgid "Packages"
-msgstr "Paketid"
-
-msgid "Locale"
-msgstr "Lokaat"
-
-msgid "Motherboard"
-msgstr "Emaplaat"
-
-msgid "Firmware Vendor"
-msgstr "Püsivara tootja"
-
-msgid "Firmware Version"
-msgstr "Püsivara versioon"
-
-msgid "Date"
-msgstr "Kuupäev"
-
-msgid "Board Serial"
-msgstr "Emaplaadi seerianumber"
-
-msgid "No audio devices found"
-msgstr "Heliseadmeid ei leitud"
-
-msgid "Unknown Audio Device"
-msgstr "Tundmatu heliseade"
-
-msgid "Connection"
-msgstr "Ühendus"
-
-msgid "No network interfaces found"
-msgstr "Võrguliideseid ei leitud"
-
-msgid "Virtual Networks"
-msgstr "Virtuaalvõrgud"
-
-msgid "Interface"
-msgstr "Liides"
-
-msgid "Battery"
-msgstr "Aku"
-
-msgid "No battery detected (Desktop system)"
-msgstr "Akut ei tuvastatud (lauaarvuti)"
-
-msgid "Condition"
-msgstr "Seisund"
-
-msgid "Cycles"
-msgstr "Tsüklid"
-
-msgid "Voltage"
-msgstr "Pinge"
-
-msgid "Min Voltage"
-msgstr "Minimaalne pinge"
-
-msgid "No Bluetooth devices found"
-msgstr "Bluetooth-seadmeid ei leitud"
-
-msgid "Unknown Device"
-msgstr "Tundmatu seade"
-
-msgid "Connected Devices"
-msgstr "Ühendatud seadmed"
-
-msgid "USB Hubs & Controllers"
-msgstr "USB-jaoturid ja -kontrollerid"
-
-msgid "No USB devices found"
-msgstr "USB-seadmeid ei leitud"
-
-msgid "USB Hubs"
-msgstr "USB-jaoturid"
-
-msgid "Mode"
-msgstr "Režiim"
-
-msgid "No PCI devices found"
-msgstr "PCI-seadmeid ei leitud"
-
-#, python-brace-format
-msgid "System Controllers & Bridges ({count} device)"
-msgid_plural "System Controllers & Bridges ({count} devices)"
-msgstr[0] "Süsteemikontrollerid ja sillad ({count} seade)"
-msgstr[1] "Süsteemikontrollerid ja sillad ({count} seadet)"
-
-msgid "Category"
-msgstr "Kategooria"
-
-msgid "Class ID"
-msgstr "Klassi ID"
-
-msgid "No webcams found"
-msgstr "Veebikaameraid ei leitud"
-
-msgid "Format"
-msgstr "Vorming"
-
-msgid "Colorspace"
-msgstr "Värviruum"
-
-msgid "Max FPS"
-msgstr "Maksimaalne FPS"
-
-msgid "No printers configured"
-msgstr "Printereid pole seadistatud"
-
-msgid "Printing"
-msgstr "Printimine"
-
-msgid "Disabled"
-msgstr "Keelatud"
-
-msgid "Idle"
-msgstr "Ootel"
-
-msgid "Default"
-msgstr "Vaikimisi"
-
-msgid "Printer Details"
-msgstr "Printeri üksikasjad"
-
-msgid "No sensors detected"
-msgstr "Andureid ei tuvastatud"
-
-msgid "System Temperatures"
-msgstr "Süsteemi temperatuurid"
-
-msgid "Fan Speeds"
-msgstr "Ventilaatori kiirused"
-
-msgid "Detailed Sensor Data (sensors)"
-msgstr "Andurite üksikasjalikud andmed (sensors)"
-
-msgid "No SDIO devices detected"
-msgstr "SDIO-seadmeid ei leitud"
-
-msgid "SDIO"
-msgstr "SDIO"
-
-msgid "Mhwd driver"
-msgstr "Mhwd draiver"
-
-msgid "Mhwd kernel"
-msgstr "Mhwd kernel"
-
-msgid "Cmdline"
-msgstr "Käsurida"
-
-msgid "ACPI Interrupts"
-msgstr "ACPI katkestused"
-
-msgid "dmesg (errors)"
-msgstr "dmesg (vead)"
-
-msgid "journalctl (errors)"
-msgstr "journalctl (vead)"
-
-msgid "No additional information available"
-msgstr "Lisateave puudub"
-
-msgid "Upload timed out. Please check your internet connection and try again."
-msgstr ""
-"Üleslaadimine aegus. Palun kontrollige oma internetiühendust ja proovige "
-"uuesti."
-
-msgid "The curl command was not found. Please install curl."
-msgstr "Käsku curl ei leitud. Palun paigaldage curl."
-
-msgid "Failed to upload the file. Please check your internet connection."
-msgstr ""
-"Faili üleslaadimine ebaõnnestus. Palun kontrollige oma internetiühendust."
-
-msgid "The server did not return a valid URL. Please try again."
-msgstr "Server ei tagastanud kehtivat URL-i. Palun proovige uuesti."
-
-msgid ""
-"The filebin.net service is temporarily under maintenance. Please try again "
-"in a few minutes or use the HTML export option."
-msgstr ""
-"Teenus filebin.net on ajutiselt hoolduses. Palun proovige mõne minuti pärast "
-"uuesti või kasutage HTML-i eksportimise valikut."
-
-msgid ""
-"The filebin.net server is temporarily unavailable. Please try again later or "
-"use the HTML export option."
-msgstr ""
-"Server filebin.net pole ajutiselt saadaval. Palun proovige hiljem uuesti või "
-"kasutage HTML-i eksportimise valikut."
-
-msgid ""
-"The filebin.net server returned an unexpected response. Please try again "
-"later or use the HTML export option."
-msgstr ""
-"Server filebin.net tagastas ootamatu vastuse. Palun proovige hiljem uuesti "
-"või kasutage HTML-i eksportimise valikut."
-
-msgid ""
-"Upload the hardware report, without serial numbers, MAC or IP addresses, to "
-"filebin.net and print its link"
-msgstr ""
-"Laadi riistvaraaruanne ilma seerianumbrite ning MAC- ja IP-aadressideta üles "
-"saidile filebin.net ja väljasta selle link"
-
-msgid ""
-"Save the hardware report, without serial numbers, MAC or IP addresses, to "
-"FILE"
-msgstr ""
-"Salvesta riistvaraaruanne ilma seerianumbrite ning MAC- ja IP-aadressideta "
-"faili FAIL"
-
-msgid "FILE"
-msgstr "FAIL"
-
-msgid ""
-"View detailed hardware information and share diagnostic reports.\n"
-"\n"
-"Collect comprehensive system data including CPU, GPU, memory, storage, "
-"network, and more. Export reports to HTML or share online."
-msgstr ""
-"Vaata üksikasjalikku riistvarateavet ja jaga diagnostikaaruandeid.\n"
-"\n"
-"Kogu põhjalikke süsteemiandmeid, sealhulgas CPU, GPU, mälu, "
-"salvestusseadmete, võrgu ja muu kohta. Ekspordi aruanded HTML-vormingusse "
-"või jaga neid veebis."
-
-msgid "Special Thanks"
-msgstr "Eriline tänu"
-
-#, python-brace-format
-msgid ""
-"<p>Big Hardware Info {version} - Complete Rewrite:</p><ul><li>Comprehensive "
-"hardware detection</li><li>Export to HTML with modern design</li><li>Online "
-"sharing via filebin.net</li><li>Syntax highlighting for system files</"
-"li><li>USB/PCIe device distinction</li></ul>"
-msgstr ""
-"<p>Big Hardware Info {version} - täielikult ümber kirjutatud:</"
-"p><ul><li>Põhjalik riistvara tuvastamine</li><li>Eksport HTML-i kaasaegse "
-"kujundusega</li><li>Veebis jagamine filebin.net kaudu</"
-"li><li>Süsteemifailide süntaksi esiletõstmine</li><li>USB- ja PCIe-seadmete "
-"eristamine</li></ul>"
-
-msgid "Summary"
-msgstr "Kokkuvõte"
-
-msgid "Overview of main hardware"
-msgstr "Peamise riistvara ülevaade"
-
-msgid "AI Help"
-msgstr "AI-abi"
-
-msgid "Pre-built prompts to ask an AI chatbot for help"
-msgstr "Valmis viibad, millega AI-vestlusrobotilt abi küsida"
-
-msgid "Processor"
-msgstr "Protsessor"
-
-msgid "CPU information"
-msgstr "Protsessori teave"
-
-msgid "Graphics"
-msgstr "Graafika"
-
-msgid "Video card information"
-msgstr "Videokaardi teave"
-
-msgid "Webcams"
-msgstr "Veebikaamerad"
-
-msgid "Camera devices"
-msgstr "Kaameraseadmed"
-
-msgid "Motherboard and BIOS information"
-msgstr "Emaplaadi ja BIOS-i teave"
-
-msgid "Memory"
-msgstr "Mälu"
-
-msgid "RAM information"
-msgstr "RAM-i teave"
-
-msgid "Audio"
-msgstr "Heli"
-
-msgid "Sound devices"
-msgstr "Heliseadmed"
-
-msgid "Network"
-msgstr "Võrk"
-
-msgid "Network devices and connections"
-msgstr "Võrguseadmed ja -ühendused"
-
-msgid "Storage"
-msgstr "Salvestus"
-
-msgid "Storage devices"
-msgstr "Salvestusseadmed"
-
-msgid "Battery status"
-msgstr "Aku olek"
-
-msgid "Bluetooth"
-msgstr "Bluetooth"
-
-msgid "Bluetooth devices"
-msgstr "Bluetooth-seadmed"
-
-msgid "USB Components"
-msgstr "USB-komponendid"
-
-msgid "USB devices"
-msgstr "USB-seadmed"
-
-msgid "PCI Devices"
-msgstr "PCI-seadmed"
-
-msgid "PCI devices"
-msgstr "PCI-seadmed"
-
-msgid "System"
-msgstr "Süsteem"
-
-msgid "System information"
-msgstr "Süsteemi teave"
-
-msgid "Printers"
-msgstr "Printerid"
-
-msgid "Printer devices"
-msgstr "Printimisseadmed"
-
-msgid "Sensors"
-msgstr "Andurid"
-
-msgid "Temperature and fan sensors"
-msgstr "Temperatuuri- ja ventilaatoriandurid"
-
-msgid "More Info"
-msgstr "Lisateave"
-
-msgid "Raw system data and logs"
-msgstr "Töötlemata süsteemiandmed ja logid"
-
-msgid "Collecting Administrator Data"
-msgstr "Administraatori andmete kogumine"
-
-msgid "Reading the hardware details only the administrator can see..."
-msgstr "Loetakse riistvara üksikasju, mida näeb ainult administraator..."
-
-msgid "Hide"
-msgstr "Peida"
-
-msgid "Admin data collected successfully"
-msgstr "Administraatori andmed on kogutud"
-
-msgid "Failed to collect admin data"
-msgstr "Administraatori andmete kogumine ebaõnnestus"
-
-msgid "Admin Access Unavailable"
-msgstr "Administraatori juurdepääs pole saadaval"
-
-msgid "The pkexec command is not available on this system."
-msgstr "Käsk pkexec pole selles süsteemis saadaval."
-
-msgid "OK"
-msgstr "OK"
-
-msgid "Copy to clipboard"
-msgstr "Kopeeri lõikelauale"
-
-msgid "Share Report Online"
-msgstr "Jaga aruannet veebis"
-
-msgid ""
-"Your hardware report will be uploaded to filebin.net, a public file hosting "
-"service.\n"
-"\n"
-"The generated link will be publicly accessible for 7 days."
-msgstr ""
-"Teie riistvaraaruanne laaditakse üles avalikku failimajutusteenusesse "
-"filebin.net.\n"
-"\n"
-"Loodud link on avalikult kättesaadav 7 päeva."
-
-msgid "Export Hardware Report"
-msgstr "Ekspordi riistvaraaruanne"
-
-msgid "Your hardware report will be saved as an HTML file."
-msgstr "Teie riistvaraaruanne salvestatakse HTML-failina."
-
-msgid ""
-"Sensitive data (serial numbers, MAC addresses) can be included. For privacy, "
-"it's recommended to exclude them when sharing."
-msgstr ""
-"Aruandesse saab lisada tundlikke andmeid (seerianumbrid, MAC-aadressid). "
-"Privaatsuse huvides on soovitatav need jagamisel välja jätta."
-
-msgid "Include sensitive information"
-msgstr "Kaasa tundlik teave"
-
-msgid "Cancel"
-msgstr "Tühista"
-
-msgid "Share"
-msgstr "Jaga"
-
-msgid "Export"
-msgstr "Ekspordi"
-
-msgid "HTML files"
-msgstr "HTML-failid"
-
-msgid "Uploading Report"
-msgstr "Aruande üleslaadimine"
-
-msgid "Generating and uploading your hardware report..."
-msgstr "Teie riistvaraaruande genereerimine ja üleslaadimine..."
-
-msgid "Could not collect the data that needs administrator access."
-msgstr "Administraatoriõigusi vajavaid andmeid ei õnnestunud koguda."
-
-msgid "Nothing Was Shared"
-msgstr "Midagi ei jagatud"
-
-msgid "Close"
-msgstr "Sulge"
-
-msgid "Report Uploaded Successfully"
-msgstr "Aruanne edukalt üles laaditud"
-
-msgid "Your report has been uploaded. The link is available for 7 days."
-msgstr "Teie aruanne on üles laaditud. Link on saadaval 7 päeva."
-
-msgid "Copy URL to clipboard"
-msgstr "Kopeeri URL lõikelauale"
-
-msgid "Tip: Click the copy button or select the URL to copy it."
-msgstr "Näpunäide: klõpsake kopeerimisnuppu või valige URL, et see kopeerida."
-
-msgid "Open in Browser"
-msgstr "Ava brauseris"
-
-msgid "Upload Failed"
-msgstr "Üleslaadimine ebaõnnestus"
-
-msgid ""
-"Could not upload the report:\n"
-"\n"
-msgstr ""
-"Aruande üleslaadimine ebaõnnestus:\n"
-"\n"
-
-msgid "Exporting Report"
-msgstr "Aruande eksportimine"
-
-msgid "Collecting the hardware data and writing the report..."
-msgstr "Riistvaraandmete kogumine ja aruande kirjutamine..."
-
-msgid "Export Failed"
-msgstr "Eksportimine ebaõnnestus"
-
-msgid ""
-"Could not export the report:\n"
-"\n"
-msgstr ""
-"Ei õnnestunud aruannet eksportida:\n"
-"\n"
-
-msgid "Report Exported"
-msgstr "Aruanne eksporditud"
-
-msgid ""
-"Report saved successfully to:\n"
-"\n"
-msgstr ""
-"Aruanne salvestati asukohta:\n"
-"\n"
-
-msgid "Failed to open browser"
-msgstr "Brauseri avamine ebaõnnestus"
-
-msgid "About"
-msgstr "Teave"
-
-msgid "Categories"
-msgstr "Kategooriad"
-
-msgid "Refresh hardware information (Ctrl+R)"
-msgstr "Värskenda riistvara teavet (Ctrl+R)"
-
-msgid "Collect restricted data (requires admin)"
-msgstr "Kogu piiratud juurdepääsuga andmed (nõuab administraatori õigusi)"
-
-msgid "Search..."
-msgstr "Otsi..."
-
-msgid "Export Report"
-msgstr "Ekspordi aruanne"
-
-msgid "Share Online"
-msgstr "Jaga veebis"
-
-msgid "Main Menu"
-msgstr "Peamenüü"
-
-msgid "Collecting hardware information..."
-msgstr "Riistvarateabe kogumine..."
-
-msgid "Opening in browser..."
-msgstr "Avatakse brauseris..."
-
-msgid "Copied:"
-msgstr "Kopeeritud:"
-
-msgid "Copied to clipboard"
-msgstr "Kopeeritud lõikelauale"
-
-msgid "Requires Administrator"
-msgstr "Nõuab administraatori õigusi"
-
-#, python-brace-format
-msgid "Click to run as administrator and show {field}"
-msgstr "Klõpsake, et käivitada administraatorina ja näidata {field}"
-
-msgid "Administrator Access Required"
-msgstr "Vaja on administraatori õigusi"
-
-msgid ""
-"Some hardware information requires administrator privileges to access. Do "
-"you want to reload with elevated access?"
-msgstr ""
-"Osa riistvarateabest nõuab administraatori õigusi. Kas soovite kõrgendatud "
-"õigustega uuesti laadida?"
-
-msgid "Reload as Admin"
-msgstr "Laadi uuesti administraatorina"
-
-msgid "Copy category data to clipboard"
-msgstr "Kopeeri kategooria andmed lõikelauale"
-
-msgid "No data to copy"
-msgstr "Pole andmeid, mida kopeerida"
-
-msgid "Data copied to clipboard"
-msgstr "Andmed kopeeriti lõikelauale"
-
-#, python-format
-msgid "Show prompt list (%d available)"
-msgstr "Kuva viipade loend (%d saadaval)"
-
-msgid "AI Help — Ready Prompts"
-msgstr "AI-abi — valmis viibad"
-
-#, python-format
-msgid ""
-"%(n)d ready prompts for common Linux desktop issues (Wi-Fi, suspend, GPU, "
-"audio, updates…). Click a row to review and copy. Replies in %(lang)s; "
-"sensitive data (MAC, IP, serial) is removed before sharing."
-msgstr ""
-"%(n)d valmis viipa levinud Linuxi töölaua probleemide jaoks (Wi-Fi, "
-"uinumine, GPU, heli, uuendused…). Klõpsake real, et viip üle vaadata ja "
-"kopeerida. Vastused keeles %(lang)s; tundlikud andmed (MAC, IP, "
-"seerianumber) eemaldatakse enne jagamist."
-
-msgid "Filter prompts (e.g. wifi, suspend, nvidia, pacman)…"
-msgstr "Filtreeri viipu (nt wifi, uinumine, nvidia, pacman)…"
-
-msgid "Copy prompt to clipboard"
-msgstr "Kopeeri viip lõikelauale"
-
-msgid "Open editor / preview"
-msgstr "Ava redaktor / eelvaade"
-
-#, python-format
-msgid "Edit the <fill in> placeholders, then press Copy. Reply in %(lang)s."
-msgstr ""
-"Täitke kohatäited <fill in> ja vajutage „Kopeeri“. Vastuse keel: %(lang)s."
-
-msgid "Reset"
-msgstr "Lähtesta"
-
-msgid "Restore the original template"
-msgstr "Taasta algne mall"
-
-msgid "Copy"
-msgstr "Kopeeri"
-
-msgid "Charging"
-msgstr "Laadib"
-
-msgid "Discharging"
-msgstr "Tühjeneb"
-
-msgid "Full"
-msgstr "Täis"
-
-msgid "Not charging"
-msgstr "Ei laadi"
-
-msgid "No Bluetooth devices detected"
-msgstr "Bluetooth-seadmeid ei leitud"
-
-msgid "Unknown Bluetooth Device"
-msgstr "Tundmatu Bluetooth-seade"
-
-msgid "info"
-msgstr "info"
-
-msgid "View device info on Linux Hardware Database"
-msgstr "Vaata seadme teavet andmebaasis Linux Hardware Database"
-
-msgid "No motherboard information available"
-msgstr "Emaplaadi teavet pole saadaval"
-
-msgid "BIOS Vendor"
-msgstr "BIOS-i tootja"
-
-msgid "BIOS Version"
-msgstr "BIOS-i versioon"
-
-msgid "BIOS Date"
-msgstr "BIOS-i kuupäev"
-
-msgid "UUID"
-msgstr "UUID"
-
-msgid "No PCI devices detected"
-msgstr "PCI-seadmeid ei tuvastatud"
-
-msgid "Hardware Devices"
-msgstr "Riistvaraseadmed"
-
-msgid "Rev"
-msgstr "Rev"
-
-msgid "Kernel Module"
-msgstr "Kerneli moodul"
-
-#, python-format
-msgid "Bus: %s"
-msgstr "Siin: %s"
-
-#, python-format
-msgid "Class: %s"
-msgstr "Klass: %s"
-
-msgid "Configure printers in System Settings"
-msgstr "Seadista printerid süsteemi seadetes"
-
-msgid "No sensor data available"
-msgstr "Anduriandmed pole saadaval"
-
-msgid ""
-"Save a complete HTML report of your hardware to share with support or keep "
-"for reference."
-msgstr ""
-"Salvesta riistvara täielik HTML-aruanne, et jagada seda kasutajatoega või "
-"hoida see alles."
-
-msgid ""
-"Upload your hardware report to get a shareable link for forums or support "
-"tickets."
-msgstr ""
-"Laadi riistvaraaruanne üles ja saa jagatav link foorumite või tugipäringute "
-"jaoks."
-
-msgid "Used"
-msgstr "Kasutatud"
-
-msgid "Free"
-msgstr "Vaba"
-
-msgid "=== Usage Overview ==="
-msgstr "=== Kasutuse ülevaade ==="
-
-msgid "  Used:"
-msgstr "  Kasutatud:"
-
-msgid "  Usage:"
-msgstr "  Kasutus:"
-
-msgid "  Size:"
-msgstr "  Suurus:"
-
-msgid "  Free:"
-msgstr "  Vaba:"
-
-msgid "=== System Info ==="
-msgstr "=== Süsteemi teave ==="
-
-msgid "Distro:"
-msgstr "Distro:"
-
-msgid "Video:"
-msgstr "Video:"
-
-msgid "Install Date:"
-msgstr "Installimise kuupäev:"
-
-msgid "Kernel:"
-msgstr "Kernel:"
-
-msgid "No system information available"
-msgstr "Süsteemi teavet pole saadaval"
-
-msgid "Compilers"
-msgstr "Kompilaatorid"
-
-msgid "Flatpak Packages"
-msgstr "Flatpaki paketid"
-
-msgid "Linux"
-msgstr "Linux"
-
-msgid "Top Processes"
-msgstr "Peamised protsessid"
-
-msgid "CPU Usage"
-msgstr "CPU-kasutus"
-
-msgid "Packages & Repositories"
-msgstr "Paketid ja hoidlad"
-
-msgid "Active Repositories"
-msgstr "Aktiivsed hoidlad"
-
-msgid "Name"
-msgstr "Nimi"
-
-msgid "Class"
-msgstr "Klass"
-
-msgid "Ports"
-msgstr "Pordid"
-
-msgid "Device ID"
-msgstr "Seadme ID"
-
-msgid "Bus"
-msgstr "Siin"
-
-msgid "Hub"
-msgstr "Jaotur"
-
-#, python-brace-format
-msgid "{count} port"
-msgid_plural "{count} ports"
-msgstr[0] "{count} port"
-msgstr[1] "{count} porti"
-
-#, python-brace-format
-msgid "System USB Controllers ({count} device)"
-msgid_plural "System USB Controllers ({count} devices)"
-msgstr[0] "Süsteemi USB-kontrollerid ({count} seade)"
-msgstr[1] "Süsteemi USB-kontrollerid ({count} seadet)"
-
-msgid "No webcams detected"
-msgstr "Veebikaameraid ei tuvastatud"
-
-msgid ""
-"View device info on Linux Hardware Database\n"
-"See driver compatibility and troubleshooting tips"
-msgstr ""
-"Vaata seadme teavet andmebaasis Linux Hardware Database\n"
-"Vaata draiverite ühilduvust ja tõrkeotsingu näpunäiteid"
-
-#, python-format
-msgid "Driver: %s"
-msgstr "Draiver: %s"
-
-#, python-format
-msgid "Search Results for \"%s\""
-msgstr "Otsingutulemused päringule „%s“"
-
-msgid "System Memory"
-msgstr "Süsteemimälu"
-
-msgid "Part Number"
-msgstr "Osanumber"
-
-msgid "System Information"
-msgstr "Süsteemi teave"
-
-#, python-format
-msgid "Interface: %s"
-msgstr "Liides: %s"
-
-#, python-format
-msgid "Size: %s"
-msgstr "Suurus: %s"
-
-msgid "Distribution"
-msgstr "Distributsioon"
-
-#, python-format
-msgid "Kernel: %s"
-msgstr "Kernel: %s"
-
-msgid "No results found"
-msgstr "Tulemusi ei leitud"
-
-msgid "Try a different search term"
-msgstr "Proovige mõnda muud otsingusõna"
-
-msgid "Copy content to clipboard"
-msgstr "Kopeeri sisu lõikelauale"
-
-#, python-format
-msgid "... %d more line hidden"
-msgid_plural "... %d more lines hidden"
-msgstr[0] "... veel %d rida peidetud"
-msgstr[1] "... veel %d rida peidetud"
-
-msgid "Show all"
-msgstr "Kuva kõik"
-
-msgid "Show less"
-msgstr "Kuva vähem"
-
-#, python-format
-msgid "Showing all %d line"
-msgid_plural "Showing all %d lines"
-msgstr[0] "Kuvatakse %d rida"
-msgstr[1] "Kuvatakse kõik %d rida"
-
-msgid "No audio information available"
-msgstr "Heliteave pole saadaval"
-
-msgid "USB"
-msgstr "USB"
-
-msgid "PCIe"
-msgstr "PCIe"
-
-msgid "Copy device info"
-msgstr "Kopeeri seadme teave"
-
-msgid "No data available"
-msgstr "Andmed pole saadaval"
-
-msgid "No CPU information available"
-msgstr "CPU-teave pole saadaval"
-
-msgid "Copy CPU info"
-msgstr "Kopeeri CPU-teave"
-
-msgid "Bogomips"
-msgstr "Bogomips"
-
-msgid "=== Processor ==="
-msgstr "=== Protsessor ==="
-
-msgid "Model:"
-msgstr "Mudel:"
-
-msgid "Cores/Threads:"
-msgstr "Tuumad/lõimed:"
-
-msgid "Architecture:"
-msgstr "Arhitektuur:"
-
-msgid "Bits:"
-msgstr "Bitid:"
-
-msgid "Max Speed:"
-msgstr "Maksimaalne kiirus:"
-
-msgid "L3 Cache:"
-msgstr "L3-vahemälu:"
-
-msgid "No disk information available"
-msgstr "Kettateave pole saadaval"
-
-msgid "Mounted Partitions"
-msgstr "Haagitud partitsioonid"
-
-msgid "Mounted at"
-msgstr "Haakepunkt"
-
-msgid "No GPU information available"
-msgstr "GPU teave pole saadaval"
-
-msgid "No GPU devices found"
-msgstr "GPU-seadmeid ei leitud"
-
-msgid "DPI"
-msgstr "DPI"
-
-msgid "GPU"
-msgstr "GPU"
-
-msgid "Device Type"
-msgstr "Seadme tüüp"
-
-msgid "No memory information available"
-msgstr "Mäluteavet pole saadaval"
-
-msgid "Total Memory:"
-msgstr "Kogu mälu:"
-
-msgid "Copy memory info"
-msgstr "Kopeeri mälu teave"
-
-msgid "used"
-msgstr "kasutatud"
-
-msgid "ECC"
-msgstr "ECC"
-
-msgid "Swap / ZRAM"
-msgstr "Saaleala / ZRAM"
-
-msgid "Kernel Settings"
-msgstr "Kerneli seaded"
-
-msgid "Swappiness"
-msgstr "Swappiness"
-
-msgid "Cache Pressure"
-msgstr "Vahemälu surve"
-
-msgid "ZSwap"
-msgstr "ZSwap"
-
-msgid "Compressor"
-msgstr "Kompressor"
-
-msgid "Priority:"
-msgstr "Prioriteet:"
-
-msgid "Compression:"
-msgstr "Tihendamine:"
-
-msgid "Device:"
-msgstr "Seade:"
-
-msgid "=== Memory ==="
-msgstr "=== Mälu ==="
-
-msgid "Usage:"
-msgstr "Kasutus:"
-
-msgid "Capacity:"
-msgstr "Maht:"
-
-msgid "Modules:"
-msgstr "Moodulid:"
-
-msgid "Slots:"
-msgstr "Pesad:"
-
-msgid "No network information available"
-msgstr "Võrguteave pole saadaval"
-
-msgid "No network devices found"
-msgstr "Võrguseadmeid ei leitud"
-
-msgid "Unknown Network Device"
-msgstr "Tundmatu võrguseade"
-
-msgid "MAC"
-msgstr "MAC"
-
-msgid "IPv4"
-msgstr "IPv4"
-
-msgid "IPv6"
-msgstr "IPv6"
-
-#, python-brace-format
-msgid "Virtual Networks ({count})"
-msgstr "Virtuaalvõrgud ({count})"
-
-msgid "Virtual"
-msgstr "Virtuaalne"
-
-msgid "Type:"
-msgstr "Tüüp:"
-
-msgid "Driver:"
-msgstr "Draiver:"
-
-msgid "MAC:"
-msgstr "MAC:"
-
-msgid "IPv4:"
-msgstr "IPv4:"
-
-msgid "IPv6:"
-msgstr "IPv6:"
-
-msgid "Speed:"
-msgstr "Kiirus:"
-
-msgid "Bus ID:"
-msgstr "Siini ID:"
-
 msgid "=== AI Support Context ==="
 msgstr "=== AI-toe kontekst ==="
+
+msgid "Generated"
+msgstr "Genereeritud"
 
 msgid "Paste this below your problem description."
 msgstr "Kleepige see oma probleemi kirjelduse alla."
 
-msgid "[System]"
-msgstr "[Süsteem]"
+msgid "System"
+msgstr "Süsteem"
 
-msgid "Desktop:"
-msgstr "Töölaud:"
+msgid "Distro"
+msgstr "Distro"
 
-msgid "Package Manager:"
-msgstr "Paketihaldur:"
+msgid "Kernel"
+msgstr "Kernel"
 
-msgid "Uptime:"
-msgstr "Tööaeg:"
+msgid "Desktop"
+msgstr "Töölaud"
 
-msgid "[Hardware]"
-msgstr "[Riistvara]"
+msgid "Package Manager"
+msgstr "Paketihaldur"
 
-msgid "CPU:"
-msgstr "CPU:"
+msgid "Install Date"
+msgstr "Installimise kuupäev"
 
-msgid "RAM:"
-msgstr "RAM:"
+msgid "Uptime"
+msgstr "Tööaeg"
 
-msgid "GPU:"
-msgstr "GPU:"
+msgid "Hardware"
+msgstr "Riistvara"
 
-#, python-format
-msgid "GPU#%d:"
-msgstr "GPU#%d:"
+msgid "CPU"
+msgstr "CPU"
 
-msgid "Display:"
-msgstr "Kuvaserver:"
+msgid "RAM"
+msgstr "RAM"
 
-msgid "OpenGL:"
-msgstr "OpenGL:"
+msgid "GPU"
+msgstr "GPU"
 
-msgid "Disk:"
-msgstr "Ketas:"
+msgid "Display"
+msgstr "Kuva"
 
-msgid "Root:"
-msgstr "Juurpartitsioon:"
+msgid "OpenGL"
+msgstr "OpenGL"
 
-msgid "Audio Server:"
-msgstr "Heliserver:"
+msgid "Disk"
+msgstr "Ketas"
 
-msgid "Battery:"
-msgstr "Aku:"
+msgid "Root Partition"
+msgstr "Juurpartitsioon"
 
-msgid "Machine:"
-msgstr "Arvuti:"
+msgid "Audio Server"
+msgstr "Heliserver"
 
-msgid "[Network & Bluetooth]"
-msgstr "[Võrk ja Bluetooth]"
+msgid "Battery"
+msgstr "Aku"
 
-msgid "Bluetooth:"
-msgstr "Bluetooth:"
+msgid "Machine"
+msgstr "Arvuti"
+
+msgid "Network & Bluetooth"
+msgstr "Võrk ja Bluetooth"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
@@ -1407,14 +91,17 @@ msgstr "Wi-Fi"
 msgid "Ethernet"
 msgstr "Ethernet"
 
-msgid "[Drivers]"
-msgstr "[Draiverid]"
+msgid "Network"
+msgstr "Võrk"
+
+msgid "Drivers"
+msgstr "Draiverid"
 
 msgid "mhwd:"
 msgstr "mhwd:"
 
-msgid "Kernels:"
-msgstr "Kernelid:"
+msgid "Kernels"
+msgstr "Kernelid"
 
 msgid "[PCI Bus — lspci]"
 msgstr "[PCI-siin — lspci]"
@@ -1428,9 +115,6 @@ msgstr "[Viimased vead — dmesg]"
 msgid "[Recent Errors — journal]"
 msgstr "[Viimased vead — journal]"
 
-msgid "Network & Bluetooth"
-msgstr "Võrk ja Bluetooth"
-
 msgid "Wi-Fi, Ethernet, Bluetooth pairing/audio."
 msgstr "Wi-Fi, Ethernet, Bluetoothi sidumine/heli."
 
@@ -1439,6 +123,9 @@ msgstr "Graafika ja ekraan"
 
 msgid "GPU drivers, hybrid graphics, scaling, multi-monitor."
 msgstr "GPU draiverid, hübriidgraafika, skaleerimine, mitme monitori tugi."
+
+msgid "Audio"
+msgstr "Heli"
 
 msgid "Sound, microphone, PipeWire/PulseAudio."
 msgstr "Heli, mikrofon, PipeWire/PulseAudio."
@@ -1663,3 +350,1082 @@ msgstr "Üldine probleem (täielik hetktõmmis)"
 
 msgid "Anything not covered — includes full report"
 msgstr "Kõik muu — sisaldab täielikku aruannet"
+
+msgid "Skip to content"
+msgstr "Liigu sisu juurde"
+
+msgid "Hardware Report"
+msgstr "Riistvaraaruanne"
+
+msgid "Search sections..."
+msgstr "Otsi sektsioone..."
+
+msgid "Visit BigLinux website"
+msgstr "Külastage BigLinuxi veebisaiti"
+
+msgid "Main Navigation"
+msgstr "Põhinavigatsioon"
+
+msgid ""
+"View device info on Linux Hardware Database\n"
+"See driver compatibility and troubleshooting tips"
+msgstr ""
+"Vaata seadme teavet andmebaasis Linux Hardware Database\n"
+"Vaata draiverite ühilduvust ja tõrkeotsingu näpunäiteid"
+
+msgid "info"
+msgstr "info"
+
+msgid "Usage Overview"
+msgstr "Kasutuse ülevaade"
+
+msgid "Memory RAM"
+msgstr "Mälu RAM"
+
+msgid "Used"
+msgstr "Kasutatud"
+
+msgid "Size"
+msgstr "Suurus"
+
+msgid "Free"
+msgstr "Vaba"
+
+msgid "System Info"
+msgstr "Süsteemi teave"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "Cache"
+msgstr "Vahemälu"
+
+msgid "Technical Details"
+msgstr "Tehnilised üksikasjad"
+
+msgid "Thread"
+msgstr "Lõim"
+
+msgid "Thread Speeds"
+msgstr "Lõimede kiirused"
+
+msgid "CPU Flags"
+msgstr "CPU lipud"
+
+msgid "CPU Vulnerabilities"
+msgstr "CPU haavatavused"
+
+msgid "Advanced Information"
+msgstr "Täpsem teave"
+
+msgid "No graphics devices found"
+msgstr "Graafikaseadmeid ei leitud"
+
+msgid "Unknown GPU"
+msgstr "Tundmatu GPU"
+
+msgid "Monitors"
+msgstr "Monitorid"
+
+msgid "N/A"
+msgstr "N/A"
+
+msgid "Memory Usage"
+msgstr "Mälu kasutus"
+
+msgid "Total"
+msgstr "Kokku"
+
+msgid "General Information"
+msgstr "Üldteave"
+
+msgid "Memory Modules"
+msgstr "Mälumoodulid"
+
+msgid "No storage drives found"
+msgstr "Salvestusseadmeid ei leitud"
+
+msgid "Total Storage"
+msgstr "Kogumaht"
+
+msgid "Storage Devices"
+msgstr "Salvestusseadmed"
+
+msgid "Unknown Drive"
+msgstr "Tundmatu ketas"
+
+msgid "Disk Partitions"
+msgstr "Kettapartitsioonid"
+
+msgid "No audio devices found"
+msgstr "Heliseadmeid ei leitud"
+
+msgid "No network interfaces found"
+msgstr "Võrguliideseid ei leitud"
+
+#, python-brace-format
+msgid "Virtual Networks ({count})"
+msgstr "Virtuaalvõrgud ({count})"
+
+msgid "No battery detected (Desktop system)"
+msgstr "Akut ei tuvastatud (lauaarvuti)"
+
+msgid "No Bluetooth devices found"
+msgstr "Bluetooth-seadmeid ei leitud"
+
+msgid "Connected Devices"
+msgstr "Ühendatud seadmed"
+
+msgid "USB Hubs & Controllers"
+msgstr "USB-jaoturid ja -kontrollerid"
+
+msgid "No USB devices found"
+msgstr "USB-seadmeid ei leitud"
+
+#, python-brace-format
+msgid "System USB Controllers ({count} device)"
+msgid_plural "System USB Controllers ({count} devices)"
+msgstr[0] "Süsteemi USB-kontrollerid ({count} seade)"
+msgstr[1] "Süsteemi USB-kontrollerid ({count} seadet)"
+
+msgid "No PCI devices found"
+msgstr "PCI-seadmeid ei leitud"
+
+#, python-brace-format
+msgid "System Controllers & Bridges ({count} device)"
+msgid_plural "System Controllers & Bridges ({count} devices)"
+msgstr[0] "Süsteemikontrollerid ja sillad ({count} seade)"
+msgstr[1] "Süsteemikontrollerid ja sillad ({count} seadet)"
+
+msgid "No webcams found"
+msgstr "Veebikaameraid ei leitud"
+
+msgid "No printers configured"
+msgstr "Printereid pole seadistatud"
+
+msgid "Printing"
+msgstr "Printimine"
+
+msgid "Disabled"
+msgstr "Keelatud"
+
+msgid "Idle"
+msgstr "Ootel"
+
+msgid "Default"
+msgstr "Vaikimisi"
+
+msgid "Printer Details"
+msgstr "Printeri üksikasjad"
+
+msgid "No sensors detected"
+msgstr "Andureid ei tuvastatud"
+
+msgid "System Temperatures"
+msgstr "Süsteemi temperatuurid"
+
+msgid "Fan Speeds"
+msgstr "Ventilaatori kiirused"
+
+msgid "Detailed Sensor Data (sensors)"
+msgstr "Andurite üksikasjalikud andmed (sensors)"
+
+msgid "No additional information available"
+msgstr "Lisateave puudub"
+
+msgid "Mounted on"
+msgstr "Haakepunkt"
+
+msgid "Upload timed out. Please check your internet connection and try again."
+msgstr ""
+"Üleslaadimine aegus. Palun kontrollige oma internetiühendust ja proovige "
+"uuesti."
+
+msgid "The curl command was not found. Please install curl."
+msgstr "Käsku curl ei leitud. Palun paigaldage curl."
+
+msgid "Failed to upload the file. Please check your internet connection."
+msgstr ""
+"Faili üleslaadimine ebaõnnestus. Palun kontrollige oma internetiühendust."
+
+msgid "The server did not return a valid URL. Please try again."
+msgstr "Server ei tagastanud kehtivat URL-i. Palun proovige uuesti."
+
+msgid ""
+"The filebin.net service is temporarily under maintenance. Please try again "
+"in a few minutes or use the HTML export option."
+msgstr ""
+"Teenus filebin.net on ajutiselt hoolduses. Palun proovige mõne minuti pärast "
+"uuesti või kasutage HTML-i eksportimise valikut."
+
+msgid ""
+"The filebin.net server is temporarily unavailable. Please try again later or "
+"use the HTML export option."
+msgstr ""
+"Server filebin.net pole ajutiselt saadaval. Palun proovige hiljem uuesti või "
+"kasutage HTML-i eksportimise valikut."
+
+msgid ""
+"The filebin.net server returned an unexpected response. Please try again "
+"later or use the HTML export option."
+msgstr ""
+"Server filebin.net tagastas ootamatu vastuse. Palun proovige hiljem uuesti "
+"või kasutage HTML-i eksportimise valikut."
+
+#, python-brace-format
+msgid "{label}:"
+msgstr "{label}:"
+
+msgid ""
+"Upload the hardware report, without serial numbers, MAC or IP addresses, to "
+"filebin.net and print its link"
+msgstr ""
+"Laadi riistvaraaruanne ilma seerianumbrite ning MAC- ja IP-aadressideta üles "
+"saidile filebin.net ja väljasta selle link"
+
+msgid ""
+"Save the hardware report, without serial numbers, MAC or IP addresses, to "
+"FILE"
+msgstr ""
+"Salvesta riistvaraaruanne ilma seerianumbrite ning MAC- ja IP-aadressideta "
+"faili FAIL"
+
+msgid "FILE"
+msgstr "FAIL"
+
+msgid ""
+"View detailed hardware information and share diagnostic reports.\n"
+"\n"
+"Collect comprehensive system data including CPU, GPU, memory, storage, "
+"network, and more. Export reports to HTML or share online."
+msgstr ""
+"Vaata üksikasjalikku riistvarateavet ja jaga diagnostikaaruandeid.\n"
+"\n"
+"Kogu põhjalikke süsteemiandmeid, sealhulgas CPU, GPU, mälu, "
+"salvestusseadmete, võrgu ja muu kohta. Ekspordi aruanded HTML-vormingusse "
+"või jaga neid veebis."
+
+msgid "Special Thanks"
+msgstr "Eriline tänu"
+
+#, python-brace-format
+msgid ""
+"<p>Big Hardware Info {version} - Complete Rewrite:</p><ul><li>Comprehensive "
+"hardware detection</li><li>Export to HTML with modern design</li><li>Online "
+"sharing via filebin.net</li><li>Syntax highlighting for system files</"
+"li><li>USB/PCIe device distinction</li></ul>"
+msgstr ""
+"<p>Big Hardware Info {version} - täielikult ümber kirjutatud:</"
+"p><ul><li>Põhjalik riistvara tuvastamine</li><li>Eksport HTML-i kaasaegse "
+"kujundusega</li><li>Veebis jagamine filebin.net kaudu</"
+"li><li>Süsteemifailide süntaksi esiletõstmine</li><li>USB- ja PCIe-seadmete "
+"eristamine</li></ul>"
+
+msgid "Summary"
+msgstr "Kokkuvõte"
+
+msgid "AI Help"
+msgstr "AI-abi"
+
+msgid "Processor"
+msgstr "Protsessor"
+
+msgid "Graphics"
+msgstr "Graafika"
+
+msgid "Webcams"
+msgstr "Veebikaamerad"
+
+msgid "Motherboard"
+msgstr "Emaplaat"
+
+msgid "Memory"
+msgstr "Mälu"
+
+msgid "Storage"
+msgstr "Salvestus"
+
+msgid "USB Components"
+msgstr "USB-komponendid"
+
+msgid "PCI Devices"
+msgstr "PCI-seadmed"
+
+msgid "Printers"
+msgstr "Printerid"
+
+msgid "Sensors"
+msgstr "Andurid"
+
+msgid "More Info"
+msgstr "Lisateave"
+
+msgid "Unknown Device"
+msgstr "Tundmatu seade"
+
+msgid "Category"
+msgstr "Kategooria"
+
+msgid "Driver"
+msgstr "Draiver"
+
+msgid "Kernel Module"
+msgstr "Kerneli moodul"
+
+msgid "Class ID"
+msgstr "Klassi ID"
+
+msgid "Bus ID"
+msgstr "Siini ID"
+
+msgid "Chip ID"
+msgstr "Kiibi ID"
+
+msgid "Rev"
+msgstr "Rev"
+
+#, python-format
+msgid "%(cores)s cores, %(threads)s threads"
+msgstr "Tuumad: %(cores)s, lõimed: %(threads)s"
+
+#, python-format
+msgid "%(base)s/%(boost)s MHz (base/boost)"
+msgstr "%(base)s/%(boost)s MHz (baas/turbo)"
+
+#, python-format
+msgid "Max: %s MHz"
+msgstr "Maks: %s MHz"
+
+msgid "Cores"
+msgstr "Tuumad"
+
+msgid "Architecture"
+msgstr "Arhitektuur"
+
+msgid "Bits"
+msgstr "Bitid"
+
+msgid "Speed"
+msgstr "Kiirus"
+
+msgid "Generation"
+msgstr "Põlvkond"
+
+msgid "Process"
+msgstr "Tootmisprotsess"
+
+msgid "Built"
+msgstr "Valmistatud"
+
+msgid "Scaling"
+msgstr "Sageduse skaleerimine"
+
+msgid "Type"
+msgstr "Tüüp"
+
+msgid "Family"
+msgstr "Perekond"
+
+msgid "Model ID"
+msgstr "Mudeli ID"
+
+msgid "Stepping"
+msgstr "Stepping"
+
+msgid "Microcode"
+msgstr "Mikrokood"
+
+msgid "Shared"
+msgstr "Jagatud"
+
+msgid "Vendor"
+msgstr "Tootja"
+
+msgid "Driver Version"
+msgstr "Draiveri versioon"
+
+msgid "Video Memory"
+msgstr "Videomälu"
+
+msgid "Active Ports"
+msgstr "Aktiivsed pordid"
+
+msgid "Empty Ports"
+msgstr "Tühjad pordid"
+
+msgid "Monitor"
+msgstr "Monitor"
+
+msgid "Model"
+msgstr "Mudel"
+
+msgid "Resolution"
+msgstr "Eraldusvõime"
+
+msgid "Refresh Rate"
+msgstr "Värskendussagedus"
+
+msgid "Diagonal"
+msgstr "Diagonaal"
+
+msgid "Aspect Ratio"
+msgstr "Kuvasuhe"
+
+msgid "Gamma"
+msgstr "Gamma"
+
+msgid "Built Year"
+msgstr "Valmistamisaasta"
+
+msgid "Max Resolution"
+msgstr "Maksimaalne eraldusvõime"
+
+msgid "Min Resolution"
+msgstr "Minimaalne eraldusvõime"
+
+msgid "Serial"
+msgstr "Seerianumber"
+
+msgid "Mapped"
+msgstr "Kaardistatud"
+
+msgid "Version"
+msgstr "Versioon"
+
+msgid "Layers"
+msgstr "Kihid"
+
+msgid "Device"
+msgstr "Seade"
+
+msgid "Device Type"
+msgstr "Seadme tüüp"
+
+msgid "Display Server"
+msgstr "Kuvaserver"
+
+msgid "With"
+msgstr "Koos"
+
+msgid "Compositor"
+msgstr "Komposiitor"
+
+msgid "Driver Loaded"
+msgstr "Laaditud draiver"
+
+msgid "Compatibility"
+msgstr "Ühilduvus"
+
+msgid "GLX Version"
+msgstr "GLX versioon"
+
+msgid "Direct Render"
+msgstr "Otsene renderdus"
+
+msgid "Renderer"
+msgstr "Renderdaja"
+
+msgid "Platforms"
+msgstr "Platvormid"
+
+msgid "Capacity"
+msgstr "Maht"
+
+msgid "Modules"
+msgstr "Moodulid"
+
+msgid "Slots"
+msgstr "Pesad"
+
+msgid "Max Module Size"
+msgstr "Maksimaalne mooduli suurus"
+
+#, python-format
+msgid "%(actual)s (Spec: %(spec)s)"
+msgstr "%(actual)s (nimiväärtus: %(spec)s)"
+
+msgid "Unknown"
+msgstr "Tundmatu"
+
+msgid "Slot"
+msgstr "Pesa"
+
+msgid "Volts"
+msgstr "Voldid"
+
+msgid "Manufacturer"
+msgstr "Tootja"
+
+msgid "Part Number"
+msgstr "Osanumber"
+
+msgid "Lanes"
+msgstr "Liinid"
+
+msgid "Temp"
+msgstr "Temp"
+
+msgid "Firmware"
+msgstr "Püsivara"
+
+msgid "Hostname"
+msgstr "Hostinimi"
+
+msgid "Window Manager"
+msgstr "Aknahaldur"
+
+msgid "Shell"
+msgstr "Kest"
+
+msgid "Terminal"
+msgstr "Terminal"
+
+msgid "Init System"
+msgstr "Init-süsteem"
+
+msgid "Session Type"
+msgstr "Seansi tüüp"
+
+msgid "Display Manager"
+msgstr "Kuvahaldur"
+
+msgid "Processes"
+msgstr "Protsessid"
+
+msgid "Packages"
+msgstr "Paketid"
+
+msgid "Locale"
+msgstr "Lokaat"
+
+msgid "BIOS Vendor"
+msgstr "BIOS-i tootja"
+
+msgid "BIOS Version"
+msgstr "BIOS-i versioon"
+
+msgid "BIOS Date"
+msgstr "BIOS-i kuupäev"
+
+msgid "Board Serial"
+msgstr "Emaplaadi seerianumber"
+
+msgid "Charging"
+msgstr "Laadib"
+
+msgid "Discharging"
+msgstr "Tühjeneb"
+
+msgid "Full"
+msgstr "Täis"
+
+msgid "Not charging"
+msgstr "Ei laadi"
+
+msgid "Condition"
+msgstr "Seisund"
+
+msgid "Cycles"
+msgstr "Tsüklid"
+
+msgid "Voltage"
+msgstr "Pinge"
+
+msgid "Min Voltage"
+msgstr "Minimaalne pinge"
+
+msgid "Unknown Audio Device"
+msgstr "Tundmatu heliseade"
+
+msgid "Unknown Network Device"
+msgstr "Tundmatu võrguseade"
+
+msgid "Interface"
+msgstr "Liides"
+
+msgid "Unknown Bluetooth Device"
+msgstr "Tundmatu Bluetooth-seade"
+
+msgid "Class"
+msgstr "Klass"
+
+msgid "Mode"
+msgstr "Režiim"
+
+msgid "Ports"
+msgstr "Pordid"
+
+msgid "Power"
+msgstr "Energiatarve"
+
+msgid "Device ID"
+msgstr "Seadme ID"
+
+msgid "Bus"
+msgstr "Siin"
+
+msgid "Format"
+msgstr "Vorming"
+
+msgid "Colorspace"
+msgstr "Värviruum"
+
+msgid "Max FPS"
+msgstr "Maksimaalne FPS"
+
+msgid "No SDIO devices detected"
+msgstr "SDIO-seadmeid ei leitud"
+
+msgid "SDIO"
+msgstr "SDIO"
+
+msgid "Mhwd driver"
+msgstr "Mhwd draiver"
+
+msgid "Mhwd kernel"
+msgstr "Mhwd kernel"
+
+msgid "Cmdline"
+msgstr "Käsurida"
+
+msgid "ACPI Interrupts"
+msgstr "ACPI katkestused"
+
+msgid "dmesg (errors)"
+msgstr "dmesg (vead)"
+
+msgid "journalctl (errors)"
+msgstr "journalctl (vead)"
+
+msgid "Collecting Administrator Data"
+msgstr "Administraatori andmete kogumine"
+
+msgid "Reading the hardware details only the administrator can see..."
+msgstr "Loetakse riistvara üksikasju, mida näeb ainult administraator..."
+
+msgid "Hide"
+msgstr "Peida"
+
+msgid "Failed to collect admin data"
+msgstr "Administraatori andmete kogumine ebaõnnestus"
+
+msgid "Could not collect the data that needs administrator access."
+msgstr "Administraatoriõigusi vajavaid andmeid ei õnnestunud koguda."
+
+msgid "Close"
+msgstr "Sulge"
+
+msgid "Admin Access Unavailable"
+msgstr "Administraatori juurdepääs pole saadaval"
+
+msgid "The pkexec command is not available on this system."
+msgstr "Käsk pkexec pole selles süsteemis saadaval."
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Copy to clipboard"
+msgstr "Kopeeri lõikelauale"
+
+msgid "Copied to clipboard"
+msgstr "Kopeeritud lõikelauale"
+
+msgid "Copy device info"
+msgstr "Kopeeri seadme teave"
+
+msgid "Share Report Online"
+msgstr "Jaga aruannet veebis"
+
+msgid ""
+"Your hardware report will be uploaded to filebin.net, a public file hosting "
+"service.\n"
+"\n"
+"The generated link will be publicly accessible for 7 days."
+msgstr ""
+"Teie riistvaraaruanne laaditakse üles avalikku failimajutusteenusesse "
+"filebin.net.\n"
+"\n"
+"Loodud link on avalikult kättesaadav 7 päeva."
+
+msgid "Export Hardware Report"
+msgstr "Ekspordi riistvaraaruanne"
+
+msgid "Your hardware report will be saved as an HTML file."
+msgstr "Teie riistvaraaruanne salvestatakse HTML-failina."
+
+msgid ""
+"Sensitive data (serial numbers, MAC addresses) can be included. For privacy, "
+"it's recommended to exclude them when sharing."
+msgstr ""
+"Aruandesse saab lisada tundlikke andmeid (seerianumbrid, MAC-aadressid). "
+"Privaatsuse huvides on soovitatav need jagamisel välja jätta."
+
+msgid "Include sensitive information"
+msgstr "Kaasa tundlik teave"
+
+msgid "Cancel"
+msgstr "Tühista"
+
+msgid "Share"
+msgstr "Jaga"
+
+msgid "Export"
+msgstr "Ekspordi"
+
+msgid "HTML files"
+msgstr "HTML-failid"
+
+msgid "Uploading Report"
+msgstr "Aruande üleslaadimine"
+
+msgid "Generating and uploading your hardware report..."
+msgstr "Teie riistvaraaruande genereerimine ja üleslaadimine..."
+
+msgid "Nothing Was Shared"
+msgstr "Midagi ei jagatud"
+
+msgid "Report Uploaded Successfully"
+msgstr "Aruanne edukalt üles laaditud"
+
+msgid "Your report has been uploaded. The link is available for 7 days."
+msgstr "Teie aruanne on üles laaditud. Link on saadaval 7 päeva."
+
+msgid "Copy URL to clipboard"
+msgstr "Kopeeri URL lõikelauale"
+
+msgid "Tip: Click the copy button or select the URL to copy it."
+msgstr "Näpunäide: klõpsake kopeerimisnuppu või valige URL, et see kopeerida."
+
+msgid "Open in Browser"
+msgstr "Ava brauseris"
+
+msgid "Upload Failed"
+msgstr "Üleslaadimine ebaõnnestus"
+
+msgid ""
+"Could not upload the report:\n"
+"\n"
+msgstr ""
+"Aruande üleslaadimine ebaõnnestus:\n"
+"\n"
+
+msgid "Exporting Report"
+msgstr "Aruande eksportimine"
+
+msgid "Collecting the hardware data and writing the report..."
+msgstr "Riistvaraandmete kogumine ja aruande kirjutamine..."
+
+msgid "Export Failed"
+msgstr "Eksportimine ebaõnnestus"
+
+msgid ""
+"Could not export the report:\n"
+"\n"
+msgstr ""
+"Ei õnnestunud aruannet eksportida:\n"
+"\n"
+
+msgid "Report Exported"
+msgstr "Aruanne eksporditud"
+
+msgid ""
+"Report saved successfully to:\n"
+"\n"
+msgstr ""
+"Aruanne salvestati asukohta:\n"
+"\n"
+
+#, python-format
+msgid "About %s"
+msgstr "%s teave"
+
+msgid "Categories"
+msgstr "Kategooriad"
+
+msgid "Refresh hardware information (Ctrl+R)"
+msgstr "Värskenda riistvara teavet (Ctrl+R)"
+
+msgid "Collect restricted data (requires admin)"
+msgstr "Kogu piiratud juurdepääsuga andmed (nõuab administraatori õigusi)"
+
+msgid "Search..."
+msgstr "Otsi..."
+
+msgid "Export Report"
+msgstr "Ekspordi aruanne"
+
+msgid "Share Online"
+msgstr "Jaga veebis"
+
+msgid "About"
+msgstr "Teave"
+
+msgid "Main Menu"
+msgstr "Peamenüü"
+
+msgid "Collecting hardware information..."
+msgstr "Riistvarateabe kogumine..."
+
+msgid "This section could not be shown."
+msgstr "Seda sektsiooni ei saanud kuvada."
+
+msgid "Failed to open browser"
+msgstr "Brauseri avamine ebaõnnestus"
+
+msgid "Requires Administrator"
+msgstr "Nõuab administraatori õigusi"
+
+#, python-brace-format
+msgid "Click to run as administrator and show {field}"
+msgstr "Klõpsake, et käivitada administraatorina ja näidata {field}"
+
+msgid "Administrator Access Required"
+msgstr "Vaja on administraatori õigusi"
+
+msgid ""
+"Some hardware information requires administrator privileges to access. Do "
+"you want to reload with elevated access?"
+msgstr ""
+"Osa riistvarateabest nõuab administraatori õigusi. Kas soovite kõrgendatud "
+"õigustega uuesti laadida?"
+
+msgid "Reload as Admin"
+msgstr "Laadi uuesti administraatorina"
+
+msgid "Copy category data to clipboard"
+msgstr "Kopeeri kategooria andmed lõikelauale"
+
+#, python-format
+msgid "Show prompt list (%d available)"
+msgstr "Kuva viipade loend (%d saadaval)"
+
+msgid "AI Help — Ready Prompts"
+msgstr "AI-abi — valmis viibad"
+
+#, python-format
+msgid ""
+"%(n)d ready prompts for common Linux desktop issues (Wi-Fi, suspend, GPU, "
+"audio, updates…). Click a row to review and copy. Replies in %(lang)s; "
+"sensitive data (MAC, IP, serial) is removed before sharing."
+msgstr ""
+"%(n)d valmis viipa levinud Linuxi töölaua probleemide jaoks (Wi-Fi, "
+"uinumine, GPU, heli, uuendused…). Klõpsake real, et viip üle vaadata ja "
+"kopeerida. Vastused keeles %(lang)s; tundlikud andmed (MAC, IP, "
+"seerianumber) eemaldatakse enne jagamist."
+
+msgid "Filter prompts (e.g. wifi, suspend, nvidia, pacman)…"
+msgstr "Filtreeri viipu (nt wifi, uinumine, nvidia, pacman)…"
+
+msgid "Copy prompt to clipboard"
+msgstr "Kopeeri viip lõikelauale"
+
+msgid "Open editor / preview"
+msgstr "Ava redaktor / eelvaade"
+
+#, python-format
+msgid "Edit the <fill in> placeholders, then press Copy. Reply in %(lang)s."
+msgstr ""
+"Täitke kohatäited <fill in> ja vajutage „Kopeeri“. Vastuse keel: %(lang)s."
+
+msgid "Reset"
+msgstr "Lähtesta"
+
+msgid "Restore the original template"
+msgstr "Taasta algne mall"
+
+msgid "Copy"
+msgstr "Kopeeri"
+
+msgid "No Bluetooth devices detected"
+msgstr "Bluetooth-seadmeid ei leitud"
+
+msgid "No motherboard information available"
+msgstr "Emaplaadi teavet pole saadaval"
+
+msgid "No PCI devices detected"
+msgstr "PCI-seadmeid ei tuvastatud"
+
+msgid "Hardware Devices"
+msgstr "Riistvaraseadmed"
+
+msgid "Configure printers in System Settings"
+msgstr "Seadista printerid süsteemi seadetes"
+
+msgid "No sensor data available"
+msgstr "Anduriandmed pole saadaval"
+
+msgid ""
+"Save a complete HTML report of your hardware to share with support or keep "
+"for reference."
+msgstr ""
+"Salvesta riistvara täielik HTML-aruanne, et jagada seda kasutajatoega või "
+"hoida see alles."
+
+msgid ""
+"Upload your hardware report to get a shareable link for forums or support "
+"tickets."
+msgstr ""
+"Laadi riistvaraaruanne üles ja saa jagatav link foorumite või tugipäringute "
+"jaoks."
+
+msgid "Usage"
+msgstr "Kasutus"
+
+msgid "No system information available"
+msgstr "Süsteemi teavet pole saadaval"
+
+msgid "Compilers"
+msgstr "Kompilaatorid"
+
+msgid "Flatpak Packages"
+msgstr "Flatpaki paketid"
+
+msgid "Linux"
+msgstr "Linux"
+
+msgid "Top Processes"
+msgstr "Peamised protsessid"
+
+msgid "CPU Usage"
+msgstr "CPU-kasutus"
+
+msgid "Packages & Repositories"
+msgstr "Paketid ja hoidlad"
+
+msgid "Active Repositories"
+msgstr "Aktiivsed hoidlad"
+
+#, python-brace-format
+msgid "{count} port"
+msgid_plural "{count} ports"
+msgstr[0] "{count} port"
+msgstr[1] "{count} porti"
+
+msgid "No webcams detected"
+msgstr "Veebikaameraid ei tuvastatud"
+
+#, python-format
+msgid "Driver: %s"
+msgstr "Draiver: %s"
+
+#, python-format
+msgid "Search Results for \"%s\""
+msgstr "Otsingutulemused päringule „%s“"
+
+msgid "System Memory"
+msgstr "Süsteemimälu"
+
+msgid "System Information"
+msgstr "Süsteemi teave"
+
+#, python-format
+msgid "Interface: %s"
+msgstr "Liides: %s"
+
+#, python-format
+msgid "Size: %s"
+msgstr "Suurus: %s"
+
+msgid "Distribution"
+msgstr "Distributsioon"
+
+#, python-format
+msgid "Kernel: %s"
+msgstr "Kernel: %s"
+
+msgid "No results found"
+msgstr "Tulemusi ei leitud"
+
+msgid "Try a different search term"
+msgstr "Proovige mõnda muud otsingusõna"
+
+msgid "Copy content to clipboard"
+msgstr "Kopeeri sisu lõikelauale"
+
+#, python-format
+msgid "... %d more line hidden"
+msgid_plural "... %d more lines hidden"
+msgstr[0] "... veel %d rida peidetud"
+msgstr[1] "... veel %d rida peidetud"
+
+msgid "Show all"
+msgstr "Kuva kõik"
+
+msgid "Show less"
+msgstr "Kuva vähem"
+
+#, python-format
+msgid "Showing all %d line"
+msgid_plural "Showing all %d lines"
+msgstr[0] "Kuvatakse %d rida"
+msgstr[1] "Kuvatakse kõik %d rida"
+
+msgid "No audio information available"
+msgstr "Heliteave pole saadaval"
+
+msgid "No data available"
+msgstr "Andmed pole saadaval"
+
+msgid "No CPU information available"
+msgstr "CPU-teave pole saadaval"
+
+msgid "Copy CPU info"
+msgstr "Kopeeri CPU-teave"
+
+msgid "No disk information available"
+msgstr "Kettateave pole saadaval"
+
+msgid "Mounted Partitions"
+msgstr "Haagitud partitsioonid"
+
+msgid "Mounted at"
+msgstr "Haakepunkt"
+
+msgid "No GPU information available"
+msgstr "GPU teave pole saadaval"
+
+msgid "No GPU devices found"
+msgstr "GPU-seadmeid ei leitud"
+
+msgid "No memory information available"
+msgstr "Mäluteavet pole saadaval"
+
+msgid "Total Memory"
+msgstr "Kogu mälu"
+
+msgid "Copy memory info"
+msgstr "Kopeeri mälu teave"
+
+#, python-brace-format
+msgid "{percent}% in use"
+msgstr "{percent}% kasutusel"
+
+msgid "Swap / ZRAM"
+msgstr "Saaleala / ZRAM"
+
+msgid "Kernel Settings"
+msgstr "Kerneli seaded"
+
+msgid "Swappiness"
+msgstr "Swappiness"
+
+msgid "Cache Pressure"
+msgstr "Vahemälu surve"
+
+msgid "ZSwap"
+msgstr "ZSwap"
+
+msgid "Compressor"
+msgstr "Kompressor"
+
+msgid "Priority"
+msgstr "Prioriteet"
+
+msgid "Compression"
+msgstr "Tihendamine"
+
+msgid "No network information available"
+msgstr "Võrguteave pole saadaval"
+
+msgid "No network devices found"
+msgstr "Võrguseadmeid ei leitud"

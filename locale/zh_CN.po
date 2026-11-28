@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-hardware-info\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 19:34-0300\n"
+"POT-Creation-Date: 2026-11-27 21:52-0300\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: zh_CN\n"
@@ -16,1359 +16,74 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: attranslate\n"
 
-msgid "Skip to content"
-msgstr "跳到内容"
-
-msgid "Hardware Report"
-msgstr "硬件报告"
-
-msgid "Search sections..."
-msgstr "搜索章节..."
-
-msgid "Generated:"
-msgstr "生成时间："
-
-msgid "Visit BigLinux website"
-msgstr "访问 BigLinux 网站"
-
-msgid "Main Navigation"
-msgstr "主导航"
-
-msgid "Usage Overview"
-msgstr "使用情况概览"
-
-msgid "Memory RAM:"
-msgstr "内存 RAM："
-
-msgid "Used:"
-msgstr "已使用："
-
-msgid "Root Partition:"
-msgstr "根分区："
-
-msgid "Size:"
-msgstr "大小："
-
-msgid "Free:"
-msgstr "可用："
-
-msgid "System Info"
-msgstr "系统信息"
-
-msgid "Distro"
-msgstr "发行版"
-
-msgid "Video"
-msgstr "显卡"
-
-msgid "Install Date"
-msgstr "安装日期"
-
-msgid "Kernel"
-msgstr "内核"
-
-msgid "Cores"
-msgstr "核心"
-
-#, python-format
-msgid "%(cores)s cores, %(threads)s threads"
-msgstr "%(cores)s 核心，%(threads)s 线程"
-
-msgid "Architecture"
-msgstr "架构"
-
-msgid "Bits"
-msgstr "位数"
-
-msgid "Speed"
-msgstr "速度"
-
-msgid "Generation"
-msgstr "代"
-
-msgid "Process"
-msgstr "制程"
-
-msgid "Built"
-msgstr "推出年份"
-
-msgid "Scaling"
-msgstr "频率调节"
-
-msgid "Cache"
-msgstr "缓存"
-
-msgid "Type"
-msgstr "类型"
-
-msgid "Family"
-msgstr "家族"
-
-msgid "Model ID"
-msgstr "型号 ID"
-
-msgid "Stepping"
-msgstr "步进"
-
-msgid "Microcode"
-msgstr "微代码"
-
-msgid "Technical Details"
-msgstr "技术细节"
-
-msgid "Thread"
-msgstr "线程"
-
-msgid "Thread Speeds"
-msgstr "线程速度"
-
-msgid "CPU Flags"
-msgstr "CPU 标志"
-
-msgid "CPU Vulnerabilities"
-msgstr "CPU 漏洞"
-
-msgid "Advanced Information"
-msgstr "高级信息"
-
-msgid "No graphics devices found"
-msgstr "未找到图形设备"
-
-msgid "Shared"
-msgstr "共享"
-
-msgid "Vendor"
-msgstr "供应商"
-
-msgid "Driver"
-msgstr "驱动程序"
-
-msgid "Driver Version"
-msgstr "驱动程序版本"
-
-msgid "Video Memory"
-msgstr "显存"
-
-msgid "Bus ID"
-msgstr "总线 ID"
-
-msgid "Chip ID"
-msgstr "芯片 ID"
-
-msgid "Active Ports"
-msgstr "使用中的端口"
-
-msgid "Empty Ports"
-msgstr "未使用的端口"
-
-msgid "Unknown GPU"
-msgstr "未知 GPU"
-
-msgid "Monitors"
-msgstr "显示器"
-
-msgid "Monitor"
-msgstr "显示器"
-
-msgid "Model"
-msgstr "型号"
-
-msgid "Resolution"
-msgstr "分辨率"
-
-msgid "Refresh Rate"
-msgstr "刷新率"
-
-msgid "Size"
-msgstr "大小"
-
-msgid "Diagonal"
-msgstr "对角线"
-
-msgid "Aspect Ratio"
-msgstr "纵横比"
-
-msgid "Gamma"
-msgstr "伽马"
-
-msgid "Built Year"
-msgstr "制造年份"
-
-msgid "Max Resolution"
-msgstr "最大分辨率"
-
-msgid "Min Resolution"
-msgstr "最小分辨率"
-
-msgid "Serial"
-msgstr "序列号"
-
-msgid "Mapped"
-msgstr "映射"
-
-msgid "Display"
-msgstr "显示"
-
-msgid "With"
-msgstr "搭配"
-
-msgid "Compositor"
-msgstr "合成器"
-
-msgid "Driver Loaded"
-msgstr "驱动程序已加载"
-
-msgid "Display Server"
-msgstr "显示服务器"
-
-msgid "Version"
-msgstr "版本"
-
-msgid "Compatibility"
-msgstr "兼容性"
-
-msgid "GLX Version"
-msgstr "GLX 版本"
-
-msgid "Direct Render"
-msgstr "直接渲染"
-
-msgid "Renderer"
-msgstr "渲染器"
-
-msgid "OpenGL"
-msgstr "OpenGL"
-
-msgid "Device"
-msgstr "设备"
-
-msgid "Vulkan"
-msgstr "Vulkan"
-
-msgid "EGL"
-msgstr "EGL"
-
-msgid "N/A"
-msgstr "N/A"
-
-msgid "Memory Usage"
-msgstr "内存使用情况"
-
-msgid "Total:"
-msgstr "总计："
-
-msgid "General Information"
-msgstr "基本信息"
-
-msgid "Capacity"
-msgstr "容量"
-
-msgid "Modules"
-msgstr "模块"
-
-msgid "Max Module Size"
-msgstr "最大模块大小"
-
-msgid "Slots"
-msgstr "插槽"
-
-msgid "Slot"
-msgstr "插槽"
-
-msgid "Volts"
-msgstr "伏特"
-
-msgid "Manufacturer"
-msgstr "制造商"
-
-msgid "Memory Modules"
-msgstr "内存模块"
-
-msgid "No storage drives found"
-msgstr "未找到存储驱动器"
-
-msgid "Total Storage:"
-msgstr "总存储空间："
-
-msgid "Storage Devices"
-msgstr "存储设备"
-
-msgid "Unknown Drive"
-msgstr "未知驱动器"
-
-msgid "Lanes"
-msgstr "通道"
-
-msgid "Temp"
-msgstr "温度"
-
-msgid "Firmware"
-msgstr "固件"
-
-msgid "Disk Partitions"
-msgstr "磁盘分区"
-
-msgid "Mounted on:"
-msgstr "挂载于："
-
-msgid "Hostname"
-msgstr "主机名"
-
-msgid "Desktop"
-msgstr "桌面"
-
-msgid "Window Manager"
-msgstr "窗口管理器"
-
-msgid "Shell"
-msgstr "Shell"
-
-msgid "Terminal"
-msgstr "终端"
-
-msgid "Init System"
-msgstr "初始化系统"
-
-msgid "Session Type"
-msgstr "会话类型"
-
-msgid "Display Manager"
-msgstr "显示管理器"
-
-msgid "Uptime"
-msgstr "运行时间"
-
-msgid "Processes"
-msgstr "进程"
-
-msgid "Packages"
-msgstr "软件包"
-
-msgid "Locale"
-msgstr "区域设置"
-
-msgid "Motherboard"
-msgstr "主板"
-
-msgid "Firmware Vendor"
-msgstr "固件供应商"
-
-msgid "Firmware Version"
-msgstr "固件版本"
-
-msgid "Date"
-msgstr "日期"
-
-msgid "Board Serial"
-msgstr "主板序列号"
-
-msgid "No audio devices found"
-msgstr "未找到音频设备"
-
-msgid "Unknown Audio Device"
-msgstr "未知音频设备"
-
-msgid "Connection"
-msgstr "连接"
-
-msgid "No network interfaces found"
-msgstr "未找到网络接口"
-
-msgid "Virtual Networks"
-msgstr "虚拟网络"
-
-msgid "Interface"
-msgstr "接口"
-
-msgid "Battery"
-msgstr "电池"
-
-msgid "No battery detected (Desktop system)"
-msgstr "未检测到电池（台式机）"
-
-msgid "Condition"
-msgstr "状况"
-
-msgid "Cycles"
-msgstr "循环次数"
-
-msgid "Voltage"
-msgstr "电压"
-
-msgid "Min Voltage"
-msgstr "最小电压"
-
-msgid "No Bluetooth devices found"
-msgstr "未找到蓝牙设备"
-
-msgid "Unknown Device"
-msgstr "未知设备"
-
-msgid "Connected Devices"
-msgstr "已连接的设备"
-
-msgid "USB Hubs & Controllers"
-msgstr "USB 集线器和控制器"
-
-msgid "No USB devices found"
-msgstr "未找到 USB 设备"
-
-msgid "USB Hubs"
-msgstr "USB 集线器"
-
-msgid "Mode"
-msgstr "模式"
-
-msgid "No PCI devices found"
-msgstr "未找到 PCI 设备"
-
-#, python-brace-format
-msgid "System Controllers & Bridges ({count} device)"
-msgid_plural "System Controllers & Bridges ({count} devices)"
-msgstr[0] "系统控制器和桥接器（{count} 个设备）"
-
-msgid "Category"
-msgstr "类别"
-
-msgid "Class ID"
-msgstr "类别 ID"
-
-msgid "No webcams found"
-msgstr "未找到网络摄像头"
-
-msgid "Format"
-msgstr "格式"
-
-msgid "Colorspace"
-msgstr "色彩空间"
-
-msgid "Max FPS"
-msgstr "最大帧率"
-
-msgid "No printers configured"
-msgstr "未配置打印机"
-
-msgid "Printing"
-msgstr "打印"
-
-msgid "Disabled"
-msgstr "已禁用"
-
-msgid "Idle"
-msgstr "空闲"
-
-msgid "Default"
-msgstr "默认"
-
-msgid "Printer Details"
-msgstr "打印机详细信息"
-
-msgid "No sensors detected"
-msgstr "未检测到传感器"
-
-msgid "System Temperatures"
-msgstr "系统温度"
-
-msgid "Fan Speeds"
-msgstr "风扇转速"
-
-msgid "Detailed Sensor Data (sensors)"
-msgstr "详细传感器数据（sensors）"
-
-msgid "No SDIO devices detected"
-msgstr "未检测到 SDIO 设备"
-
-msgid "SDIO"
-msgstr "SDIO"
-
-msgid "Mhwd driver"
-msgstr "Mhwd 驱动程序"
-
-msgid "Mhwd kernel"
-msgstr "Mhwd 内核"
-
-msgid "Cmdline"
-msgstr "命令行"
-
-msgid "ACPI Interrupts"
-msgstr "ACPI 中断"
-
-msgid "dmesg (errors)"
-msgstr "dmesg（错误）"
-
-msgid "journalctl (errors)"
-msgstr "journalctl（错误）"
-
-msgid "No additional information available"
-msgstr "没有可用的附加信息"
-
-msgid "Upload timed out. Please check your internet connection and try again."
-msgstr "上传超时。请检查您的互联网连接并重试。"
-
-msgid "The curl command was not found. Please install curl."
-msgstr "未找到 curl 命令。请安装 curl。"
-
-msgid "Failed to upload the file. Please check your internet connection."
-msgstr "文件上传失败。请检查您的互联网连接。"
-
-msgid "The server did not return a valid URL. Please try again."
-msgstr "服务器未返回有效的 URL。请再试一次。"
-
-msgid ""
-"The filebin.net service is temporarily under maintenance. Please try again "
-"in a few minutes or use the HTML export option."
-msgstr "filebin.net 服务暂时维护中。请在几分钟后再试或使用 HTML 导出选项。"
-
-msgid ""
-"The filebin.net server is temporarily unavailable. Please try again later or "
-"use the HTML export option."
-msgstr "filebin.net 服务器暂时不可用。请稍后再试或使用 HTML 导出选项。"
-
-msgid ""
-"The filebin.net server returned an unexpected response. Please try again "
-"later or use the HTML export option."
-msgstr "filebin.net 服务器返回了意外的响应。请稍后再试或使用 HTML 导出选项。"
-
-msgid ""
-"Upload the hardware report, without serial numbers, MAC or IP addresses, to "
-"filebin.net and print its link"
-msgstr "将不含序列号、MAC 和 IP 地址的硬件报告上传到 filebin.net，并输出其链接"
-
-msgid ""
-"Save the hardware report, without serial numbers, MAC or IP addresses, to "
-"FILE"
-msgstr "将不含序列号、MAC 和 IP 地址的硬件报告保存到 FILE"
-
-msgid "FILE"
-msgstr "FILE"
-
-msgid ""
-"View detailed hardware information and share diagnostic reports.\n"
-"\n"
-"Collect comprehensive system data including CPU, GPU, memory, storage, "
-"network, and more. Export reports to HTML or share online."
-msgstr ""
-"查看详细的硬件信息并分享诊断报告。\n"
-"\n"
-"收集全面的系统数据，包括 CPU、GPU、内存、存储、网络等。将报告导出为 HTML 或在"
-"线分享。"
-
-msgid "Special Thanks"
-msgstr "特别感谢"
-
-#, python-brace-format
-msgid ""
-"<p>Big Hardware Info {version} - Complete Rewrite:</p><ul><li>Comprehensive "
-"hardware detection</li><li>Export to HTML with modern design</li><li>Online "
-"sharing via filebin.net</li><li>Syntax highlighting for system files</"
-"li><li>USB/PCIe device distinction</li></ul>"
-msgstr ""
-"<p>Big Hardware Info {version} - 全面重写：</p><ul><li>全面的硬件检测</"
-"li><li>以现代化设计导出为 HTML</li><li>通过 filebin.net 在线分享</li><li>系统"
-"文件语法高亮</li><li>区分 USB/PCIe 设备</li></ul>"
-
-msgid "Summary"
-msgstr "摘要"
-
-msgid "Overview of main hardware"
-msgstr "主要硬件概览"
-
-msgid "AI Help"
-msgstr "AI 帮助"
-
-msgid "Pre-built prompts to ask an AI chatbot for help"
-msgstr "向 AI 聊天机器人求助的现成提示词"
-
-msgid "Processor"
-msgstr "处理器"
-
-msgid "CPU information"
-msgstr "CPU 信息"
-
-msgid "Graphics"
-msgstr "图形"
-
-msgid "Video card information"
-msgstr "显卡信息"
-
-msgid "Webcams"
-msgstr "网络摄像头"
-
-msgid "Camera devices"
-msgstr "摄像设备"
-
-msgid "Motherboard and BIOS information"
-msgstr "主板和 BIOS 信息"
-
-msgid "Memory"
-msgstr "内存"
-
-msgid "RAM information"
-msgstr "内存信息"
-
-msgid "Audio"
-msgstr "音频"
-
-msgid "Sound devices"
-msgstr "音频设备"
-
-msgid "Network"
-msgstr "网络"
-
-msgid "Network devices and connections"
-msgstr "网络设备和连接"
-
-msgid "Storage"
-msgstr "存储"
-
-msgid "Storage devices"
-msgstr "存储设备"
-
-msgid "Battery status"
-msgstr "电池状态"
-
-msgid "Bluetooth"
-msgstr "蓝牙"
-
-msgid "Bluetooth devices"
-msgstr "蓝牙设备"
-
-msgid "USB Components"
-msgstr "USB 组件"
-
-msgid "USB devices"
-msgstr "USB 设备"
-
-msgid "PCI Devices"
-msgstr "PCI 设备"
-
-msgid "PCI devices"
-msgstr "PCI 设备"
-
-msgid "System"
-msgstr "系统"
-
-msgid "System information"
-msgstr "系统信息"
-
-msgid "Printers"
-msgstr "打印机"
-
-msgid "Printer devices"
-msgstr "打印设备"
-
-msgid "Sensors"
-msgstr "传感器"
-
-msgid "Temperature and fan sensors"
-msgstr "温度和风扇传感器"
-
-msgid "More Info"
-msgstr "更多信息"
-
-msgid "Raw system data and logs"
-msgstr "原始系统数据和日志"
-
-msgid "Collecting Administrator Data"
-msgstr "正在收集需要管理员权限的数据"
-
-msgid "Reading the hardware details only the administrator can see..."
-msgstr "正在读取只有管理员才能查看的硬件详细信息..."
-
-msgid "Hide"
-msgstr "隐藏"
-
-msgid "Admin data collected successfully"
-msgstr "管理员数据收集成功"
-
-msgid "Failed to collect admin data"
-msgstr "无法收集管理员数据"
-
-msgid "Admin Access Unavailable"
-msgstr "无法获取管理员权限"
-
-msgid "The pkexec command is not available on this system."
-msgstr "此系统上没有 pkexec 命令。"
-
-msgid "OK"
-msgstr "确定"
-
-msgid "Copy to clipboard"
-msgstr "复制到剪贴板"
-
-msgid "Share Report Online"
-msgstr "在线分享报告"
-
-msgid ""
-"Your hardware report will be uploaded to filebin.net, a public file hosting "
-"service.\n"
-"\n"
-"The generated link will be publicly accessible for 7 days."
-msgstr ""
-"您的硬件报告将上传到 filebin.net，这是一个公共文件托管服务。\n"
-"\n"
-"生成的链接在 7 天内可公开访问。"
-
-msgid "Export Hardware Report"
-msgstr "导出硬件报告"
-
-msgid "Your hardware report will be saved as an HTML file."
-msgstr "您的硬件报告将保存为 HTML 文件。"
-
-msgid ""
-"Sensitive data (serial numbers, MAC addresses) can be included. For privacy, "
-"it's recommended to exclude them when sharing."
-msgstr ""
-"可以包含敏感数据（序列号、MAC 地址）。出于隐私考虑，建议分享时排除这些数据。"
-
-msgid "Include sensitive information"
-msgstr "包含敏感信息"
-
-msgid "Cancel"
-msgstr "取消"
-
-msgid "Share"
-msgstr "分享"
-
-msgid "Export"
-msgstr "导出"
-
-msgid "HTML files"
-msgstr "HTML 文件"
-
-msgid "Uploading Report"
-msgstr "正在上传报告"
-
-msgid "Generating and uploading your hardware report..."
-msgstr "正在生成并上传您的硬件报告..."
-
-msgid "Could not collect the data that needs administrator access."
-msgstr "无法收集需要管理员权限的数据。"
-
-msgid "Nothing Was Shared"
-msgstr "未分享任何内容"
-
-msgid "Close"
-msgstr "关闭"
-
-msgid "Report Uploaded Successfully"
-msgstr "报告上传成功"
-
-msgid "Your report has been uploaded. The link is available for 7 days."
-msgstr "您的报告已上传。链接有效期为 7 天。"
-
-msgid "Copy URL to clipboard"
-msgstr "复制网址到剪贴板"
-
-msgid "Tip: Click the copy button or select the URL to copy it."
-msgstr "提示：点击复制按钮或选择网址以复制。"
-
-msgid "Open in Browser"
-msgstr "在浏览器中打开"
-
-msgid "Upload Failed"
-msgstr "上传失败"
-
-msgid ""
-"Could not upload the report:\n"
-"\n"
-msgstr ""
-"无法上传报告：\n"
-"\n"
-
-msgid "Exporting Report"
-msgstr "正在导出报告"
-
-msgid "Collecting the hardware data and writing the report..."
-msgstr "正在收集硬件数据并生成报告..."
-
-msgid "Export Failed"
-msgstr "导出失败"
-
-msgid ""
-"Could not export the report:\n"
-"\n"
-msgstr ""
-"无法导出报告：\n"
-"\n"
-
-msgid "Report Exported"
-msgstr "报告已导出"
-
-msgid ""
-"Report saved successfully to:\n"
-"\n"
-msgstr ""
-"报告已成功保存到：\n"
-"\n"
-
-msgid "Failed to open browser"
-msgstr "无法打开浏览器"
-
-msgid "About"
-msgstr "关于"
-
-msgid "Categories"
-msgstr "类别"
-
-msgid "Refresh hardware information (Ctrl+R)"
-msgstr "刷新硬件信息 (Ctrl+R)"
-
-msgid "Collect restricted data (requires admin)"
-msgstr "收集受限数据（需要管理员权限）"
-
-msgid "Search..."
-msgstr "搜索..."
-
-msgid "Export Report"
-msgstr "导出报告"
-
-msgid "Share Online"
-msgstr "在线分享"
-
-msgid "Main Menu"
-msgstr "主菜单"
-
-msgid "Collecting hardware information..."
-msgstr "正在收集硬件信息..."
-
-msgid "Opening in browser..."
-msgstr "正在浏览器中打开..."
-
-msgid "Copied:"
-msgstr "已复制："
-
-msgid "Copied to clipboard"
-msgstr "已复制到剪贴板"
-
-msgid "Requires Administrator"
-msgstr "需要管理员权限"
-
-#, python-brace-format
-msgid "Click to run as administrator and show {field}"
-msgstr "点击以管理员身份运行并显示 {field}"
-
-msgid "Administrator Access Required"
-msgstr "需要管理员访问权限"
-
-msgid ""
-"Some hardware information requires administrator privileges to access. Do "
-"you want to reload with elevated access?"
-msgstr "某些硬件信息需要管理员权限才能访问。是否以管理员权限重新加载？"
-
-msgid "Reload as Admin"
-msgstr "以管理员身份重新加载"
-
-msgid "Copy category data to clipboard"
-msgstr "将类别数据复制到剪贴板"
-
-msgid "No data to copy"
-msgstr "没有可复制的数据"
-
-msgid "Data copied to clipboard"
-msgstr "数据已复制到剪贴板"
-
-#, python-format
-msgid "Show prompt list (%d available)"
-msgstr "显示提示词列表（%d 个可用）"
-
-msgid "AI Help — Ready Prompts"
-msgstr "AI 帮助 — 现成提示词"
-
-#, python-format
-msgid ""
-"%(n)d ready prompts for common Linux desktop issues (Wi-Fi, suspend, GPU, "
-"audio, updates…). Click a row to review and copy. Replies in %(lang)s; "
-"sensitive data (MAC, IP, serial) is removed before sharing."
-msgstr ""
-"%(n)d 个现成提示词，涵盖常见的 Linux 桌面问题（Wi-Fi、挂起、GPU、音频、更"
-"新…）。点击一行即可查看并复制。回复语言为 %(lang)s；分享前会移除敏感数据"
-"（MAC、IP、序列号）。"
-
-msgid "Filter prompts (e.g. wifi, suspend, nvidia, pacman)…"
-msgstr "筛选提示词（例如 wifi、挂起、nvidia、pacman）…"
-
-msgid "Copy prompt to clipboard"
-msgstr "将提示词复制到剪贴板"
-
-msgid "Open editor / preview"
-msgstr "打开编辑器 / 预览"
-
-#, python-format
-msgid "Edit the <fill in> placeholders, then press Copy. Reply in %(lang)s."
-msgstr "编辑 <fill in> 占位符，然后按“复制”。回复语言：%(lang)s。"
-
-msgid "Reset"
-msgstr "重置"
-
-msgid "Restore the original template"
-msgstr "恢复原始模板"
-
-msgid "Copy"
-msgstr "复制"
-
-msgid "Charging"
-msgstr "正在充电"
-
-msgid "Discharging"
-msgstr "正在放电"
-
-msgid "Full"
-msgstr "已充满"
-
-msgid "Not charging"
-msgstr "未充电"
-
-msgid "No Bluetooth devices detected"
-msgstr "未检测到蓝牙设备"
-
-msgid "Unknown Bluetooth Device"
-msgstr "未知蓝牙设备"
-
-msgid "info"
-msgstr "信息"
-
-msgid "View device info on Linux Hardware Database"
-msgstr "在 Linux 硬件数据库中查看设备信息"
-
-msgid "No motherboard information available"
-msgstr "没有可用的主板信息"
-
-msgid "BIOS Vendor"
-msgstr "BIOS 供应商"
-
-msgid "BIOS Version"
-msgstr "BIOS 版本"
-
-msgid "BIOS Date"
-msgstr "BIOS 日期"
-
-msgid "UUID"
-msgstr "UUID"
-
-msgid "No PCI devices detected"
-msgstr "未检测到 PCI 设备"
-
-msgid "Hardware Devices"
-msgstr "硬件设备"
-
-msgid "Rev"
-msgstr "修订版"
-
-msgid "Kernel Module"
-msgstr "内核模块"
-
-#, python-format
-msgid "Bus: %s"
-msgstr "总线：%s"
-
-#, python-format
-msgid "Class: %s"
-msgstr "类别：%s"
-
-msgid "Configure printers in System Settings"
-msgstr "在系统设置中配置打印机"
-
-msgid "No sensor data available"
-msgstr "没有可用的传感器数据"
-
-msgid ""
-"Save a complete HTML report of your hardware to share with support or keep "
-"for reference."
-msgstr "保存一份完整的硬件 HTML 报告，以便分享给技术支持人员或留作参考。"
-
-msgid ""
-"Upload your hardware report to get a shareable link for forums or support "
-"tickets."
-msgstr "上传您的硬件报告以获取可分享的链接，用于论坛或技术支持工单。"
-
-msgid "Used"
-msgstr "已使用"
-
-msgid "Free"
-msgstr "可用"
-
-msgid "=== Usage Overview ==="
-msgstr "=== 使用概述 ==="
-
-msgid "  Used:"
-msgstr "  已使用："
-
-msgid "  Usage:"
-msgstr "  使用率："
-
-msgid "  Size:"
-msgstr "  大小："
-
-msgid "  Free:"
-msgstr "  可用："
-
-msgid "=== System Info ==="
-msgstr "=== 系统信息 ==="
-
-msgid "Distro:"
-msgstr "发行版："
-
-msgid "Video:"
-msgstr "显卡："
-
-msgid "Install Date:"
-msgstr "安装日期："
-
-msgid "Kernel:"
-msgstr "内核："
-
-msgid "No system information available"
-msgstr "没有可用的系统信息"
-
-msgid "Compilers"
-msgstr "编译器"
-
-msgid "Flatpak Packages"
-msgstr "Flatpak 软件包"
-
-msgid "Linux"
-msgstr "Linux"
-
-msgid "Top Processes"
-msgstr "资源占用最高的进程"
-
-msgid "CPU Usage"
-msgstr "CPU 使用率"
-
-msgid "Packages & Repositories"
-msgstr "软件包和仓库"
-
-msgid "Active Repositories"
-msgstr "已启用的仓库"
-
-msgid "Name"
-msgstr "名称"
-
-msgid "Class"
-msgstr "类别"
-
-msgid "Ports"
-msgstr "端口"
-
-msgid "Device ID"
-msgstr "设备 ID"
-
-msgid "Bus"
-msgstr "总线"
-
-msgid "Hub"
-msgstr "集线器"
-
-#, python-brace-format
-msgid "{count} port"
-msgid_plural "{count} ports"
-msgstr[0] "{count} 个端口"
-
-#, python-brace-format
-msgid "System USB Controllers ({count} device)"
-msgid_plural "System USB Controllers ({count} devices)"
-msgstr[0] "系统 USB 控制器（{count} 个设备）"
-
-msgid "No webcams detected"
-msgstr "未检测到网络摄像头"
-
-msgid ""
-"View device info on Linux Hardware Database\n"
-"See driver compatibility and troubleshooting tips"
-msgstr ""
-"在 Linux 硬件数据库中查看设备信息\n"
-"查看驱动程序兼容性和故障排除提示"
-
-#, python-format
-msgid "Driver: %s"
-msgstr "驱动程序：%s"
-
-#, python-format
-msgid "Search Results for \"%s\""
-msgstr "“%s”的搜索结果"
-
-msgid "System Memory"
-msgstr "系统内存"
-
-msgid "Part Number"
-msgstr "部件编号"
-
-msgid "System Information"
-msgstr "系统信息"
-
-#, python-format
-msgid "Interface: %s"
-msgstr "接口：%s"
-
-#, python-format
-msgid "Size: %s"
-msgstr "大小：%s"
-
-msgid "Distribution"
-msgstr "发行版"
-
-#, python-format
-msgid "Kernel: %s"
-msgstr "内核：%s"
-
-msgid "No results found"
-msgstr "未找到结果"
-
-msgid "Try a different search term"
-msgstr "请尝试其他搜索词"
-
-msgid "Copy content to clipboard"
-msgstr "复制内容到剪贴板"
-
-#, python-format
-msgid "... %d more line hidden"
-msgid_plural "... %d more lines hidden"
-msgstr[0] "... 另有 %d 行已隐藏"
-
-msgid "Show all"
-msgstr "显示全部"
-
-msgid "Show less"
-msgstr "显示更少"
-
-#, python-format
-msgid "Showing all %d line"
-msgid_plural "Showing all %d lines"
-msgstr[0] "显示全部 %d 行"
-
-msgid "No audio information available"
-msgstr "没有可用的音频信息"
-
-msgid "USB"
-msgstr "USB"
-
-msgid "PCIe"
-msgstr "PCIe"
-
-msgid "Copy device info"
-msgstr "复制设备信息"
-
-msgid "No data available"
-msgstr "没有可用数据"
-
-msgid "No CPU information available"
-msgstr "没有可用的 CPU 信息"
-
-msgid "Copy CPU info"
-msgstr "复制 CPU 信息"
-
-msgid "Bogomips"
-msgstr "BogoMIPS"
-
-msgid "=== Processor ==="
-msgstr "=== 处理器 ==="
-
-msgid "Model:"
-msgstr "型号："
-
-msgid "Cores/Threads:"
-msgstr "核心/线程："
-
-msgid "Architecture:"
-msgstr "架构："
-
-msgid "Bits:"
-msgstr "位数："
-
-msgid "Max Speed:"
-msgstr "最大速度："
-
-msgid "L3 Cache:"
-msgstr "L3 缓存："
-
-msgid "No disk information available"
-msgstr "没有可用的磁盘信息"
-
-msgid "Mounted Partitions"
-msgstr "已挂载分区"
-
-msgid "Mounted at"
-msgstr "挂载于"
-
-msgid "No GPU information available"
-msgstr "没有可用的 GPU 信息"
-
-msgid "No GPU devices found"
-msgstr "未找到 GPU 设备"
-
-msgid "DPI"
-msgstr "DPI"
-
-msgid "GPU"
-msgstr "GPU"
-
-msgid "Device Type"
-msgstr "设备类型"
-
-msgid "No memory information available"
-msgstr "没有可用的内存信息"
-
-msgid "Total Memory:"
-msgstr "总内存："
-
-msgid "Copy memory info"
-msgstr "复制内存信息"
-
-msgid "used"
-msgstr "已使用"
-
-msgid "ECC"
-msgstr "ECC"
-
-msgid "Swap / ZRAM"
-msgstr "交换空间 / ZRAM"
-
-msgid "Kernel Settings"
-msgstr "内核设置"
-
-msgid "Swappiness"
-msgstr "Swappiness"
-
-msgid "Cache Pressure"
-msgstr "缓存压力"
-
-msgid "ZSwap"
-msgstr "ZSwap"
-
-msgid "Compressor"
-msgstr "压缩算法"
-
-msgid "Priority:"
-msgstr "优先级："
-
-msgid "Compression:"
-msgstr "压缩："
-
-msgid "Device:"
-msgstr "设备："
-
-msgid "=== Memory ==="
-msgstr "=== 内存 ==="
-
-msgid "Usage:"
-msgstr "使用率："
-
-msgid "Capacity:"
-msgstr "容量："
-
-msgid "Modules:"
-msgstr "模块："
-
-msgid "Slots:"
-msgstr "插槽："
-
-msgid "No network information available"
-msgstr "没有可用的网络信息"
-
-msgid "No network devices found"
-msgstr "未找到网络设备"
-
-msgid "Unknown Network Device"
-msgstr "未知网络设备"
-
-msgid "MAC"
-msgstr "MAC"
-
-msgid "IPv4"
-msgstr "IPv4"
-
-msgid "IPv6"
-msgstr "IPv6"
-
-#, python-brace-format
-msgid "Virtual Networks ({count})"
-msgstr "虚拟网络（{count}）"
-
-msgid "Virtual"
-msgstr "虚拟"
-
-msgid "Type:"
-msgstr "类型："
-
-msgid "Driver:"
-msgstr "驱动程序："
-
-msgid "MAC:"
-msgstr "MAC："
-
-msgid "IPv4:"
-msgstr "IPv4："
-
-msgid "IPv6:"
-msgstr "IPv6："
-
-msgid "Speed:"
-msgstr "速度："
-
-msgid "Bus ID:"
-msgstr "总线 ID："
-
 msgid "=== AI Support Context ==="
 msgstr "=== AI 支持上下文 ==="
+
+msgid "Generated"
+msgstr "生成时间"
 
 msgid "Paste this below your problem description."
 msgstr "将此粘贴在您的问题描述下方。"
 
-msgid "[System]"
-msgstr "[系统]"
+msgid "System"
+msgstr "系统"
 
-msgid "Desktop:"
-msgstr "桌面环境："
+msgid "Distro"
+msgstr "发行版"
 
-msgid "Package Manager:"
-msgstr "软件包管理器："
+msgid "Kernel"
+msgstr "内核"
 
-msgid "Uptime:"
-msgstr "运行时间："
+msgid "Desktop"
+msgstr "桌面"
 
-msgid "[Hardware]"
-msgstr "[硬件]"
+msgid "Package Manager"
+msgstr "软件包管理器"
 
-msgid "CPU:"
-msgstr "CPU："
+msgid "Install Date"
+msgstr "安装日期"
 
-msgid "RAM:"
-msgstr "RAM："
+msgid "Uptime"
+msgstr "运行时间"
 
-msgid "GPU:"
-msgstr "GPU："
+msgid "Hardware"
+msgstr "硬件"
 
-#, python-format
-msgid "GPU#%d:"
-msgstr "GPU#%d："
+msgid "CPU"
+msgstr "CPU"
 
-msgid "Display:"
-msgstr "显示服务器："
+msgid "RAM"
+msgstr "RAM"
 
-msgid "OpenGL:"
-msgstr "OpenGL："
+msgid "GPU"
+msgstr "GPU"
 
-msgid "Disk:"
-msgstr "磁盘："
+msgid "Display"
+msgstr "显示"
 
-msgid "Root:"
-msgstr "根分区："
+msgid "OpenGL"
+msgstr "OpenGL"
 
-msgid "Audio Server:"
-msgstr "音频服务器："
+msgid "Disk"
+msgstr "磁盘"
 
-msgid "Battery:"
-msgstr "电池："
+msgid "Root Partition"
+msgstr "根分区"
 
-msgid "Machine:"
-msgstr "机型："
+msgid "Audio Server"
+msgstr "音频服务器"
 
-msgid "[Network & Bluetooth]"
-msgstr "[网络与蓝牙]"
+msgid "Battery"
+msgstr "电池"
 
-msgid "Bluetooth:"
-msgstr "蓝牙："
+msgid "Machine"
+msgstr "机型"
+
+msgid "Network & Bluetooth"
+msgstr "网络与蓝牙"
+
+msgid "Bluetooth"
+msgstr "蓝牙"
 
 msgid "Wi-Fi"
 msgstr "无线网络"
@@ -1376,14 +91,17 @@ msgstr "无线网络"
 msgid "Ethernet"
 msgstr "以太网"
 
-msgid "[Drivers]"
-msgstr "[驱动程序]"
+msgid "Network"
+msgstr "网络"
+
+msgid "Drivers"
+msgstr "驱动程序"
 
 msgid "mhwd:"
 msgstr "mhwd："
 
-msgid "Kernels:"
-msgstr "内核："
+msgid "Kernels"
+msgstr "内核"
 
 msgid "[PCI Bus — lspci]"
 msgstr "[PCI 总线 — lspci]"
@@ -1397,9 +115,6 @@ msgstr "[最近错误 — dmesg]"
 msgid "[Recent Errors — journal]"
 msgstr "[最近错误 — 日志]"
 
-msgid "Network & Bluetooth"
-msgstr "网络与蓝牙"
-
 msgid "Wi-Fi, Ethernet, Bluetooth pairing/audio."
 msgstr "Wi-Fi、以太网、蓝牙配对/音频。"
 
@@ -1408,6 +123,9 @@ msgstr "图形与显示"
 
 msgid "GPU drivers, hybrid graphics, scaling, multi-monitor."
 msgstr "GPU 驱动程序、混合显卡、缩放、多显示器。"
+
+msgid "Audio"
+msgstr "音频"
 
 msgid "Sound, microphone, PipeWire/PulseAudio."
 msgstr "声音、麦克风、PipeWire/PulseAudio。"
@@ -1627,3 +345,1051 @@ msgstr "一般问题（完整快照）"
 
 msgid "Anything not covered — includes full report"
 msgstr "其他未涵盖的问题 — 附完整报告"
+
+msgid "Skip to content"
+msgstr "跳到内容"
+
+msgid "Hardware Report"
+msgstr "硬件报告"
+
+msgid "Search sections..."
+msgstr "搜索章节..."
+
+msgid "Visit BigLinux website"
+msgstr "访问 BigLinux 网站"
+
+msgid "Main Navigation"
+msgstr "主导航"
+
+msgid ""
+"View device info on Linux Hardware Database\n"
+"See driver compatibility and troubleshooting tips"
+msgstr ""
+"在 Linux 硬件数据库中查看设备信息\n"
+"查看驱动程序兼容性和故障排除提示"
+
+msgid "info"
+msgstr "信息"
+
+msgid "Usage Overview"
+msgstr "使用情况概览"
+
+msgid "Memory RAM"
+msgstr "内存 RAM"
+
+msgid "Used"
+msgstr "已使用"
+
+msgid "Size"
+msgstr "大小"
+
+msgid "Free"
+msgstr "可用"
+
+msgid "System Info"
+msgstr "系统信息"
+
+msgid "Video"
+msgstr "显卡"
+
+msgid "Cache"
+msgstr "缓存"
+
+msgid "Technical Details"
+msgstr "技术细节"
+
+msgid "Thread"
+msgstr "线程"
+
+msgid "Thread Speeds"
+msgstr "线程速度"
+
+msgid "CPU Flags"
+msgstr "CPU 标志"
+
+msgid "CPU Vulnerabilities"
+msgstr "CPU 漏洞"
+
+msgid "Advanced Information"
+msgstr "高级信息"
+
+msgid "No graphics devices found"
+msgstr "未找到图形设备"
+
+msgid "Unknown GPU"
+msgstr "未知 GPU"
+
+msgid "Monitors"
+msgstr "显示器"
+
+msgid "N/A"
+msgstr "N/A"
+
+msgid "Memory Usage"
+msgstr "内存使用情况"
+
+msgid "Total"
+msgstr "总计"
+
+msgid "General Information"
+msgstr "基本信息"
+
+msgid "Memory Modules"
+msgstr "内存模块"
+
+msgid "No storage drives found"
+msgstr "未找到存储驱动器"
+
+msgid "Total Storage"
+msgstr "总存储空间"
+
+msgid "Storage Devices"
+msgstr "存储设备"
+
+msgid "Unknown Drive"
+msgstr "未知驱动器"
+
+msgid "Disk Partitions"
+msgstr "磁盘分区"
+
+msgid "No audio devices found"
+msgstr "未找到音频设备"
+
+msgid "No network interfaces found"
+msgstr "未找到网络接口"
+
+#, python-brace-format
+msgid "Virtual Networks ({count})"
+msgstr "虚拟网络（{count}）"
+
+msgid "No battery detected (Desktop system)"
+msgstr "未检测到电池（台式机）"
+
+msgid "No Bluetooth devices found"
+msgstr "未找到蓝牙设备"
+
+msgid "Connected Devices"
+msgstr "已连接的设备"
+
+msgid "USB Hubs & Controllers"
+msgstr "USB 集线器和控制器"
+
+msgid "No USB devices found"
+msgstr "未找到 USB 设备"
+
+#, python-brace-format
+msgid "System USB Controllers ({count} device)"
+msgid_plural "System USB Controllers ({count} devices)"
+msgstr[0] "系统 USB 控制器（{count} 个设备）"
+
+msgid "No PCI devices found"
+msgstr "未找到 PCI 设备"
+
+#, python-brace-format
+msgid "System Controllers & Bridges ({count} device)"
+msgid_plural "System Controllers & Bridges ({count} devices)"
+msgstr[0] "系统控制器和桥接器（{count} 个设备）"
+
+msgid "No webcams found"
+msgstr "未找到网络摄像头"
+
+msgid "No printers configured"
+msgstr "未配置打印机"
+
+msgid "Printing"
+msgstr "打印"
+
+msgid "Disabled"
+msgstr "已禁用"
+
+msgid "Idle"
+msgstr "空闲"
+
+msgid "Default"
+msgstr "默认"
+
+msgid "Printer Details"
+msgstr "打印机详细信息"
+
+msgid "No sensors detected"
+msgstr "未检测到传感器"
+
+msgid "System Temperatures"
+msgstr "系统温度"
+
+msgid "Fan Speeds"
+msgstr "风扇转速"
+
+msgid "Detailed Sensor Data (sensors)"
+msgstr "详细传感器数据（sensors）"
+
+msgid "No additional information available"
+msgstr "没有可用的附加信息"
+
+msgid "Mounted on"
+msgstr "挂载于"
+
+msgid "Upload timed out. Please check your internet connection and try again."
+msgstr "上传超时。请检查您的互联网连接并重试。"
+
+msgid "The curl command was not found. Please install curl."
+msgstr "未找到 curl 命令。请安装 curl。"
+
+msgid "Failed to upload the file. Please check your internet connection."
+msgstr "文件上传失败。请检查您的互联网连接。"
+
+msgid "The server did not return a valid URL. Please try again."
+msgstr "服务器未返回有效的 URL。请再试一次。"
+
+msgid ""
+"The filebin.net service is temporarily under maintenance. Please try again "
+"in a few minutes or use the HTML export option."
+msgstr "filebin.net 服务暂时维护中。请在几分钟后再试或使用 HTML 导出选项。"
+
+msgid ""
+"The filebin.net server is temporarily unavailable. Please try again later or "
+"use the HTML export option."
+msgstr "filebin.net 服务器暂时不可用。请稍后再试或使用 HTML 导出选项。"
+
+msgid ""
+"The filebin.net server returned an unexpected response. Please try again "
+"later or use the HTML export option."
+msgstr "filebin.net 服务器返回了意外的响应。请稍后再试或使用 HTML 导出选项。"
+
+#, python-brace-format
+msgid "{label}:"
+msgstr "{label}："
+
+msgid ""
+"Upload the hardware report, without serial numbers, MAC or IP addresses, to "
+"filebin.net and print its link"
+msgstr "将不含序列号、MAC 和 IP 地址的硬件报告上传到 filebin.net，并输出其链接"
+
+msgid ""
+"Save the hardware report, without serial numbers, MAC or IP addresses, to "
+"FILE"
+msgstr "将不含序列号、MAC 和 IP 地址的硬件报告保存到 FILE"
+
+msgid "FILE"
+msgstr "FILE"
+
+msgid ""
+"View detailed hardware information and share diagnostic reports.\n"
+"\n"
+"Collect comprehensive system data including CPU, GPU, memory, storage, "
+"network, and more. Export reports to HTML or share online."
+msgstr ""
+"查看详细的硬件信息并分享诊断报告。\n"
+"\n"
+"收集全面的系统数据，包括 CPU、GPU、内存、存储、网络等。将报告导出为 HTML 或在"
+"线分享。"
+
+msgid "Special Thanks"
+msgstr "特别感谢"
+
+#, python-brace-format
+msgid ""
+"<p>Big Hardware Info {version} - Complete Rewrite:</p><ul><li>Comprehensive "
+"hardware detection</li><li>Export to HTML with modern design</li><li>Online "
+"sharing via filebin.net</li><li>Syntax highlighting for system files</"
+"li><li>USB/PCIe device distinction</li></ul>"
+msgstr ""
+"<p>Big Hardware Info {version} - 全面重写：</p><ul><li>全面的硬件检测</"
+"li><li>以现代化设计导出为 HTML</li><li>通过 filebin.net 在线分享</li><li>系统"
+"文件语法高亮</li><li>区分 USB/PCIe 设备</li></ul>"
+
+msgid "Summary"
+msgstr "摘要"
+
+msgid "AI Help"
+msgstr "AI 帮助"
+
+msgid "Processor"
+msgstr "处理器"
+
+msgid "Graphics"
+msgstr "图形"
+
+msgid "Webcams"
+msgstr "网络摄像头"
+
+msgid "Motherboard"
+msgstr "主板"
+
+msgid "Memory"
+msgstr "内存"
+
+msgid "Storage"
+msgstr "存储"
+
+msgid "USB Components"
+msgstr "USB 组件"
+
+msgid "PCI Devices"
+msgstr "PCI 设备"
+
+msgid "Printers"
+msgstr "打印机"
+
+msgid "Sensors"
+msgstr "传感器"
+
+msgid "More Info"
+msgstr "更多信息"
+
+msgid "Unknown Device"
+msgstr "未知设备"
+
+msgid "Category"
+msgstr "类别"
+
+msgid "Driver"
+msgstr "驱动程序"
+
+msgid "Kernel Module"
+msgstr "内核模块"
+
+msgid "Class ID"
+msgstr "类别 ID"
+
+msgid "Bus ID"
+msgstr "总线 ID"
+
+msgid "Chip ID"
+msgstr "芯片 ID"
+
+msgid "Rev"
+msgstr "修订版"
+
+#, python-format
+msgid "%(cores)s cores, %(threads)s threads"
+msgstr "%(cores)s 核心，%(threads)s 线程"
+
+#, python-format
+msgid "%(base)s/%(boost)s MHz (base/boost)"
+msgstr "%(base)s/%(boost)s MHz（基础/加速）"
+
+#, python-format
+msgid "Max: %s MHz"
+msgstr "最高：%s MHz"
+
+msgid "Cores"
+msgstr "核心"
+
+msgid "Architecture"
+msgstr "架构"
+
+msgid "Bits"
+msgstr "位数"
+
+msgid "Speed"
+msgstr "速度"
+
+msgid "Generation"
+msgstr "代"
+
+msgid "Process"
+msgstr "制程"
+
+msgid "Built"
+msgstr "推出年份"
+
+msgid "Scaling"
+msgstr "频率调节"
+
+msgid "Type"
+msgstr "类型"
+
+msgid "Family"
+msgstr "家族"
+
+msgid "Model ID"
+msgstr "型号 ID"
+
+msgid "Stepping"
+msgstr "步进"
+
+msgid "Microcode"
+msgstr "微代码"
+
+msgid "Shared"
+msgstr "共享"
+
+msgid "Vendor"
+msgstr "供应商"
+
+msgid "Driver Version"
+msgstr "驱动程序版本"
+
+msgid "Video Memory"
+msgstr "显存"
+
+msgid "Active Ports"
+msgstr "使用中的端口"
+
+msgid "Empty Ports"
+msgstr "未使用的端口"
+
+msgid "Monitor"
+msgstr "显示器"
+
+msgid "Model"
+msgstr "型号"
+
+msgid "Resolution"
+msgstr "分辨率"
+
+msgid "Refresh Rate"
+msgstr "刷新率"
+
+msgid "Diagonal"
+msgstr "对角线"
+
+msgid "Aspect Ratio"
+msgstr "纵横比"
+
+msgid "Gamma"
+msgstr "伽马"
+
+msgid "Built Year"
+msgstr "制造年份"
+
+msgid "Max Resolution"
+msgstr "最大分辨率"
+
+msgid "Min Resolution"
+msgstr "最小分辨率"
+
+msgid "Serial"
+msgstr "序列号"
+
+msgid "Mapped"
+msgstr "映射"
+
+msgid "Version"
+msgstr "版本"
+
+msgid "Layers"
+msgstr "层"
+
+msgid "Device"
+msgstr "设备"
+
+msgid "Device Type"
+msgstr "设备类型"
+
+msgid "Display Server"
+msgstr "显示服务器"
+
+msgid "With"
+msgstr "搭配"
+
+msgid "Compositor"
+msgstr "合成器"
+
+msgid "Driver Loaded"
+msgstr "驱动程序已加载"
+
+msgid "Compatibility"
+msgstr "兼容性"
+
+msgid "GLX Version"
+msgstr "GLX 版本"
+
+msgid "Direct Render"
+msgstr "直接渲染"
+
+msgid "Renderer"
+msgstr "渲染器"
+
+msgid "Platforms"
+msgstr "平台"
+
+msgid "Capacity"
+msgstr "容量"
+
+msgid "Modules"
+msgstr "模块"
+
+msgid "Slots"
+msgstr "插槽"
+
+msgid "Max Module Size"
+msgstr "最大模块大小"
+
+#, python-format
+msgid "%(actual)s (Spec: %(spec)s)"
+msgstr "%(actual)s（规格：%(spec)s）"
+
+msgid "Unknown"
+msgstr "未知"
+
+msgid "Slot"
+msgstr "插槽"
+
+msgid "Volts"
+msgstr "伏特"
+
+msgid "Manufacturer"
+msgstr "制造商"
+
+msgid "Part Number"
+msgstr "部件编号"
+
+msgid "Lanes"
+msgstr "通道"
+
+msgid "Temp"
+msgstr "温度"
+
+msgid "Firmware"
+msgstr "固件"
+
+msgid "Hostname"
+msgstr "主机名"
+
+msgid "Window Manager"
+msgstr "窗口管理器"
+
+msgid "Shell"
+msgstr "Shell"
+
+msgid "Terminal"
+msgstr "终端"
+
+msgid "Init System"
+msgstr "初始化系统"
+
+msgid "Session Type"
+msgstr "会话类型"
+
+msgid "Display Manager"
+msgstr "显示管理器"
+
+msgid "Processes"
+msgstr "进程"
+
+msgid "Packages"
+msgstr "软件包"
+
+msgid "Locale"
+msgstr "区域设置"
+
+msgid "BIOS Vendor"
+msgstr "BIOS 供应商"
+
+msgid "BIOS Version"
+msgstr "BIOS 版本"
+
+msgid "BIOS Date"
+msgstr "BIOS 日期"
+
+msgid "Board Serial"
+msgstr "主板序列号"
+
+msgid "Charging"
+msgstr "正在充电"
+
+msgid "Discharging"
+msgstr "正在放电"
+
+msgid "Full"
+msgstr "已充满"
+
+msgid "Not charging"
+msgstr "未充电"
+
+msgid "Condition"
+msgstr "状况"
+
+msgid "Cycles"
+msgstr "循环次数"
+
+msgid "Voltage"
+msgstr "电压"
+
+msgid "Min Voltage"
+msgstr "最小电压"
+
+msgid "Unknown Audio Device"
+msgstr "未知音频设备"
+
+msgid "Unknown Network Device"
+msgstr "未知网络设备"
+
+msgid "Interface"
+msgstr "接口"
+
+msgid "Unknown Bluetooth Device"
+msgstr "未知蓝牙设备"
+
+msgid "Class"
+msgstr "类别"
+
+msgid "Mode"
+msgstr "模式"
+
+msgid "Ports"
+msgstr "端口"
+
+msgid "Power"
+msgstr "功耗"
+
+msgid "Device ID"
+msgstr "设备 ID"
+
+msgid "Bus"
+msgstr "总线"
+
+msgid "Format"
+msgstr "格式"
+
+msgid "Colorspace"
+msgstr "色彩空间"
+
+msgid "Max FPS"
+msgstr "最大帧率"
+
+msgid "No SDIO devices detected"
+msgstr "未检测到 SDIO 设备"
+
+msgid "SDIO"
+msgstr "SDIO"
+
+msgid "Mhwd driver"
+msgstr "Mhwd 驱动程序"
+
+msgid "Mhwd kernel"
+msgstr "Mhwd 内核"
+
+msgid "Cmdline"
+msgstr "命令行"
+
+msgid "ACPI Interrupts"
+msgstr "ACPI 中断"
+
+msgid "dmesg (errors)"
+msgstr "dmesg（错误）"
+
+msgid "journalctl (errors)"
+msgstr "journalctl（错误）"
+
+msgid "Collecting Administrator Data"
+msgstr "正在收集需要管理员权限的数据"
+
+msgid "Reading the hardware details only the administrator can see..."
+msgstr "正在读取只有管理员才能查看的硬件详细信息..."
+
+msgid "Hide"
+msgstr "隐藏"
+
+msgid "Failed to collect admin data"
+msgstr "无法收集管理员数据"
+
+msgid "Could not collect the data that needs administrator access."
+msgstr "无法收集需要管理员权限的数据。"
+
+msgid "Close"
+msgstr "关闭"
+
+msgid "Admin Access Unavailable"
+msgstr "无法获取管理员权限"
+
+msgid "The pkexec command is not available on this system."
+msgstr "此系统上没有 pkexec 命令。"
+
+msgid "OK"
+msgstr "确定"
+
+msgid "Copy to clipboard"
+msgstr "复制到剪贴板"
+
+msgid "Copied to clipboard"
+msgstr "已复制到剪贴板"
+
+msgid "Copy device info"
+msgstr "复制设备信息"
+
+msgid "Share Report Online"
+msgstr "在线分享报告"
+
+msgid ""
+"Your hardware report will be uploaded to filebin.net, a public file hosting "
+"service.\n"
+"\n"
+"The generated link will be publicly accessible for 7 days."
+msgstr ""
+"您的硬件报告将上传到 filebin.net，这是一个公共文件托管服务。\n"
+"\n"
+"生成的链接在 7 天内可公开访问。"
+
+msgid "Export Hardware Report"
+msgstr "导出硬件报告"
+
+msgid "Your hardware report will be saved as an HTML file."
+msgstr "您的硬件报告将保存为 HTML 文件。"
+
+msgid ""
+"Sensitive data (serial numbers, MAC addresses) can be included. For privacy, "
+"it's recommended to exclude them when sharing."
+msgstr ""
+"可以包含敏感数据（序列号、MAC 地址）。出于隐私考虑，建议分享时排除这些数据。"
+
+msgid "Include sensitive information"
+msgstr "包含敏感信息"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Share"
+msgstr "分享"
+
+msgid "Export"
+msgstr "导出"
+
+msgid "HTML files"
+msgstr "HTML 文件"
+
+msgid "Uploading Report"
+msgstr "正在上传报告"
+
+msgid "Generating and uploading your hardware report..."
+msgstr "正在生成并上传您的硬件报告..."
+
+msgid "Nothing Was Shared"
+msgstr "未分享任何内容"
+
+msgid "Report Uploaded Successfully"
+msgstr "报告上传成功"
+
+msgid "Your report has been uploaded. The link is available for 7 days."
+msgstr "您的报告已上传。链接有效期为 7 天。"
+
+msgid "Copy URL to clipboard"
+msgstr "复制网址到剪贴板"
+
+msgid "Tip: Click the copy button or select the URL to copy it."
+msgstr "提示：点击复制按钮或选择网址以复制。"
+
+msgid "Open in Browser"
+msgstr "在浏览器中打开"
+
+msgid "Upload Failed"
+msgstr "上传失败"
+
+msgid ""
+"Could not upload the report:\n"
+"\n"
+msgstr ""
+"无法上传报告：\n"
+"\n"
+
+msgid "Exporting Report"
+msgstr "正在导出报告"
+
+msgid "Collecting the hardware data and writing the report..."
+msgstr "正在收集硬件数据并生成报告..."
+
+msgid "Export Failed"
+msgstr "导出失败"
+
+msgid ""
+"Could not export the report:\n"
+"\n"
+msgstr ""
+"无法导出报告：\n"
+"\n"
+
+msgid "Report Exported"
+msgstr "报告已导出"
+
+msgid ""
+"Report saved successfully to:\n"
+"\n"
+msgstr ""
+"报告已成功保存到：\n"
+"\n"
+
+#, python-format
+msgid "About %s"
+msgstr "关于 %s"
+
+msgid "Categories"
+msgstr "类别"
+
+msgid "Refresh hardware information (Ctrl+R)"
+msgstr "刷新硬件信息 (Ctrl+R)"
+
+msgid "Collect restricted data (requires admin)"
+msgstr "收集受限数据（需要管理员权限）"
+
+msgid "Search..."
+msgstr "搜索..."
+
+msgid "Export Report"
+msgstr "导出报告"
+
+msgid "Share Online"
+msgstr "在线分享"
+
+msgid "About"
+msgstr "关于"
+
+msgid "Main Menu"
+msgstr "主菜单"
+
+msgid "Collecting hardware information..."
+msgstr "正在收集硬件信息..."
+
+msgid "This section could not be shown."
+msgstr "无法显示此部分。"
+
+msgid "Failed to open browser"
+msgstr "无法打开浏览器"
+
+msgid "Requires Administrator"
+msgstr "需要管理员权限"
+
+#, python-brace-format
+msgid "Click to run as administrator and show {field}"
+msgstr "点击以管理员身份运行并显示 {field}"
+
+msgid "Administrator Access Required"
+msgstr "需要管理员访问权限"
+
+msgid ""
+"Some hardware information requires administrator privileges to access. Do "
+"you want to reload with elevated access?"
+msgstr "某些硬件信息需要管理员权限才能访问。是否以管理员权限重新加载？"
+
+msgid "Reload as Admin"
+msgstr "以管理员身份重新加载"
+
+msgid "Copy category data to clipboard"
+msgstr "将类别数据复制到剪贴板"
+
+#, python-format
+msgid "Show prompt list (%d available)"
+msgstr "显示提示词列表（%d 个可用）"
+
+msgid "AI Help — Ready Prompts"
+msgstr "AI 帮助 — 现成提示词"
+
+#, python-format
+msgid ""
+"%(n)d ready prompts for common Linux desktop issues (Wi-Fi, suspend, GPU, "
+"audio, updates…). Click a row to review and copy. Replies in %(lang)s; "
+"sensitive data (MAC, IP, serial) is removed before sharing."
+msgstr ""
+"%(n)d 个现成提示词，涵盖常见的 Linux 桌面问题（Wi-Fi、挂起、GPU、音频、更"
+"新…）。点击一行即可查看并复制。回复语言为 %(lang)s；分享前会移除敏感数据"
+"（MAC、IP、序列号）。"
+
+msgid "Filter prompts (e.g. wifi, suspend, nvidia, pacman)…"
+msgstr "筛选提示词（例如 wifi、挂起、nvidia、pacman）…"
+
+msgid "Copy prompt to clipboard"
+msgstr "将提示词复制到剪贴板"
+
+msgid "Open editor / preview"
+msgstr "打开编辑器 / 预览"
+
+#, python-format
+msgid "Edit the <fill in> placeholders, then press Copy. Reply in %(lang)s."
+msgstr "编辑 <fill in> 占位符，然后按“复制”。回复语言：%(lang)s。"
+
+msgid "Reset"
+msgstr "重置"
+
+msgid "Restore the original template"
+msgstr "恢复原始模板"
+
+msgid "Copy"
+msgstr "复制"
+
+msgid "No Bluetooth devices detected"
+msgstr "未检测到蓝牙设备"
+
+msgid "No motherboard information available"
+msgstr "没有可用的主板信息"
+
+msgid "No PCI devices detected"
+msgstr "未检测到 PCI 设备"
+
+msgid "Hardware Devices"
+msgstr "硬件设备"
+
+msgid "Configure printers in System Settings"
+msgstr "在系统设置中配置打印机"
+
+msgid "No sensor data available"
+msgstr "没有可用的传感器数据"
+
+msgid ""
+"Save a complete HTML report of your hardware to share with support or keep "
+"for reference."
+msgstr "保存一份完整的硬件 HTML 报告，以便分享给技术支持人员或留作参考。"
+
+msgid ""
+"Upload your hardware report to get a shareable link for forums or support "
+"tickets."
+msgstr "上传您的硬件报告以获取可分享的链接，用于论坛或技术支持工单。"
+
+msgid "Usage"
+msgstr "使用率"
+
+msgid "No system information available"
+msgstr "没有可用的系统信息"
+
+msgid "Compilers"
+msgstr "编译器"
+
+msgid "Flatpak Packages"
+msgstr "Flatpak 软件包"
+
+msgid "Linux"
+msgstr "Linux"
+
+msgid "Top Processes"
+msgstr "资源占用最高的进程"
+
+msgid "CPU Usage"
+msgstr "CPU 使用率"
+
+msgid "Packages & Repositories"
+msgstr "软件包和仓库"
+
+msgid "Active Repositories"
+msgstr "已启用的仓库"
+
+#, python-brace-format
+msgid "{count} port"
+msgid_plural "{count} ports"
+msgstr[0] "{count} 个端口"
+
+msgid "No webcams detected"
+msgstr "未检测到网络摄像头"
+
+#, python-format
+msgid "Driver: %s"
+msgstr "驱动程序：%s"
+
+#, python-format
+msgid "Search Results for \"%s\""
+msgstr "“%s”的搜索结果"
+
+msgid "System Memory"
+msgstr "系统内存"
+
+msgid "System Information"
+msgstr "系统信息"
+
+#, python-format
+msgid "Interface: %s"
+msgstr "接口：%s"
+
+#, python-format
+msgid "Size: %s"
+msgstr "大小：%s"
+
+msgid "Distribution"
+msgstr "发行版"
+
+#, python-format
+msgid "Kernel: %s"
+msgstr "内核：%s"
+
+msgid "No results found"
+msgstr "未找到结果"
+
+msgid "Try a different search term"
+msgstr "请尝试其他搜索词"
+
+msgid "Copy content to clipboard"
+msgstr "复制内容到剪贴板"
+
+#, python-format
+msgid "... %d more line hidden"
+msgid_plural "... %d more lines hidden"
+msgstr[0] "... 另有 %d 行已隐藏"
+
+msgid "Show all"
+msgstr "显示全部"
+
+msgid "Show less"
+msgstr "显示更少"
+
+#, python-format
+msgid "Showing all %d line"
+msgid_plural "Showing all %d lines"
+msgstr[0] "显示全部 %d 行"
+
+msgid "No audio information available"
+msgstr "没有可用的音频信息"
+
+msgid "No data available"
+msgstr "没有可用数据"
+
+msgid "No CPU information available"
+msgstr "没有可用的 CPU 信息"
+
+msgid "Copy CPU info"
+msgstr "复制 CPU 信息"
+
+msgid "No disk information available"
+msgstr "没有可用的磁盘信息"
+
+msgid "Mounted Partitions"
+msgstr "已挂载分区"
+
+msgid "Mounted at"
+msgstr "挂载于"
+
+msgid "No GPU information available"
+msgstr "没有可用的 GPU 信息"
+
+msgid "No GPU devices found"
+msgstr "未找到 GPU 设备"
+
+msgid "No memory information available"
+msgstr "没有可用的内存信息"
+
+msgid "Total Memory"
+msgstr "总内存"
+
+msgid "Copy memory info"
+msgstr "复制内存信息"
+
+#, python-brace-format
+msgid "{percent}% in use"
+msgstr "已使用 {percent}%"
+
+msgid "Swap / ZRAM"
+msgstr "交换空间 / ZRAM"
+
+msgid "Kernel Settings"
+msgstr "内核设置"
+
+msgid "Swappiness"
+msgstr "Swappiness"
+
+msgid "Cache Pressure"
+msgstr "缓存压力"
+
+msgid "ZSwap"
+msgstr "ZSwap"
+
+msgid "Compressor"
+msgstr "压缩算法"
+
+msgid "Priority"
+msgstr "优先级"
+
+msgid "Compression"
+msgstr "压缩"
+
+msgid "No network information available"
+msgstr "没有可用的网络信息"
+
+msgid "No network devices found"
+msgstr "未找到网络设备"

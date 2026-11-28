@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-hardware-info\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 19:34-0300\n"
+"POT-Creation-Date: 2026-11-27 21:52-0300\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: hr\n"
@@ -17,1399 +17,74 @@ msgstr ""
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
 "X-Generator: attranslate\n"
 
-msgid "Skip to content"
-msgstr "Preskoči na sadržaj"
-
-msgid "Hardware Report"
-msgstr "Izvještaj o hardveru"
-
-msgid "Search sections..."
-msgstr "Pretraži odjeljke..."
-
-msgid "Generated:"
-msgstr "Generirano:"
-
-msgid "Visit BigLinux website"
-msgstr "Posjeti web-stranicu BigLinuxa"
-
-msgid "Main Navigation"
-msgstr "Glavna navigacija"
-
-msgid "Usage Overview"
-msgstr "Pregled korištenja"
-
-msgid "Memory RAM:"
-msgstr "RAM memorija:"
-
-msgid "Used:"
-msgstr "Korišteno:"
-
-msgid "Root Partition:"
-msgstr "Korijenska particija:"
-
-msgid "Size:"
-msgstr "Veličina:"
-
-msgid "Free:"
-msgstr "Slobodno:"
-
-msgid "System Info"
-msgstr "Informacije o sustavu"
-
-msgid "Distro"
-msgstr "Distribucija"
-
-msgid "Video"
-msgstr "Video"
-
-msgid "Install Date"
-msgstr "Datum instalacije"
-
-msgid "Kernel"
-msgstr "Jezgra"
-
-msgid "Cores"
-msgstr "Jezgre"
-
-#, python-format
-msgid "%(cores)s cores, %(threads)s threads"
-msgstr "Jezgre: %(cores)s, dretve: %(threads)s"
-
-msgid "Architecture"
-msgstr "Arhitektura"
-
-msgid "Bits"
-msgstr "Bitovi"
-
-msgid "Speed"
-msgstr "Brzina"
-
-msgid "Generation"
-msgstr "Generacija"
-
-msgid "Process"
-msgstr "Proizvodni proces"
-
-msgid "Built"
-msgstr "Proizvedeno"
-
-msgid "Scaling"
-msgstr "Skaliranje"
-
-msgid "Cache"
-msgstr "Predmemorija"
-
-msgid "Type"
-msgstr "Vrsta"
-
-msgid "Family"
-msgstr "Obitelj"
-
-msgid "Model ID"
-msgstr "ID modela"
-
-msgid "Stepping"
-msgstr "Stepping"
-
-msgid "Microcode"
-msgstr "Mikrokod"
-
-msgid "Technical Details"
-msgstr "Tehnički detalji"
-
-msgid "Thread"
-msgstr "Dretva"
-
-msgid "Thread Speeds"
-msgstr "Brzine dretvi"
-
-msgid "CPU Flags"
-msgstr "CPU zastavice"
-
-msgid "CPU Vulnerabilities"
-msgstr "CPU ranjivosti"
-
-msgid "Advanced Information"
-msgstr "Napredne informacije"
-
-msgid "No graphics devices found"
-msgstr "Nema pronađenih grafičkih uređaja"
-
-msgid "Shared"
-msgstr "Dijeljeno"
-
-msgid "Vendor"
-msgstr "Dobavljač"
-
-msgid "Driver"
-msgstr "Upravljački program"
-
-msgid "Driver Version"
-msgstr "Verzija upravljačkog programa"
-
-msgid "Video Memory"
-msgstr "Video memorija"
-
-msgid "Bus ID"
-msgstr "ID sabirnice"
-
-msgid "Chip ID"
-msgstr "ID čipa"
-
-msgid "Active Ports"
-msgstr "Aktivni portovi"
-
-msgid "Empty Ports"
-msgstr "Prazni portovi"
-
-msgid "Unknown GPU"
-msgstr "Nepoznati GPU"
-
-msgid "Monitors"
-msgstr "Monitori"
-
-msgid "Monitor"
-msgstr "Monitor"
-
-msgid "Model"
-msgstr "Model"
-
-msgid "Resolution"
-msgstr "Razlučivost"
-
-msgid "Refresh Rate"
-msgstr "Frekvencija osvježavanja"
-
-msgid "Size"
-msgstr "Veličina"
-
-msgid "Diagonal"
-msgstr "Dijagonala"
-
-msgid "Aspect Ratio"
-msgstr "Omjer stranica"
-
-msgid "Gamma"
-msgstr "Gamma"
-
-msgid "Built Year"
-msgstr "Godina proizvodnje"
-
-msgid "Max Resolution"
-msgstr "Maksimalna razlučivost"
-
-msgid "Min Resolution"
-msgstr "Minimalna razlučivost"
-
-msgid "Serial"
-msgstr "Serijski broj"
-
-msgid "Mapped"
-msgstr "Pridruženi izlaz"
-
-msgid "Display"
-msgstr "Prikaz"
-
-msgid "With"
-msgstr "Uz"
-
-msgid "Compositor"
-msgstr "Kompozitor"
-
-msgid "Driver Loaded"
-msgstr "Upravljački program učitan"
-
-msgid "Display Server"
-msgstr "Poslužitelj za prikazivanje"
-
-msgid "Version"
-msgstr "Verzija"
-
-msgid "Compatibility"
-msgstr "Kompatibilnost"
-
-msgid "GLX Version"
-msgstr "GLX verzija"
-
-msgid "Direct Render"
-msgstr "Izravno renderiranje"
-
-msgid "Renderer"
-msgstr "Renderer"
-
-msgid "OpenGL"
-msgstr "OpenGL"
-
-msgid "Device"
-msgstr "Uređaj"
-
-msgid "Vulkan"
-msgstr "Vulkan"
-
-msgid "EGL"
-msgstr "EGL"
-
-msgid "N/A"
-msgstr "N/D"
-
-msgid "Memory Usage"
-msgstr "Korištenje memorije"
-
-msgid "Total:"
-msgstr "Ukupno:"
-
-msgid "General Information"
-msgstr "Opće informacije"
-
-msgid "Capacity"
-msgstr "Kapacitet"
-
-msgid "Modules"
-msgstr "Moduli"
-
-msgid "Max Module Size"
-msgstr "Maksimalna veličina modula"
-
-msgid "Slots"
-msgstr "Slotovi"
-
-msgid "Slot"
-msgstr "Slot"
-
-msgid "Volts"
-msgstr "Volti"
-
-msgid "Manufacturer"
-msgstr "Proizvođač"
-
-msgid "Memory Modules"
-msgstr "Memorijski moduli"
-
-msgid "No storage drives found"
-msgstr "Nema pronađenih pogona za pohranu"
-
-msgid "Total Storage:"
-msgstr "Ukupna pohrana:"
-
-msgid "Storage Devices"
-msgstr "Uređaji za pohranu"
-
-msgid "Unknown Drive"
-msgstr "Nepoznati pogon"
-
-msgid "Lanes"
-msgstr "Linije"
-
-msgid "Temp"
-msgstr "Temperatura"
-
-msgid "Firmware"
-msgstr "Firmver"
-
-msgid "Disk Partitions"
-msgstr "Particije diska"
-
-msgid "Mounted on:"
-msgstr "Montirano na:"
-
-msgid "Hostname"
-msgstr "Naziv računala"
-
-msgid "Desktop"
-msgstr "Radna površina"
-
-msgid "Window Manager"
-msgstr "Upravitelj prozora"
-
-msgid "Shell"
-msgstr "Ljuska"
-
-msgid "Terminal"
-msgstr "Terminal"
-
-msgid "Init System"
-msgstr "Inicijalizacijski sustav"
-
-msgid "Session Type"
-msgstr "Vrsta sesije"
-
-msgid "Display Manager"
-msgstr "Upravitelj prikaza"
-
-msgid "Uptime"
-msgstr "Vrijeme rada"
-
-msgid "Processes"
-msgstr "Procesi"
-
-msgid "Packages"
-msgstr "Paketi"
-
-msgid "Locale"
-msgstr "Regionalne postavke"
-
-msgid "Motherboard"
-msgstr "Matična ploča"
-
-msgid "Firmware Vendor"
-msgstr "Dobavljač firmvera"
-
-msgid "Firmware Version"
-msgstr "Verzija firmvera"
-
-msgid "Date"
-msgstr "Datum"
-
-msgid "Board Serial"
-msgstr "Serijski broj matične ploče"
-
-msgid "No audio devices found"
-msgstr "Nema pronađenih audio uređaja"
-
-msgid "Unknown Audio Device"
-msgstr "Nepoznati audio uređaj"
-
-msgid "Connection"
-msgstr "Veza"
-
-msgid "No network interfaces found"
-msgstr "Nema pronađenih mrežnih sučelja"
-
-msgid "Virtual Networks"
-msgstr "Virtualne mreže"
-
-msgid "Interface"
-msgstr "Sučelje"
-
-msgid "Battery"
-msgstr "Baterija"
-
-msgid "No battery detected (Desktop system)"
-msgstr "Baterija nije otkrivena (stolno računalo)"
-
-msgid "Condition"
-msgstr "Zdravlje"
-
-msgid "Cycles"
-msgstr "Ciklusi"
-
-msgid "Voltage"
-msgstr "Napon"
-
-msgid "Min Voltage"
-msgstr "Minimalni napon"
-
-msgid "No Bluetooth devices found"
-msgstr "Nema pronađenih Bluetooth uređaja"
-
-msgid "Unknown Device"
-msgstr "Nepoznati uređaj"
-
-msgid "Connected Devices"
-msgstr "Povezani uređaji"
-
-msgid "USB Hubs & Controllers"
-msgstr "USB hubovi i kontroleri"
-
-msgid "No USB devices found"
-msgstr "Nema pronađenih USB uređaja"
-
-msgid "USB Hubs"
-msgstr "USB hubovi"
-
-msgid "Mode"
-msgstr "Način"
-
-msgid "No PCI devices found"
-msgstr "Nema pronađenih PCI uređaja"
-
-#, python-brace-format
-msgid "System Controllers & Bridges ({count} device)"
-msgid_plural "System Controllers & Bridges ({count} devices)"
-msgstr[0] "Kontroleri sustava i mostovi ({count} uređaj)"
-msgstr[1] "Kontroleri sustava i mostovi ({count} uređaja)"
-msgstr[2] "Kontroleri sustava i mostovi ({count} uređaja)"
-
-msgid "Category"
-msgstr "Kategorija"
-
-msgid "Class ID"
-msgstr "ID klase"
-
-msgid "No webcams found"
-msgstr "Nema pronađenih web kamera"
-
-msgid "Format"
-msgstr "Format"
-
-msgid "Colorspace"
-msgstr "Prostor boja"
-
-msgid "Max FPS"
-msgstr "Maksimalni FPS"
-
-msgid "No printers configured"
-msgstr "Nema konfiguriranih pisača"
-
-msgid "Printing"
-msgstr "Ispisuje"
-
-msgid "Disabled"
-msgstr "Onemogućeno"
-
-msgid "Idle"
-msgstr "Neaktivan"
-
-msgid "Default"
-msgstr "Zadani"
-
-msgid "Printer Details"
-msgstr "Detalji pisača"
-
-msgid "No sensors detected"
-msgstr "Nema otkrivenih senzora"
-
-msgid "System Temperatures"
-msgstr "Temperature sustava"
-
-msgid "Fan Speeds"
-msgstr "Brzine ventilatora"
-
-msgid "Detailed Sensor Data (sensors)"
-msgstr "Detaljni podaci senzora (sensors)"
-
-msgid "No SDIO devices detected"
-msgstr "Nema otkrivenih SDIO uređaja"
-
-msgid "SDIO"
-msgstr "SDIO"
-
-msgid "Mhwd driver"
-msgstr "Mhwd upravljački program"
-
-msgid "Mhwd kernel"
-msgstr "Mhwd jezgra"
-
-msgid "Cmdline"
-msgstr "Naredbeni redak"
-
-msgid "ACPI Interrupts"
-msgstr "ACPI prekidi"
-
-msgid "dmesg (errors)"
-msgstr "dmesg (pogreške)"
-
-msgid "journalctl (errors)"
-msgstr "journalctl (pogreške)"
-
-msgid "No additional information available"
-msgstr "Nema dostupnih dodatnih informacija"
-
-msgid "Upload timed out. Please check your internet connection and try again."
-msgstr ""
-"Isteklo je vrijeme za prijenos. Provjerite internetsku vezu i pokušajte "
-"ponovno."
-
-msgid "The curl command was not found. Please install curl."
-msgstr "Naredba curl nije pronađena. Molimo instalirajte curl."
-
-msgid "Failed to upload the file. Please check your internet connection."
-msgstr "Prijenos datoteke nije uspio. Provjerite internetsku vezu."
-
-msgid "The server did not return a valid URL. Please try again."
-msgstr "Poslužitelj nije vratio valjanu URL adresu. Pokušajte ponovo."
-
-msgid ""
-"The filebin.net service is temporarily under maintenance. Please try again "
-"in a few minutes or use the HTML export option."
-msgstr ""
-"Usluga filebin.net je privremeno u održavanju. Molimo pokušajte ponovo za "
-"nekoliko minuta ili upotrijebite opciju HTML izvoza."
-
-msgid ""
-"The filebin.net server is temporarily unavailable. Please try again later or "
-"use the HTML export option."
-msgstr ""
-"Poslužitelj filebin.net trenutno nije dostupan. Pokušajte ponovo kasnije ili "
-"upotrijebite opciju HTML izvoza."
-
-msgid ""
-"The filebin.net server returned an unexpected response. Please try again "
-"later or use the HTML export option."
-msgstr ""
-"Poslužitelj filebin.net vratio je neočekivani odgovor. Pokušajte ponovo "
-"kasnije ili upotrijebite opciju HTML izvoza."
-
-msgid ""
-"Upload the hardware report, without serial numbers, MAC or IP addresses, to "
-"filebin.net and print its link"
-msgstr ""
-"Prenesi izvještaj o hardveru, bez serijskih brojeva te MAC i IP adresa, na "
-"filebin.net i ispiši njegovu poveznicu"
-
-msgid ""
-"Save the hardware report, without serial numbers, MAC or IP addresses, to "
-"FILE"
-msgstr ""
-"Spremi izvještaj o hardveru, bez serijskih brojeva te MAC i IP adresa, u "
-"datoteku DATOTEKA"
-
-msgid "FILE"
-msgstr "DATOTEKA"
-
-msgid ""
-"View detailed hardware information and share diagnostic reports.\n"
-"\n"
-"Collect comprehensive system data including CPU, GPU, memory, storage, "
-"network, and more. Export reports to HTML or share online."
-msgstr ""
-"Pogledajte detaljne informacije o hardveru i dijelite dijagnostičke "
-"izvještaje.\n"
-"\n"
-"Prikupite sveobuhvatne podatke o sustavu uključujući CPU, GPU, memoriju, "
-"pohranu, mrežu i još mnogo toga. Izvezite izvještaje u HTML ili dijelite "
-"online."
-
-msgid "Special Thanks"
-msgstr "Posebna zahvalnost"
-
-#, python-brace-format
-msgid ""
-"<p>Big Hardware Info {version} - Complete Rewrite:</p><ul><li>Comprehensive "
-"hardware detection</li><li>Export to HTML with modern design</li><li>Online "
-"sharing via filebin.net</li><li>Syntax highlighting for system files</"
-"li><li>USB/PCIe device distinction</li></ul>"
-msgstr ""
-"<p>Big Hardware Info {version} – potpuno nanovo napisan:</"
-"p><ul><li>Sveobuhvatno otkrivanje hardvera</li><li>Izvoz u HTML s modernim "
-"dizajnom</li><li>Dijeljenje na mreži putem filebin.net</li><li>Isticanje "
-"sintakse za datoteke sustava</li><li>Razlikovanje USB i PCIe uređaja</li></"
-"ul>"
-
-msgid "Summary"
-msgstr "Sažetak"
-
-msgid "Overview of main hardware"
-msgstr "Pregled glavnog hardvera"
-
-msgid "AI Help"
-msgstr "AI pomoć"
-
-msgid "Pre-built prompts to ask an AI chatbot for help"
-msgstr "Gotovi upiti za traženje pomoći od AI chatbota"
-
-msgid "Processor"
-msgstr "Procesor"
-
-msgid "CPU information"
-msgstr "Informacije o procesoru"
-
-msgid "Graphics"
-msgstr "Grafika"
-
-msgid "Video card information"
-msgstr "Informacije o grafičkoj kartici"
-
-msgid "Webcams"
-msgstr "Web kamere"
-
-msgid "Camera devices"
-msgstr "Kamere"
-
-msgid "Motherboard and BIOS information"
-msgstr "Informacije o matičnoj ploči i BIOS-u"
-
-msgid "Memory"
-msgstr "Memorija"
-
-msgid "RAM information"
-msgstr "Informacije o RAM-u"
-
-msgid "Audio"
-msgstr "Zvuk"
-
-msgid "Sound devices"
-msgstr "Zvučni uređaji"
-
-msgid "Network"
-msgstr "Mreža"
-
-msgid "Network devices and connections"
-msgstr "Mrežni uređaji i veze"
-
-msgid "Storage"
-msgstr "Pohrana"
-
-msgid "Storage devices"
-msgstr "Uređaji za pohranu"
-
-msgid "Battery status"
-msgstr "Stanje baterije"
-
-msgid "Bluetooth"
-msgstr "Bluetooth"
-
-msgid "Bluetooth devices"
-msgstr "Bluetooth uređaji"
-
-msgid "USB Components"
-msgstr "USB komponente"
-
-msgid "USB devices"
-msgstr "USB uređaji"
-
-msgid "PCI Devices"
-msgstr "PCI uređaji"
-
-msgid "PCI devices"
-msgstr "PCI uređaji"
-
-msgid "System"
-msgstr "Sustav"
-
-msgid "System information"
-msgstr "Informacije o sustavu"
-
-msgid "Printers"
-msgstr "Pisači"
-
-msgid "Printer devices"
-msgstr "Uređaji za ispis"
-
-msgid "Sensors"
-msgstr "Senzori"
-
-msgid "Temperature and fan sensors"
-msgstr "Senzori temperature i ventilatora"
-
-msgid "More Info"
-msgstr "Više informacija"
-
-msgid "Raw system data and logs"
-msgstr "Neobrađeni podaci sustava i zapisnici"
-
-msgid "Collecting Administrator Data"
-msgstr "Prikupljanje administratorskih podataka"
-
-msgid "Reading the hardware details only the administrator can see..."
-msgstr "Čitanje pojedinosti o hardveru koje vidi samo administrator..."
-
-msgid "Hide"
-msgstr "Sakrij"
-
-msgid "Admin data collected successfully"
-msgstr "Administratorski podaci uspješno su prikupljeni"
-
-msgid "Failed to collect admin data"
-msgstr "Prikupljanje administratorskih podataka nije uspjelo"
-
-msgid "Admin Access Unavailable"
-msgstr "Administratorski pristup nije dostupan"
-
-msgid "The pkexec command is not available on this system."
-msgstr "Naredba pkexec nije dostupna na ovom sustavu."
-
-msgid "OK"
-msgstr "U redu"
-
-msgid "Copy to clipboard"
-msgstr "Kopiraj u međuspremnik"
-
-msgid "Share Report Online"
-msgstr "Podijeli izvještaj na mreži"
-
-msgid ""
-"Your hardware report will be uploaded to filebin.net, a public file hosting "
-"service.\n"
-"\n"
-"The generated link will be publicly accessible for 7 days."
-msgstr ""
-"Vaš izvještaj o hardveru bit će prenesen na filebin.net, javnu uslugu za "
-"smještaj datoteka.\n"
-"\n"
-"Generirana poveznica bit će javno dostupna 7 dana."
-
-msgid "Export Hardware Report"
-msgstr "Izvezi izvještaj o hardveru"
-
-msgid "Your hardware report will be saved as an HTML file."
-msgstr "Vaš izvještaj o hardveru bit će spremljen kao HTML datoteka."
-
-msgid ""
-"Sensitive data (serial numbers, MAC addresses) can be included. For privacy, "
-"it's recommended to exclude them when sharing."
-msgstr ""
-"Mogu se uključiti osjetljivi podaci (serijski brojevi, MAC adrese). Radi "
-"privatnosti preporučuje se da ih ne uključujete pri dijeljenju."
-
-msgid "Include sensitive information"
-msgstr "Uključi osjetljive podatke"
-
-msgid "Cancel"
-msgstr "Otkaži"
-
-msgid "Share"
-msgstr "Podijeli"
-
-msgid "Export"
-msgstr "Izvezi"
-
-msgid "HTML files"
-msgstr "HTML datoteke"
-
-msgid "Uploading Report"
-msgstr "Prijenos izvještaja"
-
-msgid "Generating and uploading your hardware report..."
-msgstr "Stvaranje i prijenos vašeg izvještaja o hardveru..."
-
-msgid "Could not collect the data that needs administrator access."
-msgstr ""
-"Nije moguće prikupiti podatke za koje je potreban administratorski pristup."
-
-msgid "Nothing Was Shared"
-msgstr "Ništa nije podijeljeno"
-
-msgid "Close"
-msgstr "Zatvori"
-
-msgid "Report Uploaded Successfully"
-msgstr "Izvještaj je uspješno prenesen"
-
-msgid "Your report has been uploaded. The link is available for 7 days."
-msgstr "Vaš izvještaj je prenesen. Poveznica je dostupna 7 dana."
-
-msgid "Copy URL to clipboard"
-msgstr "Kopiraj URL u međuspremnik"
-
-msgid "Tip: Click the copy button or select the URL to copy it."
-msgstr ""
-"Savjet: kliknite gumb za kopiranje ili odaberite URL da biste ga kopirali."
-
-msgid "Open in Browser"
-msgstr "Otvori u pregledniku"
-
-msgid "Upload Failed"
-msgstr "Prijenos nije uspio"
-
-msgid ""
-"Could not upload the report:\n"
-"\n"
-msgstr ""
-"Nije moguće prenijeti izvještaj:\n"
-"\n"
-
-msgid "Exporting Report"
-msgstr "Izvoz izvještaja"
-
-msgid "Collecting the hardware data and writing the report..."
-msgstr "Prikupljanje podataka o hardveru i zapisivanje izvještaja..."
-
-msgid "Export Failed"
-msgstr "Izvoz nije uspio"
-
-msgid ""
-"Could not export the report:\n"
-"\n"
-msgstr ""
-"Nije moguće izvesti izvještaj:\n"
-"\n"
-
-msgid "Report Exported"
-msgstr "Izvještaj je izvezen"
-
-msgid ""
-"Report saved successfully to:\n"
-"\n"
-msgstr ""
-"Izvještaj je uspješno spremljen u:\n"
-"\n"
-
-msgid "Failed to open browser"
-msgstr "Nije moguće otvoriti preglednik"
-
-msgid "About"
-msgstr "O aplikaciji"
-
-msgid "Categories"
-msgstr "Kategorije"
-
-msgid "Refresh hardware information (Ctrl+R)"
-msgstr "Osvježi informacije o hardveru (Ctrl+R)"
-
-msgid "Collect restricted data (requires admin)"
-msgstr "Prikupi ograničene podatke (zahtijeva administratorska prava)"
-
-msgid "Search..."
-msgstr "Pretraži..."
-
-msgid "Export Report"
-msgstr "Izvezi izvještaj"
-
-msgid "Share Online"
-msgstr "Podijeli na mreži"
-
-msgid "Main Menu"
-msgstr "Glavni izbornik"
-
-msgid "Collecting hardware information..."
-msgstr "Prikupljanje informacija o hardveru..."
-
-msgid "Opening in browser..."
-msgstr "Otvaranje u pregledniku..."
-
-msgid "Copied:"
-msgstr "Kopirano:"
-
-msgid "Copied to clipboard"
-msgstr "Kopirano u međuspremnik"
-
-msgid "Requires Administrator"
-msgstr "Zahtijeva administratorska prava"
-
-#, python-brace-format
-msgid "Click to run as administrator and show {field}"
-msgstr "Kliknite za pokretanje kao administrator i prikaz polja {field}"
-
-msgid "Administrator Access Required"
-msgstr "Potrebna su administratorska prava"
-
-msgid ""
-"Some hardware information requires administrator privileges to access. Do "
-"you want to reload with elevated access?"
-msgstr ""
-"Za pristup nekim informacijama o hardveru potrebna su administratorska "
-"prava. Želite li ponovno učitati s administratorskim pravima?"
-
-msgid "Reload as Admin"
-msgstr "Ponovno učitaj kao administrator"
-
-msgid "Copy category data to clipboard"
-msgstr "Kopiraj podatke kategorije u međuspremnik"
-
-msgid "No data to copy"
-msgstr "Nema podataka za kopiranje"
-
-msgid "Data copied to clipboard"
-msgstr "Podaci kopirani u međuspremnik"
-
-#, python-format
-msgid "Show prompt list (%d available)"
-msgstr "Prikaži popis upita (%d dostupno)"
-
-msgid "AI Help — Ready Prompts"
-msgstr "AI pomoć — gotovi upiti"
-
-#, python-format
-msgid ""
-"%(n)d ready prompts for common Linux desktop issues (Wi-Fi, suspend, GPU, "
-"audio, updates…). Click a row to review and copy. Replies in %(lang)s; "
-"sensitive data (MAC, IP, serial) is removed before sharing."
-msgstr ""
-"%(n)d gotovih upita za česte probleme Linux radne površine (Wi-Fi, "
-"mirovanje, GPU, zvuk, ažuriranja…). Kliknite redak za pregled i kopiranje. "
-"Odgovori na jeziku %(lang)s; osjetljivi podaci (MAC, IP, serijski broj) "
-"uklanjaju se prije dijeljenja."
-
-msgid "Filter prompts (e.g. wifi, suspend, nvidia, pacman)…"
-msgstr "Filtriraj upite (npr. wifi, mirovanje, nvidia, pacman)…"
-
-msgid "Copy prompt to clipboard"
-msgstr "Kopiraj upit u međuspremnik"
-
-msgid "Open editor / preview"
-msgstr "Otvori uređivač / pregled"
-
-#, python-format
-msgid "Edit the <fill in> placeholders, then press Copy. Reply in %(lang)s."
-msgstr ""
-"Uredite oznake <fill in>, a zatim pritisnite Kopiraj. Jezik odgovora: "
-"%(lang)s."
-
-msgid "Reset"
-msgstr "Ponovno postavi"
-
-msgid "Restore the original template"
-msgstr "Vrati izvorni predložak"
-
-msgid "Copy"
-msgstr "Kopiraj"
-
-msgid "Charging"
-msgstr "Puni se"
-
-msgid "Discharging"
-msgstr "Prazni se"
-
-msgid "Full"
-msgstr "Puna"
-
-msgid "Not charging"
-msgstr "Ne puni se"
-
-msgid "No Bluetooth devices detected"
-msgstr "Nema otkrivenih Bluetooth uređaja"
-
-msgid "Unknown Bluetooth Device"
-msgstr "Nepoznati Bluetooth uređaj"
-
-msgid "info"
-msgstr "informacije"
-
-msgid "View device info on Linux Hardware Database"
-msgstr "Pogledajte informacije o uređaju u Linux bazi podataka hardvera"
-
-msgid "No motherboard information available"
-msgstr "Nema dostupnih informacija o matičnoj ploči"
-
-msgid "BIOS Vendor"
-msgstr "Dobavljač BIOS-a"
-
-msgid "BIOS Version"
-msgstr "Verzija BIOS-a"
-
-msgid "BIOS Date"
-msgstr "Datum BIOS-a"
-
-msgid "UUID"
-msgstr "UUID"
-
-msgid "No PCI devices detected"
-msgstr "Nema PCI uređaja."
-
-msgid "Hardware Devices"
-msgstr "Hardverski uređaji"
-
-msgid "Rev"
-msgstr "Revizija"
-
-msgid "Kernel Module"
-msgstr "Modul jezgre"
-
-#, python-format
-msgid "Bus: %s"
-msgstr "Sabirnica: %s"
-
-#, python-format
-msgid "Class: %s"
-msgstr "Klasa: %s"
-
-msgid "Configure printers in System Settings"
-msgstr "Konfigurirajte pisače u Postavkama sustava"
-
-msgid "No sensor data available"
-msgstr "Nema dostupnih podataka senzora"
-
-msgid ""
-"Save a complete HTML report of your hardware to share with support or keep "
-"for reference."
-msgstr ""
-"Spremite potpuni HTML izvještaj o svom hardveru kako biste ga podijelili s "
-"podrškom ili sačuvali za kasnije."
-
-msgid ""
-"Upload your hardware report to get a shareable link for forums or support "
-"tickets."
-msgstr ""
-"Prenesite svoj izvještaj o hardveru i dobit ćete poveznicu za dijeljenje na "
-"forumima ili u zahtjevima za podršku."
-
-msgid "Used"
-msgstr "Korišteno"
-
-msgid "Free"
-msgstr "Slobodno"
-
-msgid "=== Usage Overview ==="
-msgstr "=== Pregled korištenja ==="
-
-msgid "  Used:"
-msgstr "  Korišteno:"
-
-msgid "  Usage:"
-msgstr "  Korištenje:"
-
-msgid "  Size:"
-msgstr "  Veličina:"
-
-msgid "  Free:"
-msgstr "  Slobodno:"
-
-msgid "=== System Info ==="
-msgstr "=== Informacije o sustavu ==="
-
-msgid "Distro:"
-msgstr "Distribucija:"
-
-msgid "Video:"
-msgstr "Video:"
-
-msgid "Install Date:"
-msgstr "Datum instalacije:"
-
-msgid "Kernel:"
-msgstr "Jezgra:"
-
-msgid "No system information available"
-msgstr "Nema dostupnih informacija o sustavu"
-
-msgid "Compilers"
-msgstr "Kompajleri"
-
-msgid "Flatpak Packages"
-msgstr "Flatpak paketi"
-
-msgid "Linux"
-msgstr "Linux"
-
-msgid "Top Processes"
-msgstr "Najzahtjevniji procesi"
-
-msgid "CPU Usage"
-msgstr "Korištenje CPU-a"
-
-msgid "Packages & Repositories"
-msgstr "Paketi i repozitoriji"
-
-msgid "Active Repositories"
-msgstr "Aktivni repozitoriji"
-
-msgid "Name"
-msgstr "Naziv"
-
-msgid "Class"
-msgstr "Klasa"
-
-msgid "Ports"
-msgstr "Portovi"
-
-msgid "Device ID"
-msgstr "ID uređaja"
-
-msgid "Bus"
-msgstr "Sabirnica"
-
-msgid "Hub"
-msgstr "Hub"
-
-#, python-brace-format
-msgid "{count} port"
-msgid_plural "{count} ports"
-msgstr[0] "{count} port"
-msgstr[1] "{count} porta"
-msgstr[2] "{count} portova"
-
-#, python-brace-format
-msgid "System USB Controllers ({count} device)"
-msgid_plural "System USB Controllers ({count} devices)"
-msgstr[0] "USB kontroleri sustava ({count} uređaj)"
-msgstr[1] "USB kontroleri sustava ({count} uređaja)"
-msgstr[2] "USB kontroleri sustava ({count} uređaja)"
-
-msgid "No webcams detected"
-msgstr "Nema otkrivenih web kamera"
-
-msgid ""
-"View device info on Linux Hardware Database\n"
-"See driver compatibility and troubleshooting tips"
-msgstr ""
-"Pogledajte informacije o uređaju u Linux bazi podataka hardvera\n"
-"Pogledajte kompatibilnost upravljačkih programa i savjete za rješavanje "
-"problema"
-
-#, python-format
-msgid "Driver: %s"
-msgstr "Upravljački program: %s"
-
-#, python-format
-msgid "Search Results for \"%s\""
-msgstr "Rezultati pretrage za „%s”"
-
-msgid "System Memory"
-msgstr "Memorija sustava"
-
-msgid "Part Number"
-msgstr "Broj dijela"
-
-msgid "System Information"
-msgstr "Informacije o sustavu"
-
-#, python-format
-msgid "Interface: %s"
-msgstr "Sučelje: %s"
-
-#, python-format
-msgid "Size: %s"
-msgstr "Veličina: %s"
-
-msgid "Distribution"
-msgstr "Distribucija"
-
-#, python-format
-msgid "Kernel: %s"
-msgstr "Jezgra: %s"
-
-msgid "No results found"
-msgstr "Nema pronađenih rezultata"
-
-msgid "Try a different search term"
-msgstr "Pokušajte s drugim pojmom za pretraživanje"
-
-msgid "Copy content to clipboard"
-msgstr "Kopiraj sadržaj u međuspremnik"
-
-#, python-format
-msgid "... %d more line hidden"
-msgid_plural "... %d more lines hidden"
-msgstr[0] "... još %d skriveni redak"
-msgstr[1] "... još %d skrivena retka"
-msgstr[2] "... još %d skrivenih redaka"
-
-msgid "Show all"
-msgstr "Prikaži sve"
-
-msgid "Show less"
-msgstr "Prikaži manje"
-
-#, python-format
-msgid "Showing all %d line"
-msgid_plural "Showing all %d lines"
-msgstr[0] "Prikazan je %d redak"
-msgstr[1] "Prikazana su sva %d retka"
-msgstr[2] "Prikazano je svih %d redaka"
-
-msgid "No audio information available"
-msgstr "Nema dostupnih audio informacija"
-
-msgid "USB"
-msgstr "USB"
-
-msgid "PCIe"
-msgstr "PCIe"
-
-msgid "Copy device info"
-msgstr "Kopiraj informacije o uređaju"
-
-msgid "No data available"
-msgstr "Nema dostupnih podataka"
-
-msgid "No CPU information available"
-msgstr "Nema dostupnih informacija o CPU-u"
-
-msgid "Copy CPU info"
-msgstr "Kopiraj informacije o CPU-u"
-
-msgid "Bogomips"
-msgstr "Bogomips"
-
-msgid "=== Processor ==="
-msgstr "=== Procesor ==="
-
-msgid "Model:"
-msgstr "Model:"
-
-msgid "Cores/Threads:"
-msgstr "Jezgre/dretve:"
-
-msgid "Architecture:"
-msgstr "Arhitektura:"
-
-msgid "Bits:"
-msgstr "Bitovi:"
-
-msgid "Max Speed:"
-msgstr "Maksimalna brzina:"
-
-msgid "L3 Cache:"
-msgstr "L3 predmemorija:"
-
-msgid "No disk information available"
-msgstr "Nema dostupnih informacija o disku"
-
-msgid "Mounted Partitions"
-msgstr "Montirane particije"
-
-msgid "Mounted at"
-msgstr "Montirano na"
-
-msgid "No GPU information available"
-msgstr "Nema dostupnih informacija o GPU-u"
-
-msgid "No GPU devices found"
-msgstr "Nema pronađenih GPU uređaja"
-
-msgid "DPI"
-msgstr "DPI"
-
-msgid "GPU"
-msgstr "GPU"
-
-msgid "Device Type"
-msgstr "Vrsta uređaja"
-
-msgid "No memory information available"
-msgstr "Nema dostupnih informacija o memoriji"
-
-msgid "Total Memory:"
-msgstr "Ukupna memorija:"
-
-msgid "Copy memory info"
-msgstr "Kopiraj informacije o memoriji"
-
-msgid "used"
-msgstr "korišteno"
-
-msgid "ECC"
-msgstr "ECC"
-
-msgid "Swap / ZRAM"
-msgstr "Swap / ZRAM"
-
-msgid "Kernel Settings"
-msgstr "Postavke jezgre"
-
-msgid "Swappiness"
-msgstr "Swappiness"
-
-msgid "Cache Pressure"
-msgstr "Pritisak predmemorije"
-
-msgid "ZSwap"
-msgstr "ZSwap"
-
-msgid "Compressor"
-msgstr "Kompresor"
-
-msgid "Priority:"
-msgstr "Prioritet:"
-
-msgid "Compression:"
-msgstr "Komprimiranje:"
-
-msgid "Device:"
-msgstr "Uređaj:"
-
-msgid "=== Memory ==="
-msgstr "=== Memorija ==="
-
-msgid "Usage:"
-msgstr "Korištenje:"
-
-msgid "Capacity:"
-msgstr "Kapacitet:"
-
-msgid "Modules:"
-msgstr "Moduli:"
-
-msgid "Slots:"
-msgstr "Slotovi:"
-
-msgid "No network information available"
-msgstr "Nema dostupnih informacija o mreži"
-
-msgid "No network devices found"
-msgstr "Nema pronađenih mrežnih uređaja"
-
-msgid "Unknown Network Device"
-msgstr "Nepoznati mrežni uređaj"
-
-msgid "MAC"
-msgstr "MAC"
-
-msgid "IPv4"
-msgstr "IPv4"
-
-msgid "IPv6"
-msgstr "IPv6"
-
-#, python-brace-format
-msgid "Virtual Networks ({count})"
-msgstr "Virtualne mreže ({count})"
-
-msgid "Virtual"
-msgstr "Virtualno"
-
-msgid "Type:"
-msgstr "Vrsta:"
-
-msgid "Driver:"
-msgstr "Upravljački program:"
-
-msgid "MAC:"
-msgstr "MAC:"
-
-msgid "IPv4:"
-msgstr "IPv4:"
-
-msgid "IPv6:"
-msgstr "IPv6:"
-
-msgid "Speed:"
-msgstr "Brzina:"
-
-msgid "Bus ID:"
-msgstr "ID sabirnice:"
-
 msgid "=== AI Support Context ==="
 msgstr "=== Kontekst AI podrške ==="
+
+msgid "Generated"
+msgstr "Generirano"
 
 msgid "Paste this below your problem description."
 msgstr "Zalijepite ovo ispod opisa vašeg problema."
 
-msgid "[System]"
-msgstr "[Sustav]"
+msgid "System"
+msgstr "Sustav"
 
-msgid "Desktop:"
-msgstr "Radna površina:"
+msgid "Distro"
+msgstr "Distribucija"
 
-msgid "Package Manager:"
-msgstr "Upravitelj paketa:"
+msgid "Kernel"
+msgstr "Jezgra"
 
-msgid "Uptime:"
-msgstr "Vrijeme rada:"
+msgid "Desktop"
+msgstr "Radna površina"
 
-msgid "[Hardware]"
-msgstr "[Hardver]"
+msgid "Package Manager"
+msgstr "Upravitelj paketa"
 
-msgid "CPU:"
-msgstr "CPU:"
+msgid "Install Date"
+msgstr "Datum instalacije"
 
-msgid "RAM:"
-msgstr "RAM:"
+msgid "Uptime"
+msgstr "Vrijeme rada"
 
-msgid "GPU:"
-msgstr "GPU:"
+msgid "Hardware"
+msgstr "Hardver"
 
-#, python-format
-msgid "GPU#%d:"
-msgstr "GPU#%d:"
+msgid "CPU"
+msgstr "CPU"
 
-msgid "Display:"
-msgstr "Poslužitelj prikaza:"
+msgid "RAM"
+msgstr "RAM"
 
-msgid "OpenGL:"
-msgstr "OpenGL:"
+msgid "GPU"
+msgstr "GPU"
 
-msgid "Disk:"
-msgstr "Disk:"
+msgid "Display"
+msgstr "Prikaz"
 
-msgid "Root:"
-msgstr "Korijenska particija:"
+msgid "OpenGL"
+msgstr "OpenGL"
 
-msgid "Audio Server:"
-msgstr "Zvučni poslužitelj:"
+msgid "Disk"
+msgstr "Disk"
 
-msgid "Battery:"
-msgstr "Baterija:"
+msgid "Root Partition"
+msgstr "Korijenska particija"
 
-msgid "Machine:"
-msgstr "Računalo:"
+msgid "Audio Server"
+msgstr "Zvučni poslužitelj"
 
-msgid "[Network & Bluetooth]"
-msgstr "[Mreža i Bluetooth]"
+msgid "Battery"
+msgstr "Baterija"
 
-msgid "Bluetooth:"
-msgstr "Bluetooth:"
+msgid "Machine"
+msgstr "Računalo"
+
+msgid "Network & Bluetooth"
+msgstr "Mreža i Bluetooth"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
@@ -1417,14 +92,17 @@ msgstr "Wi-Fi"
 msgid "Ethernet"
 msgstr "Ethernet"
 
-msgid "[Drivers]"
-msgstr "[Upravljački programi]"
+msgid "Network"
+msgstr "Mreža"
+
+msgid "Drivers"
+msgstr "Upravljački programi"
 
 msgid "mhwd:"
 msgstr "mhwd:"
 
-msgid "Kernels:"
-msgstr "Jezgre:"
+msgid "Kernels"
+msgstr "Jezgre"
 
 msgid "[PCI Bus — lspci]"
 msgstr "[PCI sabirnica — lspci]"
@@ -1438,9 +116,6 @@ msgstr "[Nedavne pogreške — dmesg]"
 msgid "[Recent Errors — journal]"
 msgstr "[Nedavne pogreške — dnevnik]"
 
-msgid "Network & Bluetooth"
-msgstr "Mreža i Bluetooth"
-
 msgid "Wi-Fi, Ethernet, Bluetooth pairing/audio."
 msgstr "Wi-Fi, Ethernet, Bluetooth uparivanje/audio."
 
@@ -1449,6 +124,9 @@ msgstr "Grafika i prikaz"
 
 msgid "GPU drivers, hybrid graphics, scaling, multi-monitor."
 msgstr "GPU upravljački programi, hibridna grafika, skaliranje, više monitora."
+
+msgid "Audio"
+msgstr "Zvuk"
 
 msgid "Sound, microphone, PipeWire/PulseAudio."
 msgstr "Zvuk, mikrofon, PipeWire/PulseAudio."
@@ -1679,3 +357,1091 @@ msgstr "Opći problem (potpuna snimka stanja)"
 
 msgid "Anything not covered — includes full report"
 msgstr "Sve što nije obuhvaćeno — uključuje cjeloviti izvještaj"
+
+msgid "Skip to content"
+msgstr "Preskoči na sadržaj"
+
+msgid "Hardware Report"
+msgstr "Izvještaj o hardveru"
+
+msgid "Search sections..."
+msgstr "Pretraži odjeljke..."
+
+msgid "Visit BigLinux website"
+msgstr "Posjeti web-stranicu BigLinuxa"
+
+msgid "Main Navigation"
+msgstr "Glavna navigacija"
+
+msgid ""
+"View device info on Linux Hardware Database\n"
+"See driver compatibility and troubleshooting tips"
+msgstr ""
+"Pogledajte informacije o uređaju u Linux bazi podataka hardvera\n"
+"Pogledajte kompatibilnost upravljačkih programa i savjete za rješavanje "
+"problema"
+
+msgid "info"
+msgstr "informacije"
+
+msgid "Usage Overview"
+msgstr "Pregled korištenja"
+
+msgid "Memory RAM"
+msgstr "RAM memorija"
+
+msgid "Used"
+msgstr "Korišteno"
+
+msgid "Size"
+msgstr "Veličina"
+
+msgid "Free"
+msgstr "Slobodno"
+
+msgid "System Info"
+msgstr "Informacije o sustavu"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "Cache"
+msgstr "Predmemorija"
+
+msgid "Technical Details"
+msgstr "Tehnički detalji"
+
+msgid "Thread"
+msgstr "Dretva"
+
+msgid "Thread Speeds"
+msgstr "Brzine dretvi"
+
+msgid "CPU Flags"
+msgstr "CPU zastavice"
+
+msgid "CPU Vulnerabilities"
+msgstr "CPU ranjivosti"
+
+msgid "Advanced Information"
+msgstr "Napredne informacije"
+
+msgid "No graphics devices found"
+msgstr "Nema pronađenih grafičkih uređaja"
+
+msgid "Unknown GPU"
+msgstr "Nepoznati GPU"
+
+msgid "Monitors"
+msgstr "Monitori"
+
+msgid "N/A"
+msgstr "N/D"
+
+msgid "Memory Usage"
+msgstr "Korištenje memorije"
+
+msgid "Total"
+msgstr "Ukupno"
+
+msgid "General Information"
+msgstr "Opće informacije"
+
+msgid "Memory Modules"
+msgstr "Memorijski moduli"
+
+msgid "No storage drives found"
+msgstr "Nema pronađenih pogona za pohranu"
+
+msgid "Total Storage"
+msgstr "Ukupna pohrana"
+
+msgid "Storage Devices"
+msgstr "Uređaji za pohranu"
+
+msgid "Unknown Drive"
+msgstr "Nepoznati pogon"
+
+msgid "Disk Partitions"
+msgstr "Particije diska"
+
+msgid "No audio devices found"
+msgstr "Nema pronađenih audio uređaja"
+
+msgid "No network interfaces found"
+msgstr "Nema pronađenih mrežnih sučelja"
+
+#, python-brace-format
+msgid "Virtual Networks ({count})"
+msgstr "Virtualne mreže ({count})"
+
+msgid "No battery detected (Desktop system)"
+msgstr "Baterija nije otkrivena (stolno računalo)"
+
+msgid "No Bluetooth devices found"
+msgstr "Nema pronađenih Bluetooth uređaja"
+
+msgid "Connected Devices"
+msgstr "Povezani uređaji"
+
+msgid "USB Hubs & Controllers"
+msgstr "USB hubovi i kontroleri"
+
+msgid "No USB devices found"
+msgstr "Nema pronađenih USB uređaja"
+
+#, python-brace-format
+msgid "System USB Controllers ({count} device)"
+msgid_plural "System USB Controllers ({count} devices)"
+msgstr[0] "USB kontroleri sustava ({count} uređaj)"
+msgstr[1] "USB kontroleri sustava ({count} uređaja)"
+msgstr[2] "USB kontroleri sustava ({count} uređaja)"
+
+msgid "No PCI devices found"
+msgstr "Nema pronađenih PCI uređaja"
+
+#, python-brace-format
+msgid "System Controllers & Bridges ({count} device)"
+msgid_plural "System Controllers & Bridges ({count} devices)"
+msgstr[0] "Kontroleri sustava i mostovi ({count} uređaj)"
+msgstr[1] "Kontroleri sustava i mostovi ({count} uređaja)"
+msgstr[2] "Kontroleri sustava i mostovi ({count} uređaja)"
+
+msgid "No webcams found"
+msgstr "Nema pronađenih web kamera"
+
+msgid "No printers configured"
+msgstr "Nema konfiguriranih pisača"
+
+msgid "Printing"
+msgstr "Ispisuje"
+
+msgid "Disabled"
+msgstr "Onemogućeno"
+
+msgid "Idle"
+msgstr "Neaktivan"
+
+msgid "Default"
+msgstr "Zadani"
+
+msgid "Printer Details"
+msgstr "Detalji pisača"
+
+msgid "No sensors detected"
+msgstr "Nema otkrivenih senzora"
+
+msgid "System Temperatures"
+msgstr "Temperature sustava"
+
+msgid "Fan Speeds"
+msgstr "Brzine ventilatora"
+
+msgid "Detailed Sensor Data (sensors)"
+msgstr "Detaljni podaci senzora (sensors)"
+
+msgid "No additional information available"
+msgstr "Nema dostupnih dodatnih informacija"
+
+msgid "Mounted on"
+msgstr "Montirano na"
+
+msgid "Upload timed out. Please check your internet connection and try again."
+msgstr ""
+"Isteklo je vrijeme za prijenos. Provjerite internetsku vezu i pokušajte "
+"ponovno."
+
+msgid "The curl command was not found. Please install curl."
+msgstr "Naredba curl nije pronađena. Molimo instalirajte curl."
+
+msgid "Failed to upload the file. Please check your internet connection."
+msgstr "Prijenos datoteke nije uspio. Provjerite internetsku vezu."
+
+msgid "The server did not return a valid URL. Please try again."
+msgstr "Poslužitelj nije vratio valjanu URL adresu. Pokušajte ponovo."
+
+msgid ""
+"The filebin.net service is temporarily under maintenance. Please try again "
+"in a few minutes or use the HTML export option."
+msgstr ""
+"Usluga filebin.net je privremeno u održavanju. Molimo pokušajte ponovo za "
+"nekoliko minuta ili upotrijebite opciju HTML izvoza."
+
+msgid ""
+"The filebin.net server is temporarily unavailable. Please try again later or "
+"use the HTML export option."
+msgstr ""
+"Poslužitelj filebin.net trenutno nije dostupan. Pokušajte ponovo kasnije ili "
+"upotrijebite opciju HTML izvoza."
+
+msgid ""
+"The filebin.net server returned an unexpected response. Please try again "
+"later or use the HTML export option."
+msgstr ""
+"Poslužitelj filebin.net vratio je neočekivani odgovor. Pokušajte ponovo "
+"kasnije ili upotrijebite opciju HTML izvoza."
+
+#, python-brace-format
+msgid "{label}:"
+msgstr "{label}:"
+
+msgid ""
+"Upload the hardware report, without serial numbers, MAC or IP addresses, to "
+"filebin.net and print its link"
+msgstr ""
+"Prenesi izvještaj o hardveru, bez serijskih brojeva te MAC i IP adresa, na "
+"filebin.net i ispiši njegovu poveznicu"
+
+msgid ""
+"Save the hardware report, without serial numbers, MAC or IP addresses, to "
+"FILE"
+msgstr ""
+"Spremi izvještaj o hardveru, bez serijskih brojeva te MAC i IP adresa, u "
+"datoteku DATOTEKA"
+
+msgid "FILE"
+msgstr "DATOTEKA"
+
+msgid ""
+"View detailed hardware information and share diagnostic reports.\n"
+"\n"
+"Collect comprehensive system data including CPU, GPU, memory, storage, "
+"network, and more. Export reports to HTML or share online."
+msgstr ""
+"Pogledajte detaljne informacije o hardveru i dijelite dijagnostičke "
+"izvještaje.\n"
+"\n"
+"Prikupite sveobuhvatne podatke o sustavu uključujući CPU, GPU, memoriju, "
+"pohranu, mrežu i još mnogo toga. Izvezite izvještaje u HTML ili dijelite "
+"online."
+
+msgid "Special Thanks"
+msgstr "Posebna zahvalnost"
+
+#, python-brace-format
+msgid ""
+"<p>Big Hardware Info {version} - Complete Rewrite:</p><ul><li>Comprehensive "
+"hardware detection</li><li>Export to HTML with modern design</li><li>Online "
+"sharing via filebin.net</li><li>Syntax highlighting for system files</"
+"li><li>USB/PCIe device distinction</li></ul>"
+msgstr ""
+"<p>Big Hardware Info {version} – potpuno nanovo napisan:</"
+"p><ul><li>Sveobuhvatno otkrivanje hardvera</li><li>Izvoz u HTML s modernim "
+"dizajnom</li><li>Dijeljenje na mreži putem filebin.net</li><li>Isticanje "
+"sintakse za datoteke sustava</li><li>Razlikovanje USB i PCIe uređaja</li></"
+"ul>"
+
+msgid "Summary"
+msgstr "Sažetak"
+
+msgid "AI Help"
+msgstr "AI pomoć"
+
+msgid "Processor"
+msgstr "Procesor"
+
+msgid "Graphics"
+msgstr "Grafika"
+
+msgid "Webcams"
+msgstr "Web kamere"
+
+msgid "Motherboard"
+msgstr "Matična ploča"
+
+msgid "Memory"
+msgstr "Memorija"
+
+msgid "Storage"
+msgstr "Pohrana"
+
+msgid "USB Components"
+msgstr "USB komponente"
+
+msgid "PCI Devices"
+msgstr "PCI uređaji"
+
+msgid "Printers"
+msgstr "Pisači"
+
+msgid "Sensors"
+msgstr "Senzori"
+
+msgid "More Info"
+msgstr "Više informacija"
+
+msgid "Unknown Device"
+msgstr "Nepoznati uređaj"
+
+msgid "Category"
+msgstr "Kategorija"
+
+msgid "Driver"
+msgstr "Upravljački program"
+
+msgid "Kernel Module"
+msgstr "Modul jezgre"
+
+msgid "Class ID"
+msgstr "ID klase"
+
+msgid "Bus ID"
+msgstr "ID sabirnice"
+
+msgid "Chip ID"
+msgstr "ID čipa"
+
+msgid "Rev"
+msgstr "Revizija"
+
+#, python-format
+msgid "%(cores)s cores, %(threads)s threads"
+msgstr "Jezgre: %(cores)s, dretve: %(threads)s"
+
+#, python-format
+msgid "%(base)s/%(boost)s MHz (base/boost)"
+msgstr "%(base)s/%(boost)s MHz (osnovni/turbo)"
+
+#, python-format
+msgid "Max: %s MHz"
+msgstr "Maks.: %s MHz"
+
+msgid "Cores"
+msgstr "Jezgre"
+
+msgid "Architecture"
+msgstr "Arhitektura"
+
+msgid "Bits"
+msgstr "Bitovi"
+
+msgid "Speed"
+msgstr "Brzina"
+
+msgid "Generation"
+msgstr "Generacija"
+
+msgid "Process"
+msgstr "Proizvodni proces"
+
+msgid "Built"
+msgstr "Proizvedeno"
+
+msgid "Scaling"
+msgstr "Skaliranje"
+
+msgid "Type"
+msgstr "Vrsta"
+
+msgid "Family"
+msgstr "Obitelj"
+
+msgid "Model ID"
+msgstr "ID modela"
+
+msgid "Stepping"
+msgstr "Stepping"
+
+msgid "Microcode"
+msgstr "Mikrokod"
+
+msgid "Shared"
+msgstr "Dijeljeno"
+
+msgid "Vendor"
+msgstr "Dobavljač"
+
+msgid "Driver Version"
+msgstr "Verzija upravljačkog programa"
+
+msgid "Video Memory"
+msgstr "Video memorija"
+
+msgid "Active Ports"
+msgstr "Aktivni portovi"
+
+msgid "Empty Ports"
+msgstr "Prazni portovi"
+
+msgid "Monitor"
+msgstr "Monitor"
+
+msgid "Model"
+msgstr "Model"
+
+msgid "Resolution"
+msgstr "Razlučivost"
+
+msgid "Refresh Rate"
+msgstr "Frekvencija osvježavanja"
+
+msgid "Diagonal"
+msgstr "Dijagonala"
+
+msgid "Aspect Ratio"
+msgstr "Omjer stranica"
+
+msgid "Gamma"
+msgstr "Gamma"
+
+msgid "Built Year"
+msgstr "Godina proizvodnje"
+
+msgid "Max Resolution"
+msgstr "Maksimalna razlučivost"
+
+msgid "Min Resolution"
+msgstr "Minimalna razlučivost"
+
+msgid "Serial"
+msgstr "Serijski broj"
+
+msgid "Mapped"
+msgstr "Pridruženi izlaz"
+
+msgid "Version"
+msgstr "Verzija"
+
+msgid "Layers"
+msgstr "Slojevi"
+
+msgid "Device"
+msgstr "Uređaj"
+
+msgid "Device Type"
+msgstr "Vrsta uređaja"
+
+msgid "Display Server"
+msgstr "Poslužitelj za prikazivanje"
+
+msgid "With"
+msgstr "Uz"
+
+msgid "Compositor"
+msgstr "Kompozitor"
+
+msgid "Driver Loaded"
+msgstr "Upravljački program učitan"
+
+msgid "Compatibility"
+msgstr "Kompatibilnost"
+
+msgid "GLX Version"
+msgstr "GLX verzija"
+
+msgid "Direct Render"
+msgstr "Izravno renderiranje"
+
+msgid "Renderer"
+msgstr "Renderer"
+
+msgid "Platforms"
+msgstr "Platforme"
+
+msgid "Capacity"
+msgstr "Kapacitet"
+
+msgid "Modules"
+msgstr "Moduli"
+
+msgid "Slots"
+msgstr "Slotovi"
+
+msgid "Max Module Size"
+msgstr "Maksimalna veličina modula"
+
+#, python-format
+msgid "%(actual)s (Spec: %(spec)s)"
+msgstr "%(actual)s (specifikacija: %(spec)s)"
+
+msgid "Unknown"
+msgstr "Nepoznato"
+
+msgid "Slot"
+msgstr "Slot"
+
+msgid "Volts"
+msgstr "Volti"
+
+msgid "Manufacturer"
+msgstr "Proizvođač"
+
+msgid "Part Number"
+msgstr "Broj dijela"
+
+msgid "Lanes"
+msgstr "Linije"
+
+msgid "Temp"
+msgstr "Temperatura"
+
+msgid "Firmware"
+msgstr "Firmver"
+
+msgid "Hostname"
+msgstr "Naziv računala"
+
+msgid "Window Manager"
+msgstr "Upravitelj prozora"
+
+msgid "Shell"
+msgstr "Ljuska"
+
+msgid "Terminal"
+msgstr "Terminal"
+
+msgid "Init System"
+msgstr "Inicijalizacijski sustav"
+
+msgid "Session Type"
+msgstr "Vrsta sesije"
+
+msgid "Display Manager"
+msgstr "Upravitelj prikaza"
+
+msgid "Processes"
+msgstr "Procesi"
+
+msgid "Packages"
+msgstr "Paketi"
+
+msgid "Locale"
+msgstr "Regionalne postavke"
+
+msgid "BIOS Vendor"
+msgstr "Dobavljač BIOS-a"
+
+msgid "BIOS Version"
+msgstr "Verzija BIOS-a"
+
+msgid "BIOS Date"
+msgstr "Datum BIOS-a"
+
+msgid "Board Serial"
+msgstr "Serijski broj matične ploče"
+
+msgid "Charging"
+msgstr "Puni se"
+
+msgid "Discharging"
+msgstr "Prazni se"
+
+msgid "Full"
+msgstr "Puna"
+
+msgid "Not charging"
+msgstr "Ne puni se"
+
+msgid "Condition"
+msgstr "Zdravlje"
+
+msgid "Cycles"
+msgstr "Ciklusi"
+
+msgid "Voltage"
+msgstr "Napon"
+
+msgid "Min Voltage"
+msgstr "Minimalni napon"
+
+msgid "Unknown Audio Device"
+msgstr "Nepoznati audio uređaj"
+
+msgid "Unknown Network Device"
+msgstr "Nepoznati mrežni uređaj"
+
+msgid "Interface"
+msgstr "Sučelje"
+
+msgid "Unknown Bluetooth Device"
+msgstr "Nepoznati Bluetooth uređaj"
+
+msgid "Class"
+msgstr "Klasa"
+
+msgid "Mode"
+msgstr "Način"
+
+msgid "Ports"
+msgstr "Portovi"
+
+msgid "Power"
+msgstr "Potrošnja energije"
+
+msgid "Device ID"
+msgstr "ID uređaja"
+
+msgid "Bus"
+msgstr "Sabirnica"
+
+msgid "Format"
+msgstr "Format"
+
+msgid "Colorspace"
+msgstr "Prostor boja"
+
+msgid "Max FPS"
+msgstr "Maksimalni FPS"
+
+msgid "No SDIO devices detected"
+msgstr "Nema otkrivenih SDIO uređaja"
+
+msgid "SDIO"
+msgstr "SDIO"
+
+msgid "Mhwd driver"
+msgstr "Mhwd upravljački program"
+
+msgid "Mhwd kernel"
+msgstr "Mhwd jezgra"
+
+msgid "Cmdline"
+msgstr "Naredbeni redak"
+
+msgid "ACPI Interrupts"
+msgstr "ACPI prekidi"
+
+msgid "dmesg (errors)"
+msgstr "dmesg (pogreške)"
+
+msgid "journalctl (errors)"
+msgstr "journalctl (pogreške)"
+
+msgid "Collecting Administrator Data"
+msgstr "Prikupljanje administratorskih podataka"
+
+msgid "Reading the hardware details only the administrator can see..."
+msgstr "Čitanje pojedinosti o hardveru koje vidi samo administrator..."
+
+msgid "Hide"
+msgstr "Sakrij"
+
+msgid "Failed to collect admin data"
+msgstr "Prikupljanje administratorskih podataka nije uspjelo"
+
+msgid "Could not collect the data that needs administrator access."
+msgstr ""
+"Nije moguće prikupiti podatke za koje je potreban administratorski pristup."
+
+msgid "Close"
+msgstr "Zatvori"
+
+msgid "Admin Access Unavailable"
+msgstr "Administratorski pristup nije dostupan"
+
+msgid "The pkexec command is not available on this system."
+msgstr "Naredba pkexec nije dostupna na ovom sustavu."
+
+msgid "OK"
+msgstr "U redu"
+
+msgid "Copy to clipboard"
+msgstr "Kopiraj u međuspremnik"
+
+msgid "Copied to clipboard"
+msgstr "Kopirano u međuspremnik"
+
+msgid "Copy device info"
+msgstr "Kopiraj informacije o uređaju"
+
+msgid "Share Report Online"
+msgstr "Podijeli izvještaj na mreži"
+
+msgid ""
+"Your hardware report will be uploaded to filebin.net, a public file hosting "
+"service.\n"
+"\n"
+"The generated link will be publicly accessible for 7 days."
+msgstr ""
+"Vaš izvještaj o hardveru bit će prenesen na filebin.net, javnu uslugu za "
+"smještaj datoteka.\n"
+"\n"
+"Generirana poveznica bit će javno dostupna 7 dana."
+
+msgid "Export Hardware Report"
+msgstr "Izvezi izvještaj o hardveru"
+
+msgid "Your hardware report will be saved as an HTML file."
+msgstr "Vaš izvještaj o hardveru bit će spremljen kao HTML datoteka."
+
+msgid ""
+"Sensitive data (serial numbers, MAC addresses) can be included. For privacy, "
+"it's recommended to exclude them when sharing."
+msgstr ""
+"Mogu se uključiti osjetljivi podaci (serijski brojevi, MAC adrese). Radi "
+"privatnosti preporučuje se da ih ne uključujete pri dijeljenju."
+
+msgid "Include sensitive information"
+msgstr "Uključi osjetljive podatke"
+
+msgid "Cancel"
+msgstr "Otkaži"
+
+msgid "Share"
+msgstr "Podijeli"
+
+msgid "Export"
+msgstr "Izvezi"
+
+msgid "HTML files"
+msgstr "HTML datoteke"
+
+msgid "Uploading Report"
+msgstr "Prijenos izvještaja"
+
+msgid "Generating and uploading your hardware report..."
+msgstr "Stvaranje i prijenos vašeg izvještaja o hardveru..."
+
+msgid "Nothing Was Shared"
+msgstr "Ništa nije podijeljeno"
+
+msgid "Report Uploaded Successfully"
+msgstr "Izvještaj je uspješno prenesen"
+
+msgid "Your report has been uploaded. The link is available for 7 days."
+msgstr "Vaš izvještaj je prenesen. Poveznica je dostupna 7 dana."
+
+msgid "Copy URL to clipboard"
+msgstr "Kopiraj URL u međuspremnik"
+
+msgid "Tip: Click the copy button or select the URL to copy it."
+msgstr ""
+"Savjet: kliknite gumb za kopiranje ili odaberite URL da biste ga kopirali."
+
+msgid "Open in Browser"
+msgstr "Otvori u pregledniku"
+
+msgid "Upload Failed"
+msgstr "Prijenos nije uspio"
+
+msgid ""
+"Could not upload the report:\n"
+"\n"
+msgstr ""
+"Nije moguće prenijeti izvještaj:\n"
+"\n"
+
+msgid "Exporting Report"
+msgstr "Izvoz izvještaja"
+
+msgid "Collecting the hardware data and writing the report..."
+msgstr "Prikupljanje podataka o hardveru i zapisivanje izvještaja..."
+
+msgid "Export Failed"
+msgstr "Izvoz nije uspio"
+
+msgid ""
+"Could not export the report:\n"
+"\n"
+msgstr ""
+"Nije moguće izvesti izvještaj:\n"
+"\n"
+
+msgid "Report Exported"
+msgstr "Izvještaj je izvezen"
+
+msgid ""
+"Report saved successfully to:\n"
+"\n"
+msgstr ""
+"Izvještaj je uspješno spremljen u:\n"
+"\n"
+
+#, python-format
+msgid "About %s"
+msgstr "O aplikaciji %s"
+
+msgid "Categories"
+msgstr "Kategorije"
+
+msgid "Refresh hardware information (Ctrl+R)"
+msgstr "Osvježi informacije o hardveru (Ctrl+R)"
+
+msgid "Collect restricted data (requires admin)"
+msgstr "Prikupi ograničene podatke (zahtijeva administratorska prava)"
+
+msgid "Search..."
+msgstr "Pretraži..."
+
+msgid "Export Report"
+msgstr "Izvezi izvještaj"
+
+msgid "Share Online"
+msgstr "Podijeli na mreži"
+
+msgid "About"
+msgstr "O aplikaciji"
+
+msgid "Main Menu"
+msgstr "Glavni izbornik"
+
+msgid "Collecting hardware information..."
+msgstr "Prikupljanje informacija o hardveru..."
+
+msgid "This section could not be shown."
+msgstr "Ovaj odjeljak nije bilo moguće prikazati."
+
+msgid "Failed to open browser"
+msgstr "Nije moguće otvoriti preglednik"
+
+msgid "Requires Administrator"
+msgstr "Zahtijeva administratorska prava"
+
+#, python-brace-format
+msgid "Click to run as administrator and show {field}"
+msgstr "Kliknite za pokretanje kao administrator i prikaz polja {field}"
+
+msgid "Administrator Access Required"
+msgstr "Potrebna su administratorska prava"
+
+msgid ""
+"Some hardware information requires administrator privileges to access. Do "
+"you want to reload with elevated access?"
+msgstr ""
+"Za pristup nekim informacijama o hardveru potrebna su administratorska "
+"prava. Želite li ponovno učitati s administratorskim pravima?"
+
+msgid "Reload as Admin"
+msgstr "Ponovno učitaj kao administrator"
+
+msgid "Copy category data to clipboard"
+msgstr "Kopiraj podatke kategorije u međuspremnik"
+
+#, python-format
+msgid "Show prompt list (%d available)"
+msgstr "Prikaži popis upita (%d dostupno)"
+
+msgid "AI Help — Ready Prompts"
+msgstr "AI pomoć — gotovi upiti"
+
+#, python-format
+msgid ""
+"%(n)d ready prompts for common Linux desktop issues (Wi-Fi, suspend, GPU, "
+"audio, updates…). Click a row to review and copy. Replies in %(lang)s; "
+"sensitive data (MAC, IP, serial) is removed before sharing."
+msgstr ""
+"%(n)d gotovih upita za česte probleme Linux radne površine (Wi-Fi, "
+"mirovanje, GPU, zvuk, ažuriranja…). Kliknite redak za pregled i kopiranje. "
+"Odgovori na jeziku %(lang)s; osjetljivi podaci (MAC, IP, serijski broj) "
+"uklanjaju se prije dijeljenja."
+
+msgid "Filter prompts (e.g. wifi, suspend, nvidia, pacman)…"
+msgstr "Filtriraj upite (npr. wifi, mirovanje, nvidia, pacman)…"
+
+msgid "Copy prompt to clipboard"
+msgstr "Kopiraj upit u međuspremnik"
+
+msgid "Open editor / preview"
+msgstr "Otvori uređivač / pregled"
+
+#, python-format
+msgid "Edit the <fill in> placeholders, then press Copy. Reply in %(lang)s."
+msgstr ""
+"Uredite oznake <fill in>, a zatim pritisnite Kopiraj. Jezik odgovora: "
+"%(lang)s."
+
+msgid "Reset"
+msgstr "Ponovno postavi"
+
+msgid "Restore the original template"
+msgstr "Vrati izvorni predložak"
+
+msgid "Copy"
+msgstr "Kopiraj"
+
+msgid "No Bluetooth devices detected"
+msgstr "Nema otkrivenih Bluetooth uređaja"
+
+msgid "No motherboard information available"
+msgstr "Nema dostupnih informacija o matičnoj ploči"
+
+msgid "No PCI devices detected"
+msgstr "Nema PCI uređaja."
+
+msgid "Hardware Devices"
+msgstr "Hardverski uređaji"
+
+msgid "Configure printers in System Settings"
+msgstr "Konfigurirajte pisače u Postavkama sustava"
+
+msgid "No sensor data available"
+msgstr "Nema dostupnih podataka senzora"
+
+msgid ""
+"Save a complete HTML report of your hardware to share with support or keep "
+"for reference."
+msgstr ""
+"Spremite potpuni HTML izvještaj o svom hardveru kako biste ga podijelili s "
+"podrškom ili sačuvali za kasnije."
+
+msgid ""
+"Upload your hardware report to get a shareable link for forums or support "
+"tickets."
+msgstr ""
+"Prenesite svoj izvještaj o hardveru i dobit ćete poveznicu za dijeljenje na "
+"forumima ili u zahtjevima za podršku."
+
+msgid "Usage"
+msgstr "Korištenje"
+
+msgid "No system information available"
+msgstr "Nema dostupnih informacija o sustavu"
+
+msgid "Compilers"
+msgstr "Kompajleri"
+
+msgid "Flatpak Packages"
+msgstr "Flatpak paketi"
+
+msgid "Linux"
+msgstr "Linux"
+
+msgid "Top Processes"
+msgstr "Najzahtjevniji procesi"
+
+msgid "CPU Usage"
+msgstr "Korištenje CPU-a"
+
+msgid "Packages & Repositories"
+msgstr "Paketi i repozitoriji"
+
+msgid "Active Repositories"
+msgstr "Aktivni repozitoriji"
+
+#, python-brace-format
+msgid "{count} port"
+msgid_plural "{count} ports"
+msgstr[0] "{count} port"
+msgstr[1] "{count} porta"
+msgstr[2] "{count} portova"
+
+msgid "No webcams detected"
+msgstr "Nema otkrivenih web kamera"
+
+#, python-format
+msgid "Driver: %s"
+msgstr "Upravljački program: %s"
+
+#, python-format
+msgid "Search Results for \"%s\""
+msgstr "Rezultati pretrage za „%s”"
+
+msgid "System Memory"
+msgstr "Memorija sustava"
+
+msgid "System Information"
+msgstr "Informacije o sustavu"
+
+#, python-format
+msgid "Interface: %s"
+msgstr "Sučelje: %s"
+
+#, python-format
+msgid "Size: %s"
+msgstr "Veličina: %s"
+
+msgid "Distribution"
+msgstr "Distribucija"
+
+#, python-format
+msgid "Kernel: %s"
+msgstr "Jezgra: %s"
+
+msgid "No results found"
+msgstr "Nema pronađenih rezultata"
+
+msgid "Try a different search term"
+msgstr "Pokušajte s drugim pojmom za pretraživanje"
+
+msgid "Copy content to clipboard"
+msgstr "Kopiraj sadržaj u međuspremnik"
+
+#, python-format
+msgid "... %d more line hidden"
+msgid_plural "... %d more lines hidden"
+msgstr[0] "... još %d skriveni redak"
+msgstr[1] "... još %d skrivena retka"
+msgstr[2] "... još %d skrivenih redaka"
+
+msgid "Show all"
+msgstr "Prikaži sve"
+
+msgid "Show less"
+msgstr "Prikaži manje"
+
+#, python-format
+msgid "Showing all %d line"
+msgid_plural "Showing all %d lines"
+msgstr[0] "Prikazan je %d redak"
+msgstr[1] "Prikazana su sva %d retka"
+msgstr[2] "Prikazano je svih %d redaka"
+
+msgid "No audio information available"
+msgstr "Nema dostupnih audio informacija"
+
+msgid "No data available"
+msgstr "Nema dostupnih podataka"
+
+msgid "No CPU information available"
+msgstr "Nema dostupnih informacija o CPU-u"
+
+msgid "Copy CPU info"
+msgstr "Kopiraj informacije o CPU-u"
+
+msgid "No disk information available"
+msgstr "Nema dostupnih informacija o disku"
+
+msgid "Mounted Partitions"
+msgstr "Montirane particije"
+
+msgid "Mounted at"
+msgstr "Montirano na"
+
+msgid "No GPU information available"
+msgstr "Nema dostupnih informacija o GPU-u"
+
+msgid "No GPU devices found"
+msgstr "Nema pronađenih GPU uređaja"
+
+msgid "No memory information available"
+msgstr "Nema dostupnih informacija o memoriji"
+
+msgid "Total Memory"
+msgstr "Ukupna memorija"
+
+msgid "Copy memory info"
+msgstr "Kopiraj informacije o memoriji"
+
+#, python-brace-format
+msgid "{percent}% in use"
+msgstr "{percent} % zauzeto"
+
+msgid "Swap / ZRAM"
+msgstr "Swap / ZRAM"
+
+msgid "Kernel Settings"
+msgstr "Postavke jezgre"
+
+msgid "Swappiness"
+msgstr "Swappiness"
+
+msgid "Cache Pressure"
+msgstr "Pritisak predmemorije"
+
+msgid "ZSwap"
+msgstr "ZSwap"
+
+msgid "Compressor"
+msgstr "Kompresor"
+
+msgid "Priority"
+msgstr "Prioritet"
+
+msgid "Compression"
+msgstr "Komprimiranje"
+
+msgid "No network information available"
+msgstr "Nema dostupnih informacija o mreži"
+
+msgid "No network devices found"
+msgstr "Nema pronađenih mrežnih uređaja"
