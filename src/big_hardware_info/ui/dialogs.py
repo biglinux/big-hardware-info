@@ -165,12 +165,6 @@ def start_share_upload(
     cancelled = threading.Event()
     progress_dialog.connect("closed", lambda _dialog: cancelled.set())
 
-    def on_progress_response(dialog: Adw.AlertDialog, response: str) -> None:
-        if response == "close":
-            cancelled.set()
-            dialog.close()
-
-    progress_dialog.connect("response", on_progress_response)
     progress_dialog.present(window)
 
     def share_in_thread() -> None:
@@ -380,7 +374,8 @@ def export_to_html(
         _("Collecting the hardware data and writing the report..."),
         _("Cancel"),
     )
-    # Cancel, or closing the dialog, drops the report before it is written.
+    # Cancel, or closing the dialog, while the data is collected drops the report;
+    # once writing has started the file is kept.
     cancelled = threading.Event()
     progress.connect("closed", lambda _dialog: cancelled.set())
     progress.present(window)
