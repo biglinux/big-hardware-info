@@ -14,6 +14,7 @@ gi.require_version("Adw", "1")
 from gi.repository import Adw, Gdk, Gio, GLib, Graphene, Gtk
 
 from big_hardware_info import app_info
+from big_hardware_info.ai_prompts import Prompt
 from big_hardware_info.collectors import HardwareCollector
 from big_hardware_info.config import AppConfig
 from big_hardware_info.i18n import _
@@ -64,7 +65,10 @@ class MainWindow(Adw.ApplicationWindow):
         self._scroll_anchor: tuple[str, float] | None = None
         self._collecting = False
         # The last root collection, merged again into every refreshed collection.
-        self._root_data: dict[str, Any] = {}
+        self.root_data: dict[str, Any] = {}
+        # AI Help's prompts and the hardware_data they were built from: a search
+        # or a re-render reuses them, new data builds them again.
+        self.ai_prompts: tuple[dict[str, Any], list[Prompt], Prompt] | None = None
         self._admin_controller = AdminDataController(
             self,
             on_complete=self._merge_admin_data,
@@ -280,7 +284,7 @@ class MainWindow(Adw.ApplicationWindow):
             )
             dialog.add_response("close", _("Close"))
             dialog.present(self)
-        self.hardware_data = merge_root_data(data, self._root_data)
+        self.hardware_data = merge_root_data(data, self.root_data)
         logger.info("Hardware data collection complete")
         self._update_content()
         return False
@@ -304,6 +308,10 @@ class MainWindow(Adw.ApplicationWindow):
             self._show_loading()
             return
 
+        search_text = self.search_entry.get_text().lower().strip()
+        if search_text:
+            self.search_handler.show_global_results(search_text)
+            return
         section_registry.render_all(self, self._add_section)
         self._restore_scroll_position()
 
@@ -321,6 +329,9 @@ class MainWindow(Adw.ApplicationWindow):
         self._scroll_anchor = None
         top = self.content_scroll.get_vadjustment().get_value()
         for cat_id, section in self.section_widgets.items():
+            # Search results replace the sections, which then have no position.
+            if not section.get_mapped():
+                continue
             section_top = self._section_top(section)
             if section_top > top:
                 break
@@ -400,6 +411,13 @@ class MainWindow(Adw.ApplicationWindow):
         if row is None:
             return
 
+        # A category leaves the search results: the cleared search re-renders
+        # every section and lands on this one.
+        if self.search_entry.get_text().strip():
+            self._scroll_anchor = (row.cat_id, -8.0)
+            self.search_entry.set_text("")
+            return
+
         section = self.section_widgets.get(row.cat_id)
         if section is None or getattr(self, "content_scroll", None) is None:
             return
@@ -428,7 +446,7 @@ class MainWindow(Adw.ApplicationWindow):
 
     def _merge_admin_data(self, admin_data: dict[str, object]) -> None:
         """Fill the fields only root can read; a running collection merges them when it ends."""
-        self._root_data = admin_data
+        self.root_data = admin_data
         if self._collecting:
             return
         self.hardware_data = merge_root_data(self.hardware_data, admin_data)

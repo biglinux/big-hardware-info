@@ -2,18 +2,20 @@
 
 inxi's JSON carries no addresses when asked to filter them, no routes, and
 neither the shell's version nor the install date; these come from ip,
-resolvectl, uptime and pacman's log instead.
+resolvectl, /proc/uptime and pacman's log instead.
 """
 
 from __future__ import annotations
 
 import json
+import logging
 import os
 import re
 from typing import Any
 
-from .base_collector import BaseCollector
+from .base_collector import BaseCollector, CommandResults
 
+logger = logging.getLogger(__name__)
 _TIMEOUT = 5
 _LOCAL_RESOLVERS = ("127.0.0.53", "127.0.0.1")
 _ADDRESS_RE = re.compile(r"^[\d.]+$|^[0-9a-fA-F:]+$")
@@ -34,8 +36,13 @@ class HostDetailsCollector(BaseCollector):
         success, stdout, _stderr = self.run_command(["ip", "-j", "addr"], _TIMEOUT)
         if not success:
             return {}
+        try:
+            interfaces = json.loads(stdout or "[]")
+        except json.JSONDecodeError:
+            logger.warning("ip -j addr printed no JSON: %r", stdout[:200])
+            return {}
         found = {}
-        for interface in json.loads(stdout or "[]"):
+        for interface in interfaces:
             ipv4 = ipv6 = ""
             for address in interface.get("addr_info", []):
                 if address.get("family") == "inet" and not ipv4:
@@ -83,23 +90,29 @@ class HostDetailsCollector(BaseCollector):
                     servers.append(fields[1])
         return result
 
-    def system(self) -> dict[str, str]:
-        """Uptime, host name, session type, shell and install date."""
-        result = {"session_type": os.environ.get("XDG_SESSION_TYPE", "")}
-        success, stdout, _stderr = self.run_command(["uptime", "-p"], _TIMEOUT)
-        if success:
-            result["uptime"] = stdout.strip().replace("up ", "")
+    def system(self) -> dict[str, Any]:
+        """Uptime in seconds, host name, session type, shell and install date."""
+        result: dict[str, Any] = {
+            "session_type": os.environ.get("XDG_SESSION_TYPE", "")
+        }
+        uptime = self.read_file("/proc/uptime")
+        if uptime:
+            result["uptime_seconds"] = int(float(uptime.split()[0]))
         success, stdout, _stderr = self.run_command(["hostname"], _TIMEOUT)
         if success:
             result["hostname"] = stdout.strip()
         shell = os.path.basename(os.environ.get("SHELL", ""))
-        result["shell"] = shell
         if shell:
+            result["shell"] = shell
             success, stdout, _stderr = self.run_command([shell, "--version"], _TIMEOUT)
             if success and stdout:
                 result["shell"] = stdout.splitlines()[0]
-        # The first line pacman ever logged.
-        first_line = (self.read_file("/var/log/pacman.log") or "").partition("\n")[0]
+        # The first line pacman ever logged; the log grows to many megabytes.
+        try:
+            with open("/var/log/pacman.log", encoding="utf-8", errors="replace") as log:
+                first_line = log.readline()
+        except OSError:
+            first_line = ""
         match = re.match(r"\[(\d{4}-\d{2}-\d{2})", first_line)
         if match:
             result["install_date"] = match.group(1)
@@ -110,12 +123,18 @@ class HostDetailsCollector(BaseCollector):
         return stdout if success else ""
 
 
-def add_host_details(parsed: dict[str, Any], filter_sensitive: bool) -> None:
+def add_host_details(
+    parsed: dict[str, Any],
+    filter_sensitive: bool,
+    shared_results: CommandResults | None = None,
+) -> None:
     """Fill parsed inxi data with what only the running system knows.
 
     With filter_sensitive, addresses and routes stay out, as inxi -z keeps them.
+    shared_results is the running collection's, which other collectors reuse.
     """
     details = HostDetailsCollector()
+    details.shared_results = shared_results
     if "system" in parsed:
         parsed["system"].update(details.system())
     if "sensors" in parsed:

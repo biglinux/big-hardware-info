@@ -8,7 +8,12 @@ gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk
 
 from big_hardware_info.i18n import _, labeled
-from big_hardware_info.section_fields import copy_text
+from big_hardware_info.section_fields import (
+    copy_text,
+    memory_usage,
+    root_partition_usage,
+    system_summary,
+)
 from big_hardware_info.ui import builders as ui
 from big_hardware_info.ui.renderers.base import SectionRenderer
 
@@ -18,11 +23,6 @@ class SummaryRenderer(SectionRenderer):
 
     def render(self) -> None:
         """Render summary section with quick actions and system overview."""
-        gpu_data = self.data.get("gpu", {})
-        memory_data = self.data.get("memory", {})
-        system_data = self.data.get("system", {})
-        disk_usage = self.data.get("disk_usage", {})
-
         # Quick Actions row
         actions_row = ui.row(spacing=16)
         actions_row.set_homogeneous(True)
@@ -54,199 +54,73 @@ class SummaryRenderer(SectionRenderer):
 
         self.container.append(actions_row)
 
-        # Overview row - two cards side by side
         overview_row = ui.row(spacing=16)
         overview_row.set_homogeneous(True)
-
-        # Left card - Usage Overview
-        overview_row.append(self._render_usage_card(memory_data, disk_usage))
-
-        # Right card - System Info
-        overview_row.append(self._render_system_info_card(gpu_data, system_data))
-
+        overview_row.append(self._usage_card())
+        overview_row.append(self._system_card())
         self.container.append(overview_row)
 
-    def _render_usage_card(self, memory_data: dict, disk_usage: dict) -> Gtk.Box:
-        """Render the usage overview card (RAM + Partition)."""
-        card = ui.card()
+    def _usage_card(self) -> Gtk.Box:
+        """Memory and root partition usage, each with its bar."""
+        usages = (
+            (_("Memory RAM"), memory_usage(self.data.get("memory", {}))),
+            (
+                _("Root Partition"),
+                root_partition_usage(self.data.get("disk_usage", {})),
+            ),
+        )
+        copy_fields = []
+        for label, usage in usages:
+            copy_fields += [(label, usage.name), *usage.fields]
+            copy_fields.append((_("Usage"), f"{usage.percent:.1f}%"))
+        clipboard_text = copy_text(_("Usage Overview"), copy_fields)
 
-        # Header with copy button
+        card = ui.card()
         header = ui.row(spacing=8)
         title = ui.heading(_("Usage Overview"), selectable=False)
         title.set_hexpand(True)
         header.append(title)
-
-        copy_text = self._format_usage_copy(memory_data, disk_usage)
         header.append(
-            ui.copy_button(on_click=lambda b: self.copy_to_clipboard(copy_text))
+            ui.copy_button(on_click=lambda b: self.copy_to_clipboard(clipboard_text))
         )
         card.append(header)
-
-        # RAM Section
-        ram_total = memory_data.get("total", "Unknown")
-        ram_used = memory_data.get("used", "")
-        ram_percent = memory_data.get("used_percent", 0)
-
-        ram_display = str(ram_total)
-        ram_used_clean = (
-            str(ram_used).split("(")[0].strip() if "(" in str(ram_used) else ram_used
-        )
-
-        ram_row = ui.row(spacing=8)
-        ram_row.append(ui.dim_label(labeled(_("Memory RAM"))))
-        ram_row.append(ui.heading(ram_display))
-        card.append(ram_row)
-
-        # RAM details
-        details = ui.grid()
-        details.attach(ui.dim_label(_("Used"), caption=True), 0, 0, 1, 1)
-        details.attach(
-            ui.label(str(ram_used_clean) or _("N/A"), halign=Gtk.Align.START),
-            1,
-            0,
-            1,
-            1,
-        )
-        card.append(details)
-
-        # RAM progress bar
-        if isinstance(ram_percent, (int, float)) and ram_percent > 0:
-            card.append(ui.progress_bar(ram_percent / 100.0))
-
-        card.append(ui.separator())
-
-        # Partition Section
-        partition = disk_usage.get("device", "") or disk_usage.get("mount_point", "/")
-        part_size = disk_usage.get("size", "Unknown")
-        used_space = disk_usage.get("used", "Unknown")
-        free_space = disk_usage.get("available", "Unknown")
-        use_percent_str = disk_usage.get("use_percent", "0%")
-
-        used_percent = 0
-        try:
-            if use_percent_str and use_percent_str != "Unknown":
-                used_percent = float(str(use_percent_str).replace("%", "").strip())
-        except (ValueError, TypeError):
-            pass
-
-        part_row = ui.row(spacing=8)
-        part_row.append(ui.dim_label(labeled(_("Root Partition"))))
-        part_row.append(ui.heading(partition))
-        card.append(part_row)
-
-        # Partition details grid
-        part_grid = ui.grid()
-        col = 0
-        for lbl, val in [
-            (_("Size"), part_size),
-            (_("Used"), used_space),
-            (_("Free"), free_space),
-        ]:
-            part_grid.attach(ui.dim_label(lbl, caption=True), col, 0, 1, 1)
-            part_grid.attach(ui.label(val, halign=Gtk.Align.START), col + 1, 0, 1, 1)
-            col += 2
-        card.append(part_grid)
-
-        # Partition progress bar
-        if used_percent > 0:
-            card.append(ui.progress_bar(used_percent / 100.0))
-
+        for index, (label, usage) in enumerate(usages):
+            if index:
+                card.append(ui.separator())
+            name_row = ui.row(spacing=8)
+            name_row.append(ui.dim_label(labeled(label)))
+            name_row.append(ui.heading(usage.name))
+            card.append(name_row)
+            details = ui.grid()
+            for column, (name, value) in enumerate(usage.fields):
+                details.attach(ui.dim_label(name, caption=True), column * 2, 0, 1, 1)
+                details.attach(
+                    ui.label(value, halign=Gtk.Align.START), column * 2 + 1, 0, 1, 1
+                )
+            card.append(details)
+            if usage.percent > 0:
+                card.append(ui.progress_bar(usage.percent / 100.0))
         return card
 
-    def _render_system_info_card(self, gpu_data: dict, system_data: dict) -> Gtk.Box:
-        """Render the system info card (Distro, GPU, Install Date, Kernel)."""
+    def _system_card(self) -> Gtk.Box:
+        """Distribution, video, install date and kernel."""
+        fields = system_summary(self.data)
+        clipboard_text = copy_text(_("System Info"), fields)
         card = ui.card()
-
-        # Header with copy button
         header = ui.row(spacing=8)
         title = ui.heading(_("System Info"), selectable=False)
         title.set_hexpand(True)
         header.append(title)
-
-        gpus = gpu_data.get("devices", [])
-        gpu_name = (
-            gpus[0].get("model", gpus[0].get("name", "Unknown")) if gpus else "Unknown"
-        )
-        distro = system_data.get("distro", "")
-        kernel = self._get_kernel(system_data)
-        install_date = self._get_install_date(system_data)
-
-        copy_text = self._format_system_copy(distro, gpu_name, install_date, kernel)
         header.append(
-            ui.copy_button(on_click=lambda b: self.copy_to_clipboard(copy_text))
+            ui.copy_button(on_click=lambda b: self.copy_to_clipboard(clipboard_text))
         )
         card.append(header)
-
-        # Info items
-        items = [
-            (_("Distro"), distro),
-            (_("Video"), gpu_name),
-            (_("Install Date"), install_date),
-            (_("Kernel"), kernel),
-        ]
-
-        for label, value in items:
-            if value:
-                section = ui.box(vertical=True, spacing=4)
-                section.append(ui.dim_label(label, caption=True))
-                val_lbl = ui.label(
-                    value,
-                    css_classes=["heading"],
-                    halign=Gtk.Align.START,
-                    wrap=True,
-                    selectable=True,
-                    xalign=0,
-                )
-                section.append(val_lbl)
-                card.append(section)
-
+        for label, value in fields:
+            section = ui.box(vertical=True, spacing=4)
+            section.append(ui.dim_label(label, caption=True))
+            value_label = ui.heading(value)
+            value_label.set_wrap(True)
+            value_label.set_xalign(0)
+            section.append(value_label)
+            card.append(section)
         return card
-
-    def _get_kernel(self, system_data: dict) -> str:
-        """Get kernel version from data."""
-        kernel_data = self.data.get("kernel", {})
-        kernel = kernel_data.get("version", "") if isinstance(kernel_data, dict) else ""
-        return kernel or system_data.get("kernel", "Unknown")
-
-    def _get_install_date(self, system_data: dict) -> str:
-        """Get install date from data."""
-        install_data = self.data.get("install_date", {})
-        date = (
-            install_data.get("estimate", "") if isinstance(install_data, dict) else ""
-        )
-        return date or system_data.get("install_date", "")
-
-    def _format_usage_copy(self, memory: dict, disk: dict) -> str:
-        """Format usage data for clipboard."""
-        percent = memory.get("used_percent")
-        return copy_text(
-            _("Usage Overview"),
-            [
-                (_("Memory RAM"), memory.get("total", "")),
-                (_("Used"), memory.get("used", "")),
-                (
-                    _("Usage"),
-                    f"{percent}%" if isinstance(percent, (int, float)) else "",
-                ),
-                (
-                    _("Root Partition"),
-                    disk.get("device") or disk.get("mount_point", ""),
-                ),
-                (_("Size"), disk.get("size", "")),
-                (_("Used"), disk.get("used", "")),
-                (_("Free"), disk.get("available", "")),
-                (_("Usage"), disk.get("use_percent", "")),
-            ],
-        )
-
-    def _format_system_copy(self, distro: str, gpu: str, date: str, kernel: str) -> str:
-        """Format system info for clipboard."""
-        return copy_text(
-            _("System Info"),
-            [
-                (_("Distro"), distro),
-                (_("Video"), gpu),
-                (_("Install Date"), date),
-                (_("Kernel"), kernel),
-            ],
-        )

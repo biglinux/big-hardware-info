@@ -103,17 +103,17 @@ msgstr "mhwd:"
 msgid "Kernels"
 msgstr "Ytimet"
 
-msgid "[PCI Bus — lspci]"
-msgstr "[PCI-väylä — lspci]"
+msgid "[PCI bus: lspci]"
+msgstr "[PCI-väylä: lspci]"
 
-msgid "[USB Bus — lsusb]"
-msgstr "[USB-väylä — lsusb]"
+msgid "[USB bus: lsusb]"
+msgstr "[USB-väylä: lsusb]"
 
-msgid "[Recent Errors — dmesg]"
-msgstr "[Viimeisimmät virheet — dmesg]"
+msgid "[Recent errors: dmesg]"
+msgstr "[Viimeisimmät virheet: dmesg]"
 
-msgid "[Recent Errors — journal]"
-msgstr "[Viimeisimmät virheet — journal]"
+msgid "[Recent errors: journal]"
+msgstr "[Viimeisimmät virheet: journal]"
 
 msgid "Wi-Fi, Ethernet, Bluetooth pairing/audio."
 msgstr "Wi-Fi, Ethernet, Bluetooth-paritus/ääni."
@@ -352,8 +352,8 @@ msgstr "Ei käynnisty, ei oikeuksia, väärä teema, ei GPU:ta"
 msgid "Generic issue (full snapshot)"
 msgstr "Yleinen ongelma (täysi tilannekuva)"
 
-msgid "Anything not covered — includes full report"
-msgstr "Kaikki muu – sisältää täydellisen raportin"
+msgid "Anything not covered, with the full report"
+msgstr "Kaikki muu, mukana täydellinen raportti"
 
 msgid "Skip to content"
 msgstr "Siirry sisältöön"
@@ -691,9 +691,6 @@ msgstr "Kategoria"
 
 msgid "Driver"
 msgstr "Ohjain"
-
-msgid "Kernel Module"
-msgstr "Ydinmoduuli"
 
 msgid "Class ID"
 msgstr "Luokan tunnus"
@@ -1243,8 +1240,8 @@ msgstr "Kopioi kategorian tiedot leikepöydälle"
 msgid "Show prompt list (%d available)"
 msgstr "Näytä kehoteluettelo (%d saatavilla)"
 
-msgid "AI Help — Ready Prompts"
-msgstr "Tekoälyapu — valmiit kehotteet"
+msgid "AI Help: ready prompts"
+msgstr "Tekoälyapu: valmiit kehotteet"
 
 #, python-format
 msgid ""
@@ -1402,3 +1399,21 @@ msgstr "{percent} % käytössä"
 
 msgid "No network information available"
 msgstr "Verkkotietoja ei ole saatavilla"
+
+#, python-brace-format
+msgid "{device} on the Linux Hardware Database"
+msgstr "{device} Linux-laitetietokannassa"
+
+#, python-brace-format
+msgid "Fan {number}"
+msgstr "Tuuletin {number}"
+
+#, python-brace-format
+msgid "{days} day, {hours} h {minutes} min"
+msgid_plural "{days} days, {hours} h {minutes} min"
+msgstr[0] "{days} päivä, {hours} h {minutes} min"
+msgstr[1] "{days} päivää, {hours} h {minutes} min"
+
+#, python-brace-format
+msgid "{hours} h {minutes} min"
+msgstr "{hours} h {minutes} min"

@@ -103,17 +103,17 @@ msgstr "mhwd:"
 msgid "Kernels"
 msgstr "Çekirdekler"
 
-msgid "[PCI Bus — lspci]"
-msgstr "[PCI Veriyolu — lspci]"
+msgid "[PCI bus: lspci]"
+msgstr "[PCI Veriyolu: lspci]"
 
-msgid "[USB Bus — lsusb]"
-msgstr "[USB Veriyolu — lsusb]"
+msgid "[USB bus: lsusb]"
+msgstr "[USB Veriyolu: lsusb]"
 
-msgid "[Recent Errors — dmesg]"
-msgstr "[Son Hatalar — dmesg]"
+msgid "[Recent errors: dmesg]"
+msgstr "[Son Hatalar: dmesg]"
 
-msgid "[Recent Errors — journal]"
-msgstr "[Son Hatalar — günlük]"
+msgid "[Recent errors: journal]"
+msgstr "[Son Hatalar: günlük]"
 
 msgid "Wi-Fi, Ethernet, Bluetooth pairing/audio."
 msgstr "Wi-Fi, Ethernet, Bluetooth eşleştirme/ses."
@@ -349,8 +349,8 @@ msgstr "Başlatılamıyor, izin yok, yanlış tema, GPU yok"
 msgid "Generic issue (full snapshot)"
 msgstr "Genel sorun (tam sistem dökümü)"
 
-msgid "Anything not covered — includes full report"
-msgstr "Kapsam dışındaki her şey - tam raporu içerir"
+msgid "Anything not covered, with the full report"
+msgstr "Kapsam dışındaki her şey, tam raporla birlikte"
 
 msgid "Skip to content"
 msgstr "İçeriğe geç"
@@ -686,9 +686,6 @@ msgstr "Kategori"
 
 msgid "Driver"
 msgstr "Sürücü"
-
-msgid "Kernel Module"
-msgstr "Çekirdek Modülü"
 
 msgid "Class ID"
 msgstr "Sınıf Kimliği"
@@ -1236,8 +1233,8 @@ msgstr "Kategori verilerini panoya kopyala"
 msgid "Show prompt list (%d available)"
 msgstr "İstem listesini göster (%d mevcut)"
 
-msgid "AI Help — Ready Prompts"
-msgstr "AI Yardımı — Hazır İstemler"
+msgid "AI Help: ready prompts"
+msgstr "AI Yardımı: Hazır İstemler"
 
 #, python-format
 msgid ""
@@ -1392,3 +1389,20 @@ msgstr "%{percent} kullanımda"
 
 msgid "No network information available"
 msgstr "Ağ bilgisi mevcut değil"
+
+#, python-brace-format
+msgid "{device} on the Linux Hardware Database"
+msgstr "Linux Donanım Veritabanında {device}"
+
+#, python-brace-format
+msgid "Fan {number}"
+msgstr "Fan {number}"
+
+#, python-brace-format
+msgid "{days} day, {hours} h {minutes} min"
+msgid_plural "{days} days, {hours} h {minutes} min"
+msgstr[0] "{days} gün, {hours} sa {minutes} dk"
+
+#, python-brace-format
+msgid "{hours} h {minutes} min"
+msgstr "{hours} sa {minutes} dk"

@@ -72,46 +72,12 @@ def icon_from_file(icon_path: Path, size: int = 16) -> Gtk.Image:
     return image
 
 
-def create_icon_image(
-    icon_name: str, size: int = 16, use_fallback: bool = True
-) -> Gtk.Image:
-    """
-    Create a Gtk.Image widget for the specified icon.
-
-    This function attempts to load bundled icons first, and falls back
-    to system icon theme if the icon is not found and fallback is enabled.
-
-    Args:
-        icon_name: Icon name (e.g., "cpu-symbolic")
-        size: Pixel size for the icon (default: 16)
-        use_fallback: If True, use system icon theme as fallback (default: True)
-
-    Returns:
-        Gtk.Image widget displaying the icon
-
-    Examples:
-        >>> icon = create_icon_image("cpu-symbolic", 24)
-        >>> icon = create_icon_image("video-display-symbolic")
-        >>> icon = create_icon_image("custom-icon", use_fallback=False)
-    """
-    # Remove .svg extension if present (for consistency)
+def create_icon_image(icon_name: str, size: int = 16) -> Gtk.Image:
+    """The bundled icon icon_name ("cpu-symbolic"), or the theme's when none is bundled."""
     icon_name_clean = icon_name.replace(".svg", "")
-
-    # Try to find bundled icon
     icon_path = get_icon_path(icon_name_clean)
-
     if icon_path is not None:
-        # Load from bundled icon
         return icon_from_file(icon_path, size)
-
-    # Fallback to system icon theme
-    if use_fallback:
-        image = Gtk.Image.new_from_icon_name(icon_name_clean)
-        image.set_pixel_size(size)
-        return image
-
-    # No icon found and fallback disabled
-    # Return a placeholder image
-    image = Gtk.Image.new_from_icon_name("image-missing")
+    image = Gtk.Image.new_from_icon_name(icon_name_clean)
     image.set_pixel_size(size)
     return image

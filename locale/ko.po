@@ -103,17 +103,17 @@ msgstr "mhwd:"
 msgid "Kernels"
 msgstr "커널"
 
-msgid "[PCI Bus — lspci]"
-msgstr "[PCI 버스 — lspci]"
+msgid "[PCI bus: lspci]"
+msgstr "[PCI 버스: lspci]"
 
-msgid "[USB Bus — lsusb]"
-msgstr "[USB 버스 — lsusb]"
+msgid "[USB bus: lsusb]"
+msgstr "[USB 버스: lsusb]"
 
-msgid "[Recent Errors — dmesg]"
-msgstr "[최근 오류 — dmesg]"
+msgid "[Recent errors: dmesg]"
+msgstr "[최근 오류: dmesg]"
 
-msgid "[Recent Errors — journal]"
-msgstr "[최근 오류 — 저널]"
+msgid "[Recent errors: journal]"
+msgstr "[최근 오류: 저널]"
 
 msgid "Wi-Fi, Ethernet, Bluetooth pairing/audio."
 msgstr "Wi-Fi, 이더넷, 블루투스 페어링/오디오."
@@ -343,8 +343,8 @@ msgstr "실행되지 않음, 권한 없음, 잘못된 테마, GPU 없음"
 msgid "Generic issue (full snapshot)"
 msgstr "일반적인 문제 (전체 스냅샷)"
 
-msgid "Anything not covered — includes full report"
-msgstr "그 밖의 모든 문제 — 전체 보고서 포함"
+msgid "Anything not covered, with the full report"
+msgstr "그 밖의 모든 문제, 전체 보고서 포함"
 
 msgid "Skip to content"
 msgstr "본문으로 건너뛰기"
@@ -676,9 +676,6 @@ msgstr "카테고리"
 
 msgid "Driver"
 msgstr "드라이버"
-
-msgid "Kernel Module"
-msgstr "커널 모듈"
 
 msgid "Class ID"
 msgstr "클래스 ID"
@@ -1224,8 +1221,8 @@ msgstr "카테고리 데이터를 클립보드에 복사"
 msgid "Show prompt list (%d available)"
 msgstr "프롬프트 목록 표시 (%d개)"
 
-msgid "AI Help — Ready Prompts"
-msgstr "AI 도움말 — 미리 만든 프롬프트"
+msgid "AI Help: ready prompts"
+msgstr "AI 도움말: 미리 만든 프롬프트"
 
 #, python-format
 msgid ""
@@ -1380,3 +1377,20 @@ msgstr "{percent}% 사용 중"
 
 msgid "No network information available"
 msgstr "네트워크 정보가 없습니다"
+
+#, python-brace-format
+msgid "{device} on the Linux Hardware Database"
+msgstr "Linux 하드웨어 데이터베이스의 {device}"
+
+#, python-brace-format
+msgid "Fan {number}"
+msgstr "팬 {number}"
+
+#, python-brace-format
+msgid "{days} day, {hours} h {minutes} min"
+msgid_plural "{days} days, {hours} h {minutes} min"
+msgstr[0] "{days}일 {hours}시간 {minutes}분"
+
+#, python-brace-format
+msgid "{hours} h {minutes} min"
+msgstr "{hours}시간 {minutes}분"

@@ -162,12 +162,6 @@ def start_share_upload(
     cancelled = threading.Event()
     progress_dialog.connect("closed", lambda _dialog: cancelled.set())
 
-    def on_progress_response(dialog: Adw.AlertDialog, response: str) -> None:
-        if response == "close":
-            cancelled.set()
-            dialog.close()
-
-    progress_dialog.connect("response", on_progress_response)
     progress_dialog.present(window)
 
     def share_in_thread() -> None:
@@ -229,8 +223,9 @@ def _resolve_export_data(
 ) -> dict[str, Any] | None:
     """Return the data to export: a filtered re-collection, or the root merge.
 
-    Runs in a worker thread. None when the person dismissed the
-    administrator prompt, which cancels the export or share.
+    Runs in a worker thread. Root data the lock button already read is used
+    without asking again. None when the person dismissed the administrator
+    prompt, which cancels the export or share.
     """
     if filter_sensitive:
         from big_hardware_info.ai_context import redact_identifiers
@@ -248,9 +243,13 @@ def _resolve_export_data(
         parsed_filtered = parser.parse_full(filtered_inxi["data"])
         add_host_details(parsed_filtered, filter_sensitive=True)
         export_data = dict(window.hardware_data)
-        export_data.update(parsed_filtered)
+        # Root fills fields, memory modules among them, the user's run cannot read;
+        # redaction then drops the serials and UUIDs it brought.
+        export_data.update(merge_root_data(parsed_filtered, window.root_data))
         return redact_identifiers(export_data)
 
+    if window.root_data:
+        return window.hardware_data
     outcome, root_data = collect_root_data()
     if outcome is RootCollection.CANCELLED:
         return None
@@ -372,7 +371,8 @@ def export_to_html(
         _("Collecting the hardware data and writing the report..."),
         _("Cancel"),
     )
-    # Cancel, or closing the dialog, drops the report before it is written.
+    # Cancel, or closing the dialog, while the data is collected drops the report;
+    # once writing has started the file is kept.
     cancelled = threading.Event()
     progress.connect("closed", lambda _dialog: cancelled.set())
     progress.present(window)

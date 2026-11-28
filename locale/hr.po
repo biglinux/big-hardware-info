@@ -104,17 +104,17 @@ msgstr "mhwd:"
 msgid "Kernels"
 msgstr "Jezgre"
 
-msgid "[PCI Bus — lspci]"
-msgstr "[PCI sabirnica — lspci]"
+msgid "[PCI bus: lspci]"
+msgstr "[PCI sabirnica: lspci]"
 
-msgid "[USB Bus — lsusb]"
-msgstr "[USB sabirnica — lsusb]"
+msgid "[USB bus: lsusb]"
+msgstr "[USB sabirnica: lsusb]"
 
-msgid "[Recent Errors — dmesg]"
-msgstr "[Nedavne pogreške — dmesg]"
+msgid "[Recent errors: dmesg]"
+msgstr "[Nedavne pogreške: dmesg]"
 
-msgid "[Recent Errors — journal]"
-msgstr "[Nedavne pogreške — dnevnik]"
+msgid "[Recent errors: journal]"
+msgstr "[Nedavne pogreške: dnevnik]"
 
 msgid "Wi-Fi, Ethernet, Bluetooth pairing/audio."
 msgstr "Wi-Fi, Ethernet, Bluetooth uparivanje/audio."
@@ -355,8 +355,8 @@ msgstr "Neće se pokrenuti, nema dozvola, pogrešna tema, nema GPU-a"
 msgid "Generic issue (full snapshot)"
 msgstr "Opći problem (potpuna snimka stanja)"
 
-msgid "Anything not covered — includes full report"
-msgstr "Sve što nije obuhvaćeno — uključuje cjeloviti izvještaj"
+msgid "Anything not covered, with the full report"
+msgstr "Sve ostalo, s cjelovitim izvještajem"
 
 msgid "Skip to content"
 msgstr "Preskoči na sadržaj"
@@ -699,9 +699,6 @@ msgstr "Kategorija"
 
 msgid "Driver"
 msgstr "Upravljački program"
-
-msgid "Kernel Module"
-msgstr "Modul jezgre"
 
 msgid "Class ID"
 msgstr "ID klase"
@@ -1250,8 +1247,8 @@ msgstr "Kopiraj podatke kategorije u međuspremnik"
 msgid "Show prompt list (%d available)"
 msgstr "Prikaži popis upita (%d dostupno)"
 
-msgid "AI Help — Ready Prompts"
-msgstr "AI pomoć — gotovi upiti"
+msgid "AI Help: ready prompts"
+msgstr "AI pomoć: gotovi upiti"
 
 #, python-format
 msgid ""
@@ -1412,3 +1409,22 @@ msgstr "{percent} % zauzeto"
 
 msgid "No network information available"
 msgstr "Nema dostupnih informacija o mreži"
+
+#, python-brace-format
+msgid "{device} on the Linux Hardware Database"
+msgstr "{device} u Linux bazi podataka hardvera"
+
+#, python-brace-format
+msgid "Fan {number}"
+msgstr "Ventilator {number}"
+
+#, python-brace-format
+msgid "{days} day, {hours} h {minutes} min"
+msgid_plural "{days} days, {hours} h {minutes} min"
+msgstr[0] "{days} dan, {hours} h {minutes} min"
+msgstr[1] "{days} dana, {hours} h {minutes} min"
+msgstr[2] "{days} dana, {hours} h {minutes} min"
+
+#, python-brace-format
+msgid "{hours} h {minutes} min"
+msgstr "{hours} h {minutes} min"

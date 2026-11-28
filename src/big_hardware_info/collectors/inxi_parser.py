@@ -980,7 +980,7 @@ class InxiParser:
                     and speed > 0
                 ):
                     result["fans"].append(
-                        {"name": key.replace("fan-", "Fan "), "speed": speed}
+                        {"number": key.removeprefix("fan-"), "speed": speed}
                     )
 
         return result
@@ -999,7 +999,6 @@ class InxiParser:
 
             if "Processes" in cleaned:
                 result["processes"] = str(cleaned.get("Processes", ""))
-                result["uptime"] = cleaned.get("uptime", "")
                 result["power_states"] = cleaned.get("states", "")
                 result["suspend_mode"] = cleaned.get("suspend", "")
                 result["hibernate_mode"] = cleaned.get("hibernate", "")
@@ -1131,20 +1130,19 @@ class InxiParser:
         for item in items:
             cleaned = self._clean_item(item)
 
-            # Hub entry
+            # "Hub-1: 1-0:1": the value is the bus ID.
             if "Hub" in cleaned:
                 hub = {
-                    "name": cleaned.get("Hub", ""),
+                    "bus_id": cleaned.get("Hub", ""),
                     "info": cleaned.get("info", ""),
                     "ports": cleaned.get("ports", ""),
                     **self._usb_link(cleaned),
                 }
                 result["hubs"].append(hub)
 
-            # Device entry
             elif "Device" in cleaned:
                 device = {
-                    "name": cleaned.get("Device", ""),
+                    "bus_id": cleaned.get("Device", ""),
                     "info": cleaned.get("info", ""),
                     "type": cleaned.get("type", ""),
                     "driver": cleaned.get("driver", ""),

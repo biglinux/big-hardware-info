@@ -25,7 +25,7 @@ INXI_BASE_COMMAND = [
 INXI_JSON_OUTPUT_ARGS = ["--output", "json", "--output-file", "print"]
 
 
-def _build_inxi_command(
+def build_inxi_command(
     report_args: list[str], filter_sensitive: bool = False
 ) -> list[str]:
     command = [*INXI_BASE_COMMAND, *report_args]
@@ -40,8 +40,8 @@ def _build_inxi_command(
 # -y 80 pins width so inxi never tries to probe terminal size (would block
 # without a tty). -v8 already implies -a, so drop the redundant flag to keep
 # the command surface small.
-INXI_COMMAND = _build_inxi_command(["-Fxxx", "-v8"])
-INXI_COMMAND_FILTERED = _build_inxi_command(["-Fxxx", "-v8"], filter_sensitive=True)
+INXI_COMMAND = build_inxi_command(["-Fxxx", "-v8"])
+INXI_COMMAND_FILTERED = build_inxi_command(["-Fxxx", "-v8"], filter_sensitive=True)
 
 
 INXI_SECTION_FALLBACKS = (
@@ -66,7 +66,7 @@ INXI_SECTION_FALLBACKS = (
 )
 
 
-def _looks_like_inxi_failure(stdout: str) -> bool:
+def looks_like_inxi_failure(stdout: str) -> bool:
     """Return True if stdout is inxi diagnostic text, not JSON.
 
     inxi often prints human-readable messages (IRC-client warnings, option
@@ -83,7 +83,7 @@ def _json_or_error(success: bool, stdout: str, stderr: str) -> tuple[Any, str]:
     """inxi's parsed JSON, or None and why there is none."""
     if not (success and stdout):
         return None, stderr or "inxi command failed without output"
-    if _looks_like_inxi_failure(stdout):
+    if looks_like_inxi_failure(stdout):
         return None, f"inxi returned diagnostic text instead of JSON: {stdout[:200]}"
     try:
         return json.loads(stdout), ""
@@ -130,7 +130,7 @@ class InxiCollector(BaseCollector):
         logger.info("Trying fallback inxi command with simpler options")
         data, fallback_error = _json_or_error(
             *self.run_command(
-                _build_inxi_command(["-Fxxx"], filter_sensitive), timeout=30
+                build_inxi_command(["-Fxxx"], filter_sensitive), timeout=30
             )
         )
         if data is not None:
@@ -150,12 +150,10 @@ class InxiCollector(BaseCollector):
         failed_sections = []
 
         for name, report_args in INXI_SECTION_FALLBACKS:
-            command = _build_inxi_command(
-                report_args, filter_sensitive=filter_sensitive
-            )
+            command = build_inxi_command(report_args, filter_sensitive=filter_sensitive)
             success, stdout, stderr = self.run_command(command, timeout=10)
 
-            if success and stdout and not _looks_like_inxi_failure(stdout):
+            if success and stdout and not looks_like_inxi_failure(stdout):
                 try:
                     section_data = json.loads(stdout)
                 except json.JSONDecodeError as e:

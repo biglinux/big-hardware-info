@@ -23,8 +23,8 @@ from gi.repository import Adw, GLib
 
 from big_hardware_info.collectors.inxi_collector import (
     InxiCollector,
-    _build_inxi_command,
-    _looks_like_inxi_failure,
+    build_inxi_command,
+    looks_like_inxi_failure,
 )
 from big_hardware_info.collectors.inxi_parser import InxiParser
 from big_hardware_info.i18n import _
@@ -42,7 +42,7 @@ INXI_ROOT_COMMAND = [
     PKEXEC,
     "--disable-internal-agent",
     "/usr/bin/inxi",
-    *_build_inxi_command(["-Fxxx", "-v8"])[1:],
+    *build_inxi_command(["-Fxxx", "-v8"])[1:],
 ]
 
 # pkexec(1): 126 when the person dismissed the authentication dialog,
@@ -81,7 +81,7 @@ def collect_root_data() -> tuple[RootCollection, dict[str, Any] | None]:
         logger.warning("pkexec inxi exited with %s: %s", returncode, stderr[:200])
         return RootCollection.FAILED, None
 
-    if _looks_like_inxi_failure(stdout):
+    if looks_like_inxi_failure(stdout):
         logger.warning("pkexec inxi returned non-JSON output: %r", stdout[:200])
         return RootCollection.FAILED, None
     try:

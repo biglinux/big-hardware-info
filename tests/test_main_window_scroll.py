@@ -2,14 +2,26 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
+
 import pytest
 
 pytestmark = pytest.mark.gtk
 
+MARKER = "<superuser required>"
+# Root reads values where the user run had the "Requires Administrator" pill,
+# so the Motherboard card changes height.
+ROOT = {
+    "machine": {
+        "serial": "SYS-1",
+        "mobo_serial": "M80-GA020000105",
+        "uuid": "3b006b9c-caa0-0000-0000-000000000000",
+    }
+}
 
-def test_root_merge_keeps_reading_position(
-    tmp_path, monkeypatch: pytest.MonkeyPatch
-) -> None:
+
+def _run_window(tmp_path, monkeypatch: pytest.MonkeyPatch, start: Callable) -> None:
+    """Show the window on fixed data and call start(app, window) once it rendered."""
     import gi
 
     gi.require_version("Gtk", "4.0")
@@ -21,13 +33,12 @@ def test_root_merge_keeps_reading_position(
     from big_hardware_info.ui import MainWindow
 
     monkeypatch.setattr("gi.repository.GLib.get_user_config_dir", lambda: str(tmp_path))
-    marker = "<superuser required>"
     machine = {
         "mobo": "ASRock",
         "type": "Desktop",
-        "serial": marker,
-        "mobo_serial": marker,
-        "uuid": marker,
+        "serial": MARKER,
+        "mobo_serial": MARKER,
+        "uuid": MARKER,
     }
     monkeypatch.setattr(
         HardwareCollector,
@@ -37,16 +48,6 @@ def test_root_merge_keeps_reading_position(
             "cpu": {"model": "CPU"},
         },
     )
-    # Root reads values where the user run had the "Requires Administrator"
-    # pill, so the Motherboard card above the reader changes height.
-    root = {
-        "machine": {
-            "serial": "SYS-1",
-            "mobo_serial": "M80-GA020000105",
-            "uuid": "3b006b9c-caa0-0000-0000-000000000000",
-        }
-    }
-    result: dict[str, float] = {}
 
     class _App(Adw.Application):
         def __init__(self) -> None:
@@ -59,32 +60,107 @@ def test_root_merge_keeps_reading_position(
             window = MainWindow(application=self, config=AppConfig())
             window.set_default_size(900, 500)
             window.present()
-            vadj = window.content_scroll.get_vadjustment()
+            GLib.timeout_add(1500, lambda: start(self, window) and False)
 
-            def scroll_to_sensors() -> bool:
-                vadj.set_value(
-                    window._section_top(window.section_widgets["sensors"]) + 40
-                )
-                result["before"] = window.section_widgets["machine"].get_height()
-                GLib.timeout_add(300, merge)
-                return False
+    _App().run([])
 
-            def merge() -> bool:
-                window._merge_admin_data(root)
-                GLib.timeout_add(1000, check)
-                return False
 
-            def check() -> bool:
+def test_root_merge_keeps_reading_position(
+    tmp_path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from gi.repository import GLib
+
+    result: dict[str, float] = {}
+
+    def start(app, window) -> None:
+        vadj = window.content_scroll.get_vadjustment()
+        vadj.set_value(window._section_top(window.section_widgets["sensors"]) + 40)
+        result["before"] = window.section_widgets["machine"].get_height()
+
+        def merge() -> bool:
+            window._merge_admin_data(ROOT)
+            GLib.timeout_add(1000, check)
+            return False
+
+        def check() -> bool:
+            try:
                 result["after"] = window.section_widgets["machine"].get_height()
                 result["offset"] = vadj.get_value() - window._section_top(
                     window.section_widgets["sensors"]
                 )
-                self.quit()
-                return False
+            finally:
+                app.quit()
+            return False
 
-            GLib.timeout_add(1500, scroll_to_sensors)
+        GLib.timeout_add(300, merge)
 
-    _App().run([])
+    _run_window(tmp_path, monkeypatch, start)
 
     assert result["after"] != result["before"]
     assert result["offset"] == pytest.approx(40, abs=1)
+
+
+def test_root_merge_keeps_search_results(
+    tmp_path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from gi.repository import GLib
+
+    result: dict[str, object] = {}
+
+    def start(app, window) -> None:
+        window.search_entry.set_text("asrock")
+
+        def merge() -> bool:
+            window._merge_admin_data(ROOT)
+            GLib.timeout_add(500, check)
+            return False
+
+        def check() -> bool:
+            try:
+                header = window.content_container.get_first_child()
+                result["heading"] = header.get_last_child().get_label()
+                result["scroll"] = window.content_scroll.get_vadjustment().get_value()
+            finally:
+                app.quit()
+            return False
+
+        GLib.timeout_add(600, merge)
+
+    _run_window(tmp_path, monkeypatch, start)
+
+    assert "asrock" in result["heading"]
+    assert result["scroll"] == 0
+
+
+def test_category_leaves_search(tmp_path, monkeypatch: pytest.MonkeyPatch) -> None:
+    from gi.repository import GLib
+
+    result: dict[str, float] = {}
+
+    def start(app, window) -> None:
+        window.search_entry.set_text("asrock")
+
+        def choose() -> bool:
+            row = window.category_list.get_first_child()
+            while row.cat_id != "sensors":
+                row = row.get_next_sibling()
+            window.category_list.select_row(row)
+            GLib.timeout_add(1000, check)
+            return False
+
+        def check() -> bool:
+            try:
+                section = window.section_widgets["sensors"]
+                result["offset"] = (
+                    window.content_scroll.get_vadjustment().get_value()
+                    - window._section_top(section)
+                )
+            finally:
+                app.quit()
+            return False
+
+        GLib.timeout_add(600, choose)
+
+    _run_window(tmp_path, monkeypatch, start)
+
+    assert result["offset"] == pytest.approx(-8, abs=1)

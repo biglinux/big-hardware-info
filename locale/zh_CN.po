@@ -103,17 +103,17 @@ msgstr "mhwd："
 msgid "Kernels"
 msgstr "内核"
 
-msgid "[PCI Bus — lspci]"
-msgstr "[PCI 总线 — lspci]"
+msgid "[PCI bus: lspci]"
+msgstr "[PCI 总线：lspci]"
 
-msgid "[USB Bus — lsusb]"
-msgstr "[USB 总线 — lsusb]"
+msgid "[USB bus: lsusb]"
+msgstr "[USB 总线：lsusb]"
 
-msgid "[Recent Errors — dmesg]"
-msgstr "[最近错误 — dmesg]"
+msgid "[Recent errors: dmesg]"
+msgstr "[最近错误：dmesg]"
 
-msgid "[Recent Errors — journal]"
-msgstr "[最近错误 — 日志]"
+msgid "[Recent errors: journal]"
+msgstr "[最近错误：日志]"
 
 msgid "Wi-Fi, Ethernet, Bluetooth pairing/audio."
 msgstr "Wi-Fi、以太网、蓝牙配对/音频。"
@@ -343,8 +343,8 @@ msgstr "无法启动、没有权限、主题错误、无法使用 GPU"
 msgid "Generic issue (full snapshot)"
 msgstr "一般问题（完整快照）"
 
-msgid "Anything not covered — includes full report"
-msgstr "其他未涵盖的问题 — 附完整报告"
+msgid "Anything not covered, with the full report"
+msgstr "其他未涵盖的问题，附完整报告"
 
 msgid "Skip to content"
 msgstr "跳到内容"
@@ -666,9 +666,6 @@ msgstr "类别"
 
 msgid "Driver"
 msgstr "驱动程序"
-
-msgid "Kernel Module"
-msgstr "内核模块"
 
 msgid "Class ID"
 msgstr "类别 ID"
@@ -1211,8 +1208,8 @@ msgstr "将类别数据复制到剪贴板"
 msgid "Show prompt list (%d available)"
 msgstr "显示提示词列表（%d 个可用）"
 
-msgid "AI Help — Ready Prompts"
-msgstr "AI 帮助 — 现成提示词"
+msgid "AI Help: ready prompts"
+msgstr "AI 帮助：现成提示词"
 
 #, python-format
 msgid ""
@@ -1360,3 +1357,20 @@ msgstr "已使用 {percent}%"
 
 msgid "No network information available"
 msgstr "没有可用的网络信息"
+
+#, python-brace-format
+msgid "{device} on the Linux Hardware Database"
+msgstr "Linux 硬件数据库中的 {device}"
+
+#, python-brace-format
+msgid "Fan {number}"
+msgstr "风扇 {number}"
+
+#, python-brace-format
+msgid "{days} day, {hours} h {minutes} min"
+msgid_plural "{days} days, {hours} h {minutes} min"
+msgstr[0] "{days} 天 {hours} 小时 {minutes} 分钟"
+
+#, python-brace-format
+msgid "{hours} h {minutes} min"
+msgstr "{hours} 小时 {minutes} 分钟"

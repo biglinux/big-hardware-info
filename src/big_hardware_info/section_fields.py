@@ -9,7 +9,7 @@ from __future__ import annotations
 import re
 from typing import Any, NamedTuple
 
-from big_hardware_info.i18n import _, labeled
+from big_hardware_info.i18n import _, labeled, ngettext
 
 Field = tuple[str, str]
 
@@ -117,7 +117,6 @@ def pci_device(device: dict[str, Any], inxi_device: dict[str, Any]) -> PciDevice
             [
                 (_("Category"), device.get("category", "")),
                 (_("Driver"), inxi_device.get("driver", device.get("driver", ""))),
-                (_("Kernel Module"), inxi_device.get("kernel", "")),
                 (_("Class ID"), device.get("class_id", "")),
             ]
         ),
@@ -126,7 +125,7 @@ def pci_device(device: dict[str, Any], inxi_device: dict[str, Any]) -> PciDevice
                 (_("Bus ID"), device.get("slot", "")),
                 (_("Chip ID"), chip_id),
                 ("PCIe", pcie_link(inxi_device)),
-                (_("Rev"), device.get("revision", inxi_device.get("rev", ""))),
+                (_("Rev"), device.get("revision", "")),
             ]
         ),
     )
@@ -400,6 +399,67 @@ def usage_level(percent: float) -> str:
     return "success"
 
 
+class Usage(NamedTuple):
+    """A usage bar's subject: what it measures, its fields and the percent used."""
+
+    name: str
+    fields: list[Field]
+    percent: float
+
+
+def _percent(value: Any) -> float:
+    """A percent from 83.4, "93%" or inxi's "25.85 GiB (83.4%)"; 0 when there is none."""
+    if isinstance(value, (int, float)):
+        return float(value)
+    text = str(value or "")
+    match = _PERCENT_IN_TEXT.search(text)
+    number = match.group(1) if match else text.replace("%", "").strip()
+    try:
+        return float(number)
+    except ValueError:
+        return 0.0
+
+
+def memory_usage(memory: dict[str, Any]) -> Usage:
+    """The installed RAM, how much is used and the percent used."""
+    return Usage(
+        str(memory.get("total") or ""),
+        shown([(_("Used"), without_percent(memory.get("used", "")))]),
+        _percent(memory.get("used_percent") or memory.get("used")),
+    )
+
+
+def root_partition_usage(disk_usage: dict[str, Any]) -> Usage:
+    """The root partition's device, its size, used and free space, and the percent used."""
+    return Usage(
+        str(disk_usage.get("device") or disk_usage.get("mount_point") or "/"),
+        shown(
+            [
+                (_("Size"), disk_usage.get("size", "")),
+                (_("Used"), disk_usage.get("used", "")),
+                (_("Free"), disk_usage.get("available", "")),
+            ]
+        ),
+        _percent(disk_usage.get("use_percent")),
+    )
+
+
+def system_summary(hardware_data: dict[str, Any]) -> list[Field]:
+    """The summary's system card: distribution, video, install date and kernel."""
+    system = hardware_data.get("system", {})
+    gpus = hardware_data.get("gpu", {}).get("devices", [])
+    gpu = gpus[0] if gpus else {}
+    kernel = hardware_data.get("kernel", {})
+    return shown(
+        [
+            (_("Distro"), system.get("distro", "")),
+            (_("Video"), gpu.get("name", "")),
+            (_("Install Date"), system.get("install_date", "")),
+            (_("Kernel"), kernel.get("version") or system.get("kernel", "")),
+        ]
+    )
+
+
 def drive(drive_data: dict[str, Any]) -> tuple[list[Field], list[Field]]:
     """A storage drive's two columns."""
     left = shown(
@@ -458,6 +518,44 @@ def mounted_partitions(partitions: list[dict[str, Any]]) -> list[dict[str, Any]]
     return list(by_device.values())
 
 
+def printer_state(state: str) -> tuple[str, str | None]:
+    """A print queue's state label and its style: "warning", "success" or none."""
+    if state == "printing":
+        return _("Printing"), "warning"
+    if state == "disabled":
+        return _("Disabled"), None
+    return _("Idle"), "success"
+
+
+def temperature_level(celsius: float) -> str:
+    """The style of a temperature inxi reports: "error" above 80 °C, "warning" above 60."""
+    if celsius > 80:
+        return "error"
+    if celsius > 60:
+        return "warning"
+    return "accent"
+
+
+def fan_name(fan: dict[str, Any]) -> str:
+    """A fan's label by the number inxi gives it: "Fan 2"."""
+    return _("Fan {number}").format(number=fan.get("number", ""))
+
+
+def uptime(seconds: int | None) -> str:
+    """Time since boot: "3 days, 7 h 55 min"."""
+    if seconds is None:
+        return ""
+    days, rest = divmod(seconds, 86400)
+    hours, minutes = divmod(rest // 60, 60)
+    if days:
+        return ngettext(
+            "{days} day, {hours} h {minutes} min",
+            "{days} days, {hours} h {minutes} min",
+            days,
+        ).format(days=days, hours=hours, minutes=minutes)
+    return _("{hours} h {minutes} min").format(hours=hours, minutes=minutes)
+
+
 def system_overview(
     data: dict[str, Any], kernel_data: dict[str, Any]
 ) -> tuple[list[Field], list[Field]]:
@@ -485,7 +583,7 @@ def system_overview(
             (_("Init System"), data.get("init", "")),
             (_("Session Type"), data.get("session_type", "")),
             (_("Display Manager"), data.get("dm", "")),
-            (_("Uptime"), data.get("uptime", "")),
+            (_("Uptime"), uptime(data.get("uptime_seconds"))),
             (_("Processes"), data.get("processes", "")),
             (_("Packages"), data.get("packages", "")),
         ]
@@ -621,10 +719,7 @@ def device_link(device: dict[str, Any]) -> Field:
             for part in (device.get("usb_rev"), device.get("usb_speed"))
             if part
         )
-    link = pcie_link(device)
-    if not link and device.get("lanes"):
-        link = f"x{device['lanes']}"
-    return "PCIe", link
+    return "PCIe", pcie_link(device)
 
 
 def database_kind(device: dict[str, Any]) -> str:
@@ -671,7 +766,7 @@ def network_device(device: dict[str, Any]) -> tuple[str, list[Field], list[Field
     )
     right = shown(
         [
-            (_("Bus ID"), device.get("bus_id") or device.get("bus-id", "")),
+            (_("Bus ID"), device.get("bus_id", "")),
             (_("Chip ID"), device.get("chip_id", "")),
             ("MAC", device.get("mac", "")),
             device_link(device),
@@ -718,12 +813,12 @@ def bluetooth_device(device: dict[str, Any]) -> tuple[str, list[Field], list[Fie
 
 def usb_device(device: dict[str, Any]) -> tuple[str, list[Field], list[Field]]:
     """A USB device or hub as inxi lists it."""
-    name = device.get("info") or device.get("name") or _("Unknown Device")
+    name = device.get("info") or _("Unknown Device")
     left = shown(
         [
             (_("Chip ID"), device.get("chip_id", "")),
             (_("Bus ID"), device.get("bus_id", "")),
-            (_("Class"), device.get("class") or device.get("class_id", "")),
+            (_("Class"), device.get("class_id", "")),
             (_("Type"), device.get("type", "")),
         ]
     )
@@ -741,7 +836,7 @@ def usb_device(device: dict[str, Any]) -> tuple[str, list[Field], list[Field]]:
 
 
 def lsusb_chip_id(device: dict[str, Any]) -> str:
-    return device.get("full_id") or device.get("id") or device.get("chip_id", "")
+    return device.get("full_id", "")
 
 
 def lsusb_device(device: dict[str, Any]) -> tuple[str, list[Field], list[Field]]:

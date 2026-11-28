@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import functools
 import getpass
+import glob
 import os
 import re
 import shutil
@@ -18,6 +19,7 @@ from datetime import datetime
 from typing import Any
 
 from big_hardware_info.i18n import _, labeled
+from big_hardware_info.section_fields import uptime as uptime_text
 
 MAX_BYTES = 50_000
 MAX_ERROR_LINES = 30
@@ -71,8 +73,10 @@ _SERIAL_RE = re.compile(
 # values ("0", "N/A") and words ("Unknown", "Not Specified") would also hit
 # ordinary text, so only values with a digit echo; a "<filter>" marker stays.
 _SERIAL_ECHO_MIN_LEN = 6
+# Also in systemd's escaped unit names: systemd-cryptsetup@luks\x2d3b006b9c\x2d....
 _UUID_RE = re.compile(
-    r"\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b",
+    r"(?:(?<![0-9a-z])|(?<=\\x2d))"
+    r"[0-9a-f]{8}(?:(?:-|\\x2d)[0-9a-f]{4}){3}(?:-|\\x2d)[0-9a-f]{12}\b",
     re.IGNORECASE,
 )
 # USB network adapters are named after their MAC: enx00e04c680123.
@@ -80,12 +84,28 @@ _MAC_IFNAME_RE = re.compile(r"\b(en|wl|ww)x[0-9a-f]{12}\b", re.IGNORECASE)
 # /dev/disk/by-id names carry the drive serial after the bus and model, also
 # in systemd's escaped unit form dev-disk-by\x2did-ata\x2dWDC_....
 _DISK_ID_RE = re.compile(
-    r"((?:by-id/|by\\x2did-)(?:ata|nvme|usb|scsi|mmc|memstick|ieee1394|virtio|wwn)(?:-|\\x2d))"
+    r"((?:by-id/|by\\x2did-)(?:ata|nvme|usb|scsi|mmc|memstick|ieee1394|virtio|wwn"
+    r"|dm-uuid|dm-name|lvm-pv-uuid|md-uuid|md-name)(?:-|\\x2d))"
     r"[^\s/,]+",
 )
 # fstab, the kernel command line and blkid name ids no RFC 4122 pattern covers:
 # FAT's UUID=94F0-AA39, NTFS's 16 digits, an MBR PARTUUID=0a1b2c3d-02.
 _UUID_ASSIGNMENT_RE = re.compile(r'\b((?:PART)?UUID="?)[0-9a-f-]+', re.IGNORECASE)
+# /dev/disk/by-uuid and by-partuuid names, also in systemd's escaped unit form
+# dev-disk-by\x2duuid-94F0\x2dAA39.device, and efibootmgr's MBR disk
+# signature HD(1,MBR,0x1a2b3c4d,...).
+_UUID_PATH_RE = re.compile(
+    r"((?<![a-z0-9])by(?:-|\\x2d)(?:part)?uuid(?:/|-))(?:[0-9a-f]|\\x2d|-)+(?!\w)",
+    re.IGNORECASE,
+)
+# udisks mounts a volume without a label at its id: /run/media/<user>/94F0-AA39,
+# run-media-<user>-94F0\x2dAA39.mount; RFC 4122 ids are _UUID_RE's.
+_MEDIA_VOLUME_RE = re.compile(
+    r"(/run/media/[^/\s]+/|run-media-[^-\s]+-)"
+    r"([0-9a-f]{4}(?:-|\\x2d)[0-9a-f]{4}|[0-9a-f]{16})(?!\w)",
+    re.IGNORECASE,
+)
+_MBR_SIGNATURE_RE = re.compile(r"(HD\(\d+,MBR,)0x[0-9a-f]+", re.IGNORECASE)
 # The host column of journal lines: "Nov 27 14:16:00 <host> unit[pid]: ...".
 _JOURNAL_HOST_RE = re.compile(
     r"^([A-Z][a-z]{2}\s+\d{1,2}\s+\d{2}:\d{2}:\d{2}\s+)\S+",
@@ -144,14 +164,13 @@ def build_ai_support_context_text(
 def _system_block(lines: list[str], data: dict[str, Any]) -> None:
     system = data.get("system") or {}
     kernel = data.get("kernel") or {}
-    install = data.get("install_date") or {}
 
     distro = _str(system.get("distro"))
     kernel_version = _str(kernel.get("version")) or _str(system.get("kernel"))
     desktop = _str(system.get("desktop")) or _str(system.get("de"))
     session = _str(system.get("session_type"))
-    install_date = _str(install.get("estimate")) or _str(system.get("install_date"))
-    uptime = _str(system.get("uptime"))
+    install_date = _str(system.get("install_date"))
+    uptime = uptime_text(system.get("uptime_seconds"))
     pkg_mgr = _detect_pkg_manager()
 
     lines.append("[" + _("System") + "]")
@@ -236,7 +255,9 @@ def _hardware_block(lines: list[str], data: dict[str, Any]) -> None:
     renderer = _str(opengl.get("renderer"))
     if renderer:
         gl_v = _str(opengl.get("version"))
-        lines.append(f"{labeled(_('OpenGL'))} {gl_v} — {renderer}".rstrip(" —"))
+        lines.append(
+            f"{labeled(_('OpenGL'))} {', '.join(v for v in (gl_v, renderer) if v)}"
+        )
 
     disk_devices = list(_iter_devices(disk, "drives"))[:4]
     for dev in disk_devices:
@@ -373,11 +394,11 @@ def _bus_block(lines: list[str], data: dict[str, Any]) -> None:
     if not lspci and not lsusb:
         return
     if lspci:
-        lines.append(_("[PCI Bus — lspci]"))
+        lines.append(_("[PCI bus: lspci]"))
         lines.extend(lspci.splitlines())
         lines.append("")
     if lsusb:
-        lines.append(_("[USB Bus — lsusb]"))
+        lines.append(_("[USB bus: lsusb]"))
         lines.extend(lsusb.splitlines())
         lines.append("")
 
@@ -393,12 +414,12 @@ def _errors_block(
         raw_lines: Iterable[str] = section.get("errors") or []
         if not raw_lines:
             raw_lines = (section.get("raw") or "").splitlines()
-        title = _("[Recent Errors — dmesg]")
+        title = _("[Recent errors: dmesg]")
         clean = list(raw_lines)
     else:
         section = logs.get("journal_errors") or {}
         raw_lines = (section.get("raw") or "").splitlines()
-        title = _("[Recent Errors — journal]")
+        title = _("[Recent errors: journal]")
         clean = [_JOURNAL_PREFIX_RE.sub("", line) for line in raw_lines]
 
     deduped = _dedupe_errors(clean, MAX_ERROR_LINES)
@@ -414,12 +435,12 @@ def _errors_block(
 def _dedupe_errors(raw_lines: Iterable[str], limit: int) -> list[str]:
     """Keep the last `limit` unique error-shaped lines, normalized for dedup."""
     keep: dict[str, str] = {}
-    for raw_line in raw_lines:
-        stripped = raw_line.strip()
-        if not stripped or stripped.startswith("--"):
+    # Redacted whole, before the cut, which could leave half an address behind;
+    # one pass over the block costs a fraction of one per line.
+    for raw_line in redact_identifiers("\n".join(raw_lines)).splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("--"):
             continue
-        # Redacted before the cut, which could leave half an address behind.
-        line = redact_identifiers(stripped)
         if len(line) > MAX_LINE_LEN:
             line = line[:MAX_LINE_LEN] + "…"
         key = _normalize_for_dedup(line)
@@ -458,6 +479,50 @@ _WORD_LOGINS = frozenset(
 )
 
 
+# A USB host controller's serial file holds its PCI address, no secret.
+_PCI_ADDRESS_RE = re.compile(r"[0-9a-f]{4}:[0-9a-f]{2}:[0-9a-f]{2}\.[0-9a-f]")
+
+
+# udev's database is world-readable and holds every disk's serial, SATA's
+# included, which sysfs gives only root; USB devices keep theirs in sysfs.
+UDEV_DATA = "/run/udev/data"
+USB_DEVICES = "/sys/bus/usb/devices"
+
+
+@functools.cache
+def machine_serials() -> frozenset[str]:
+    """The serial numbers of this machine's disks and USB devices.
+
+    Logs and device names repeat them without a label, as in PipeWire's
+    alsa_input.usb-Vendor_Model_<serial>-02; read once, as plugging a device
+    while the app runs is rare.
+    """
+    values = []
+    for path in glob.glob(f"{UDEV_DATA}/b*"):
+        try:
+            with open(path, encoding="utf-8", errors="replace") as record:
+                values += [
+                    line.removeprefix("E:ID_SERIAL_SHORT=").strip()
+                    for line in record
+                    if line.startswith("E:ID_SERIAL_SHORT=")
+                ]
+        except OSError:
+            continue
+    for path in glob.glob(f"{USB_DEVICES}/*/serial"):
+        try:
+            with open(path, encoding="utf-8", errors="replace") as serial_file:
+                values.append(serial_file.read().strip())
+        except OSError:
+            continue
+    return frozenset(
+        serial
+        for serial in values
+        if len(serial) >= _SERIAL_ECHO_MIN_LEN
+        and any(char.isdigit() for char in serial)
+        and not _PCI_ADDRESS_RE.fullmatch(serial)
+    )
+
+
 def _login_word_re() -> re.Pattern[str] | None:
     """Match this account's login name: as a whole word (fstab username=, journal
     "for user ..."), or only as a path component when it is short or a common word."""
@@ -465,9 +530,12 @@ def _login_word_re() -> re.Pattern[str] | None:
         login = getpass.getuser()
     except (OSError, KeyError):
         return None
+    name = re.escape(login)
+    # systemd names mount units after the path: home-<login>-x.mount, run-media-<login>-....
+    unit = rf"|(?<=home-){name}(?=[-.\\])|(?<=media-){name}(?=[-.\\])"
     if len(login) < 3 or login.lower() in _WORD_LOGINS:
-        return re.compile(rf"(?<=/){re.escape(login)}(?![\w.-])")
-    return re.compile(rf"(?<![\w.-]){re.escape(login)}(?![\w-])")
+        return re.compile(rf"(?<=/){name}(?![\w.-]){unit}")
+    return re.compile(rf"(?<![\w.-]){name}(?![\w-]){unit}")
 
 
 def redact_identifiers(value: Any) -> Any:
@@ -477,6 +545,8 @@ def redact_identifiers(value: Any) -> Any:
         text = _MAC_IFNAME_RE.sub(r"\1x<mac>", text)
         text = _DISK_ID_RE.sub(r"\1<serial>", text)
         text = _UUID_ASSIGNMENT_RE.sub(r"\1<uuid>", text)
+        text = _UUID_PATH_RE.sub(r"\1<uuid>", text)
+        text = _MBR_SIGNATURE_RE.sub(r"\1<uuid>", text)
         text = _UUID_RE.sub("<uuid>", text)
         text = _JOURNAL_HOST_RE.sub(r"\1<hostname>", text)
         login = _login_re()
@@ -487,8 +557,11 @@ def redact_identifiers(value: Any) -> Any:
         login_word = _login_word_re()
         if login_word is not None:
             text = login_word.sub("<user>", text)
+        text = _MEDIA_VOLUME_RE.sub(r"\1<uuid>", text)
         text = _IPV4_RE.sub("<ipv4>", text)
         text = _IPV6_RE.sub("<ipv6>", text)
+        for serial in machine_serials():
+            text = text.replace(serial, "<serial>")
         for serial in {match.group(2).strip() for match in _SERIAL_RE.finditer(text)}:
             if (
                 len(serial) >= _SERIAL_ECHO_MIN_LEN

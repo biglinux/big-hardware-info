@@ -8,8 +8,10 @@ import pty
 import shutil
 import subprocess
 import tempfile
+import threading
 from abc import ABC, abstractmethod
 from collections.abc import Callable
+from concurrent.futures import Future
 
 logger = logging.getLogger(__name__)
 
@@ -35,12 +37,41 @@ def _build_subprocess_env() -> dict:
     return env
 
 
+class CommandResults:
+    """The commands one collection ran, so a command several collectors read
+    (lsusb, sensors, dmesg) runs once; a second caller waits for the first."""
+
+    def __init__(self) -> None:
+        self._lock = threading.Lock()
+        self._results: dict[tuple[str, ...], Future] = {}
+
+    def get(
+        self, command: list, run: Callable[[], tuple[int | None, str, str]]
+    ) -> tuple[int | None, str, str]:
+        key = tuple(command)
+        with self._lock:
+            result = self._results.get(key)
+            owner = result is None
+            if owner:
+                result = self._results[key] = Future()
+        if owner:
+            try:
+                result.set_result(run())
+            except BaseException as error:
+                result.set_exception(error)
+                raise
+        return result.result()
+
+
 class BaseCollector(ABC):
     """
     Abstract base class for hardware information collectors.
 
     Provides common utilities for running shell commands and parsing output.
     """
+
+    # Set by HardwareCollector for the length of one collection.
+    shared_results: CommandResults | None = None
 
     @abstractmethod
     def collect(self) -> dict:
@@ -75,6 +106,15 @@ class BaseCollector(ABC):
         timeout: int | None = 30,
     ) -> tuple[int | None, str, str]:
         """Run a command; return its exit status (None when it could not run or end), stdout and stderr."""
+        if self.shared_results is not None:
+            return self.shared_results.get(
+                command, lambda: self._run_process(command, timeout)
+            )
+        return self._run_process(command, timeout)
+
+    def _run_process(
+        self, command: list, timeout: int | None
+    ) -> tuple[int | None, str, str]:
         try:
             # Use regular temporary files instead of stdout/stderr pipes.
             # Some tools spawned by inxi can leave inherited pipe FDs open after

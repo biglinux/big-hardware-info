@@ -7,12 +7,17 @@ from big_hardware_info.section_fields import (
     battery_charge,
     battery_status,
     charge_level,
+    copy_text,
     is_pci_infrastructure,
     memory_module,
+    memory_usage,
     mounted_partitions,
     pci_device,
     pcie_link,
+    root_partition_usage,
     shown,
+    system_summary,
+    uptime,
     usage_level,
 )
 
@@ -25,10 +30,10 @@ GPU_LSPCI = {
     "device_id": "2182",
     "revision": "a1",
 }
+# Shape of InxiParser._extract_pci_devices.
 GPU_INXI = {
     "bus_id": "01:00.0",
     "driver": "nvidia",
-    "kernel": "nvidia",
     "pcie_gen": 3,
     "pcie_lanes": 16,
 }
@@ -41,7 +46,6 @@ def test_pci_device_merges_lspci_and_inxi() -> None:
     assert fields.left == [
         (_("Category"), "VGA compatible controller"),
         (_("Driver"), "nvidia"),
-        (_("Kernel Module"), "nvidia"),
         (_("Class ID"), "0300"),
     ]
     assert fields.right == [
@@ -136,3 +140,48 @@ def test_numeric_inxi_values_become_text() -> None:
     data = {"machine": {"product": 20351, "mobo_model": 8846, "system": "LENOVO"}}
     assert machine(data["machine"])[0] == "8846"
     assert "LENOVO 20351" in HtmlGenerator(HardwareInfo.from_dict(data)).generate()
+
+
+def test_summary_usage_and_system() -> None:
+    # Shapes of inxi's Memory line and SystemCollector's df of /.
+    memory = memory_usage({"total": "32 GiB", "used": "25.85 GiB (83.4%)"})
+    assert (memory.name, memory.fields, memory.percent) == (
+        "32 GiB",
+        [(_("Used"), "25.85 GiB")],
+        83.4,
+    )
+    partition = root_partition_usage(
+        {
+            "device": "/dev/nvme1n1p2",
+            "size": "477G",
+            "used": "438G",
+            "use_percent": "94%",
+        }
+    )
+    assert (partition.name, partition.percent) == ("/dev/nvme1n1p2", 94.0)
+    assert [label for label, _value in partition.fields] == [_("Size"), _("Used")]
+    assert system_summary(
+        {
+            "system": {"distro": "BigLinux", "kernel": "6.1"},
+            "kernel": {"version": "7.2.15-5-big"},
+            "gpu": {"devices": [{"name": "TU116"}]},
+        }
+    ) == [
+        (_("Distro"), "BigLinux"),
+        (_("Video"), "TU116"),
+        (_("Kernel"), "7.2.15-5-big"),
+    ]
+    # The summary cards' copy buttons put these fields on the clipboard.
+    usage_text = copy_text(_("Usage Overview"), [("RAM", memory.name), *memory.fields])
+    system_text = copy_text(
+        _("System Info"), system_summary({"system": {"distro": "Ubuntu"}})
+    )
+    assert "{" not in usage_text + system_text
+    assert "32 GiB" in usage_text and "25.85 GiB" in usage_text
+    assert "Ubuntu" in system_text
+
+
+def test_uptime_text() -> None:
+    text = uptime(3 * 86400 + 7 * 3600 + 55 * 60)
+    assert "3" in text and "7" in text and "55" in text and "{" not in text
+    assert uptime(None) == ""

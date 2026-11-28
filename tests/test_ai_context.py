@@ -123,6 +123,33 @@ def test_hostname_field_filtered() -> None:
         ),
         # blkid quotes the value.
         ('/dev/sda1: UUID="01D9ABCD12345678"', '/dev/sda1: UUID="<uuid>"'),
+        # journal lines for a missing fstab device.
+        (
+            r"dev-disk-by\x2duuid-3b006b9c\x2dcaa0\x2d4f1e\x2d9c3a\x2d0123456789ab.device: Job start timed out.",
+            r"dev-disk-by\x2duuid-<uuid>.device: Job start timed out.",
+        ),
+        (
+            "Timed out waiting for device /dev/disk/by-uuid/94F0-AA39.",
+            "Timed out waiting for device /dev/disk/by-uuid/<uuid>.",
+        ),
+        ("/dev/disk/by-partuuid/0a1b2c3d-02 /mnt", "/dev/disk/by-partuuid/<uuid> /mnt"),
+        ("HD(1,MBR,0x1a2b3c4d,0x800,0x100000)", "HD(1,MBR,<uuid>,0x800,0x100000)"),
+        # A LUKS unlock that failed, as systemd names its unit.
+        (
+            r"systemd-cryptsetup@luks\x2d3b006b9c\x2dcaa0\x2d4f1e\x2d9c3a\x2d0123456789ab.service: Failed",
+            r"systemd-cryptsetup@luks\x2d<uuid>.service: Failed",
+        ),
+        (
+            "/dev/disk/by-id/dm-uuid-CRYPT-LUKS2-3b006b9ccaa04f1e9c3a0123456789ab-root",
+            "/dev/disk/by-id/dm-uuid-<serial>",
+        ),
+        (
+            "/dev/disk/by-id/md-uuid-1a2b3c4d:5e6f7a8b",
+            "/dev/disk/by-id/md-uuid-<serial>",
+        ),
+        # A word that only looks like a path stays, and the id ends at a word.
+        ("groupby-uuid-field", "groupby-uuid-field"),
+        ("by-uuid/94F0-AA39-part of", "by-uuid/<uuid>-part of"),
         # efibootmgr -v names the ESP's GPT partition.
         (
             "HD(1,GPT,26f8ac9c-08eb-4b28-90a9-9d1491b3dada,0x800,0x200000)",
@@ -142,7 +169,7 @@ def test_prompts_hold_no_hostname() -> None:
     outputs = {
         (
             "journalctl",
-            "-b",
+            "-p",
         ): "Nov 27 14:16:00 desk-7 pipewire[9]: client bruno@desk-7 failed",
         (
             "bluetoothctl",
@@ -221,6 +248,18 @@ def test_login_path_component_redacted(monkeypatch: pytest.MonkeyPatch) -> None:
     )
 
 
+def test_login_and_volume_in_mount_units(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr("getpass.getuser", lambda: "bruno")
+    text = (
+        "run-media-bruno-94F0\\x2dAA39.mount: Failed\n"
+        "/run/media/bruno/94F0-AA39 home-bruno-data.mount"
+    )
+    assert redact_identifiers(text) == (
+        "run-media-<user>-<uuid>.mount: Failed\n"
+        "/run/media/<user>/<uuid> home-<user>-data.mount"
+    )
+
+
 def test_login_redacted_as_word(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr("getpass.getuser", lambda: "ana")
     text = "//nas/share /mnt/nas cifs username=ana,uid=1000 0 0\nsession opened for user ana by (uid=0)"
@@ -274,3 +313,75 @@ def test_placeholder_serial_not_echoed() -> None:
 
 def test_numeric_serial_field_filtered() -> None:
     assert redact_identifiers({"serial": 12345678}) == {"serial": "<filter>"}
+
+
+def test_diagnostics_hide_chosen_names() -> None:
+    from big_hardware_info.collectors.ai_diagnostics_collector import (
+        AiDiagnosticsCollector,
+    )
+
+    # Shapes of nmcli -t, bluetoothctl devices and wpctl status.
+    outputs = {
+        (
+            "nmcli",
+            "-t",
+        ): "wlp2s0:wifi:connected:Casa da Ana 5G\nlo:loopback:connected (externally):lo",
+        ("bluetoothctl", "devices"): "Device 9C:6B:00:3B:A0:CA Ana's WH-1000XM4",
+        ("wpctl", "status"): " │  *   46. Ana's WH-1000XM4 [vol: 0.40]",
+    }
+    collector = AiDiagnosticsCollector()
+    with (
+        patch(
+            "big_hardware_info.collectors.ai_diagnostics_collector.shutil.which",
+            return_value="/usr/bin/x",
+        ),
+        patch.object(
+            collector,
+            "run_command",
+            side_effect=lambda cmd, **_: (
+                tuple(cmd[:2]) in outputs,
+                outputs.get(tuple(cmd[:2]), ""),
+                "",
+            ),
+        ),
+    ):
+        diag = collector.collect()
+    text = "\n".join(diag.values())
+    assert "Casa da Ana" not in text and "WH-1000XM4" not in text
+    assert "wlp2s0:wifi:connected:<connection>" in diag["nmcli_dev"]
+    assert "lo:loopback" in diag["nmcli_dev"]
+    assert "<bluetooth device>" in diag["wpctl"]
+
+
+def test_machine_serials_redacted_unlabeled(monkeypatch: pytest.MonkeyPatch) -> None:
+    # A webcam's serial in PipeWire's device name, as journalctl shows it.
+    monkeypatch.setattr(ai_context, "machine_serials", lambda: frozenset({"SN0001"}))
+    line = "Found device alsa_input.usb-Sonix_Lenovo_FHD_Webcam_Audio_SN0001-02.analog-stereo"
+    assert redact_identifiers(line) == (
+        "Found device alsa_input.usb-Sonix_Lenovo_FHD_Webcam_Audio_<serial>-02.analog-stereo"
+    )
+
+
+def test_machine_serials_from_udev_and_usb(
+    tmp_path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # udev's record of a SATA disk (/run/udev/data/b8:0) and a USB device's sysfs serial.
+    udev = tmp_path / "udev"
+    udev.mkdir()
+    (udev / "b8:0").write_text(
+        "S:disk/by-id/ata-WDC_WD10EZEX-08WN4A0_WD-WCC6Y1234567\n"
+        "E:ID_BUS=ata\nE:ID_SERIAL_SHORT=WD-WCC6Y1234567\n"
+    )
+    (udev / "b7:0").write_text("E:ID_FS_TYPE=squashfs\n")
+    usb = tmp_path / "usb"
+    (usb / "1-2.3").mkdir(parents=True)
+    (usb / "1-2.3" / "serial").write_text("SN0001\n")
+    (usb / "usb1").mkdir()
+    (usb / "usb1" / "serial").write_text("0000:00:14.0\n")
+    monkeypatch.setattr(ai_context, "UDEV_DATA", str(udev))
+    monkeypatch.setattr(ai_context, "USB_DEVICES", str(usb))
+    ai_context.machine_serials.cache_clear()
+    try:
+        assert ai_context.machine_serials() == {"WD-WCC6Y1234567", "SN0001"}
+    finally:
+        ai_context.machine_serials.cache_clear()

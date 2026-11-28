@@ -104,17 +104,17 @@ msgstr "mhwd:"
 msgid "Kernels"
 msgstr "Kerneluri"
 
-msgid "[PCI Bus — lspci]"
-msgstr "[Magistrala PCI — lspci]"
+msgid "[PCI bus: lspci]"
+msgstr "[Magistrala PCI: lspci]"
 
-msgid "[USB Bus — lsusb]"
-msgstr "[Magistrala USB — lsusb]"
+msgid "[USB bus: lsusb]"
+msgstr "[Magistrala USB: lsusb]"
 
-msgid "[Recent Errors — dmesg]"
-msgstr "[Erori recente — dmesg]"
+msgid "[Recent errors: dmesg]"
+msgstr "[Erori recente: dmesg]"
 
-msgid "[Recent Errors — journal]"
-msgstr "[Erori recente — journal]"
+msgid "[Recent errors: journal]"
+msgstr "[Erori recente: journal]"
 
 msgid "Wi-Fi, Ethernet, Bluetooth pairing/audio."
 msgstr "Wi-Fi, Ethernet, asociere/audio Bluetooth."
@@ -351,8 +351,8 @@ msgstr "Nu se lansează, fără permisiuni, temă greșită, fără GPU"
 msgid "Generic issue (full snapshot)"
 msgstr "Problemă generică (instantaneu complet)"
 
-msgid "Anything not covered — includes full report"
-msgstr "Orice altă problemă — include raportul complet"
+msgid "Anything not covered, with the full report"
+msgstr "Orice altă problemă, cu raportul complet"
 
 msgid "Skip to content"
 msgstr "Salt la conținut"
@@ -695,9 +695,6 @@ msgstr "Categorie"
 
 msgid "Driver"
 msgstr "Driver"
-
-msgid "Kernel Module"
-msgstr "Modul de kernel"
 
 msgid "Class ID"
 msgstr "ID clasă"
@@ -1247,8 +1244,8 @@ msgstr "Copiază datele categoriei în clipboard"
 msgid "Show prompt list (%d available)"
 msgstr "Afișează lista de prompturi (%d disponibile)"
 
-msgid "AI Help — Ready Prompts"
-msgstr "Asistență AI — Prompturi pregătite"
+msgid "AI Help: ready prompts"
+msgstr "Asistență AI: prompturi pregătite"
 
 #, python-format
 msgid ""
@@ -1409,3 +1406,22 @@ msgstr "{percent}% în uz"
 
 msgid "No network information available"
 msgstr "Informații despre rețea indisponibile"
+
+#, python-brace-format
+msgid "{device} on the Linux Hardware Database"
+msgstr "{device} în Linux Hardware Database"
+
+#, python-brace-format
+msgid "Fan {number}"
+msgstr "Ventilator {number}"
+
+#, python-brace-format
+msgid "{days} day, {hours} h {minutes} min"
+msgid_plural "{days} days, {hours} h {minutes} min"
+msgstr[0] "{days} zi, {hours} h {minutes} min"
+msgstr[1] "{days} zile, {hours} h {minutes} min"
+msgstr[2] "{days} de zile, {hours} h {minutes} min"
+
+#, python-brace-format
+msgid "{hours} h {minutes} min"
+msgstr "{hours} h {minutes} min"

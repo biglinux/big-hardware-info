@@ -103,17 +103,17 @@ msgstr "mhwd:"
 msgid "Kernels"
 msgstr "Jadrá"
 
-msgid "[PCI Bus — lspci]"
-msgstr "[PCI zbernica — lspci]"
+msgid "[PCI bus: lspci]"
+msgstr "[PCI zbernica: lspci]"
 
-msgid "[USB Bus — lsusb]"
-msgstr "[USB zbernica — lsusb]"
+msgid "[USB bus: lsusb]"
+msgstr "[USB zbernica: lsusb]"
 
-msgid "[Recent Errors — dmesg]"
-msgstr "[Posledné chyby — dmesg]"
+msgid "[Recent errors: dmesg]"
+msgstr "[Posledné chyby: dmesg]"
 
-msgid "[Recent Errors — journal]"
-msgstr "[Posledné chyby — denník]"
+msgid "[Recent errors: journal]"
+msgstr "[Posledné chyby: denník]"
 
 msgid "Wi-Fi, Ethernet, Bluetooth pairing/audio."
 msgstr "Wi-Fi, Ethernet, párovanie Bluetooth/zvuk."
@@ -350,8 +350,8 @@ msgstr "Nespustí sa, žiadne oprávnenia, nesprávna téma, žiadna GPU"
 msgid "Generic issue (full snapshot)"
 msgstr "Všeobecný problém (úplný prehľad systému)"
 
-msgid "Anything not covered — includes full report"
-msgstr "Čokoľvek, čo nie je pokryté — obsahuje úplnú správu"
+msgid "Anything not covered, with the full report"
+msgstr "Čokoľvek iné, s úplnou správou"
 
 msgid "Skip to content"
 msgstr "Preskočiť na obsah"
@@ -690,9 +690,6 @@ msgstr "Kategória"
 
 msgid "Driver"
 msgstr "Ovládač"
-
-msgid "Kernel Module"
-msgstr "Modul jadra"
 
 msgid "Class ID"
 msgstr "ID triedy"
@@ -1239,8 +1236,8 @@ msgstr "Kopírovať údaje kategórie do schránky"
 msgid "Show prompt list (%d available)"
 msgstr "Zobraziť zoznam výziev (dostupné: %d)"
 
-msgid "AI Help — Ready Prompts"
-msgstr "Pomoc AI — pripravené výzvy"
+msgid "AI Help: ready prompts"
+msgstr "Pomoc AI: pripravené výzvy"
 
 #, python-format
 msgid ""
@@ -1401,3 +1398,22 @@ msgstr "Využité: {percent} %"
 
 msgid "No network information available"
 msgstr "Nie sú k dispozícii žiadne informácie o sieti"
+
+#, python-brace-format
+msgid "{device} on the Linux Hardware Database"
+msgstr "{device} v databáze hardvéru Linuxu"
+
+#, python-brace-format
+msgid "Fan {number}"
+msgstr "Ventilátor {number}"
+
+#, python-brace-format
+msgid "{days} day, {hours} h {minutes} min"
+msgid_plural "{days} days, {hours} h {minutes} min"
+msgstr[0] "{days} dní, {hours} h {minutes} min"
+msgstr[1] "{days} deň, {hours} h {minutes} min"
+msgstr[2] "{days} dni, {hours} h {minutes} min"
+
+#, python-brace-format
+msgid "{hours} h {minutes} min"
+msgstr "{hours} h {minutes} min"

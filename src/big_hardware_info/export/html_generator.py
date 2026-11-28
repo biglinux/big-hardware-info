@@ -22,25 +22,8 @@ logger = logging.getLogger(__name__)
 class HtmlGenerator:
     """Render a HardwareInfo into a single HTML document."""
 
-    SECTION_ORDER = (
-        "summary",
-        "cpu",
-        "gpu",
-        "memory",
-        "disk",
-        "system",
-        "machine",
-        "audio",
-        "network",
-        "battery",
-        "bluetooth",
-        "usb",
-        "pci",
-        "webcam",
-        "printer",
-        "sensors",
-        "more_info",
-    )
+    # The window's order, without AI Help, which the report leaves out.
+    SECTION_ORDER = tuple(cat_id for cat_id in CATEGORIES if cat_id in SECTION_BODIES)
 
     def __init__(self, hardware_info: HardwareInfo) -> None:
         # Collected text (USB product strings, printer messages, logs) is
@@ -63,7 +46,7 @@ class HtmlGenerator:
             ),
             str(self.data.get("system", {}).get("distro", "")),
         ]
-        subject = " — ".join(part for part in subject_parts if part)
+        subject = ", ".join(part for part in subject_parts if part)
         subject = f'<p class="report-subject">{subject}</p>' if subject else ""
 
         timestamp = datetime.now().astimezone().strftime("%Y-%m-%d %H:%M")
@@ -90,7 +73,6 @@ class HtmlGenerator:
 <body>
     <a class="skip-link" href="#contentScroll">{skip_text}</a>
     <div class="app-window">
-        <!-- Sidebar -->
         <aside class="sidebar" aria-label="{_("Main Navigation")}">
             <div class="sidebar-header">
                 <a href="https://www.biglinux.com.br" target="_blank" rel="noopener noreferrer" class="sidebar-title-link" title="{visit_website}">
@@ -104,13 +86,11 @@ class HtmlGenerator:
             </nav>
         </aside>
         
-        <!-- Main Content -->
         <main class="main-content">
             <header class="content-header">
-                <div class="header-spacer"></div>
                 <div class="header-search">
                     <span class="search-icon" aria-hidden="true">{_icon("search")}</span>
-                    <input type="text" id="searchInput" placeholder="{search_placeholder}" aria-label="{search_placeholder}" oninput="filterContent()">
+                    <input type="search" id="searchInput" placeholder="{search_placeholder}" aria-label="{search_placeholder}" oninput="filterContent()">
                 </div>
                 <div class="header-actions">
                     <span class="timestamp">{_icon("clock", "timestamp-icon")} {generated_text} {timestamp}</span>
@@ -179,7 +159,7 @@ class HtmlGenerator:
                 logger.exception("Report section %s failed", cat_id)
                 content = no_data(_("This section could not be shown."))
             html.append(f"""
-            <section id="{cat_id}" class="section-anchor" aria-labelledby="{cat_id}-header">
+            <section id="{cat_id}" class="section-anchor" tabindex="-1" aria-labelledby="{cat_id}-header">
                 {header}
                 {content}
             </section>

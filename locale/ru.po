@@ -104,17 +104,17 @@ msgstr "mhwd:"
 msgid "Kernels"
 msgstr "Ядра"
 
-msgid "[PCI Bus — lspci]"
-msgstr "[Шина PCI — lspci]"
+msgid "[PCI bus: lspci]"
+msgstr "[Шина PCI: lspci]"
 
-msgid "[USB Bus — lsusb]"
-msgstr "[Шина USB — lsusb]"
+msgid "[USB bus: lsusb]"
+msgstr "[Шина USB: lsusb]"
 
-msgid "[Recent Errors — dmesg]"
-msgstr "[Недавние ошибки — dmesg]"
+msgid "[Recent errors: dmesg]"
+msgstr "[Недавние ошибки: dmesg]"
 
-msgid "[Recent Errors — journal]"
-msgstr "[Недавние ошибки — журнал]"
+msgid "[Recent errors: journal]"
+msgstr "[Недавние ошибки: журнал]"
 
 msgid "Wi-Fi, Ethernet, Bluetooth pairing/audio."
 msgstr "Wi-Fi, Ethernet, сопряжение и звук Bluetooth."
@@ -359,8 +359,8 @@ msgstr "Не запускается, нет прав, неправильная �
 msgid "Generic issue (full snapshot)"
 msgstr "Общая проблема (полный снимок)"
 
-msgid "Anything not covered — includes full report"
-msgstr "Всё остальное — с полным отчетом"
+msgid "Anything not covered, with the full report"
+msgstr "Всё остальное, с полным отчетом"
 
 msgid "Skip to content"
 msgstr "Перейти к содержимому"
@@ -701,9 +701,6 @@ msgstr "Категория"
 
 msgid "Driver"
 msgstr "Драйвер"
-
-msgid "Kernel Module"
-msgstr "Модуль ядра"
 
 msgid "Class ID"
 msgstr "Идентификатор класса"
@@ -1252,8 +1249,8 @@ msgstr "Скопировать данные категории в буфер о�
 msgid "Show prompt list (%d available)"
 msgstr "Показать список запросов (доступно: %d)"
 
-msgid "AI Help — Ready Prompts"
-msgstr "Помощь ИИ — готовые запросы"
+msgid "AI Help: ready prompts"
+msgstr "Помощь ИИ: готовые запросы"
 
 #, python-format
 msgid ""
@@ -1414,3 +1411,22 @@ msgstr "Используется {percent}%"
 
 msgid "No network information available"
 msgstr "Нет доступной информации о сети"
+
+#, python-brace-format
+msgid "{device} on the Linux Hardware Database"
+msgstr "{device} в Linux Hardware Database"
+
+#, python-brace-format
+msgid "Fan {number}"
+msgstr "Вентилятор {number}"
+
+#, python-brace-format
+msgid "{days} day, {hours} h {minutes} min"
+msgid_plural "{days} days, {hours} h {minutes} min"
+msgstr[0] "{days} день, {hours} ч {minutes} мин"
+msgstr[1] "{days} дня, {hours} ч {minutes} мин"
+msgstr[2] "{days} дней, {hours} ч {minutes} мин"
+
+#, python-brace-format
+msgid "{hours} h {minutes} min"
+msgstr "{hours} ч {minutes} мин"

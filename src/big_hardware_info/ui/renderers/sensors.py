@@ -10,6 +10,7 @@ gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk
 
 from big_hardware_info.i18n import _
+from big_hardware_info.section_fields import fan_name, temperature_level
 from big_hardware_info.ui import builders as ui
 from big_hardware_info.ui.renderers.base import SectionRenderer
 
@@ -91,12 +92,7 @@ class SensorsRenderer(SectionRenderer):
         temp_str = ""
 
         if isinstance(temp_value, (int, float)):
-            if temp_value > 80:
-                icon.add_css_class("error")
-            elif temp_value > 60:
-                icon.add_css_class("warning")
-            else:
-                icon.add_css_class("accent")
+            icon.add_css_class(temperature_level(temp_value))
             temp_str = f"{temp_value}°C"
         else:
             icon.add_css_class("accent")
@@ -141,17 +137,12 @@ class SensorsRenderer(SectionRenderer):
         icon = ui.icon("weather-windy-symbolic", 24, css_class="accent")
         card.append(icon)
 
-        # Speed
-        speed = fan.get("speed", fan.get("value", _("N/A")))
-        speed_str = f"{speed} RPM" if isinstance(speed, (int, float)) else str(speed)
-        speed_lbl = Gtk.Label(label=speed_str)
+        speed_lbl = Gtk.Label(label=f"{fan['speed']} RPM")
         speed_lbl.add_css_class("title-2")
         speed_lbl.add_css_class("numeric")
         card.append(speed_lbl)
 
-        # Name
-        name = fan.get("name", "Fan")
-        name_lbl = Gtk.Label(label=name)
+        name_lbl = Gtk.Label(label=fan_name(fan))
         name_lbl.add_css_class("caption")
         name_lbl.add_css_class("dimmed")
         card.append(name_lbl)

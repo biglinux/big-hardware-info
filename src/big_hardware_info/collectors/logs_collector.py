@@ -13,6 +13,18 @@ logger = logging.getLogger(__name__)
 # A boot with a looping service logs hundreds of thousands of errors; the
 # report, the GUI and the AI context need only the latest ones.
 JOURNAL_MAX_LINES = 1000
+# -n counts entries, and one entry can hold a whole stack trace:
+# --truncate-newline keeps its first line.
+JOURNAL_ERRORS_COMMAND = [
+    "journalctl",
+    "-p",
+    "err",
+    "-b",
+    "-n",
+    str(JOURNAL_MAX_LINES),
+    "--truncate-newline",
+    "--no-pager",
+]
 
 
 class LogsCollector(BaseCollector):
@@ -91,23 +103,10 @@ class LogsCollector(BaseCollector):
         if not self.command_exists("journalctl"):
             return {"error": "journalctl command not found"}
 
-        success, stdout, stderr = self.run_command(
-            [
-                "journalctl",
-                "-p",
-                "err",
-                "-b",
-                "-n",
-                str(JOURNAL_MAX_LINES),
-                "--truncate-newline",
-                "--no-pager",
-            ],
-            timeout=60,
-        )
+        success, stdout, stderr = self.run_command(JOURNAL_ERRORS_COMMAND, timeout=60)
 
         if not success:
             return {"error": stderr or "journalctl command failed"}
 
-        # -n counts entries, and one entry can hold a whole stack trace:
-        # --truncate-newline keeps its first line, the slice caps the rest.
+        # The slice caps the lines a stack trace adds past -n's entries.
         return {"raw": "\n".join(stdout.splitlines()[-JOURNAL_MAX_LINES:])}

@@ -16,6 +16,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from big_hardware_info.ai_context import redact_identifiers
 from big_hardware_info.collectors.base_collector import BaseCollector
+from big_hardware_info.collectors.logs_collector import JOURNAL_ERRORS_COMMAND
 
 logger = logging.getLogger(__name__)
 
@@ -36,6 +37,34 @@ _LARGE_OUTPUT_KEYS = frozenset(
         "top_snapshot",
     }
 )
+
+
+_BLUETOOTH_DEVICE_RE = re.compile(
+    r"^Device\s+(?:[0-9A-F]{2}:){5}[0-9A-F]{2}\s+(.+)$", re.MULTILINE
+)
+
+
+def _personal_names(outputs: dict[str, str]) -> list[tuple[str, str]]:
+    """Names the person chose, with their placeholders: network connections
+    (often the Wi-Fi's name) and paired Bluetooth devices ("Ana's headphones"),
+    which wpctl and pactl repeat."""
+    masks = []
+    # nmcli -t: DEVICE:TYPE:STATE:CONNECTION; a connection named after its
+    # interface (docker0, lo) is no one's choice.
+    for line in outputs.get("nmcli_dev", "").splitlines():
+        fields = line.split(":")
+        if len(fields) < 4:
+            continue
+        device, connection = fields[0], ":".join(fields[3:])
+        if connection and connection not in ("--", device):
+            masks.append((connection, "<connection>"))
+    for match in _BLUETOOTH_DEVICE_RE.finditer(outputs.get("bluetoothctl_devices", "")):
+        masks.append((match.group(1).strip(), "<bluetooth device>"))
+    # The longest first, so a name inside another goes with it.
+    return sorted(
+        {(name, placeholder) for name, placeholder in masks if len(name) >= 3},
+        key=lambda mask: -len(mask[0]),
+    )
 
 
 class AiDiagnosticsCollector(BaseCollector):
@@ -83,10 +112,8 @@ class AiDiagnosticsCollector(BaseCollector):
                 ["dmesg", "-t", "--level=alert,crit,err,warn"],
                 30,
             ),
-            "journal_err": lambda: self._run_tail(
-                ["journalctl", "-b", "-p", "err", "--no-pager"],
-                30,
-            ),
+            # LogsCollector's command, so the collection runs it once.
+            "journal_err": lambda: self._run_tail(JOURNAL_ERRORS_COMMAND, 30),
             "df_root": lambda: self._run(["df", "-h", "/"]),
             "swapon": lambda: self._run(["swapon", "--show"]),
             "lspci_kernel": lambda: self._run(["lspci", "-k"]),
@@ -118,7 +145,7 @@ class AiDiagnosticsCollector(BaseCollector):
             "lsusb": lambda: self._run(["lsusb"]),
         }
 
-        results: dict[str, str] = {}
+        outputs: dict[str, str] = {}
         with ThreadPoolExecutor(max_workers=8) as executor:
             futures = {executor.submit(fn): name for name, fn in tasks.items()}
             for future in as_completed(futures):
@@ -129,14 +156,21 @@ class AiDiagnosticsCollector(BaseCollector):
                 except Exception:
                     logger.exception("AI diagnostic %s failed", name)
                     continue
-                if not ok or not output:
-                    continue
-                cap = (
-                    PER_OUTPUT_MAX_BYTES_LARGE
-                    if name in _LARGE_OUTPUT_KEYS
-                    else PER_OUTPUT_MAX_BYTES
-                )
-                results[name] = self._sanitize(output, cap)
+                if ok and output:
+                    outputs[name] = output
+
+        masks = _personal_names(outputs)
+        results: dict[str, str] = {}
+        for name, output in outputs.items():
+            masked = output
+            for personal, placeholder in masks:
+                masked = masked.replace(personal, placeholder)
+            cap = (
+                PER_OUTPUT_MAX_BYTES_LARGE
+                if name in _LARGE_OUTPUT_KEYS
+                else PER_OUTPUT_MAX_BYTES
+            )
+            results[name] = self._sanitize(masked, cap)
         return results
 
     # runners

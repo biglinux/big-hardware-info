@@ -30,16 +30,24 @@ class AiHelpRenderer(SectionRenderer):
 
     def render(self) -> None:
         lang = detect_reply_language()
-        prompts = build_prompts(self.data)
+        cached = self.window.ai_prompts
+        if cached is None or cached[0] is not self.data:
+            cached = (
+                self.data,
+                build_prompts(self.data),
+                build_full_check_prompt(self.data),
+            )
+            self.window.ai_prompts = cached
+        _data, prompts, full_check_prompt = cached
 
         self.container.append(self._build_intro(lang, len(prompts)))
         full_check = Adw.PreferencesGroup()
-        full_check.add(self._build_row(build_full_check_prompt(self.data)))
+        full_check.add(self._build_row(full_check_prompt))
         self.container.append(full_check)
         search_entry = self._build_search_entry()
         self.container.append(search_entry)
 
-        groups = self._build_groups(prompts)
+        groups, rows = self._build_groups(prompts)
         groups_box = ui.box(vertical=True, spacing=24)
         for group in groups.values():
             groups_box.append(group)
@@ -55,6 +63,7 @@ class AiHelpRenderer(SectionRenderer):
             "search-changed",
             lambda entry: self._on_search_changed(
                 groups,
+                rows,
                 expander,
                 entry.get_text(),
             ),
@@ -63,11 +72,20 @@ class AiHelpRenderer(SectionRenderer):
     def _on_search_changed(
         self,
         groups: dict[str, Adw.PreferencesGroup],
+        rows: list[tuple[str, Adw.ActionRow, str]],
         expander: Gtk.Expander,
         query: str,
     ) -> None:
-        self._apply_filter(groups, query)
-        if query.strip():
+        needle = query.strip().lower()
+        shown_categories = set()
+        for category, row, search_text in rows:
+            visible = needle in search_text
+            row.set_visible(visible)
+            if visible:
+                shown_categories.add(category)
+        for category, group in groups.items():
+            group.set_visible(category in shown_categories)
+        if needle:
             expander.set_expanded(True)
 
     # intro
@@ -76,7 +94,7 @@ class AiHelpRenderer(SectionRenderer):
         wrapper = ui.box(vertical=True, spacing=8)
         wrapper.set_margin_bottom(8)
 
-        heading = ui.heading(_("AI Help — Ready Prompts"), selectable=False)
+        heading = ui.heading(_("AI Help: ready prompts"), selectable=False)
         heading.set_xalign(0)
 
         subtitle = ui.label(
@@ -109,30 +127,31 @@ class AiHelpRenderer(SectionRenderer):
     def _build_groups(
         self,
         prompts: list[Prompt],
-    ) -> dict[str, Adw.PreferencesGroup]:
+    ) -> tuple[dict[str, Adw.PreferencesGroup], list[tuple[str, Adw.ActionRow, str]]]:
+        """One group per category, and each row with its category and search text."""
         groups: dict[str, Adw.PreferencesGroup] = {}
-        rows_per_group: dict[str, list[Adw.ActionRow]] = {}
-
         for cat in CATEGORIES:
             group = Adw.PreferencesGroup()
             group.set_title(GLib.markup_escape_text(cat.title))
             group.set_description(GLib.markup_escape_text(cat.description))
             groups[cat.key] = group
-            rows_per_group[cat.key] = []
 
+        rows = []
         for prompt in prompts:
-            row = self._build_row(prompt)
-            target = groups.get(prompt.category)
-            if target is None:
+            group = groups.get(prompt.category)
+            if group is None:
                 continue
-            target.add(row)
-            rows_per_group[prompt.category].append(row)
+            row = self._build_row(prompt)
+            group.add(row)
+            search_text = " ".join(
+                (prompt.title, prompt.summary, prompt.category, *prompt.keywords)
+            ).lower()
+            rows.append((prompt.category, row, search_text))
 
-        for cat_key, rows in rows_per_group.items():
-            if not rows:
-                groups[cat_key].set_visible(False)
-
-        return groups
+        filled = {category for category, _row, _text in rows}
+        for category, group in groups.items():
+            group.set_visible(category in filled)
+        return groups, rows
 
     def _build_row(self, prompt: Prompt) -> Adw.ActionRow:
         row = Adw.ActionRow()
@@ -160,46 +179,7 @@ class AiHelpRenderer(SectionRenderer):
 
         row.connect("activated", lambda _r, p=prompt: self._open_dialog(p))
 
-        row._prompt_search_text = self._prompt_search_text(prompt)  # type: ignore[attr-defined]
         return row
-
-    # search
-
-    def _prompt_search_text(self, prompt: Prompt) -> str:
-        return " ".join(
-            (prompt.title, prompt.summary, prompt.category, *prompt.keywords),
-        ).lower()
-
-    def _apply_filter(
-        self,
-        groups: dict[str, Adw.PreferencesGroup],
-        query: str,
-    ) -> None:
-        needle = query.strip().lower()
-        for group in groups.values():
-            visible_rows = 0
-            for action_row in self._iter_action_rows(group):
-                text = getattr(action_row, "_prompt_search_text", "")
-                visible = (not needle) or (needle in text)
-                action_row.set_visible(visible)
-                if visible:
-                    visible_rows += 1
-            group.set_visible(visible_rows > 0)
-
-    def _iter_action_rows(self, group: Adw.PreferencesGroup):
-        # PreferencesGroup hides its internal listbox; descend through children.
-        stack: list[Gtk.Widget] = [group]
-        while stack:
-            widget = stack.pop()
-            if isinstance(widget, Adw.ActionRow):
-                yield widget
-                continue
-            child = (
-                widget.get_first_child() if hasattr(widget, "get_first_child") else None
-            )
-            while child is not None:
-                stack.append(child)
-                child = child.get_next_sibling()
 
     # dialog
 

@@ -239,7 +239,7 @@ def test_sensor_strings_and_fans() -> None:
         {"name": "CPU", "temp": 32.0},
         {"name": "Motherboard", "temp": 37.0},
     ]
-    assert sensors["fans"] == [{"name": "Fan 2", "speed": 864}]
+    assert sensors["fans"] == [{"number": "2", "speed": 864}]
 
 
 def test_compilers_from_info_item() -> None:
@@ -370,3 +370,22 @@ def test_nix_channel_line_names_repo() -> None:
             "url": "https://nixos.org/channels/nixpkgs-unstable",
         }
     ]
+
+
+def test_usb_bus_id_from_row_value() -> None:
+    # inxi 3.3.41 -Jxxx: "Device-1: 1-2.3:4 info: Lenovo FHD Webcam Audio ...".
+    usb = InxiParser()._parse_usb_section(
+        [
+            {"000#1#1#Hub": "1-0:1", "001#0#2#info": "hi-speed hub"},
+            {
+                "002#1#1#Device": "1-2.3:4",
+                "003#0#2#info": "Lenovo FHD Webcam Audio",
+                "004#0#2#chip-ID": "17ef:4831",
+            },
+        ]
+    )
+    assert usb["hubs"][0]["bus_id"] == "1-0:1"
+    assert (usb["devices"][0]["bus_id"], usb["devices"][0]["chip_id"]) == (
+        "1-2.3:4",
+        "17ef:4831",
+    )

@@ -11,6 +11,8 @@ depends=(
     'inxi'
     'pciutils'
     'usbutils'
+    'polkit'
+    'curl'
 )
 makedepends=(
     'python-build'
