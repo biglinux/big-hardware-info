@@ -124,6 +124,11 @@ def test_merge_fills_only_unknown_fields() -> None:
     assert merged["gpu"] == base["gpu"]
     assert merged["processes"] == base["processes"]
     assert base["machine"]["serial"] == "<superuser required>"
+    # Unprivileged inxi lists no memory modules on some boards.
+    modules = [{"slot": "DIMM0", "serial": "1A2B"}]
+    assert merge_root_data({"modules": []}, {"modules": modules}) == {
+        "modules": modules
+    }
 
 
 def test_export_stops_when_prompt_dismissed() -> None:
