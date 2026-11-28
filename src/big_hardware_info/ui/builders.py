@@ -383,6 +383,7 @@ def action_card(
     description: str,
     button_text: str,
     on_click: Callable,
+    suggested: bool = True,
 ) -> Gtk.Box:
     """Create an action card with icon, title, description and button."""
     card_box = hero_card()
@@ -406,7 +407,7 @@ def action_card(
     btn_row.set_valign(Gtk.Align.END)
     btn_row.set_halign(Gtk.Align.END)
     btn_row.set_margin_top(8)
-    btn_row.append(pill_button(button_text, on_click=on_click))
+    btn_row.append(pill_button(button_text, suggested=suggested, on_click=on_click))
     card_box.append(btn_row)
 
     return card_box
