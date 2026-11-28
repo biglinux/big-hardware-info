@@ -305,7 +305,7 @@ def gpu_section(data: dict[str, Any], report: dict[str, Any]) -> str:
     """Render GPU section with complete information matching GTK."""
     devices = data.get("devices", [])
     if not devices:
-        return no_data(_("No graphics devices found"))
+        return no_data(_("No GPU devices found"))
 
     html = []
     for device in devices:
@@ -457,10 +457,14 @@ def disk_section(data: dict[str, Any], report: dict[str, Any]) -> str:
         model = drive.get("model", _("Unknown Drive"))
         drive_type = drive.get("type", "")
 
-        # Build type badge
         type_badge_class = (
             "success-badge"
             if "ssd" in drive_type.lower() or "nvme" in drive_type.lower()
+            else ""
+        )
+        badge = (
+            f'<div class="device-badge {type_badge_class}">{drive_type.upper()}</div>'
+            if drive_type
             else ""
         )
 
@@ -470,7 +474,7 @@ def disk_section(data: dict[str, Any], report: dict[str, Any]) -> str:
         <div class="card" style="margin-bottom: 16px;">
             <div class="box-horizontal" style="justify-content: space-between; align-items: center; margin-bottom: 12px;">
                 <div class="title-4">{model}</div>
-                <div class="device-badge {type_badge_class}">{drive_type.upper() if drive_type else "DISK"}</div>
+                {badge}
             </div>
             
             {spec_columns(left, right)}
@@ -482,7 +486,7 @@ def disk_section(data: dict[str, Any], report: dict[str, Any]) -> str:
         part_html = [partition_item(part) for part in mounted_partitions(partitions)]
 
         if part_html:
-            html.append(expander(_("Disk Partitions"), "\n".join(part_html)))
+            html.append(expander(_("Mounted Partitions"), "\n".join(part_html)))
 
     return "\n".join(html)
 
@@ -528,7 +532,7 @@ def network_section(data: dict[str, Any], report: dict[str, Any]) -> str:
     """Render Network section."""
     physical, virtual = network_groups(data)
     if not physical and not virtual:
-        return no_data(_("No network interfaces found"))
+        return no_data(_("No network devices found"))
     html = [network_card(device) for device in physical]
     if virtual:
         html.append(
@@ -581,7 +585,7 @@ def bluetooth_section(data: dict[str, Any], report: dict[str, Any]) -> str:
     """Render Bluetooth section."""
     devices = data.get("devices", [])
     if not devices:
-        return no_data(_("No Bluetooth devices found"))
+        return no_data(_("No Bluetooth devices detected"))
     return "\n".join(
         device_card(*bluetooth_device(device), {**device, "type": "USB"})
         for device in devices
@@ -636,7 +640,7 @@ def pci_section(data: dict[str, Any], report: dict[str, Any]) -> str:
     devices = report.get("pci", {}).get("devices", [])
 
     if not devices:
-        return no_data(_("No PCI devices found"))
+        return no_data(_("No PCI devices detected"))
 
     important_devices = [d for d in devices if not is_pci_infrastructure(d)]
     infrastructure_devices = [d for d in devices if is_pci_infrastructure(d)]
@@ -669,7 +673,7 @@ def webcam_section(data: dict[str, Any], report: dict[str, Any]) -> str:
     """Render Webcam section."""
     cameras = webcams(report)
     if not cameras:
-        return no_data(_("No webcams found"))
+        return no_data(_("No webcams detected"))
     return "\n".join(
         device_card(*webcam(camera), {**camera, "type": "USB"}) for camera in cameras
     )
@@ -723,7 +727,7 @@ def sensors_section(data: dict[str, Any], report: dict[str, Any]) -> str:
     sensors_cmd = data.get("sensors_cmd", "")
 
     if not temps and not fans and not sensors_cmd:
-        return no_data(_("No sensors detected"))
+        return no_data(_("No sensor data available"))
 
     if temps:
         html.append(
@@ -869,31 +873,13 @@ def usb_card(name: str, left: list, right: list, device: dict[str, Any]) -> str:
 def pci_item(device: dict[str, Any], inxi_lookup: dict[str, Any]) -> str:
     """Render a single PCI device card with driver from inxi_lookup (same as GTK)."""
     fields = pci_device(device, inxi_lookup.get(device.get("slot", ""), {}))
-    name = fields.name
-    link = info_link(fields.chip_id, "pci")
-    left_items, right_items = fields.left, fields.right
-
-    left_html = "".join([spec_item(l, v) for l, v in left_items])
-    right_html = "".join([spec_item(l, v) for l, v in right_items])
-
     return f"""
     <div class="card" style="margin-bottom: 12px;">
-        <div class="box-horizontal" style="justify-content: space-between; margin-bottom: 8px;">
-            <div class="heading">{name}</div>
-            {link}
+        <div class="box-horizontal" style="justify-content: space-between;">
+            <div class="heading">{fields.name}</div>
+            {info_link(fields.chip_id, "pci")}
         </div>
-
-
-        
-        <div class="box-horizontal">
-            <div class="box-vertical" style="flex: 1;">
-                {left_html}
-            </div>
-            <div class="separator"></div>
-            <div class="box-vertical" style="flex: 1;">
-                {right_html}
-            </div>
-        </div>
+        {spec_columns(fields.left, fields.right)}
     </div>
     """
 

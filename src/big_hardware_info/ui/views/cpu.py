@@ -54,7 +54,7 @@ class CpuSectionView(HardwareSectionView):
         # Model name row with copy button
         model_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
 
-        model = data.get("model", "Unknown Processor")
+        model = data.get("model") or _("Processor")
         model_label = Gtk.Label(label=model)
         model_label.add_css_class("hero-title")
         model_label.set_halign(Gtk.Align.START)

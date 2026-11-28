@@ -208,7 +208,7 @@ class DiskSectionView(HardwareSectionView):
         mount_points = part_info.get("mount_points", [])
         if mount_points:
             mounts_text = ", ".join(mount_points)
-            mounts_item = ui.spec_item(_("Mounted at"), mounts_text)
+            mounts_item = ui.spec_item(_("Mounted on"), mounts_text)
             card.append(mounts_item)
 
         return card
