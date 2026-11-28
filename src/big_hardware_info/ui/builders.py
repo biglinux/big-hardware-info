@@ -171,6 +171,36 @@ def copy_button(
     )
 
 
+def info_button(url: str, open_url: Callable[[str], None]) -> Gtk.Button:
+    """The "info" button that opens a device's Linux Hardware Database page."""
+    info = flat_button(
+        label_text=_("info"),
+        tooltip=_(
+            "View device info on Linux Hardware Database\n"
+            "See driver compatibility and troubleshooting tips"
+        ),
+        on_click=lambda _button: open_url(url),
+    )
+    info.set_valign(Gtk.Align.CENTER)
+    return info
+
+
+def card_title(
+    text: str, *widgets: Gtk.Widget, css_class: str = "hero-title"
+) -> Gtk.Box:
+    """A card's title with buttons (copy, info) at its end."""
+    title_row = row(spacing=12)
+    title_label = label(
+        text, css_classes=[css_class], halign=Gtk.Align.START, wrap=True, hexpand=True
+    )
+    title_label.set_xalign(0)
+    title_row.append(title_label)
+    for widget in widgets:
+        widget.set_valign(Gtk.Align.CENTER)
+        title_row.append(widget)
+    return title_row
+
+
 def pill_button(
     label_text: str, suggested: bool = True, on_click: Callable | None = None
 ) -> Gtk.Button:

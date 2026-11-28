@@ -6,6 +6,7 @@ field added or renamed here changes both. Nothing here imports GTK.
 
 from __future__ import annotations
 
+import re
 from typing import Any, NamedTuple
 
 from big_hardware_info.utils.i18n import _
@@ -189,3 +190,137 @@ def cpu_technical(data: dict[str, Any]) -> list[Field]:
             ("Bogomips", data.get("bogomips", "")),
         ]
     )
+
+
+# Integrated GPUs report the system RAM they may borrow as video memory.
+_SHARED_MEMORY_MIB = 8192
+
+
+def _is_integrated_gpu(device: dict[str, Any]) -> bool:
+    name = device.get("name", "").lower()
+    driver = device.get("driver", "").lower()
+    if "i915" in driver or "intel" in name or "iris" in name:
+        return True
+    return "amdgpu" in driver and ("radeon vega" in name or "graphics" in name)
+
+
+def gpu_video_memory(device: dict[str, Any], opengl: dict[str, Any]) -> str:
+    memory = (
+        device.get("video_memory") or device.get("vram") or opengl.get("memory", "")
+    )
+    match = re.search(r"([\d.]+)\s*(GiB|GB|MiB|MB)", str(memory), re.IGNORECASE)
+    if _is_integrated_gpu(device) and match:
+        mebibytes = float(match.group(1)) * (
+            1024 if match.group(2).upper() in ("GIB", "GB") else 1
+        )
+        if mebibytes > _SHARED_MEMORY_MIB:
+            return _("Shared")
+    return str(memory)
+
+
+def gpu_device(
+    device: dict[str, Any], gpu_data: dict[str, Any]
+) -> tuple[list[Field], list[Field]]:
+    """A graphics card's two columns, with the API versions the system offers."""
+    opengl = gpu_data.get("opengl", {})
+    left = shown(
+        [
+            (_("Vendor"), device.get("vendor", "")),
+            (_("Driver"), device.get("driver", "")),
+            (_("Driver Version"), device.get("driver_version", "")),
+            (_("Video Memory"), gpu_video_memory(device, opengl)),
+            (_("Architecture"), device.get("arch", "")),
+            ("OpenGL", opengl.get("compat_version", "")),
+        ]
+    )
+    right = shown(
+        [
+            (_("Bus ID"), device.get("bus_id", "")),
+            (_("Chip ID"), device.get("chip_id", "")),
+            ("PCIe", pcie_link(device)),
+            (_("Active Ports"), device.get("ports_active", "")),
+            (_("Empty Ports"), device.get("ports_empty", "")),
+            ("Vulkan", gpu_data.get("vulkan", {}).get("version", "")),
+            ("EGL", gpu_data.get("egl", {}).get("version", "")),
+        ]
+    )
+    return left, right
+
+
+def monitor(monitor_data: dict[str, Any]) -> tuple[str, list[Field]]:
+    """A monitor's name and fields."""
+    name = monitor_data.get("name") or monitor_data.get("model") or _("Monitor")
+    model = monitor_data.get("model", "")
+    hertz = monitor_data.get("hz")
+    serial = monitor_data.get("serial", "")
+    return name, shown(
+        [
+            (_("Model"), model if model != name else ""),
+            (_("Resolution"), monitor_data.get("resolution", "")),
+            (_("Refresh Rate"), f"{hertz} Hz" if hertz else ""),
+            (_("Size"), monitor_data.get("size", "")),
+            (_("Diagonal"), monitor_data.get("diagonal", "")),
+            (_("Aspect Ratio"), monitor_data.get("ratio", "")),
+            ("DPI", monitor_data.get("dpi", "")),
+            (_("Gamma"), monitor_data.get("gamma", "")),
+            (_("Built Year"), monitor_data.get("built", "")),
+            (_("Max Resolution"), monitor_data.get("modes_max", "")),
+            (_("Min Resolution"), monitor_data.get("modes_min", "")),
+            # EDID leaves an unset serial as zeros.
+            (_("Serial"), "" if serial == "0000000000000" else serial),
+            (_("Driver"), monitor_data.get("driver", "")),
+            (_("Mapped"), monitor_data.get("mapped", "")),
+        ]
+    )
+
+
+def graphics_stack(gpu_data: dict[str, Any]) -> list[tuple[str, list[Field]]]:
+    """Display server, OpenGL, Vulkan and EGL details, each a titled field list."""
+    display = gpu_data.get("display_info", {})
+    opengl = gpu_data.get("opengl", {})
+    vulkan = gpu_data.get("vulkan", {})
+    egl = gpu_data.get("egl", {})
+    vulkan_fields = [
+        (_("Version"), vulkan.get("version", "")),
+        (_("Layers"), vulkan.get("layers", "")),
+    ]
+    for vulkan_device in vulkan.get("devices", []):
+        vulkan_fields += [
+            (_("Device"), vulkan_device.get("name", "")),
+            (_("Device Type"), vulkan_device.get("type", "")),
+            (_("Driver Version"), vulkan_device.get("driver_version", "")),
+        ]
+    sections = [
+        (
+            _("Display Server"),
+            [
+                (_("Display"), display.get("display", "")),
+                (_("With"), display.get("with", "")),
+                (_("Compositor"), display.get("compositor", "")),
+                (_("Driver Loaded"), display.get("driver_loaded", "")),
+                ("GPU", display.get("gpu", "")),
+            ],
+        ),
+        (
+            "OpenGL",
+            [
+                (_("Version"), opengl.get("version", "")),
+                (_("Compatibility"), opengl.get("compat_version", "")),
+                (_("Vendor"), opengl.get("vendor", "")),
+                (_("GLX Version"), opengl.get("glx_version", "")),
+                (_("Direct Render"), opengl.get("direct_render", "")),
+                (_("Renderer"), opengl.get("renderer", "")),
+                (_("Video Memory"), opengl.get("memory", "")),
+            ],
+        ),
+        ("Vulkan", vulkan_fields if vulkan.get("version") else []),
+        (
+            "EGL",
+            [
+                (_("Version"), egl.get("version", "")),
+                (_("Hardware"), egl.get("hw", "")),
+                (_("Platforms"), egl.get("platforms", "")),
+            ],
+        ),
+    ]
+    return [(title, shown(fields)) for title, fields in sections if shown(fields)]

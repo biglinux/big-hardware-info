@@ -15,7 +15,10 @@ from big_hardware_info.models.hardware_info import CATEGORIES, HardwareInfo
 from big_hardware_info.section_fields import (
     cpu_overview,
     cpu_technical,
+    gpu_device,
+    graphics_stack,
     is_pci_infrastructure,
+    monitor,
     pci_device,
     pci_inxi_lookup,
 )
@@ -637,332 +640,51 @@ class HtmlGenerator:
 
     def _render_gpu(self, data: dict[str, Any]) -> str:
         """Render GPU section with complete information matching GTK."""
-        html = []
         devices = data.get("devices", [])
-        monitors = data.get("monitors", [])
-        opengl = data.get("opengl", {})
-        vulkan = data.get("vulkan", {})
-        egl = data.get("egl", {})
-        display_info = data.get("display_info", {})
-
         if not devices:
             return self._render_no_data(_("No graphics devices found"))
 
-        # GPU Devices
+        html = []
         for device in devices:
-            chip_id = device.get("chip_id", "")
-            info_link = self._create_info_link(chip_id, "pci")
-
-            # Video memory from multiple sources - filter for integrated GPUs
-            video_mem = (
-                device.get("video_memory", "")
-                or device.get("vram", "")
-                or opengl.get("memory", "")
-            )
-
-            # Detect integrated GPUs by checking driver/name
-            device_name_lower = device.get("name", "").lower()
-            driver_lower = device.get("driver", "").lower()
-            is_integrated = (
-                "i915" in driver_lower
-                or "intel" in device_name_lower
-                or "iris" in device_name_lower
-                or "amdgpu" in driver_lower
-                and "radeon vega" in device_name_lower
-                or "amdgpu" in driver_lower
-                and "graphics" in device_name_lower
-            )
-
-            # For integrated GPUs, if memory > 8GB, it's likely shared system memory
-            if is_integrated and video_mem:
-                import re
-
-                mem_match = re.search(
-                    r"([\d.]+)\s*(GiB|GB|MiB|MB)", video_mem, re.IGNORECASE
-                )
-                if mem_match:
-                    try:
-                        mem_val = float(mem_match.group(1))
-                        mem_unit = mem_match.group(2).upper()
-
-                        # Convert to MB for comparison
-                        if "GIB" in mem_unit or "GB" in mem_unit:
-                            mem_mb = mem_val * 1024
-                        else:
-                            mem_mb = mem_val
-
-                        # If > 8GB, it's definitely showing system RAM, not VRAM
-                        if mem_mb > 8192:
-                            video_mem = _("Shared")
-                    except (ValueError, AttributeError):
-                        pass
-
-            # PCIe info
-            pcie_info = ""
-            if device.get("pcie_gen") and device.get("pcie_lanes"):
-                pcie_info = f"Gen {device.get('pcie_gen')} x{device.get('pcie_lanes')}"
-
-            # Build left/right items
-            left_items = [
-                (_("Vendor"), device.get("vendor", "")),
-                (_("Driver"), device.get("driver", "")),
-                (_("Driver Version"), device.get("driver_version", "")),
-                (_("Video Memory"), video_mem),
-                (_("Architecture"), device.get("arch", "")),
-            ]
-
-            right_items = [
-                (_("Bus ID"), device.get("bus_id", "")),
-                (_("Chip ID"), chip_id),
-                ("PCIe", pcie_info),
-                (_("Active Ports"), device.get("ports_active", "")),
-                (_("Empty Ports"), device.get("ports_empty", "")),
-            ]
-
-            # Filter empty values
-            left_items = [(l, v) for l, v in left_items if v and v != "Unknown"]
-            right_items = [(l, v) for l, v in right_items if v and v != "Unknown"]
-
-            # Add OpenGL version to left column
-            if opengl.get("compat_version"):
-                left_items.append(("OpenGL", opengl.get("compat_version")))
-
-            # Add Vulkan and EGL to right column
-            if vulkan.get("version"):
-                right_items.append(("Vulkan", vulkan.get("version")))
-            if egl.get("version"):
-                right_items.append(("EGL", str(egl.get("version"))))
-
-            left_html = "".join([self._create_spec_item(l, v) for l, v in left_items])
-            right_html = "".join([self._create_spec_item(l, v) for l, v in right_items])
-
+            left, right = gpu_device(device, data)
             html.append(f"""
             <div class="card hero-card" style="margin-bottom: 16px;">
-                <div class="box-horizontal" style="justify-content: space-between; margin-bottom: 12px;">
+                <div class="box-horizontal" style="justify-content: space-between;">
                     <div class="hero-title">{device.get("name", _("Unknown GPU"))}</div>
                     <div style="display: flex; gap: 8px; align-items: center;">
-                        {info_link}
+                        {self._create_info_link(device.get("chip_id", ""), "pci")}
                         <div class="device-badge accent-badge">{device.get("vendor", "")}</div>
                     </div>
                 </div>
-                
-                <div class="box-horizontal">
-                    <div class="box-vertical" style="flex: 1;">
-                        {left_html}
-                    </div>
-                    <div class="separator"></div>
-                    <div class="box-vertical" style="flex: 1;">
-                        {right_html}
-                    </div>
-                </div>
+                {self._spec_columns(left, right)}
             </div>
             """)
 
-        # Monitors Section
+        monitors = data.get("monitors", [])
         if monitors:
             html.append(
                 f'<div class="title-4" style="margin-top: 16px; margin-bottom: 8px;">{_("Monitors")}</div>'
             )
+        for monitor_data in monitors:
+            name, fields = monitor(monitor_data)
+            html.append(f"""
+            <div class="card device-card" style="margin-bottom: 8px;">
+                <div class="device-title" style="margin-bottom: 8px;">{name}</div>
+                {self._info_rows(fields)}
+            </div>
+            """)
 
-            for monitor in monitors:
-                mon_name = monitor.get("name", monitor.get("model", _("Monitor")))
-                model = monitor.get("model", "")
-
-                # Build monitor items
-                mon_items = [
-                    (_("Model"), model if model != mon_name else ""),
-                    (_("Resolution"), monitor.get("resolution", "")),
-                    (
-                        _("Refresh Rate"),
-                        f"{monitor.get('hz', '')} Hz" if monitor.get("hz") else "",
+        sections = graphics_stack(data)
+        if sections:
+            html.append(
+                self._create_expander(
+                    _("Advanced Information"),
+                    "".join(
+                        f'<div style="margin-bottom: 16px;"><div class="heading" style="margin-bottom: 8px;">{title}</div>{self._info_rows(fields)}</div>'
+                        for title, fields in sections
                     ),
-                    (_("Size"), monitor.get("size", "")),
-                    (_("Diagonal"), monitor.get("diagonal", "")),
-                    (_("Aspect Ratio"), monitor.get("ratio", "")),
-                    ("DPI", str(monitor.get("dpi", "")) if monitor.get("dpi") else ""),
-                    (
-                        _("Gamma"),
-                        str(monitor.get("gamma", "")) if monitor.get("gamma") else "",
-                    ),
-                    (
-                        _("Built Year"),
-                        str(monitor.get("built", "")) if monitor.get("built") else "",
-                    ),
-                    (_("Max Resolution"), monitor.get("modes_max", "")),
-                    (_("Min Resolution"), monitor.get("modes_min", "")),
-                    (
-                        _("Serial"),
-                        monitor.get("serial", "")
-                        if monitor.get("serial")
-                        and monitor.get("serial") != "0000000000000"
-                        else "",
-                    ),
-                    (_("Driver"), monitor.get("driver", "")),
-                    (_("Mapped"), monitor.get("mapped", "")),
-                ]
-                mon_items = [(l, v) for l, v in mon_items if v and v not in ("", "Hz")]
-
-                mon_details_html = "".join(
-                    [
-                        f"""
-                    <div class="box-horizontal" style="margin-bottom: 4px;">
-                        <div class="dim-label caption" style="width: 120px;">{l}</div>
-                        <div>{v}</div>
-                    </div>
-                """
-                        for l, v in mon_items
-                    ]
                 )
-
-                html.append(f"""
-                <div class="card device-card" style="margin-bottom: 8px;">
-                    <div class="device-title" style="margin-bottom: 8px;">{mon_name}</div>
-                    {mon_details_html}
-                </div>
-                """)
-
-        # Advanced Information (collapsed)
-        has_advanced = (
-            (display_info and any(display_info.values()))
-            or (opengl and any(opengl.values()))
-            or (vulkan and vulkan.get("version"))
-            or (egl and egl.get("version"))
-        )
-
-        if has_advanced:
-            adv_content = []
-
-            # Display Server
-            if display_info and any(display_info.values()):
-                display_items = [
-                    (_("Display"), display_info.get("display", "")),
-                    (_("With"), display_info.get("with", "")),
-                    (_("Compositor"), display_info.get("compositor", "")),
-                    (_("Driver Loaded"), display_info.get("driver_loaded", "")),
-                    ("GPU", display_info.get("gpu", "")),
-                ]
-                display_items = [(l, v) for l, v in display_items if v]
-                if display_items:
-                    display_html = "".join(
-                        [
-                            f"""
-                        <div class="box-horizontal" style="margin-bottom: 4px;">
-                            <div class="dim-label" style="width: 120px;">{l}</div>
-                            <div>{v}</div>
-                        </div>
-                    """
-                            for l, v in display_items
-                        ]
-                    )
-                    adv_content.append(f"""
-                        <div style="margin-bottom: 16px;">
-                            <div class="heading" style="margin-bottom: 8px;">{_("Display Server")}</div>
-                            {display_html}
-                        </div>
-                    """)
-
-            # OpenGL
-            if opengl and any(opengl.values()):
-                gl_items = [
-                    (_("Version"), opengl.get("version", "")),
-                    (_("Compatibility"), opengl.get("compat_version", "")),
-                    (_("Vendor"), opengl.get("vendor", "")),
-                    (_("GLX Version"), opengl.get("glx_version", "")),
-                    (_("Direct Render"), opengl.get("direct_render", "")),
-                    (_("Renderer"), opengl.get("renderer", "")),
-                    (_("Video Memory"), opengl.get("memory", "")),
-                ]
-                gl_items = [(l, v) for l, v in gl_items if v]
-                if gl_items:
-                    gl_html = "".join(
-                        [
-                            f"""
-                        <div class="box-horizontal" style="margin-bottom: 4px;">
-                            <div class="dim-label" style="width: 120px;">{l}</div>
-                            <div>{v}</div>
-                        </div>
-                    """
-                            for l, v in gl_items
-                        ]
-                    )
-                    adv_content.append(f"""
-                        <div style="margin-bottom: 16px;">
-                            <div class="heading" style="margin-bottom: 8px;">{_("OpenGL")}</div>
-                            {gl_html}
-                        </div>
-                    """)
-
-            # Vulkan
-            if vulkan and vulkan.get("version"):
-                vk_items = [
-                    (_("Version"), vulkan.get("version", "")),
-                    ("Layers", vulkan.get("layers", "")),
-                ]
-                vk_items = [(l, v) for l, v in vk_items if v]
-
-                vk_devices = vulkan.get("devices", [])
-                vk_html = "".join(
-                    [
-                        f"""
-                    <div class="box-horizontal" style="margin-bottom: 4px;">
-                        <div class="dim-label" style="width: 120px;">{l}</div>
-                        <div>{v}</div>
-                    </div>
-                """
-                        for l, v in vk_items
-                    ]
-                )
-
-                for vk_dev in vk_devices:
-                    if vk_dev.get("name"):
-                        vk_html += f"""
-                            <div class="box-horizontal" style="margin-bottom: 4px;">
-                                <div class="dim-label" style="width: 120px;">{_("Device")}</div>
-                                <div>{vk_dev.get("name", "")}</div>
-                            </div>
-                        """
-
-                adv_content.append(f"""
-                    <div style="margin-bottom: 16px;">
-                        <div class="heading" style="margin-bottom: 8px;">{_("Vulkan")}</div>
-                        {vk_html}
-                    </div>
-                """)
-
-            # EGL
-            if egl and egl.get("version"):
-                egl_items = [
-                    (_("Version"), str(egl.get("version", ""))),
-                    ("Hardware", egl.get("hw", "")),
-                    ("Platforms", egl.get("platforms", "")),
-                ]
-                egl_items = [(l, v) for l, v in egl_items if v]
-                if egl_items:
-                    egl_html = "".join(
-                        [
-                            f"""
-                        <div class="box-horizontal" style="margin-bottom: 4px;">
-                            <div class="dim-label" style="width: 120px;">{l}</div>
-                            <div>{v}</div>
-                        </div>
-                    """
-                            for l, v in egl_items
-                        ]
-                    )
-                    adv_content.append(f"""
-                        <div>
-                            <div class="heading" style="margin-bottom: 8px;">{_("EGL")}</div>
-                            {egl_html}
-                        </div>
-                    """)
-
-            if adv_content:
-                html.append(
-                    self._create_expander(
-                        _("Advanced Information"), "".join(adv_content)
-                    )
-                )
-
+            )
         return "\n".join(html)
 
     def _render_memory(self, data: dict[str, Any]) -> str:
@@ -2357,6 +2079,13 @@ class HtmlGenerator:
             '<div class="box-horizontal" style="margin-top: 12px;">'
             + '<div class="separator"></div>'.join(columns)
             + "</div>"
+        )
+
+    def _info_rows(self, fields: list[tuple[str, str]]) -> str:
+        """One "label  value" line per field."""
+        return "".join(
+            f'<div class="box-horizontal" style="margin-bottom: 4px;"><div class="dim-label" style="width: 120px;">{label}</div><div>{value}</div></div>'
+            for label, value in fields
         )
 
     def _render_no_data(self, message: str) -> str:
