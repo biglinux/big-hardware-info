@@ -13,8 +13,10 @@ from big_hardware_info.i18n import _
 from big_hardware_info.ui import builders as ui
 from big_hardware_info.ui.renderers.base import SectionRenderer
 
-_TEMPERATURE_RE = re.compile(r"([+-]?\d+(?:\.\d+)?)°C")
-_LIMIT_RE = re.compile(r"\b(high|crit)\s*=\s*([+-]?\d+(?:\.\d+)?)°C")
+# The collectors run sensors(1) under LC_ALL=C, which writes "+43.2 C"; a
+# UTF-8 locale writes "+43.2°C".
+_TEMPERATURE_RE = re.compile(r"([+-]?\d+(?:\.\d+)?)(?:°| )C\b")
+_LIMIT_RE = re.compile(r"\b(high|crit)\s*=\s*([+-]?\d+(?:\.\d+)?)(?:°| )C\b")
 
 
 def _temperature_level(reading: str) -> str:
@@ -42,8 +44,8 @@ class SensorsRenderer(SectionRenderer):
 
         if not sensors_data or (
             not sensors_data.get("temps")
+            and not sensors_data.get("fans")
             and not sensors_data.get("sensors_cmd")
-            and not sensors_data.get("raw")
         ):
             self.show_no_data(_("No sensor data available"))
             return
