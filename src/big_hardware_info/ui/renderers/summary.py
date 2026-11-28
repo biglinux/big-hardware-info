@@ -7,7 +7,8 @@ import gi
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk
 
-from big_hardware_info.i18n import _
+from big_hardware_info.i18n import _, labeled
+from big_hardware_info.section_fields import copy_text
 from big_hardware_info.ui import builders as ui
 from big_hardware_info.ui.renderers.base import SectionRenderer
 
@@ -97,7 +98,7 @@ class SummaryRenderer(SectionRenderer):
         )
 
         ram_row = ui.row(spacing=8)
-        ram_row.append(ui.dim_label(_("Memory RAM:")))
+        ram_row.append(ui.dim_label(labeled(_("Memory RAM"))))
         ram_row.append(ui.heading(ram_display))
         card.append(ram_row)
 
@@ -134,7 +135,7 @@ class SummaryRenderer(SectionRenderer):
             pass
 
         part_row = ui.row(spacing=8)
-        part_row.append(ui.dim_label(_("Root Partition:")))
+        part_row.append(ui.dim_label(labeled(_("Root Partition"))))
         part_row.append(ui.heading(partition))
         card.append(part_row)
 
@@ -219,38 +220,35 @@ class SummaryRenderer(SectionRenderer):
 
     def _format_usage_copy(self, memory: dict, disk: dict) -> str:
         """Format usage data for clipboard."""
-        return "\n".join(
+        percent = memory.get("used_percent")
+        return copy_text(
+            _("Usage Overview"),
             [
-                _("=== Usage Overview ==="),
-                "",
-                _("Memory RAM:") + " " + str(memory.get("total", "Unknown")),
-                _("  Used:") + " " + str(memory.get("used", _("N/A"))),
-                _("  Usage:")
-                + " "
-                + (
-                    str(memory.get("used_percent", _("N/A"))) + "%"
-                    if isinstance(memory.get("used_percent", None), (int, float))
-                    else str(memory.get("used_percent", _("N/A")))
+                (_("Memory RAM"), memory.get("total", "")),
+                (_("Used"), memory.get("used", "")),
+                (
+                    _("Usage"),
+                    f"{percent}%" if isinstance(percent, (int, float)) else "",
                 ),
-                "",
-                _("Root Partition:")
-                + " "
-                + str(disk.get("device", disk.get("mount_point", "/"))),
-                _("  Size:") + " " + str(disk.get("size", "Unknown")),
-                _("  Used:") + " " + str(disk.get("used", "Unknown")),
-                _("  Free:") + " " + str(disk.get("available", "Unknown")),
-                _("  Usage:") + " " + str(disk.get("use_percent", _("N/A"))),
-            ]
+                (
+                    _("Root Partition"),
+                    disk.get("device") or disk.get("mount_point", ""),
+                ),
+                (_("Size"), disk.get("size", "")),
+                (_("Used"), disk.get("used", "")),
+                (_("Free"), disk.get("available", "")),
+                (_("Usage"), disk.get("use_percent", "")),
+            ],
         )
 
     def _format_system_copy(self, distro: str, gpu: str, date: str, kernel: str) -> str:
         """Format system info for clipboard."""
-        lines = [_("=== System Info ==="), ""]
-        if distro:
-            lines.append(_("Distro:") + " " + str(distro))
-        if gpu:
-            lines.append(_("Video:") + " " + str(gpu))
-        if date:
-            lines.append(_("Install Date:") + " " + str(date))
-        lines.append(_("Kernel:") + " " + str(kernel or "Unknown"))
-        return "\n".join(lines)
+        return copy_text(
+            _("System Info"),
+            [
+                (_("Distro"), distro),
+                (_("Video"), gpu),
+                (_("Install Date"), date),
+                (_("Kernel"), kernel),
+            ],
+        )

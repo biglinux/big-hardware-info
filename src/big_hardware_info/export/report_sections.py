@@ -20,7 +20,7 @@ from big_hardware_info.export.report_markup import (
     spec_item,
     terminal_block,
 )
-from big_hardware_info.i18n import _, ngettext
+from big_hardware_info.i18n import _, labeled, ngettext
 from big_hardware_info.section_fields import (
     audio_device,
     batteries,
@@ -121,11 +121,11 @@ def summary_section(data: dict[str, Any], report: dict[str, Any]) -> str:
             <!-- Memory RAM -->
             <div class="box-vertical" style="margin-bottom: 12px;">
                 <div class="box-horizontal" style="justify-content: space-between;">
-                    <div class="dim-label">{_("Memory RAM:")}</div>
+                    <div class="dim-label">{labeled(_("Memory RAM"))}</div>
                     <div class="heading">{ram_total_str}</div>
                 </div>
                 <div class="box-horizontal" style="font-size: 0.85em; gap: 12px; margin-top: 4px;">
-                    <span class="dim-label">{_("Used:")} {ram_used_str.split("(")[0].strip() if "(" in str(ram_used_str) else ram_used_str}</span>
+                    <span class="dim-label">{labeled(_("Used"))} {ram_used_str.split("(")[0].strip() if "(" in str(ram_used_str) else ram_used_str}</span>
                 </div>
                 <div class="usage-bar" style="background: var(--track); border-radius: 4px; height: 8px; margin-top: 6px;">
                     <div class="progress" style="width: {ram_percent}%; background-color: var({ram_color_var}); height: 100%; border-radius: 4px;"></div>
@@ -138,13 +138,13 @@ def summary_section(data: dict[str, Any], report: dict[str, Any]) -> str:
             <!-- Root Partition -->
             <div class="box-vertical" style="margin-top: 12px;">
                 <div class="box-horizontal" style="justify-content: space-between;">
-                    <div class="dim-label">{_("Root Partition:")}</div>
+                    <div class="dim-label">{labeled(_("Root Partition"))}</div>
                     <div class="heading">{partition}</div>
                 </div>
                 <div class="box-horizontal" style="font-size: 0.85em; gap: 12px; margin-top: 4px;">
-                    <span class="dim-label">{_("Size:")} {part_size}</span>
-                    <span class="dim-label">{_("Used:")} {part_used}</span>
-                    <span class="dim-label">{_("Free:")} {part_free}</span>
+                    <span class="dim-label">{labeled(_("Size"))} {part_size}</span>
+                    <span class="dim-label">{labeled(_("Used"))} {part_used}</span>
+                    <span class="dim-label">{labeled(_("Free"))} {part_free}</span>
                 </div>
                 <div class="usage-bar" style="background: var(--track); border-radius: 4px; height: 8px; margin-top: 6px;">
                     <div class="progress" style="width: {part_percent}%; background-color: var({part_color_var}); height: 100%; border-radius: 4px;"></div>
@@ -375,8 +375,8 @@ def memory_section(data: dict[str, Any], report: dict[str, Any]) -> str:
         </div>
         
         <div class="box-horizontal" style="gap: 16px; font-size: 0.9em;">
-            <span class="dim-label">{_("Total:")} <span style="color: var(--text-primary);">{total}</span></span>
-            <span class="dim-label">{_("Used:")} <span style="color: var(--text-primary);">{used}</span></span>
+            <span class="dim-label">{labeled(_("Total"))} <span style="color: var(--text-primary);">{total}</span></span>
+            <span class="dim-label">{labeled(_("Used"))} <span style="color: var(--text-primary);">{used}</span></span>
         </div>
     </div>
     """)
@@ -436,14 +436,14 @@ def disk_section(data: dict[str, Any], report: dict[str, Any]) -> str:
 
         html.append(f"""
         <div class="card" style="margin-bottom: 24px;">
-            <div class="title-4" style="margin-bottom: 8px;">{_("Total Storage:")} {total_size}</div>
+            <div class="title-4" style="margin-bottom: 8px;">{labeled(_("Total Storage"))} {total_size}</div>
             <div class="box-horizontal" style="align-items: center; gap: 12px; margin-bottom: 4px;">
                 <div style="flex: 1; background: var(--track); border-radius: 4px; height: 8px; overflow: hidden;">
                     <div style="width: {used_percent}%; height: 100%; background: var(--{bar_color}); border-radius: 4px;"></div>
                 </div>
                 <div class="heading">{used_percent:.0f}%</div>
             </div>
-            <div class="dim-label">{_("Used:")} {used}</div>
+            <div class="dim-label">{labeled(_("Used"))} {used}</div>
         </div>
         """)
 
@@ -809,7 +809,7 @@ def partition_item(part: dict[str, Any]) -> str:
     used_clean, used_percent = part["used"], part["used_percent"]
     mount_display = ""
     if part["mount_points"]:
-        mount_display = f'<div class="box-horizontal" style="margin-top: 4px;"><span class="caption dim-label" style="margin-right: 8px;">{_("Mounted on:")}</span><span>{", ".join(part["mount_points"])}</span></div>'
+        mount_display = f'<div class="box-horizontal" style="margin-top: 4px;"><span class="caption dim-label" style="margin-right: 8px;">{labeled(_("Mounted on"))}</span><span>{", ".join(part["mount_points"])}</span></div>'
 
     bar_color = f"{usage_level(used_percent)}-color"
 
@@ -822,7 +822,7 @@ def partition_item(part: dict[str, Any]) -> str:
 
     # Build usage display string
     usage_display = (
-        f"{_('Used:')} {used_clean} ({used_percent:.1f}%)"
+        f"{labeled(_('Used'))} {used_clean} ({used_percent:.1f}%)"
         if used_clean
         else f"{used_percent:.1f}%"
     )

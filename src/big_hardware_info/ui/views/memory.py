@@ -11,7 +11,7 @@ import gi
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk
 
-from big_hardware_info.i18n import _
+from big_hardware_info.i18n import _, labeled
 from big_hardware_info.section_fields import (
     copy_text,
     memory_array,
@@ -75,7 +75,7 @@ class MemorySectionView(HardwareSectionView):
         header.append(icon)
 
         total = data.get("total", "Unknown")
-        title = Gtk.Label(label=_("Total Memory:") + " " + str(total))
+        title = Gtk.Label(label=labeled(_("Total Memory")) + " " + str(total))
         title.add_css_class("hero-title")
         title.set_hexpand(True)
         title.set_halign(Gtk.Align.START)
@@ -103,7 +103,7 @@ class MemorySectionView(HardwareSectionView):
             used = data.get("used", "")
             used_clean = self.clean_percentage_string(used)
 
-            used_label = Gtk.Label(label=_("Used:") + " " + str(used_clean))
+            used_label = Gtk.Label(label=labeled(_("Used")) + " " + str(used_clean))
             used_label.add_css_class("info-value")
             used_label.set_halign(Gtk.Align.START)
             usage_labels.append(used_label)
@@ -118,7 +118,9 @@ class MemorySectionView(HardwareSectionView):
             bar_container.append(bar)
 
             # Percentage label
-            percent_label = Gtk.Label(label=f"{used_percent:.1f}% " + _("used"))
+            percent_label = Gtk.Label(
+                label=_("{percent}% in use").format(percent=f"{used_percent:.1f}")
+            )
             percent_label.add_css_class("info-label")
             percent_label.set_halign(Gtk.Align.END)
             bar_container.append(percent_label)
@@ -291,7 +293,7 @@ class MemorySectionView(HardwareSectionView):
             used_str = swap.get("used", "")
             used_clean = self.clean_percentage_string(used_str)
             usage_label = Gtk.Label(
-                label=_("Used:") + " " + used_clean + f" ({used_percent:.1f}%)"
+                label=labeled(_("Used")) + " " + used_clean + f" ({used_percent:.1f}%)"
             )
             usage_label.add_css_class("info-label")
             usage_label.set_halign(Gtk.Align.END)
@@ -302,11 +304,11 @@ class MemorySectionView(HardwareSectionView):
         # Details
         details = []
         if swap.get("priority"):
-            details.append(_("Priority:") + " " + str(swap["priority"]))
+            details.append(labeled(_("Priority")) + " " + str(swap["priority"]))
         if swap.get("comp"):
-            details.append(_("Compression:") + " " + str(swap["comp"]))
+            details.append(labeled(_("Compression")) + " " + str(swap["comp"]))
         if swap.get("dev"):
-            details.append(_("Device:") + " " + str(swap["dev"]))
+            details.append(labeled(_("Device")) + " " + str(swap["dev"]))
 
         if details:
             detail_label = Gtk.Label(label=" | ".join(details))

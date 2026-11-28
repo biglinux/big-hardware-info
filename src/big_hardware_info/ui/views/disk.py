@@ -11,7 +11,7 @@ import gi
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk
 
-from big_hardware_info.i18n import _
+from big_hardware_info.i18n import _, labeled
 from big_hardware_info.section_fields import (
     copy_text,
     drive,
@@ -71,7 +71,9 @@ class DiskSectionView(HardwareSectionView):
 
         # Title
         title_text = (
-            _("Total Storage:") + " " + str(total_size) if total_size else _("Storage")
+            labeled(_("Total Storage")) + " " + str(total_size)
+            if total_size
+            else _("Storage")
         )
         title = Gtk.Label(label=title_text)
         title.add_css_class("title-4")
@@ -83,7 +85,7 @@ class DiskSectionView(HardwareSectionView):
             card.append(ui.progress_bar(used_percent / 100.0))
 
             if used:
-                used_label = Gtk.Label(label=_("Used:") + " " + str(used))
+                used_label = Gtk.Label(label=labeled(_("Used")) + " " + str(used))
                 used_label.add_css_class("info-value")
                 used_label.set_halign(Gtk.Align.START)
                 card.append(used_label)

@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from big_hardware_info.export.report_sections import SECTION_BODIES
-from big_hardware_info.i18n import _
+from big_hardware_info.i18n import _, labeled
 from big_hardware_info.models.hardware_info import CATEGORIES, HardwareInfo
 
 logger = logging.getLogger(__name__)
@@ -67,7 +67,7 @@ class HtmlGenerator:
 
         # Translatable strings for HTML
         search_placeholder = _("Search sections...")
-        generated_text = _("Generated:")
+        generated_text = labeled(_("Generated"))
         visit_website = _("Visit BigLinux website")
 
         # Determine HTML lang attribute from current locale

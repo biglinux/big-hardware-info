@@ -9,7 +9,7 @@ from __future__ import annotations
 import re
 from typing import Any, NamedTuple
 
-from big_hardware_info.i18n import _
+from big_hardware_info.i18n import _, labeled
 
 Field = tuple[str, str]
 
@@ -59,7 +59,7 @@ def shown(fields: list[tuple[str, Any]]) -> list[Field]:
 def copy_text(title: str, fields: list[tuple[str, Any]]) -> str:
     """The plain text a copy button puts on the clipboard."""
     lines = [f"=== {title} ===", ""]
-    lines += [f"{label}: {value}" for label, value in shown(fields)]
+    lines += [f"{labeled(label)} {value}" for label, value in shown(fields)]
     return "\n".join(lines)
 
 

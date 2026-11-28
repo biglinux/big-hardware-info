@@ -17,7 +17,7 @@ from collections.abc import Iterable
 from datetime import datetime
 from typing import Any
 
-from big_hardware_info.i18n import _
+from big_hardware_info.i18n import _, labeled
 
 MAX_BYTES = 50_000
 MAX_ERROR_LINES = 30
@@ -118,7 +118,7 @@ def build_ai_support_context_text(
 
     lines.append(_("=== AI Support Context ==="))
     lines.append(
-        f"{_('Generated:')} {datetime.now().astimezone().strftime('%Y-%m-%d %H:%M')}"
+        f"{labeled(_('Generated'))} {datetime.now().astimezone().strftime('%Y-%m-%d %H:%M')}"
     )
     lines.append(_("Paste this below your problem description."))
     lines.append("")
@@ -148,20 +148,20 @@ def _system_block(lines: list[str], data: dict[str, Any]) -> None:
     uptime = _str(system.get("uptime"))
     pkg_mgr = _detect_pkg_manager()
 
-    lines.append(_("[System]"))
+    lines.append("[" + _("System") + "]")
     if distro:
-        lines.append(f"{_('Distro:')} {distro}")
+        lines.append(f"{labeled(_('Distro'))} {distro}")
     if kernel_version:
-        lines.append(f"{_('Kernel:')} {kernel_version}")
+        lines.append(f"{labeled(_('Kernel'))} {kernel_version}")
     if desktop:
         de_line = desktop + (f" ({session})" if session else "")
-        lines.append(f"{_('Desktop:')} {de_line}")
+        lines.append(f"{labeled(_('Desktop'))} {de_line}")
     if pkg_mgr:
-        lines.append(f"{_('Package Manager:')} {pkg_mgr}")
+        lines.append(f"{labeled(_('Package Manager'))} {pkg_mgr}")
     if install_date:
-        lines.append(f"{_('Install Date:')} {install_date}")
+        lines.append(f"{labeled(_('Install Date'))} {install_date}")
     if uptime:
-        lines.append(f"{_('Uptime:')} {uptime}")
+        lines.append(f"{labeled(_('Uptime'))} {uptime}")
     lines.append("")
 
 
@@ -175,7 +175,7 @@ def _hardware_block(lines: list[str], data: dict[str, Any]) -> None:
     battery = data.get("battery") or {}
     machine = data.get("machine") or {}
 
-    lines.append(_("[Hardware]"))
+    lines.append("[" + _("Hardware") + "]")
 
     cpu_model = _str(cpu.get("model"))
     cores = cpu.get("cores")
@@ -188,7 +188,7 @@ def _hardware_block(lines: list[str], data: dict[str, Any]) -> None:
             bits.append(f"{cores or '?'}c/{threads or '?'}t")
         if speed:
             bits.append(f"@ {speed}")
-        lines.append(f"{_('CPU:')} {' '.join(bits)}")
+        lines.append(f"{labeled(_('CPU'))} {' '.join(bits)}")
 
     mem_total = _str(memory.get("total"))
     mem_used_pct = memory.get("used_percent")
@@ -198,14 +198,14 @@ def _hardware_block(lines: list[str], data: dict[str, Any]) -> None:
             if isinstance(mem_used_pct, (int, float))
             else ""
         )
-        lines.append(f"{_('RAM:')} {mem_total}{usage}")
+        lines.append(f"{labeled(_('RAM'))} {mem_total}{usage}")
 
     gpu_devices = list(_iter_devices(gpu, "devices"))
     for idx, dev in enumerate(gpu_devices, 1):
         rendered = _format_device_line(dev)
         if not rendered:
             continue
-        label = _("GPU:") if len(gpu_devices) == 1 else _("GPU#%d:") % idx
+        label = labeled(_("GPU")) if len(gpu_devices) == 1 else labeled(f"GPU#{idx}")
         lines.append(f"{label} {rendered}")
 
     display_info = gpu.get("display_info") or {}
@@ -224,13 +224,13 @@ def _hardware_block(lines: list[str], data: dict[str, Any]) -> None:
             bits.append(f"loaded={driver_loaded}")
         if active_gpu:
             bits.append(f"active={active_gpu}")
-        lines.append(f"{_('Display:')} {', '.join(bits)}")
+        lines.append(f"{labeled(_('Display'))} {', '.join(bits)}")
 
     opengl = gpu.get("opengl") or {}
     renderer = _str(opengl.get("renderer"))
     if renderer:
         gl_v = _str(opengl.get("version"))
-        lines.append(f"{_('OpenGL:')} {gl_v} — {renderer}".rstrip(" —"))
+        lines.append(f"{labeled(_('OpenGL'))} {gl_v} — {renderer}".rstrip(" —"))
 
     disk_devices = list(_iter_devices(disk, "drives"))[:4]
     for dev in disk_devices:
@@ -238,19 +238,19 @@ def _hardware_block(lines: list[str], data: dict[str, Any]) -> None:
         size = _str(dev.get("size"))
         if not name and not size:
             continue
-        lines.append(f"{_('Disk:')} {name} {size}".rstrip())
+        lines.append(f"{labeled(_('Disk'))} {name} {size}".rstrip())
 
     if disk_usage.get("size"):
         device = _str(disk_usage.get("mount_point") or "/")
         lines.append(
-            f"{_('Root:')} {device} "
+            f"{labeled(_('Root Partition'))} {device} "
             f"{_str(disk_usage.get('size'))} "
             f"({_str(disk_usage.get('use_percent'))} used)"
         )
 
     audio_servers = _str(audio.get("server")) or _str(audio.get("api"))
     if audio_servers:
-        lines.append(f"{_('Audio Server:')} {audio_servers}")
+        lines.append(f"{labeled(_('Audio Server'))} {audio_servers}")
     for dev in _iter_devices(audio, "devices"):
         rendered = _format_device_line(dev)
         if rendered:
@@ -260,12 +260,14 @@ def _hardware_block(lines: list[str], data: dict[str, Any]) -> None:
     bat_charge = _str(battery.get("charge")) or _str(battery.get("capacity"))
     if bat_status or bat_charge:
         bits = [b for b in (bat_charge, bat_status) if b]
-        lines.append(f"{_('Battery:')} {' '.join(bits)}")
+        lines.append(f"{labeled(_('Battery'))} {' '.join(bits)}")
 
     product = _str(machine.get("product")) or _str(machine.get("model"))
     vendor = _str(machine.get("vendor"))
     if product or vendor:
-        lines.append(f"{_('Machine:')} {' '.join(b for b in (vendor, product) if b)}")
+        lines.append(
+            f"{labeled(_('Machine'))} {' '.join(b for b in (vendor, product) if b)}"
+        )
 
     lines.append("")
 
@@ -279,7 +281,7 @@ def _network_bt_block(lines: list[str], data: dict[str, Any]) -> None:
     if not net_devices and not bt_devices:
         return
 
-    lines.append(_("[Network & Bluetooth]"))
+    lines.append("[" + _("Network & Bluetooth") + "]")
     for dev in net_devices:
         rendered = _format_device_line(dev)
         if not rendered:
@@ -299,7 +301,7 @@ def _network_bt_block(lines: list[str], data: dict[str, Any]) -> None:
         bt_v = _str(dev.get("bt_version"))
         extras = [b for b in (state, f"bt v{bt_v}" if bt_v else "") if b]
         suffix = f" ({', '.join(extras)})" if extras else ""
-        lines.append(f"{_('Bluetooth:')} {rendered}{suffix}")
+        lines.append(f"{labeled(_('Bluetooth'))} {rendered}{suffix}")
     lines.append("")
 
 
@@ -349,11 +351,11 @@ def _drivers_block(lines: list[str], data: dict[str, Any]) -> None:
     if not drivers and not kernels:
         return
 
-    lines.append(_("[Drivers]"))
+    lines.append("[" + _("Drivers") + "]")
     if drivers:
         lines.append(f"{_('mhwd:')} {', '.join(drivers)}")
     if kernels:
-        lines.append(f"{_('Kernels:')} {', '.join(kernels)}")
+        lines.append(f"{labeled(_('Kernels'))} {', '.join(kernels)}")
     lines.append("")
 
 

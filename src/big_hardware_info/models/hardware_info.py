@@ -82,98 +82,80 @@ def _(message: str) -> str:
     return message
 
 
-# Category metadata for UI display. ``name`` and ``description`` hold the
+# Category metadata for UI display. ``name`` holds the
 # English source strings: the local ``_`` only marks them for extraction, and
 # each call site translates them when it renders, in the active locale.
 CATEGORIES = {
     "summary": {
         "name": _("Summary"),
         "icon": "view-grid-symbolic",
-        "description": _("Overview of main hardware"),
     },
     "ai_help": {
         "name": _("AI Help"),
         "icon": "system-help-symbolic",
-        "description": _("Pre-built prompts to ask an AI chatbot for help"),
     },
     "cpu": {
         "name": _("Processor"),
         "icon": "cpu-symbolic",
-        "description": _("CPU information"),
     },
     "gpu": {
         "name": _("Graphics"),
         "icon": "video-display-symbolic",
-        "description": _("Video card information"),
     },
     "webcam": {
         "name": _("Webcams"),
         "icon": "camera-web-symbolic",
-        "description": _("Camera devices"),
     },
     "machine": {
         "name": _("Motherboard"),
         "icon": "computer-symbolic",
-        "description": _("Motherboard and BIOS information"),
     },
     "memory": {
         "name": _("Memory"),
         "icon": "memory-symbolic",
-        "description": _("RAM information"),
     },
     "audio": {
         "name": _("Audio"),
         "icon": "audio-card-symbolic",
-        "description": _("Sound devices"),
     },
     "network": {
         "name": _("Network"),
         "icon": "network-wired-symbolic",
-        "description": _("Network devices and connections"),
     },
     "disk": {
         "name": _("Storage"),
         "icon": "drive-harddisk-symbolic",
-        "description": _("Storage devices"),
     },
     "battery": {
         "name": _("Battery"),
         "icon": "battery-symbolic",
-        "description": _("Battery status"),
     },
     "bluetooth": {
         "name": _("Bluetooth"),
         "icon": "bluetooth-symbolic",
-        "description": _("Bluetooth devices"),
     },
     "usb": {
         "name": _("USB Components"),
         "icon": "media-removable-symbolic",
-        "description": _("USB devices"),
     },
     "pci": {
         "name": _("PCI Devices"),
         "icon": "drive-multidisk-symbolic",
-        "description": _("PCI devices"),
     },
     "system": {
         "name": _("System"),
         "icon": "system-run-symbolic",
-        "description": _("System information"),
     },
     "printer": {
         "name": _("Printers"),
         "icon": "printer-symbolic",
-        "description": _("Printer devices"),
     },
     "sensors": {
         "name": _("Sensors"),
         "icon": "temperature-symbolic",
-        "description": _("Temperature and fan sensors"),
     },
     "more_info": {
         "name": _("More Info"),
         "icon": "dialog-information-symbolic",
-        "description": _("Raw system data and logs"),
     },
 }
