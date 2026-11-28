@@ -2,6 +2,7 @@
 
 import logging
 import re
+from pathlib import Path
 from typing import Any
 
 logger = logging.getLogger(__name__)
@@ -81,6 +82,18 @@ def _is_camera(cleaned: dict[str, Any]) -> bool:
         known in driver for known in _GPU_DRIVERS
     )
     return camera and not graphics
+
+
+def is_device_battery(power_supply: str) -> bool:
+    """Whether the kernel scopes this power supply to a peripheral, not the system.
+
+    Only peripherals (mice, keyboards, gamepads) set scope; a laptop battery has none.
+    """
+    scope = Path("/sys/class/power_supply", power_supply, "scope")
+    try:
+        return scope.read_text(encoding="utf-8").strip() == "Device"
+    except OSError:
+        return False
 
 
 class InxiParser:
@@ -894,9 +907,9 @@ class InxiParser:
         for item in items:
             cleaned = self._clean_item(item)
 
-            # "ID" rows are the system's batteries; "Device" rows are a mouse's
-            # or a keyboard's, which inxi lists here too.
-            if "ID" in cleaned:
+            # inxi lists a wireless mouse's or gamepad's battery as an "ID" row
+            # like the system's own, or as a "Device" row when upower answers.
+            if "ID" in cleaned and not is_device_battery(str(cleaned["ID"])):
                 # inxi writes "38.2 Wh (93.1%)" when it knows the energy, "93%"
                 # otherwise; a bare "38.2 Wh" carries no percentage.
                 charge = 0

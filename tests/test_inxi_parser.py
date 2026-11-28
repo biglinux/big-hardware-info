@@ -6,6 +6,7 @@ input, so the renderers never read None.
 
 import pytest
 
+from big_hardware_info.collectors import inxi_parser
 from big_hardware_info.collectors.host_details import (
     HostDetailsCollector,
     add_host_details,
@@ -135,12 +136,20 @@ def test_battery_charge_is_percentage(charge: str, percent: float) -> None:
     assert parsed["batteries"][0]["charge"] == percent
 
 
-def test_peripheral_battery_not_system() -> None:
-    # inxi 3.3.41 battery_output: a wireless mouse is a "Device" row.
-    parsed = InxiParser()._parse_battery_section(
-        [{"000#1#1#Device": "hidpp_battery_0", "001#0#2#charge": "55%"}]
+def test_peripheral_battery_not_system(monkeypatch: pytest.MonkeyPatch) -> None:
+    # inxi 3.3.41 -Bxxx on a desktop with a Logitech G903: the mouse is an ID
+    # row; with upower, peripherals are Device rows.
+    monkeypatch.setattr(
+        inxi_parser, "is_device_battery", lambda name: name == "hidpp_battery_0"
     )
-    assert parsed["batteries"] == []
+    parsed = InxiParser()._parse_battery_section(
+        [
+            {"000#1#1#ID": "hidpp_battery_0", "001#1#2#charge": "43%"},
+            {"000#1#1#Device": "hidpp_battery_1", "001#0#2#charge": "55%"},
+            {"000#1#1#ID": "BAT0", "001#1#2#charge": "87%"},
+        ]
+    )
+    assert [battery["id"] for battery in parsed["batteries"]] == ["BAT0"]
 
 
 # Items from inxi 3.3.41 -v8 JSON; keys in a shuffled order, as Perl's hash
