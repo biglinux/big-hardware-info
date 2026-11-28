@@ -14,6 +14,7 @@ gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 from gi.repository import Adw, Gtk
 
+from big_hardware_info.section_fields import shown
 from big_hardware_info.utils.i18n import _
 
 
@@ -232,6 +233,25 @@ def spec_item(label_text: str, value: str) -> Gtk.Box:
     return item
 
 
+def columns(left: list[tuple[str, str]], right: list[tuple[str, str]]) -> Gtk.Box:
+    """Two columns of spec items split by a vertical separator."""
+    box_row = row(spacing=0)
+    for index, fields in enumerate((left, right)):
+        if not fields:
+            continue
+        if index and left:
+            sep = separator(vertical=True)
+            sep.set_margin_start(24)
+            sep.set_margin_end(24)
+            box_row.append(sep)
+        column = box(vertical=True, spacing=8)
+        column.set_hexpand(True)
+        for label_text, value in fields:
+            column.append(spec_item(label_text, value))
+        box_row.append(column)
+    return box_row
+
+
 def grid(row_spacing: int = 4, col_spacing: int = 16) -> Gtk.Grid:
     """Create a configured grid."""
     g = Gtk.Grid()
@@ -278,41 +298,8 @@ def two_column_card(
 
     card_box.append(title_row)
 
-    # Filter empty values
-    left_items = [
-        (l, v) for l, v in left_items if v and str(v) not in ("N/A", "Unknown", "?", "")
-    ]
-    right_items = [
-        (l, v)
-        for l, v in right_items
-        if v and str(v) not in ("N/A", "Unknown", "?", "")
-    ]
-
     if left_items or right_items:
-        columns = row(spacing=0)
-
-        # Left column
-        left_col = box(vertical=True, spacing=8)
-        left_col.set_hexpand(True)
-        for lbl, val in left_items:
-            left_col.append(spec_item(lbl, val))
-        columns.append(left_col)
-
-        if right_items:
-            # Separator
-            sep = separator(vertical=True)
-            sep.set_margin_start(24)
-            sep.set_margin_end(24)
-            columns.append(sep)
-
-            # Right column
-            right_col = box(vertical=True, spacing=8)
-            right_col.set_hexpand(True)
-            for lbl, val in right_items:
-                right_col.append(spec_item(lbl, val))
-            columns.append(right_col)
-
-        card_box.append(columns)
+        card_box.append(columns(shown(left_items), shown(right_items)))
 
     return card_box
 

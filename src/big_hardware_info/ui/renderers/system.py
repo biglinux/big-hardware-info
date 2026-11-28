@@ -7,6 +7,7 @@ import gi
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk
 
+from big_hardware_info.section_fields import copy_text
 from big_hardware_info.ui import builders as ui
 from big_hardware_info.ui.renderers.base import SectionRenderer
 from big_hardware_info.utils.i18n import _
@@ -98,7 +99,7 @@ class SystemRenderer(SectionRenderer):
         title_row.append(title_lbl)
 
         # Copy button
-        copy_text = self.format_copy_text(
+        clipboard_text = copy_text(
             distro,
             [
                 (_("Hostname"), data.get("hostname", "")),
@@ -114,7 +115,9 @@ class SystemRenderer(SectionRenderer):
             ],
         )
         title_row.append(
-            ui.copy_button(on_click=lambda b: self.copy_to_clipboard(copy_text, distro))
+            ui.copy_button(
+                on_click=lambda b: self.copy_to_clipboard(clipboard_text, distro)
+            )
         )
 
         card.append(title_row)

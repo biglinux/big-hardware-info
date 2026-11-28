@@ -13,6 +13,8 @@ from typing import Any
 from big_hardware_info.linux_hardware import linux_hardware_url
 from big_hardware_info.models.hardware_info import CATEGORIES, HardwareInfo
 from big_hardware_info.section_fields import (
+    cpu_overview,
+    cpu_technical,
     is_pci_infrastructure,
     pci_device,
     pci_inxi_lookup,
@@ -502,63 +504,11 @@ class HtmlGenerator:
     def _render_cpu(self, data: dict[str, Any]) -> str:
         """Render CPU section with complete information matching GTK."""
         model = data.get("model", "Unknown")
-        cores = data.get("cores", "?")
-        threads = data.get("threads", "?")
-
         html = []
-
-        # Build speed display
-        speed_max = data.get("speed_max", "")
-        speed_min = data.get("speed_min", "")
-        speed_base = data.get("speed_base", "")
-        speed_boost = data.get("speed_boost", "")
-
-        if speed_base and speed_boost:
-            speed_display = f"{speed_base}/{speed_boost} MHz (base/boost)"
-        elif speed_min and speed_max:
-            speed_display = f"{speed_min}-{speed_max} MHz"
-        elif speed_max:
-            speed_display = f"Max: {speed_max} MHz"
-        else:
-            speed_display = ""
-
-        # Build scaling display
-        scaling_driver = data.get("scaling_driver", "")
-        scaling_governor = data.get("scaling_governor", "")
-        scaling_display = ""
-        if scaling_driver:
-            scaling_display = (
-                f"{scaling_driver} / {scaling_governor}"
-                if scaling_governor
-                else scaling_driver
-            )
-
-        # Build bits display
-        bits = data.get("bits", "")
-        bits_display = f"{bits} bit" if bits else ""
-
-        # Hero Card
         html.append(f"""
         <div class="card hero-card">
-            <div class="box-horizontal" style="justify-content: space-between;">
-                <div class="hero-title">{model}</div>
-            </div>
-            
-            <div class="box-horizontal" style="margin-top: 12px;">
-                <div class="box-vertical" style="flex: 1;">
-                    {self._create_spec_item(_("Cores"), _("%(cores)s cores, %(threads)s threads") % {"cores": cores, "threads": threads})}
-                    {self._create_spec_item(_("Architecture"), data.get("arch", ""))}
-                    {self._create_spec_item(_("Bits"), bits_display) if bits_display else ""}
-                    {self._create_spec_item(_("Speed"), speed_display) if speed_display else ""}
-                </div>
-                <div class="separator"></div>
-                <div class="box-vertical" style="flex: 1;">
-                    {self._create_spec_item(_("Generation"), data.get("gen", "")) if data.get("gen") else ""}
-                    {self._create_spec_item(_("Process"), data.get("process", "")) if data.get("process") else ""}
-                    {self._create_spec_item(_("Built"), data.get("built", "")) if data.get("built") else ""}
-                    {self._create_spec_item(_("Scaling"), scaling_display) if scaling_display else ""}
-                </div>
-            </div>
+            <div class="hero-title">{model}</div>
+            {self._spec_columns(*cpu_overview(data))}
         </div>
         """)
 
@@ -590,15 +540,7 @@ class HtmlGenerator:
         flags = data.get("flags", "")
         vulnerabilities = data.get("vulnerabilities", [])
 
-        tech_items = [
-            (_("Type"), data.get("type", "")),
-            (_("Family"), data.get("family", "")),
-            (_("Model ID"), data.get("model_id", "")),
-            (_("Stepping"), data.get("stepping", "")),
-            (_("Microcode"), data.get("microcode", "")),
-            ("Bogomips", str(data.get("bogomips", "")) if data.get("bogomips") else ""),
-        ]
-        tech_items = [(k, v) for k, v in tech_items if v]
+        tech_items = cpu_technical(data)
 
         has_advanced = core_speeds or flags or vulnerabilities or tech_items
 
@@ -2399,6 +2341,23 @@ class HtmlGenerator:
                     <div class="terminal-text" tabindex="0" role="region" aria-label="{title}">{content}</div>
                 </div>
                 """
+
+    def _spec_columns(
+        self, left: list[tuple[str, str]], right: list[tuple[str, str]]
+    ) -> str:
+        """Two columns of spec items split by a separator."""
+        columns = [
+            '<div class="box-vertical" style="flex: 1;">'
+            + "".join(self._create_spec_item(label, value) for label, value in fields)
+            + "</div>"
+            for fields in (left, right)
+            if fields
+        ]
+        return (
+            '<div class="box-horizontal" style="margin-top: 12px;">'
+            + '<div class="separator"></div>'.join(columns)
+            + "</div>"
+        )
 
     def _render_no_data(self, message: str) -> str:
         """Render empty state."""

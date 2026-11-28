@@ -9,6 +9,7 @@ from gi.repository import Gtk
 
 from big_hardware_info.linux_hardware import linux_hardware_url
 from big_hardware_info.section_fields import (
+    copy_text,
     is_pci_infrastructure,
     pci_device,
     pci_inxi_lookup,
@@ -84,15 +85,17 @@ class PciRenderer(SectionRenderer):
             title_row.append(info_btn)
 
         # Copy button
-        copy_text = self.format_copy_text(name, fields.left + fields.right)
+        clipboard_text = copy_text(name, fields.left + fields.right)
         title_row.append(
-            ui.copy_button(on_click=lambda b: self.copy_to_clipboard(copy_text, name))
+            ui.copy_button(
+                on_click=lambda b: self.copy_to_clipboard(clipboard_text, name)
+            )
         )
 
         card.append(title_row)
 
         if fields.left or fields.right:
-            card.append(self._render_columns(fields.left, fields.right))
+            card.append(ui.columns(fields.left, fields.right))
 
         self.container.append(card)
 
@@ -173,9 +176,11 @@ class PciRenderer(SectionRenderer):
         row.append(info_box)
 
         # Copy button
-        copy_text = self.format_copy_text(name, fields.left + fields.right)
+        clipboard_text = copy_text(name, fields.left + fields.right)
         row.append(
-            ui.copy_button(on_click=lambda b: self.copy_to_clipboard(copy_text, name))
+            ui.copy_button(
+                on_click=lambda b: self.copy_to_clipboard(clipboard_text, name)
+            )
         )
 
         # Info button
@@ -189,27 +194,3 @@ class PciRenderer(SectionRenderer):
             )
 
         container.append(row)
-
-    def _render_columns(self, left: list, right: list) -> Gtk.Box:
-        """Render two-column layout."""
-        columns = ui.row(spacing=0)
-
-        left_col = ui.box(vertical=True, spacing=8)
-        left_col.set_hexpand(True)
-        for label, value in left:
-            left_col.append(ui.spec_item(label, value))
-        columns.append(left_col)
-
-        if right:
-            sep = ui.separator(vertical=True)
-            sep.set_margin_start(24)
-            sep.set_margin_end(24)
-            columns.append(sep)
-
-            right_col = ui.box(vertical=True, spacing=8)
-            right_col.set_hexpand(True)
-            for label, value in right:
-                right_col.append(ui.spec_item(label, value))
-            columns.append(right_col)
-
-        return columns

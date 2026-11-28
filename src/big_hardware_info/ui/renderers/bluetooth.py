@@ -7,6 +7,7 @@ import gi
 gi.require_version("Gtk", "4.0")
 
 from big_hardware_info.linux_hardware import linux_hardware_url
+from big_hardware_info.section_fields import copy_text
 from big_hardware_info.ui import builders as ui
 from big_hardware_info.ui.renderers.base import SectionRenderer
 from big_hardware_info.utils.i18n import _
@@ -58,7 +59,7 @@ class BluetoothRenderer(SectionRenderer):
                 )
             )
 
-        copy_text = self.format_copy_text(
+        clipboard_text = copy_text(
             name,
             [
                 (_("Vendor"), vendor),
@@ -68,7 +69,9 @@ class BluetoothRenderer(SectionRenderer):
             ],
         )
         title_widgets.append(
-            ui.copy_button(on_click=lambda b: self.copy_to_clipboard(copy_text, name))
+            ui.copy_button(
+                on_click=lambda b: self.copy_to_clipboard(clipboard_text, name)
+            )
         )
 
         card = ui.two_column_card(name, left_items, right_items, title_widgets)

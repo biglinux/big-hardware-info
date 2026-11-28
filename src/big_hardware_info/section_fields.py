@@ -55,6 +55,13 @@ def shown(fields: list[tuple[str, Any]]) -> list[Field]:
     ]
 
 
+def copy_text(title: str, fields: list[tuple[str, Any]]) -> str:
+    """The plain text a copy button puts on the clipboard."""
+    lines = [f"=== {title} ===", ""]
+    lines += [f"{label}: {value}" for label, value in shown(fields)]
+    return "\n".join(lines)
+
+
 def pcie_link(device: dict[str, Any]) -> str:
     """Return the PCIe link as "Gen 4 x16" (or "16 GT/s x16"), or ""."""
     lanes = device.get("pcie_lanes")
@@ -121,4 +128,64 @@ def pci_device(device: dict[str, Any], inxi_device: dict[str, Any]) -> PciDevice
                 (_("Rev"), device.get("revision", inxi_device.get("rev", ""))),
             ]
         ),
+    )
+
+
+def cpu_cores(data: dict[str, Any]) -> str:
+    cores, threads = data.get("cores"), data.get("threads")
+    if cores and threads:
+        return _("%(cores)s cores, %(threads)s threads") % {
+            "cores": cores,
+            "threads": threads,
+        }
+    return str(cores or "")
+
+
+def cpu_speed(data: dict[str, Any]) -> str:
+    base, boost = data.get("speed_base"), data.get("speed_boost")
+    low, high = data.get("speed_min"), data.get("speed_max")
+    if base and boost:
+        return _("%(base)s/%(boost)s MHz (base/boost)") % {"base": base, "boost": boost}
+    if low and high:
+        return f"{low}-{high} MHz"
+    if high:
+        return _("Max: %s MHz") % high
+    return ""
+
+
+def cpu_overview(data: dict[str, Any]) -> tuple[list[Field], list[Field]]:
+    """The processor card's two columns."""
+    scaling = data.get("scaling_driver", "")
+    if scaling and data.get("scaling_governor"):
+        scaling = f"{scaling} / {data['scaling_governor']}"
+    bits = data.get("bits")
+    left = shown(
+        [
+            (_("Cores"), cpu_cores(data)),
+            (_("Architecture"), data.get("arch", "")),
+            (_("Bits"), f"{bits} bit" if bits else ""),
+            (_("Speed"), cpu_speed(data)),
+        ]
+    )
+    right = shown(
+        [
+            (_("Generation"), data.get("gen", "")),
+            (_("Process"), data.get("process", "")),
+            (_("Built"), data.get("built", "")),
+            (_("Scaling"), scaling),
+        ]
+    )
+    return left, right
+
+
+def cpu_technical(data: dict[str, Any]) -> list[Field]:
+    return shown(
+        [
+            (_("Type"), data.get("type", "")),
+            (_("Family"), data.get("family", "")),
+            (_("Model ID"), data.get("model_id", "")),
+            (_("Stepping"), data.get("stepping", "")),
+            (_("Microcode"), data.get("microcode", "")),
+            ("Bogomips", data.get("bogomips", "")),
+        ]
     )

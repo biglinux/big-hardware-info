@@ -65,11 +65,3 @@ class SectionRenderer(ABC):
     def create_superuser_widget(self, field_name: str) -> Gtk.Widget:
         """Create a widget indicating superuser requirement."""
         return self.window._create_superuser_required_widget(field_name)
-
-    def format_copy_text(self, title: str, items: list) -> str:
-        """Format items for clipboard copy."""
-        lines = [f"=== {title} ===", ""]
-        for label, value in items:
-            if value:
-                lines.append(f"{label}: {value}")
-        return "\n".join(lines)

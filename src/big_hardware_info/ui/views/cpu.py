@@ -11,6 +11,8 @@ import gi
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk
 
+from big_hardware_info.section_fields import copy_text, cpu_overview, cpu_technical
+from big_hardware_info.ui import builders as ui
 from big_hardware_info.ui.views.base import HardwareSectionView
 from big_hardware_info.utils.i18n import _
 
@@ -73,97 +75,8 @@ class CpuSectionView(HardwareSectionView):
 
         hero_card.append(model_row)
 
-        # Build info items
-        cores = data.get("cores", 0)
-        threads = data.get("threads", 0)
-        if cores and threads:
-            cores_threads = _("%(cores)s cores, %(threads)s threads") % {
-                "cores": cores,
-                "threads": threads,
-            }
-        elif cores:
-            cores_threads = str(cores)
-        else:
-            cores_threads = "?"
-
-        # Build speed display
-        speed_display = self._build_speed_display(data)
-
-        # Split into two balanced columns
-        left_items = [
-            (_("Cores"), cores_threads),
-            (_("Architecture"), data.get("arch", "")),
-            (_("Bits"), f"{data.get('bits', '')} bit" if data.get("bits") else ""),
-            (_("Speed"), speed_display),
-        ]
-
-        right_items = [
-            (_("Generation"), data.get("gen", "")),
-            (_("Process"), data.get("process", "")),
-            (_("Built"), data.get("built", "")),
-            (
-                _("Scaling"),
-                f"{data.get('scaling_driver', '')} / {data.get('scaling_governor', '')}"
-                if data.get("scaling_driver")
-                else "",
-            ),
-        ]
-
-        # Filter out empty values
-        left_items = [
-            (l, v)
-            for l, v in left_items
-            if v and v not in ("N/A", "? MHz", "Unknown", "?", " MHz", " bit", " / ")
-        ]
-        right_items = [
-            (l, v)
-            for l, v in right_items
-            if v and v not in ("N/A", "? MHz", "Unknown", "?", " MHz", " bit", " / ")
-        ]
-
-        # Modern two-column layout with separator
-        columns_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=0)
-
-        # Left column
-        left_col = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
-        left_col.set_hexpand(True)
-        for label, value in left_items:
-            item = self._create_spec_item(label, value)
-            left_col.append(item)
-        columns_box.append(left_col)
-
-        # Visual separator
-        separator = Gtk.Separator(orientation=Gtk.Orientation.VERTICAL)
-        separator.set_margin_start(24)
-        separator.set_margin_end(24)
-        columns_box.append(separator)
-
-        # Right column
-        right_col = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
-        right_col.set_hexpand(True)
-        for label, value in right_items:
-            item = self._create_spec_item(label, value)
-            right_col.append(item)
-        columns_box.append(right_col)
-
-        hero_card.append(columns_box)
+        hero_card.append(ui.columns(*cpu_overview(data)))
         self.append(hero_card)
-
-    def _build_speed_display(self, data: dict[str, Any]) -> str:
-        """Build the CPU speed display string."""
-        speed_max = data.get("speed_max", "")
-        speed_min = data.get("speed_min", "")
-        speed_base = data.get("speed_base", "")
-        speed_boost = data.get("speed_boost", "")
-
-        if speed_base and speed_boost:
-            return f"{speed_base}/{speed_boost} MHz (base/boost)"
-        elif speed_min and speed_max:
-            return f"{speed_min}-{speed_max} MHz"
-        elif speed_max:
-            return f"Max: {speed_max} MHz"
-
-        return ""
 
     def _render_cache_section(self, data: dict[str, Any]) -> None:
         """Render CPU cache information."""
@@ -211,19 +124,7 @@ class CpuSectionView(HardwareSectionView):
         flags = data.get("flags", "")
         vulnerabilities = data.get("vulnerabilities", [])
 
-        # Build technical details items
-        tech_items = [
-            (_("Type"), data.get("type", "")),
-            (_("Family"), data.get("family", "")),
-            (_("Model ID"), data.get("model_id", "")),
-            (_("Stepping"), data.get("stepping", "")),
-            (_("Microcode"), data.get("microcode", "")),
-            (
-                _("Bogomips"),
-                str(data.get("bogomips", "")) if data.get("bogomips") else "",
-            ),
-        ]
-        tech_items = [(k, v) for k, v in tech_items if v]
+        tech_items = cpu_technical(data)
 
         # Only render if there's any content
         if not core_speeds and not flags and not vulnerabilities and not tech_items:
@@ -348,31 +249,8 @@ class CpuSectionView(HardwareSectionView):
 
     def _copy_cpu_data(self, data: dict[str, Any]) -> None:
         """Copy CPU data to clipboard as readable text."""
-        cores = data.get("cores", 0)
-        threads = data.get("threads", 0)
-        cores_threads = (
-            _("%(cores)s cores, %(threads)s threads")
-            % {"cores": cores, "threads": threads}
-            if cores and threads
-            else ""
+        left, right = cpu_overview(data)
+        fields = (
+            [(_("Model"), data.get("model", ""))] + left + right + cpu_technical(data)
         )
-
-        lines = [
-            _("=== Processor ==="),
-            "",
-            _("Model:") + " " + str(data.get("model", "Unknown")),
-        ]
-
-        if cores_threads:
-            lines.append(_("Cores/Threads:") + " " + str(cores_threads))
-        if data.get("arch"):
-            lines.append(_("Architecture:") + " " + str(data.get("arch")))
-        if data.get("bits"):
-            lines.append(_("Bits:") + " " + str(data.get("bits")))
-        if data.get("speed_max"):
-            lines.append(_("Max Speed:") + " " + str(data.get("speed_max")) + " MHz")
-        if data.get("cache_l3"):
-            lines.append(_("L3 Cache:") + " " + str(data.get("cache_l3")))
-
-        text = "\n".join(lines)
-        self._copy_text_callback(text, "")
+        self._copy_text_callback(copy_text(_("Processor"), fields), "")

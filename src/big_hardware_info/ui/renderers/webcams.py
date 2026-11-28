@@ -8,6 +8,7 @@ gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk
 
 from big_hardware_info.linux_hardware import linux_hardware_url
+from big_hardware_info.section_fields import copy_text
 from big_hardware_info.ui import builders as ui
 from big_hardware_info.ui.renderers.base import SectionRenderer
 from big_hardware_info.utils.i18n import _
@@ -90,7 +91,7 @@ class WebcamsRenderer(SectionRenderer):
             title_row.append(info_btn)
 
         # Copy button
-        copy_text = self.format_copy_text(
+        clipboard_text = copy_text(
             cam_name,
             [
                 (_("Resolution"), webcam.get("resolution", "")),
@@ -104,7 +105,7 @@ class WebcamsRenderer(SectionRenderer):
         )
         title_row.append(
             ui.copy_button(
-                on_click=lambda b: self.copy_to_clipboard(copy_text, cam_name)
+                on_click=lambda b: self.copy_to_clipboard(clipboard_text, cam_name)
             )
         )
 
