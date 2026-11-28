@@ -232,8 +232,9 @@ def _resolve_export_data(
 ) -> dict[str, Any] | None:
     """Return the data to export: a filtered re-collection, or the root merge.
 
-    Runs in a worker thread. None when the person dismissed the
-    administrator prompt, which cancels the export or share.
+    Runs in a worker thread. Root data the lock button already read is used
+    without asking again. None when the person dismissed the administrator
+    prompt, which cancels the export or share.
     """
     if filter_sensitive:
         from big_hardware_info.ai_context import redact_identifiers
@@ -251,9 +252,13 @@ def _resolve_export_data(
         parsed_filtered = parser.parse_full(filtered_inxi["data"])
         add_host_details(parsed_filtered, filter_sensitive=True)
         export_data = dict(window.hardware_data)
-        export_data.update(parsed_filtered)
+        # Root fills fields, memory modules among them, the user's run cannot read;
+        # redaction then drops the serials and UUIDs it brought.
+        export_data.update(merge_root_data(parsed_filtered, window._root_data))
         return redact_identifiers(export_data)
 
+    if window._root_data:
+        return merge_root_data(window.hardware_data, window._root_data)
     outcome, root_data = collect_root_data()
     if outcome is RootCollection.CANCELLED:
         return None

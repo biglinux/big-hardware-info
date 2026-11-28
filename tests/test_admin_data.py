@@ -134,7 +134,9 @@ def test_merge_fills_only_unknown_fields() -> None:
 def test_export_stops_when_prompt_dismissed() -> None:
     from big_hardware_info.ui import dialogs
 
-    window = type("Window", (), {"hardware_data": {"cpu": {"model": "x"}}})()
+    window = type(
+        "Window", (), {"hardware_data": {"cpu": {"model": "x"}}, "_root_data": {}}
+    )()
     with patch.object(
         dialogs, "collect_root_data", return_value=(RootCollection.CANCELLED, None)
     ):
@@ -146,6 +148,28 @@ def test_export_stops_when_prompt_dismissed() -> None:
         pytest.raises(dialogs.RootCollectionFailed),
     ):
         dialogs._resolve_export_data(window, filter_sensitive=False)
+
+
+def test_export_reuses_root_data() -> None:
+    from big_hardware_info.collectors.inxi_collector import InxiCollector
+    from big_hardware_info.ui import dialogs
+
+    modules = [{"slot": "DIMM0", "serial": "1A2B"}]
+    window = type(
+        "Window",
+        (),
+        {"hardware_data": {}, "_root_data": {"memory": {"modules": modules}}},
+    )()
+    with (
+        patch.object(dialogs, "collect_root_data") as collect,
+        patch.object(InxiCollector, "collect", return_value={"data": []}),
+        patch("big_hardware_info.collectors.host_details.add_host_details"),
+    ):
+        unfiltered = dialogs._resolve_export_data(window, filter_sensitive=False)
+        filtered = dialogs._resolve_export_data(window, filter_sensitive=True)
+    collect.assert_not_called()
+    assert unfiltered["memory"]["modules"] == modules
+    assert filtered["memory"]["modules"] == [{"slot": "DIMM0", "serial": "<filter>"}]
 
 
 def test_progress_close_runs_once() -> None:
