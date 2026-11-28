@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from big_hardware_info.export.html_generator import _highlight
+from big_hardware_info.export.report_markup import highlight as _highlight
 from big_hardware_info.terminal_syntax import detect_content_type, winning_tags
 
 
