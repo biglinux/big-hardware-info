@@ -110,8 +110,12 @@ def no_data(message: str) -> str:
     return f'<div class="card"><div class="dim-label" style="text-align: center; padding: 20px;">{message}</div></div>'
 
 
-def info_link(chip_id: str, dev_type: str = "pci") -> str:
-    """Return an "info" link to the device's Linux Hardware page, or "" without an id."""
+def info_link(chip_id: str, dev_type: str, device_name: str) -> str:
+    """Return an "info" link to the device's Linux Hardware page, or "" without an id.
+
+    device_name arrives escaped for text; the link's accessible name repeats it,
+    since a page of links all named "info" tells a screen reader nothing.
+    """
     url = linux_hardware_url(dev_type, chip_id)
     if not url:
         return ""
@@ -121,7 +125,12 @@ def info_link(chip_id: str, dev_type: str = "pci") -> str:
             "See driver compatibility and troubleshooting tips"
         )
     )
-    return f'<a href="{url}" class="info-btn" target="_blank" title="{hint}">{_("info")}</a>'
+    label = html_utils.escape(
+        _("{device} on the Linux Hardware Database").format(
+            device=html_utils.unescape(device_name)
+        )
+    )
+    return f'<a href="{url}" class="info-btn" target="_blank" title="{hint}" aria-label="{label}">{_("info")}</a>'
 
 
 def expander(
@@ -156,11 +165,11 @@ def device_card(
     badge: str = "",
 ) -> str:
     """A device card: title, badge, database link and two columns."""
-    link = info_link(device.get("chip_id", ""), database_kind(device))
+    link = info_link(device.get("chip_id", ""), database_kind(device), name)
     return f"""
     <div class="card" style="margin-bottom: 16px;">
         <div class="box-horizontal" style="justify-content: space-between; align-items: center;">
-            <div class="title-4">{name}</div>
+            <h3 class="title-4">{name}</h3>
             <div style="display: flex; gap: 8px; align-items: center;">
                 {badge}
                 {link}

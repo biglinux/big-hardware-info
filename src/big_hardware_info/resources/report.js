@@ -20,7 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (item.dataset.target === current) {
                 item.classList.add('active');
                 // Ensure sidebar scrolls to active item
-                item.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                item.scrollIntoView({ behavior: scrollBehavior(), block: 'nearest' });
             }
         });
     }
@@ -28,12 +28,38 @@ document.addEventListener('DOMContentLoaded', () => {
     scrollContainer.addEventListener('scroll', onScroll);
 });
 
-// Navigation
+const scrollBehavior = () =>
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+
+// Navigation: focus follows the sidebar link, so the keyboard continues in the section.
 function scrollToSection(id) {
     const element = document.getElementById(id);
     if (element) {
-        element.scrollIntoView({ behavior: 'smooth' });
+        element.scrollIntoView({ behavior: scrollBehavior() });
+        element.focus({ preventScroll: true });
     }
+}
+
+// A heading between cards ("Monitors") goes when search hid every card under it.
+function hideEmptyHeadings(section) {
+    const shown = element => element.offsetParent !== null;
+    const holdsShownBlock = element =>
+        (element.matches('.card, details') && shown(element)) ||
+        [...element.querySelectorAll('.card, details')].some(shown);
+    section.querySelectorAll('h3').forEach(heading => {
+        if (heading.parentElement.closest('.card, details, .section-anchor') !== section) {
+            return;
+        }
+        let sibling = heading.nextElementSibling;
+        let hasContent = false;
+        while (sibling !== null && sibling.tagName !== 'H3' && !hasContent) {
+            hasContent = holdsShownBlock(sibling);
+            sibling = sibling.nextElementSibling;
+        }
+        if (!hasContent) {
+            heading.style.display = 'none';
+        }
+    });
 }
 
 // Search: shows the cards and disclosures holding the text, opens a disclosure
@@ -48,8 +74,9 @@ function filterContent() {
     const matchingSections = new Set();
 
     document.querySelectorAll('.section-anchor').forEach(section => {
-        section.querySelectorAll('.card, details').forEach(block => {
-            block.style.display = '';
+        section.style.display = '';
+        section.querySelectorAll('.card, details, h3').forEach(element => {
+            element.style.display = '';
         });
         section.classList.remove('search-match');
         const title = section.querySelector('h2');
@@ -79,6 +106,7 @@ function filterContent() {
                     });
                 }
             });
+            hideEmptyHeadings(section);
         }
         section.style.display = sectionHasMatch ? '' : 'none';
         if (sectionHasMatch) {

@@ -75,10 +75,6 @@ body {
 a { color: var(--accent); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-.visually-hidden {
-  position: absolute; width: 1px; height: 1px; overflow: hidden;
-  clip: rect(0 0 0 0); white-space: nowrap;
-}
 .skip-link {
   position: absolute; left: 12px; top: -48px; z-index: 100;
   padding: 8px 14px; border-radius: var(--radius-small);
@@ -115,7 +111,6 @@ a { color: var(--accent); }
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
   padding: 12px 32px; border-bottom: 1px solid var(--line); background: var(--surface);
 }
-.header-spacer { display: none; }
 .header-search {
   flex: 1; max-width: 420px; display: flex; align-items: center; gap: 8px;
   padding: 0 12px; height: 38px; border-radius: var(--radius-small);
@@ -143,9 +138,9 @@ a { color: var(--accent); }
   border-radius: 9px; background: var(--accent-tint); color: var(--accent);
 }
 .section-icon svg { width: 19px; height: 19px; }
-.title-4 { font-size: 1rem; font-weight: 650; margin-bottom: 8px; }
+.title-4 { font-size: 1rem; font-weight: 650; margin: 0 0 8px; }
 .heading { font-weight: 600; }
-.hero-title { font-size: 1.25rem; font-weight: 700; line-height: 1.3; }
+.hero-title { font-size: 1.25rem; font-weight: 700; line-height: 1.3; margin: 0; }
 .device-title { font-weight: 600; }
 .dim-label, .caption { color: var(--muted); }
 .caption { font-size: 0.82rem; }
@@ -177,11 +172,11 @@ a { color: var(--accent); }
 
 .usage-bar, .progress { border-radius: 999px; }
 .usage-bar { background: var(--track); overflow: hidden; }
-.info-btn, .copy-btn {
+.info-btn {
   font: inherit; font-size: 0.8rem; font-weight: 600; padding: 3px 10px; border-radius: var(--radius-small);
   border: 1px solid var(--line-strong); background: var(--surface); color: var(--accent); text-decoration: none; cursor: pointer;
 }
-.info-btn:hover, .copy-btn:hover { background: var(--accent-tint); }
+.info-btn:hover { background: var(--accent-tint); }
 .memory-slot { border-left: 3px solid var(--line-strong); padding-left: 12px; }
 
 /* Disclosure */

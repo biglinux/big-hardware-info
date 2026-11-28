@@ -90,7 +90,6 @@ class HtmlGenerator:
 <body>
     <a class="skip-link" href="#contentScroll">{skip_text}</a>
     <div class="app-window">
-        <!-- Sidebar -->
         <aside class="sidebar" aria-label="{_("Main Navigation")}">
             <div class="sidebar-header">
                 <a href="https://www.biglinux.com.br" target="_blank" rel="noopener noreferrer" class="sidebar-title-link" title="{visit_website}">
@@ -104,13 +103,11 @@ class HtmlGenerator:
             </nav>
         </aside>
         
-        <!-- Main Content -->
         <main class="main-content">
             <header class="content-header">
-                <div class="header-spacer"></div>
                 <div class="header-search">
                     <span class="search-icon" aria-hidden="true">{_icon("search")}</span>
-                    <input type="text" id="searchInput" placeholder="{search_placeholder}" aria-label="{search_placeholder}" oninput="filterContent()">
+                    <input type="search" id="searchInput" placeholder="{search_placeholder}" aria-label="{search_placeholder}" oninput="filterContent()">
                 </div>
                 <div class="header-actions">
                     <span class="timestamp">{_icon("clock", "timestamp-icon")} {generated_text} {timestamp}</span>
@@ -179,7 +176,7 @@ class HtmlGenerator:
                 logger.exception("Report section %s failed", cat_id)
                 content = no_data(_("This section could not be shown."))
             html.append(f"""
-            <section id="{cat_id}" class="section-anchor" aria-labelledby="{cat_id}-header">
+            <section id="{cat_id}" class="section-anchor" tabindex="-1" aria-labelledby="{cat_id}-header">
                 {header}
                 {content}
             </section>
