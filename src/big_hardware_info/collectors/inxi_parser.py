@@ -7,6 +7,82 @@ from typing import Any
 logger = logging.getLogger(__name__)
 
 
+# inxi's CPU keys copied as printed.
+_CPU_FIELDS = (
+    ("model", "model"),
+    ("type", "type"),
+    ("bits", "bits"),
+    ("arch", "arch"),
+    ("gen", "gen"),
+    ("built", "built"),
+    ("process", "process"),
+    ("family", "family"),
+    ("model-id", "model_id"),
+    ("stepping", "stepping"),
+    ("microcode", "microcode"),
+    ("L1", "cache_l1"),
+    ("L2", "cache_l2"),
+    ("L3", "cache_l3"),
+)
+
+_CPU_SPEED_FIELDS = (
+    ("avg", "speed_current"),
+    ("bogomips", "bogomips"),
+    ("driver", "scaling_driver"),
+    ("governor", "scaling_governor"),
+)
+
+
+# inxi lists cameras among graphics devices; these names and drivers tell them apart.
+_CAMERA_NAMES = (
+    "webcam",
+    "camera",
+    "cam",
+    "usb2.0",
+    "hd pro",
+    "facetime",
+    "isight",
+    "brio",
+    "c920",
+    "c922",
+    "c925",
+    "streamcam",
+    "kiyo",
+    "uvc",
+    "integrated_webcam",
+)
+_GPU_NAMES = (
+    "vga",
+    "nvidia",
+    "amd",
+    "radeon",
+    "geforce",
+    "intel hd",
+    "intel uhd",
+    "intel iris",
+    "matrox",
+    "quadro",
+    "firepro",
+    "arc ",
+    "display",
+    "graphics",
+    "gpu",
+    "rtx",
+    "gtx",
+)
+_GPU_DRIVERS = ("nvidia", "amdgpu", "radeon", "i915", "nouveau")
+
+
+def _is_camera(cleaned: dict[str, Any]) -> bool:
+    name = cleaned.get("Device", "").lower()
+    driver = cleaned.get("driver", "").lower()
+    camera = any(word in name for word in _CAMERA_NAMES) or "uvcvideo" in driver
+    graphics = any(word in name for word in _GPU_NAMES) or any(
+        known in driver for known in _GPU_DRIVERS
+    )
+    return camera and not graphics
+
+
 class InxiParser:
     """Parse inxi JSON output into structured hardware-category dictionaries."""
 
@@ -188,37 +264,9 @@ class InxiParser:
         for item in items:
             cleaned = self._clean_item(item)
 
-            # CPU Info
-            if "model" in cleaned:
-                result["model"] = cleaned["model"]
-            if "type" in cleaned:
-                result["type"] = cleaned["type"]
-            if "bits" in cleaned:
-                result["bits"] = cleaned["bits"]
-            if "arch" in cleaned:
-                result["arch"] = cleaned["arch"]
-            if "gen" in cleaned:
-                result["gen"] = cleaned["gen"]
-            if "built" in cleaned:
-                result["built"] = cleaned["built"]
-            if "process" in cleaned:
-                result["process"] = cleaned["process"]
-            if "family" in cleaned:
-                result["family"] = cleaned["family"]
-            if "model-id" in cleaned:
-                result["model_id"] = cleaned["model-id"]
-            if "stepping" in cleaned:
-                result["stepping"] = cleaned["stepping"]
-            if "microcode" in cleaned:
-                result["microcode"] = cleaned["microcode"]
-
-            # Cache info
-            if "L1" in cleaned:
-                result["cache_l1"] = cleaned["L1"]
-            if "L2" in cleaned:
-                result["cache_l2"] = cleaned["L2"]
-            if "L3" in cleaned:
-                result["cache_l3"] = cleaned["L3"]
+            for inxi_key, key in _CPU_FIELDS:
+                if inxi_key in cleaned:
+                    result[key] = cleaned[inxi_key]
 
             # Parse Info for cores
             info = cleaned.get("Info", "")
@@ -253,8 +301,6 @@ class InxiParser:
                     result["core_speeds"][int(k)] = v
 
             # Speed info
-            if "avg" in cleaned:
-                result["speed_current"] = cleaned["avg"]
             if "min/max" in cleaned:
                 # Hybrid CPUs list one maximum per core type: "800/4600:3300".
                 minmax = str(cleaned["min/max"]).split("/")
@@ -264,12 +310,9 @@ class InxiParser:
                         result["speed_max"] = max(int(v) for v in minmax[1].split(":"))
                     except ValueError:
                         pass
-            if "bogomips" in cleaned:
-                result["bogomips"] = cleaned["bogomips"]
-            if "driver" in cleaned:
-                result["scaling_driver"] = cleaned["driver"]
-            if "governor" in cleaned:
-                result["scaling_governor"] = cleaned["governor"]
+            for inxi_key, key in _CPU_SPEED_FIELDS:
+                if inxi_key in cleaned:
+                    result[key] = cleaned[inxi_key]
 
             # CPU Flags - check both possible key names
             if "Flags" in cleaned:
@@ -297,6 +340,29 @@ class InxiParser:
 
         return result
 
+    def _vulkan(self, item: dict, cleaned: dict[str, Any]) -> dict[str, Any]:
+        """inxi's Vulkan line; each "device" opens a device whose "v" is its driver version."""
+        vulkan = {
+            "version": cleaned.get("v", ""),
+            "layers": cleaned.get("layers", ""),
+            "devices": [],
+        }
+        device = None
+        for field, value in self._ordered_fields(item):
+            if field == "device":
+                device = {"device": value}
+                vulkan["devices"].append(device)
+            elif device is not None and field in (
+                "type",
+                "name",
+                "driver",
+                "device-ID",
+            ):
+                device[field.replace("-", "_").lower()] = value
+            elif device is not None and field == "v":
+                device["driver_version"] = value
+        return vulkan
+
     def _parse_gpu_section(self, items: list[dict]) -> dict[str, Any]:
         """Parse GPU data from inxi JSON section."""
         result = {
@@ -310,62 +376,12 @@ class InxiParser:
             "monitors": [],
         }
 
-        webcam_keywords = [
-            "webcam",
-            "camera",
-            "cam",
-            "usb2.0",
-            "hd pro",
-            "facetime",
-            "isight",
-            "brio",
-            "c920",
-            "c922",
-            "c925",
-            "streamcam",
-            "kiyo",
-            "uvc",
-            "integrated_webcam",
-        ]
-
-        gpu_keywords = [
-            "vga",
-            "nvidia",
-            "amd",
-            "radeon",
-            "geforce",
-            "intel hd",
-            "intel uhd",
-            "intel iris",
-            "matrox",
-            "quadro",
-            "firepro",
-            "arc ",
-            "display",
-            "graphics",
-            "gpu",
-            "rtx",
-            "gtx",
-        ]
-
         for item in items:
             cleaned = self._clean_item(item)
 
             # GPU Devices
             if "Device" in cleaned:
-                device_name = cleaned.get("Device", "").lower()
-                driver = cleaned.get("driver", "").lower()
-
-                is_webcam = (
-                    any(kw in device_name for kw in webcam_keywords)
-                    or "uvcvideo" in driver
-                )
-                is_gpu = any(kw in device_name for kw in gpu_keywords) or any(
-                    kw in driver
-                    for kw in ["nvidia", "amdgpu", "radeon", "i915", "nouveau"]
-                )
-
-                if is_webcam and not is_gpu:
+                if _is_camera(cleaned):
                     result["webcams"].append(
                         {
                             "name": cleaned.get("Device", ""),
@@ -378,7 +394,7 @@ class InxiParser:
                             "mode": cleaned.get("mode", ""),
                         }
                     )
-                elif not is_webcam or is_gpu:
+                else:
                     result["devices"].append(
                         {
                             "name": cleaned.get("Device", ""),
@@ -434,26 +450,7 @@ class InxiParser:
 
             # Vulkan info
             elif "API" in cleaned and cleaned.get("API") == "Vulkan":
-                result["vulkan"] = {
-                    "version": cleaned.get("v", ""),
-                    "layers": cleaned.get("layers", ""),
-                    "devices": [],
-                }
-                # Each "device" opens a device; its "v" is the driver version.
-                device = None
-                for field, value in self._ordered_fields(item):
-                    if field == "device":
-                        device = {"device": value}
-                        result["vulkan"]["devices"].append(device)
-                    elif device is not None and field in (
-                        "type",
-                        "name",
-                        "driver",
-                        "device-ID",
-                    ):
-                        device[field.replace("-", "_").lower()] = value
-                    elif device is not None and field == "v":
-                        device["driver_version"] = value
+                result["vulkan"] = self._vulkan(item, cleaned)
 
             # EGL info
             elif "API" in cleaned and cleaned.get("API") == "EGL":
