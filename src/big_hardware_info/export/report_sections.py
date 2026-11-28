@@ -23,7 +23,6 @@ from big_hardware_info.export.report_markup import (
 from big_hardware_info.i18n import _, labeled, ngettext
 from big_hardware_info.section_fields import (
     audio_device,
-    batteries,
     battery,
     battery_charge,
     battery_status,
@@ -548,7 +547,7 @@ def battery_section(data: dict[str, Any], report: dict[str, Any]) -> str:
     """Render Battery section with two-column layout matching GTK."""
     html = []
 
-    found = batteries(data)
+    found = data.get("batteries", [])
     if not found:
         return no_data(_("No battery detected (Desktop system)"))
 

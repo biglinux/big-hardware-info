@@ -175,7 +175,7 @@ def _hardware_block(lines: list[str], data: dict[str, Any]) -> None:
     disk_usage = data.get("disk_usage") or {}
     disk = data.get("disk") or {}
     audio = data.get("audio") or {}
-    battery = data.get("battery") or {}
+    battery = ((data.get("battery") or {}).get("batteries") or [{}])[0]
     machine = data.get("machine") or {}
 
     lines.append("[" + _("Hardware") + "]")
@@ -259,14 +259,14 @@ def _hardware_block(lines: list[str], data: dict[str, Any]) -> None:
         if rendered:
             lines.append(f"  - {rendered}")
 
-    bat_status = _str(battery.get("status")) or _str(battery.get("state"))
-    bat_charge = _str(battery.get("charge")) or _str(battery.get("capacity"))
+    bat_status = _str(battery.get("status"))
+    bat_charge = _str(battery.get("charge"))
     if bat_status or bat_charge:
         bits = [b for b in (bat_charge, bat_status) if b]
         lines.append(f"{labeled(_('Battery'))} {' '.join(bits)}")
 
-    product = _str(machine.get("product")) or _str(machine.get("model"))
-    vendor = _str(machine.get("vendor"))
+    product = _str(machine.get("product"))
+    vendor = _str(machine.get("system"))
     if product or vendor:
         lines.append(
             f"{labeled(_('Machine'))} {' '.join(b for b in (vendor, product) if b)}"

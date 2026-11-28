@@ -132,7 +132,7 @@ def test_battery_charge_is_percentage(charge: str, percent: float) -> None:
     parsed = InxiParser()._parse_battery_section(
         [{"001#1#0#ID": "BAT0", "002#1#0#charge": charge}]
     )
-    assert parsed["charge"] == percent
+    assert parsed["batteries"][0]["charge"] == percent
 
 
 # Items from inxi 3.3.41 -v8 JSON; keys in a shuffled order, as Perl's hash
@@ -186,6 +186,12 @@ def test_hybrid_cpu_max_speed() -> None:
         [{"033#0#2#min/max": "800/4600:3300", "032#0#2#avg": 2461}]
     )
     assert (cpu["speed_min"], cpu["speed_max"]) == (800, 4600)
+
+
+def test_cpu_base_boost_speed() -> None:
+    # inxi -a prints the DMI base and maximum speeds as "base/boost".
+    cpu = InxiParser()._parse_cpu_section([{"035#0#2#base/boost": "3700/4800"}])
+    assert (cpu["speed_base"], cpu["speed_boost"]) == ("3700", "4800")
 
 
 def test_memory_percent_from_inxi() -> None:

@@ -54,7 +54,7 @@ def test_root_command_names_programs_by_path() -> None:
 def test_root_data_parsed() -> None:
     (outcome, data), run = _collect(0, ROOT_JSON)
     assert outcome is RootCollection.DONE
-    assert data["battery"]["serial"] == "B12345"
+    assert data["battery"]["batteries"][0]["serial"] == "B12345"
     assert run.call_args.args[0] == INXI_ROOT_COMMAND
     assert run.call_args.kwargs["timeout"] is None
 

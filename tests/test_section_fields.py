@@ -4,7 +4,6 @@ from __future__ import annotations
 
 from big_hardware_info.i18n import _
 from big_hardware_info.section_fields import (
-    batteries,
     battery_charge,
     battery_status,
     charge_level,
@@ -122,11 +121,8 @@ def test_memory_module_speed_note() -> None:
     ) in fields
 
 
-def test_single_battery_at_top_level() -> None:
-    old_form = {"charge": "87%", "model": "BAT0", "status": "Discharging"}
-    assert batteries(old_form) == [old_form]
-    assert batteries({}) == []
-    assert battery_charge(old_form) == 87.0
+def test_battery_charge_and_status() -> None:
+    assert battery_charge({"charge": "87%"}) == 87.0
     assert battery_status("Discharging") == (_("Discharging"), "warning")
     assert battery_status("N/A") == ("", None)
     assert charge_level(15) == "error"

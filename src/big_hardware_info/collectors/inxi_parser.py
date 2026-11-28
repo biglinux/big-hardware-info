@@ -299,6 +299,9 @@ class InxiParser:
                         result["speed_max"] = max(int(v) for v in minmax[1].split(":"))
                     except ValueError:
                         pass
+            if "base/boost" in cleaned:
+                base, _sep, boost = str(cleaned["base/boost"]).partition("/")
+                result["speed_base"], result["speed_boost"] = base, boost
             for inxi_key, key in _CPU_SPEED_FIELDS:
                 if inxi_key in cleaned:
                     result[key] = cleaned[inxi_key]
@@ -923,27 +926,6 @@ class InxiParser:
                     "cycles": cleaned.get("cycles", ""),
                 }
                 result["batteries"].append(battery)
-
-        # Backwards compatibility
-        if result["batteries"]:
-            first = result["batteries"][0]
-            result["charge"] = first["charge"]
-            result["status"] = first["status"]
-            result["condition"] = first["condition"]
-            result["model"] = first["model"]
-            result["volts"] = first["volts"]
-            result["serial"] = first["serial"]
-            result["type"] = first["type"]
-            result["cycles"] = first["cycles"]
-        else:
-            result["charge"] = 0
-            result["status"] = ""
-            result["condition"] = ""
-            result["model"] = ""
-            result["volts"] = ""
-            result["serial"] = ""
-            result["type"] = ""
-            result["cycles"] = ""
 
         return result
 

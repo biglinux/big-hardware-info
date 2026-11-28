@@ -9,7 +9,6 @@ from gi.repository import Gtk
 
 from big_hardware_info.i18n import _
 from big_hardware_info.section_fields import (
-    batteries,
     battery,
     battery_charge,
     battery_status,
@@ -24,7 +23,7 @@ class BatteryRenderer(SectionRenderer):
 
     def render(self) -> None:
         """Render battery information."""
-        found = batteries(self.data.get("battery", {}))
+        found = self.data.get("battery", {}).get("batteries", [])
         if not found:
             self.show_no_data(_("No battery detected (Desktop system)"))
             return

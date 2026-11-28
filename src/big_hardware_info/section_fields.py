@@ -205,9 +205,7 @@ def _is_integrated_gpu(device: dict[str, Any]) -> bool:
 
 
 def gpu_video_memory(device: dict[str, Any], opengl: dict[str, Any]) -> str:
-    memory = (
-        device.get("video_memory") or device.get("vram") or opengl.get("memory", "")
-    )
+    memory = opengl.get("memory", "")
     match = re.search(r"([\d.]+)\s*(GiB|GB|MiB|MB)", str(memory), re.IGNORECASE)
     if _is_integrated_gpu(device) and match:
         mebibytes = float(match.group(1)) * (
@@ -456,7 +454,6 @@ def system_overview(
             (_("Desktop"), desktop),
             (_("Window Manager"), data.get("wm", "")),
             (_("Shell"), shell),
-            (_("Terminal"), data.get("terminal", "")),
         ]
     )
     right = shown(
@@ -464,11 +461,9 @@ def system_overview(
             (_("Init System"), data.get("init", "")),
             (_("Session Type"), data.get("session_type", "")),
             (_("Display Manager"), data.get("dm", "")),
-            (_("Compositor"), data.get("compositor", "")),
             (_("Uptime"), data.get("uptime", "")),
             (_("Processes"), data.get("processes", "")),
             (_("Packages"), data.get("packages", "")),
-            (_("Locale"), data.get("locale", "")),
         ]
     )
     return left, right
@@ -498,15 +493,6 @@ def machine(data: dict[str, Any]) -> tuple[str, list[Field], list[Field]]:
         ]
     )
     return title, left, right
-
-
-def batteries(data: dict[str, Any]) -> list[dict[str, Any]]:
-    """Each battery; older collections put a single battery's fields at the top level."""
-    if data.get("batteries"):
-        return data["batteries"]
-    if data.get("charge"):
-        return [data]
-    return []
 
 
 def battery_charge(battery_data: dict[str, Any]) -> float:

@@ -33,13 +33,6 @@ class SystemRenderer(SectionRenderer):
             item.add_css_class("card")
             self.container.append(item)
 
-        # Flatpaks if available
-        flatpaks = system_data.get("flatpaks", "")
-        if flatpaks and flatpaks not in ("N/A", "Unknown", "?", ""):
-            item = ui.spec_item(_("Flatpak Packages"), flatpaks)
-            item.add_css_class("card")
-            self.container.append(item)
-
         # Top processes
         self._render_processes_section()
 
@@ -57,7 +50,7 @@ class SystemRenderer(SectionRenderer):
 
     def _render_os_card(self, data: dict) -> None:
         """Render the main OS info card."""
-        distro = data.get("distro", _("Linux"))
+        distro = data.get("distro") or "Linux"
         left, right = system_overview(data, self.data.get("kernel", {}))
         clipboard_text = copy_text(distro, left + right)
         card = ui.card()

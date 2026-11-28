@@ -662,7 +662,7 @@ def _hibernate_broken(data: dict[str, Any], ctx: str, lang: str) -> Prompt:
 
 
 def _battery_drain(data: dict[str, Any], ctx: str, lang: str) -> Prompt:
-    bat = data.get("battery") or {}
+    bat = ((data.get("battery") or {}).get("batteries") or [{}])[0]
     bat_line = (
         " ".join(
             str(v)
