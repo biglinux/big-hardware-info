@@ -169,7 +169,7 @@ def test_prompts_hold_no_hostname() -> None:
     outputs = {
         (
             "journalctl",
-            "-b",
+            "-p",
         ): "Nov 27 14:16:00 desk-7 pipewire[9]: client bruno@desk-7 failed",
         (
             "bluetoothctl",

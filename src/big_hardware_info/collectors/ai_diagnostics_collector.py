@@ -16,6 +16,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from big_hardware_info.ai_context import redact_identifiers
 from big_hardware_info.collectors.base_collector import BaseCollector
+from big_hardware_info.collectors.logs_collector import JOURNAL_ERRORS_COMMAND
 
 logger = logging.getLogger(__name__)
 
@@ -83,10 +84,8 @@ class AiDiagnosticsCollector(BaseCollector):
                 ["dmesg", "-t", "--level=alert,crit,err,warn"],
                 30,
             ),
-            "journal_err": lambda: self._run_tail(
-                ["journalctl", "-b", "-p", "err", "--no-pager", "-n", "30"],
-                30,
-            ),
+            # LogsCollector's command, so the collection runs it once.
+            "journal_err": lambda: self._run_tail(JOURNAL_ERRORS_COMMAND, 30),
             "df_root": lambda: self._run(["df", "-h", "/"]),
             "swapon": lambda: self._run(["swapon", "--show"]),
             "lspci_kernel": lambda: self._run(["lspci", "-k"]),

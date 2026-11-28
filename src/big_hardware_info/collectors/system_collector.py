@@ -100,25 +100,11 @@ class SystemCollector(BaseCollector):
         Returns:
             Dictionary with kernel details.
         """
-        kernel_version = ""
-        success, stdout, _ = self.run_command(["uname", "-r"])
-        if success:
-            kernel_version = stdout
-
-        kernel_name = ""
-        success, stdout, _ = self.run_command(["uname", "-s"])
-        if success:
-            kernel_name = stdout
-
-        machine = ""
-        success, stdout, _ = self.run_command(["uname", "-m"])
-        if success:
-            machine = stdout
-
+        system = os.uname()
         return {
-            "version": kernel_version,
-            "name": kernel_name,
-            "machine": machine,
+            "version": system.release,
+            "name": system.sysname,
+            "machine": system.machine,
         }
 
     def collect_disk_usage(self) -> dict:

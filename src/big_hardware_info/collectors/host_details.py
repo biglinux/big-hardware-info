@@ -13,7 +13,7 @@ import os
 import re
 from typing import Any
 
-from .base_collector import BaseCollector
+from .base_collector import BaseCollector, CommandResults
 
 logger = logging.getLogger(__name__)
 _TIMEOUT = 5
@@ -123,12 +123,18 @@ class HostDetailsCollector(BaseCollector):
         return stdout if success else ""
 
 
-def add_host_details(parsed: dict[str, Any], filter_sensitive: bool) -> None:
+def add_host_details(
+    parsed: dict[str, Any],
+    filter_sensitive: bool,
+    shared_results: CommandResults | None = None,
+) -> None:
     """Fill parsed inxi data with what only the running system knows.
 
     With filter_sensitive, addresses and routes stay out, as inxi -z keeps them.
+    shared_results is the running collection's, which other collectors reuse.
     """
     details = HostDetailsCollector()
+    details.shared_results = shared_results
     if "system" in parsed:
         parsed["system"].update(details.system())
     if "sensors" in parsed:

@@ -13,7 +13,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from big_hardware_info.ai_context import redact_identifiers
 
 from .ai_diagnostics_collector import AiDiagnosticsCollector
-from .base_collector import BaseCollector
+from .base_collector import BaseCollector, CommandResults
 from .host_details import add_host_details
 from .inxi_collector import InxiCollector
 from .inxi_parser import InxiParser
@@ -62,6 +62,20 @@ class HardwareCollector:
             Dictionary containing all collected hardware information.
         """
         data = {}
+        # Collectors read some commands in common (lsusb, sensors, dmesg, lsmod):
+        # each runs once per collection.
+        shared_results = CommandResults()
+        collectors = (
+            self.inxi,
+            self.pci,
+            self.usb,
+            self.system,
+            self.logs,
+            self.webcam,
+            self.ai_diag,
+        )
+        for collector in collectors:
+            collector.shared_results = shared_results
 
         if progress_callback:
             progress_callback("inxi", 0.1)
@@ -93,7 +107,7 @@ class HardwareCollector:
 
         if inxi_result.get("data"):
             parsed_data = self.inxi_parser.parse_full(inxi_result["data"])
-            add_host_details(parsed_data, filter_sensitive)
+            add_host_details(parsed_data, filter_sensitive, shared_results)
             data.update(parsed_data)
         elif "error" in inxi_result:
             data["inxi_error"] = inxi_result["error"]
@@ -139,6 +153,8 @@ class HardwareCollector:
 
         if progress_callback:
             progress_callback("complete", 1.0)
+        for collector in collectors:
+            collector.shared_results = None
 
         if filter_sensitive:
             return redact_identifiers(data)
