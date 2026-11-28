@@ -22,7 +22,7 @@ Then open **Big Hardware Info** from the applications menu.
   network, audio, battery, Bluetooth, USB, PCI, webcams, printers, sensors);
   the search field filters them.
 - **Export** saves an HTML report; **Share** uploads it to filebin.net and
-  gives a link that stays up for 7 days. Both leave out serial numbers, disk
+  gives a link that stays up for 6 days. Both leave out serial numbers, disk
   UUIDs and MAC and IP addresses unless you choose to include them when
   exporting.
 - The lock button reads the fields only the administrator can see (serial

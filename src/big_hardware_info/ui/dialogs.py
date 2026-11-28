@@ -38,7 +38,7 @@ def show_privacy_export_dialog(
             _(
                 "Your hardware report will be uploaded to filebin.net, "
                 "a public file hosting service.\n\n"
-                "The generated link will be publicly accessible for 7 days."
+                "The generated link will be publicly accessible for 6 days."
             )
         )
     else:
@@ -307,7 +307,7 @@ def _show_share_success_dialog(window: Adw.ApplicationWindow, url: str) -> None:
     dialog = Adw.AlertDialog()
     dialog.set_heading(_("Report Uploaded Successfully"))
     dialog.set_body(
-        _("Your report has been uploaded. The link is available for 7 days.")
+        _("Your report has been uploaded. The link is available for 6 days.")
     )
 
     content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
