@@ -312,6 +312,10 @@ class MainWindow(Adw.ApplicationWindow):
             self._show_loading()
             return
 
+        search_text = self.search_entry.get_text().lower().strip()
+        if search_text:
+            self.search_handler.show_global_results(search_text)
+            return
         section_registry.render_all(self, self._add_section)
         self._restore_scroll_position()
 
@@ -329,6 +333,9 @@ class MainWindow(Adw.ApplicationWindow):
         self._scroll_anchor = None
         top = self.content_scroll.get_vadjustment().get_value()
         for cat_id, section in self.section_widgets.items():
+            # Search results replace the sections, which then have no position.
+            if not section.get_mapped():
+                continue
             section_top = self._section_top(section)
             if section_top > top:
                 break
