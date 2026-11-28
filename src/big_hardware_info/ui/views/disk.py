@@ -171,7 +171,6 @@ class DiskSectionView(HardwareSectionView):
             label_badge = Gtk.Label(label=label)
             label_badge.add_css_class("device-badge")
             label_badge.add_css_class("caption")
-            label_badge.add_css_class("accent")
             header_row.append(label_badge)
 
         # Filesystem badge
