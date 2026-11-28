@@ -236,7 +236,8 @@ def _footer(lang: str) -> str:
         f"Reply in {lang}. Be terse, technical. Give: 1) likely cause, "
         "2) extra diagnostic commands if needed, 3) fix steps in order, "
         "4) when to escalate. Use code blocks. Diagnostic output below has "
-        "MAC and IP addresses, UUIDs and serial numbers removed for privacy."
+        "MAC and IP addresses, UUIDs, serial numbers and the names of network "
+        "connections and Bluetooth devices removed for privacy."
     )
 
 

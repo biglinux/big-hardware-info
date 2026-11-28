@@ -313,3 +313,42 @@ def test_placeholder_serial_not_echoed() -> None:
 
 def test_numeric_serial_field_filtered() -> None:
     assert redact_identifiers({"serial": 12345678}) == {"serial": "<filter>"}
+
+
+def test_diagnostics_hide_chosen_names() -> None:
+    from big_hardware_info.collectors.ai_diagnostics_collector import (
+        AiDiagnosticsCollector,
+    )
+
+    # Shapes of nmcli -t, bluetoothctl devices and wpctl status.
+    outputs = {
+        (
+            "nmcli",
+            "-t",
+        ): "wlp2s0:wifi:connected:Casa da Ana 5G\nlo:loopback:connected (externally):lo",
+        ("bluetoothctl", "devices"): "Device 9C:6B:00:3B:A0:CA Ana's WH-1000XM4",
+        ("wpctl", "status"): " │  *   46. Ana's WH-1000XM4 [vol: 0.40]",
+    }
+    collector = AiDiagnosticsCollector()
+    with (
+        patch(
+            "big_hardware_info.collectors.ai_diagnostics_collector.shutil.which",
+            return_value="/usr/bin/x",
+        ),
+        patch.object(
+            collector,
+            "run_command",
+            side_effect=lambda cmd, **_: (
+                tuple(cmd[:2]) in outputs,
+                outputs.get(tuple(cmd[:2]), ""),
+                "",
+            ),
+        ),
+    ):
+        diag = collector.collect()
+    text = "\n".join(diag.values())
+    assert "Casa da Ana" not in text and "WH-1000XM4" not in text
+    assert "wlp2s0:wifi:connected:<connection>" in diag["nmcli_dev"]
+    assert "lo:loopback" in diag["nmcli_dev"]
+    assert "<bluetooth device>" in diag["wpctl"]
+
