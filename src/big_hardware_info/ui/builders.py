@@ -33,14 +33,6 @@ def card(
     return box
 
 
-def hero_card(spacing: int = 12) -> Gtk.Box:
-    """Create a hero card with prominent styling."""
-    box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=spacing)
-    box.add_css_class("card")
-    box.add_css_class("hero-card")
-    return box
-
-
 def label(
     text: str,
     css_classes: list[str] | None = None,
@@ -197,7 +189,7 @@ def progress_bar(
     fraction: float, hexpand: bool = True, show_percentage: bool = True
 ) -> Gtk.Box:
     """Create a progress bar with optional percentage label."""
-    container = row(spacing=10)
+    container = row(spacing=8)
 
     bar = Gtk.ProgressBar()
     bar.set_fraction(min(1.0, max(0.0, fraction)))
@@ -226,7 +218,7 @@ def progress_bar(
 
 def spec_item(label_text: str, value: str) -> Gtk.Box:
     """Create a spec item with label above value."""
-    item = box(vertical=True, spacing=2)
+    item = box(vertical=True, spacing=4)
     item.append(dim_label(label_text, caption=True))
     item.append(label(str(value), halign=Gtk.Align.START, selectable=True))
     return item
@@ -257,7 +249,7 @@ def two_column_card(
         right_items: List of (label, value) for right column.
         title_row_widgets: Optional widgets to add to title row (e.g., copy button).
     """
-    card_box = hero_card()
+    card_box = card()
 
     # Title row
     title_row = row(spacing=12)
@@ -292,7 +284,7 @@ def two_column_card(
         columns = row(spacing=0)
 
         # Left column
-        left_col = box(vertical=True, spacing=8)
+        left_col = box(vertical=True, spacing=12)
         left_col.set_hexpand(True)
         for lbl, val in left_items:
             left_col.append(spec_item(lbl, val))
@@ -306,7 +298,7 @@ def two_column_card(
             columns.append(sep)
 
             # Right column
-            right_col = box(vertical=True, spacing=8)
+            right_col = box(vertical=True, spacing=12)
             right_col.set_hexpand(True)
             for lbl, val in right_items:
                 right_col.append(spec_item(lbl, val))
@@ -325,7 +317,7 @@ def action_card(
     on_click: Callable,
 ) -> Gtk.Box:
     """Create an action card with icon, title, description and button."""
-    card_box = hero_card()
+    card_box = card()
 
     # Header
     header = row(spacing=12)
@@ -345,7 +337,6 @@ def action_card(
     btn_row.set_vexpand(True)
     btn_row.set_valign(Gtk.Align.END)
     btn_row.set_halign(Gtk.Align.END)
-    btn_row.set_margin_top(8)
     btn_row.append(pill_button(button_text, on_click=on_click))
     card_box.append(btn_row)
 

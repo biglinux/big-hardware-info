@@ -67,8 +67,7 @@ class PciRenderer(SectionRenderer):
         lbl = Gtk.Label(label=title)
         lbl.add_css_class("heading")
         lbl.set_halign(Gtk.Align.START)
-        lbl.set_margin_top(12)
-        lbl.set_margin_bottom(8)
+        lbl.set_margin_top(8)
         self.container.append(lbl)
 
     def _render_device_card(self, device: dict, inxi_lookup: dict) -> None:
@@ -86,7 +85,7 @@ class PciRenderer(SectionRenderer):
         # Build Linux Hardware URL
         info_url = linux_hardware_url("pci", f"{vendor_id}:{device_id}")
 
-        card = ui.hero_card()
+        card = ui.card()
 
         # Title row
         title_row = ui.row(spacing=12)
@@ -162,16 +161,15 @@ class PciRenderer(SectionRenderer):
             ).format(count=len(devices))
         )
         expander.add_css_class("card")
-        expander.set_margin_top(16)
 
         box = ui.box(vertical=True, spacing=8)
-        box.set_margin_top(8)
+        box.set_margin_top(12)
 
         for i, device in enumerate(devices):
             self._render_infrastructure_row(box, device, inxi_lookup)
 
             if i < len(devices) - 1:
-                box.append(ui.separator(margins=(4, 4)))
+                box.append(ui.separator())
 
         expander.set_child(box)
         self.container.append(expander)
@@ -199,7 +197,7 @@ class PciRenderer(SectionRenderer):
         icon.add_css_class("dimmed")
         row.append(icon)
 
-        info_box = ui.box(vertical=True, spacing=2)
+        info_box = ui.box(vertical=True, spacing=4)
         info_box.set_hexpand(True)
 
         name_lbl = ui.heading(name)
@@ -260,7 +258,7 @@ class PciRenderer(SectionRenderer):
         """Render two-column layout."""
         columns = ui.row(spacing=0)
 
-        left_col = ui.box(vertical=True, spacing=8)
+        left_col = ui.box(vertical=True, spacing=12)
         left_col.set_hexpand(True)
         for label, value in left:
             left_col.append(ui.spec_item(label, value))
@@ -272,7 +270,7 @@ class PciRenderer(SectionRenderer):
             sep.set_margin_end(24)
             columns.append(sep)
 
-            right_col = ui.box(vertical=True, spacing=8)
+            right_col = ui.box(vertical=True, spacing=12)
             right_col.set_hexpand(True)
             for label, value in right:
                 right_col.append(ui.spec_item(label, value))

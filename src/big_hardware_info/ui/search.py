@@ -109,7 +109,7 @@ class SearchHandler:
     def _append_results_header(self, title: str) -> None:
         """Append a title header above the search results list."""
         header = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
-        header.set_margin_bottom(6)
+        header.set_margin_bottom(8)
 
         icon = ui.icon("edit-find-symbolic", 24)
         icon.add_css_class("accent")

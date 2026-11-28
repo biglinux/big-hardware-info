@@ -151,9 +151,9 @@ class MainWindow(Adw.ApplicationWindow):
         self.content_container = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
         self.content_container.set_margin_start(24)
         self.content_container.set_margin_end(24)
-        self.content_container.set_margin_top(8)
+        self.content_container.set_margin_top(24)
         self.content_container.set_margin_bottom(24)
-        self.content_container.set_spacing(24)
+        self.content_container.set_spacing(32)
 
         self.content_scroll.set_child(self.content_container)
         toolbar.set_content(self.content_scroll)
@@ -199,10 +199,6 @@ class MainWindow(Adw.ApplicationWindow):
         row.cat_id = cat_id
 
         box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
-        box.set_margin_start(2)
-        box.set_margin_end(2)
-        box.set_margin_top(1)
-        box.set_margin_bottom(1)
 
         box.append(ui.icon(cat_info["icon"], 18))
 
@@ -343,14 +339,12 @@ class MainWindow(Adw.ApplicationWindow):
         """
         cat = CATEGORIES.get(cat_id, {})
 
-        section = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+        section = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16)
         section.cat_id = cat_id
 
         if cat_id != "summary":
             section.append(self._create_section_header(cat_id, cat))
-            separator = Gtk.Separator()
-            separator.set_margin_bottom(8)
-            section.append(separator)
+            section.append(Gtk.Separator())
 
         self.section_widgets[cat_id] = section
         self.content_container.append(section)
@@ -364,8 +358,6 @@ class MainWindow(Adw.ApplicationWindow):
 
     def _create_section_header(self, cat_id: str, cat: dict) -> Gtk.Box:
         header = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
-        header.set_margin_top(16)
-        header.set_margin_bottom(8)
 
         icon_widget = ui.icon(cat.get("icon", "computer-symbolic"), 28)
         icon_widget.add_css_class("accent")
@@ -468,7 +460,7 @@ class MainWindow(Adw.ApplicationWindow):
         button.add_css_class("flat")
         button.add_css_class("superuser-required")
 
-        box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
+        box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=4)
 
         box.append(ui.icon("system-lock-screen-symbolic", 14))
 

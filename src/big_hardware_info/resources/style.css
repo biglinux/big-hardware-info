@@ -3,33 +3,23 @@
  * token carries a libadwaita fallback, so the program reads the same without it.
  */
 
-/* === Cards === */
+/* === Cards: 16 of padding, 12 when compact === */
 .card {
-    padding: 12px 16px;
+    padding: var(--space-16, 16px);
+}
+
+.stat-card,
+.device-card {
+    padding: var(--space-12, 12px);
 }
 
 .stat-card {
-    padding: 12px 16px;
     min-width: 120px;
-}
-
-.hero-card {
-    padding: 16px 20px;
-}
-
-.core-box {
-    padding: 12px 16px;
-    min-width: 100px;
-}
-
-.device-card {
-    padding: 6px 10px;
-    margin-bottom: 4px;
 }
 
 /* === Status badges: a container fill with its paired text color === */
 .device-badge {
-    padding: 2px 8px;
+    padding: var(--space-4, 4px) var(--space-8, 8px);
     border-radius: var(--r-ctl, 9px);
     background-color: var(--accent-container, color-mix(in srgb, var(--accent-bg-color) 20%, var(--card-bg-color)));
     color: var(--on-accent-container, var(--card-fg-color));
@@ -52,7 +42,6 @@
 
 /* === A value only an administrator can read: a button on the warning container === */
 button.superuser-required {
-    padding: 4px 10px;
     background-color: var(--warn-container, color-mix(in srgb, var(--warning-bg-color) 25%, var(--card-bg-color)));
     color: var(--on-warn-container, var(--card-fg-color));
 }
@@ -67,6 +56,7 @@ button.superuser-required:active {
 
 /* === Inline alert: the card's radius on the warning container === */
 .card.callout {
+    padding: var(--space-12, 12px) var(--space-16, 16px);
     background-color: var(--warn-container, color-mix(in srgb, var(--warning-bg-color) 25%, var(--card-bg-color)));
     color: var(--on-warn-container, var(--card-fg-color));
     box-shadow: none;
@@ -74,7 +64,7 @@ button.superuser-required:active {
 
 /* === Rows === */
 .info-row {
-    padding: 4px 0;
+    padding: var(--space-8, 8px) 0;
     border-bottom: 1px solid var(--border-color);
 }
 
@@ -95,54 +85,17 @@ progressbar.error > trough > progress {
     background-color: var(--error-bg-color);
 }
 
-/* === Terminal output === */
-.terminal-card {
-    border-radius: 8px;
-    border: 1px solid var(--border-color);
-    margin-bottom: 8px;
+/* === Terminal output: a card with a recessed text well === */
+.card.terminal-card {
+    padding: 0;
 }
 
 .terminal-title {
-    padding: 8px 16px;
+    padding: var(--space-8, 8px) var(--space-16, 16px);
     border-bottom: 1px solid var(--border-color);
 }
 
-.terminal-title button {
-    padding: 4px;
-    min-width: 24px;
-    min-height: 24px;
-}
-
 .terminal-text {
-    padding: 16px;
+    padding: var(--space-16, 16px);
     background-color: var(--well, var(--shade-color));
-    border-radius: 8px;
-}
-
-/* === Layout inside cards === */
-.two-columns>separator,
-.card>box>separator,
-separator {
-    margin-left: 20px;
-    margin-right: 20px;
-    margin-top: 0;
-    margin-bottom: 0;
-    min-height: 0;
-}
-
-.hero-card>box>separator {
-    margin-left: 24px;
-    margin-right: 24px;
-}
-
-.card box>box {
-    margin-bottom: 6px;
-}
-
-expander.card>box {
-    padding-top: 8px;
-}
-
-expander.card box {
-    padding: 4px 0;
 }

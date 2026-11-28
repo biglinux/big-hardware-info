@@ -151,7 +151,7 @@ class BatteryRenderer(SectionRenderer):
         columns = ui.row(spacing=0)
 
         # Left column
-        left_col = ui.box(vertical=True, spacing=8)
+        left_col = ui.box(vertical=True, spacing=12)
         left_col.set_hexpand(True)
         for label, value in left:
             if self.is_filtered_value(value):
@@ -171,7 +171,7 @@ class BatteryRenderer(SectionRenderer):
             columns.append(sep)
 
             # Right column
-            right_col = ui.box(vertical=True, spacing=8)
+            right_col = ui.box(vertical=True, spacing=12)
             right_col.set_hexpand(True)
             for label, value in right:
                 if self.is_filtered_value(value):

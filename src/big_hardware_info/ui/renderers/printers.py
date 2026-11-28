@@ -53,8 +53,8 @@ class PrintersRenderer(SectionRenderer):
         card.add_css_class("card")
         card.set_valign(Gtk.Align.CENTER)
         card.set_halign(Gtk.Align.CENTER)
-        card.set_margin_top(48)
-        card.set_margin_bottom(48)
+        card.set_margin_top(32)
+        card.set_margin_bottom(32)
 
         icon = ui.icon("printer-symbolic", 64)
         icon.add_css_class("dimmed")

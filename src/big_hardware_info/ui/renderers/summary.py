@@ -25,7 +25,7 @@ class SummaryRenderer(SectionRenderer):
         # Quick Actions row
         actions_row = ui.row(spacing=16)
         actions_row.set_homogeneous(True)
-        actions_row.set_margin_bottom(24)
+        actions_row.set_margin_bottom(8)
 
         actions_row.append(
             ui.action_card(
@@ -56,7 +56,6 @@ class SummaryRenderer(SectionRenderer):
         # Overview row - two cards side by side
         overview_row = ui.row(spacing=16)
         overview_row.set_homogeneous(True)
-        overview_row.set_margin_bottom(8)
 
         # Left card - Usage Overview
         overview_row.append(self._render_usage_card(memory_data, disk_usage))
@@ -117,7 +116,7 @@ class SummaryRenderer(SectionRenderer):
         if isinstance(ram_percent, (int, float)) and ram_percent > 0:
             card.append(ui.progress_bar(ram_percent / 100.0))
 
-        card.append(ui.separator(margins=(4, 4)))
+        card.append(ui.separator())
 
         # Partition Section
         partition = disk_usage.get("device", "") or disk_usage.get("mount_point", "/")

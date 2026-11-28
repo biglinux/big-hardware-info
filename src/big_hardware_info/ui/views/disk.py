@@ -177,7 +177,7 @@ class DiskSectionView(HardwareSectionView):
         columns_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=0)
 
         # Left column
-        left_col = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+        left_col = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
         left_col.set_hexpand(True)
         for label, value in left_items:
             item = self._create_spec_item(label, value)
@@ -192,7 +192,7 @@ class DiskSectionView(HardwareSectionView):
             columns_box.append(separator)
 
             # Right column
-            right_col = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+            right_col = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
             right_col.set_hexpand(True)
             for label, value in right_items:
                 item = self._create_spec_item(label, value)

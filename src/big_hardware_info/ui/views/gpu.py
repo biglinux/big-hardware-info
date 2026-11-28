@@ -91,7 +91,6 @@ class GpuSectionView(HardwareSectionView):
         """Create a hero card for a GPU device."""
         card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
         card.add_css_class("card")
-        card.add_css_class("hero-card")
 
         # Build Linux Hardware URL from chip_id
         chip_id = device.get("chip_id", "")
@@ -204,7 +203,7 @@ class GpuSectionView(HardwareSectionView):
         columns_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=0)
 
         # Left column
-        left_col = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+        left_col = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
         left_col.set_hexpand(True)
         for label, value in left_items:
             item = self._create_spec_item(label, value)
@@ -223,7 +222,7 @@ class GpuSectionView(HardwareSectionView):
         columns_box.append(separator)
 
         # Right column
-        right_col = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+        right_col = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
         right_col.set_hexpand(True)
         for label, value in right_items:
             item = self._create_spec_item(label, value)
@@ -329,7 +328,7 @@ class GpuSectionView(HardwareSectionView):
         expander.add_css_class("card")
 
         content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16)
-        content.set_margin_top(8)
+        content.set_margin_top(12)
 
         # Display Server
         if display_info and any(display_info.values()):

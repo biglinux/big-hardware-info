@@ -62,7 +62,7 @@ class WebcamsRenderer(SectionRenderer):
 
     def _render_webcam_card(self, webcam: dict) -> None:
         """Render a single webcam card."""
-        card = ui.hero_card()
+        card = ui.card()
 
         # Build Linux Hardware URL
         chip_id = webcam.get("chip_id", "")
@@ -133,7 +133,7 @@ class WebcamsRenderer(SectionRenderer):
             columns = ui.row(spacing=0)
 
             # Left column
-            left_col = ui.box(vertical=True, spacing=8)
+            left_col = ui.box(vertical=True, spacing=12)
             left_col.set_hexpand(True)
             for label, value in left_items:
                 left_col.append(ui.spec_item(label, value))
@@ -145,7 +145,7 @@ class WebcamsRenderer(SectionRenderer):
                 sep.set_margin_end(24)
                 columns.append(sep)
 
-                right_col = ui.box(vertical=True, spacing=8)
+                right_col = ui.box(vertical=True, spacing=12)
                 right_col.set_hexpand(True)
                 for label, value in right_items:
                     right_col.append(ui.spec_item(label, value))

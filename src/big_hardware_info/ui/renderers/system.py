@@ -160,7 +160,7 @@ class SystemRenderer(SectionRenderer):
         """Render two-column layout."""
         columns = ui.row(spacing=0)
 
-        left_col = ui.box(vertical=True, spacing=8)
+        left_col = ui.box(vertical=True, spacing=12)
         left_col.set_hexpand(True)
         for label, value in left:
             left_col.append(ui.spec_item(label, value))
@@ -171,7 +171,7 @@ class SystemRenderer(SectionRenderer):
         sep.set_margin_end(24)
         columns.append(sep)
 
-        right_col = ui.box(vertical=True, spacing=8)
+        right_col = ui.box(vertical=True, spacing=12)
         right_col.set_hexpand(True)
         for label, value in right:
             right_col.append(ui.spec_item(label, value))
@@ -190,10 +190,9 @@ class SystemRenderer(SectionRenderer):
 
         expander = Gtk.Expander(label=_("Top Processes"))
         expander.add_css_class("card")
-        expander.set_margin_top(12)
 
         box = ui.box(vertical=True, spacing=12)
-        box.set_margin_top(8)
+        box.set_margin_top(12)
 
         # CPU top processes
         if cpu_top:
@@ -243,10 +242,9 @@ class SystemRenderer(SectionRenderer):
 
         expander = Gtk.Expander(label=_("Packages & Repositories"))
         expander.add_css_class("card")
-        expander.set_margin_top(12)
 
         box = ui.box(vertical=True, spacing=8)
-        box.set_margin_top(8)
+        box.set_margin_top(12)
 
         # Package managers
         if packages:

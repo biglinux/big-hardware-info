@@ -125,7 +125,7 @@ class CpuSectionView(HardwareSectionView):
         columns_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=0)
 
         # Left column
-        left_col = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+        left_col = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
         left_col.set_hexpand(True)
         for label, value in left_items:
             item = self._create_spec_item(label, value)
@@ -139,7 +139,7 @@ class CpuSectionView(HardwareSectionView):
         columns_box.append(separator)
 
         # Right column
-        right_col = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+        right_col = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
         right_col.set_hexpand(True)
         for label, value in right_items:
             item = self._create_spec_item(label, value)
@@ -233,7 +233,7 @@ class CpuSectionView(HardwareSectionView):
         expander.add_css_class("card")
 
         content_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16)
-        content_box.set_margin_top(8)
+        content_box.set_margin_top(12)
 
         # Technical Details Section
         if tech_items:
@@ -263,7 +263,6 @@ class CpuSectionView(HardwareSectionView):
 
             for core_num, speed in sorted(core_speeds.items()):
                 core_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
-                core_box.add_css_class("core-box")
 
                 core_label = Gtk.Label(label=_("Thread") + " " + str(core_num))
                 core_label.add_css_class("caption")

@@ -78,8 +78,7 @@ class UsbRenderer(SectionRenderer):
         lbl = Gtk.Label(label=title)
         lbl.add_css_class("heading")
         lbl.set_halign(Gtk.Align.START)
-        lbl.set_margin_top(12)
-        lbl.set_margin_bottom(8)
+        lbl.set_margin_top(8)
         self.container.append(lbl)
 
     def _render_inxi_device_card(self, device: dict) -> None:
@@ -91,7 +90,7 @@ class UsbRenderer(SectionRenderer):
         # Build Linux Hardware URL
         info_url = linux_hardware_url("usb", chip_id)
 
-        card = ui.hero_card()
+        card = ui.card()
 
         # Title row
         title_row = ui.row(spacing=12)
@@ -211,16 +210,15 @@ class UsbRenderer(SectionRenderer):
         expander = Gtk.Expander()
         expander.set_label(_("USB Hubs & Controllers") + f" ({len(hubs)})")
         expander.add_css_class("card")
-        expander.set_margin_top(16)
 
         box = ui.box(vertical=True, spacing=8)
-        box.set_margin_top(8)
+        box.set_margin_top(12)
 
         for i, hub in enumerate(hubs):
             self._render_hub_row(box, hub)
 
             if i < len(hubs) - 1:
-                box.append(ui.separator(margins=(4, 4)))
+                box.append(ui.separator())
 
         expander.set_child(box)
         self.container.append(expander)
@@ -233,7 +231,7 @@ class UsbRenderer(SectionRenderer):
         icon.add_css_class("dimmed")
         row.append(icon)
 
-        info_box = ui.box(vertical=True, spacing=2)
+        info_box = ui.box(vertical=True, spacing=4)
         info_box.set_hexpand(True)
 
         hub_name = hub.get("info", hub.get("name", _("Hub")))
@@ -317,10 +315,9 @@ class UsbRenderer(SectionRenderer):
             ).format(count=len(devices))
         )
         expander.add_css_class("card")
-        expander.set_margin_top(16)
 
         box = ui.box(vertical=True, spacing=8)
-        box.set_margin_top(8)
+        box.set_margin_top(12)
 
         for device in devices:
             self._render_lsusb_device_card(device, box)
@@ -332,7 +329,7 @@ class UsbRenderer(SectionRenderer):
         """Render two-column layout."""
         columns = ui.row(spacing=0)
 
-        left_col = ui.box(vertical=True, spacing=8)
+        left_col = ui.box(vertical=True, spacing=12)
         left_col.set_hexpand(True)
         for label, value in left:
             left_col.append(ui.spec_item(label, value))
@@ -344,7 +341,7 @@ class UsbRenderer(SectionRenderer):
             sep.set_margin_end(24)
             columns.append(sep)
 
-            right_col = ui.box(vertical=True, spacing=8)
+            right_col = ui.box(vertical=True, spacing=12)
             right_col.set_hexpand(True)
             for label, value in right:
                 right_col.append(ui.spec_item(label, value))

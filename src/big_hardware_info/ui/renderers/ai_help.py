@@ -42,7 +42,7 @@ class AiHelpRenderer(SectionRenderer):
         self.container.append(search_entry)
 
         groups = self._build_groups(prompts)
-        groups_box = ui.box(vertical=True, spacing=8)
+        groups_box = ui.box(vertical=True, spacing=24)
         for group in groups.values():
             groups_box.append(group)
 
@@ -51,7 +51,6 @@ class AiHelpRenderer(SectionRenderer):
         )
         expander.set_expanded(False)
         expander.set_child(groups_box)
-        expander.set_margin_top(4)
         self.container.append(expander)
 
         search_entry.connect(
@@ -77,7 +76,7 @@ class AiHelpRenderer(SectionRenderer):
 
     def _build_intro(self, lang: str, count: int) -> Gtk.Widget:
         wrapper = ui.box(vertical=True, spacing=8)
-        wrapper.set_margin_bottom(12)
+        wrapper.set_margin_bottom(8)
 
         heading = ui.heading(_("AI Help — Ready Prompts"), selectable=False)
         heading.set_xalign(0)
@@ -105,7 +104,6 @@ class AiHelpRenderer(SectionRenderer):
         entry.set_placeholder_text(
             _("Filter prompts (e.g. wifi, suspend, nvidia, pacman)…"),
         )
-        entry.set_margin_bottom(8)
         return entry
 
     # ---------------- groups ------------------------------------------------
@@ -121,7 +119,6 @@ class AiHelpRenderer(SectionRenderer):
             group = Adw.PreferencesGroup()
             group.set_title(GLib.markup_escape_text(cat.title))
             group.set_description(GLib.markup_escape_text(cat.description))
-            group.set_margin_bottom(4)
             groups[cat.key] = group
             rows_per_group[cat.key] = []
 

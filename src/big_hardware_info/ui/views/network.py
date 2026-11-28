@@ -179,7 +179,7 @@ class NetworkSectionView(HardwareSectionView):
         columns_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=0)
 
         # Left column
-        left_col = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+        left_col = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
         left_col.set_hexpand(True)
         for label, value in left_items:
             item = self._create_spec_item(label, value)
@@ -193,7 +193,7 @@ class NetworkSectionView(HardwareSectionView):
         columns_box.append(separator)
 
         # Right column
-        right_col = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+        right_col = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
         right_col.set_hexpand(True)
         for label, value in right_items:
             item = self._create_spec_item(label, value)
@@ -249,26 +249,15 @@ class NetworkSectionView(HardwareSectionView):
             label=_("Virtual Networks ({count})").format(count=len(virtual_devices))
         )
         expander.add_css_class("card")
-        expander.set_margin_top(12)
 
-        content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
-        content.set_margin_top(8)
-        content.set_margin_bottom(8)
-        content.set_margin_start(8)
-        content.set_margin_end(8)
+        content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=24)
+        content.set_margin_top(12)
 
         for vnet in virtual_devices:
-            # Create a card-like box for each virtual network
             vnet_card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
-            vnet_card.add_css_class("card")
-            vnet_card.set_margin_top(4)
-            vnet_card.set_margin_bottom(4)
 
             # Header row with name and status
             header_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
-            header_row.set_margin_start(12)
-            header_row.set_margin_end(12)
-            header_row.set_margin_top(12)
 
             # Icon with status
             vnet_icon = ui.icon("network-server-symbolic", 24)
@@ -300,10 +289,7 @@ class NetworkSectionView(HardwareSectionView):
             # Details in two columns
             details_grid = Gtk.Grid()
             details_grid.set_column_spacing(24)
-            details_grid.set_row_spacing(6)
-            details_grid.set_margin_start(12)
-            details_grid.set_margin_end(12)
-            details_grid.set_margin_bottom(12)
+            details_grid.set_row_spacing(8)
 
             row_idx = 0
 

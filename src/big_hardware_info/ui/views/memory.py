@@ -158,7 +158,7 @@ class MemorySectionView(HardwareSectionView):
             right_items = array_items[mid:]
 
             # Left column
-            left_col = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+            left_col = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
             left_col.set_hexpand(True)
             for label, value in left_items:
                 item = self._create_spec_item(label, str(value))
@@ -173,7 +173,7 @@ class MemorySectionView(HardwareSectionView):
                 columns_box.append(separator)
 
                 # Right column
-                right_col = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+                right_col = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
                 right_col.set_hexpand(True)
                 for label, value in right_items:
                     item = self._create_spec_item(label, str(value))
@@ -198,7 +198,7 @@ class MemorySectionView(HardwareSectionView):
 
         # Content container
         content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
-        content.set_margin_top(8)
+        content.set_margin_top(12)
 
         # Each module in a card inside the expander
         for module in modules:

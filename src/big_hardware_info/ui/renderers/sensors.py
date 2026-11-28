@@ -71,8 +71,7 @@ class SensorsRenderer(SectionRenderer):
         lbl = Gtk.Label(label=title)
         lbl.add_css_class("heading")
         lbl.set_halign(Gtk.Align.START)
-        lbl.set_margin_top(12)
-        lbl.set_margin_bottom(8)
+        lbl.set_margin_top(8)
         self.container.append(lbl)
 
     def _render_temps_flow(self, temps: list[dict]) -> None:

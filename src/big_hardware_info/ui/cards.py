@@ -26,7 +26,7 @@ def create_info_card(
         icon.add_css_class("accent")
         header.append(icon)
 
-    title_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
+    title_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
     title_box.set_valign(Gtk.Align.CENTER)
 
     title_label = Gtk.Label(label=title)

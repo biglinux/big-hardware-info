@@ -24,7 +24,6 @@ class MachineRenderer(SectionRenderer):
         # Hero card with motherboard model as title
         card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
         card.add_css_class("card")
-        card.add_css_class("hero-card")
 
         # Title: Motherboard model or system name
         mobo_title = (
@@ -67,7 +66,7 @@ class MachineRenderer(SectionRenderer):
         columns_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=0)
 
         # Left column
-        left_col = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+        left_col = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
         left_col.set_hexpand(True)
         for label, value in left_items:
             item = self._create_spec_item(label, value)
@@ -82,7 +81,7 @@ class MachineRenderer(SectionRenderer):
             columns_box.append(separator)
 
             # Right column
-            right_col = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+            right_col = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
             right_col.set_hexpand(True)
             for label, value in right_items:
                 item = self._create_spec_item(label, value)
@@ -94,7 +93,7 @@ class MachineRenderer(SectionRenderer):
 
     def _create_spec_item(self, label: str, value: str) -> Gtk.Box:
         """Create a specification item with label and value."""
-        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
 
         label_widget = Gtk.Label(label=label)
         label_widget.add_css_class("dimmed")
