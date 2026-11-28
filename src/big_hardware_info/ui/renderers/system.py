@@ -63,9 +63,8 @@ class SystemRenderer(SectionRenderer):
             return
         expander = Gtk.Expander(label=_("Top Processes"))
         expander.add_css_class("card")
-        expander.set_margin_top(12)
         box = ui.box(vertical=True, spacing=12)
-        box.set_margin_top(8)
+        box.set_margin_top(12)
         for index, (title, processes) in enumerate(lists):
             if index:
                 box.append(ui.separator(margins=(8, 8)))
@@ -92,9 +91,8 @@ class SystemRenderer(SectionRenderer):
             return
         expander = Gtk.Expander(label=_("Packages & Repositories"))
         expander.add_css_class("card")
-        expander.set_margin_top(12)
         box = ui.box(vertical=True, spacing=8)
-        box.set_margin_top(8)
+        box.set_margin_top(12)
         if packages:
             grid = ui.grid(row_spacing=4, col_spacing=24)
             for index, (manager, count) in enumerate(packages):

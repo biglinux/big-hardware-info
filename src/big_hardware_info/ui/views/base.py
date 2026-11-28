@@ -20,7 +20,7 @@ class HardwareSectionView(Gtk.Box):
         self, copy_text_callback: Callable[[str], None], **kwargs: Any
     ) -> None:
         """copy_text_callback(text) puts text on the clipboard."""
-        super().__init__(orientation=Gtk.Orientation.VERTICAL, spacing=8, **kwargs)
+        super().__init__(orientation=Gtk.Orientation.VERTICAL, spacing=16, **kwargs)
         self._copy_text_callback = copy_text_callback
 
     def render(self, data: dict[str, Any]) -> None:
@@ -59,6 +59,7 @@ class HardwareSectionView(Gtk.Box):
         label = Gtk.Label(label=title)
         label.add_css_class("heading")
         label.set_halign(Gtk.Align.START)
+        label.set_margin_top(8)
         return label
 
     def create_info_row(self, label: str, value: str) -> Gtk.Box:
@@ -86,8 +87,8 @@ class HardwareSectionView(Gtk.Box):
         self,
         items: list[tuple[str, Any]],
         columns: int = 2,
-        row_spacing: int = 6,
-        column_spacing: int = 48,
+        row_spacing: int = 8,
+        column_spacing: int = 32,
     ) -> Gtk.Grid:
         grid = Gtk.Grid()
         grid.set_row_spacing(row_spacing)

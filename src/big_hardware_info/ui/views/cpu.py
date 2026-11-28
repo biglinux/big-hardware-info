@@ -49,7 +49,7 @@ class CpuSectionView(HardwareSectionView):
 
     def _render_hero_card(self, data: dict[str, Any]) -> None:
         """Render the main CPU info hero card with modern two-column layout."""
-        hero_card = ui.hero_card(spacing=16)
+        hero_card = ui.card()
 
         # Model name row with copy button
         model_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
@@ -131,7 +131,7 @@ class CpuSectionView(HardwareSectionView):
         expander.add_css_class("card")
 
         content_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16)
-        content_box.set_margin_top(8)
+        content_box.set_margin_top(12)
 
         # Technical Details Section
         if tech_items:

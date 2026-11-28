@@ -67,7 +67,7 @@ class MemorySectionView(HardwareSectionView):
 
     def _render_hero_card(self, data: dict[str, Any]) -> None:
         """Render the main memory usage hero card."""
-        hero_card = ui.hero_card(spacing=16)
+        hero_card = ui.card()
 
         # Header with icon
         header = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
@@ -152,7 +152,7 @@ class MemorySectionView(HardwareSectionView):
 
         # Content container
         content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
-        content.set_margin_top(8)
+        content.set_margin_top(12)
 
         # Each module in a card inside the expander
         for module in modules:
