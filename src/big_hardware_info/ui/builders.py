@@ -379,6 +379,7 @@ def action_card(
 ) -> Gtk.Box:
     """Create an action card with icon, title, description and button."""
     card_box = card()
+    card_box.add_css_class("lifted")
 
     # Header
     header = row(spacing=12)
