@@ -72,8 +72,10 @@ _SERIAL_RE = re.compile(
 # values ("0", "N/A") and words ("Unknown", "Not Specified") would also hit
 # ordinary text, so only values with a digit echo; a "<filter>" marker stays.
 _SERIAL_ECHO_MIN_LEN = 6
+# Also in systemd's escaped unit names: systemd-cryptsetup@luks\x2d3b006b9c\x2d....
 _UUID_RE = re.compile(
-    r"\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b",
+    r"(?:(?<![0-9a-z])|(?<=\\x2d))"
+    r"[0-9a-f]{8}(?:(?:-|\\x2d)[0-9a-f]{4}){3}(?:-|\\x2d)[0-9a-f]{12}\b",
     re.IGNORECASE,
 )
 # USB network adapters are named after their MAC: enx00e04c680123.
@@ -81,7 +83,8 @@ _MAC_IFNAME_RE = re.compile(r"\b(en|wl|ww)x[0-9a-f]{12}\b", re.IGNORECASE)
 # /dev/disk/by-id names carry the drive serial after the bus and model, also
 # in systemd's escaped unit form dev-disk-by\x2did-ata\x2dWDC_....
 _DISK_ID_RE = re.compile(
-    r"((?:by-id/|by\\x2did-)(?:ata|nvme|usb|scsi|mmc|memstick|ieee1394|virtio|wwn)(?:-|\\x2d))"
+    r"((?:by-id/|by\\x2did-)(?:ata|nvme|usb|scsi|mmc|memstick|ieee1394|virtio|wwn"
+    r"|dm-uuid|dm-name|lvm-pv-uuid|md-uuid|md-name)(?:-|\\x2d))"
     r"[^\s/,]+",
 )
 # fstab, the kernel command line and blkid name ids no RFC 4122 pattern covers:
@@ -91,7 +94,15 @@ _UUID_ASSIGNMENT_RE = re.compile(r'\b((?:PART)?UUID="?)[0-9a-f-]+', re.IGNORECAS
 # dev-disk-by\x2duuid-94F0\x2dAA39.device, and efibootmgr's MBR disk
 # signature HD(1,MBR,0x1a2b3c4d,...).
 _UUID_PATH_RE = re.compile(
-    r"((?:by-|by\\x2d)(?:part)?uuid(?:/|-))(?:[0-9a-f]|\\x2d|-)+", re.IGNORECASE
+    r"((?<![a-z0-9])by(?:-|\\x2d)(?:part)?uuid(?:/|-))(?:[0-9a-f]|\\x2d|-)+(?!\w)",
+    re.IGNORECASE,
+)
+# udisks mounts a volume without a label at its id: /run/media/<user>/94F0-AA39,
+# run-media-<user>-94F0\x2dAA39.mount; RFC 4122 ids are _UUID_RE's.
+_MEDIA_VOLUME_RE = re.compile(
+    r"(/run/media/[^/\s]+/|run-media-[^-\s]+-)"
+    r"([0-9a-f]{4}(?:-|\\x2d)[0-9a-f]{4}|[0-9a-f]{16})(?!\w)",
+    re.IGNORECASE,
 )
 _MBR_SIGNATURE_RE = re.compile(r"(HD\(\d+,MBR,)0x[0-9a-f]+", re.IGNORECASE)
 # The host column of journal lines: "Nov 27 14:16:00 <host> unit[pid]: ...".
@@ -472,9 +483,12 @@ def _login_word_re() -> re.Pattern[str] | None:
         login = getpass.getuser()
     except (OSError, KeyError):
         return None
+    name = re.escape(login)
+    # systemd names mount units after the path: home-<login>-x.mount, run-media-<login>-....
+    unit = rf"|(?<=home-){name}(?=[-.\\])|(?<=media-){name}(?=[-.\\])"
     if len(login) < 3 or login.lower() in _WORD_LOGINS:
-        return re.compile(rf"(?<=/){re.escape(login)}(?![\w.-])")
-    return re.compile(rf"(?<![\w.-]){re.escape(login)}(?![\w-])")
+        return re.compile(rf"(?<=/){name}(?![\w.-]){unit}")
+    return re.compile(rf"(?<![\w.-]){name}(?![\w-]){unit}")
 
 
 def redact_identifiers(value: Any) -> Any:
@@ -496,6 +510,7 @@ def redact_identifiers(value: Any) -> Any:
         login_word = _login_word_re()
         if login_word is not None:
             text = login_word.sub("<user>", text)
+        text = _MEDIA_VOLUME_RE.sub(r"\1<uuid>", text)
         text = _IPV4_RE.sub("<ipv4>", text)
         text = _IPV6_RE.sub("<ipv6>", text)
         for serial in {match.group(2).strip() for match in _SERIAL_RE.finditer(text)}:

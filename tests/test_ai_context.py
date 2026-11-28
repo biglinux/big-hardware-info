@@ -134,6 +134,22 @@ def test_hostname_field_filtered() -> None:
         ),
         ("/dev/disk/by-partuuid/0a1b2c3d-02 /mnt", "/dev/disk/by-partuuid/<uuid> /mnt"),
         ("HD(1,MBR,0x1a2b3c4d,0x800,0x100000)", "HD(1,MBR,<uuid>,0x800,0x100000)"),
+        # A LUKS unlock that failed, as systemd names its unit.
+        (
+            r"systemd-cryptsetup@luks\x2d3b006b9c\x2dcaa0\x2d4f1e\x2d9c3a\x2d0123456789ab.service: Failed",
+            r"systemd-cryptsetup@luks\x2d<uuid>.service: Failed",
+        ),
+        (
+            "/dev/disk/by-id/dm-uuid-CRYPT-LUKS2-3b006b9ccaa04f1e9c3a0123456789ab-root",
+            "/dev/disk/by-id/dm-uuid-<serial>",
+        ),
+        (
+            "/dev/disk/by-id/md-uuid-1a2b3c4d:5e6f7a8b",
+            "/dev/disk/by-id/md-uuid-<serial>",
+        ),
+        # A word that only looks like a path stays, and the id ends at a word.
+        ("groupby-uuid-field", "groupby-uuid-field"),
+        ("by-uuid/94F0-AA39-part of", "by-uuid/<uuid>-part of"),
         # efibootmgr -v names the ESP's GPT partition.
         (
             "HD(1,GPT,26f8ac9c-08eb-4b28-90a9-9d1491b3dada,0x800,0x200000)",
@@ -229,6 +245,18 @@ def test_login_path_component_redacted(monkeypatch: pytest.MonkeyPatch) -> None:
     text = "/run/media/ana/Ventoy /mnt/OldRoot/@home/ana/code /srv/anais /home/ana"
     assert redact_identifiers(text) == (
         "/run/media/<user>/Ventoy /mnt/OldRoot/@home/<user>/code /srv/anais /home/<user>"
+    )
+
+
+def test_login_and_volume_in_mount_units(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr("getpass.getuser", lambda: "bruno")
+    text = (
+        "run-media-bruno-94F0\\x2dAA39.mount: Failed\n"
+        "/run/media/bruno/94F0-AA39 home-bruno-data.mount"
+    )
+    assert redact_identifiers(text) == (
+        "run-media-<user>-<uuid>.mount: Failed\n"
+        "/run/media/<user>/<uuid> home-<user>-data.mount"
     )
 
 
