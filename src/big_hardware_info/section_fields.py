@@ -538,6 +538,8 @@ def battery_status(status: str) -> tuple[str, str | None]:
         return _("Full"), "success"
     if status == "not charging":
         return _("Not charging"), None
+    if status in ("", "n/a", "unknown"):
+        return "", None
     return status, None
 
 

@@ -128,4 +128,5 @@ def test_single_battery_at_top_level() -> None:
     assert batteries({}) == []
     assert battery_charge(old_form) == 87.0
     assert battery_status("Discharging") == (_("Discharging"), "warning")
+    assert battery_status("N/A") == ("", None)
     assert charge_level(15) == "error"

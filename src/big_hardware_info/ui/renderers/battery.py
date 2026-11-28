@@ -34,8 +34,8 @@ class BatteryRenderer(SectionRenderer):
     def _render_battery_card(self, battery_data: dict) -> None:
         """Render a single battery card."""
         title, left, right = battery(battery_data)
-        status = battery_data.get("status", "")
-        widgets = [ui.badge(*battery_status(status))] if status else []
+        status_text, status_style = battery_status(battery_data.get("status", ""))
+        widgets = [ui.badge(status_text, status_style)] if status_text else []
         card = ui.card()
         card.append(ui.card_title(title, *widgets, css_class="title-4"))
 
