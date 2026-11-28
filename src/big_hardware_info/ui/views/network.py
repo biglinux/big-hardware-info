@@ -44,8 +44,9 @@ class NetworkSectionView(HardwareSectionView):
             self.show_no_data(_("No network information available"))
             return
         physical, virtual = network_groups(data)
-        if not physical:
+        if not physical and not virtual:
             self.show_no_data(_("No network devices found"))
+            return
         for device in physical:
             self.append(self._network_card(device))
         if virtual:
