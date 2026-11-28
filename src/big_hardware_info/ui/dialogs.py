@@ -248,11 +248,11 @@ def _resolve_export_data(
         export_data = dict(window.hardware_data)
         # Root fills fields, memory modules among them, the user's run cannot read;
         # redaction then drops the serials and UUIDs it brought.
-        export_data.update(merge_root_data(parsed_filtered, window._root_data))
+        export_data.update(merge_root_data(parsed_filtered, window.root_data))
         return redact_identifiers(export_data)
 
-    if window._root_data:
-        return merge_root_data(window.hardware_data, window._root_data)
+    if window.root_data:
+        return window.hardware_data
     outcome, root_data = collect_root_data()
     if outcome is RootCollection.CANCELLED:
         return None

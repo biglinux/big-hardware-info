@@ -139,6 +139,8 @@ a { color: var(--accent); }
 }
 .section-icon svg { width: 19px; height: 19px; }
 .title-4 { font-size: 1rem; font-weight: 650; margin: 0 0 8px; }
+/* Headings take their look from their class. */
+h3, h4 { margin: 0; font-size: inherit; }
 .heading { font-weight: 600; }
 .hero-title { font-size: 1.25rem; font-weight: 700; line-height: 1.3; margin: 0; }
 .device-title { font-weight: 600; }

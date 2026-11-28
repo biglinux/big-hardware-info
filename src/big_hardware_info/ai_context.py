@@ -254,7 +254,9 @@ def _hardware_block(lines: list[str], data: dict[str, Any]) -> None:
     renderer = _str(opengl.get("renderer"))
     if renderer:
         gl_v = _str(opengl.get("version"))
-        lines.append(f"{labeled(_('OpenGL'))} {gl_v} — {renderer}".rstrip(" —"))
+        lines.append(
+            f"{labeled(_('OpenGL'))} {', '.join(v for v in (gl_v, renderer) if v)}"
+        )
 
     disk_devices = list(_iter_devices(disk, "drives"))[:4]
     for dev in disk_devices:

@@ -453,7 +453,7 @@ def system_summary(hardware_data: dict[str, Any]) -> list[Field]:
     return shown(
         [
             (_("Distro"), system.get("distro", "")),
-            (_("Video"), gpu.get("model") or gpu.get("name", "")),
+            (_("Video"), gpu.get("name", "")),
             (_("Install Date"), system.get("install_date", "")),
             (_("Kernel"), kernel.get("version") or system.get("kernel", "")),
         ]

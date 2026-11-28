@@ -65,9 +65,9 @@ class MainWindow(Adw.ApplicationWindow):
         self._scroll_anchor: tuple[str, float] | None = None
         self._collecting = False
         # The last root collection, merged again into every refreshed collection.
-        self._root_data: dict[str, Any] = {}
+        self.root_data: dict[str, Any] = {}
         # AI Help's prompts and the hardware_data they were built from: a search
-        # or a re-render reuses them, new data builds them again (~150 ms).
+        # or a re-render reuses them, new data builds them again.
         self.ai_prompts: tuple[dict[str, Any], list[Prompt], Prompt] | None = None
         self._admin_controller = AdminDataController(
             self,
@@ -292,7 +292,7 @@ class MainWindow(Adw.ApplicationWindow):
             )
             dialog.add_response("close", _("Close"))
             dialog.present(self)
-        self.hardware_data = merge_root_data(data, self._root_data)
+        self.hardware_data = merge_root_data(data, self.root_data)
         logger.info("Hardware data collection complete")
         self._update_content()
         return False
@@ -465,7 +465,7 @@ class MainWindow(Adw.ApplicationWindow):
 
     def _merge_admin_data(self, admin_data: dict[str, object]) -> None:
         """Fill the fields only root can read; a running collection merges them when it ends."""
-        self._root_data = admin_data
+        self.root_data = admin_data
         if self._collecting:
             return
         self.hardware_data = merge_root_data(self.hardware_data, admin_data)

@@ -163,7 +163,7 @@ def cpu_section(data: dict[str, Any], report: dict[str, Any]) -> str:
             )
             adv_content.append(f"""
                 <div style="margin-bottom: 16px;">
-                    <div class="heading" style="margin-bottom: 8px;">{_("Technical Details")}</div>
+                    <h3 class="heading" style="margin-bottom: 8px;">{_("Technical Details")}</h3>
                     <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;">
                         {tech_rows}
                     </div>
@@ -184,7 +184,7 @@ def cpu_section(data: dict[str, Any], report: dict[str, Any]) -> str:
             )
             adv_content.append(f"""
                 <div style="margin-bottom: 16px;">
-                    <div class="heading" style="margin-bottom: 8px;">{_("Thread Speeds")} ({len(core_speeds)})</div>
+                    <h3 class="heading" style="margin-bottom: 8px;">{_("Thread Speeds")} ({len(core_speeds)})</h3>
                     <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: 8px;">
                         {speeds_html}
                     </div>
@@ -195,7 +195,7 @@ def cpu_section(data: dict[str, Any], report: dict[str, Any]) -> str:
             flags_list = flags.split()
             adv_content.append(f"""
                 <div style="margin-bottom: 16px;">
-                    <div class="heading" style="margin-bottom: 8px;">{_("CPU Flags")} ({len(flags_list)})</div>
+                    <h3 class="heading" style="margin-bottom: 8px;">{_("CPU Flags")} ({len(flags_list)})</h3>
                     <div class="dim-label" style="font-family: monospace; font-size: 0.85em; word-wrap: break-word;">{flags}</div>
                 </div>
             """)
@@ -220,7 +220,7 @@ def cpu_section(data: dict[str, Any], report: dict[str, Any]) -> str:
                 """
             adv_content.append(f"""
                 <div>
-                    <div class="heading" style="margin-bottom: 8px;">{_("CPU Vulnerabilities")} ({len(vulnerabilities)})</div>
+                    <h3 class="heading" style="margin-bottom: 8px;">{_("CPU Vulnerabilities")} ({len(vulnerabilities)})</h3>
                     {vuln_rows}
                 </div>
             """)
@@ -262,7 +262,7 @@ def gpu_section(data: dict[str, Any], report: dict[str, Any]) -> str:
         name, fields = monitor(monitor_data)
         html.append(f"""
         <div class="card" style="margin-bottom: 8px;">
-            <div class="device-title" style="margin-bottom: 8px;">{name}</div>
+            <h4 class="device-title" style="margin-bottom: 8px;">{name}</h4>
             {info_rows(fields)}
         </div>
         """)
@@ -273,7 +273,7 @@ def gpu_section(data: dict[str, Any], report: dict[str, Any]) -> str:
             expander(
                 _("Advanced Information"),
                 "".join(
-                    f'<div style="margin-bottom: 16px;"><div class="heading" style="margin-bottom: 8px;">{title}</div>{info_rows(fields)}</div>'
+                    f'<div style="margin-bottom: 16px;"><h3 class="heading" style="margin-bottom: 8px;">{title}</h3>{info_rows(fields)}</div>'
                     for title, fields in sections
                 ),
             )
@@ -324,7 +324,7 @@ def memory_section(data: dict[str, Any], report: dict[str, Any]) -> str:
         cards = "".join(
             f"""
             <div class="card memory-slot" style="border-left: 3px solid var(--accent-color);">
-                <div class="heading" style="margin-bottom: 8px;">{title}</div>
+                <h3 class="heading" style="margin-bottom: 8px;">{title}</h3>
                 {info_rows(fields)}
             </div>
             """
@@ -351,7 +351,7 @@ def swap_cards(disk: dict[str, Any]) -> str:
     if settings:
         html.append(f"""
         <div class="card" style="margin-bottom: 8px;">
-            <div class="device-title" style="margin-bottom: 8px;">{_("Kernel Settings")}</div>
+            <h4 class="device-title" style="margin-bottom: 8px;">{_("Kernel Settings")}</h4>
             {info_rows(settings)}
         </div>
         """)
@@ -372,7 +372,7 @@ def swap_cards(disk: dict[str, Any]) -> str:
         html.append(f"""
         <div class="card" style="margin-bottom: 8px;">
             <div class="box-horizontal" style="justify-content: space-between; align-items: center;">
-                <div class="device-title">{title}</div>
+                <h4 class="device-title">{title}</h4>
                 {size_badge}
             </div>
             {usage}
@@ -476,7 +476,7 @@ def system_section(data: dict[str, Any], report: dict[str, Any]) -> str:
             expander(
                 _("Top Processes"),
                 "".join(
-                    f'<div class="heading" style="margin: 8px 0;">{title}</div>'
+                    f'<h3 class="heading" style="margin: 8px 0;">{title}</h3>'
                     + info_rows(processes)
                     for title, processes in process_lists
                 ),
@@ -491,7 +491,7 @@ def system_section(data: dict[str, Any], report: dict[str, Any]) -> str:
             f'<div class="caption dim-label">{url}</div>' for url in urls
         )
         repository_list = (
-            f'<div class="heading" style="margin: 8px 0;">{_("Active Repositories")}</div>{url_list}'
+            f'<h3 class="heading" style="margin: 8px 0;">{_("Active Repositories")}</h3>{url_list}'
             if urls
             else ""
         )
@@ -696,7 +696,7 @@ def printer_section(data: dict[str, Any], report: dict[str, Any]) -> str:
         <div class="card" style="margin-bottom: 8px;">
             <div class="box-horizontal" style="align-items: center; gap: 16px;">
                 <div class="box-vertical" style="flex: 1;">
-                    <div class="device-title">{printer["name"]}</div>
+                    <h3 class="device-title">{printer["name"]}</h3>
                 </div>
                 {default_badge}
                 <div class="device-badge {status_class}">{status_text}</div>
@@ -811,7 +811,7 @@ def partition_item(part: dict[str, Any]) -> str:
     return f"""
     <div class="card" style="margin-bottom: 8px;">
         <div class="box-horizontal" style="justify-content: space-between; align-items: center; margin-bottom: 8px;">
-            <div class="heading" style="font-family: monospace;">{dev}</div>
+            <h3 class="heading" style="font-family: monospace;">{dev}</h3>
             <div style="display: flex; gap: 8px; align-items: center;">
                 {badges_html}
                 <div class="dim-label" style="font-weight: 500;">{size}</div>
@@ -848,7 +848,7 @@ def pci_item(device: dict[str, Any], inxi_lookup: dict[str, Any]) -> str:
     return f"""
     <div class="card" style="margin-bottom: 12px;">
         <div class="box-horizontal" style="justify-content: space-between;">
-            <div class="heading">{fields.name}</div>
+            <h3 class="heading">{fields.name}</h3>
             {info_link(fields.chip_id, "pci", fields.name)}
         </div>
         {spec_columns(fields.left, fields.right)}

@@ -135,7 +135,7 @@ def test_export_stops_when_prompt_dismissed() -> None:
     from big_hardware_info.ui import dialogs
 
     window = type(
-        "Window", (), {"hardware_data": {"cpu": {"model": "x"}}, "_root_data": {}}
+        "Window", (), {"hardware_data": {"cpu": {"model": "x"}}, "root_data": {}}
     )()
     with patch.object(
         dialogs, "collect_root_data", return_value=(RootCollection.CANCELLED, None)
@@ -155,11 +155,9 @@ def test_export_reuses_root_data() -> None:
     from big_hardware_info.ui import dialogs
 
     modules = [{"slot": "DIMM0", "serial": "1A2B"}]
-    window = type(
-        "Window",
-        (),
-        {"hardware_data": {}, "_root_data": {"memory": {"modules": modules}}},
-    )()
+    # The window holds its collection with root's data already merged.
+    root = {"memory": {"modules": modules}}
+    window = type("Window", (), {"hardware_data": root, "root_data": root})()
     with (
         patch.object(dialogs, "collect_root_data") as collect,
         patch.object(InxiCollector, "collect", return_value={"data": []}),
