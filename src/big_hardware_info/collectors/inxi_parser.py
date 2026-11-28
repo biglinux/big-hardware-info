@@ -980,7 +980,7 @@ class InxiParser:
                     and speed > 0
                 ):
                     result["fans"].append(
-                        {"name": key.replace("fan-", "Fan "), "speed": speed}
+                        {"number": key.removeprefix("fan-"), "speed": speed}
                     )
 
         return result
@@ -999,7 +999,6 @@ class InxiParser:
 
             if "Processes" in cleaned:
                 result["processes"] = str(cleaned.get("Processes", ""))
-                result["uptime"] = cleaned.get("uptime", "")
                 result["power_states"] = cleaned.get("states", "")
                 result["suspend_mode"] = cleaned.get("suspend", "")
                 result["hibernate_mode"] = cleaned.get("hibernate", "")

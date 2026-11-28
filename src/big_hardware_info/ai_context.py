@@ -18,6 +18,7 @@ from datetime import datetime
 from typing import Any
 
 from big_hardware_info.i18n import _, labeled
+from big_hardware_info.section_fields import uptime as uptime_text
 
 MAX_BYTES = 50_000
 MAX_ERROR_LINES = 30
@@ -151,14 +152,13 @@ def build_ai_support_context_text(
 def _system_block(lines: list[str], data: dict[str, Any]) -> None:
     system = data.get("system") or {}
     kernel = data.get("kernel") or {}
-    install = data.get("install_date") or {}
 
     distro = _str(system.get("distro"))
     kernel_version = _str(kernel.get("version")) or _str(system.get("kernel"))
     desktop = _str(system.get("desktop")) or _str(system.get("de"))
     session = _str(system.get("session_type"))
-    install_date = _str(install.get("estimate")) or _str(system.get("install_date"))
-    uptime = _str(system.get("uptime"))
+    install_date = _str(system.get("install_date"))
+    uptime = uptime_text(system.get("uptime_seconds"))
     pkg_mgr = _detect_pkg_manager()
 
     lines.append("[" + _("System") + "]")

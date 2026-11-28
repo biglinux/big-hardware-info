@@ -5,7 +5,6 @@ Each takes its section's data and the whole report data, and returns HTML.
 
 from __future__ import annotations
 
-import contextlib
 from typing import Any
 
 from big_hardware_info.export.report_markup import (
@@ -33,6 +32,7 @@ from big_hardware_info.section_fields import (
     compilers,
     cpu_overview,
     cpu_technical,
+    fan_name,
     gpu_device,
     graphics_stack,
     is_pci_infrastructure,
@@ -42,6 +42,7 @@ from big_hardware_info.section_fields import (
     machine,
     memory_array,
     memory_module,
+    memory_usage,
     monitor,
     mounted_partitions,
     network_device,
@@ -50,9 +51,11 @@ from big_hardware_info.section_fields import (
     pci_device,
     pci_inxi_lookup,
     repository_urls,
+    root_partition_usage,
     swap_area,
     swap_settings,
     system_overview,
+    system_summary,
     top_processes,
     usage_level,
     usb_device,
@@ -64,111 +67,45 @@ from big_hardware_info.section_fields import drive as drive_fields
 
 
 def summary_section(data: dict[str, Any], report: dict[str, Any]) -> str:
-    """Render summary section matching GTK layout."""
-    html = []
-
-    # Access full data for summary
-    full_data = report
-    memory = full_data.get("memory", {})
-    system = full_data.get("system", {})
-    kernel = full_data.get("kernel", {})
-    gpu = full_data.get("gpu", {})
-    disk_usage = full_data.get("disk_usage", {})
-    install_date_data = full_data.get("install_date", {})
-
-    # Calculate RAM percent safely
-    ram_used_str = memory.get("used", "0")
-    ram_total_str = memory.get("total", "0")
-    ram_percent = memory.get("used_percent", 0)
-
-    # Try to parse from string if not available
-    if not ram_percent and "(" in ram_used_str and "%" in ram_used_str:
-        with contextlib.suppress(ValueError):
-            ram_percent = float(ram_used_str.split("(")[1].split("%")[0])
-
-    # Parse partition usage
-    partition = disk_usage.get("device", "") or disk_usage.get("mount_point", "/")
-    part_size = disk_usage.get("size", "Unknown")
-    part_used = disk_usage.get("used", "Unknown")
-    part_free = disk_usage.get("available", "Unknown")
-    part_percent_str = disk_usage.get("use_percent", "0%")
-    part_percent = 0
-    if part_percent_str:
-        with contextlib.suppress(ValueError):
-            part_percent = float(str(part_percent_str).replace("%", "").strip())
-
-    # Get Video info
-    gpu_devices = gpu.get("devices", [])
-    gpu_name = gpu_devices[0].get("name", "") if gpu_devices else ""
-
-    # Get Install Date
-    install_date = ""
-    if isinstance(install_date_data, dict):
-        install_date = install_date_data.get("estimate", "")
-    if not install_date:
-        install_date = system.get("install_date", "")
-
-    # Get Kernel info
-    kernel_version = ""
-    if isinstance(kernel, dict):
-        kernel_version = kernel.get("version", "")
-    if not kernel_version:
-        kernel_version = system.get("kernel", "")
-
-    html.append(f"""
+    """Memory and root partition usage beside the system card."""
+    usage_blocks = []
+    for label, usage in (
+        (_("Memory RAM"), memory_usage(report.get("memory", {}))),
+        (_("Root Partition"), root_partition_usage(report.get("disk_usage", {}))),
+    ):
+        details = "".join(
+            f'<span class="dim-label">{labeled(name)} {value}</span>'
+            for name, value in usage.fields
+        )
+        usage_blocks.append(f"""
+            <div class="box-vertical">
+                <div class="box-horizontal" style="justify-content: space-between;">
+                    <div class="dim-label">{labeled(label)}</div>
+                    <div class="heading">{usage.name}</div>
+                </div>
+                <div class="box-horizontal" style="font-size: 0.85em; gap: 12px; margin-top: 4px;">{details}</div>
+                <div style="margin-top: 6px;">{usage_bar(usage.percent, usage_level(usage.percent))}</div>
+                <div class="caption dim-label" style="text-align: right; margin-top: 2px;">{usage.percent:.1f}%</div>
+            </div>
+            """)
+    system = "".join(spec_item(name, value) for name, value in system_summary(report))
+    return f"""
     <div class="box-horizontal" style="margin-bottom: 24px; gap: 16px;">
-        <!-- Usage Overview Card (RAM + Partition) -->
         <div class="card" style="flex: 1;">
             <div class="title-4" style="margin-bottom: 12px;">{_("Usage Overview")}</div>
-            
-            <!-- Memory RAM -->
-            <div class="box-vertical" style="margin-bottom: 12px;">
-                <div class="box-horizontal" style="justify-content: space-between;">
-                    <div class="dim-label">{labeled(_("Memory RAM"))}</div>
-                    <div class="heading">{ram_total_str}</div>
-                </div>
-                <div class="box-horizontal" style="font-size: 0.85em; gap: 12px; margin-top: 4px;">
-                    <span class="dim-label">{labeled(_("Used"))} {ram_used_str.split("(")[0].strip() if "(" in str(ram_used_str) else ram_used_str}</span>
-                </div>
-                <div style="margin-top: 6px;">{usage_bar(ram_percent, usage_level(ram_percent))}</div>
-                <div class="caption dim-label" style="text-align: right; margin-top: 2px;">{ram_percent:.1f}%</div>
-            </div>
-            
-            <div class="separator-horizontal"></div>
-            
-            <!-- Root Partition -->
-            <div class="box-vertical" style="margin-top: 12px;">
-                <div class="box-horizontal" style="justify-content: space-between;">
-                    <div class="dim-label">{labeled(_("Root Partition"))}</div>
-                    <div class="heading">{partition}</div>
-                </div>
-                <div class="box-horizontal" style="font-size: 0.85em; gap: 12px; margin-top: 4px;">
-                    <span class="dim-label">{labeled(_("Size"))} {part_size}</span>
-                    <span class="dim-label">{labeled(_("Used"))} {part_used}</span>
-                    <span class="dim-label">{labeled(_("Free"))} {part_free}</span>
-                </div>
-                <div style="margin-top: 6px;">{usage_bar(part_percent, usage_level(part_percent))}</div>
-                <div class="caption dim-label" style="text-align: right; margin-top: 2px;">{part_percent:.1f}%</div>
-            </div>
+            {'<div class="separator-horizontal"></div>'.join(usage_blocks)}
         </div>
-        
-        <!-- System Info Card -->
         <div class="card" style="flex: 1;">
             <div class="title-4" style="margin-bottom: 12px;">{_("System Info")}</div>
-            {spec_item(_("Distro"), system.get("distro", ""))}
-            {spec_item(_("Video"), gpu_name) if gpu_name else ""}
-            {spec_item(_("Install Date"), install_date) if install_date else ""}
-            {spec_item(_("Kernel"), kernel_version)}
+            {system}
         </div>
     </div>
-    """)
-
-    return "\n".join(html)
+    """
 
 
 def cpu_section(data: dict[str, Any], report: dict[str, Any]) -> str:
     """Render CPU section with complete information matching GTK."""
-    model = data.get("model", "Unknown")
+    model = data.get("model") or _("Processor")
     html = []
     html.append(f"""
     <div class="card hero-card">
@@ -529,7 +466,7 @@ def system_section(data: dict[str, Any], report: dict[str, Any]) -> str:
     """Render System section with complete info matching GTK."""
     html = []
 
-    distro = data.get("distro", "Linux")
+    distro = data.get("distro") or "Linux"
     html.append(f"""
     <div class="card hero-card" style="margin-bottom: 16px;">
         <div class="hero-title">{distro}</div>
@@ -839,16 +776,10 @@ def sensors_section(data: dict[str, Any], report: dict[str, Any]) -> str:
             '<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; margin-bottom: 24px;">'
         )
         for fan in fans:
-            speed = fan.get("speed", fan.get("value", _("N/A")))
-            speed_str = (
-                f"{speed} RPM" if isinstance(speed, (int, float)) else str(speed)
-            )
-            name = fan.get("name", "Fan")
-
             html.append(f"""
             <div class="card stat-card">
-                <div class="stat-label">{name}</div>
-                <div class="stat-value">{speed_str}</div>
+                <div class="stat-label">{fan_name(fan)}</div>
+                <div class="stat-value">{fan["speed"]} RPM</div>
             </div>
             """)
         html.append("</div>")

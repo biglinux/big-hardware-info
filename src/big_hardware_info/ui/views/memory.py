@@ -75,7 +75,7 @@ class MemorySectionView(HardwareSectionView):
         icon.add_css_class("accent")
         header.append(icon)
 
-        total = data.get("total", "Unknown")
+        total = data.get("total") or _("Unknown")
         title = Gtk.Label(label=labeled(_("Total Memory")) + " " + str(total))
         title.add_css_class("hero-title")
         title.set_hexpand(True)

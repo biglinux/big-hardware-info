@@ -2,7 +2,7 @@
 
 inxi's JSON carries no addresses when asked to filter them, no routes, and
 neither the shell's version nor the install date; these come from ip,
-resolvectl, uptime and pacman's log instead.
+resolvectl, /proc/uptime and pacman's log instead.
 """
 
 from __future__ import annotations
@@ -83,23 +83,29 @@ class HostDetailsCollector(BaseCollector):
                     servers.append(fields[1])
         return result
 
-    def system(self) -> dict[str, str]:
-        """Uptime, host name, session type, shell and install date."""
-        result = {"session_type": os.environ.get("XDG_SESSION_TYPE", "")}
-        success, stdout, _stderr = self.run_command(["uptime", "-p"], _TIMEOUT)
-        if success:
-            result["uptime"] = stdout.strip().replace("up ", "")
+    def system(self) -> dict[str, Any]:
+        """Uptime in seconds, host name, session type, shell and install date."""
+        result: dict[str, Any] = {
+            "session_type": os.environ.get("XDG_SESSION_TYPE", "")
+        }
+        uptime = self.read_file("/proc/uptime")
+        if uptime:
+            result["uptime_seconds"] = int(float(uptime.split()[0]))
         success, stdout, _stderr = self.run_command(["hostname"], _TIMEOUT)
         if success:
             result["hostname"] = stdout.strip()
         shell = os.path.basename(os.environ.get("SHELL", ""))
-        result["shell"] = shell
         if shell:
+            result["shell"] = shell
             success, stdout, _stderr = self.run_command([shell, "--version"], _TIMEOUT)
             if success and stdout:
                 result["shell"] = stdout.splitlines()[0]
-        # The first line pacman ever logged.
-        first_line = (self.read_file("/var/log/pacman.log") or "").partition("\n")[0]
+        # The first line pacman ever logged; the log grows to many megabytes.
+        try:
+            with open("/var/log/pacman.log", encoding="utf-8", errors="replace") as log:
+                first_line = log.readline()
+        except OSError:
+            first_line = ""
         match = re.match(r"\[(\d{4}-\d{2}-\d{2})", first_line)
         if match:
             result["install_date"] = match.group(1)

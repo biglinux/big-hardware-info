@@ -10,6 +10,7 @@ gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk
 
 from big_hardware_info.i18n import _
+from big_hardware_info.section_fields import fan_name
 from big_hardware_info.ui import builders as ui
 from big_hardware_info.ui.renderers.base import SectionRenderer
 
@@ -139,16 +140,11 @@ class SensorsRenderer(SectionRenderer):
         icon = ui.icon("weather-windy-symbolic", 24, css_class="accent")
         card.append(icon)
 
-        # Speed
-        speed = fan.get("speed", fan.get("value", _("N/A")))
-        speed_str = f"{speed} RPM" if isinstance(speed, (int, float)) else str(speed)
-        speed_lbl = Gtk.Label(label=speed_str)
+        speed_lbl = Gtk.Label(label=f"{fan['speed']} RPM")
         speed_lbl.add_css_class("stat-value")
         card.append(speed_lbl)
 
-        # Name
-        name = fan.get("name", "Fan")
-        name_lbl = Gtk.Label(label=name)
+        name_lbl = Gtk.Label(label=fan_name(fan))
         name_lbl.add_css_class("stat-label")
         card.append(name_lbl)
 

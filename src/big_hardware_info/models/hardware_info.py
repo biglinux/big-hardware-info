@@ -60,7 +60,6 @@ class HardwareInfo:
     # Other
     printer: dict[str, Any] = field(default_factory=dict)
     disk_usage: dict[str, Any] = field(default_factory=dict)
-    install_date: dict[str, Any] = field(default_factory=dict)
 
     # Logs
     logs: dict[str, Any] = field(default_factory=dict)

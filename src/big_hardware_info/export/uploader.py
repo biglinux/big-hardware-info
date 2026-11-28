@@ -24,9 +24,6 @@ def upload_to_filebin(file_path: str) -> tuple[bool, str]:
     Returns:
         Tuple of (success, url_or_error)
     """
-    if not os.path.exists(file_path):
-        return False, f"File not found: {file_path}"
-
     filename = os.path.basename(file_path)
 
     try:

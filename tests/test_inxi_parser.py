@@ -239,7 +239,7 @@ def test_sensor_strings_and_fans() -> None:
         {"name": "CPU", "temp": 32.0},
         {"name": "Motherboard", "temp": 37.0},
     ]
-    assert sensors["fans"] == [{"name": "Fan 2", "speed": 864}]
+    assert sensors["fans"] == [{"number": "2", "speed": 864}]
 
 
 def test_compilers_from_info_item() -> None:

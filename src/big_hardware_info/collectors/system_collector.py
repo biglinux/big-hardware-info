@@ -76,7 +76,6 @@ class SystemCollector(BaseCollector):
             "printer": self.collect_printer,
             "rfkill": self.collect_rfkill,
             "sdio": self.collect_sdio,
-            "install_date": self.collect_install_date,
         }
 
         result = {}
@@ -463,34 +462,3 @@ class SystemCollector(BaseCollector):
             "devices": devices,
             "available": True,
         }
-
-    def collect_install_date(self) -> dict:
-        """
-        Estimate system install date from /etc modification time.
-
-        Returns:
-            Dictionary with install date estimate.
-        """
-        # Get oldest file in /etc
-        success, stdout, _ = self.run_command(["ls", "-lct", "/etc"])
-
-        if success:
-            lines = stdout.split("\n")
-            if lines:
-                # Last line is oldest
-                oldest = (
-                    lines[-1]
-                    if lines[-1].strip()
-                    else lines[-2]
-                    if len(lines) > 1
-                    else ""
-                )
-                parts = oldest.split()
-                if len(parts) >= 8:
-                    date_str = " ".join(parts[5:8])
-                    return {
-                        "estimate": date_str,
-                        "method": "/etc oldest file",
-                    }
-
-        return {"error": "Could not determine install date"}
