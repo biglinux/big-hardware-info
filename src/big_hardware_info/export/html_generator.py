@@ -18,6 +18,8 @@ from big_hardware_info.section_fields import (
     gpu_device,
     graphics_stack,
     is_pci_infrastructure,
+    memory_array,
+    memory_module,
     monitor,
     pci_device,
     pci_inxi_lookup,
@@ -696,14 +698,6 @@ class HtmlGenerator:
         used = data.get("used", _("N/A"))
         percent = data.get("used_percent", 0)
 
-        capacity = data.get("capacity", "")
-        max_size = data.get("max_module_size", "")
-        ec = data.get("ec", "")
-        slots = data.get("slots", "")
-        modules_summary = data.get("modules_count", "")
-        if not modules_summary:
-            modules_summary = str(len(data.get("modules", [])))
-
         # Determine bar color
         bar_color = "var(--accent-bg-color)"
         if percent > 80:
@@ -730,88 +724,37 @@ class HtmlGenerator:
         </div>
         """)
 
-        # 2. General Info Grid
-        html.append(f"""
-        <div class="card" style="margin-bottom: 24px;">
-            <div class="title-4" style="margin-bottom: 16px;">{_("General Information")}</div>
-            <div class="box-horizontal" style="gap: 24px;">
-                <div class="box-vertical" style="flex: 1;">
-                    {self._create_spec_item(_("Capacity"), capacity)}
-                    {self._create_spec_item(_("Modules"), modules_summary)}
-                    {self._create_spec_item("ECC", ec)}
-                </div>
-                <div class="separator"></div>
-                <div class="box-vertical" style="flex: 1;">
-                    {self._create_spec_item(_("Max Module Size"), max_size)}
-                    {self._create_spec_item(_("Slots"), slots)}
-                </div>
+        array = memory_array(data)
+        if array:
+            middle = (len(array) + 1) // 2
+            html.append(f"""
+            <div class="card" style="margin-bottom: 24px;">
+                <div class="title-4">{_("General Information")}</div>
+                {self._spec_columns(array[:middle], array[middle:])}
             </div>
-        </div>
-        """)
+            """)
 
-        # Render Memory Modules
-        modules = data.get("modules", [])
+        modules = [
+            memory_module(module)
+            for module in data.get("modules", [])
+            if isinstance(module, dict)
+        ]
         if modules:
-            modules_html = []
-            for mod in modules:
-                if isinstance(mod, dict):
-                    size = mod.get("size", "Unknown")
-                    mod_type = mod.get("type", "")
-                    manufacturer = mod.get("manufacturer", "")
-
-                    # Build speed display: show both spec and actual if different
-                    spec_speed = mod.get("speed", "")
-                    actual_speed = mod.get("actual_speed", "")
-
-                    if spec_speed and actual_speed and spec_speed != actual_speed:
-                        speed_display = f"{actual_speed} (Spec: {spec_speed})"
-                    elif actual_speed:
-                        speed_display = actual_speed
-                    else:
-                        speed_display = spec_speed
-
-                    # Build module info
-                    info_rows = []
-                    if mod.get("slot"):
-                        info_rows.append(
-                            f'<div class="box-horizontal" style="margin-bottom: 2px;"><span class="dim-label" style="width: 80px;">{_("Slot")}</span><span>{mod.get("slot")}</span></div>'
-                        )
-                    if speed_display:
-                        info_rows.append(
-                            f'<div class="box-horizontal" style="margin-bottom: 2px;"><span class="dim-label" style="width: 80px;">{_("Speed")}</span><span>{speed_display}</span></div>'
-                        )
-                    if mod.get("volts"):
-                        info_rows.append(
-                            f'<div class="box-horizontal" style="margin-bottom: 2px;"><span class="dim-label" style="width: 80px;">{_("Volts")}</span><span>{mod.get("volts")}</span></div>'
-                        )
-                    if manufacturer:
-                        info_rows.append(
-                            f'<div class="box-horizontal" style="margin-bottom: 2px;"><span class="dim-label" style="width: 80px;">{_("Manufacturer")}</span><span>{manufacturer}</span></div>'
-                        )
-                    # Part Number intentionally not shown
-                    if mod.get("serial"):
-                        info_rows.append(
-                            f'<div class="box-horizontal" style="margin-bottom: 2px;"><span class="dim-label" style="width: 80px;">{_("Serial")}</span><span>{mod.get("serial")}</span></div>'
-                        )
-
-                    modules_html.append(f"""
-                    <div class="card memory-slot" style="border-left: 3px solid var(--accent-color);">
-                        <div class="heading" style="margin-bottom: 8px;">{size} {mod_type}</div>
-                        {"".join(info_rows)}
-                    </div>
-                    """)
-
-            if modules_html:
-                html.append(
-                    self._create_expander(
-                        _("Memory Modules") + f" ({len(modules)})",
-                        f"""
-                    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px;">
-                        {"".join(modules_html)}
-                    </div>
-                """,
-                    )
+            cards = "".join(
+                f"""
+                <div class="card memory-slot" style="border-left: 3px solid var(--accent-color);">
+                    <div class="heading" style="margin-bottom: 8px;">{title}</div>
+                    {self._info_rows(fields)}
+                </div>
+                """
+                for title, fields in modules
+            )
+            html.append(
+                self._create_expander(
+                    _("Memory Modules") + f" ({len(modules)})",
+                    f'<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px;">{cards}</div>',
                 )
+            )
 
         return "\n".join(html)
 

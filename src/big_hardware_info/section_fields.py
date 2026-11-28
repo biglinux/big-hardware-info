@@ -324,3 +324,39 @@ def graphics_stack(gpu_data: dict[str, Any]) -> list[tuple[str, list[Field]]]:
         ),
     ]
     return [(title, shown(fields)) for title, fields in sections if shown(fields)]
+
+
+def memory_array(data: dict[str, Any]) -> list[Field]:
+    """The memory array: capacity, slots and module limits."""
+    max_size = data.get("max_module_size", "")
+    if max_size and data.get("note"):
+        max_size = f"{max_size} ({data['note']})"
+    return shown(
+        [
+            (_("Capacity"), data.get("capacity", "")),
+            (_("Modules"), data.get("modules_count") or len(data.get("modules", []))),
+            (_("Slots"), data.get("slots", "")),
+            (_("Max Module Size"), max_size),
+            ("ECC", data.get("ec", "")),
+        ]
+    )
+
+
+def memory_module(module: dict[str, Any]) -> tuple[str, list[Field]]:
+    """A memory module's title ("16 GiB DDR5") and fields."""
+    spec, actual = module.get("speed", ""), module.get("actual_speed", "")
+    if spec and actual and spec != actual:
+        speed = _("%(actual)s (Spec: %(spec)s)") % {"actual": actual, "spec": spec}
+    else:
+        speed = actual or spec
+    title = f"{module.get('size', '')} {module.get('type', '')}".strip()
+    return title or _("Unknown"), shown(
+        [
+            (_("Slot"), module.get("slot", "")),
+            (_("Speed"), speed),
+            (_("Volts"), module.get("volts", "")),
+            (_("Manufacturer"), module.get("manufacturer", "")),
+            (_("Part Number"), module.get("part_no", "")),
+            (_("Serial"), module.get("serial", "")),
+        ]
+    )
