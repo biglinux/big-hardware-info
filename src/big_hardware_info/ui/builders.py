@@ -212,16 +212,6 @@ def card_title(text: str, *widgets: Gtk.Widget, css_class: str = "heading") -> G
     return title_row
 
 
-def pill_button(
-    label_text: str, suggested: bool = True, on_click: Callable | None = None
-) -> Gtk.Button:
-    """Create a pill-shaped action button."""
-    classes = ["pill"]
-    if suggested:
-        classes.append("suggested-action")
-    return button(label_text, css_classes=classes, on_click=on_click)
-
-
 def separator(
     vertical: bool = False, margins: tuple[int, int] | None = None
 ) -> Gtk.Separator:
@@ -398,7 +388,9 @@ def action_card(
     btn_row.set_vexpand(True)
     btn_row.set_valign(Gtk.Align.END)
     btn_row.set_halign(Gtk.Align.END)
-    btn_row.append(pill_button(button_text, on_click=on_click))
+    btn_row.append(
+        button(button_text, css_classes=["suggested-action"], on_click=on_click)
+    )
     card_box.append(btn_row)
 
     return card_box
