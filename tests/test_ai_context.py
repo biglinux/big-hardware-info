@@ -212,17 +212,39 @@ def test_login_redacted_as_word(monkeypatch: pytest.MonkeyPatch) -> None:
     )
 
 
-def test_common_word_login_only_in_paths(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr("getpass.getuser", lambda: "user")
-    assert (
-        redact_identifiers("user=1 /home/user /run/media/user/x")
-        == "user=1 /home/<user> /run/media/<user>/x"
-    )
+@pytest.mark.parametrize(
+    ("login", "text", "redacted"),
+    [
+        (
+            "user",
+            "user=1 /home/user /run/media/user/x",
+            "user=1 /home/<user> /run/media/<user>/x",
+        ),
+        (
+            "biglinux",
+            "Server = https://repo.biglinux.com.br/x biglinux /home/biglinux",
+            "Server = https://repo.biglinux.com.br/x biglinux /home/<user>",
+        ),
+    ],
+)
+def test_common_word_login_only_in_paths(
+    monkeypatch: pytest.MonkeyPatch, login: str, text: str, redacted: str
+) -> None:
+    monkeypatch.setattr("getpass.getuser", lambda: login)
+    assert redact_identifiers(text) == redacted
 
 
 def test_version_quads_kept() -> None:
-    for text in ("vulkan 1.3.296.0", "driver 550.120.0.1"):
+    for text in (
+        "vulkan 1.3.296.0",
+        "driver 550.120.0.1",
+        "Version 1.14.0.0",
+        "firmware: 1.2.3.4",
+    ):
         assert redact_identifiers(text) == text
+    fields = {"driver_version": "1.14.0.0", "v": "10.0.0.1"}
+    assert redact_identifiers(fields) == fields
+    assert redact_identifiers("inet 10.0.0.1") == "inet <ipv4>"
 
 
 def test_placeholder_serial_not_echoed() -> None:

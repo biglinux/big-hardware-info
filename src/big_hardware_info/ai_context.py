@@ -43,10 +43,12 @@ _MAC_RE = re.compile(
     re.IGNORECASE,
 )
 # A four-part version reads like an address; inxi writes versions after
-# "v: " (X.org v: 21.1.16.1) and the support context after "v".
+# "v: " (X.org v: 21.1.16.1), tools after "version" or "firmware:", and the
+# support context after "v".
 _OCTET = r"(?:25[0-5]|2[0-4]\d|1?\d?\d)"
 _IPV4_RE = re.compile(
-    rf"(?<!v: )(?<!version )(?<!Version: )\b(?:{_OCTET}\.){{3}}{_OCTET}\b"
+    r"(?<!(?i:v): )(?<!(?i:version) )(?<!(?i:version): )(?<!(?i:firmware): )"
+    rf"\b(?:{_OCTET}\.){{3}}{_OCTET}\b"
 )
 # inxi's Repos line names the login: "No nix channels found for user: <login>".
 _NIX_USER_RE = re.compile(r"(nix channels (?:found )?for user:?[ \t]*)[^\s,]+")
@@ -448,8 +450,11 @@ def _login_re() -> re.Pattern[str] | None:
     return re.compile(rf"[\w.-]+@{re.escape(hostname)}\b")
 
 
-# Logins that are also ordinary words: matched only as a path component.
-_WORD_LOGINS = frozenset({"admin", "guest", "linux", "live", "root", "test", "user"})
+# Logins that are also ordinary words, or the distribution's name a live
+# session may use (it fills repository addresses): matched only as a path component.
+_WORD_LOGINS = frozenset(
+    {"admin", "biglinux", "guest", "linux", "live", "manjaro", "root", "test", "user"}
+)
 
 
 def _login_word_re() -> re.Pattern[str] | None:
@@ -490,12 +495,16 @@ def redact_identifiers(value: Any) -> Any:
                 text = text.replace(serial, "<serial>")
         return _SERIAL_RE.sub(r"\1<serial>", text)
     if isinstance(value, dict):
-        return {
-            key: _FILTERED
-            if key in _IDENTIFIER_KEYS and item not in (None, "", [], {})
-            else redact_identifiers(item)
-            for key, item in value.items()
-        }
+        redacted = {}
+        for key, item in value.items():
+            if key in _IDENTIFIER_KEYS and item not in (None, "", [], {}):
+                redacted[key] = _FILTERED
+            elif key == "v" or key.endswith("version"):
+                # A version field holds no identifier; "1.14.0.0" is no address.
+                redacted[key] = item
+            else:
+                redacted[key] = redact_identifiers(item)
+        return redacted
     if isinstance(value, list):
         return [redact_identifiers(item) for item in value]
     return value
