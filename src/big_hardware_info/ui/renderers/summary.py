@@ -190,7 +190,12 @@ class SummaryRenderer(SectionRenderer):
                 section = ui.box(vertical=True, spacing=4)
                 section.append(ui.dim_label(label, caption=True))
                 val_lbl = ui.label(
-                    value, halign=Gtk.Align.START, wrap=True, selectable=True, xalign=0
+                    value,
+                    css_classes=["heading"],
+                    halign=Gtk.Align.START,
+                    wrap=True,
+                    selectable=True,
+                    xalign=0,
                 )
                 section.append(val_lbl)
                 card.append(section)

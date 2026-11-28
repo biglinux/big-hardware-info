@@ -255,7 +255,7 @@ def spec_item(label_text: str, value: str) -> Gtk.Box:
     """Create a spec item with label above value."""
     item = box(vertical=True, spacing=4)
     item.append(dim_label(label_text, caption=True))
-    item.append(label(str(value), halign=Gtk.Align.START, selectable=True))
+    item.append(heading(str(value)))
     return item
 
 
