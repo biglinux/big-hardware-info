@@ -84,7 +84,7 @@ class AiDiagnosticsCollector(BaseCollector):
                 30,
             ),
             "journal_err": lambda: self._run_tail(
-                ["journalctl", "-b", "-p", "err", "--no-pager"],
+                ["journalctl", "-b", "-p", "err", "--no-pager", "-n", "30"],
                 30,
             ),
             "df_root": lambda: self._run(["df", "-h", "/"]),

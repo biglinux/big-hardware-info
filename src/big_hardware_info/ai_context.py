@@ -421,12 +421,12 @@ def _errors_block(
 def _dedupe_errors(raw_lines: Iterable[str], limit: int) -> list[str]:
     """Keep the last `limit` unique error-shaped lines, normalized for dedup."""
     keep: dict[str, str] = {}
-    for raw_line in raw_lines:
-        stripped = raw_line.strip()
-        if not stripped or stripped.startswith("--"):
+    # Redacted whole, before the cut, which could leave half an address behind;
+    # one pass over the block costs a fraction of one per line.
+    for raw_line in redact_identifiers("\n".join(raw_lines)).splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("--"):
             continue
-        # Redacted before the cut, which could leave half an address behind.
-        line = redact_identifiers(stripped)
         if len(line) > MAX_LINE_LEN:
             line = line[:MAX_LINE_LEN] + "…"
         key = _normalize_for_dedup(line)

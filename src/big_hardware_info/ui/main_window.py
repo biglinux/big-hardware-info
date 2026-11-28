@@ -14,6 +14,7 @@ gi.require_version("Adw", "1")
 from gi.repository import Adw, Gdk, Gio, GLib, Graphene, Gtk
 
 from big_hardware_info import app_info
+from big_hardware_info.ai_prompts import Prompt
 from big_hardware_info.collectors import HardwareCollector
 from big_hardware_info.config import AppConfig
 from big_hardware_info.i18n import _
@@ -65,6 +66,9 @@ class MainWindow(Adw.ApplicationWindow):
         self._collecting = False
         # The last root collection, merged again into every refreshed collection.
         self._root_data: dict[str, Any] = {}
+        # AI Help's prompts and the hardware_data they were built from: a search
+        # or a re-render reuses them, new data builds them again (~150 ms).
+        self.ai_prompts: tuple[dict[str, Any], list[Prompt], Prompt] | None = None
         self._admin_controller = AdminDataController(
             self,
             on_complete=self._merge_admin_data,
