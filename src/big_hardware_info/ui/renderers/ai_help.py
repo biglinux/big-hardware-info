@@ -143,14 +143,11 @@ class AiHelpRenderer(SectionRenderer):
         row.set_subtitle(prompt.summary)
         row.set_activatable(True)
 
-        copy_btn = Gtk.Button.new_from_icon_name("edit-copy-symbolic")
-        copy_btn.set_tooltip_text(_("Copy prompt to clipboard"))
-        copy_btn.set_valign(Gtk.Align.CENTER)
-        copy_btn.add_css_class("flat")
-        copy_btn.connect(
-            "clicked",
-            lambda _b, p=prompt: self.copy_to_clipboard(p.body, p.title),
+        copy_btn = ui.copy_button(
+            tooltip=_("Copy prompt to clipboard"),
+            on_click=lambda _b, p=prompt: self.copy_to_clipboard(p.body, p.title),
         )
+        copy_btn.set_valign(Gtk.Align.CENTER)
         row.add_suffix(copy_btn)
 
         edit_btn = Gtk.Button.new_from_icon_name("document-edit-symbolic")

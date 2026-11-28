@@ -323,23 +323,10 @@ def _show_share_success_dialog(window: Adw.ApplicationWindow, url: str) -> None:
     url_entry.add_css_class("monospace")
     url_box.append(url_entry)
 
-    copy_btn = Gtk.Button(icon_name="edit-copy-symbolic")
-    copy_btn.set_tooltip_text(_("Copy URL to clipboard"))
-    copy_btn.add_css_class("flat")
-
-    def on_copy_clicked(btn: Gtk.Button) -> None:
-        Gdk.Display.get_default().get_clipboard().set(url)
-        btn.set_icon_name("emblem-ok-symbolic")
-        btn.add_css_class("success")
-        GLib.timeout_add(
-            1500,
-            lambda: (
-                btn.set_icon_name("edit-copy-symbolic"),
-                btn.remove_css_class("success"),
-            ),
-        )
-
-    copy_btn.connect("clicked", on_copy_clicked)
+    copy_btn = ui.copy_button(
+        tooltip=_("Copy URL to clipboard"),
+        on_click=lambda _button: Gdk.Display.get_default().get_clipboard().set(url),
+    )
     url_box.append(copy_btn)
 
     content.append(url_box)

@@ -82,12 +82,11 @@ class MemorySectionView(HardwareSectionView):
         header.append(title)
 
         # Copy button for memory info
-        copy_btn = Gtk.Button()
-        copy_btn.set_icon_name("edit-copy-symbolic")
-        copy_btn.add_css_class("flat")
-        copy_btn.set_tooltip_text(_("Copy memory info"))
+        copy_btn = ui.copy_button(
+            tooltip=_("Copy memory info"),
+            on_click=lambda b, d=data: self._copy_memory_data(d),
+        )
         copy_btn.set_valign(Gtk.Align.CENTER)
-        copy_btn.connect("clicked", lambda b, d=data: self._copy_memory_data(d))
         header.append(copy_btn)
 
         hero_card.append(header)

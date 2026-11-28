@@ -170,7 +170,7 @@ class AdminDataController:
         """Initialize the controller.
 
         Args:
-            window: MainWindow-like instance exposing ``toast_overlay``.
+            window: the window dialogs open over.
             on_complete: Called on the main thread with the root data when
                 the collection succeeded; not called otherwise.
         """
@@ -226,9 +226,13 @@ class AdminDataController:
 
         if outcome is RootCollection.DONE:
             self._on_complete(root_data)
-            self._toast(_("Admin data collected successfully"), 2)
         elif outcome is RootCollection.FAILED:
-            self._toast(_("Failed to collect admin data"), 3)
+            dialog = Adw.AlertDialog(
+                heading=_("Failed to collect admin data"),
+                body=_("Could not collect the data that needs administrator access."),
+            )
+            dialog.add_response("close", _("Close"))
+            dialog.present(self._window)
         return False
 
     def _show_unavailable_dialog(self) -> None:
@@ -237,11 +241,3 @@ class AdminDataController:
         dialog.set_body(_("The pkexec command is not available on this system."))
         dialog.add_response("ok", _("OK"))
         dialog.present(self._window)
-
-    def _toast(self, message: str, seconds: int) -> None:
-        overlay = getattr(self._window, "toast_overlay", None)
-        if overlay is None:
-            return
-        toast = Adw.Toast.new(message)
-        toast.set_timeout(seconds)
-        overlay.add_toast(toast)

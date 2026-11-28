@@ -313,13 +313,6 @@ class HtmlGenerator:
             });
         }
         
-        // Copy to clipboard
-        function copyText(text) {
-            navigator.clipboard.writeText(text).then(() => {
-                // Show toast or something?
-                console.log('Copied to clipboard');
-            });
-        }
         """
 
     def _render_sidebar(self) -> str:

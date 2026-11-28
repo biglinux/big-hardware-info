@@ -11,7 +11,7 @@ import gi
 
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
-from gi.repository import Adw, Gtk
+from gi.repository import Adw, GLib, Gtk
 
 from big_hardware_info.section_fields import usage_level
 from big_hardware_info.utils.i18n import _
@@ -159,15 +159,37 @@ def flat_button(
     return button(label_text, icon_name, ["flat"], tooltip, on_click)
 
 
+# How long a copy button shows its check mark after copying.
+_COPIED_SECONDS = 2
+
+
 def copy_button(
     tooltip: str | None = None, on_click: Callable | None = None
 ) -> Gtk.Button:
-    """Create a copy button with clipboard icon."""
-    return flat_button(
-        icon_name="edit-copy-symbolic",
-        tooltip=tooltip or _("Copy to clipboard"),
-        on_click=on_click,
-    )
+    """A copy button that confirms the copy with a check mark for a moment."""
+    tooltip = tooltip or _("Copy to clipboard")
+    copy = flat_button(icon_name="edit-copy-symbolic", tooltip=tooltip)
+    pending = [0]
+
+    def restore(button: Gtk.Button) -> bool:
+        pending[0] = 0
+        button.set_icon_name("edit-copy-symbolic")
+        button.set_tooltip_text(tooltip)
+        button.remove_css_class("success")
+        return GLib.SOURCE_REMOVE
+
+    def clicked(button: Gtk.Button) -> None:
+        if on_click:
+            on_click(button)
+        button.set_icon_name("object-select-symbolic")
+        button.set_tooltip_text(_("Copied to clipboard"))
+        button.add_css_class("success")
+        if pending[0]:
+            GLib.source_remove(pending[0])
+        pending[0] = GLib.timeout_add_seconds(_COPIED_SECONDS, restore, button)
+
+    copy.connect("clicked", clicked)
+    return copy
 
 
 def info_button(url: str, open_url: Callable[[str], None]) -> Gtk.Button:

@@ -84,11 +84,8 @@ class MainWindow(Adw.ApplicationWindow):
     # UI construction
     def _build_ui(self) -> None:
         """Build the split-view layout with sidebar + scrollable content."""
-        self.toast_overlay = Adw.ToastOverlay()
-        self.set_content(self.toast_overlay)
-
         self.split_view = Adw.NavigationSplitView()
-        self.toast_overlay.set_child(self.split_view)
+        self.set_content(self.split_view)
 
         self.split_view.set_sidebar(self._build_sidebar())
         self.split_view.set_content(self._build_content_page())
@@ -380,7 +377,7 @@ class MainWindow(Adw.ApplicationWindow):
         label.set_hexpand(True)
         header.append(label)
 
-        if cat_id != "more_info":
+        if cat_id != "more_info" and self.hardware_data.get(cat_id):
             header.append(self._create_copy_button(cat_id))
 
         return header
@@ -449,18 +446,15 @@ class MainWindow(Adw.ApplicationWindow):
             launcher.launch_finish(result)
         except GLib.Error as error:
             logger.error("Failed to open in browser: %s", error.message)
-            self._show_toast(_("Failed to open browser"), 3)
-
-    def _open_url_with_toast(self, url: str) -> None:
-        """Open ``url`` and show a brief toast notification."""
-        self._open_url(url)
-        self._show_toast(_("Opening in browser..."), 2)
+            dialog = Adw.AlertDialog(
+                heading=_("Failed to open browser"), body=error.message
+            )
+            dialog.add_response("close", _("Close"))
+            dialog.present(self)
 
     def _copy_text_to_clipboard(self, text: str, title: str = "") -> None:
-        """Copy raw text to the clipboard and show a confirmation toast."""
+        """Copy raw text to the clipboard; the copy button confirms it."""
         Gdk.Display.get_default().get_clipboard().set(text)
-        msg = (_("Copied:") + " " + title) if title else _("Copied to clipboard")
-        self._show_toast(msg, 2)
 
     def _add_terminal_block(self, title: str, text: str, max_lines: int = 15) -> None:
         """Append a monospace terminal block widget to the container."""
@@ -531,27 +525,19 @@ class MainWindow(Adw.ApplicationWindow):
     # Copy helpers
     def _create_copy_button(self, category_id: str) -> Gtk.Button:
         """Create the per-section copy-to-clipboard button."""
-        btn = Gtk.Button()
-        btn.set_icon_name("edit-copy-symbolic")
-        btn.add_css_class("flat")
-        btn.set_tooltip_text(_("Copy category data to clipboard"))
-        btn.set_valign(Gtk.Align.CENTER)
-        btn.connect(
-            "clicked",
-            lambda _b, cid=category_id: self._copy_category_data(cid),
+        btn = ui.copy_button(
+            tooltip=_("Copy category data to clipboard"),
+            on_click=lambda _b, cid=category_id: self._copy_category_data(cid),
         )
+        btn.set_valign(Gtk.Align.CENTER)
         return btn
 
     def _copy_category_data(self, category_id: str) -> None:
         """Copy the current data for ``category_id`` to the clipboard."""
-        data = self.hardware_data.get(category_id, {})
-        if not data:
-            self._show_toast(_("No data to copy"), 2)
-            return
-
-        text = self._format_data_as_text(data, category_id)
+        text = self._format_data_as_text(
+            self.hardware_data.get(category_id, {}), category_id
+        )
         Gdk.Display.get_default().get_clipboard().set(text)
-        self._show_toast(_("Data copied to clipboard"), 2)
 
     @staticmethod
     def _format_data_as_text(data: dict, title: str = "") -> str:
@@ -592,12 +578,3 @@ class MainWindow(Adw.ApplicationWindow):
         for key, value in data.items():
             lines.extend(format_value(key, value))
         return "\n".join(lines)
-
-    # Toast helper
-    def _show_toast(self, message: str, seconds: int) -> None:
-        overlay = getattr(self, "toast_overlay", None)
-        if overlay is None:
-            return
-        toast = Adw.Toast.new(message)
-        toast.set_timeout(seconds)
-        overlay.add_toast(toast)

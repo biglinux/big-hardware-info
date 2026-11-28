@@ -65,12 +65,11 @@ class CpuSectionView(HardwareSectionView):
         model_row.append(model_label)
 
         # Copy button for CPU info
-        copy_btn = Gtk.Button()
-        copy_btn.set_icon_name("edit-copy-symbolic")
-        copy_btn.add_css_class("flat")
-        copy_btn.set_tooltip_text(_("Copy CPU info"))
+        copy_btn = ui.copy_button(
+            tooltip=_("Copy CPU info"),
+            on_click=lambda b, d=data: self._copy_cpu_data(d),
+        )
         copy_btn.set_valign(Gtk.Align.CENTER)
-        copy_btn.connect("clicked", lambda b, d=data: self._copy_cpu_data(d))
         model_row.append(copy_btn)
 
         hero_card.append(model_row)

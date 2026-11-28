@@ -58,7 +58,7 @@ def _render_cpu(window) -> None:
 
 def _render_gpu(window) -> None:
     view = GpuSectionView(
-        open_url_callback=window._open_url_with_toast,
+        open_url_callback=window._open_url,
         copy_text_callback=window._copy_text_to_clipboard,
     )
     view.render(window.hardware_data.get("gpu", {}) or {})
@@ -82,7 +82,7 @@ def _render_memory(window) -> None:
 
 def _render_audio(window) -> None:
     view = AudioSectionView(
-        open_url_callback=window._open_url_with_toast,
+        open_url_callback=window._open_url,
         copy_text_callback=window._copy_text_to_clipboard,
     )
     audio_data = window.hardware_data.get("audio", {}) or {}
@@ -92,7 +92,7 @@ def _render_audio(window) -> None:
 
 def _render_network(window) -> None:
     view = NetworkSectionView(
-        open_url_callback=window._open_url_with_toast,
+        open_url_callback=window._open_url,
         copy_text_callback=window._copy_text_to_clipboard,
     )
     net_data = window.hardware_data.get("network", {}) or {}
