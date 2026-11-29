@@ -129,6 +129,11 @@ def test_merge_fills_only_unknown_fields() -> None:
     assert merge_root_data({"modules": []}, {"modules": modules}) == {
         "modules": modules
     }
+    # A refresh after the admin collection: the dongle was unplugged since.
+    stale = {"bluetooth": {"devices": [{"name": "Intel AX201", "bus_id": "1-14"}]}}
+    assert merge_root_data({"bluetooth": {"devices": []}}, stale) == {
+        "bluetooth": {"devices": []}
+    }
 
 
 def test_export_stops_when_prompt_dismissed() -> None:

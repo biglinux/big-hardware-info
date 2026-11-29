@@ -132,22 +132,19 @@ def merge_root_data(base_data: Any, root_data: Any) -> Any:
     console (no desktop, display server or compositor): only a field the
     unprivileged run left unknown, or one it never had, comes from root.
     List items merge with the root item of the same slot, ID, bus or
-    interface; lists without such keys (top processes) keep the base items,
-    and an empty base list takes the root one.
+    interface; lists without such keys (top processes) keep the base items.
+    An empty base list stays empty, the device is gone, except the memory
+    modules, which some boards list only to root.
     """
     if isinstance(base_data, dict) and isinstance(root_data, dict):
         merged = dict(base_data)
         for key, root_value in root_data.items():
-            merged[key] = (
-                merge_root_data(base_data[key], root_value)
-                if key in base_data
-                else root_value
-            )
+            if key not in base_data or (key == "modules" and base_data[key] == []):
+                merged[key] = root_value
+            else:
+                merged[key] = merge_root_data(base_data[key], root_value)
         return merged
     if isinstance(base_data, list) and isinstance(root_data, list):
-        # An empty list is one the unprivileged run could not read (memory modules).
-        if not base_data:
-            return root_data
         root_items = {_item_key(item): item for item in root_data}
         return [
             merge_root_data(item, root_items[_item_key(item)])
