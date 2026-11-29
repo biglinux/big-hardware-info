@@ -333,7 +333,15 @@ def test_diagnostics_hide_chosen_names() -> None:
         ),
         ("bluetoothctl", "devices"): "Device 9C:6B:00:3B:A0:CA Ana's WH-1000XM4",
         ("wpctl", "status"): " │  *   46. Ana's WH-1000XM4 [vol: 0.40]",
-        ("journalctl", "-p"): "NetworkManager: starting connection 'Casa da Ana: 5G'",
+        ("nmcli", "--terse"): (
+            "Casa da Ana\\: 5G:802-11-wireless\n"
+            "Cafe da Esquina:802-11-wireless\n"
+            "lo:loopback"
+        ),
+        ("journalctl", "-p"): (
+            "NetworkManager: starting connection 'Casa da Ana: 5G'\n"
+            "NetworkManager: connection 'Cafe da Esquina' failed to activate"
+        ),
         ("lsmod",): "iwlwifi               626688  1 iwlmvm",
         ("lpstat", "-t"): "printer Lab is idle; Laboratory queue",
     }
@@ -356,6 +364,9 @@ def test_diagnostics_hide_chosen_names() -> None:
         diag = collector.collect()
     text = "\n".join(diag.values())
     assert "Casa da Ana" not in text and "WH-1000XM4" not in text
+    # A saved profile no device holds now, named in the journal.
+    assert "connection '<connection>' failed" in diag["journal_err"]
+    assert "nmcli_profiles" not in diag
     assert "wlp2s0:wifi:connected:<connection>" in diag["nmcli_dev"]
     assert "enp3s0:ethernet:connected:<connection>" in diag["nmcli_dev"]
     assert "lo:loopback" in diag["nmcli_dev"]
