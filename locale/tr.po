@@ -2,2134 +2,1427 @@
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the big-hardware-info package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-# 
 msgid ""
 msgstr ""
 "Project-Id-Version: big-hardware-info\n"
 "Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-27 22:59-0300\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
+"Language: tr\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=utf-8\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: attranslate\n"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/cards.py, line: 79
-msgid "N/A"
-msgstr "N/A"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 1022
-msgid "Copy content to clipboard"
-msgstr "İçeriği panoya kopyala"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1097
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1135
-msgid "more lines hidden"
-msgstr "daha fazla satır gizli"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1110
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1137
-msgid "Show all"
-msgstr "Tümünü göster"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1110
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1137
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1133
-msgid "Show less"
-msgstr "Daha az göster"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1130
-msgid "Showing all"
-msgstr "Hepsini gösteriyor"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1130
-msgid "lines"
-msgstr "satırlar"
-# 
-# File: big-hardware-info/src/app/ui/builders.py, line: 154
-msgid "Copy to clipboard"
-msgstr "Pano kopyala"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 34
-msgid "Share Report Online"
-msgstr "Raporu Çevrimiçi Paylaş"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 36
-msgid ""
-"Your hardware report will be uploaded to filebin.net, a public file hosting service.\n"
-"\n"
-"The generated link will be publicly accessible for 7 days."
-msgstr ""
-"Donanım raporunuz filebin.net'e, halka açık bir dosya barındırma hizmetine yüklenecektir.\n"
-"\n"
-"Oluşturulan bağlantı 7 gün boyunca herkese açık olarak erişilebilir olacaktır."
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 41
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 119
-msgid "Export Hardware Report"
-msgstr "Donanım Raporunu Dışa Aktar"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 42
-msgid "Your hardware report will be saved as an HTML file."
-msgstr "Donanım raporunuz bir HTML dosyası olarak kaydedilecektir."
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 60
-msgid ""
-"Sensitive data (serial numbers, MAC addresses) can be included. For privacy, it's recommended to "
-"exclude them when sharing."
-msgstr ""
-"Hassas veriler (seri numaraları, MAC adresleri) dahil edilebilir. Gizlilik için, paylaşırken "
-"bunların hariç tutulması önerilir."
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 74
-msgid "Include sensitive information"
-msgstr "Hassas bilgileri dahil et"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 88
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 93
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 172
-msgid "Cancel"
-msgstr "İptal et"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 89
-msgid "Share"
-msgstr "Paylaş"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 94
-msgid "Export"
-msgstr "Dışa Aktar"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 128
-msgid "HTML files"
-msgstr "HTML dosyaları"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 159
-msgid "Uploading Report"
-msgstr "Rapor Yükleniyor"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 160
-msgid "Generating and uploading your hardware report..."
-msgstr "Donanım raporunuzu oluşturuyor ve yüklüyorsunuz..."
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 267
-msgid "Report Uploaded Successfully"
-msgstr "Rapor Başarıyla Yüklendi"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 268
-msgid "Your report has been uploaded. The link is available for 7 days."
-msgstr "Raporunuz yüklendi. Bağlantı 7 gün boyunca kullanılabilir."
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 288
-msgid "Copy URL to clipboard"
-msgstr "URL'yi panoya kopyala"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 305
-msgid "Tip: Click the copy button or select the URL to copy it."
-msgstr "İpucu: Kopyala düğmesine tıklayın veya URL'yi seçerek kopyalayın."
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 313
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 335
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 410
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 418
-msgid "Close"
-msgstr "Kapat"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 314
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 419
-msgid "Open in Browser"
-msgstr "Tarayıcıda Aç"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 333
-msgid "Upload Failed"
-msgstr "Yükleme Başarısız"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/dialogs.py, line: 334
-msgid ""
-"Could not upload the report:\n"
-"\n"
-msgstr "Rapor yüklenemedi:"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 408
-msgid "Export Failed"
-msgstr "Dışa Aktarma Başarısız"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/dialogs.py, line: 409
-msgid ""
-"Could not export the report:\n"
-"\n"
-msgstr "Rapor dışa aktarılamadı:"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 415
-msgid "Report Exported"
-msgstr "Rapor Dışa Aktarıldı"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/dialogs.py, line: 417
-msgid ""
-"Report saved successfully to:\n"
-"\n"
-msgstr "Rapor başarıyla kaydedildi:"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 432
-msgid "Failed to open browser"
-msgstr "Tarayıcı açılamadı."
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 1972
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 26
-msgid "No battery detected (Desktop system)"
-msgstr "Pil bulunamadı (Masaüstü sistemi)"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 84
-# File: big-hardware-info/src/app/ui/renderers/sensors.py, line: 47
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 48
-# File: big-hardware-info/src/app/ui/main_window.py, line: 757
-# File: big-hardware-info/src/app/ui/main_window.py, line: 778
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 67
-msgid "Full Output"
-msgstr "Tam Çıktı"
-# 
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 61
-msgid "Battery"
-msgstr "Pil"
-# 
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 111
-msgid "Condition"
-msgstr "Koşul"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 38
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 112
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 132
-# File: big-hardware-info/src/app/ui/search.py, line: 193
-msgid "Type"
-msgstr "Yazın"
-# 
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 113
-msgid "Cycles"
-msgstr "Döngüler"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 260
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 117
-msgid "Voltage"
-msgstr "Gerilim"
-# 
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 118
-msgid "Min Voltage"
-msgstr "Min Voltaj"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 119
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 139
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 163
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 241
-msgid "Serial"
-msgstr "Seri numarası"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 47
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 1450
-#, python-format
-msgid "Show prompt list (%d available)"
-msgstr "Mevcut %d adet istem listesini göster"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 77
-msgid "AI Help — Ready Prompts"
-msgstr "AI Yardım — Hazır İfadeler"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 82
-#, python-format
-msgid ""
-"%(n)d ready prompts for common Linux desktop issues (Wi-Fi, suspend, GPU, audio, updates…). Click a "
-"row to review and copy. Replies in %(lang)s; sensitive data (MAC, IP, serial) is removed before "
-"sharing."
-msgstr ""
-"Ortak Linux masaüstü sorunları için %(n)d hazır istem (Wi-Fi, askıya alma, GPU, ses, "
-"güncellemeler…). Gözden geçirmek ve kopyalamak için bir satıra tıklayın. Yanıtlar %(lang)s "
-"dilindedir; hassas veriler (MAC, IP, seri) paylaşmadan önce kaldırılmıştır."
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 104
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 1447
-msgid "Filter prompts (e.g. wifi, suspend, nvidia, pacman)…"
-msgstr "Filtre istemleri (örneğin wifi, askıya alma, nvidia, pacman)…"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 150
-msgid "Copy prompt to clipboard"
-msgstr "Panoyu panoya kopyala"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 160
-msgid "Open editor / preview"
-msgstr "Düzenleyiciyi / önizlemeyi aç"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 229
-#, python-format
-msgid "Edit the <fill in> placeholders, then press Copy. Reply in %(lang)s."
-msgstr "<fill in> yer tutucularını düzenleyin, ardından Kopyala'ya basın."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 260
-msgid "Reset"
-msgstr "Sıfırla"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 261
-msgid "Restore the original template"
-msgstr "Orijinal şablonu geri yükle"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/network.py, line: 227
-msgid "Copy"
-msgstr "Kopyala"
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 20
-msgid "No motherboard information available"
-msgstr "Anakart bilgisi mevcut değil."
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 29
-# File: big-hardware-info/src/app/ui/search.py, line: 73
-# File: big-hardware-info/src/app/ui/search.py, line: 221
-# File: big-hardware-info/src/app/ui/search.py, line: 222
-msgid "Motherboard"
-msgstr "Anak kartı"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 37
-# File: big-hardware-info/src/app/ui/search.py, line: 195
-msgid "Manufacturer"
-msgstr "Üretici"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 39
-# File: big-hardware-info/src/app/ui/search.py, line: 92
-# File: big-hardware-info/src/app/ui/search.py, line: 213
+
+msgid "=== AI Support Context ==="
+msgstr "=== AI Destek Bağlamı ==="
+
+msgid "Generated"
+msgstr "Oluşturulma"
+
+msgid "Paste this below your problem description."
+msgstr "Sorun tanımınızın altına bunu yapıştırın."
+
 msgid "System"
 msgstr "Sistem"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 40
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 162
-msgid "Firmware"
-msgstr "Donanım yazılımı"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 44
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 295
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 311
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 324
-msgid "Version"
-msgstr "Sürüm"
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 45
-msgid "BIOS Vendor"
-msgstr "BIOS Tedarikçisi"
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 46
-msgid "BIOS Version"
-msgstr "BIOS Sürümü"
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 47
-msgid "BIOS Date"
-msgstr "BIOS Tarihi"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/printers.py, line: 55
-msgid "Printer Details"
-msgstr "Yazıcı Ayrıntıları"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2395
-msgid "No printers configured"
-msgstr "Hiçbir yazıcı yapılandırılmamış."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/printers.py, line: 75
-msgid "Configure printers in System Settings"
-msgstr "Sistem Ayarlarında yazıcıları yapılandırın"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/printers.py, line: 93
-msgid "Unknown"
-msgstr "Bilinmiyor"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/printers.py, line: 95
-msgid "Idle"
-msgstr "Boşta"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/printers.py, line: 97
-msgid "Printing"
-msgstr "Yazdırma"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/printers.py, line: 99
-msgid "Disabled"
-msgstr "Devre Dışı Bırakıldı"
-# 
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 44
-msgid "No PCI devices detected"
-msgstr "Hiçbir PCI cihazı tespit edilmedi."
-# 
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 64
-msgid "Hardware Devices"
-msgstr "Donanım Aygıtları"
-# 
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 86
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 174
-msgid "Unknown Device"
-msgstr "Bilinmeyen Aygıt"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 336
-# File: big-hardware-info/src/app/ui/sections.py, line: 542
-# File: big-hardware-info/src/app/ui/renderers/bluetooth.py, line: 58
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 110
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 230
-# File: big-hardware-info/src/app/ui/renderers/webcams.py, line: 80
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 106
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 180
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 267
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 119
-# File: big-hardware-info/src/app/ui/views/network.py, line: 153
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 135
-msgid "info"
-msgstr "bilgi"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 337
-# File: big-hardware-info/src/app/ui/sections.py, line: 543
-# File: big-hardware-info/src/app/ui/renderers/bluetooth.py, line: 59
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 111
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 231
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 107
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 181
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 268
-msgid "View device info on Linux Hardware Database"
-msgstr "Linux Donanım Veritabanında cihaz bilgilerini görüntüle"
-# 
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 130
-msgid "Category"
-msgstr "Kategori"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 329
-# File: big-hardware-info/src/app/ui/renderers/bluetooth.py, line: 51
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 131
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 130
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 149
-# File: big-hardware-info/src/app/ui/views/network.py, line: 117
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 109
-msgid "Bus ID"
-msgstr "Otobüs Kimliği"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 325
-# File: big-hardware-info/src/app/ui/sections.py, line: 528
-# File: big-hardware-info/src/app/ui/renderers/bluetooth.py, line: 47
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 132
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 129
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 150
-# File: big-hardware-info/src/app/ui/views/network.py, line: 118
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 110
-msgid "Chip ID"
-msgstr "Çip Kimliği"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 330
-# File: big-hardware-info/src/app/ui/sections.py, line: 529
-# File: big-hardware-info/src/app/ui/renderers/bluetooth.py, line: 52
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 136
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 136
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 142
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 242
-# File: big-hardware-info/src/app/ui/views/network.py, line: 111
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 104
-msgid "Driver"
-msgstr "Sürücü"
-# 
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 137
-msgid "Rev"
-msgstr "Revize"
-# 
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 138
-msgid "Kernel Module"
-msgstr "Çekirdek Modülü"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/pci.py, line: 154
-#, python-brace-format
-msgid "System Controllers & Bridges ({count} devices)"
-msgstr "Sistem Kontrol Cihazları ve Köprüler ({count} cihaz)"
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 513
-msgid "No webcams detected"
-msgstr "Web kameralar tespit edilmedi."
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/webcams.py, line: 81
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 122
-# File: big-hardware-info/src/app/ui/views/network.py, line: 156
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 138
+
+msgid "Distro"
+msgstr "Dağıtım"
+
+msgid "Kernel"
+msgstr "Çekirdek"
+
+msgid "Desktop"
+msgstr "Masaüstü"
+
+msgid "Package Manager"
+msgstr "Paket Yöneticisi"
+
+msgid "Install Date"
+msgstr "Kurulum Tarihi"
+
+msgid "Uptime"
+msgstr "Çalışma Süresi"
+
+msgid "Hardware"
+msgstr "Donanım"
+
+msgid "CPU"
+msgstr "CPU"
+
+msgid "RAM"
+msgstr "RAM"
+
+msgid "GPU"
+msgstr "GPU"
+
+msgid "Display"
+msgstr "Görüntü Sunucusu"
+
+msgid "OpenGL"
+msgstr "OpenGL"
+
+msgid "Disk"
+msgstr "Disk"
+
+msgid "Root Partition"
+msgstr "Kök Bölümü"
+
+msgid "Audio Server"
+msgstr "Ses Sunucusu"
+
+msgid "Battery"
+msgstr "Pil"
+
+msgid "Machine"
+msgstr "Bilgisayar"
+
+msgid "Network & Bluetooth"
+msgstr "Ağ ve Bluetooth"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "Ethernet"
+msgstr "Ethernet"
+
+msgid "Network"
+msgstr "Ağ"
+
+msgid "Drivers"
+msgstr "Sürücüler"
+
+msgid "mhwd:"
+msgstr "mhwd:"
+
+msgid "Kernels"
+msgstr "Çekirdekler"
+
+msgid "[PCI bus: lspci]"
+msgstr "[PCI Veriyolu: lspci]"
+
+msgid "[USB bus: lsusb]"
+msgstr "[USB Veriyolu: lsusb]"
+
+msgid "[Recent errors: dmesg]"
+msgstr "[Son Hatalar: dmesg]"
+
+msgid "[Recent errors: journal]"
+msgstr "[Son Hatalar: günlük]"
+
+msgid "Wi-Fi, Ethernet, Bluetooth pairing/audio."
+msgstr "Wi-Fi, Ethernet, Bluetooth eşleştirme/ses."
+
+msgid "Graphics & Display"
+msgstr "Grafik ve Ekran"
+
+msgid "GPU drivers, hybrid graphics, scaling, multi-monitor."
+msgstr "GPU sürücüleri, hibrit grafikler, ölçekleme, çoklu monitör."
+
+msgid "Audio"
+msgstr "Ses"
+
+msgid "Sound, microphone, PipeWire/PulseAudio."
+msgstr "Ses, mikrofon, PipeWire/PulseAudio."
+
+msgid "Power & Thermals"
+msgstr "Güç ve Isı Yönetimi"
+
+msgid "Suspend/hibernate, battery, fan, overheating."
+msgstr "Askıya alma/hazırda bekletme, pil, fan, aşırı ısınma."
+
+msgid "System & Packages"
+msgstr "Sistem ve Paketler"
+
+msgid "Boot, package manager, broken updates, rollback, disk space."
+msgstr ""
+"Önyükleme, paket yöneticisi, bozuk güncellemeler, geri alma, disk alanı."
+
+msgid "Peripherals"
+msgstr "Çevre Birimleri"
+
+msgid "Webcam, touchpad, printer, scanner, USB."
+msgstr "Web kamerası, dokunmatik yüzey, yazıcı, tarayıcı, USB."
+
+msgid "Performance"
+msgstr "Performans"
+
+msgid "Lag, high load, slow boot, wake-up sources."
+msgstr "Gecikme, yüksek yük, yavaş açılış, uyandırma kaynakları."
+
+msgid "Other"
+msgstr "Diğer"
+
+msgid "Apps, Flatpak, generic problem with full snapshot."
+msgstr "Uygulamalar, Flatpak, tam sistem dökümüyle genel sorun."
+
+msgid "Full system check"
+msgstr "Tam sistem denetimi"
+
+msgid "Everything this app collected, in one prompt, for a complete review"
+msgstr ""
+"Bu uygulamanın topladığı her şey, eksiksiz bir inceleme için tek bir istemde"
+
+msgid "Wi-Fi unstable / drops"
+msgstr "Wi-Fi kararsız / kopuyor"
+
+msgid "Disconnects, slow, missing networks, 5 GHz absent"
+msgstr "Bağlantı kesiliyor, yavaş, eksik ağlar, 5 GHz yok"
+
+msgid "Wi-Fi gone after suspend"
+msgstr "Askıya almadan sonra Wi-Fi kayboluyor"
+
+msgid "NIC disappears until reboot after sleep/resume"
+msgstr "Ağ kartı uyku/uyanma sonrası yeniden başlatılana kadar kayboluyor"
+
+msgid "Ethernet no link / slow"
+msgstr "Ethernet bağlantısı yok / yavaş"
+
+msgid "Cable connected but no IP, wrong speed, or down on boot"
+msgstr "Kablo bağlı ancak IP yok, yanlış hız veya açılışta kapalı"
+
+msgid "Bluetooth audio cuts / mic missing"
+msgstr "Bluetooth ses kesintisi / mikrofon eksik"
+
+msgid "Headphone stutters, no A2DP, mic profile absent"
+msgstr "Kulaklıkta kesintiler, A2DP yok, mikrofon profili yok"
+
+msgid "Bluetooth pairing / detection"
+msgstr "Bluetooth eşleştirme / tespit"
+
+msgid "Adapter missing, won't pair, won't reconnect"
+msgstr "Adaptör eksik, eşleşmiyor, yeniden bağlanmıyor"
+
+msgid "Hybrid GPU / wrong renderer"
+msgstr "Hibrit GPU / yanlış işleyici"
+
+msgid "App uses iGPU, dGPU stays on, external monitor blank"
+msgstr ""
+"Uygulama iGPU kullanıyor, dGPU açık kalıyor, harici monitör görüntü vermiyor"
+
+msgid "Tearing / flicker (Wayland or X11)"
+msgstr "Yırtılma / titreme (Wayland veya X11)"
+
+msgid "Visible tearing, black flashes, scroll judder"
+msgstr "Görünür yırtılma, siyah flaşlar, kaydırma titremesi"
+
+msgid "Fractional scaling / HiDPI"
+msgstr "Kesirli ölçekleme / HiDPI"
+
+msgid "Blurry apps, 60Hz cap, cursor flicker, XWayland tiny"
+msgstr ""
+"Bulanık uygulamalar, 60 Hz sınırı, imleç titremesi, XWayland uygulamaları "
+"küçük"
+
+msgid "External monitor / refresh rate"
+msgstr "Dış monitör / yenileme hızı"
+
+msgid "Not detected, stuck 60 Hz, no HDR, DP MST"
+msgstr "Algılanmıyor, 60 Hz'de takılı, HDR yok, DP MST"
+
+msgid "Blurry / bad fonts"
+msgstr "Bulanık / kötü yazı tipleri"
+
+msgid "Soft Wayland fonts, wrong subpixel, Electron blurry"
+msgstr "Yumuşak Wayland yazı tipleri, yanlış alt piksel, Electron bulanık"
+
+msgid "VRR / FreeSync / G-Sync"
+msgstr "VRR / FreeSync / G-Sync"
+
+msgid "Adaptive sync not engaging or flickering"
+msgstr "Uyarlanabilir senkronizasyon devreye girmiyor veya titriyor"
+
+msgid "No sound / wrong output"
+msgstr "Ses yok / yanlış çıktı"
+
+msgid "Silent speakers, HDMI silent, profile won't switch"
+msgstr "Hoparlörler ses vermiyor, HDMI'dan ses yok, profil değişmiyor"
+
+msgid "Microphone not working"
+msgstr "Mikrofon çalışmıyor"
+
+msgid "No detection, low gain, app-specific mute"
+msgstr "Algılanmıyor, düşük kazanç, uygulamaya özel sessize alma"
+
+msgid "Crackling / underrun"
+msgstr "Çıtırtı / arabellek yetersizliği"
+
+msgid "Pops under load, USB DAC stutters, BT coexistence"
+msgstr "Yük altında çıtırtılar, USB DAC takılmaları, BT ile bir arada çalışma"
+
+msgid "Suspend wakes alone / black screen"
+msgstr "Askıdayken kendiliğinden uyanıyor / siyah ekran"
+
+msgid "Instant wake, won't sleep, blank on resume"
+msgstr "Hemen uyanıyor, uykuya geçmiyor, devam ederken ekran boş"
+
+msgid "Hibernate fails / no resume"
+msgstr "Hazırda bekletme başarısız / devam etmiyor"
+
+msgid "Won't enter, IO error, or session lost on boot"
+msgstr ""
+"Hazırda bekletmeye geçmiyor, G/Ç hatası veya açılışta oturum kayboluyor"
+
+msgid "Battery drain / charging"
+msgstr "Pil boşalması / şarj etme"
+
+msgid "Fast drain, charge limit ignored, ppd vs TLP"
+msgstr "Hızlı boşaltma, şarj limiti göz ardı edildi, ppd vs TLP"
+
+msgid "Overheating / fan / throttle"
+msgstr "Aşırı ısınma / fan / kısma"
+
+msgid "High temps, loud fan, shutdown under load"
+msgstr "Yüksek sıcaklık, gürültülü fan, yük altında kapanma"
+
+msgid "pacman keyring / signature error"
+msgstr "pacman anahtar halkası / imza hatası"
+
+msgid "Invalid sig, unknown key, after long no-update"
+msgstr "Geçersiz imza, bilinmeyen anahtar, uzun süre güncelleme yapılmamış"
+
+msgid "Dependency conflict / broken update"
+msgstr "Bağımlılık çakışması / bozuk güncelleme"
+
+msgid "Refuses upgrade, partial state, held packages"
+msgstr "Yükseltmeyi reddediyor, kısmi durum, bekletilen paketler"
+
+msgid "Boot fails / emergency shell / GRUB"
+msgstr "Önyükleme başarısız / acil kabuk / GRUB"
+
+msgid "Won't boot, drops to shell, GRUB rescue, panic"
+msgstr "Açılmıyor, kabuğa düşüyor, GRUB kurtarma, çekirdek paniği"
+
+msgid "Broken after update / rollback"
+msgstr "Güncelleme / geri alma sonrası bozuldu"
+
+msgid "Find regressing package, downgrade, snapper rollback"
+msgstr "Soruna yol açan paketi bul, sürüm düşür, snapper ile geri al"
+
+msgid "Disk full / root partition"
+msgstr "Disk dolu / kök bölümü"
+
+msgid "No space, package cache huge, snapshots eat space"
+msgstr "Boş alan yok, paket önbelleği büyük, anlık görüntüler alan tüketiyor"
+
+msgid "Webcam not detected / black"
+msgstr "Web kamerası algılanmıyor / siyah"
+
+msgid "No /dev/video, IPU6 stack needed, dark image"
+msgstr "/dev/video yok, IPU6 yığını gerekli, karanlık görüntü"
+
+msgid "Touchpad / gestures"
+msgstr "Dokunmatik yüzey / hareketler"
+
+msgid "No gestures, wrong driver, palm rejection bad"
+msgstr "Hareketler çalışmıyor, yanlış sürücü, avuç içi algılama kötü"
+
+msgid "Printer / scanner"
+msgstr "Yazıcı / tarayıcı"
+
+msgid "Not detected, queue stuck, IPP-everywhere fails"
+msgstr "Algılanmıyor, kuyruk takıldı, IPP Everywhere başarısız"
+
+msgid "System lag / high load"
+msgstr "Sistem gecikmesi / yüksek yük"
+
+msgid "UI stutter, CPU peg, swap thrash, OOM"
+msgstr "Arayüz takılması, CPU %100, aşırı takas kullanımı, OOM"
+
+msgid "Slow boot"
+msgstr "Yavaş önyükleme"
+
+msgid "Long boot, service stalls, fsck every time"
+msgstr "Uzun önyükleme, hizmet duraklamaları, her seferinde fsck"
+
+msgid "Flatpak / Snap app issue"
+msgstr "Flatpak / Snap uygulama sorunu"
+
+msgid "Won't launch, no perms, wrong theme, no GPU"
+msgstr "Başlatılamıyor, izin yok, yanlış tema, GPU yok"
+
+msgid "Generic issue (full snapshot)"
+msgstr "Genel sorun (tam sistem dökümü)"
+
+msgid "Anything not covered, with the full report"
+msgstr "Kapsam dışındaki her şey, tam raporla birlikte"
+
+msgid "Skip to content"
+msgstr "İçeriğe geç"
+
+msgid "Hardware Report"
+msgstr "Donanım Raporu"
+
+msgid "Search sections..."
+msgstr "Bölümleri ara..."
+
+msgid "Visit BigLinux website"
+msgstr "BigLinux web sitesini ziyaret edin"
+
+msgid "Main Navigation"
+msgstr "Ana Gezinme"
+
+msgid "This section could not be shown."
+msgstr "Bu bölüm gösterilemedi."
+
 msgid ""
 "View device info on Linux Hardware Database\n"
 "See driver compatibility and troubleshooting tips"
 msgstr ""
-"Linux Donanım Veritabanında cihaz bilgilerini görüntüle  \n"
-"Sürücü uyumluluğu ve sorun giderme ipuçlarını görün"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 526
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 231
-msgid "Resolution"
-msgstr "Çözünürlük"
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 527
-msgid "Format"
-msgstr "Biçim"
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 533
-msgid "Colorspace"
-msgstr "Renk alanı"
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 534
-msgid "Max FPS"
-msgstr "Maks FPS"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 536
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 171
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 156
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 313
-msgid "Device"
-msgstr "Cihaz"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 535
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 143
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 312
-msgid "Driver Version"
-msgstr "Sürücü Sürümü"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 220
-msgid "Export Report"
-msgstr "Raporu Dışa Aktar"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 36
-msgid "Save a complete HTML report of your hardware to share with support or keep for reference."
-msgstr ""
-"Donanımınıza ait tam bir HTML raporunu destekle paylaşmak veya referans için saklamak üzere "
-"kaydedin."
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 221
-msgid "Share Online"
-msgstr "Çevrimiçi Paylaşım"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 48
-msgid "Upload your hardware report to get a shareable link for forums or support tickets."
-msgstr "Donanım raporunuzu yükleyerek forumlar veya destek talepleri için paylaşılabilir bir bağlantı alın."
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 89
-# File: big-hardware-info/src/app/ui/sections.py, line: 109
-# File: big-hardware-info/src/app/ui/renderers/summary.py, line: 72
-# File: big-hardware-info/src/app/ui/renderers/summary.py, line: 77
+"Linux Donanım Veritabanında aygıt bilgilerini görüntüle\n"
+"Sürücü uyumluluğunu ve sorun giderme ipuçlarını görün"
+
+msgid "info"
+msgstr "bilgi"
+
 msgid "Usage Overview"
-msgstr "Kullanım Genel Görünümü"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 97
-msgid "Memory RAM:"
-msgstr "RAM Bellek:"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 299
+msgstr "Kullanıma Genel Bakış"
+
+msgid "Memory RAM"
+msgstr "RAM Bellek"
+
 msgid "Used"
-msgstr "Kullanıldı"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 128
-msgid "Root Partition:"
-msgstr "Kök Bölümü:"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 153
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 295
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 233
+msgstr "Kullanılan"
+
 msgid "Size"
 msgstr "Boyut"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 138
+
 msgid "Free"
-msgstr "Ücretsiz"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 183
-# File: big-hardware-info/src/app/ui/sections.py, line: 203
-# File: big-hardware-info/src/app/ui/renderers/summary.py, line: 145
-# File: big-hardware-info/src/app/ui/renderers/summary.py, line: 156
+msgstr "Boş"
+
 msgid "System Info"
 msgstr "Sistem Bilgisi"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 173
-msgid "Distro"
-msgstr "Dağıtım"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 174
+
 msgid "Video"
 msgstr "Video"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 175
-msgid "Install Date"
-msgstr "Kurulum Tarihi"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 114
-# File: big-hardware-info/src/app/ui/search.py, line: 291
-msgid "Kernel"
-msgstr "Çekirdek"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 206
-msgid "=== Usage Overview ==="
-msgstr "=== Kullanım Genel Görünümü ==="
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 209
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 222
-msgid "  Used:"
-msgstr "Kullanıldı:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 210
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 224
-msgid "  Usage:"
-msgstr "Kullanım:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 221
-msgid "  Size:"
-msgstr "Boyut:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 223
-msgid "  Free:"
-msgstr "Ücretsiz:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 223
-msgid "=== System Info ==="
-msgstr "=== Sistem Bilgisi ==="
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 231
-msgid "Distro:"
-msgstr "Dağıtım:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 233
-msgid "Video:"
-msgstr "Video:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 235
-msgid "Install Date:"
-msgstr "Kurulum Tarihi:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 236
-msgid "Kernel:"
-msgstr "Çekirdek:"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 24
-msgid "No system information available"
-msgstr "Sistem bilgisi mevcut değil."
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 37
-msgid "Compilers"
-msgstr "Derleyiciler"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 44
-msgid "Flatpak Packages"
-msgstr "Flatpak Paketleri"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 90
-msgid "Linux"
-msgstr "Linux"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 113
-msgid "Hostname"
-msgstr "Ana bilgisayar adı"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 115
-msgid "Desktop"
-msgstr "Masaüstü"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 117
-msgid "Shell"
-msgstr "Kabuk"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 122
-msgid "Init System"
-msgstr "Başlatma Sistemi"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 123
-msgid "Session Type"
-msgstr "Oturum Türü"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 126
-msgid "Uptime"
-msgstr "Çalışma Süresi"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 116
-msgid "Window Manager"
-msgstr "Pencere Yöneticisi"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 118
-msgid "Terminal"
-msgstr "Terminal"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 124
-msgid "Display Manager"
-msgstr "Görüntü Yöneticisi"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 125
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 283
-msgid "Compositor"
-msgstr "Kompozitör"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 127
-msgid "Processes"
-msgstr "İşlemler"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 128
-msgid "Packages"
-msgstr "Paketler"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 129
-msgid "Locale"
-msgstr "Yerel ayar"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 173
-msgid "Top Processes"
-msgstr "En Üst Süreçler"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 182
-msgid "CPU Usage"
-msgstr "CPU Kullanımı"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 189
+
+msgid "Cache"
+msgstr "Önbellek"
+
+msgid "Technical Details"
+msgstr "Teknik Detaylar"
+
+#, python-brace-format
+msgid "Thread {number}"
+msgstr "İş Parçacığı {number}"
+
+#, python-brace-format
+msgid "Thread Speeds ({count})"
+msgstr "İş Parçacığı Hızları ({count})"
+
+#, python-brace-format
+msgid "CPU Flags ({count})"
+msgstr "CPU Bayrakları ({count})"
+
+#, python-brace-format
+msgid "CPU Vulnerabilities ({count})"
+msgstr "CPU Güvenlik Açıkları ({count})"
+
+msgid "Advanced Information"
+msgstr "Gelişmiş Bilgiler"
+
+msgid "No GPU devices found"
+msgstr "GPU aygıtı bulunamadı"
+
+msgid "Unknown GPU"
+msgstr "Bilinmeyen GPU"
+
+msgid "Monitors"
+msgstr "Monitörler"
+
+msgid "N/A"
+msgstr "Yok"
+
 msgid "Memory Usage"
 msgstr "Bellek Kullanımı"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 220
-msgid "Packages & Repositories"
-msgstr "Paketler ve Depolar"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/system.py, line: 258
+
+msgid "Total"
+msgstr "Toplam"
+
+msgid "General Information"
+msgstr "Genel Bilgiler"
+
+#, python-brace-format
+msgid "Memory Modules ({count})"
+msgstr "Bellek Modülleri ({count})"
+
+msgid "Swap / ZRAM"
+msgstr "Takas / ZRAM"
+
+msgid "Kernel Settings"
+msgstr "Çekirdek Ayarları"
+
+msgid "No storage drives found"
+msgstr "Depolama sürücüsü bulunamadı"
+
+msgid "Total Storage"
+msgstr "Toplam Depolama"
+
+msgid "Storage Devices"
+msgstr "Depolama Aygıtları"
+
+msgid "Unknown Drive"
+msgstr "Bilinmeyen Sürücü"
+
+msgid "Mounted Partitions"
+msgstr "Bağlı Bölümler"
+
+msgid "Compilers"
+msgstr "Derleyiciler"
+
+msgid "Top Processes"
+msgstr "En Yoğun Süreçler"
+
 msgid "Active Repositories"
 msgstr "Aktif Depolar"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 307
-# File: big-hardware-info/src/app/ui/renderers/bluetooth.py, line: 25
-msgid "No Bluetooth devices detected"
-msgstr "Bluetooth cihazı bulunamadı."
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 255
-# File: big-hardware-info/src/app/ui/sections.py, line: 324
-# File: big-hardware-info/src/app/ui/renderers/bluetooth.py, line: 46
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 154
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 141
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 297
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 325
-# File: big-hardware-info/src/app/ui/views/network.py, line: 110
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 103
-msgid "Vendor"
-msgstr "Satıcı"
-# 
-# File: big-hardware-info/src/app/ui/renderers/sensors.py, line: 24
-msgid "No sensor data available"
-msgstr "Sensör verisi mevcut değil."
-# 
-# File: big-hardware-info/src/app/ui/renderers/sensors.py, line: 30
-msgid "System Temperatures"
-msgstr "Sistem Sıcaklıkları"
-# 
-# File: big-hardware-info/src/app/ui/renderers/sensors.py, line: 36
-msgid "Fan Speeds"
-msgstr "Fan Hızları"
-# 
-# File: big-hardware-info/src/app/ui/renderers/sensors.py, line: 42
-msgid "Detailed Sensor Data (sensors)"
-msgstr "Ayrıntılı Sensör Verileri (sensörler)"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2110
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2116
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 35
-msgid "No USB devices found"
-msgstr "Hiçbir USB cihazı bulunamadı."
-# 
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 43
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 66
-msgid "Connected Devices"
-msgstr "Bağlı Cihazlar"
-# 
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 131
-msgid "Class"
-msgstr "Sınıf"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 137
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 155
-# File: big-hardware-info/src/app/ui/views/network.py, line: 113
-msgid "Speed"
-msgstr "Hız"
-# 
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 138
-msgid "Ports"
-msgstr "Portlar"
-# 
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 166
-msgid "Device ID"
-msgstr "Cihaz Kimliği"
-# 
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 167
-msgid "Bus"
-msgstr "Otobüs"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/usb.py, line: 194
-msgid "USB Hubs & Controllers"
-msgstr "USB Hub'ları ve Kontrol Cihazları"
-# 
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 221
-msgid "Hub"
-msgstr "Merkez"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/usb.py, line: 233
-msgid "ports"
-msgstr "portlar"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/usb.py, line: 237
-msgid "Mode"
-msgstr "Mod."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/usb.py, line: 280
-#, python-brace-format
-msgid "System USB Controllers ({count} devices)"
-msgstr "Sistem USB Kontrolcüleri ({count} cihaz)"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 70
-msgid "Processor"
-msgstr "İşlemci"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 71
-msgid "Graphics"
-msgstr "Grafikler"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 72
-msgid "Memory"
-msgstr "Hafıza"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 74
-msgid "Audio"
-msgstr "Ses"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 75
-msgid "Network"
-msgstr "Ağ"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 76
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 68
-msgid "Storage"
-msgstr "Depolama"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 77
-msgid "PCI Devices"
-msgstr "PCI Aygıtları"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 78
-msgid "USB Devices"
-msgstr "USB Aygıtları"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 191
-msgid "Slot"
-msgstr "Slot"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 197
-msgid "Part Number"
-msgstr "Parça Numarası"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 214
-# File: big-hardware-info/src/app/ui/search.py, line: 294
-msgid "System Information"
-msgstr "Sistem Bilgisi"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 289
-msgid "Distribution"
-msgstr "Dağıtım"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 321
-msgid "No results found"
-msgstr "Sonuç bulunamadı."
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 325
-msgid "Try a different search term"
-msgstr "Farklı bir arama terimi deneyin."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/base.py, line: 388
-msgid "No data available"
-msgstr "Veri mevcut değil."
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 56
-msgid "No network information available"
-msgstr "Ağ bilgisi mevcut değil."
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 63
+
+msgid "Packages & Repositories"
+msgstr "Paketler ve Depolar"
+
+msgid "No audio devices found"
+msgstr "Ses aygıtı bulunamadı"
+
 msgid "No network devices found"
-msgstr "Ağ cihazı bulunamadı"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 75
-msgid "Unknown Network Device"
-msgstr "Bilinmeyen Ağ Aygıtı"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 88
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 85
-msgid "USB"
-msgstr "USB"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 151
-# File: big-hardware-info/src/app/ui/views/network.py, line: 98
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 95
-msgid "PCIe"
-msgstr "PCIe"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 112
-msgid "Interface"
-msgstr "Arayüz"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 119
-msgid "MAC"
-msgstr "MAC"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 205
-msgid "IPv4"
-msgstr "IPv4"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 209
-msgid "IPv6"
-msgstr "IPv6"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/network.py, line: 241
+msgstr "Ağ aygıtı bulunamadı"
+
 #, python-brace-format
 msgid "Virtual Networks ({count})"
 msgstr "Sanal Ağlar ({count})"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 272
-msgid "Virtual"
-msgstr "Sanal"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 305
-msgid "Type:"
-msgstr "Tür:"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 318
-msgid "Driver:"
-msgstr "Sürücü:"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 331
-msgid "MAC:"
-msgstr "MAC:"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 344
-msgid "IPv4:"
-msgstr "IPv4:"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 357
-msgid "IPv6:"
-msgstr "IPv6:"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 372
-msgid "Speed:"
-msgstr "Hız:"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 385
-msgid "Bus ID:"
-msgstr "Otobüs Kimliği:"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 318
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 354
-# File: big-hardware-info/src/app/ui/views/network.py, line: 408
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 185
-msgid "Copy device info"
-msgstr "Cihaz bilgilerini kopyala"
-# 
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 52
-msgid "No audio information available"
-msgstr "Ses bilgisi mevcut değil."
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 1782
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 58
-msgid "No audio devices found"
-msgstr "Ses aygıtı bulunamadı"
-# 
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 72
-msgid "Unknown Audio Device"
-msgstr "Bilinmeyen Ses Aygıtı"
-# 
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 105
-msgid "Class ID"
-msgstr "Sınıf Kimliği"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 67
-msgid "No memory information available"
-msgstr "Hafıza bilgisi mevcut değil"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 88
-msgid "Total Memory:"
-msgstr "Toplam Bellek:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 98
-msgid "Copy memory info"
-msgstr "Bellek bilgilerini kopyala"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/disk.py, line: 103
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 120
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 423
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 462
-msgid "Used:"
-msgstr "Kullanıldı:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 140
-msgid "used"
-msgstr "kullanıldı"
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 262
-msgid "Capacity"
-msgstr "Kapasite"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 152
-msgid "Modules"
-msgstr "Modüller"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 154
-msgid "Slots"
-msgstr "Kumarhane oyunları"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 158
-msgid "Max Module Size"
-msgstr "Maksimum Modül Boyutu"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 162
-msgid "ECC"
-msgstr "ECC"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 232
-msgid "Memory Modules"
-msgstr "Bellek Modülleri"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 296
-msgid "Volts"
-msgstr "Voltluk"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 337
-msgid "Swap / ZRAM"
-msgstr "Değiştir / ZRAM"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 353
-msgid "Kernel Settings"
-msgstr "Çekirdek Ayarları"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 359
-msgid "Swappiness"
-msgstr "Swappiness"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 360
-msgid "Cache Pressure"
-msgstr "Önbellek Baskısı"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 361
-msgid "ZSwap"
-msgstr "ZSwap"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 362
-msgid "Compressor"
-msgstr "Sıkıştırıcı"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 434
-msgid "Priority:"
-msgstr "Öncelik:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 436
-msgid "Compression:"
-msgstr "Sıkıştırma:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 438
-msgid "Device:"
-msgstr "Cihaz:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 469
-msgid "=== Memory ==="
-msgstr "=== Bellek ==="
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 461
-msgid "Total:"
-msgstr "Toplam:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 463
-msgid "Usage:"
-msgstr "Kullanım:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 473
-msgid "Capacity:"
-msgstr "Kapasite:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 475
-msgid "Modules:"
-msgstr "Modüller:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 477
-msgid "Slots:"
-msgstr "Koltuklar:"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 49
-msgid "No GPU information available"
-msgstr "GPU bilgisi mevcut değil."
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 61
-msgid "No GPU devices found"
-msgstr "GPU cihazı bulunamadı"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 104
-msgid "Unknown GPU"
-msgstr "Bilinmeyen GPU"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/gpu.py, line: 161
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 1596
-msgid "Shared"
-msgstr "Paylaşıldı"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 144
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 301
-msgid "Video Memory"
-msgstr "Video Belleği"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 145
-msgid "Architecture"
-msgstr "Mimari"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 152
-msgid "Active Ports"
-msgstr "Açık Portlar"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 153
-msgid "Empty Ports"
-msgstr "Boş Portlar"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 203
-msgid "Monitors"
-msgstr "Monitörler"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 211
-msgid "Monitor"
-msgstr "Monitör"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 252
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 230
-msgid "Model"
-msgstr "Model"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 232
-msgid "Refresh Rate"
-msgstr "Tazeleme Hızı"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 234
-msgid "Diagonal"
-msgstr "Çapraz"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 235
-msgid "Aspect Ratio"
-msgstr "Görüntü Oranı"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 236
-msgid "DPI"
-msgstr "DPI"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 237
-msgid "Gamma"
-msgstr "Gamma"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 238
-msgid "Built Year"
-msgstr "Yapım Yılı"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 239
-msgid "Max Resolution"
-msgstr "Maksimum Çözünürlük"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 240
-msgid "Min Resolution"
-msgstr "Min Çözünürlük"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 243
-msgid "Mapped"
-msgstr "Haritalandı"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 270
-msgid "Advanced Information"
-msgstr "Gelişmiş Bilgiler"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 279
-msgid "Display Server"
-msgstr "Görüntü Sunucusu"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 281
-msgid "Display"
-msgstr "Görüntüle"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 282
-msgid "With"
-msgstr "İle"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 284
-msgid "Driver Loaded"
-msgstr "Sürücü Yüklendi"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 285
-msgid "GPU"
-msgstr "GPU"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 296
-msgid "Compatibility"
-msgstr "Uyumluluk"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 298
-msgid "GLX Version"
-msgstr "GLX Sürümü"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 299
-msgid "Direct Render"
-msgstr "Doğrudan Render"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 300
-msgid "Renderer"
-msgstr "İşlemci"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 314
-msgid "Device Type"
-msgstr "Cihaz Türü"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 39
-msgid "No disk information available"
-msgstr "Disk bilgisi mevcut değil."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/disk.py, line: 69
-msgid "Total Storage:"
-msgstr "Toplam Depolama:"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 110
-msgid "Storage Devices"
-msgstr "Depolama Aygıtları"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 119
-msgid "Unknown Drive"
-msgstr "Bilinmeyen Sürücü"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 160
-msgid "Lanes"
-msgstr "Şeritler"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 161
-msgid "Temp"
-msgstr "Geçici"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 202
-msgid "Mounted Partitions"
-msgstr "Bağlı Bölümler"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 308
-msgid "Mounted at"
-msgstr "Bağlıdır"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 43
-msgid "No CPU information available"
-msgstr "CPU bilgisi mevcut değil"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 71
-msgid "Copy CPU info"
-msgstr "CPU bilgilerini kopyala"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 88
-msgid "Cores"
-msgstr "Çekirdekler"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 90
-msgid "Bits"
-msgstr "Bitler"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 95
-msgid "Generation"
-msgstr "Nesil"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 96
-msgid "Process"
-msgstr "İşlem"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 97
-msgid "Built"
-msgstr "İnşa edildi"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 99
-msgid "Scaling"
-msgstr "Ölçekleme"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 184
-msgid "Cache"
-msgstr "Önbellek"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 220
-msgid "Family"
-msgstr "Aile"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 221
-msgid "Model ID"
-msgstr "Model Kimliği"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 222
-msgid "Stepping"
-msgstr "Adım atma"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 223
-msgid "Microcode"
-msgstr "Mikrokod"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 225
-msgid "Bogomips"
-msgstr "Bogomips"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 246
-msgid "Technical Details"
-msgstr "Teknik Detaylar"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 260
-msgid "Thread Speeds"
-msgstr "İş Parçacığı Hızları"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 272
-msgid "Thread"
-msgstr "İş Parçacığı"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 291
-msgid "CPU Flags"
-msgstr "CPU Bayrakları"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 312
-msgid "CPU Vulnerabilities"
-msgstr "CPU Güvenlik Açıkları"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 373
-msgid "=== Processor ==="
-msgstr "=== İşlemci ==="
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 369
-msgid "Model:"
-msgstr "Model:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 373
-msgid "Cores/Threads:"
-msgstr "Çekirdekler/İş parçacıkları:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 375
-msgid "Architecture:"
-msgstr "Mimari:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 377
-msgid "Bits:"
-msgstr "Bitler:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 379
-msgid "Max Speed:"
-msgstr "Maks Hız:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 381
-msgid "L3 Cache:"
-msgstr "L3 Önbellek:"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 222
-msgid "About"
-msgstr "Hakkında"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 200
-msgid "Refresh hardware information (Ctrl+R)"
-msgstr "Donanım bilgilerini yenile (Ctrl+R)"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 206
-msgid "Collect restricted data (requires admin)"
-msgstr "Kısıtlı verileri topla (yönetici gerektirir)"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 212
-msgid "Search..."
-msgstr "Ara..."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 327
-msgid "Collecting hardware information..."
-msgstr "Donanım bilgileri toplanıyor..."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 868
-msgid "Opening in browser..."
-msgstr "Tarayıcıda açılıyor..."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 985
-msgid "Copied:"
-msgstr "Kopyalandı:"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 956
-msgid "Copied to clipboard"
-msgstr "Panoza kopyalandı"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1171
-msgid "Requires Administrator"
-msgstr "Yönetici Gerektirir"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1178
-msgid "Click to run as administrator and show"
-msgstr "Yönetici olarak çalıştırmak ve göster için tıklayın"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1204
-msgid "Administrator Access Required"
-msgstr "Yönetici Erişimi Gerekiyor"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1207
-msgid ""
-"Some hardware information requires administrator privileges to access. Do you want to reload with "
-"elevated access?"
+
+msgid "No battery detected (Desktop system)"
+msgstr "Pil bulunamadı (Masaüstü sistemi)"
+
+msgid "No Bluetooth devices detected"
+msgstr "Bluetooth aygıtı algılanmadı"
+
+msgid "Connected Devices"
+msgstr "Bağlı Aygıtlar"
+
+#, python-brace-format
+msgid "USB Hubs & Controllers ({count})"
+msgstr "USB Hub'ları ve Denetleyiciler ({count})"
+
+msgid "No USB devices found"
+msgstr "USB aygıtı bulunamadı"
+
+#, python-brace-format
+msgid "System USB Controllers ({count} device)"
+msgid_plural "System USB Controllers ({count} devices)"
+msgstr[0] "Sistem USB Denetleyicileri ({count} aygıt)"
+
+msgid "No PCI devices detected"
+msgstr "PCI aygıtı algılanmadı"
+
+#, python-brace-format
+msgid "System Controllers & Bridges ({count} device)"
+msgid_plural "System Controllers & Bridges ({count} devices)"
+msgstr[0] "Sistem Denetleyicileri ve Köprüler ({count} aygıt)"
+
+msgid "No webcams detected"
+msgstr "Web kamerası algılanmadı"
+
+msgid "No printers configured"
+msgstr "Yapılandırılmış yazıcı yok"
+
+msgid "Printing"
+msgstr "Yazdırıyor"
+
+msgid "Disabled"
+msgstr "Devre Dışı"
+
+msgid "Idle"
+msgstr "Boşta"
+
+msgid "Default"
+msgstr "Varsayılan"
+
+msgid "Printer Details"
+msgstr "Yazıcı Ayrıntıları"
+
+msgid "No sensor data available"
+msgstr "Sensör verisi mevcut değil"
+
+msgid "System Temperatures"
+msgstr "Sistem Sıcaklıkları"
+
+msgid "Fan Speeds"
+msgstr "Fan Hızları"
+
+msgid "Detailed Sensor Data (sensors)"
+msgstr "Ayrıntılı Sensör Verileri (sensors)"
+
+msgid "No additional information available"
+msgstr "Ek bilgi yok"
+
+msgid "Mounted on"
+msgstr "Bağlama noktası"
+
+msgid "Upload timed out. Please check your internet connection and try again."
 msgstr ""
-"Bazı donanım bilgilerine erişmek için yönetici ayrıcalıkları gereklidir. Yükseltilmiş erişimle "
-"yeniden yüklemek ister misiniz?"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1211
-msgid "Reload as Admin"
-msgstr "Yönetici olarak Yenile"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 877
-msgid "Copy category data to clipboard"
-msgstr "Kategori verilerini panoya kopyala"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 889
-msgid "No data to copy"
-msgstr "Kopyalanacak veri yok."
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 903
-msgid "Data copied to clipboard"
-msgstr "Veri panoya kopyalandı."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 496
-msgid "Admin data collected successfully"
-msgstr "Yönetici verileri başarıyla toplandı."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 501
-msgid "Failed to collect admin data"
-msgstr "Yönetici verileri toplanamadı."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 392
-msgid "Admin Access Unavailable"
-msgstr "Yönetici Erişimi Kullanılamıyor"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 393
-msgid "The pkexec command is not available on this system."
-msgstr "pkexec komutu bu sistemde mevcut değil."
-# 
-# File: src/big_hardware_info/ui/main_window.py, line: 395
-msgid "OK"
-msgstr "Tamam"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 59
-msgid "=== AI Support Context ==="
-msgstr "=== AI Destek Bağlamı ==="
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 63
-msgid "Paste this below your problem description."
-msgstr "Sorun tanımınızın altına bunu yapıştırın."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 91
-msgid "[System]"
-msgstr "[Sistem]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 118
-msgid "[Hardware]"
-msgstr "[Donanım]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 143
-msgid "GPU:"
-msgstr "GPU:"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 143
-#, python-format
-msgid "GPU#%d:"
-msgstr "GPU#%d:"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 217
-msgid "[Network & Bluetooth]"
-msgstr "[Ağ ve Bluetooth]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 248
-msgid "Wi-Fi"
-msgstr "Wi-Fi"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 250
-msgid "Ethernet"
-msgstr "Ethernet"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 291
-msgid "[Drivers]"
-msgstr "[Sürücüler]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 307
-msgid "[PCI Bus — lspci]"
-msgstr "[PCI Veriyolu — lspci]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 311
-msgid "[USB Bus — lsusb]"
-msgstr "[USB Veriyolu — lsusb]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 325
-msgid "[Recent Errors — dmesg]"
-msgstr "[Son Hatalar — dmesg]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 330
-msgid "[Recent Errors — journal]"
-msgstr "[Son Hatalar — günlük]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 42
-msgid "Network & Bluetooth"
-msgstr "Ağ ve Bluetooth"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 43
-msgid "Wi-Fi, Ethernet, Bluetooth pairing/audio."
-msgstr "Wi-Fi, Ethernet, Bluetooth eşleştirme/ses."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 47
-msgid "Graphics & Display"
-msgstr "Grafikler ve Ekran"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 48
-msgid "GPU drivers, hybrid graphics, scaling, multi-monitor."
-msgstr "GPU sürücüleri, hibrit grafikler, ölçekleme, çoklu monitör."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 53
-msgid "Sound, microphone, PipeWire/PulseAudio."
-msgstr "Ses, mikrofon, PipeWire/PulseAudio."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 57
-msgid "Power & Thermals"
-msgstr "Güç ve Isı Yönetimi"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 58
-msgid "Suspend/hibernate, battery, fan, overheating."
-msgstr "Askıya alma/uyku, pil, fan, aşırı ısınma."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 62
-msgid "System & Packages"
-msgstr "Sistem ve Paketler"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 63
-msgid "Boot, package manager, broken updates, rollback, disk space."
-msgstr "Önyükleme, paket yöneticisi, bozuk güncellemeler, geri alma, disk alanı."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 67
-msgid "Peripherals"
-msgstr "Çevre Birimleri"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 68
-msgid "Webcam, touchpad, printer, scanner, USB."
-msgstr "Web kamerası, dokunmatik yüzey, yazıcı, tarayıcı, USB."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 72
-msgid "Performance"
-msgstr "Performans"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 73
-msgid "Lag, high load, slow boot, wake-up sources."
-msgstr "Gecikme, yüksek yük, yavaş açılış, uyandırma kaynakları."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 77
-msgid "Other"
-msgstr "Diğer"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 78
-msgid "Apps, Flatpak, generic problem with full snapshot."
-msgstr "Uygulamalar, Flatpak, tam anlık görüntü ile genel sorun."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 281
-msgid "Wi-Fi unstable / drops"
-msgstr "Wi-Fi kararsız / kopmalar"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 282
-msgid "Disconnects, slow, missing networks, 5 GHz absent"
-msgstr "Bağlantı kesiliyor, yavaş, eksik ağlar, 5 GHz yok"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 298
-msgid "Wi-Fi gone after suspend"
-msgstr "Süspansiyondan sonra Wi-Fi kayboldu"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 299
-msgid "NIC disappears until reboot after sleep/resume"
-msgstr "NIC, uyku/uyandırma sonrası yeniden başlatma yapılana kadar kayboluyor."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 315
-msgid "Ethernet no link / slow"
-msgstr "Ethernet bağlantısı yok / yavaş"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 316
-msgid "Cable connected but no IP, wrong speed, or down on boot"
-msgstr "Kablo bağlı ancak IP yok, yanlış hız veya açılışta kapalı."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 337
-msgid "Bluetooth audio cuts / mic missing"
-msgstr "Bluetooth ses kesintisi / mikrofon eksik"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 338
-msgid "Headphone stutters, no A2DP, mic profile absent"
-msgstr "Kulaklıkta kesintiler, A2DP yok, mikrofon profili yok."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 355
-msgid "Bluetooth pairing / detection"
-msgstr "Bluetooth eşleştirme / tespit"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 356
-msgid "Adapter missing, won't pair, won't reconnect"
-msgstr "Adaptör eksik, eşleşmiyor, yeniden bağlanmıyor."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 383
-msgid "Hybrid GPU / wrong renderer"
-msgstr "Hibrit GPU / yanlış renderleyici"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 384
-msgid "App uses iGPU, dGPU stays on, external monitor blank"
-msgstr "Uygulama iGPU kullanıyor, dGPU açık kalıyor, harici monitör boş."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 400
-msgid "Tearing / flicker (Wayland or X11)"
-msgstr "Yırtılma / titreme (Wayland veya X11)"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 401
-msgid "Visible tearing, black flashes, scroll judder"
-msgstr "Görünür yırtılma, siyah flaşlar, kaydırma titremesi"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 417
-msgid "Fractional scaling / HiDPI"
-msgstr "Kesirsel ölçekleme / HiDPI"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 418
-msgid "Blurry apps, 60Hz cap, cursor flicker, XWayland tiny"
-msgstr "Bulanık uygulamalar, 60Hz sınırı, imleç titremesi, XWayland küçük"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 437
-msgid "External monitor / refresh rate"
-msgstr "Dış monitör / yenileme hızı"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 438
-msgid "Not detected, stuck 60 Hz, no HDR, DP MST"
-msgstr "Algılandı değil, 60 Hz'de takılı, HDR yok, DP MST"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 453
-msgid "Blurry / bad fonts"
-msgstr "Bulanık / kötü yazı tipleri"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 454
-msgid "Soft Wayland fonts, wrong subpixel, Electron blurry"
-msgstr "Yumuşak Wayland yazı tipleri, yanlış alt piksel, Electron bulanık"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 469
-msgid "VRR / FreeSync / G-Sync"
-msgstr "VRR / FreeSync / G-Sync"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 470
-msgid "Adaptive sync not engaging or flickering"
-msgstr "Uyarlanabilir senkronizasyon devreye girmiyor veya titriyor."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 492
-msgid "No sound / wrong output"
-msgstr "Ses yok / yanlış çıktı"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 493
-msgid "Silent speakers, HDMI silent, profile won't switch"
-msgstr "Sessiz hoparlörler, HDMI sessiz, profil geçişi yapmıyor."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 509
-msgid "Microphone not working"
-msgstr "Mikrofon çalışmıyor"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 510
-msgid "No detection, low gain, app-specific mute"
-msgstr "Algı yok, düşük kazanç, uygulama özel sessizliği"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 525
-msgid "Crackling / underrun"
-msgstr "Patlama / alt geçiş"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 526
-msgid "Pops under load, USB DAC stutters, BT coexistence"
-msgstr "Yük altında patlamalar, USB DAC takılmaları, BT birlikte varlık."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 544
-msgid "Suspend wakes alone / black screen"
-msgstr "Süspansiyona alındığında yalnızca / siyah ekran"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 545
-msgid "Instant wake, won't sleep, blank on resume"
-msgstr "Anlık uyanma, uyumayacak, yeniden başlatıldığında boş."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 561
-msgid "Hibernate fails / no resume"
-msgstr "Hibernate başarısız / devam etmiyor"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 562
-msgid "Won't enter, IO error, or session lost on boot"
-msgstr "Girmiyor, IO hatası veya önyüklemede oturum kayboldu."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 583
-msgid "Battery drain / charging"
-msgstr "Pil boşalması / şarj etme"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 584
-msgid "Fast drain, charge limit ignored, ppd vs TLP"
-msgstr "Hızlı boşaltma, şarj limiti göz ardı edildi, ppd vs TLP"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 602
-msgid "Overheating / fan / throttle"
-msgstr "Aşırı ısınma / fan / kısıtlama"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 603
-msgid "High temps, loud fan, shutdown under load"
-msgstr "Yük altında yüksek sıcaklık, gürültülü fan, kapanma."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 626
-msgid "pacman keyring / signature error"
-msgstr "pacman anahtar halkası / imza hatası"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 627
-msgid "Invalid sig, unknown key, after long no-update"
-msgstr "Geçersiz imza, bilinmeyen anahtar, uzun süre güncelleme yok."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 647
-msgid "Dependency conflict / broken update"
-msgstr "Bağımlılık çakışması / bozuk güncelleme"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 648
-msgid "Refuses upgrade, partial state, held packages"
-msgstr "Yükseltmeyi reddediyor, kısmi durum, bekletilen paketler"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 664
-msgid "Boot fails / emergency shell / GRUB"
-msgstr "Önyükleme başarısız / acil kabuk / GRUB"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 665
-msgid "Won't boot, drops to shell, GRUB rescue, panic"
-msgstr "Başlatılamıyor, kabuğa düşüyor, GRUB kurtarma, panik"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 685
-msgid "Broken after update / rollback"
-msgstr "Güncelleme / geri alma sonrası bozuldu"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 686
-msgid "Find regressing package, downgrade, snapper rollback"
-msgstr "Geri alma paketi bul, düşür, snapper geri alma"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 707
-msgid "Disk full / root partition"
-msgstr "Disk dolu / kök bölümü"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 708
-msgid "No space, package cache huge, snapshots eat space"
-msgstr "Boş alan yok, paket önbelleği büyük, anlık görüntüler alan tüketiyor."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 730
-msgid "Webcam not detected / black"
-msgstr "Webcam algılanmadı / siyah"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 731
-msgid "No /dev/video, IPU6 stack needed, dark image"
-msgstr "Hayır /dev/video, IPU6 yığını gerekli, karanlık görüntü"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 746
-msgid "Touchpad / gestures"
-msgstr "Dokunmatik yüzey / hareketler"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 747
-msgid "No gestures, wrong driver, palm rejection bad"
-msgstr "Hiçbir jest yok, yanlış sürücü, avuç içi reddi kötü."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 762
-msgid "Printer / scanner"
-msgstr "Yazıcı / tarayıcı"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 763
-msgid "Not detected, queue stuck, IPP-everywhere fails"
-msgstr "Algılandı değil, kuyruk takıldı, IPP-her yerde başarısız oldu."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 781
-msgid "System lag / high load"
-msgstr "Sistem gecikmesi / yüksek yük"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 782
-msgid "UI stutter, CPU peg, swap thrash, OOM"
-msgstr "Kullanıcı arayüzü takılması, CPU sıkışması, takas thrash, OOM"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 797
-msgid "Slow boot"
-msgstr "Yavaş önyükleme"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 798
-msgid "Long boot, service stalls, fsck every time"
-msgstr "Uzun önyükleme, hizmet duraklamaları, her seferinde fsck"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 818
-msgid "Flatpak / Snap app issue"
-msgstr "Flatpak / Snap uygulama sorunu"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 819
-msgid "Won't launch, no perms, wrong theme, no GPU"
-msgstr "Başlatılamıyor, izin yok, yanlış tema, GPU yok"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 836
-msgid "Generic issue (full snapshot)"
-msgstr "Genel sorun (tam anlık görüntü)"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 837
-msgid "Anything not covered — includes full report"
-msgstr "Kapsam dışındaki her şey - tam raporu içerir"
-# 
-# File: big-hardware-info/src/app/__init__.py, line: 123
+"Yükleme süresi doldu. Lütfen internet bağlantınızı kontrol edin ve tekrar "
+"deneyin."
+
+msgid "The curl command was not found. Please install curl."
+msgstr "curl komutu bulunamadı. Lütfen curl paketini kurun."
+
+msgid "Failed to upload the file. Please check your internet connection."
+msgstr "Dosya yüklenemedi. Lütfen internet bağlantınızı kontrol edin."
+
+msgid "The server did not return a valid URL. Please try again."
+msgstr "Sunucu geçerli bir URL döndürmedi. Lütfen tekrar deneyin."
+
+msgid ""
+"The filebin.net service is temporarily under maintenance. Please try again "
+"in a few minutes or use the HTML export option."
+msgstr ""
+"filebin.net hizmeti geçici olarak bakımda. Lütfen birkaç dakika içinde "
+"tekrar deneyin veya HTML dışa aktarma seçeneğini kullanın."
+
+msgid ""
+"The filebin.net server is temporarily unavailable. Please try again later or "
+"use the HTML export option."
+msgstr ""
+"filebin.net sunucusu geçici olarak kullanılamıyor. Lütfen daha sonra tekrar "
+"deneyin veya HTML dışa aktarma seçeneğini kullanın."
+
+msgid ""
+"The filebin.net server returned an unexpected response. Please try again "
+"later or use the HTML export option."
+msgstr ""
+"filebin.net sunucusu beklenmedik bir yanıt döndürdü. Lütfen daha sonra "
+"tekrar deneyin veya HTML dışa aktarma seçeneğini kullanın."
+
+#, python-brace-format
+msgid "{label}:"
+msgstr "{label}:"
+
+msgid ""
+"Upload the hardware report, without serial numbers, MAC or IP addresses, to "
+"filebin.net and print its link"
+msgstr ""
+"Donanım raporunu seri numaraları, MAC ve IP adresleri olmadan filebin.net'e "
+"yükle ve bağlantısını yazdır"
+
+msgid ""
+"Save the hardware report, without serial numbers, MAC or IP addresses, to "
+"FILE"
+msgstr ""
+"Donanım raporunu seri numaraları, MAC ve IP adresleri olmadan DOSYA konumuna "
+"kaydet"
+
+msgid "FILE"
+msgstr "DOSYA"
+
 msgid ""
 "View detailed hardware information and share diagnostic reports.\n"
 "\n"
-"Collect comprehensive system data including CPU, GPU, memory, storage, network, and more. Export "
-"reports to HTML or share online."
+"Collect comprehensive system data including CPU, GPU, memory, storage, "
+"network, and more. Export reports to HTML or share online."
 msgstr ""
 "Ayrıntılı donanım bilgilerini görüntüleyin ve tanı raporlarını paylaşın.\n"
 "\n"
-"CPU, GPU, bellek, depolama, ağ ve daha fazlasını içeren kapsamlı sistem verilerini toplayın. "
-"Raporları HTML formatında dışa aktarın veya çevrimiçi paylaşın."
-# 
-# File: big-hardware-info/src/app/__init__.py, line: 140
+"CPU, GPU, bellek, depolama, ağ ve daha fazlasını içeren kapsamlı sistem "
+"verilerini toplayın. Raporları HTML formatında dışa aktarın veya çevrimiçi "
+"paylaşın."
+
 msgid "Special Thanks"
 msgstr "Özel Teşekkürler"
-# 
-# File: big-hardware-info/src/app/__init__.py, line: 145
-msgid "translator-credits"
-msgstr "çevirmene-kredileri"
-# 
-# File: big-hardware-info/src/big_hardware_info/__init__.py, line: 102
+
 #, python-brace-format
 msgid ""
-"<p>Big Hardware Info {version} - Complete Rewrite:</p><ul><li>Comprehensive hardware "
-"detection</li><li>Export to HTML with modern design</li><li>Online sharing via "
-"filebin.net</li><li>Syntax highlighting for system files</li><li>USB/PCIe device "
-"distinction</li></ul>"
+"<p>Big Hardware Info {version} - Complete Rewrite:</p><ul><li>Comprehensive "
+"hardware detection</li><li>Export to HTML with modern design</li><li>Online "
+"sharing via filebin.net</li><li>Syntax highlighting for system files</"
+"li><li>USB/PCIe device distinction</li></ul>"
 msgstr ""
-"<p>Büyük Donanım Bilgisi {version} - Tam Yeniden Yazım:</p><ul><li>Kapsamlı donanım "
-"tespiti</li><li>Modern tasarımla HTML'ye aktarma</li><li>filebin.net üzerinden çevrimiçi "
-"paylaşım</li><li>Sistem dosyaları için sözdizimi vurgulama</li><li>USB/PCIe cihaz ayrımı</li></ul>"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 54
-msgid "Hardware Report"
-msgstr "Donanım Raporu"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 57
-msgid "Search sections..."
-msgstr "Bölümleri ara..."
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 58
-msgid "Generated:"
-msgstr "Üretilmiş:"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 59
-msgid "Visit BigLinux website"
-msgstr "BigLinux web sitesini ziyaret edin."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 1439
+"<p>Big Hardware Info {version} - Baştan Yeniden Yazıldı:</p><ul><li>Kapsamlı "
+"donanım algılama</li><li>Modern tasarımla HTML'ye aktarma</"
+"li><li>filebin.net üzerinden çevrimiçi paylaşım</li><li>Sistem dosyaları "
+"için sözdizimi vurgulama</li><li>USB/PCIe aygıt ayrımı</li></ul>"
+
+msgid "Summary"
+msgstr "Özet"
+
+msgid "AI Help"
+msgstr "AI Yardımı"
+
+msgid "Processor"
+msgstr "İşlemci"
+
+msgid "Graphics"
+msgstr "Grafik"
+
+msgid "Webcams"
+msgstr "Web Kameraları"
+
+msgid "Motherboard"
+msgstr "Anakart"
+
+msgid "Memory"
+msgstr "Bellek"
+
+msgid "Storage"
+msgstr "Depolama"
+
+msgid "USB Components"
+msgstr "USB Bileşenleri"
+
+msgid "PCI Devices"
+msgstr "PCI Aygıtları"
+
+msgid "Printers"
+msgstr "Yazıcılar"
+
+msgid "Sensors"
+msgstr "Sensörler"
+
+msgid "More Info"
+msgstr "Daha Fazla Bilgi"
+
+msgid "Unknown Device"
+msgstr "Bilinmeyen Aygıt"
+
+msgid "Category"
+msgstr "Kategori"
+
+msgid "Driver"
+msgstr "Sürücü"
+
+msgid "Class ID"
+msgstr "Sınıf Kimliği"
+
+msgid "Bus ID"
+msgstr "Veriyolu Kimliği"
+
+msgid "Chip ID"
+msgstr "Çip Kimliği"
+
+msgid "Rev"
+msgstr "Revizyon"
+
 #, python-format
-msgid ""
-"%(n)d ready prompts for common Linux desktop issues. Open the list, copy one, paste into your "
-"chatbot. Replies in %(lang)s; MAC, IP, UUID, serial and hostname are removed before sharing."
-msgstr ""
-"%(n)d yaygın Linux masaüstü sorunları için hazır istemler. Listeyi açın, birini kopyalayın, sohbet "
-"botunuza yapıştırın. Yanıtlar %(lang)s dilindedir; MAC, IP, UUID, seri numarası ve ana bilgisayar "
-"adı paylaşmadan önce kaldırılır."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 1449
-msgid "Copied"
-msgstr "Kopyalandı"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 1449
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 1105
-msgid "No graphics devices found"
-msgstr "Grafik aygıtı bulunamadı"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 1459
-msgid "No storage drives found"
-msgstr "Depolama sürücüleri bulunamadı."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 1615
-msgid "Disk Partitions"
-msgstr "Disk Bölümleri"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 1840
-msgid "No network interfaces found"
-msgstr "Ağ arayüzü bulunamadı"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2054
-msgid "No Bluetooth devices found"
-msgstr "Bluetooth cihazı bulunamadı."
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2215
-msgid "No PCI devices found"
-msgstr "Hiçbir PCI cihazı bulunamadı."
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2334
-msgid "No webcams found"
-msgstr "Webcam bulunamadı."
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2479
-# File: big-hardware-info/src/app/ui/sections.py, line: 359
-msgid "No sensors detected"
-msgstr "Sensörler tespit edilmedi."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2599
-msgid "Package Repositories"
-msgstr "Paket Depoları"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2607
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2609
+msgid "%(cores)s cores, %(threads)s threads"
+msgstr "%(cores)s çekirdek, %(threads)s iş parçacığı"
+
+#, python-format
+msgid "%(base)s/%(boost)s MHz (base/boost)"
+msgstr "%(base)s/%(boost)s MHz (temel/boost)"
+
+#, python-format
+msgid "Max: %s MHz"
+msgstr "Maks: %s MHz"
+
+msgid "Cores"
+msgstr "Çekirdekler"
+
+msgid "Architecture"
+msgstr "Mimari"
+
+msgid "Bits"
+msgstr "Bit"
+
+msgid "Speed"
+msgstr "Hız"
+
+msgid "Generation"
+msgstr "Nesil"
+
+msgid "Process"
+msgstr "Üretim Süreci"
+
+msgid "Built"
+msgstr "Üretim"
+
+msgid "Scaling"
+msgstr "Ölçekleme"
+
+msgid "Type"
+msgstr "Tür"
+
+msgid "Family"
+msgstr "Aile"
+
+msgid "Model ID"
+msgstr "Model Kimliği"
+
+msgid "Stepping"
+msgstr "Stepping"
+
+msgid "Microcode"
+msgstr "Mikrokod"
+
+msgid "Shared"
+msgstr "Paylaşımlı"
+
+msgid "Vendor"
+msgstr "Tedarikçi"
+
+msgid "Driver Version"
+msgstr "Sürücü Sürümü"
+
+msgid "Video Memory"
+msgstr "Video Belleği"
+
+msgid "Active Ports"
+msgstr "Etkin Portlar"
+
+msgid "Empty Ports"
+msgstr "Boş Portlar"
+
+msgid "Monitor"
+msgstr "Monitör"
+
+msgid "Model"
+msgstr "Model"
+
+msgid "Resolution"
+msgstr "Çözünürlük"
+
+msgid "Refresh Rate"
+msgstr "Yenileme Hızı"
+
+msgid "Diagonal"
+msgstr "Köşegen"
+
+msgid "Aspect Ratio"
+msgstr "En-Boy Oranı"
+
+msgid "Gamma"
+msgstr "Gamma"
+
+msgid "Built Year"
+msgstr "Yapım Yılı"
+
+msgid "Max Resolution"
+msgstr "Maksimum Çözünürlük"
+
+msgid "Min Resolution"
+msgstr "Minimum Çözünürlük"
+
+msgid "Serial"
+msgstr "Seri numarası"
+
+msgid "Mapped"
+msgstr "Çıkış"
+
+msgid "Version"
+msgstr "Sürüm"
+
+msgid "Layers"
+msgstr "Katmanlar"
+
+msgid "Device"
+msgstr "Aygıt"
+
+msgid "Device Type"
+msgstr "Aygıt Türü"
+
+msgid "Display Server"
+msgstr "Görüntü Sunucusu"
+
+msgid "With"
+msgstr "İle"
+
+msgid "Compositor"
+msgstr "Kompozitör"
+
+msgid "Driver Loaded"
+msgstr "Yüklü Sürücü"
+
+msgid "Compatibility"
+msgstr "Uyumluluk"
+
+msgid "GLX Version"
+msgstr "GLX Sürümü"
+
+msgid "Direct Render"
+msgstr "Doğrudan İşleme"
+
+msgid "Renderer"
+msgstr "İşleyici"
+
+msgid "Platforms"
+msgstr "Platformlar"
+
+msgid "Capacity"
+msgstr "Kapasite"
+
+msgid "Modules"
+msgstr "Modüller"
+
+msgid "Slots"
+msgstr "Yuvalar"
+
+msgid "Max Module Size"
+msgstr "Maksimum Modül Boyutu"
+
+#, python-format
+msgid "%(actual)s (Spec: %(spec)s)"
+msgstr "%(actual)s (Spesifikasyon: %(spec)s)"
+
+msgid "Unknown"
+msgstr "Bilinmiyor"
+
+msgid "Slot"
+msgstr "Yuva"
+
+msgid "Volts"
+msgstr "Volt"
+
+msgid "Manufacturer"
+msgstr "Üretici"
+
+msgid "Part Number"
+msgstr "Parça Numarası"
+
+msgid "Swappiness"
+msgstr "Swappiness"
+
+msgid "Cache Pressure"
+msgstr "Önbellek Baskısı"
+
+msgid "ZSwap"
+msgstr "ZSwap"
+
+msgid "Compressor"
+msgstr "Sıkıştırıcı"
+
+msgid "Swap"
+msgstr "Takas"
+
+msgid "Priority"
+msgstr "Öncelik"
+
+msgid "Compression"
+msgstr "Sıkıştırma"
+
+msgid "Lanes"
+msgstr "Hatlar"
+
+msgid "Temp"
+msgstr "Sıcaklık"
+
+msgid "Firmware"
+msgstr "Donanım yazılımı"
+
+msgid "Hostname"
+msgstr "Ana bilgisayar adı"
+
+msgid "Window Manager"
+msgstr "Pencere Yöneticisi"
+
+msgid "Shell"
+msgstr "Kabuk"
+
+msgid "Init System"
+msgstr "Init Sistemi"
+
+msgid "Session Type"
+msgstr "Oturum Türü"
+
+msgid "Display Manager"
+msgstr "Ekran Yöneticisi"
+
+msgid "Processes"
+msgstr "Süreçler"
+
+msgid "Packages"
+msgstr "Paketler"
+
+msgid "CPU Usage"
+msgstr "CPU Kullanımı"
+
+msgid "BIOS Vendor"
+msgstr "BIOS Tedarikçisi"
+
+msgid "BIOS Version"
+msgstr "BIOS Sürümü"
+
+msgid "BIOS Date"
+msgstr "BIOS Tarihi"
+
+msgid "Board Serial"
+msgstr "Anakart Seri Numarası"
+
+msgid "Charging"
+msgstr "Şarj oluyor"
+
+msgid "Discharging"
+msgstr "Boşalıyor"
+
+msgid "Full"
+msgstr "Dolu"
+
+msgid "Not charging"
+msgstr "Şarj olmuyor"
+
+msgid "Condition"
+msgstr "Sağlık"
+
+msgid "Cycles"
+msgstr "Döngü Sayısı"
+
+msgid "Voltage"
+msgstr "Gerilim"
+
+msgid "Min Voltage"
+msgstr "Min Gerilim"
+
+msgid "Unknown Audio Device"
+msgstr "Bilinmeyen Ses Aygıtı"
+
+msgid "Unknown Network Device"
+msgstr "Bilinmeyen Ağ Aygıtı"
+
+msgid "Interface"
+msgstr "Arayüz"
+
+msgid "Unknown Bluetooth Device"
+msgstr "Bilinmeyen Bluetooth Aygıtı"
+
+msgid "Class"
+msgstr "Sınıf"
+
+msgid "Mode"
+msgstr "Mod"
+
+msgid "Ports"
+msgstr "Portlar"
+
+msgid "Power"
+msgstr "Güç"
+
+msgid "Device ID"
+msgstr "Aygıt Kimliği"
+
+msgid "Bus"
+msgstr "Veriyolu"
+
+msgid "Format"
+msgstr "Biçim"
+
+msgid "Colorspace"
+msgstr "Renk alanı"
+
+msgid "Max FPS"
+msgstr "Maks FPS"
+
 msgid "No SDIO devices detected"
-msgstr "SDIO aygıtları tespit edilmedi."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2635
+msgstr "SDIO aygıtı algılanmadı"
+
 msgid "SDIO"
 msgstr "SDIO"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2665
+
 msgid "Mhwd driver"
 msgstr "Mhwd sürücüsü"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2667
+
 msgid "Mhwd kernel"
 msgstr "Mhwd çekirdeği"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2672
+
 msgid "Cmdline"
-msgstr "Komut satırı"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2687
+msgstr "Çekirdek Komut Satırı"
+
 msgid "ACPI Interrupts"
-msgstr "ACPI Kesintileri"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2693
+msgstr "ACPI Kesmeleri"
+
 msgid "dmesg (errors)"
 msgstr "dmesg (hatalar)"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2697
+
 msgid "journalctl (errors)"
 msgstr "journalctl (hatalar)"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2675
-msgid "No additional information available"
-msgstr "Ekstra bilgi mevcut değil."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 54
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 116
+
+msgid "Collecting Administrator Data"
+msgstr "Yönetici Verileri Toplanıyor"
+
+msgid "Reading the hardware details only the administrator can see..."
+msgstr "Yalnızca yöneticinin görebildiği donanım ayrıntıları okunuyor..."
+
+msgid "Hide"
+msgstr "Gizle"
+
+msgid "Failed to collect admin data"
+msgstr "Yönetici verileri toplanamadı"
+
+msgid "Could not collect the data that needs administrator access."
+msgstr "Yönetici erişimi gerektiren veriler toplanamadı."
+
+msgid "Close"
+msgstr "Kapat"
+
+msgid "Admin Access Unavailable"
+msgstr "Yönetici Erişimi Kullanılamıyor"
+
+msgid "The pkexec command is not available on this system."
+msgstr "pkexec komutu bu sistemde mevcut değil."
+
+msgid "OK"
+msgstr "Tamam"
+
+msgid "Copy to clipboard"
+msgstr "Panoya kopyala"
+
+msgid "Copied to clipboard"
+msgstr "Panoya kopyalandı"
+
+msgid "Copy device info"
+msgstr "Aygıt bilgilerini kopyala"
+
+msgid "Share Report Online"
+msgstr "Raporu Çevrimiçi Paylaş"
+
 msgid ""
-"The filebin.net service is temporarily under maintenance. Please try again in a few minutes or use "
-"the HTML export option."
+"Your hardware report will be uploaded to filebin.net, a public file hosting "
+"service.\n"
+"\n"
+"The generated link will be publicly accessible for 6 days."
 msgstr ""
-"filebin.net hizmeti geçici olarak bakımda. Lütfen birkaç dakika içinde tekrar deneyin veya HTML "
-"dışa aktarma seçeneğini kullanın."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 61
+"Donanım raporunuz filebin.net'e, halka açık bir dosya barındırma hizmetine "
+"yüklenecektir.\n"
+"\n"
+"Oluşturulan bağlantı 6 gün boyunca herkese açık olarak erişilebilir "
+"olacaktır."
+
+msgid "Export Hardware Report"
+msgstr "Donanım Raporunu Dışa Aktar"
+
+msgid "Your hardware report will be saved as an HTML file."
+msgstr "Donanım raporunuz bir HTML dosyası olarak kaydedilecektir."
+
 msgid ""
-"The filebin.net server is temporarily unavailable. Please try again later or use the HTML export "
-"option."
+"Sensitive data (serial numbers, MAC addresses) can be included. For privacy, "
+"it's recommended to exclude them when sharing."
 msgstr ""
-"filebin.net sunucusu geçici olarak kullanılamıyor. Lütfen daha sonra tekrar deneyin veya HTML dışa "
-"aktarma seçeneğini kullanın."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 68
-msgid "Failed to upload the file. Please check your internet connection."
-msgstr "Dosya yüklenemedi. Lütfen internet bağlantınızı kontrol edin."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 106
-msgid "The server did not return a valid URL. Please try again."
-msgstr "Sunucu geçerli bir URL döndürmedi. Lütfen tekrar deneyin."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 121
+"Hassas veriler (seri numaraları, MAC adresleri) dahil edilebilir. Gizlilik "
+"için, paylaşırken bunların hariç tutulması önerilir."
+
+msgid "Include sensitive information"
+msgstr "Hassas bilgileri dahil et"
+
+msgid "Cancel"
+msgstr "İptal"
+
+msgid "Share"
+msgstr "Paylaş"
+
+msgid "Export"
+msgstr "Dışa Aktar"
+
+msgid "HTML files"
+msgstr "HTML dosyaları"
+
+msgid "Uploading Report"
+msgstr "Rapor Yükleniyor"
+
+msgid "Generating and uploading your hardware report..."
+msgstr "Donanım raporunuz oluşturuluyor ve yükleniyor..."
+
+msgid "Nothing Was Shared"
+msgstr "Hiçbir Şey Paylaşılmadı"
+
+msgid "Report Uploaded Successfully"
+msgstr "Rapor Başarıyla Yüklendi"
+
+msgid "Your report has been uploaded. The link is available for 6 days."
+msgstr "Raporunuz yüklendi. Bağlantı 6 gün boyunca kullanılabilir."
+
+msgid "Copy URL to clipboard"
+msgstr "URL'yi panoya kopyala"
+
+msgid "Tip: Click the copy button or select the URL to copy it."
+msgstr "İpucu: Kopyala düğmesine tıklayın veya URL'yi seçerek kopyalayın."
+
+msgid "Open in Browser"
+msgstr "Tarayıcıda Aç"
+
+msgid "Upload Failed"
+msgstr "Yükleme Başarısız"
+
 msgid ""
-"The filebin.net server returned an unexpected response. Please try again later or use the HTML "
-"export option."
+"Could not upload the report:\n"
+"\n"
 msgstr ""
-"filebin.net sunucusu beklenmedik bir yanıt döndürdü. Lütfen daha sonra tekrar deneyin veya HTML "
-"dışa aktarma seçeneğini kullanın."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 137
-msgid "Invalid response from server. Please try again."
-msgstr "Sunucudan geçersiz yanıt. Lütfen tekrar deneyin."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 143
-msgid "Upload timed out. Please check your internet connection and try again."
-msgstr "Yükleme süresi doldu. Lütfen internet bağlantınızı kontrol edin ve tekrar deneyin."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 148
-msgid "The curl command was not found. Please install curl."
-msgstr "Curl komutu bulunamadı. Lütfen curl'ü yükleyin."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 154
-msgid "Upload error: {}"
-msgstr "Yükleme hatası: {}"
+"Rapor yüklenemedi:\n"
+"\n"
+
+msgid "Exporting Report"
+msgstr "Rapor Dışa Aktarılıyor"
+
+msgid "Collecting the hardware data and writing the report..."
+msgstr "Donanım verileri toplanıyor ve rapor yazılıyor..."
+
+msgid "Export Failed"
+msgstr "Dışa Aktarma Başarısız"
+
+msgid ""
+"Could not export the report:\n"
+"\n"
+msgstr ""
+"Rapor dışa aktarılamadı:\n"
+"\n"
+
+msgid "Report Exported"
+msgstr "Rapor Dışa Aktarıldı"
+
+msgid ""
+"Report saved successfully to:\n"
+"\n"
+msgstr ""
+"Rapor başarıyla kaydedildi:\n"
+"\n"
+
+#, python-format
+msgid "About %s"
+msgstr "%s Hakkında"
+
+msgid "Categories"
+msgstr "Kategoriler"
+
+msgid "Refresh hardware information (Ctrl+R)"
+msgstr "Donanım bilgilerini yenile (Ctrl+R)"
+
+msgid "Collect restricted data (requires admin)"
+msgstr "Kısıtlı verileri topla (yönetici gerektirir)"
+
+msgid "Search..."
+msgstr "Ara..."
+
+msgid "Export Report"
+msgstr "Raporu Dışa Aktar"
+
+msgid "Share Online"
+msgstr "Çevrimiçi Paylaş"
+
+msgid "About"
+msgstr "Hakkında"
+
+msgid "Main Menu"
+msgstr "Ana Menü"
+
+msgid "Collecting hardware information..."
+msgstr "Donanım bilgileri toplanıyor..."
+
+msgid "Could not collect hardware information"
+msgstr "Donanım bilgileri toplanamadı"
+
+msgid "Failed to open browser"
+msgstr "Tarayıcı açılamadı"
+
+msgid "Requires Administrator"
+msgstr "Yönetici Yetkisi Gerektirir"
+
+#, python-brace-format
+msgid "Click to run as administrator and show {field}"
+msgstr "Yönetici olarak çalıştırıp {field} bilgisini göstermek için tıklayın"
+
+msgid "Administrator Access Required"
+msgstr "Yönetici Erişimi Gerekiyor"
+
+msgid ""
+"Some hardware information requires administrator privileges to access. Do "
+"you want to reload with elevated access?"
+msgstr ""
+"Bazı donanım bilgilerine erişmek için yönetici ayrıcalıkları gereklidir. "
+"Yükseltilmiş erişimle yeniden yüklemek ister misiniz?"
+
+msgid "Reload as Admin"
+msgstr "Yönetici Olarak Yeniden Yükle"
+
+msgid "Copy category data to clipboard"
+msgstr "Kategori verilerini panoya kopyala"
+
+#, python-format
+msgid "Show prompt list (%d available)"
+msgstr "İstem listesini göster (%d mevcut)"
+
+msgid "AI Help: ready prompts"
+msgstr "AI Yardımı: Hazır İstemler"
+
+#, python-format
+msgid ""
+"%(n)d ready prompts for common Linux desktop issues (Wi-Fi, suspend, GPU, "
+"audio, updates…). Click a row to review and copy. Replies in %(lang)s; "
+"sensitive data (MAC, IP, serial) is removed before sharing."
+msgstr ""
+"Yaygın Linux masaüstü sorunları için %(n)d hazır istem (Wi-Fi, askıya alma, "
+"GPU, ses, güncellemeler…). İncelemek ve kopyalamak için bir satıra tıklayın. "
+"Yanıtlar %(lang)s dilinde istenir; hassas veriler (MAC, IP, seri numarası) "
+"paylaşılmadan önce kaldırılır."
+
+msgid "Filter prompts (e.g. wifi, suspend, nvidia, pacman)…"
+msgstr "İstemleri filtrele (örn. wifi, askıya alma, nvidia, pacman)…"
+
+msgid "Copy prompt to clipboard"
+msgstr "İstemi panoya kopyala"
+
+msgid "Open editor / preview"
+msgstr "Düzenleyiciyi / önizlemeyi aç"
+
+#, python-format
+msgid "Edit the <fill in> placeholders, then press Copy. Reply in %(lang)s."
+msgstr ""
+"<fill in> yer tutucularını düzenleyin, ardından Kopyala'ya basın. Yanıt "
+"dili: %(lang)s."
+
+msgid "Reset"
+msgstr "Sıfırla"
+
+msgid "Restore the original template"
+msgstr "Orijinal şablonu geri yükle"
+
+msgid "Copy"
+msgstr "Kopyala"
+
+msgid "No motherboard information available"
+msgstr "Anakart bilgisi mevcut değil"
+
+msgid "Hardware Devices"
+msgstr "Donanım Aygıtları"
+
+msgid "Configure printers in System Settings"
+msgstr "Sistem Ayarlarında yazıcıları yapılandırın"
+
+msgid ""
+"Save a complete HTML report of your hardware to share with support or keep "
+"for reference."
+msgstr ""
+"Destek ekibiyle paylaşmak veya başvuru için saklamak üzere donanımınızın "
+"eksiksiz HTML raporunu kaydedin."
+
+msgid ""
+"Upload your hardware report to get a shareable link for forums or support "
+"tickets."
+msgstr ""
+"Donanım raporunuzu yükleyerek forumlar veya destek talepleri için "
+"paylaşılabilir bir bağlantı alın."
+
+msgid "Usage"
+msgstr "Kullanım"
+
+msgid "No system information available"
+msgstr "Sistem bilgisi mevcut değil"
+
+#, python-brace-format
+msgid "{count} port"
+msgid_plural "{count} ports"
+msgstr[0] "{count} port"
+
+#, python-format
+msgid "Driver: %s"
+msgstr "Sürücü: %s"
+
+#, python-format
+msgid "Search Results for \"%s\""
+msgstr "“%s” İçin Arama Sonuçları"
+
+msgid "System Memory"
+msgstr "Sistem Belleği"
+
+msgid "System Information"
+msgstr "Sistem Bilgisi"
+
+#, python-format
+msgid "Interface: %s"
+msgstr "Arayüz: %s"
+
+#, python-format
+msgid "Size: %s"
+msgstr "Boyut: %s"
+
+msgid "Distribution"
+msgstr "Dağıtım"
+
+#, python-format
+msgid "Kernel: %s"
+msgstr "Çekirdek: %s"
+
+msgid "No results found"
+msgstr "Sonuç bulunamadı"
+
+msgid "Try a different search term"
+msgstr "Farklı bir arama terimi deneyin"
+
+msgid "Copy content to clipboard"
+msgstr "İçeriği panoya kopyala"
+
+#, python-format
+msgid "... %d more line hidden"
+msgid_plural "... %d more lines hidden"
+msgstr[0] "... %d satır daha gizlendi"
+
+msgid "Show all"
+msgstr "Tümünü göster"
+
+msgid "Show less"
+msgstr "Daha az göster"
+
+#, python-format
+msgid "Showing all %d line"
+msgid_plural "Showing all %d lines"
+msgstr[0] "%d satırın tümü gösteriliyor"
+
+msgid "No audio information available"
+msgstr "Ses bilgisi mevcut değil"
+
+msgid "No CPU information available"
+msgstr "CPU bilgisi mevcut değil"
+
+msgid "Copy CPU info"
+msgstr "CPU bilgilerini kopyala"
+
+msgid "No disk information available"
+msgstr "Disk bilgisi mevcut değil"
+
+msgid "No GPU information available"
+msgstr "GPU bilgisi mevcut değil"
+
+msgid "No memory information available"
+msgstr "Bellek bilgisi mevcut değil"
+
+msgid "Total Memory"
+msgstr "Toplam Bellek"
+
+msgid "Copy memory info"
+msgstr "Bellek bilgilerini kopyala"
+
+#, python-brace-format
+msgid "{percent}% in use"
+msgstr "%{percent} kullanımda"
+
+msgid "No network information available"
+msgstr "Ağ bilgisi mevcut değil"
+
+#, python-brace-format
+msgid "{device} on the Linux Hardware Database"
+msgstr "Linux Donanım Veritabanında {device}"
+
+#, python-brace-format
+msgid "Fan {number}"
+msgstr "Fan {number}"
+
+#, python-brace-format
+msgid "{days} day, {hours} h {minutes} min"
+msgid_plural "{days} days, {hours} h {minutes} min"
+msgstr[0] "{days} gün, {hours} sa {minutes} dk"
+
+#, python-brace-format
+msgid "{hours} h {minutes} min"
+msgstr "{hours} sa {minutes} dk"
+
+msgid "The inxi command was not found. Install the inxi package."
+msgstr "inxi komutu bulunamadı. inxi paketini kurun."
+
+msgid "inxi did not return the hardware information."
+msgstr "inxi donanım bilgilerini döndürmedi."
+
+#, python-brace-format
+msgid "{bits} bit"
+msgstr "{bits} bit"
+
+#, python-brace-format
+msgid "Copy {protocol} address"
+msgstr "{protocol} adresini kopyala"
