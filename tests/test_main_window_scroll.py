@@ -164,3 +164,32 @@ def test_category_leaves_search(tmp_path, monkeypatch: pytest.MonkeyPatch) -> No
     _run_window(tmp_path, monkeypatch, start)
 
     assert result["offset"] == pytest.approx(-8, abs=1)
+
+
+def test_failed_refresh_keeps_sections(
+    tmp_path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from gi.repository import GLib
+
+    result: dict[str, object] = {}
+
+    def start(app, window) -> None:
+        window._on_collection_failed("inxi timed out")
+
+        def check() -> bool:
+            try:
+                result["sections"] = set(window.section_widgets)
+                result["shown"] = all(
+                    widget.get_parent() is window.content_container
+                    for widget in window.section_widgets.values()
+                )
+            finally:
+                app.quit()
+            return False
+
+        GLib.timeout_add(300, check)
+
+    _run_window(tmp_path, monkeypatch, start)
+
+    assert {"machine", "sensors"} <= result["sections"]
+    assert result["shown"]

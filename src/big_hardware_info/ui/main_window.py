@@ -267,7 +267,11 @@ class MainWindow(Adw.ApplicationWindow):
 
     def _on_collection_failed(self, message: str) -> bool:
         self._collecting = False
-        self._clear_content()
+        # A failed refresh keeps showing what the last collection found.
+        if self.hardware_data:
+            self._update_content()
+        else:
+            self._clear_content()
         dialog = Adw.AlertDialog(
             heading=_("Could not collect hardware information"), body=message
         )
@@ -438,11 +442,15 @@ class MainWindow(Adw.ApplicationWindow):
     def _on_root_access_clicked(self, button) -> None:
         self._admin_controller.collect(button)
 
+    # Until the first collection ends there is nothing to report; the window
+    # shows its progress meanwhile.
     def _on_export_clicked(self, _button) -> None:
-        dialogs.show_privacy_export_dialog(self, is_upload=False)
+        if self.hardware_data:
+            dialogs.show_privacy_export_dialog(self, is_upload=False)
 
     def _on_share_clicked(self, _button) -> None:
-        dialogs.show_privacy_export_dialog(self, is_upload=True)
+        if self.hardware_data:
+            dialogs.show_privacy_export_dialog(self, is_upload=True)
 
     def _merge_admin_data(self, admin_data: dict[str, object]) -> None:
         """Fill the fields only root can read; a running collection merges them when it ends."""
