@@ -44,11 +44,11 @@ class SectionRenderer(ABC):
 
     def copy_to_clipboard(self, text: str) -> None:
         """Copy text to clipboard with feedback."""
-        self.window._copy_text_to_clipboard(text)
+        self.window.copy_text_to_clipboard(text)
 
     def open_url(self, url: str) -> None:
         """Open URL in default browser."""
-        self.window._open_url(url)
+        self.window.open_url(url)
 
     def show_no_data(self, message: str) -> None:
         """Show a no-data message."""
@@ -93,4 +93,4 @@ class SectionRenderer(ABC):
 
     def create_superuser_widget(self, field_name: str) -> Gtk.Widget:
         """Create a widget indicating superuser requirement."""
-        return self.window._create_superuser_required_widget(field_name)
+        return self.window.create_superuser_required_widget(field_name)

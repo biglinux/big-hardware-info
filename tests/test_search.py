@@ -51,7 +51,7 @@ class _Window:
         self.hardware_data = DATA
         self.content_container = Gtk.Box()
 
-    def _clear_content(self) -> None:
+    def clear_content(self) -> None:
         while child := self.content_container.get_first_child():
             self.content_container.remove(child)
 

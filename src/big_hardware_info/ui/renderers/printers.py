@@ -37,7 +37,7 @@ class PrintersRenderer(SectionRenderer):
             self._render_printer_card(printer, printer_data.get("default", ""))
 
         if raw:
-            self.window._add_terminal_block(_("Printer Details"), raw)
+            self.window.add_terminal_block(_("Printer Details"), raw)
 
     def _render_empty_state(self) -> None:
         """Render empty state when no printers found."""

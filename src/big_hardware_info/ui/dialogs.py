@@ -346,7 +346,7 @@ def _show_share_success_dialog(window: Adw.ApplicationWindow, url: str) -> None:
     def on_response(dlg: Adw.AlertDialog, response: str) -> None:
         dlg.close()
         if response == "open":
-            window._open_url(url)
+            window.open_url(url)
 
     dialog.connect("response", on_response)
     dialog.present(window)
@@ -442,7 +442,7 @@ def _on_export_complete(
     def on_response(dlg: Adw.AlertDialog, response: str) -> None:
         dlg.close()
         if response == "open":
-            window._open_file(destination)
+            window.open_file(destination)
 
     dialog.connect("response", on_response)
     dialog.present(window)

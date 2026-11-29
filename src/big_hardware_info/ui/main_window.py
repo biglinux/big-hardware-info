@@ -224,7 +224,7 @@ class MainWindow(Adw.ApplicationWindow):
         return row
 
     # Content rendering
-    def _clear_content(self) -> None:
+    def clear_content(self) -> None:
         """Remove every child from the main content container."""
         child = self.content_container.get_first_child()
         while child is not None:
@@ -234,7 +234,7 @@ class MainWindow(Adw.ApplicationWindow):
 
     def _show_loading(self) -> None:
         """Replace content with a centered spinner + progress label."""
-        self._clear_content()
+        self.clear_content()
 
         spinner_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16)
         spinner_box.set_halign(Gtk.Align.CENTER)
@@ -285,9 +285,9 @@ class MainWindow(Adw.ApplicationWindow):
         self._collecting = False
         # A failed refresh keeps showing what the last collection found.
         if self.hardware_data:
-            self._update_content()
+            self.update_content()
         else:
-            self._clear_content()
+            self.clear_content()
         dialog = Adw.AlertDialog(
             heading=_("Could not collect hardware information"), body=message
         )
@@ -308,22 +308,22 @@ class MainWindow(Adw.ApplicationWindow):
         for name in ("export", "share"):
             self.lookup_action(name).set_enabled(True)
         logger.info("Hardware data collection complete")
-        self._update_content()
+        self.update_content()
         return False
 
-    def _refresh_data(self) -> None:
+    def refresh_data(self) -> None:
         """Refresh hardware data, preserving the current scroll position."""
         if self._collecting:
             return
         self._save_scroll_anchor()
         self._start_data_collection()
 
-    def _update_content(self) -> None:
+    def update_content(self) -> None:
         """Render every section into the main content container."""
         if getattr(self, "content_container", None) is None:
             return
 
-        self._clear_content()
+        self.clear_content()
         self.section_widgets = {}
 
         if not self.hardware_data:
@@ -455,7 +455,7 @@ class MainWindow(Adw.ApplicationWindow):
         GLib.idle_add(scroll_to_section)
 
     def _on_refresh_clicked(self, _button) -> None:
-        self._refresh_data()
+        self.refresh_data()
 
     def _on_root_access_clicked(self, button) -> None:
         self._admin_controller.collect(button)
@@ -467,14 +467,14 @@ class MainWindow(Adw.ApplicationWindow):
             return
         self.hardware_data = merge_root_data(self.hardware_data, admin_data)
         self._save_scroll_anchor()
-        self._update_content()
+        self.update_content()
 
-    # Helpers used by renderers
-    def _open_url(self, url: str) -> None:
+    # Used by the section renderers and dialogs
+    def open_url(self, url: str) -> None:
         """Open ``url`` in the default browser, raised above this window."""
         Gtk.UriLauncher.new(url).launch(self, None, self._on_launch_finished)
 
-    def _open_file(self, file: Gio.File) -> None:
+    def open_file(self, file: Gio.File) -> None:
         """Open file in its default application."""
         launcher = Gtk.FileLauncher.new(file)
         launcher.launch(self, None, self._on_launch_finished)
@@ -492,18 +492,16 @@ class MainWindow(Adw.ApplicationWindow):
             dialog.add_response("close", _("Close"))
             dialog.present(self)
 
-    def _copy_text_to_clipboard(self, text: str) -> None:
+    def copy_text_to_clipboard(self, text: str) -> None:
         """Copy raw text to the clipboard; the copy button confirms it."""
         Gdk.Display.get_default().get_clipboard().set(text)
 
-    def _add_terminal_block(self, title: str, text: str) -> None:
+    def add_terminal_block(self, title: str, text: str) -> None:
         """Append a monospace terminal block widget to the container."""
-        widget = create_terminal_block(
-            title, text, on_copy=self._copy_text_to_clipboard
-        )
+        widget = create_terminal_block(title, text, on_copy=self.copy_text_to_clipboard)
         self.content_container.append(widget)
 
-    def _create_superuser_required_widget(self, field_name: str) -> Gtk.Widget:
+    def create_superuser_required_widget(self, field_name: str) -> Gtk.Widget:
         """Create the "Requires Administrator" button.
 
         Clicking it opens a confirmation dialog and, on accept, runs the

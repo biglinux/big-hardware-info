@@ -45,22 +45,22 @@ def _rendered(renderer_class) -> SectionRenderFn:
 
 
 def _render_cpu(window) -> None:
-    view = CpuSectionView(copy_text_callback=window._copy_text_to_clipboard)
+    view = CpuSectionView(copy_text_callback=window.copy_text_to_clipboard)
     view.render(window.hardware_data.get("cpu", {}) or {})
     window.content_container.append(view)
 
 
 def _render_gpu(window) -> None:
     view = GpuSectionView(
-        open_url_callback=window._open_url,
-        copy_text_callback=window._copy_text_to_clipboard,
+        open_url_callback=window.open_url,
+        copy_text_callback=window.copy_text_to_clipboard,
     )
     view.render(window.hardware_data.get("gpu", {}) or {})
     window.content_container.append(view)
 
 
 def _render_memory(window) -> None:
-    view = MemorySectionView(copy_text_callback=window._copy_text_to_clipboard)
+    view = MemorySectionView(copy_text_callback=window.copy_text_to_clipboard)
     view.set_disk_data(window.hardware_data.get("disk", {}) or {})
     view.render(window.hardware_data.get("memory", {}) or {})
     window.content_container.append(view)
@@ -68,8 +68,8 @@ def _render_memory(window) -> None:
 
 def _render_audio(window) -> None:
     view = AudioSectionView(
-        open_url_callback=window._open_url,
-        copy_text_callback=window._copy_text_to_clipboard,
+        open_url_callback=window.open_url,
+        copy_text_callback=window.copy_text_to_clipboard,
     )
     audio_data = window.hardware_data.get("audio", {}) or {}
     view.render(audio_data)
@@ -78,8 +78,8 @@ def _render_audio(window) -> None:
 
 def _render_network(window) -> None:
     view = NetworkSectionView(
-        open_url_callback=window._open_url,
-        copy_text_callback=window._copy_text_to_clipboard,
+        open_url_callback=window.open_url,
+        copy_text_callback=window.copy_text_to_clipboard,
     )
     net_data = window.hardware_data.get("network", {}) or {}
     view.render(net_data)
@@ -87,7 +87,7 @@ def _render_network(window) -> None:
 
 
 def _render_disk(window) -> None:
-    view = DiskSectionView(copy_text_callback=window._copy_text_to_clipboard)
+    view = DiskSectionView(copy_text_callback=window.copy_text_to_clipboard)
     disk_data = window.hardware_data.get("disk", {}) or {}
     view.render(disk_data)
     window.content_container.append(view)

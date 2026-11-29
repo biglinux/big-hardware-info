@@ -52,14 +52,14 @@ class SearchHandler:
         if search_text:
             self.show_global_results(search_text)
         else:
-            self.window._update_content()
+            self.window.update_content()
 
     def show_global_results(self, search_text: str):
         """Search across all hardware data and show unified results."""
         if not self.hardware_data:
             return
 
-        self.window._clear_content()
+        self.window.clear_content()
         self._append_results_header(_('Search Results for "%s"') % search_text)
 
         results_found = False
