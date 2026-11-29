@@ -41,6 +41,7 @@ class HardwareSectionView(Gtk.Box):
         device: dict[str, Any],
         open_url: Callable[[str], None] | None,
         *badges: Gtk.Widget,
+        item: Callable[[str, str], Gtk.Widget] | None = None,
     ) -> Gtk.Box:
         """A device card: title, badges, info and copy buttons, two columns."""
         return ui.device_card(
@@ -53,6 +54,7 @@ class HardwareSectionView(Gtk.Box):
             ),
             open_url=open_url,
             badges=badges,
+            item=item,
         )
 
     def create_section_title(self, title: str) -> Gtk.Label:
