@@ -127,9 +127,6 @@ class MainWindow(Adw.ApplicationWindow):
         self.category_list = Gtk.ListBox()
         self.category_list.set_selection_mode(Gtk.SelectionMode.SINGLE)
         self.category_list.add_css_class("navigation-sidebar")
-        self.category_list.connect("row-selected", self._on_category_selected)
-        # Clicking the row already selected scrolls back to its section too.
-        self.category_list.connect("row-activated", self._on_category_selected)
 
         for cat_id, cat_info in CATEGORIES.items():
             self.category_list.append(self._create_category_row(cat_id, cat_info))
@@ -137,6 +134,11 @@ class MainWindow(Adw.ApplicationWindow):
         first_row = self.category_list.get_row_at_index(0)
         if first_row is not None:
             self.category_list.select_row(first_row)
+        # Connected after the first selection, which only marks the row: the
+        # content it would scroll is not built yet.
+        self.category_list.connect("row-selected", self._on_category_selected)
+        # Clicking the row already selected scrolls back to its section too.
+        self.category_list.connect("row-activated", self._on_category_selected)
 
         scroll.set_child(self.category_list)
         toolbar.set_content(scroll)
