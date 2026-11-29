@@ -100,7 +100,7 @@ class BigHardwareInfoApplication(Adw.Application):
         self, _action: Gio.SimpleAction, _param: GLib.Variant | None
     ) -> None:
         if self.window:
-            self.window.refresh_data()
+            self.window._refresh_data()
 
     def _on_about(self, _action: Gio.SimpleAction, _param: GLib.Variant | None) -> None:
         dialog = Adw.AboutDialog.new()
