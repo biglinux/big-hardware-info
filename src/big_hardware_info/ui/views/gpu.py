@@ -70,7 +70,7 @@ class GpuSectionView(HardwareSectionView):
             card.append(self.create_info_row(label, value))
         return card
 
-    def _graphics_stack_expander(self, sections: list) -> Gtk.Expander:
+    def _graphics_stack_expander(self, sections: list) -> Gtk.Expander:  # noqa: TID251 a type, built by ui.expander
         content = ui.box(vertical=True, spacing=16)
         content.set_margin_top(12)
         for title, fields in sections:

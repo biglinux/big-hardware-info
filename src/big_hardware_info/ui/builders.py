@@ -400,9 +400,9 @@ def badge(text: str, style: str | None = None) -> Gtk.Label:
     return b
 
 
-def expander(title: str) -> Gtk.Expander:
+def expander(title: str) -> Gtk.Expander:  # noqa: TID251 the owner
     """Create an expander that a screen reader names by its title alone."""
-    widget = Gtk.Expander(label=title)
+    widget = Gtk.Expander(label=title)  # noqa: TID251 the owner
     # Expanded, GTK would name it from all the text inside it.
     widget.update_property([Gtk.AccessibleProperty.LABEL], [title])
     return widget

@@ -66,3 +66,6 @@ extend-select = [
     "UP",
     "TID251",
 ]
+
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"gi.repository.Gtk.Expander".msg = "Use ui.builders.expander, which names the expander by its title for screen readers."

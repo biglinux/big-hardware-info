@@ -71,7 +71,7 @@ class AiHelpRenderer(SectionRenderer):
         self,
         groups: dict[str, Adw.PreferencesGroup],
         rows: list[tuple[str, Adw.ActionRow, str]],
-        expander: Gtk.Expander,
+        expander: Gtk.Expander,  # noqa: TID251 a type, built by ui.expander
         query: str,
     ) -> None:
         needle = query.strip().lower()
