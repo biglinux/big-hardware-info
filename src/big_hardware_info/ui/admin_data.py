@@ -1,197 +1,249 @@
-"""Admin (root) hardware data collection controller.
+"""Hardware data collected as root through pkexec.
 
-Runs inxi via pkexec in a background thread, normalizes the response, and
-reports completion on the GLib main loop.
+The one place that runs inxi as root: the header's admin button, the
+"Requires Administrator" fields and the export with sensitive data all go
+through ``collect_root_data``, off the GTK main thread.
 """
 
 from __future__ import annotations
 
+import enum
 import json
 import logging
 import os
-import shutil
-import subprocess
 import threading
-from typing import Callable, Dict
+from collections.abc import Callable
+from typing import Any
 
 import gi
+
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 from gi.repository import Adw, GLib
 
-from big_hardware_info.utils.i18n import _
-
+from big_hardware_info.collectors.inxi_collector import (
+    InxiCollector,
+    build_inxi_command,
+    looks_like_inxi_failure,
+)
+from big_hardware_info.collectors.inxi_parser import InxiParser
+from big_hardware_info.i18n import _
+from big_hardware_info.ui import builders as ui
 
 logger = logging.getLogger(__name__)
 
-
-PKEXEC_TIMEOUT_SEC = 120
-
-INXI_ADMIN_COMMAND = [
-    "pkexec", "inxi", "-Fxxxza", "--tty",
-    "--output", "json", "--output-file", "print",
+# Absolute paths: a bare name resolves through the caller's PATH, where any
+# program of the same user could plant a "pkexec" that fakes the password
+# dialog, or an "inxi" that pkexec then runs as root. Without a graphical
+# agent, --disable-internal-agent makes pkexec fail (127) instead of trying a
+# terminal prompt.
+PKEXEC = "/usr/bin/pkexec"
+INXI_ROOT_COMMAND = [
+    PKEXEC,
+    "--disable-internal-agent",
+    "/usr/bin/inxi",
+    *build_inxi_command(["-Fxxx", "-v8"])[1:],
 ]
 
-# Map of inxi section-name substring -> key used by the rest of the UI code.
-_SECTION_TO_KEY = (
-    ("Graphics", "gpu_detailed"),
-    ("Drives", "disk_smart"),
-    ("Sensors", "sensors_detailed"),
-    ("Unmounted", "unmounted"),
-)
+# pkexec(1): 126 when the person dismissed the authentication dialog,
+# 127 when authorization failed or could not be obtained.
+_PKEXEC_DISMISSED = 126
 
-# Map raw result keys to the keys consumed by renderers.
-RESULT_KEY_MAPPING = {
-    "gpu_detailed": "advanced_gpu",
-    "disk_smart": "smart_data",
-    "sensors_detailed": "advanced_sensors",
-    "unmounted": "unmounted",
-    "full_inxi": "raw_inxi",
-}
+
+class RootCollectionFailed(RuntimeError):
+    """The root collection an export or share asked for did not succeed."""
+
+
+class RootCollection(enum.Enum):
+    """How a root collection ended."""
+
+    DONE = enum.auto()
+    CANCELLED = enum.auto()
+    FAILED = enum.auto()
+
+
+def collect_root_data() -> tuple[RootCollection, dict[str, Any] | None]:
+    """Run inxi as root and return its parsed data; call it off the main thread.
+
+    No timeout: once inxi runs as root this process cannot kill it, and the
+    time spent typing the password belongs to the person.
+    """
+    if not os.access(PKEXEC, os.X_OK):
+        logger.warning("%s not available", PKEXEC)
+        return RootCollection.FAILED, None
+
+    returncode, stdout, stderr = InxiCollector().run_command_status(
+        INXI_ROOT_COMMAND, timeout=None
+    )
+    if returncode == _PKEXEC_DISMISSED:
+        return RootCollection.CANCELLED, None
+    if returncode != 0:
+        logger.warning("pkexec inxi exited with %s: %s", returncode, stderr[:200])
+        return RootCollection.FAILED, None
+
+    if looks_like_inxi_failure(stdout):
+        logger.warning("pkexec inxi returned non-JSON output: %r", stdout[:200])
+        return RootCollection.FAILED, None
+    try:
+        root_json = json.loads(stdout)
+    except json.JSONDecodeError as exc:
+        logger.warning("Failed to parse root inxi output: %s", exc)
+        return RootCollection.FAILED, None
+    return RootCollection.DONE, InxiParser().parse_full(root_json)
+
+
+# What unprivileged inxi prints for a field only root can read.
+_ROOT_MARKERS = frozenset(
+    {"<superuser required>", "<superuser/root required>", "<requires root>"}
+)
+_UNKNOWN_VALUES = frozenset({"", "n/a"}) | _ROOT_MARKERS
+
+
+# The fields that name one device in a list: a memory slot, a drive or
+# battery ID, a PCI bus, a network interface.
+_ITEM_KEYS = ("slot", "id", "bus_id", "IF")
+
+
+def _item_key(item: Any) -> tuple | None:
+    if isinstance(item, dict):
+        for key in _ITEM_KEYS:
+            if item.get(key):
+                return key, item[key]
+    return None
+
+
+def _marker(value: Any) -> str:
+    return value.strip().lower() if isinstance(value, str) else ""
+
+
+def is_root_marker(value: Any) -> bool:
+    """Whether value is what unprivileged inxi prints for a root-only field."""
+    return _marker(value) in _ROOT_MARKERS
+
+
+def _unknown(value: Any) -> bool:
+    return value is None or _marker(value) in _UNKNOWN_VALUES
+
+
+def merge_root_data(base_data: Any, root_data: Any) -> Any:
+    """Return base_data with the fields it lacks taken from the root collection.
+
+    pkexec clears the session's environment, so inxi run as root reports a
+    console (no desktop, display server or compositor): only a field the
+    unprivileged run left unknown, or one it never had, comes from root.
+    List items merge with the root item of the same slot, ID, bus or
+    interface; lists without such keys (top processes) keep the base items.
+    An empty base list stays empty, the device is gone, except the memory
+    modules, which some boards list only to root.
+    """
+    if isinstance(base_data, dict) and isinstance(root_data, dict):
+        merged = dict(base_data)
+        for key, root_value in root_data.items():
+            if key not in base_data or (key == "modules" and base_data[key] == []):
+                merged[key] = root_value
+            else:
+                merged[key] = merge_root_data(base_data[key], root_value)
+        return merged
+    if isinstance(base_data, list) and isinstance(root_data, list):
+        root_items = {_item_key(item): item for item in root_data}
+        return [
+            merge_root_data(item, root_items[_item_key(item)])
+            if _item_key(item) is not None and _item_key(item) in root_items
+            else item
+            for item in base_data
+        ]
+    # Root's answer to a field marked root-only is final, "N/A" included: the
+    # firmware left it empty, and the field stops asking for root.
+    if (
+        _marker(base_data) in _ROOT_MARKERS
+        and root_data is not None
+        and _marker(root_data) not in _ROOT_MARKERS
+    ):
+        return root_data
+    if _unknown(base_data) and not _unknown(root_data):
+        return root_data
+    return base_data
 
 
 class AdminDataController:
-    """Coordinate pkexec-based inxi collection and UI feedback."""
+    """Run the root collection for the header button and report it in the window."""
 
     def __init__(
         self,
         window,
-        on_complete: Callable[[Dict[str, str]], None],
+        on_complete: Callable[[dict[str, Any]], None],
     ) -> None:
         """Initialize the controller.
 
         Args:
-            window: MainWindow-like instance exposing ``toast_overlay``.
-            on_complete: Callback invoked on the main thread with either the
-                collected data dict (merged keys) or an empty dict on failure.
+            window: the window dialogs open over.
+            on_complete: Called on the main thread with the root data when
+                the collection succeeded; not called otherwise.
         """
         self._window = window
         self._on_complete = on_complete
-
-    def is_available(self) -> bool:
-        """Return True when ``pkexec`` is installed."""
-        return shutil.which("pkexec") is not None
+        self._running = False
 
     def collect(self, button) -> None:
-        """Kick off admin collection in a background thread.
+        """Kick off the root collection in a background thread.
 
         Args:
             button: GTK button to show an in-progress icon on; restored
                 when the worker finishes.
         """
-        if not self.is_available():
+        if self._running:
+            return
+        if not os.access(PKEXEC, os.X_OK):
             self._show_unavailable_dialog()
             return
 
+        self._running = True
         button.set_sensitive(False)
         button.set_icon_name("emblem-synchronizing-symbolic")
-
-        thread = threading.Thread(
-            target=self._worker, args=(button,), daemon=True,
+        # Hide only hides it: a root inxi run cannot be stopped from here.
+        progress = ui.progress_dialog(
+            _("Collecting Administrator Data"),
+            _("Reading the hardware details only the administrator can see..."),
+            _("Hide"),
         )
-        thread.start()
+        hidden = threading.Event()
+        progress.connect("closed", lambda _dialog: hidden.set())
+        progress.present(self._window)
 
-    def _worker(self, button) -> None:
-        raw = self._run_inxi()
-        GLib.idle_add(self._finalize, button, raw)
+        def worker() -> None:
+            outcome, root_data = collect_root_data()
+            GLib.idle_add(self._finalize, button, progress, hidden, outcome, root_data)
 
-    def _run_inxi(self) -> Dict[str, str]:
-        """Run inxi under pkexec and return normalized root data.
+        threading.Thread(target=worker, daemon=True).start()
 
-        Returns an empty dict if pkexec fails, inxi fails, or the JSON can't
-        be parsed into the expected structure. Never raises.
-        """
-        env = os.environ.copy()
-        env["LC_ALL"] = "C"
-        env["LANG"] = "C"
-
-        try:
-            result = subprocess.run(
-                INXI_ADMIN_COMMAND,
-                capture_output=True,
-                text=True,
-                timeout=PKEXEC_TIMEOUT_SEC,
-                stdin=subprocess.DEVNULL,
-                env=env,
-            )
-        except subprocess.TimeoutExpired:
-            logger.warning("pkexec inxi timed out after %ds", PKEXEC_TIMEOUT_SEC)
-            return {}
-        except OSError as exc:
-            logger.warning("pkexec inxi failed to start: %s", exc)
-            return {}
-
-        if result.returncode != 0:
-            logger.info(
-                "pkexec inxi exited with %s, stderr=%r",
-                result.returncode, result.stderr[:200],
-            )
-            return {}
-
-        stdout = result.stdout.lstrip()
-        if not stdout.startswith(("[", "{")):
-            logger.warning(
-                "pkexec inxi returned non-JSON output: %r",
-                result.stdout[:200],
-            )
-            return {}
-
-        return self._parse_inxi_output(result.stdout)
-
-    @staticmethod
-    def _parse_inxi_output(stdout: str) -> Dict[str, str]:
-        """Split inxi JSON output into the keys expected by the UI layer."""
-        collected: Dict[str, str] = {"full_inxi": stdout}
-        try:
-            parsed = json.loads(stdout)
-        except json.JSONDecodeError:
-            return collected
-
-        for section in parsed:
-            if not isinstance(section, dict):
-                continue
-            for raw_key in section:
-                clean = raw_key.split("#")[-1] if "#" in raw_key else raw_key
-                for needle, result_key in _SECTION_TO_KEY:
-                    if needle in clean:
-                        collected[result_key] = json.dumps([section])
-                        break
-        return collected
-
-    def _finalize(self, button, raw: Dict[str, str]) -> None:
+    def _finalize(
+        self,
+        button,
+        progress: Adw.AlertDialog,
+        hidden: threading.Event,
+        outcome: RootCollection,
+        root_data: dict[str, Any] | None,
+    ) -> bool:
+        if not hidden.is_set():
+            progress.force_close()
+        self._running = False
         button.set_sensitive(True)
-        button.set_icon_name("security-high-symbolic")
+        button.set_icon_name("system-lock-screen-symbolic")
 
-        if raw:
-            merged = self._apply_mapping(raw)
-            merged["root_collected"] = True
-            self._on_complete(merged)
-            self._toast(_("Admin data collected successfully"), 2)
-        else:
-            self._on_complete({})
-            self._toast(_("Failed to collect admin data"), 3)
-
-    @staticmethod
-    def _apply_mapping(raw: Dict[str, str]) -> Dict[str, object]:
-        mapped: Dict[str, object] = {}
-        for source, target in RESULT_KEY_MAPPING.items():
-            if source in raw:
-                mapped[target] = raw[source]
-        return mapped
+        if outcome is RootCollection.DONE:
+            self._on_complete(root_data)
+        elif outcome is RootCollection.FAILED:
+            dialog = Adw.AlertDialog(
+                heading=_("Failed to collect admin data"),
+                body=_("Could not collect the data that needs administrator access."),
+            )
+            dialog.add_response("close", _("Close"))
+            dialog.present(self._window)
+        return False
 
     def _show_unavailable_dialog(self) -> None:
-        dialog = Adw.MessageDialog.new(
-            self._window,
-            _("Admin Access Unavailable"),
-            _("The pkexec command is not available on this system."),
-        )
+        dialog = Adw.AlertDialog()
+        dialog.set_heading(_("Admin Access Unavailable"))
+        dialog.set_body(_("The pkexec command is not available on this system."))
         dialog.add_response("ok", _("OK"))
-        dialog.present()
-
-    def _toast(self, message: str, seconds: int) -> None:
-        overlay = getattr(self._window, "toast_overlay", None)
-        if overlay is None:
-            return
-        toast = Adw.Toast.new(message)
-        toast.set_timeout(seconds)
-        overlay.add_toast(toast)
+        dialog.present(self._window)

@@ -3,82 +3,94 @@ Base renderer class for hardware sections.
 """
 
 from abc import ABC, abstractmethod
-from typing import Any, Callable, Dict
+from typing import Any
 
 import gi
-gi.require_version("Gtk", "4.0")
-from gi.repository import Gtk, Gdk
 
+gi.require_version("Gtk", "4.0")
+from gi.repository import Gtk
+
+from big_hardware_info.linux_hardware import linux_hardware_url
+from big_hardware_info.section_fields import copy_text
 from big_hardware_info.ui import builders as ui
-from big_hardware_info.utils.i18n import _
+from big_hardware_info.ui.admin_data import is_root_marker
 
 
 class SectionRenderer(ABC):
     """Base class for section renderers."""
-    
+
     def __init__(self, window):
         """
         Initialize renderer with reference to main window.
-        
+
         Args:
             window: Reference to MainWindow for callbacks.
         """
         self.window = window
-    
+
     @property
-    def data(self) -> Dict[str, Any]:
+    def data(self) -> dict[str, Any]:
         """Get hardware data from window."""
         return self.window.hardware_data
-    
+
     @property
     def container(self) -> Gtk.Box:
         """Get content container from window."""
         return self.window.content_container
-    
+
     @abstractmethod
     def render(self) -> None:
         """Render the section content."""
-        pass
-    
-    def copy_to_clipboard(self, text: str, title: str = "") -> None:
+
+    def copy_to_clipboard(self, text: str) -> None:
         """Copy text to clipboard with feedback."""
-        self.window._copy_text_to_clipboard(text, title)
-    
+        self.window.copy_text_to_clipboard(text)
+
     def open_url(self, url: str) -> None:
         """Open URL in default browser."""
-        self.window._open_url(url)
-    
+        self.window.open_url(url)
+
     def show_no_data(self, message: str) -> None:
         """Show a no-data message."""
         self.container.append(ui.no_data_label(message))
-    
-    def add_raw_expander(self, title: str, text: str, expanded: bool = False) -> None:
-        """Add expandable raw text section."""
-        self.container.append(ui.expander_with_text(title, text, expanded))
-    
-    def is_filtered_value(self, value: str) -> bool:
-        """Check if value requires superuser."""
-        if not value or not isinstance(value, str):
-            return False
-        superuser_indicators = [
-            "<superuser required>",
-            "<superuser/root required>",
-            "<requires root>",
-        ]
-        return any(ind in value.lower().strip() for ind in superuser_indicators)
-    
+
+    def section_title(self, title: str) -> None:
+        heading = ui.heading(title, selectable=False)
+        heading.set_margin_top(8)
+        self.container.append(heading)
+
+    def device_card(
+        self,
+        name: str,
+        left: list[tuple[str, str]],
+        right: list[tuple[str, str]],
+        kind: str,
+        chip_id: str,
+        *badges: Gtk.Widget,
+    ) -> Gtk.Box:
+        """A device card whose info button opens the device's kind ("pci", "usb") page."""
+        return ui.device_card(
+            name,
+            left,
+            right,
+            on_copy=lambda: self.copy_to_clipboard(copy_text(name, left + right)),
+            info_url=linux_hardware_url(kind, chip_id),
+            open_url=self.open_url,
+            badges=badges,
+            item=self.spec_widget,
+        )
+
+    def spec_widget(self, label: str, value: str) -> Gtk.Widget:
+        """A spec item, or the "Requires Administrator" button for a root-only value."""
+        if not is_root_marker(value):
+            return ui.spec_item(label, value)
+        item = ui.box(vertical=True, spacing=4)
+        item.append(ui.dim_label(label, caption=True))
+        superuser = self.create_superuser_widget(label)
+        superuser.set_halign(Gtk.Align.START)
+        item.append(superuser)
+        return item
+
     def create_superuser_widget(self, field_name: str) -> Gtk.Widget:
         """Create a widget indicating superuser requirement."""
-        return self.window._create_superuser_required_widget(field_name)
-    
-    def make_searchable(self, widget: Gtk.Widget, text: str) -> None:
-        """Mark widget as searchable."""
-        widget.searchable_text = text
-    
-    def format_copy_text(self, title: str, items: list) -> str:
-        """Format items for clipboard copy."""
-        lines = [f"=== {title} ===", ""]
-        for label, value in items:
-            if value:
-                lines.append(f"{label}: {value}")
-        return "\n".join(lines)
+        return self.window.create_superuser_required_widget(field_name)
