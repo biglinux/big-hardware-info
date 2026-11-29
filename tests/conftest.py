@@ -1,5 +1,6 @@
 import os
 import sys
+from pathlib import Path
 
 import pytest
 
@@ -34,3 +35,13 @@ def pytest_collection_modifyitems(
     skip = pytest.mark.skip(reason="no display to build GTK widgets on")
     for item in gtk_items:
         item.add_marker(skip)
+
+
+@pytest.fixture(autouse=True)
+def _no_machine_serials(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Keep the serials of the machine running the tests out of redaction."""
+    from big_hardware_info import ai_context
+
+    monkeypatch.setattr(ai_context, "UDEV_DATA", os.fspath(tmp_path))
+    monkeypatch.setattr(ai_context, "USB_DEVICES", os.fspath(tmp_path))
+    ai_context.machine_serials.cache_clear()

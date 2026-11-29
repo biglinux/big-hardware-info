@@ -362,6 +362,37 @@ def test_machine_serials_redacted_unlabeled(monkeypatch: pytest.MonkeyPatch) -> 
     )
 
 
+@pytest.mark.parametrize(
+    ("serials", "text", "expected"),
+    [
+        # Cheap USB devices report a run of zeros; it fills lspci's addresses.
+        (
+            {"00000000"},
+            "Memory at 00000000fe000000 [mem 0x00000000-0x00000fff]",
+            "Memory at 00000000fe000000 [mem 0x00000000-0x00000fff]",
+        ),
+        (
+            {"123456"},
+            "kernel 6.12.123456 build 1123456 serial 123456",
+            "kernel 6.12.123456 build 1123456 serial <serial>",
+        ),
+        ({"AB12CD"}, "usb-Vendor_Disk_AB12CD-0:0", "usb-Vendor_Disk_<serial>-0:0"),
+    ],
+)
+def test_machine_serials_whole_values(
+    monkeypatch: pytest.MonkeyPatch, serials: set[str], text: str, expected: str
+) -> None:
+    monkeypatch.setattr(ai_context, "machine_serials", lambda: frozenset(serials))
+    assert redact_identifiers(text) == expected
+
+
+def test_labeled_serial_echo_whole_values() -> None:
+    text = "Serial Number: 123456\nkernel 6.12.123456 build 1123456 id 123456"
+    assert redact_identifiers(text) == (
+        "Serial Number: <serial>\nkernel 6.12.123456 build 1123456 id <serial>"
+    )
+
+
 def test_machine_serials_from_udev_and_usb(
     tmp_path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

@@ -10,7 +10,7 @@ import logging
 import threading
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
-from big_hardware_info.ai_context import redact_identifiers
+from big_hardware_info.ai_context import machine_serials, redact_identifiers
 
 from .ai_diagnostics_collector import AiDiagnosticsCollector
 from .base_collector import BaseCollector, CommandResults
@@ -62,6 +62,8 @@ class HardwareCollector:
             Dictionary containing all collected hardware information.
         """
         data = {}
+        # A device plugged in since the last collection brings its serial.
+        machine_serials.cache_clear()
         # Collectors read some commands in common (lsusb, sensors, dmesg, lsmod):
         # each runs once per collection. inxi's commands are its own, and its
         # retry must run inxi again.

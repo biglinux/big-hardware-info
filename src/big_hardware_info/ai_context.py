@@ -494,8 +494,8 @@ def machine_serials() -> frozenset[str]:
     """The serial numbers of this machine's disks and USB devices.
 
     Logs and device names repeat them without a label, as in PipeWire's
-    alsa_input.usb-Vendor_Model_<serial>-02; read once, as plugging a device
-    while the app runs is rare.
+    alsa_input.usb-Vendor_Model_<serial>-02. Cached until the next collection
+    clears it.
     """
     values = []
     for path in glob.glob(f"{UDEV_DATA}/b*"):
@@ -517,9 +517,30 @@ def machine_serials() -> frozenset[str]:
     return frozenset(
         serial
         for serial in values
-        if len(serial) >= _SERIAL_ECHO_MIN_LEN
-        and any(char.isdigit() for char in serial)
-        and not _PCI_ADDRESS_RE.fullmatch(serial)
+        if _echoes_as_serial(serial) and not _PCI_ADDRESS_RE.fullmatch(serial)
+    )
+
+
+def _echoes_as_serial(value: str) -> bool:
+    """Whether value is distinct enough to replace wherever it appears unlabeled;
+    cheap USB devices report "00000000", which fills memory addresses."""
+    return (
+        len(value) >= _SERIAL_ECHO_MIN_LEN
+        and any(char.isdigit() for char in value)
+        and len(set(value)) > 1
+    )
+
+
+def _redact_values(text: str, serials: Iterable[str]) -> str:
+    """Replace each serial where it stands alone: not inside a longer run of
+    letters and digits (an address) or after a dot (a version, 6.12.123456)."""
+    alternatives = "|".join(
+        re.escape(serial) for serial in sorted(serials, key=len, reverse=True)
+    )
+    if not alternatives:
+        return text
+    return re.sub(
+        rf"(?<![0-9A-Za-z.])(?:{alternatives})(?![0-9A-Za-z])", "<serial>", text
     )
 
 
@@ -560,15 +581,18 @@ def redact_identifiers(value: Any) -> Any:
         text = _MEDIA_VOLUME_RE.sub(r"\1<uuid>", text)
         text = _IPV4_RE.sub("<ipv4>", text)
         text = _IPV6_RE.sub("<ipv6>", text)
-        for serial in machine_serials():
-            text = text.replace(serial, "<serial>")
-        for serial in {match.group(2).strip() for match in _SERIAL_RE.finditer(text)}:
-            if (
-                len(serial) >= _SERIAL_ECHO_MIN_LEN
-                and not serial.startswith("<")
-                and any(char.isdigit() for char in serial)
-            ):
-                text = text.replace(serial, "<serial>")
+        text = _redact_values(text, machine_serials())
+        labeled_serials = {
+            match.group(2).strip() for match in _SERIAL_RE.finditer(text)
+        }
+        text = _redact_values(
+            text,
+            (
+                serial
+                for serial in labeled_serials
+                if not serial.startswith("<") and _echoes_as_serial(serial)
+            ),
+        )
         return _SERIAL_RE.sub(r"\1<serial>", text)
     if isinstance(value, dict):
         redacted = {}
