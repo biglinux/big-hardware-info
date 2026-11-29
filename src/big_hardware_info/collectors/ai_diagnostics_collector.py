@@ -63,20 +63,32 @@ def _terse_fields(line: str) -> list[str]:
 def _mask_personal_names(outputs: dict[str, str]) -> dict[str, str]:
     """Replace the names the person chose in every output: network connections
     (often the Wi-Fi's name) and paired Bluetooth devices ("Ana's headphones"),
-    which wpctl and pactl repeat."""
+    which wpctl and pactl repeat. The saved profiles only supply names."""
     placeholders = {}
-    # nmcli -t: DEVICE:TYPE:STATE:CONNECTION; a connection named after its
-    # interface (docker0, lo) or its type (wifi) is no one's choice.
+    # A connection named after an interface (docker0, lo) or a type (wifi) is
+    # no one's choice.
+    machine_names = set()
+    connections = []
+    # nmcli -t: DEVICE:TYPE:STATE:CONNECTION.
     for line in outputs.get("nmcli_dev", "").splitlines():
         fields = _terse_fields(line)
-        if len(fields) != 4:
-            continue
-        device, kind, _state, connection = fields
-        if connection not in ("", "--", device, kind):
+        if len(fields) == 4:
+            machine_names.update(fields[:2])
+            connections.append(fields[3])
+    # NAME:TYPE of every saved profile: the journal of the whole boot names
+    # connections no device holds now.
+    for line in outputs.get("nmcli_profiles", "").splitlines():
+        fields = _terse_fields(line)
+        if len(fields) == 2:
+            machine_names.add(fields[1])
+            connections.append(fields[0])
+    for connection in connections:
+        if connection not in ("", "--") and connection not in machine_names:
             placeholders[connection] = "<connection>"
             # As nmcli -t itself prints it.
             escaped = connection.replace("\\", "\\\\").replace(":", "\\:")
             placeholders[escaped] = "<connection>"
+    outputs = {key: text for key, text in outputs.items() if key != "nmcli_profiles"}
     for match in _BLUETOOTH_DEVICE_RE.finditer(outputs.get("bluetoothctl_devices", "")):
         placeholders[match.group(1).strip()] = "<bluetooth device>"
     names = sorted((name for name in placeholders if len(name) >= 3), key=len)
@@ -103,6 +115,9 @@ class AiDiagnosticsCollector(BaseCollector):
             "rfkill": lambda: self._run(["rfkill", "list"]),
             "nmcli_dev": lambda: self._run(
                 ["nmcli", "-t", "-f", "DEVICE,TYPE,STATE,CONNECTION", "device"],
+            ),
+            "nmcli_profiles": lambda: self._run(
+                ["nmcli", "--terse", "--fields", "NAME,TYPE", "connection", "show"],
             ),
             "nmcli_status": lambda: self._run(["nmcli", "general", "status"]),
             "ip_link": lambda: self._run(["ip", "-br", "link"]),
