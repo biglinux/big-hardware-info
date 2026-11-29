@@ -527,9 +527,9 @@ def machine_serials() -> frozenset[str]:
 def machine_id() -> str | None:
     """This installation's systemd machine id; None on a system without one."""
     try:
-        with open(MACHINE_ID, encoding="ascii") as machine_id_file:
+        with open(MACHINE_ID, encoding="ascii", errors="replace") as machine_id_file:
             return machine_id_file.read().strip() or None
-    except FileNotFoundError:
+    except OSError:
         return None
 
 
