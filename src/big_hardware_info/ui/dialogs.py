@@ -186,10 +186,10 @@ def start_share_upload(
                 if cancelled.is_set():
                     return
 
-                success, result = upload_to_filebin(temp_file)
+                success, result = upload_to_filebin(temp_file, cancelled)
 
-            # Once curl ran, the report may be public: show its link even
-            # after Cancel, so the person can find and delete it.
+            # Cancel stops curl mid-upload; a report already published shows
+            # its link even after Cancel, so the person can find and delete it.
             if success or not cancelled.is_set():
                 GLib.idle_add(
                     lambda s=success, r=result: _on_share_complete(
