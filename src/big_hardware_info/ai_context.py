@@ -49,7 +49,7 @@ _MAC_RE = re.compile(
 # support context after "v".
 _OCTET = r"(?:25[0-5]|2[0-4]\d|1?\d?\d)"
 _IPV4_RE = re.compile(
-    r"(?<!(?i:v): )(?<!(?i:version) )(?<!(?i:version): )(?<!(?i:firmware): )"
+    r"(?<!\b(?i:v): )(?<!\b(?i:version) )(?<!\b(?i:version): )(?<!\b(?i:firmware): )"
     rf"\b(?:{_OCTET}\.){{3}}{_OCTET}\b"
 )
 # inxi's Repos line names the login: "No nix channels found for user: <login>".

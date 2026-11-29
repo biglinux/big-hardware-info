@@ -67,6 +67,8 @@ def _hostname() -> Iterator[None]:
         ),
         ("Active nix channels for user: bruno", "Active nix channels for user: <user>"),
         ("via 192.168.1.1 dev enp3s0", "via <ipv4> dev enp3s0"),
+        ("from srv: 192.168.1.1", "from srv: <ipv4>"),
+        ("dev: 10.0.0.1 recv: 172.16.4.2", "dev: <ipv4> recv: <ipv4>"),
         ("Serial: <filter>\nUUID: <filter>", "Serial: <serial>\nUUID: <filter>"),
         (
             'DP-1 "Dell Inc. DELL U2720Q 5X8C6Q3 (DP-1)"\n  Serial: 5X8C6Q3',
