@@ -2,11 +2,6 @@
 PCI section renderer.
 """
 
-import gi
-
-gi.require_version("Gtk", "4.0")
-from gi.repository import Gtk
-
 from big_hardware_info.i18n import _, labeled, ngettext
 from big_hardware_info.linux_hardware import linux_hardware_url
 from big_hardware_info.section_fields import (
@@ -55,8 +50,7 @@ class PciRenderer(SectionRenderer):
         self, devices: list[dict], inxi_lookup: dict
     ) -> None:
         """Render infrastructure devices in an expandable section."""
-        expander = Gtk.Expander()
-        expander.set_label(
+        expander = ui.expander(
             ngettext(
                 "System Controllers & Bridges ({count} device)",
                 "System Controllers & Bridges ({count} devices)",

@@ -53,8 +53,8 @@ class NetworkSectionView(HardwareSectionView):
             content.set_margin_top(12)
             for device in virtual:
                 content.append(self._network_card(device))
-            expander = Gtk.Expander(
-                label=_("Virtual Networks ({count})").format(count=len(virtual))
+            expander = ui.expander(
+                _("Virtual Networks ({count})").format(count=len(virtual))
             )
             expander.set_child(content)
             self.append(expander)

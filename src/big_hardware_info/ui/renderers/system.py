@@ -61,7 +61,7 @@ class SystemRenderer(SectionRenderer):
         lists = top_processes(self.data.get("processes", {}))
         if not lists:
             return
-        expander = Gtk.Expander(label=_("Top Processes"))
+        expander = ui.expander(_("Top Processes"))
         expander.add_css_class("card")
         box = ui.box(vertical=True, spacing=12)
         box.set_margin_top(12)
@@ -89,7 +89,7 @@ class SystemRenderer(SectionRenderer):
         urls = repository_urls(repos_data)
         if not packages and not urls:
             return
-        expander = Gtk.Expander(label=_("Packages & Repositories"))
+        expander = ui.expander(_("Packages & Repositories"))
         expander.add_css_class("card")
         box = ui.box(vertical=True, spacing=8)
         box.set_margin_top(12)

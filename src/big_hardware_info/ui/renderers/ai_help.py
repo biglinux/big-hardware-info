@@ -52,9 +52,7 @@ class AiHelpRenderer(SectionRenderer):
         for group in groups.values():
             groups_box.append(group)
 
-        expander = Gtk.Expander(
-            label=_("Show prompt list (%d available)") % len(prompts),
-        )
+        expander = ui.expander(_("Show prompt list (%d available)") % len(prompts))
         expander.set_expanded(False)
         expander.set_child(groups_box)
         self.container.append(expander)

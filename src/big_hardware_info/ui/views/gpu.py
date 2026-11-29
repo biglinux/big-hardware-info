@@ -79,7 +79,7 @@ class GpuSectionView(HardwareSectionView):
             for label, value in fields:
                 section.append(self.create_info_row(label, value))
             content.append(section)
-        expander = Gtk.Expander(label=_("Advanced Information"))
+        expander = ui.expander(_("Advanced Information"))
         expander.add_css_class("card")
         expander.set_child(content)
         return expander

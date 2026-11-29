@@ -400,6 +400,14 @@ def badge(text: str, style: str | None = None) -> Gtk.Label:
     return b
 
 
+def expander(title: str) -> Gtk.Expander:
+    """Create an expander that a screen reader names by its title alone."""
+    widget = Gtk.Expander(label=title)
+    # Expanded, GTK would name it from all the text inside it.
+    widget.update_property([Gtk.AccessibleProperty.LABEL], [title])
+    return widget
+
+
 def flow_box(
     max_per_line: int = 4,
     min_per_line: int = 2,

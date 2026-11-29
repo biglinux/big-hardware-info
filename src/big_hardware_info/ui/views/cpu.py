@@ -126,7 +126,7 @@ class CpuSectionView(HardwareSectionView):
             return
 
         # Single collapsible expander for all advanced info
-        expander = Gtk.Expander(label=_("Advanced Information"))
+        expander = ui.expander(_("Advanced Information"))
         expander.add_css_class("card")
 
         content_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16)

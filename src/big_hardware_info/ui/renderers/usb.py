@@ -75,8 +75,8 @@ class UsbRenderer(SectionRenderer):
                     open_url=self.open_url,
                 )
             )
-        expander = Gtk.Expander(
-            label=_("USB Hubs & Controllers ({count})").format(count=len(hubs))
+        expander = ui.expander(
+            _("USB Hubs & Controllers ({count})").format(count=len(hubs))
         )
         expander.add_css_class("card")
         expander.set_child(rows)
@@ -94,8 +94,8 @@ class UsbRenderer(SectionRenderer):
             cards.set_margin_top(12)
             for device in system:
                 cards.append(self._lsusb_card(device))
-            expander = Gtk.Expander(
-                label=ngettext(
+            expander = ui.expander(
+                ngettext(
                     "System USB Controllers ({count} device)",
                     "System USB Controllers ({count} devices)",
                     len(system),
