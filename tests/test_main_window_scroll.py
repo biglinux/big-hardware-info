@@ -20,13 +20,15 @@ ROOT = {
 }
 
 
-def _run_window(tmp_path, monkeypatch: pytest.MonkeyPatch, start: Callable) -> None:
+def _run_window(
+    tmp_path, monkeypatch: pytest.MonkeyPatch, when, start: Callable
+) -> None:
     """Show the window on fixed data and call start(app, window) once it rendered."""
     import gi
 
     gi.require_version("Gtk", "4.0")
     gi.require_version("Adw", "1")
-    from gi.repository import Adw, Gio, GLib
+    from gi.repository import Adw, Gio
 
     from big_hardware_info.collectors import HardwareCollector
     from big_hardware_info.config import AppConfig
@@ -60,13 +62,27 @@ def _run_window(tmp_path, monkeypatch: pytest.MonkeyPatch, start: Callable) -> N
             window = MainWindow(application=self, config=AppConfig())
             window.set_default_size(900, 500)
             window.present()
-            GLib.timeout_add(1500, lambda: start(self, window) and False)
+
+            def rendered() -> bool:
+                # Collected, and its sections laid out below one another.
+                sections = window.section_widgets
+                return (
+                    not window._collecting
+                    and "sensors" in sections
+                    and sections["machine"].get_height() > 0
+                    and window._section_top(sections["sensors"]) > 0
+                )
+
+            def started() -> None:
+                start(self, window)
+
+            when(self, rendered, started)
 
     _App().run([])
 
 
 def test_root_merge_keeps_reading_position(
-    tmp_path, monkeypatch: pytest.MonkeyPatch
+    tmp_path, monkeypatch: pytest.MonkeyPatch, when
 ) -> None:
     from gi.repository import GLib
 
@@ -77,31 +93,38 @@ def test_root_merge_keeps_reading_position(
         vadj.set_value(window._section_top(window.section_widgets["sensors"]) + 40)
         result["before"] = window.section_widgets["machine"].get_height()
 
+        def offset() -> float:
+            return vadj.get_value() - window._section_top(
+                window.section_widgets["sensors"]
+            )
+
         def merge() -> bool:
             window._merge_admin_data(ROOT)
-            GLib.timeout_add(1000, check)
+            when(app, settled, check)
             return False
 
-        def check() -> bool:
-            try:
-                result["after"] = window.section_widgets["machine"].get_height()
-                result["offset"] = vadj.get_value() - window._section_top(
-                    window.section_widgets["sensors"]
-                )
-            finally:
-                app.quit()
-            return False
+        def settled() -> bool:
+            # The taller card is laid out and the scroll position restored.
+            return (
+                window.section_widgets["machine"].get_height() != result["before"]
+                and abs(offset() - 40) <= 1
+            )
+
+        def check() -> None:
+            result["after"] = window.section_widgets["machine"].get_height()
+            result["offset"] = offset()
+            app.quit()
 
         GLib.timeout_add(300, merge)
 
-    _run_window(tmp_path, monkeypatch, start)
+    _run_window(tmp_path, monkeypatch, when, start)
 
     assert result["after"] != result["before"]
     assert result["offset"] == pytest.approx(40, abs=1)
 
 
 def test_root_merge_keeps_search_results(
-    tmp_path, monkeypatch: pytest.MonkeyPatch
+    tmp_path, monkeypatch: pytest.MonkeyPatch, when
 ) -> None:
     from gi.repository import GLib
 
@@ -112,27 +135,27 @@ def test_root_merge_keeps_search_results(
 
         def merge() -> bool:
             window._merge_admin_data(ROOT)
-            GLib.timeout_add(500, check)
+            # The merge re-renders the search results before it returns.
+            check()
             return False
 
-        def check() -> bool:
-            try:
-                header = window.content_container.get_first_child()
-                result["heading"] = header.get_last_child().get_label()
-                result["scroll"] = window.content_scroll.get_vadjustment().get_value()
-            finally:
-                app.quit()
-            return False
+        def check() -> None:
+            header = window.content_container.get_first_child()
+            result["heading"] = header.get_last_child().get_label()
+            result["scroll"] = window.content_scroll.get_vadjustment().get_value()
+            app.quit()
 
         GLib.timeout_add(600, merge)
 
-    _run_window(tmp_path, monkeypatch, start)
+    _run_window(tmp_path, monkeypatch, when, start)
 
     assert "asrock" in result["heading"]
     assert result["scroll"] == 0
 
 
-def test_category_leaves_search(tmp_path, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_category_leaves_search(
+    tmp_path, monkeypatch: pytest.MonkeyPatch, when
+) -> None:
     from gi.repository import GLib
 
     result: dict[str, float] = {}
@@ -145,32 +168,29 @@ def test_category_leaves_search(tmp_path, monkeypatch: pytest.MonkeyPatch) -> No
             while row.cat_id != "sensors":
                 row = row.get_next_sibling()
             window.category_list.select_row(row)
-            GLib.timeout_add(1000, check)
+            when(app, lambda: abs(offset() + 8) <= 1, check)
             return False
 
-        def check() -> bool:
-            try:
-                section = window.section_widgets["sensors"]
-                result["offset"] = (
-                    window.content_scroll.get_vadjustment().get_value()
-                    - window._section_top(section)
-                )
-            finally:
-                app.quit()
-            return False
+        def offset() -> float:
+            section = window.section_widgets["sensors"]
+            return window.content_scroll.get_vadjustment().get_value() - (
+                window._section_top(section)
+            )
+
+        def check() -> None:
+            result["offset"] = offset()
+            app.quit()
 
         GLib.timeout_add(600, choose)
 
-    _run_window(tmp_path, monkeypatch, start)
+    _run_window(tmp_path, monkeypatch, when, start)
 
     assert result["offset"] == pytest.approx(-8, abs=1)
 
 
 def test_failed_refresh_keeps_sections(
-    tmp_path, monkeypatch: pytest.MonkeyPatch
+    tmp_path, monkeypatch: pytest.MonkeyPatch, when
 ) -> None:
-    from gi.repository import GLib
-
     result: dict[str, object] = {}
 
     def start(app, window) -> None:
@@ -179,21 +199,14 @@ def test_failed_refresh_keeps_sections(
         window._merge_admin_data({"machine": {"serial": "M80-ABC"}})
         window._on_collection_failed("inxi timed out")
         result["serial"] = window.hardware_data["machine"]["serial"]
+        result["sections"] = set(window.section_widgets)
+        result["shown"] = all(
+            widget.get_parent() is window.content_container
+            for widget in window.section_widgets.values()
+        )
+        app.quit()
 
-        def check() -> bool:
-            try:
-                result["sections"] = set(window.section_widgets)
-                result["shown"] = all(
-                    widget.get_parent() is window.content_container
-                    for widget in window.section_widgets.values()
-                )
-            finally:
-                app.quit()
-            return False
-
-        GLib.timeout_add(300, check)
-
-    _run_window(tmp_path, monkeypatch, start)
+    _run_window(tmp_path, monkeypatch, when, start)
 
     assert {"machine", "sensors"} <= result["sections"]
     assert result["shown"]
@@ -201,14 +214,14 @@ def test_failed_refresh_keeps_sections(
 
 
 def test_export_waits_for_first_collection(
-    tmp_path, monkeypatch: pytest.MonkeyPatch
+    tmp_path, monkeypatch: pytest.MonkeyPatch, when
 ) -> None:
     import threading
 
     import gi
 
     gi.require_version("Adw", "1")
-    from gi.repository import Adw, Gio, GLib
+    from gi.repository import Adw, Gio
 
     from big_hardware_info.collectors import HardwareCollector
     from big_hardware_info.config import AppConfig
@@ -235,24 +248,19 @@ def test_export_waits_for_first_collection(
             window = MainWindow(application=self, config=AppConfig())
             window.present()
 
-            def loading() -> bool:
-                result["while_loading"] = window.lookup_action("export").get_enabled()
+            # The collection waits for this event, so the window is loading.
+            result["while_loading"] = window.lookup_action("export").get_enabled()
+            window.activate_action("win.export", None)
+            result["dialog_while_loading"] = window.get_visible_dialog()
+            collected.set()
+
+            def loaded() -> None:
+                result["loaded"] = True
                 window.activate_action("win.export", None)
-                result["dialog_while_loading"] = window.get_visible_dialog()
-                collected.set()
-                GLib.timeout_add(800, loaded)
-                return False
+                result["dialog"] = window.get_visible_dialog()
+                self.quit()
 
-            def loaded() -> bool:
-                try:
-                    result["loaded"] = window.lookup_action("export").get_enabled()
-                    window.activate_action("win.export", None)
-                    result["dialog"] = window.get_visible_dialog()
-                finally:
-                    self.quit()
-                return False
-
-            GLib.timeout_add(300, loading)
+            when(self, window.lookup_action("export").get_enabled, loaded)
 
     _App().run([])
 

@@ -79,17 +79,23 @@ def test_curl_prints_status(fake_curl: Path, monkeypatch: pytest.MonkeyPatch) ->
 
 def test_cancel_stops_upload(fake_curl: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("CURL_SLEEP", "30")
-    cancel = threading.Event()
-    threading.Timer(0.3, cancel.set).start()
-    started = time.monotonic()
-    assert _upload_with(fake_curl, cancel) == (False, "")
-    assert time.monotonic() - started < 5
-
-
-def _upload_with(tmp_path: Path, cancel: threading.Event) -> tuple[bool, str]:
-    report = tmp_path / "report.html"
+    report = fake_curl / "report.html"
     report.write_text("<html></html>", encoding="utf-8")
-    return upload_to_filebin(str(report), cancel)
+    cancel = threading.Event()
+    result: list[tuple[bool, str]] = []
+    upload = threading.Thread(
+        target=lambda: result.append(upload_to_filebin(str(report), cancel))
+    )
+    upload.start()
+    # The fake curl writes its arguments as it starts the transfer.
+    deadline = time.monotonic() + 10
+    while not (fake_curl / "args").exists() and time.monotonic() < deadline:
+        time.sleep(0.01)
+    cancel.set()
+    cancelled_at = time.monotonic()
+    upload.join(10)
+    assert result == [(False, "")]
+    assert time.monotonic() - cancelled_at < 5
 
 
 @pytest.mark.parametrize(
