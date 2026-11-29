@@ -370,8 +370,10 @@ def test_diagnostics_hide_chosen_names() -> None:
     # A saved profile no device holds now, named in the journal.
     assert "connection '<connection>' failed" in diag["journal_err"]
     assert "nmcli_profiles" not in diag
-    # Named like an interface, but not the profile NetworkManager holds on it.
+    # Named like an interface, but not the profile NetworkManager holds on it:
+    # the saved name is masked wherever it appears, the device row included.
     assert "AnaHome" not in text
+    assert "<connection>:ethernet:unavailable:--" in diag["nmcli_dev"]
     assert "wlp2s0:wifi:connected:<connection>" in diag["nmcli_dev"]
     assert "enp3s0:ethernet:connected:<connection>" in diag["nmcli_dev"]
     assert "lo:loopback" in diag["nmcli_dev"]
