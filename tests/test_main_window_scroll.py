@@ -174,7 +174,11 @@ def test_failed_refresh_keeps_sections(
     result: dict[str, object] = {}
 
     def start(app, window) -> None:
+        # The administrator collection ends while the refresh still runs.
+        window._collecting = True
+        window._merge_admin_data({"machine": {"serial": "M80-ABC"}})
         window._on_collection_failed("inxi timed out")
+        result["serial"] = window.hardware_data["machine"]["serial"]
 
         def check() -> bool:
             try:
@@ -193,6 +197,7 @@ def test_failed_refresh_keeps_sections(
 
     assert {"machine", "sensors"} <= result["sections"]
     assert result["shown"]
+    assert result["serial"] == "M80-ABC"
 
 
 def test_export_waits_for_first_collection(
