@@ -141,7 +141,7 @@ def expander(
     open_attr = "open" if expanded else ""
     return f"""
     <details class="{cls}" {open_attr}>
-        <summary>{title}</summary>
+        <summary>{html_utils.escape(title, quote=False)}</summary>
         <div>{content}</div>
     </details>
     """
