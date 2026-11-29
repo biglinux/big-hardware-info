@@ -329,6 +329,7 @@ def test_diagnostics_hide_chosen_names() -> None:
             "wlp2s0:wifi:connected:Casa da Ana\\: 5G\n"
             "enp3s0:ethernet:connected:Lab\n"
             "wlp3s0:wifi:disconnected:wifi\n"
+            "AnaHome:ethernet:unavailable:--\n"
             "lo:loopback:connected (externally):lo"
         ),
         ("bluetoothctl", "devices"): "Device 9C:6B:00:3B:A0:CA Ana's WH-1000XM4",
@@ -336,11 +337,13 @@ def test_diagnostics_hide_chosen_names() -> None:
         ("nmcli", "--terse"): (
             "Casa da Ana\\: 5G:802-11-wireless\n"
             "Cafe da Esquina:802-11-wireless\n"
+            "AnaHome:802-3-ethernet\n"
             "lo:loopback"
         ),
         ("journalctl", "-p"): (
             "NetworkManager: starting connection 'Casa da Ana: 5G'\n"
-            "NetworkManager: connection 'Cafe da Esquina' failed to activate"
+            "NetworkManager: connection 'Cafe da Esquina' failed to activate\n"
+            "NetworkManager: connection 'AnaHome' failed to activate"
         ),
         ("lsmod",): "iwlwifi               626688  1 iwlmvm",
         ("lpstat", "-t"): "printer Lab is idle; Laboratory queue",
@@ -367,6 +370,8 @@ def test_diagnostics_hide_chosen_names() -> None:
     # A saved profile no device holds now, named in the journal.
     assert "connection '<connection>' failed" in diag["journal_err"]
     assert "nmcli_profiles" not in diag
+    # Named like an interface, but not the profile NetworkManager holds on it.
+    assert "AnaHome" not in text
     assert "wlp2s0:wifi:connected:<connection>" in diag["nmcli_dev"]
     assert "enp3s0:ethernet:connected:<connection>" in diag["nmcli_dev"]
     assert "lo:loopback" in diag["nmcli_dev"]
