@@ -101,3 +101,40 @@ def test_export_shows_progress(tmp_path, monkeypatch: pytest.MonkeyPatch) -> Non
     assert seen["during"] == dialogs._("Exporting Report")
     assert seen["after"] == dialogs._("Report Exported")
     assert target.exists()
+
+
+def test_export_cancel_keeps_file(tmp_path, monkeypatch: pytest.MonkeyPatch) -> None:
+    from gi.repository import Gio, GLib
+
+    from big_hardware_info.export import html_generator
+    from big_hardware_info.ui import dialogs
+
+    def slow_generate(self) -> str:
+        time.sleep(0.6)
+        return "<html>new</html>"
+
+    monkeypatch.setattr(dialogs, "_resolve_export_data", lambda *_: {})
+    monkeypatch.setattr(html_generator.HtmlGenerator, "generate", slow_generate)
+    target = tmp_path / "report.html"
+    target.write_text("old", encoding="utf-8")
+    seen: dict[str, object] = {}
+
+    def activate(app, window) -> None:
+        dialogs.export_to_html(window, Gio.File.new_for_path(str(target)))
+
+        def cancel() -> bool:
+            window.get_visible_dialog().close()
+            return False
+
+        def after() -> bool:
+            seen["after"] = window.get_visible_dialog()
+            app.quit()
+            return False
+
+        GLib.timeout_add(250, cancel)
+        GLib.timeout_add(1500, after)
+
+    _run_app(activate)
+    assert seen["after"] is None
+    assert target.read_text(encoding="utf-8") == "old"
+    assert [path.name for path in tmp_path.iterdir()] == ["report.html"]

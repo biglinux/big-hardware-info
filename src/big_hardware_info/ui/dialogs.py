@@ -373,10 +373,15 @@ def export_to_html(
         _("Collecting the hardware data and writing the report..."),
         _("Cancel"),
     )
-    # Cancel, or closing the dialog, while the data is collected drops the report;
-    # once writing has started the file is kept.
+    # Cancel, or closing the dialog, drops the report until GIO has replaced the file.
     cancelled = threading.Event()
-    progress.connect("closed", lambda _dialog: cancelled.set())
+    cancellable = Gio.Cancellable()
+
+    def on_closed(_dialog: Adw.AlertDialog) -> None:
+        cancelled.set()
+        cancellable.cancel()
+
+    progress.connect("closed", on_closed)
     progress.present(window)
 
     def finish(error: str | None) -> bool:
@@ -392,9 +397,11 @@ def export_to_html(
             if export_data is None or cancelled.is_set():
                 GLib.idle_add(_close_progress, progress, cancelled)
                 return
-            write_html_report(export_data, destination)
+            write_html_report(export_data, destination, cancellable)
             GLib.idle_add(finish, None)
         except GLib.Error as err:
+            if err.matches(Gio.io_error_quark(), Gio.IOErrorEnum.CANCELLED):
+                return
             logger.exception("Export error")
             GLib.idle_add(finish, err.message)
         except Exception as err:

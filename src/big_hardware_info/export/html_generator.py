@@ -234,11 +234,15 @@ def _escape_markup(value: Any) -> Any:
     return value
 
 
-def write_html_report(hardware_data: dict[str, Any], destination: Gio.File) -> None:
+def write_html_report(
+    hardware_data: dict[str, Any],
+    destination: Gio.File,
+    cancellable: Gio.Cancellable | None = None,
+) -> None:
     """Render collected hardware data as the HTML report at destination.
 
     GIO replaces the file whole, local or on a remote location the file dialog
-    returned; raises GLib.Error when it cannot.
+    returned; raises GLib.Error when it cannot or when cancellable is cancelled.
     """
     html_content = HtmlGenerator(HardwareInfo.from_dict(hardware_data)).generate()
     destination.replace_contents(
@@ -246,5 +250,5 @@ def write_html_report(hardware_data: dict[str, Any], destination: Gio.File) -> N
         None,
         False,
         Gio.FileCreateFlags.REPLACE_DESTINATION,
-        None,
+        cancellable,
     )
