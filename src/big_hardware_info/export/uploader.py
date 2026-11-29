@@ -8,26 +8,25 @@ import json
 import logging
 import os
 import subprocess
+import threading
+import time
 
 from big_hardware_info.i18n import _
 
 logger = logging.getLogger(__name__)
 
+UPLOAD_TIMEOUT_S = 120
 
-def upload_to_filebin(file_path: str) -> tuple[bool, str]:
-    """
-    Upload a file to filebin.net.
 
-    Args:
-        file_path: Path to the file to upload.
-
-    Returns:
-        Tuple of (success, url_or_error)
-    """
+def upload_to_filebin(
+    file_path: str, cancel: threading.Event | None = None
+) -> tuple[bool, str]:
+    """Upload a file to filebin.net; return whether it is published and its URL
+    or a friendly error. Setting cancel stops curl before the server has the
+    whole file, and the result is (False, "")."""
     filename = os.path.basename(file_path)
-
     try:
-        result = subprocess.run(
+        process = subprocess.Popen(
             [
                 "curl",
                 "--silent",
@@ -40,28 +39,41 @@ def upload_to_filebin(file_path: str) -> tuple[bool, str]:
                 "\n%{http_code}",
                 "https://filebin.net",
             ],
-            capture_output=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.DEVNULL,
             text=True,
-            timeout=120,
-            check=False,
-        )
-    except subprocess.TimeoutExpired:
-        return False, _create_friendly_error(
-            "timeout",
-            _("Upload timed out. Please check your internet connection and try again."),
         )
     except FileNotFoundError:
         return False, _create_friendly_error(
             "curl_not_found", _("The curl command was not found. Please install curl.")
         )
+    deadline = time.monotonic() + UPLOAD_TIMEOUT_S
+    while True:
+        try:
+            stdout, _stderr = process.communicate(timeout=0.2)
+            break
+        except subprocess.TimeoutExpired:
+            if cancel is not None and cancel.is_set():
+                process.kill()
+                process.communicate()
+                return False, ""
+            if time.monotonic() > deadline:
+                process.kill()
+                process.communicate()
+                return False, _create_friendly_error(
+                    "timeout",
+                    _(
+                        "Upload timed out. Please check your internet connection and try again."
+                    ),
+                )
 
-    if result.returncode != 0:
+    if process.returncode != 0:
         return False, _create_friendly_error(
             "upload_failed",
             _("Failed to upload the file. Please check your internet connection."),
         )
 
-    return _read_response(result.stdout)
+    return _read_response(stdout)
 
 
 def _read_response(stdout: str) -> tuple[bool, str]:
