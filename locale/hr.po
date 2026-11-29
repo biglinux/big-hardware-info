@@ -2,2098 +2,1445 @@
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the big-hardware-info package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-# 
 msgid ""
 msgstr ""
 "Project-Id-Version: big-hardware-info\n"
 "Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-27 22:59-0300\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
+"Language: hr\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=utf-8\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
 "X-Generator: attranslate\n"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/cards.py, line: 79
-msgid "N/A"
-msgstr "N/A"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 1022
-msgid "Copy content to clipboard"
-msgstr "Kopiraj sadržaj u međuspremnik"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1097
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1135
-msgid "more lines hidden"
-msgstr "više redaka skriveno"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1110
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1137
-msgid "Show all"
-msgstr "Prikaži sve"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1133
-msgid "Show less"
-msgstr "Prikaži manje"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1130
-msgid "Showing all"
-msgstr "Prikazivanje svega"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1130
-msgid "lines"
-msgstr "linije"
-# 
-# File: big-hardware-info/src/app/ui/builders.py, line: 154
-msgid "Copy to clipboard"
-msgstr "Kopiraj u međuspremnik"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 34
-msgid "Share Report Online"
-msgstr "Dijelite izvješće online"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 36
-msgid ""
-"Your hardware report will be uploaded to filebin.net, a public file hosting service.\n"
-"\n"
-"The generated link will be publicly accessible for 7 days."
-msgstr ""
-"Vaš izvještaj o hardveru bit će učitan na filebin.net, javnu uslugu za hosting datoteka.\n"
-"\n"
-"Generirana poveznica bit će javno dostupna 7 dana."
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 41
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 119
-msgid "Export Hardware Report"
-msgstr "Izvezi izvještaj o hardveru"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 42
-msgid "Your hardware report will be saved as an HTML file."
-msgstr "Vaš izvještaj o hardveru bit će spremljen kao HTML datoteka."
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 60
-msgid ""
-"Sensitive data (serial numbers, MAC addresses) can be included. For privacy, it's recommended to "
-"exclude them when sharing."
-msgstr ""
-"Osjetljivi podaci (serijski brojevi, MAC adrese) mogu biti uključeni. Za privatnost, preporučuje se "
-"isključivanje prilikom dijeljenja."
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 74
-msgid "Include sensitive information"
-msgstr "Uključite osjetljive informacije"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 88
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 93
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 172
-msgid "Cancel"
-msgstr "Otkaži"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 89
-msgid "Share"
-msgstr "Dijeli"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 94
-msgid "Export"
-msgstr "Izvezi"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 128
-msgid "HTML files"
-msgstr "HTML datoteke"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 159
-msgid "Uploading Report"
-msgstr "Učitavanje izvještaja"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 160
-msgid "Generating and uploading your hardware report..."
-msgstr "Generiranje i učitavanje vašeg izvješća o hardveru..."
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 267
-msgid "Report Uploaded Successfully"
-msgstr "Izvještaj je uspješno učitan."
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 268
-msgid "Your report has been uploaded. The link is available for 7 days."
-msgstr "Vaš izvještaj je učitan. Veza je dostupna 7 dana."
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 288
-msgid "Copy URL to clipboard"
-msgstr "Kopiraj URL u međuspremnik"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 305
-msgid "Tip: Click the copy button or select the URL to copy it."
-msgstr "Savjet: Kliknite gumb za kopiranje ili odaberite URL da biste ga kopirali."
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 313
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 335
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 410
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 418
-msgid "Close"
-msgstr "Zatvori"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 314
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 419
-msgid "Open in Browser"
-msgstr "Otvorite u pregledniku"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 333
-msgid "Upload Failed"
-msgstr "Učitavanje nije uspjelo"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/dialogs.py, line: 334
-msgid ""
-"Could not upload the report:\n"
-"\n"
-msgstr "Nije moguće učitati izvještaj:"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 408
-msgid "Export Failed"
-msgstr "Izvoz nije uspio"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/dialogs.py, line: 409
-msgid ""
-"Could not export the report:\n"
-"\n"
-msgstr "Nije moguće izvesti izvještaj:"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 415
-msgid "Report Exported"
-msgstr "Izvještaj je izvezen"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/dialogs.py, line: 417
-msgid ""
-"Report saved successfully to:\n"
-"\n"
-msgstr "Izvještaj je uspješno spremljen na:"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 432
-msgid "Failed to open browser"
-msgstr "Nije moguće otvoriti preglednik"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 1972
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 26
-msgid "No battery detected (Desktop system)"
-msgstr "Nema otkrivene baterije (Desktop sustav)"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 84
-# File: big-hardware-info/src/app/ui/renderers/sensors.py, line: 47
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 48
-# File: big-hardware-info/src/app/ui/main_window.py, line: 757
-# File: big-hardware-info/src/app/ui/main_window.py, line: 778
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 67
-msgid "Full Output"
-msgstr "Potpuni izlaz"
-# 
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 61
-msgid "Battery"
-msgstr "Baterija"
-# 
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 111
-msgid "Condition"
-msgstr "Stanje"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 38
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 112
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 132
-# File: big-hardware-info/src/app/ui/search.py, line: 193
-msgid "Type"
-msgstr "Vrsta"
-# 
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 113
-msgid "Cycles"
-msgstr "Ciklusi"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 260
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 117
-msgid "Voltage"
-msgstr "Napon"
-# 
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 118
-msgid "Min Voltage"
-msgstr "Min Napon"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 119
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 139
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 163
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 241
-msgid "Serial"
-msgstr "Serijski"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 47
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 1450
-#, python-format
-msgid "Show prompt list (%d available)"
-msgstr "Prikaži popis upita (%d dostupno)"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 77
-msgid "AI Help — Ready Prompts"
-msgstr "AI Pomoć — Spremni Upiti"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 82
-#, python-format
-msgid ""
-"%(n)d ready prompts for common Linux desktop issues (Wi-Fi, suspend, GPU, audio, updates…). Click a "
-"row to review and copy. Replies in %(lang)s; sensitive data (MAC, IP, serial) is removed before "
-"sharing."
-msgstr ""
-"%(n)d spremnih upita za uobičajene Linux desktop probleme (Wi-Fi, suspenzija, GPU, audio, "
-"ažuriranja…). Kliknite na redak za pregled i kopiranje. Odgovori na %(lang)s; osjetljivi podaci "
-"(MAC, IP, serijski) uklanjaju se prije dijeljenja."
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 104
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 1447
-msgid "Filter prompts (e.g. wifi, suspend, nvidia, pacman)…"
-msgstr "Filtriraj upite (npr. wifi, suspend, nvidia, pacman)…"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 150
-msgid "Copy prompt to clipboard"
-msgstr "Kopiraj upit u međuspremnik"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 160
-msgid "Open editor / preview"
-msgstr "Otvorite uređivač / pregled"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 229
-#, python-format
-msgid "Edit the <fill in> placeholders, then press Copy. Reply in %(lang)s."
-msgstr "Uredite <fill in> oznake, a zatim pritisnite Kopiraj. Odgovorite na %(lang)s."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 260
-msgid "Reset"
-msgstr "Ponovno postavi"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 261
-msgid "Restore the original template"
-msgstr "Vrati izvorni predložak"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/network.py, line: 227
-msgid "Copy"
-msgstr "Kopiraj"
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 20
-msgid "No motherboard information available"
-msgstr "Nema dostupnih informacija o matičnoj ploči"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 29
-# File: big-hardware-info/src/app/ui/search.py, line: 73
-# File: big-hardware-info/src/app/ui/search.py, line: 221
-# File: big-hardware-info/src/app/ui/search.py, line: 222
-msgid "Motherboard"
-msgstr "Matična ploča"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 37
-# File: big-hardware-info/src/app/ui/search.py, line: 195
-msgid "Manufacturer"
-msgstr "Proizvođač"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 39
-# File: big-hardware-info/src/app/ui/search.py, line: 92
-# File: big-hardware-info/src/app/ui/search.py, line: 213
+
+msgid "=== AI Support Context ==="
+msgstr "=== Kontekst AI podrške ==="
+
+msgid "Generated"
+msgstr "Generirano"
+
+msgid "Paste this below your problem description."
+msgstr "Zalijepite ovo ispod opisa vašeg problema."
+
 msgid "System"
 msgstr "Sustav"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 40
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 162
-msgid "Firmware"
-msgstr "Upravljački program"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 44
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 295
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 311
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 324
-msgid "Version"
-msgstr "Verzija"
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 45
-msgid "BIOS Vendor"
-msgstr "BIOS dobavljač"
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 46
-msgid "BIOS Version"
-msgstr "Verzija BIOS-a"
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 47
-msgid "BIOS Date"
-msgstr "Datum BIOS-a"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/printers.py, line: 55
-msgid "Printer Details"
-msgstr "Detalji pisača"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2395
-msgid "No printers configured"
-msgstr "Nema konfiguriranih pisača"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/printers.py, line: 75
-msgid "Configure printers in System Settings"
-msgstr "Konfigurirajte pisače u Postavkama sustava"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/printers.py, line: 93
-msgid "Unknown"
-msgstr "Nepoznato"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/printers.py, line: 95
-msgid "Idle"
-msgstr "Neaktivan"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/printers.py, line: 97
-msgid "Printing"
-msgstr "Ispisivanje"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/printers.py, line: 99
-msgid "Disabled"
-msgstr "Onemogućeno"
-# 
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 44
-msgid "No PCI devices detected"
-msgstr "Nema PCI uređaja."
-# 
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 64
-msgid "Hardware Devices"
-msgstr "Hardverski uređaji"
-# 
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 86
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 174
-msgid "Unknown Device"
-msgstr "Nepoznati uređaj"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 336
-# File: big-hardware-info/src/app/ui/sections.py, line: 542
-# File: big-hardware-info/src/app/ui/renderers/bluetooth.py, line: 58
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 110
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 230
-# File: big-hardware-info/src/app/ui/renderers/webcams.py, line: 80
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 106
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 180
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 267
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 119
-# File: big-hardware-info/src/app/ui/views/network.py, line: 153
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 135
-msgid "info"
-msgstr "informacije"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 337
-# File: big-hardware-info/src/app/ui/sections.py, line: 543
-# File: big-hardware-info/src/app/ui/renderers/bluetooth.py, line: 59
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 111
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 231
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 107
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 181
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 268
-msgid "View device info on Linux Hardware Database"
-msgstr "Pogledajte informacije o uređaju u Linux bazi podataka hardvera"
-# 
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 130
-msgid "Category"
-msgstr "Kategorija"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 329
-# File: big-hardware-info/src/app/ui/renderers/bluetooth.py, line: 51
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 131
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 130
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 149
-# File: big-hardware-info/src/app/ui/views/network.py, line: 117
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 109
-msgid "Bus ID"
-msgstr "ID autobusa"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 325
-# File: big-hardware-info/src/app/ui/sections.py, line: 528
-# File: big-hardware-info/src/app/ui/renderers/bluetooth.py, line: 47
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 132
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 129
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 150
-# File: big-hardware-info/src/app/ui/views/network.py, line: 118
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 110
-msgid "Chip ID"
-msgstr "ID čipa"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 330
-# File: big-hardware-info/src/app/ui/sections.py, line: 529
-# File: big-hardware-info/src/app/ui/renderers/bluetooth.py, line: 52
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 136
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 136
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 142
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 242
-# File: big-hardware-info/src/app/ui/views/network.py, line: 111
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 104
-msgid "Driver"
-msgstr "Upravljač"
-# 
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 137
-msgid "Rev"
-msgstr "Revizija"
-# 
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 138
-msgid "Kernel Module"
-msgstr "Kernel modul"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/pci.py, line: 154
-#, python-brace-format
-msgid "System Controllers & Bridges ({count} devices)"
-msgstr "Sustavi kontrolera i mostova ({count} uređaja)"
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 513
-msgid "No webcams detected"
-msgstr "Nema otkrivenih web kamera"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/webcams.py, line: 81
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 122
-# File: big-hardware-info/src/app/ui/views/network.py, line: 156
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 138
+
+msgid "Distro"
+msgstr "Distribucija"
+
+msgid "Kernel"
+msgstr "Jezgra"
+
+msgid "Desktop"
+msgstr "Radna površina"
+
+msgid "Package Manager"
+msgstr "Upravitelj paketa"
+
+msgid "Install Date"
+msgstr "Datum instalacije"
+
+msgid "Uptime"
+msgstr "Vrijeme rada"
+
+msgid "Hardware"
+msgstr "Hardver"
+
+msgid "CPU"
+msgstr "CPU"
+
+msgid "RAM"
+msgstr "RAM"
+
+msgid "GPU"
+msgstr "GPU"
+
+msgid "Display"
+msgstr "Prikaz"
+
+msgid "OpenGL"
+msgstr "OpenGL"
+
+msgid "Disk"
+msgstr "Disk"
+
+msgid "Root Partition"
+msgstr "Korijenska particija"
+
+msgid "Audio Server"
+msgstr "Zvučni poslužitelj"
+
+msgid "Battery"
+msgstr "Baterija"
+
+msgid "Machine"
+msgstr "Računalo"
+
+msgid "Network & Bluetooth"
+msgstr "Mreža i Bluetooth"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "Ethernet"
+msgstr "Ethernet"
+
+msgid "Network"
+msgstr "Mreža"
+
+msgid "Drivers"
+msgstr "Upravljački programi"
+
+msgid "mhwd:"
+msgstr "mhwd:"
+
+msgid "Kernels"
+msgstr "Jezgre"
+
+msgid "[PCI bus: lspci]"
+msgstr "[PCI sabirnica: lspci]"
+
+msgid "[USB bus: lsusb]"
+msgstr "[USB sabirnica: lsusb]"
+
+msgid "[Recent errors: dmesg]"
+msgstr "[Nedavne pogreške: dmesg]"
+
+msgid "[Recent errors: journal]"
+msgstr "[Nedavne pogreške: dnevnik]"
+
+msgid "Wi-Fi, Ethernet, Bluetooth pairing/audio."
+msgstr "Wi-Fi, Ethernet, Bluetooth uparivanje/audio."
+
+msgid "Graphics & Display"
+msgstr "Grafika i prikaz"
+
+msgid "GPU drivers, hybrid graphics, scaling, multi-monitor."
+msgstr "GPU upravljački programi, hibridna grafika, skaliranje, više monitora."
+
+msgid "Audio"
+msgstr "Zvuk"
+
+msgid "Sound, microphone, PipeWire/PulseAudio."
+msgstr "Zvuk, mikrofon, PipeWire/PulseAudio."
+
+msgid "Power & Thermals"
+msgstr "Napajanje i temperatura"
+
+msgid "Suspend/hibernate, battery, fan, overheating."
+msgstr "Mirovanje/hibernacija, baterija, ventilator, pregrijavanje."
+
+msgid "System & Packages"
+msgstr "Sustav i paketi"
+
+msgid "Boot, package manager, broken updates, rollback, disk space."
+msgstr ""
+"Pokretanje sustava, upravitelj paketa, neispravna ažuriranja, vraćanje na "
+"prethodno stanje, prostor na disku."
+
+msgid "Peripherals"
+msgstr "Periferni uređaji"
+
+msgid "Webcam, touchpad, printer, scanner, USB."
+msgstr "Web kamera, dodirna podloga, pisač, skener, USB."
+
+msgid "Performance"
+msgstr "Performanse"
+
+msgid "Lag, high load, slow boot, wake-up sources."
+msgstr "Zastoji, visoko opterećenje, sporo pokretanje, izvori buđenja."
+
+msgid "Other"
+msgstr "Drugo"
+
+msgid "Apps, Flatpak, generic problem with full snapshot."
+msgstr "Aplikacije, Flatpak, opći problem s potpunom snimkom stanja."
+
+msgid "Full system check"
+msgstr "Potpuna provjera sustava"
+
+msgid "Everything this app collected, in one prompt, for a complete review"
+msgstr ""
+"Sve što je ova aplikacija prikupila, u jednom upitu, za potpunu provjeru"
+
+msgid "Wi-Fi unstable / drops"
+msgstr "Wi-Fi nestabilan / prekida se"
+
+msgid "Disconnects, slow, missing networks, 5 GHz absent"
+msgstr "Prekidi veze, sporo, mreže nedostaju, nema 5 GHz"
+
+msgid "Wi-Fi gone after suspend"
+msgstr "Wi-Fi nestao nakon mirovanja"
+
+msgid "NIC disappears until reboot after sleep/resume"
+msgstr "Mrežna kartica nestaje do ponovnog pokretanja nakon mirovanja/nastavka"
+
+msgid "Ethernet no link / slow"
+msgstr "Ethernet bez veze / spor"
+
+msgid "Cable connected but no IP, wrong speed, or down on boot"
+msgstr ""
+"Kabel je spojen, ali nema IP adrese, pogrešna brzina ili ne radi pri "
+"pokretanju"
+
+msgid "Bluetooth audio cuts / mic missing"
+msgstr "Bluetooth zvuk se prekida / nema mikrofona"
+
+msgid "Headphone stutters, no A2DP, mic profile absent"
+msgstr "Slušalice zapinju, nema A2DP-a, nema profila mikrofona"
+
+msgid "Bluetooth pairing / detection"
+msgstr "Bluetooth uparivanje / otkrivanje"
+
+msgid "Adapter missing, won't pair, won't reconnect"
+msgstr "Adapter nedostaje, neće se upariti, neće se ponovo povezati"
+
+msgid "Hybrid GPU / wrong renderer"
+msgstr "Hibridni GPU / pogrešan renderer"
+
+msgid "App uses iGPU, dGPU stays on, external monitor blank"
+msgstr ""
+"Aplikacija koristi iGPU, dGPU ostaje uključen, vanjski monitor bez slike"
+
+msgid "Tearing / flicker (Wayland or X11)"
+msgstr "Kidanje slike / treperenje (Wayland ili X11)"
+
+msgid "Visible tearing, black flashes, scroll judder"
+msgstr "Vidljivo kidanje slike, crni bljeskovi, trzanje pri pomicanju"
+
+msgid "Fractional scaling / HiDPI"
+msgstr "Frakcijsko skaliranje / HiDPI"
+
+msgid "Blurry apps, 60Hz cap, cursor flicker, XWayland tiny"
+msgstr ""
+"Zamućene aplikacije, ograničenje na 60Hz, treptanje kursora, XWayland mali"
+
+msgid "External monitor / refresh rate"
+msgstr "Vanjski monitor / brzina osvježavanja"
+
+msgid "Not detected, stuck 60 Hz, no HDR, DP MST"
+msgstr "Nije otkriveno, zaglavljeno na 60 Hz, bez HDR, DP MST"
+
+msgid "Blurry / bad fonts"
+msgstr "Zamućeni / loši fontovi"
+
+msgid "Soft Wayland fonts, wrong subpixel, Electron blurry"
+msgstr "Mekani fontovi u Waylandu, pogrešan subpiksel, Electron mutan"
+
+msgid "VRR / FreeSync / G-Sync"
+msgstr "VRR / FreeSync / G-Sync"
+
+msgid "Adaptive sync not engaging or flickering"
+msgstr "Adaptivna sinkronizacija se ne aktivira ili treperi"
+
+msgid "No sound / wrong output"
+msgstr "Nema zvuka / pogrešan izlaz"
+
+msgid "Silent speakers, HDMI silent, profile won't switch"
+msgstr "Tihi zvučnici, HDMI bez zvuka, profil se ne mijenja"
+
+msgid "Microphone not working"
+msgstr "Mikrofon ne radi"
+
+msgid "No detection, low gain, app-specific mute"
+msgstr "Nije otkriven, nisko pojačanje, utišan u pojedinoj aplikaciji"
+
+msgid "Crackling / underrun"
+msgstr "Pucketanje / podbačaj međuspremnika"
+
+msgid "Pops under load, USB DAC stutters, BT coexistence"
+msgstr "Praskovi pod opterećenjem, USB DAC zapinje, BT suživot"
+
+msgid "Suspend wakes alone / black screen"
+msgstr "Samostalno buđenje iz mirovanja / crni ekran"
+
+msgid "Instant wake, won't sleep, blank on resume"
+msgstr "Trenutno buđenje, ne ulazi u mirovanje, crni ekran pri nastavku"
+
+msgid "Hibernate fails / no resume"
+msgstr "Hibernacija ne uspijeva / nema nastavka"
+
+msgid "Won't enter, IO error, or session lost on boot"
+msgstr "Ne ulazi u hibernaciju, IO pogreška ili gubitak sesije pri pokretanju"
+
+msgid "Battery drain / charging"
+msgstr "Pražnjenje baterije / punjenje"
+
+msgid "Fast drain, charge limit ignored, ppd vs TLP"
+msgstr "Brzo pražnjenje, ograničenje punjenja ignorirano, ppd naspram TLP"
+
+msgid "Overheating / fan / throttle"
+msgstr "Pregrijavanje / ventilator / usporavanje"
+
+msgid "High temps, loud fan, shutdown under load"
+msgstr "Visoke temperature, bučan ventilator, isključivanje pod opterećenjem"
+
+msgid "pacman keyring / signature error"
+msgstr "Skup ključeva pacmana / pogreška potpisa"
+
+msgid "Invalid sig, unknown key, after long no-update"
+msgstr "Nevažeći potpis, nepoznati ključ, nakon dugog razdoblja bez ažuriranja"
+
+msgid "Dependency conflict / broken update"
+msgstr "Sukob ovisnosti / pokvareno ažuriranje"
+
+msgid "Refuses upgrade, partial state, held packages"
+msgstr "Odbija nadogradnju, djelomično stanje, zadržani paketi"
+
+msgid "Boot fails / emergency shell / GRUB"
+msgstr "Pokretanje neuspješno / hitna ljuska / GRUB"
+
+msgid "Won't boot, drops to shell, GRUB rescue, panic"
+msgstr "Neće se pokrenuti, pada na ljusku, GRUB spašavanje, panika"
+
+msgid "Broken after update / rollback"
+msgstr "Pokvareno nakon ažuriranja / vraćanja na prethodno stanje"
+
+msgid "Find regressing package, downgrade, snapper rollback"
+msgstr ""
+"Pronalaženje problematičnog paketa, vraćanje starije verzije, snapper "
+"vraćanje"
+
+msgid "Disk full / root partition"
+msgstr "Disk pun / korijenska particija"
+
+msgid "No space, package cache huge, snapshots eat space"
+msgstr ""
+"Nema prostora, predmemorija paketa je ogromna, snimke zauzimaju prostor"
+
+msgid "Webcam not detected / black"
+msgstr "Web kamera nije otkrivena / crna slika"
+
+msgid "No /dev/video, IPU6 stack needed, dark image"
+msgstr "Nema /dev/video, potreban IPU6 stog, tamna slika"
+
+msgid "Touchpad / gestures"
+msgstr "Dodirna podloga / geste"
+
+msgid "No gestures, wrong driver, palm rejection bad"
+msgstr "Nema gesta, pogrešan upravljački program, loše odbacivanje dlana"
+
+msgid "Printer / scanner"
+msgstr "Pisač / skener"
+
+msgid "Not detected, queue stuck, IPP-everywhere fails"
+msgstr "Nije otkriveno, red ispisa je zaglavljen, IPP Everywhere ne radi"
+
+msgid "System lag / high load"
+msgstr "Sustav usporen / visoko opterećenje"
+
+msgid "UI stutter, CPU peg, swap thrash, OOM"
+msgstr ""
+"Zastoji sučelja, CPU stalno na maksimumu, pretjerano korištenje swapa, OOM"
+
+msgid "Slow boot"
+msgstr "Sporo pokretanje"
+
+msgid "Long boot, service stalls, fsck every time"
+msgstr "Dugo pokretanje, usluga se zaustavlja, fsck svaki put"
+
+msgid "Flatpak / Snap app issue"
+msgstr "Problemi s aplikacijama Flatpak / Snap"
+
+msgid "Won't launch, no perms, wrong theme, no GPU"
+msgstr "Neće se pokrenuti, nema dozvola, pogrešna tema, nema GPU-a"
+
+msgid "Generic issue (full snapshot)"
+msgstr "Opći problem (potpuna snimka stanja)"
+
+msgid "Anything not covered, with the full report"
+msgstr "Sve ostalo, s cjelovitim izvještajem"
+
+msgid "Skip to content"
+msgstr "Preskoči na sadržaj"
+
+msgid "Hardware Report"
+msgstr "Izvještaj o hardveru"
+
+msgid "Search sections..."
+msgstr "Pretraži odjeljke..."
+
+msgid "Visit BigLinux website"
+msgstr "Posjeti web-stranicu BigLinuxa"
+
+msgid "Main Navigation"
+msgstr "Glavna navigacija"
+
+msgid "This section could not be shown."
+msgstr "Ovaj odjeljak nije bilo moguće prikazati."
+
 msgid ""
 "View device info on Linux Hardware Database\n"
 "See driver compatibility and troubleshooting tips"
 msgstr ""
-"Pogledajte informacije o uređaju u Linux Hardverskoj Bazi Podataka  \n"
-"Pogledajte kompatibilnost upravljača i savjete za rješavanje problema"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 526
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 231
-msgid "Resolution"
-msgstr "Razlučivost"
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 527
-msgid "Format"
-msgstr "Format"
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 533
-msgid "Colorspace"
-msgstr "Boja prostor"
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 534
-msgid "Max FPS"
-msgstr "Maksimalni FPS"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 536
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 171
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 156
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 313
-msgid "Device"
-msgstr "Uređaj"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 535
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 143
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 312
-msgid "Driver Version"
-msgstr "Verzija upravljačkog programa"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 220
-msgid "Export Report"
-msgstr "Izvezi izvještaj"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 36
-msgid "Save a complete HTML report of your hardware to share with support or keep for reference."
-msgstr "Spremite potpuni HTML izvještaj o vašem hardveru za dijeljenje s podrškom ili za vlastitu referencu."
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 221
-msgid "Share Online"
-msgstr "Dijelite online"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 48
-msgid "Upload your hardware report to get a shareable link for forums or support tickets."
-msgstr ""
-"Otpremite svoj izvještaj o hardveru kako biste dobili poveznicu koja se može dijeliti za forume ili "
-"podršku."
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 89
-# File: big-hardware-info/src/app/ui/sections.py, line: 109
-# File: big-hardware-info/src/app/ui/renderers/summary.py, line: 72
-# File: big-hardware-info/src/app/ui/renderers/summary.py, line: 77
+"Pogledajte informacije o uređaju u Linux bazi podataka hardvera\n"
+"Pogledajte kompatibilnost upravljačkih programa i savjete za rješavanje "
+"problema"
+
+msgid "info"
+msgstr "informacije"
+
 msgid "Usage Overview"
 msgstr "Pregled korištenja"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 97
-msgid "Memory RAM:"
-msgstr "Memorija RAM:"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 299
+
+msgid "Memory RAM"
+msgstr "RAM memorija"
+
 msgid "Used"
 msgstr "Korišteno"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 128
-msgid "Root Partition:"
-msgstr "Root particija:"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 153
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 295
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 233
+
 msgid "Size"
 msgstr "Veličina"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 138
+
 msgid "Free"
-msgstr "Besplatno"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 183
-# File: big-hardware-info/src/app/ui/sections.py, line: 203
-# File: big-hardware-info/src/app/ui/renderers/summary.py, line: 145
-# File: big-hardware-info/src/app/ui/renderers/summary.py, line: 156
+msgstr "Slobodno"
+
 msgid "System Info"
 msgstr "Informacije o sustavu"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 173
-msgid "Distro"
-msgstr "Distribucija"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 174
+
 msgid "Video"
 msgstr "Video"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 175
-msgid "Install Date"
-msgstr "Datum instalacije"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 114
-# File: big-hardware-info/src/app/ui/search.py, line: 291
-msgid "Kernel"
-msgstr "Jezgra"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 206
-msgid "=== Usage Overview ==="
-msgstr "=== Pregled korištenja ==="
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 209
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 222
-msgid "  Used:"
-msgstr "Korišteno:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 210
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 224
-msgid "  Usage:"
-msgstr "Korištenje:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 221
-msgid "  Size:"
-msgstr "Veličina:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 223
-msgid "  Free:"
-msgstr "Besplatno:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 223
-msgid "=== System Info ==="
-msgstr "=== Informacije o sustavu ==="
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 231
-msgid "Distro:"
-msgstr "Distribucija:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 233
-msgid "Video:"
-msgstr "Video:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 235
-msgid "Install Date:"
-msgstr "Datum instalacije:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 236
-msgid "Kernel:"
-msgstr "Jezgra:"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 24
-msgid "No system information available"
-msgstr "Nema dostupnih informacija o sustavu"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 37
-msgid "Compilers"
-msgstr "Kompajleri"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 44
-msgid "Flatpak Packages"
-msgstr "Flatpak paketi"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 90
-msgid "Linux"
-msgstr "Linux"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 113
-msgid "Hostname"
-msgstr "Naziv računala"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 115
-msgid "Desktop"
-msgstr "Radna površina"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 117
-msgid "Shell"
-msgstr "Ljusna"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 122
-msgid "Init System"
-msgstr "Inicijalizacijski sustav"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 123
-msgid "Session Type"
-msgstr "Vrsta sesije"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 126
-msgid "Uptime"
-msgstr "Dostupnost"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 116
-msgid "Window Manager"
-msgstr "Upravitelj prozora"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 118
-msgid "Terminal"
-msgstr "Terminal"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 124
-msgid "Display Manager"
-msgstr "Upravitelj prikaza"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 125
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 283
-msgid "Compositor"
-msgstr "Sastavljač"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 127
-msgid "Processes"
-msgstr "Procesi"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 128
-msgid "Packages"
-msgstr "Paketi"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 129
-msgid "Locale"
-msgstr "Lokacija"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 173
-msgid "Top Processes"
-msgstr "Najvažniji procesi"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 182
-msgid "CPU Usage"
-msgstr "Korištenje CPU-a"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 189
+
+msgid "Cache"
+msgstr "Predmemorija"
+
+msgid "Technical Details"
+msgstr "Tehnički detalji"
+
+#, python-brace-format
+msgid "Thread {number}"
+msgstr "Dretva {number}"
+
+#, python-brace-format
+msgid "Thread Speeds ({count})"
+msgstr "Brzine dretvi ({count})"
+
+#, python-brace-format
+msgid "CPU Flags ({count})"
+msgstr "CPU zastavice ({count})"
+
+#, python-brace-format
+msgid "CPU Vulnerabilities ({count})"
+msgstr "CPU ranjivosti ({count})"
+
+msgid "Advanced Information"
+msgstr "Napredne informacije"
+
+msgid "No GPU devices found"
+msgstr "Nema pronađenih GPU uređaja"
+
+msgid "Unknown GPU"
+msgstr "Nepoznati GPU"
+
+msgid "Monitors"
+msgstr "Monitori"
+
+msgid "N/A"
+msgstr "N/D"
+
 msgid "Memory Usage"
 msgstr "Korištenje memorije"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 220
-msgid "Packages & Repositories"
-msgstr "Paketi i repozitoriji"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/system.py, line: 258
+
+msgid "Total"
+msgstr "Ukupno"
+
+msgid "General Information"
+msgstr "Opće informacije"
+
+#, python-brace-format
+msgid "Memory Modules ({count})"
+msgstr "Memorijski moduli ({count})"
+
+msgid "Swap / ZRAM"
+msgstr "Swap / ZRAM"
+
+msgid "Kernel Settings"
+msgstr "Postavke jezgre"
+
+msgid "No storage drives found"
+msgstr "Nema pronađenih pogona za pohranu"
+
+msgid "Total Storage"
+msgstr "Ukupna pohrana"
+
+msgid "Storage Devices"
+msgstr "Uređaji za pohranu"
+
+msgid "Unknown Drive"
+msgstr "Nepoznati pogon"
+
+msgid "Mounted Partitions"
+msgstr "Montirane particije"
+
+msgid "Compilers"
+msgstr "Kompajleri"
+
+msgid "Top Processes"
+msgstr "Najzahtjevniji procesi"
+
 msgid "Active Repositories"
 msgstr "Aktivni repozitoriji"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 307
-# File: big-hardware-info/src/app/ui/renderers/bluetooth.py, line: 25
-msgid "No Bluetooth devices detected"
-msgstr "Nema otkrivenih Bluetooth uređaja"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 255
-# File: big-hardware-info/src/app/ui/sections.py, line: 324
-# File: big-hardware-info/src/app/ui/renderers/bluetooth.py, line: 46
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 154
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 141
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 297
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 325
-# File: big-hardware-info/src/app/ui/views/network.py, line: 110
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 103
-msgid "Vendor"
-msgstr "Dobavljač"
-# 
-# File: big-hardware-info/src/app/ui/renderers/sensors.py, line: 24
-msgid "No sensor data available"
-msgstr "Nema dostupnih podataka senzora"
-# 
-# File: big-hardware-info/src/app/ui/renderers/sensors.py, line: 30
-msgid "System Temperatures"
-msgstr "Temperatura sustava"
-# 
-# File: big-hardware-info/src/app/ui/renderers/sensors.py, line: 36
-msgid "Fan Speeds"
-msgstr "Brzine ventilatora"
-# 
-# File: big-hardware-info/src/app/ui/renderers/sensors.py, line: 42
-msgid "Detailed Sensor Data (sensors)"
-msgstr "Detaljni podaci senzora (senzori)"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2110
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2116
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 35
-msgid "No USB devices found"
-msgstr "Nema pronađenih USB uređaja"
-# 
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 43
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 66
-msgid "Connected Devices"
-msgstr "Povezani uređaji"
-# 
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 131
-msgid "Class"
-msgstr "Klasa"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 137
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 155
-# File: big-hardware-info/src/app/ui/views/network.py, line: 113
-msgid "Speed"
-msgstr "Brzina"
-# 
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 138
-msgid "Ports"
-msgstr "Portovi"
-# 
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 166
-msgid "Device ID"
-msgstr "ID uređaja"
-# 
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 167
-msgid "Bus"
-msgstr "Autobus"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/usb.py, line: 194
-msgid "USB Hubs & Controllers"
-msgstr "USB hubovi i kontroleri"
-# 
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 221
-msgid "Hub"
-msgstr "Središte"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/usb.py, line: 233
-msgid "ports"
-msgstr "portovi"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/usb.py, line: 237
-msgid "Mode"
-msgstr "Način"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/usb.py, line: 280
-#, python-brace-format
-msgid "System USB Controllers ({count} devices)"
-msgstr "Sustavi USB kontrolera ({count} uređaja)"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 70
-msgid "Processor"
-msgstr "Procesor"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 71
-msgid "Graphics"
-msgstr "Grafika"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 72
-msgid "Memory"
-msgstr "Memorija"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 74
-msgid "Audio"
-msgstr "Zvuk"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 75
-msgid "Network"
-msgstr "Mreža"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 76
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 68
-msgid "Storage"
-msgstr "Pohrana"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 77
-msgid "PCI Devices"
-msgstr "PCI uređaji"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 78
-msgid "USB Devices"
-msgstr "USB uređaji"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 191
-msgid "Slot"
-msgstr "Slot"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 197
-msgid "Part Number"
-msgstr "Broj dijela"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 214
-# File: big-hardware-info/src/app/ui/search.py, line: 294
-msgid "System Information"
-msgstr "Informacije o sustavu"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 289
-msgid "Distribution"
-msgstr "Distribucija"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 321
-msgid "No results found"
-msgstr "Nema pronađenih rezultata"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 325
-msgid "Try a different search term"
-msgstr "Pokušajte s drugim pojmom za pretraživanje."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/base.py, line: 388
-msgid "No data available"
-msgstr "Nema dostupnih podataka"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 56
-msgid "No network information available"
-msgstr "Nema dostupnih informacija o mreži"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 63
+
+msgid "Packages & Repositories"
+msgstr "Paketi i repozitoriji"
+
+msgid "No audio devices found"
+msgstr "Nema pronađenih audio uređaja"
+
 msgid "No network devices found"
 msgstr "Nema pronađenih mrežnih uređaja"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 75
-msgid "Unknown Network Device"
-msgstr "Nepoznata mrežna naprava"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 88
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 85
-msgid "USB"
-msgstr "USB"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 151
-# File: big-hardware-info/src/app/ui/views/network.py, line: 98
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 95
-msgid "PCIe"
-msgstr "PCIe"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 112
-msgid "Interface"
-msgstr "Sučelje"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 119
-msgid "MAC"
-msgstr "MAC"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 205
-msgid "IPv4"
-msgstr "IPv4"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 209
-msgid "IPv6"
-msgstr "IPv6"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/network.py, line: 241
+
 #, python-brace-format
 msgid "Virtual Networks ({count})"
 msgstr "Virtualne mreže ({count})"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 272
-msgid "Virtual"
-msgstr "Virtualno"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 305
-msgid "Type:"
-msgstr "Vrsta:"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 318
-msgid "Driver:"
-msgstr "Upravljač:"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 331
-msgid "MAC:"
-msgstr "MAC:"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 344
-msgid "IPv4:"
-msgstr "IPv4:"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 357
-msgid "IPv6:"
-msgstr "IPv6:"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 372
-msgid "Speed:"
-msgstr "Brzina:"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 385
-msgid "Bus ID:"
-msgstr "ID autobusa:"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 318
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 354
-# File: big-hardware-info/src/app/ui/views/network.py, line: 408
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 185
-msgid "Copy device info"
-msgstr "Kopiraj informacije o uređaju"
-# 
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 52
-msgid "No audio information available"
-msgstr "Nema dostupnih audio informacija"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 1782
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 58
-msgid "No audio devices found"
-msgstr "Nema audio uređaja."
-# 
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 72
-msgid "Unknown Audio Device"
-msgstr "Nepoznata audio naprava"
-# 
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 105
-msgid "Class ID"
-msgstr "ID klase"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 67
-msgid "No memory information available"
-msgstr "Nema dostupnih informacija o memoriji"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 88
-msgid "Total Memory:"
-msgstr "Ukupna memorija:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 98
-msgid "Copy memory info"
-msgstr "Kopiraj informacije o memoriji"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/disk.py, line: 103
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 120
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 423
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 462
-msgid "Used:"
-msgstr "Korišteno:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 140
-msgid "used"
-msgstr "korišteno"
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 262
-msgid "Capacity"
-msgstr "Kapacitet"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 152
-msgid "Modules"
-msgstr "Moduli"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 154
-msgid "Slots"
-msgstr "Slotovi"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 158
-msgid "Max Module Size"
-msgstr "Maksimalna veličina modula"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 162
-msgid "ECC"
-msgstr "ECC"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 232
-msgid "Memory Modules"
-msgstr "Memorijski moduli"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 296
-msgid "Volts"
-msgstr "Volti"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 337
-msgid "Swap / ZRAM"
-msgstr "ZAMJENA / ZRAM"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 353
-msgid "Kernel Settings"
-msgstr "Postavke jezgre"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 359
-msgid "Swappiness"
-msgstr "Razmjena"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 360
-msgid "Cache Pressure"
-msgstr "Pritisak predmemorije"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 361
-msgid "ZSwap"
-msgstr "ZSwap"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 362
-msgid "Compressor"
-msgstr "Kompresor"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 434
-msgid "Priority:"
-msgstr "Prioritet:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 436
-msgid "Compression:"
-msgstr "Komprimiranje:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 438
-msgid "Device:"
-msgstr "Uređaj:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 469
-msgid "=== Memory ==="
-msgstr "=== Memorija ==="
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 461
-msgid "Total:"
-msgstr "Ukupno:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 463
-msgid "Usage:"
-msgstr "Korištenje:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 473
-msgid "Capacity:"
-msgstr "Kapacitet:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 475
-msgid "Modules:"
-msgstr "Moduli:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 477
-msgid "Slots:"
-msgstr "Slotovi:"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 49
-msgid "No GPU information available"
-msgstr "Nema dostupnih informacija o GPU-u"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 61
-msgid "No GPU devices found"
-msgstr "Nema pronađenih GPU uređaja"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 104
-msgid "Unknown GPU"
-msgstr "Nepoznata GPU"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/gpu.py, line: 161
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 1596
-msgid "Shared"
-msgstr "Dijeljeno"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 144
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 301
-msgid "Video Memory"
-msgstr "Video memorija"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 145
-msgid "Architecture"
-msgstr "Arhitektura"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 152
-msgid "Active Ports"
-msgstr "Aktivni portovi"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 153
-msgid "Empty Ports"
-msgstr "Prazna vrata"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 203
-msgid "Monitors"
-msgstr "Monitori"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 211
-msgid "Monitor"
-msgstr "Monitor"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 252
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 230
-msgid "Model"
-msgstr "Model"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 232
-msgid "Refresh Rate"
-msgstr "Frekvencija osvježavanja"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 234
-msgid "Diagonal"
-msgstr "Dijagonalno"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 235
-msgid "Aspect Ratio"
-msgstr "Omjer stranica"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 236
-msgid "DPI"
-msgstr "DPI"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 237
-msgid "Gamma"
-msgstr "Gamma"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 238
-msgid "Built Year"
-msgstr "Godina izgradnje"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 239
-msgid "Max Resolution"
-msgstr "Maksimalna rezolucija"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 240
-msgid "Min Resolution"
-msgstr "Minimalna razlučivost"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 243
-msgid "Mapped"
-msgstr "Mapirano"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 270
-msgid "Advanced Information"
-msgstr "Napredne informacije"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 279
-msgid "Display Server"
-msgstr "Poslužitelj za prikazivanje"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 281
-msgid "Display"
-msgstr "Prikaži"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 282
-msgid "With"
-msgstr "S s"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 284
-msgid "Driver Loaded"
-msgstr "Upravljački program učitan"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 285
-msgid "GPU"
-msgstr "GPU"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 296
-msgid "Compatibility"
-msgstr "Kompatibilnost"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 298
-msgid "GLX Version"
-msgstr "GLX Verzija"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 299
-msgid "Direct Render"
-msgstr "Izravno renderiranje"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 300
-msgid "Renderer"
-msgstr "Renderer"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 314
-msgid "Device Type"
-msgstr "Vrsta uređaja"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 39
-msgid "No disk information available"
-msgstr "Nema dostupnih informacija o disku"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/disk.py, line: 69
-msgid "Total Storage:"
-msgstr "Ukupno pohrane:"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 110
-msgid "Storage Devices"
-msgstr "Uređaji za pohranu"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 119
-msgid "Unknown Drive"
-msgstr "Nepoznata jedinica"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 160
-msgid "Lanes"
-msgstr "Trake"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 161
-msgid "Temp"
-msgstr "Temp"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 202
-msgid "Mounted Partitions"
-msgstr "Montirani dijelovi"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 308
-msgid "Mounted at"
+
+msgid "No battery detected (Desktop system)"
+msgstr "Baterija nije otkrivena (stolno računalo)"
+
+msgid "No Bluetooth devices detected"
+msgstr "Nema otkrivenih Bluetooth uređaja"
+
+msgid "Connected Devices"
+msgstr "Povezani uređaji"
+
+#, python-brace-format
+msgid "USB Hubs & Controllers ({count})"
+msgstr "USB hubovi i kontroleri ({count})"
+
+msgid "No USB devices found"
+msgstr "Nema pronađenih USB uređaja"
+
+#, python-brace-format
+msgid "System USB Controllers ({count} device)"
+msgid_plural "System USB Controllers ({count} devices)"
+msgstr[0] "USB kontroleri sustava ({count} uređaj)"
+msgstr[1] "USB kontroleri sustava ({count} uređaja)"
+msgstr[2] "USB kontroleri sustava ({count} uređaja)"
+
+msgid "No PCI devices detected"
+msgstr "Nema PCI uređaja."
+
+#, python-brace-format
+msgid "System Controllers & Bridges ({count} device)"
+msgid_plural "System Controllers & Bridges ({count} devices)"
+msgstr[0] "Kontroleri sustava i mostovi ({count} uređaj)"
+msgstr[1] "Kontroleri sustava i mostovi ({count} uređaja)"
+msgstr[2] "Kontroleri sustava i mostovi ({count} uređaja)"
+
+msgid "No webcams detected"
+msgstr "Nema otkrivenih web kamera"
+
+msgid "No printers configured"
+msgstr "Nema konfiguriranih pisača"
+
+msgid "Printing"
+msgstr "Ispisuje"
+
+msgid "Disabled"
+msgstr "Onemogućeno"
+
+msgid "Idle"
+msgstr "Neaktivan"
+
+msgid "Default"
+msgstr "Zadani"
+
+msgid "Printer Details"
+msgstr "Detalji pisača"
+
+msgid "No sensor data available"
+msgstr "Nema dostupnih podataka senzora"
+
+msgid "System Temperatures"
+msgstr "Temperature sustava"
+
+msgid "Fan Speeds"
+msgstr "Brzine ventilatora"
+
+msgid "Detailed Sensor Data (sensors)"
+msgstr "Detaljni podaci senzora (sensors)"
+
+msgid "No additional information available"
+msgstr "Nema dostupnih dodatnih informacija"
+
+msgid "Mounted on"
 msgstr "Montirano na"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 43
-msgid "No CPU information available"
-msgstr "Nema informacija o CPU-u dostupna"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 71
-msgid "Copy CPU info"
-msgstr "Kopiraj informacije o CPU-u"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 88
-msgid "Cores"
-msgstr "Jezgre"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 90
-msgid "Bits"
-msgstr "Bitovi"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 95
-msgid "Generation"
-msgstr "Generacija"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 96
-msgid "Process"
-msgstr "Proces"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 97
-msgid "Built"
-msgstr "Izgrađeno"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 99
-msgid "Scaling"
-msgstr "Skaliranje"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 184
-msgid "Cache"
-msgstr "Predmemorija"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 220
-msgid "Family"
-msgstr "Obitelj"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 221
-msgid "Model ID"
-msgstr "ID modela"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 222
-msgid "Stepping"
-msgstr "Korakanje"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 223
-msgid "Microcode"
-msgstr "Mikrokod"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 225
-msgid "Bogomips"
-msgstr "Bogomips"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 246
-msgid "Technical Details"
-msgstr "Tehnički detalji"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 260
-msgid "Thread Speeds"
-msgstr "Brzina niti"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 272
-msgid "Thread"
-msgstr "Nit"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 291
-msgid "CPU Flags"
-msgstr "CPU zastavice"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 312
-msgid "CPU Vulnerabilities"
-msgstr "CPU ranjivosti"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 373
-msgid "=== Processor ==="
-msgstr "=== Procesor ==="
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 369
-msgid "Model:"
-msgstr "Model:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 373
-msgid "Cores/Threads:"
-msgstr "Jezgre/Threade:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 375
-msgid "Architecture:"
-msgstr "Arhitektura:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 377
-msgid "Bits:"
-msgstr "Bitovi:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 379
-msgid "Max Speed:"
-msgstr "Maksimalna brzina:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 381
-msgid "L3 Cache:"
-msgstr "L3 Cache:"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 222
-msgid "About"
-msgstr "O aplikaciji"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 200
-msgid "Refresh hardware information (Ctrl+R)"
-msgstr "Osvježi informacije o hardveru (Ctrl+R)"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 206
-msgid "Collect restricted data (requires admin)"
-msgstr "Prikupi ograničene podatke (zahtijeva administratora)"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 212
-msgid "Search..."
-msgstr "Pretraži..."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 327
-msgid "Collecting hardware information..."
-msgstr "Prikupljanje informacija o hardveru..."
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 868
-msgid "Opening in browser..."
-msgstr "Otvaranje u pregledniku..."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 985
-msgid "Copied:"
-msgstr "Kopirano:"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 956
-msgid "Copied to clipboard"
-msgstr "Kopirano u međuspremnik"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1171
-msgid "Requires Administrator"
-msgstr "Zahteva administratora"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1178
-msgid "Click to run as administrator and show"
-msgstr "Kliknite za pokretanje kao administrator i prikažite"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1204
-msgid "Administrator Access Required"
-msgstr "Potrebna je administratorska prava"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1207
-msgid ""
-"Some hardware information requires administrator privileges to access. Do you want to reload with "
-"elevated access?"
+
+msgid "Upload timed out. Please check your internet connection and try again."
 msgstr ""
-"Neke informacije o hardveru zahtijevaju administratorske privilegije za pristup. Želite li ponovo "
-"učitati s povišenim pristupom?"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1211
-msgid "Reload as Admin"
-msgstr "Ponovno učitaj kao administrator"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 877
-msgid "Copy category data to clipboard"
-msgstr "Kopiraj podatke kategorije u međuspremnik"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 889
-msgid "No data to copy"
-msgstr "Nema podataka za kopiranje"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 903
-msgid "Data copied to clipboard"
-msgstr "Podaci kopirani u međuspremnik"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 496
-msgid "Admin data collected successfully"
-msgstr "Podaci administratora prikupljeni uspješno"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 501
-msgid "Failed to collect admin data"
-msgstr "Nije uspjelo prikupljanje administratorskih podataka"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 392
-msgid "Admin Access Unavailable"
-msgstr "Administratorski pristup nije dostupan"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 393
-msgid "The pkexec command is not available on this system."
-msgstr "Naredba pkexec nije dostupna na ovom sustavu."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-msgid "OK"
-msgstr "U redu"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 59
-msgid "=== AI Support Context ==="
-msgstr "=== Kontekst AI podrške ==="
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 63
-msgid "Paste this below your problem description."
-msgstr "Zalijepite ovo ispod opisa vašeg problema."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 91
-msgid "[System]"
-msgstr "[ sustav ]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 118
-msgid "[Hardware]"
-msgstr "[Hardver]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 143
-msgid "GPU:"
-msgstr "GPU:"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 143
-#, python-format
-msgid "GPU#%d:"
-msgstr "GPU#%d:"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 217
-msgid "[Network & Bluetooth]"
-msgstr "[Mreža i Bluetooth]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 248
-msgid "Wi-Fi"
-msgstr "Wi-Fi"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 250
-msgid "Ethernet"
-msgstr "Ethernet"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 291
-msgid "[Drivers]"
-msgstr "[Upravljački programi]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 307
-msgid "[PCI Bus — lspci]"
-msgstr "[PCI Bus — lspci]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 311
-msgid "[USB Bus — lsusb]"
-msgstr "[USB Bus — lsusb]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 325
-msgid "[Recent Errors — dmesg]"
-msgstr "[Recent Errors — dmesg]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 330
-msgid "[Recent Errors — journal]"
-msgstr "[Nedavne pogreške — dnevnik]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 42
-msgid "Network & Bluetooth"
-msgstr "Mreža i Bluetooth"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 43
-msgid "Wi-Fi, Ethernet, Bluetooth pairing/audio."
-msgstr "Wi-Fi, Ethernet, Bluetooth uparivanje/audio."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 47
-msgid "Graphics & Display"
-msgstr "Grafika i prikaz"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 48
-msgid "GPU drivers, hybrid graphics, scaling, multi-monitor."
-msgstr "GPU upravljački programi, hibridna grafika, skaliranje, višemonitorski."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 53
-msgid "Sound, microphone, PipeWire/PulseAudio."
-msgstr "Zvuk, mikrofon, PipeWire/PulseAudio."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 57
-msgid "Power & Thermals"
-msgstr "Napajanje i toplina"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 58
-msgid "Suspend/hibernate, battery, fan, overheating."
-msgstr "Suspendirati/hibernirati, baterija, ventilator, pregrijavanje."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 62
-msgid "System & Packages"
-msgstr "Sustav i paketi"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 63
-msgid "Boot, package manager, broken updates, rollback, disk space."
-msgstr "Pokretanje, upravitelj paketa, neispravne nadogradnje, povratak, prostor na disku."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 67
-msgid "Peripherals"
-msgstr "Periferije"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 68
-msgid "Webcam, touchpad, printer, scanner, USB."
-msgstr "Web kamera, dodirna podloga, pisač, skener, USB."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 72
-msgid "Performance"
-msgstr "Izvedba"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 73
-msgid "Lag, high load, slow boot, wake-up sources."
-msgstr "Zastoja, visoko opterećenje, sporo pokretanje, izvori buđenja."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 77
-msgid "Other"
-msgstr "Drugo"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 78
-msgid "Apps, Flatpak, generic problem with full snapshot."
-msgstr "Aplikacije, Flatpak, generički problem s punim snimkom."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 281
-msgid "Wi-Fi unstable / drops"
-msgstr "Wi-Fi nestabilan / prekida se"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 282
-msgid "Disconnects, slow, missing networks, 5 GHz absent"
-msgstr "Prekid veze, sporo, nedostupne mreže, 5 GHz odsutno"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 298
-msgid "Wi-Fi gone after suspend"
-msgstr "Wi-Fi nestao nakon suspenzije"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 299
-msgid "NIC disappears until reboot after sleep/resume"
-msgstr "NIC nestaje do ponovnog pokretanja nakon spavanja/ponovnog buđenja"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 315
-msgid "Ethernet no link / slow"
-msgstr "Ethernet bez veze / spor"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 316
-msgid "Cable connected but no IP, wrong speed, or down on boot"
-msgstr "Kabel je spojen, ali nema IP, pogrešna brzina ili isključen pri pokretanju"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 337
-msgid "Bluetooth audio cuts / mic missing"
-msgstr "Bluetooth audio prekida / mikrofon nedostaje"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 338
-msgid "Headphone stutters, no A2DP, mic profile absent"
-msgstr "Zvučnici preskoče, nema A2DP, profil mikrofona odsutan"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 355
-msgid "Bluetooth pairing / detection"
-msgstr "Bluetooth uparivanje / otkrivanje"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 356
-msgid "Adapter missing, won't pair, won't reconnect"
-msgstr "Adapter nedostaje, neće se upariti, neće se ponovo povezati"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 383
-msgid "Hybrid GPU / wrong renderer"
-msgstr "Hibridna GPU / pogrešan renderer"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 384
-msgid "App uses iGPU, dGPU stays on, external monitor blank"
-msgstr "Aplikacija koristi iGPU, dGPU ostaje uključen, vanjski monitor prazan"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 400
-msgid "Tearing / flicker (Wayland or X11)"
-msgstr "Trganje / treptanje (Wayland ili X11)"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 401
-msgid "Visible tearing, black flashes, scroll judder"
-msgstr "Vidljiva kidanja, crne bljeskove, trešnje pri pomicanju"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 417
-msgid "Fractional scaling / HiDPI"
-msgstr "Frakcijsko skaliranje / HiDPI"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 418
-msgid "Blurry apps, 60Hz cap, cursor flicker, XWayland tiny"
-msgstr "Zamućene aplikacije, ograničenje na 60Hz, treptanje kursora, XWayland mali"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 437
-msgid "External monitor / refresh rate"
-msgstr "Vanjski monitor / brzina osvježavanja"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 438
-msgid "Not detected, stuck 60 Hz, no HDR, DP MST"
-msgstr "Nije otkriveno, zaglavljeno na 60 Hz, bez HDR, DP MST"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 453
-msgid "Blurry / bad fonts"
-msgstr "Zamućeni / loši fontovi"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 454
-msgid "Soft Wayland fonts, wrong subpixel, Electron blurry"
-msgstr "Soft Wayland fontovi, pogrešan subpiksel, Electron mutno"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 469
-msgid "VRR / FreeSync / G-Sync"
-msgstr "VRR / FreeSync / G-Sync"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 470
-msgid "Adaptive sync not engaging or flickering"
-msgstr "Adaptivna sinkronizacija se ne aktivira ili treperi"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 492
-msgid "No sound / wrong output"
-msgstr "Nema zvuka / pogrešan izlaz"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 493
-msgid "Silent speakers, HDMI silent, profile won't switch"
-msgstr "Tihi zvučnici, HDMI tišina, profil se neće prebaciti"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 509
-msgid "Microphone not working"
-msgstr "Mikrofon ne radi"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 510
-msgid "No detection, low gain, app-specific mute"
-msgstr "Nema detekcije, niska pojačanja, tišina specifična za aplikaciju"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 525
-msgid "Crackling / underrun"
-msgstr "Pucanje / nedostatak podataka"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 526
-msgid "Pops under load, USB DAC stutters, BT coexistence"
-msgstr "Pops pod opterećenjem, USB DAC se trzaju, BT suživot"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 544
-msgid "Suspend wakes alone / black screen"
-msgstr "Suspend se budi sam / crni ekran"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 545
-msgid "Instant wake, won't sleep, blank on resume"
-msgstr "Trenutno buđenje, neće spavati, prazno pri nastavku"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 561
-msgid "Hibernate fails / no resume"
-msgstr "Hibernate ne uspijeva / nema nastavka"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 562
-msgid "Won't enter, IO error, or session lost on boot"
-msgstr "Neće se pokrenuti, IO greška ili sesija izgubljena pri pokretanju"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 583
-msgid "Battery drain / charging"
-msgstr "Pražnjenje baterije / punjenje"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 584
-msgid "Fast drain, charge limit ignored, ppd vs TLP"
-msgstr "Brzo pražnjenje, ograničenje punjenja ignorirano, ppd naspram TLP"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 602
-msgid "Overheating / fan / throttle"
-msgstr "Pregrijavanje / ventilator / usporavanje"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 603
-msgid "High temps, loud fan, shutdown under load"
-msgstr "Visoke temperature, bučan ventilator, isključivanje pod opterećenjem"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 626
-msgid "pacman keyring / signature error"
-msgstr "pogreška s pacman ključem / potpisom"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 627
-msgid "Invalid sig, unknown key, after long no-update"
-msgstr "Nevažeći potpis, nepoznati ključ, nakon dugog razdoblja bez ažuriranja"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 647
-msgid "Dependency conflict / broken update"
-msgstr "Sukob ovisnosti / pokvarena ažuriranja"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 648
-msgid "Refuses upgrade, partial state, held packages"
-msgstr "Odbija nadogradnju, djelomično stanje, zadržani paketi"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 664
-msgid "Boot fails / emergency shell / GRUB"
-msgstr "Pokretanje neuspješno / hitna ljuska / GRUB"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 665
-msgid "Won't boot, drops to shell, GRUB rescue, panic"
-msgstr "Neće se pokrenuti, pada na ljusku, GRUB spašavanje, panika"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 685
-msgid "Broken after update / rollback"
-msgstr "Pokvareno nakon ažuriranja / vraćanja na prethodno stanje"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 686
-msgid "Find regressing package, downgrade, snapper rollback"
-msgstr "Pronađite paket za regresiju, smanjite verziju, snapper povratak."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 707
-msgid "Disk full / root partition"
-msgstr "Disk pun / root particija"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 708
-msgid "No space, package cache huge, snapshots eat space"
-msgstr "Nema prostora, predmemorija paketa je ogromna, snimke zauzimaju prostor."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 730
-msgid "Webcam not detected / black"
-msgstr "Web kamera nije otkrivena / crna"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 731
-msgid "No /dev/video, IPU6 stack needed, dark image"
-msgstr "Nema /dev/video, potrebna IPU6 stog, tamna slika"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 746
-msgid "Touchpad / gestures"
-msgstr "Pločica / geste"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 747
-msgid "No gestures, wrong driver, palm rejection bad"
-msgstr "Nema gestova, pogrešan upravljački program, loša odbijanja dlana"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 762
-msgid "Printer / scanner"
-msgstr "Tiskar / skener"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 763
-msgid "Not detected, queue stuck, IPP-everywhere fails"
-msgstr "Nije otkriveno, red čekanja je zaglavljen, IPP-svugdje ne uspijeva"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 781
-msgid "System lag / high load"
-msgstr "Sustav usporen / visoko opterećenje"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 782
-msgid "UI stutter, CPU peg, swap thrash, OOM"
-msgstr "UI zastoj, CPU opterećenje, zamjena thrash, OOM"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 797
-msgid "Slow boot"
-msgstr "Sporo pokretanje"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 798
-msgid "Long boot, service stalls, fsck every time"
-msgstr "Dugo pokretanje, usluga se zaustavlja, fsck svaki put"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 818
-msgid "Flatpak / Snap app issue"
-msgstr "Problemi s aplikacijama Flatpak / Snap"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 819
-msgid "Won't launch, no perms, wrong theme, no GPU"
-msgstr "Neće se pokrenuti, nema dozvola, pogrešna tema, nema GPU."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 836
-msgid "Generic issue (full snapshot)"
-msgstr "Opći problem (puni snimak)"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 837
-msgid "Anything not covered — includes full report"
-msgstr "Sve što nije obuhvaćeno — uključuje cjelovito izvješće"
-# 
-# File: big-hardware-info/src/app/__init__.py, line: 123
+"Isteklo je vrijeme za prijenos. Provjerite internetsku vezu i pokušajte "
+"ponovno."
+
+msgid "The curl command was not found. Please install curl."
+msgstr "Naredba curl nije pronađena. Molimo instalirajte curl."
+
+msgid "Failed to upload the file. Please check your internet connection."
+msgstr "Prijenos datoteke nije uspio. Provjerite internetsku vezu."
+
+msgid "The server did not return a valid URL. Please try again."
+msgstr "Poslužitelj nije vratio valjanu URL adresu. Pokušajte ponovo."
+
+msgid ""
+"The filebin.net service is temporarily under maintenance. Please try again "
+"in a few minutes or use the HTML export option."
+msgstr ""
+"Usluga filebin.net je privremeno u održavanju. Molimo pokušajte ponovo za "
+"nekoliko minuta ili upotrijebite opciju HTML izvoza."
+
+msgid ""
+"The filebin.net server is temporarily unavailable. Please try again later or "
+"use the HTML export option."
+msgstr ""
+"Poslužitelj filebin.net trenutno nije dostupan. Pokušajte ponovo kasnije ili "
+"upotrijebite opciju HTML izvoza."
+
+msgid ""
+"The filebin.net server returned an unexpected response. Please try again "
+"later or use the HTML export option."
+msgstr ""
+"Poslužitelj filebin.net vratio je neočekivani odgovor. Pokušajte ponovo "
+"kasnije ili upotrijebite opciju HTML izvoza."
+
+#, python-brace-format
+msgid "{label}:"
+msgstr "{label}:"
+
+msgid ""
+"Upload the hardware report, without serial numbers, MAC or IP addresses, to "
+"filebin.net and print its link"
+msgstr ""
+"Prenesi izvještaj o hardveru, bez serijskih brojeva te MAC i IP adresa, na "
+"filebin.net i ispiši njegovu poveznicu"
+
+msgid ""
+"Save the hardware report, without serial numbers, MAC or IP addresses, to "
+"FILE"
+msgstr ""
+"Spremi izvještaj o hardveru, bez serijskih brojeva te MAC i IP adresa, u "
+"datoteku DATOTEKA"
+
+msgid "FILE"
+msgstr "DATOTEKA"
+
 msgid ""
 "View detailed hardware information and share diagnostic reports.\n"
 "\n"
-"Collect comprehensive system data including CPU, GPU, memory, storage, network, and more. Export "
-"reports to HTML or share online."
+"Collect comprehensive system data including CPU, GPU, memory, storage, "
+"network, and more. Export reports to HTML or share online."
 msgstr ""
-"Pogledajte detaljne informacije o hardveru i dijelite dijagnostičke izvještaje.\n"
+"Pogledajte detaljne informacije o hardveru i dijelite dijagnostičke "
+"izvještaje.\n"
 "\n"
-"Prikupite sveobuhvatne podatke o sustavu uključujući CPU, GPU, memoriju, pohranu, mrežu i još mnogo "
-"toga. Izvezite izvještaje u HTML ili dijelite online."
-# 
-# File: big-hardware-info/src/app/__init__.py, line: 140
+"Prikupite sveobuhvatne podatke o sustavu uključujući CPU, GPU, memoriju, "
+"pohranu, mrežu i još mnogo toga. Izvezite izvještaje u HTML ili dijelite "
+"online."
+
 msgid "Special Thanks"
 msgstr "Posebna zahvalnost"
-# 
-# File: big-hardware-info/src/app/__init__.py, line: 145
-msgid "translator-credits"
-msgstr "krediti-prevoditelja"
-# 
-# File: big-hardware-info/src/big_hardware_info/__init__.py, line: 102
+
 #, python-brace-format
 msgid ""
-"<p>Big Hardware Info {version} - Complete Rewrite:</p><ul><li>Comprehensive hardware "
-"detection</li><li>Export to HTML with modern design</li><li>Online sharing via "
-"filebin.net</li><li>Syntax highlighting for system files</li><li>USB/PCIe device "
-"distinction</li></ul>"
+"<p>Big Hardware Info {version} - Complete Rewrite:</p><ul><li>Comprehensive "
+"hardware detection</li><li>Export to HTML with modern design</li><li>Online "
+"sharing via filebin.net</li><li>Syntax highlighting for system files</"
+"li><li>USB/PCIe device distinction</li></ul>"
 msgstr ""
-"<p>Velike informacije o hardveru {version} - Potpuno prepisivanje:</p><ul><li>Obuhvatno otkrivanje "
-"hardvera</li><li>Izvoz u HTML s modernim dizajnom</li><li>Online dijeljenje putem "
-"filebin.net</li><li>Isticanje sintakse za sistemske datoteke</li><li>Razlikovanje USB/PCIe "
-"uređaja</li></ul>"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 54
-msgid "Hardware Report"
-msgstr "Izvještaj o hardveru"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 57
-msgid "Search sections..."
-msgstr "Pretraži odjeljke..."
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 58
-msgid "Generated:"
-msgstr "Generirano:"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 59
-msgid "Visit BigLinux website"
-msgstr "Posjetite BigLinux web stranicu"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 1439
+"<p>Big Hardware Info {version} – potpuno nanovo napisan:</"
+"p><ul><li>Sveobuhvatno otkrivanje hardvera</li><li>Izvoz u HTML s modernim "
+"dizajnom</li><li>Dijeljenje na mreži putem filebin.net</li><li>Isticanje "
+"sintakse za datoteke sustava</li><li>Razlikovanje USB i PCIe uređaja</li></"
+"ul>"
+
+msgid "Summary"
+msgstr "Sažetak"
+
+msgid "AI Help"
+msgstr "AI pomoć"
+
+msgid "Processor"
+msgstr "Procesor"
+
+msgid "Graphics"
+msgstr "Grafika"
+
+msgid "Webcams"
+msgstr "Web kamere"
+
+msgid "Motherboard"
+msgstr "Matična ploča"
+
+msgid "Memory"
+msgstr "Memorija"
+
+msgid "Storage"
+msgstr "Pohrana"
+
+msgid "USB Components"
+msgstr "USB komponente"
+
+msgid "PCI Devices"
+msgstr "PCI uređaji"
+
+msgid "Printers"
+msgstr "Pisači"
+
+msgid "Sensors"
+msgstr "Senzori"
+
+msgid "More Info"
+msgstr "Više informacija"
+
+msgid "Unknown Device"
+msgstr "Nepoznati uređaj"
+
+msgid "Category"
+msgstr "Kategorija"
+
+msgid "Driver"
+msgstr "Upravljački program"
+
+msgid "Class ID"
+msgstr "ID klase"
+
+msgid "Bus ID"
+msgstr "ID sabirnice"
+
+msgid "Chip ID"
+msgstr "ID čipa"
+
+msgid "Rev"
+msgstr "Revizija"
+
 #, python-format
-msgid ""
-"%(n)d ready prompts for common Linux desktop issues. Open the list, copy one, paste into your "
-"chatbot. Replies in %(lang)s; MAC, IP, UUID, serial and hostname are removed before sharing."
-msgstr ""
-"%(n)d spremnih upita za uobičajene probleme s Linux radnom površinom. Otvorite popis, kopirajte "
-"jedan, zalijepite u svoj chatbot. Odgovori na %(lang)s; MAC, IP, UUID, serijski broj i naziv hosta "
-"su uklonjeni prije dijeljenja."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 1449
-msgid "Copied"
-msgstr "Kopirano"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 1105
-msgid "No graphics devices found"
-msgstr "Nema pronađenih grafičkih uređaja"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 1459
-msgid "No storage drives found"
-msgstr "Nema pronađenih skladišnih uređaja"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 1615
-msgid "Disk Partitions"
-msgstr "Disk particije"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 1840
-msgid "No network interfaces found"
-msgstr "Nema pronađenih mrežnih sučelja"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2054
-msgid "No Bluetooth devices found"
-msgstr "Nema pronađenih Bluetooth uređaja"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2215
-msgid "No PCI devices found"
-msgstr "Nema PCI uređaja pronađenih"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2334
-msgid "No webcams found"
-msgstr "Nema pronađenih web kamera"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2479
-# File: big-hardware-info/src/app/ui/sections.py, line: 359
-msgid "No sensors detected"
-msgstr "Nema senzora."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2599
-msgid "Package Repositories"
-msgstr "Paketi repozitorija"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2607
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2609
+msgid "%(cores)s cores, %(threads)s threads"
+msgstr "Jezgre: %(cores)s, dretve: %(threads)s"
+
+#, python-format
+msgid "%(base)s/%(boost)s MHz (base/boost)"
+msgstr "%(base)s/%(boost)s MHz (osnovni/turbo)"
+
+#, python-format
+msgid "Max: %s MHz"
+msgstr "Maks.: %s MHz"
+
+msgid "Cores"
+msgstr "Jezgre"
+
+msgid "Architecture"
+msgstr "Arhitektura"
+
+msgid "Bits"
+msgstr "Bitovi"
+
+msgid "Speed"
+msgstr "Brzina"
+
+msgid "Generation"
+msgstr "Generacija"
+
+msgid "Process"
+msgstr "Proizvodni proces"
+
+msgid "Built"
+msgstr "Proizvedeno"
+
+msgid "Scaling"
+msgstr "Skaliranje"
+
+msgid "Type"
+msgstr "Vrsta"
+
+msgid "Family"
+msgstr "Obitelj"
+
+msgid "Model ID"
+msgstr "ID modela"
+
+msgid "Stepping"
+msgstr "Stepping"
+
+msgid "Microcode"
+msgstr "Mikrokod"
+
+msgid "Shared"
+msgstr "Dijeljeno"
+
+msgid "Vendor"
+msgstr "Dobavljač"
+
+msgid "Driver Version"
+msgstr "Verzija upravljačkog programa"
+
+msgid "Video Memory"
+msgstr "Video memorija"
+
+msgid "Active Ports"
+msgstr "Aktivni portovi"
+
+msgid "Empty Ports"
+msgstr "Prazni portovi"
+
+msgid "Monitor"
+msgstr "Monitor"
+
+msgid "Model"
+msgstr "Model"
+
+msgid "Resolution"
+msgstr "Razlučivost"
+
+msgid "Refresh Rate"
+msgstr "Frekvencija osvježavanja"
+
+msgid "Diagonal"
+msgstr "Dijagonala"
+
+msgid "Aspect Ratio"
+msgstr "Omjer stranica"
+
+msgid "Gamma"
+msgstr "Gamma"
+
+msgid "Built Year"
+msgstr "Godina proizvodnje"
+
+msgid "Max Resolution"
+msgstr "Maksimalna razlučivost"
+
+msgid "Min Resolution"
+msgstr "Minimalna razlučivost"
+
+msgid "Serial"
+msgstr "Serijski broj"
+
+msgid "Mapped"
+msgstr "Pridruženi izlaz"
+
+msgid "Version"
+msgstr "Verzija"
+
+msgid "Layers"
+msgstr "Slojevi"
+
+msgid "Device"
+msgstr "Uređaj"
+
+msgid "Device Type"
+msgstr "Vrsta uređaja"
+
+msgid "Display Server"
+msgstr "Poslužitelj za prikazivanje"
+
+msgid "With"
+msgstr "Uz"
+
+msgid "Compositor"
+msgstr "Kompozitor"
+
+msgid "Driver Loaded"
+msgstr "Upravljački program učitan"
+
+msgid "Compatibility"
+msgstr "Kompatibilnost"
+
+msgid "GLX Version"
+msgstr "GLX verzija"
+
+msgid "Direct Render"
+msgstr "Izravno renderiranje"
+
+msgid "Renderer"
+msgstr "Renderer"
+
+msgid "Platforms"
+msgstr "Platforme"
+
+msgid "Capacity"
+msgstr "Kapacitet"
+
+msgid "Modules"
+msgstr "Moduli"
+
+msgid "Slots"
+msgstr "Slotovi"
+
+msgid "Max Module Size"
+msgstr "Maksimalna veličina modula"
+
+#, python-format
+msgid "%(actual)s (Spec: %(spec)s)"
+msgstr "%(actual)s (specifikacija: %(spec)s)"
+
+msgid "Unknown"
+msgstr "Nepoznato"
+
+msgid "Slot"
+msgstr "Slot"
+
+msgid "Volts"
+msgstr "Volti"
+
+msgid "Manufacturer"
+msgstr "Proizvođač"
+
+msgid "Part Number"
+msgstr "Broj dijela"
+
+msgid "Swappiness"
+msgstr "Swappiness"
+
+msgid "Cache Pressure"
+msgstr "Pritisak predmemorije"
+
+msgid "ZSwap"
+msgstr "ZSwap"
+
+msgid "Compressor"
+msgstr "Kompresor"
+
+msgid "Swap"
+msgstr "Swap"
+
+msgid "Priority"
+msgstr "Prioritet"
+
+msgid "Compression"
+msgstr "Komprimiranje"
+
+msgid "Lanes"
+msgstr "Linije"
+
+msgid "Temp"
+msgstr "Temperatura"
+
+msgid "Firmware"
+msgstr "Firmver"
+
+msgid "Hostname"
+msgstr "Naziv računala"
+
+msgid "Window Manager"
+msgstr "Upravitelj prozora"
+
+msgid "Shell"
+msgstr "Ljuska"
+
+msgid "Init System"
+msgstr "Inicijalizacijski sustav"
+
+msgid "Session Type"
+msgstr "Vrsta sesije"
+
+msgid "Display Manager"
+msgstr "Upravitelj prikaza"
+
+msgid "Processes"
+msgstr "Procesi"
+
+msgid "Packages"
+msgstr "Paketi"
+
+msgid "CPU Usage"
+msgstr "Korištenje CPU-a"
+
+msgid "BIOS Vendor"
+msgstr "Dobavljač BIOS-a"
+
+msgid "BIOS Version"
+msgstr "Verzija BIOS-a"
+
+msgid "BIOS Date"
+msgstr "Datum BIOS-a"
+
+msgid "Board Serial"
+msgstr "Serijski broj matične ploče"
+
+msgid "Charging"
+msgstr "Puni se"
+
+msgid "Discharging"
+msgstr "Prazni se"
+
+msgid "Full"
+msgstr "Puna"
+
+msgid "Not charging"
+msgstr "Ne puni se"
+
+msgid "Condition"
+msgstr "Zdravlje"
+
+msgid "Cycles"
+msgstr "Ciklusi"
+
+msgid "Voltage"
+msgstr "Napon"
+
+msgid "Min Voltage"
+msgstr "Minimalni napon"
+
+msgid "Unknown Audio Device"
+msgstr "Nepoznati audio uređaj"
+
+msgid "Unknown Network Device"
+msgstr "Nepoznati mrežni uređaj"
+
+msgid "Interface"
+msgstr "Sučelje"
+
+msgid "Unknown Bluetooth Device"
+msgstr "Nepoznati Bluetooth uređaj"
+
+msgid "Class"
+msgstr "Klasa"
+
+msgid "Mode"
+msgstr "Način"
+
+msgid "Ports"
+msgstr "Portovi"
+
+msgid "Power"
+msgstr "Potrošnja energije"
+
+msgid "Device ID"
+msgstr "ID uređaja"
+
+msgid "Bus"
+msgstr "Sabirnica"
+
+msgid "Format"
+msgstr "Format"
+
+msgid "Colorspace"
+msgstr "Prostor boja"
+
+msgid "Max FPS"
+msgstr "Maksimalni FPS"
+
 msgid "No SDIO devices detected"
-msgstr "Nema SDIO uređaja."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2635
+msgstr "Nema otkrivenih SDIO uređaja"
+
 msgid "SDIO"
 msgstr "SDIO"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2665
+
 msgid "Mhwd driver"
-msgstr "Mhwd upravljač"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2667
+msgstr "Mhwd upravljački program"
+
 msgid "Mhwd kernel"
 msgstr "Mhwd jezgra"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2672
+
 msgid "Cmdline"
-msgstr "Cmdline"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2687
+msgstr "Naredbeni redak"
+
 msgid "ACPI Interrupts"
 msgstr "ACPI prekidi"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2693
+
 msgid "dmesg (errors)"
 msgstr "dmesg (pogreške)"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2697
+
 msgid "journalctl (errors)"
 msgstr "journalctl (pogreške)"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2675
-msgid "No additional information available"
-msgstr "Nema dodatnih informacija dostupnih"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 54
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 116
-msgid ""
-"The filebin.net service is temporarily under maintenance. Please try again in a few minutes or use "
-"the HTML export option."
+
+msgid "Collecting Administrator Data"
+msgstr "Prikupljanje administratorskih podataka"
+
+msgid "Reading the hardware details only the administrator can see..."
+msgstr "Čitanje pojedinosti o hardveru koje vidi samo administrator..."
+
+msgid "Hide"
+msgstr "Sakrij"
+
+msgid "Failed to collect admin data"
+msgstr "Prikupljanje administratorskih podataka nije uspjelo"
+
+msgid "Could not collect the data that needs administrator access."
 msgstr ""
-"Usluga filebin.net je privremeno u održavanju. Molimo pokušajte ponovo za nekoliko minuta ili "
-"upotrijebite opciju HTML izvoza."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 61
+"Nije moguće prikupiti podatke za koje je potreban administratorski pristup."
+
+msgid "Close"
+msgstr "Zatvori"
+
+msgid "Admin Access Unavailable"
+msgstr "Administratorski pristup nije dostupan"
+
+msgid "The pkexec command is not available on this system."
+msgstr "Naredba pkexec nije dostupna na ovom sustavu."
+
+msgid "OK"
+msgstr "U redu"
+
+msgid "Copy to clipboard"
+msgstr "Kopiraj u međuspremnik"
+
+msgid "Copied to clipboard"
+msgstr "Kopirano u međuspremnik"
+
+msgid "Copy device info"
+msgstr "Kopiraj informacije o uređaju"
+
+msgid "Share Report Online"
+msgstr "Podijeli izvještaj na mreži"
+
 msgid ""
-"The filebin.net server is temporarily unavailable. Please try again later or use the HTML export "
-"option."
+"Your hardware report will be uploaded to filebin.net, a public file hosting "
+"service.\n"
+"\n"
+"The generated link will be publicly accessible for 6 days."
 msgstr ""
-"Poslužitelj filebin.net trenutno nije dostupan. Pokušajte ponovo kasnije ili upotrijebite opciju "
-"HTML izvoza."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 68
-msgid "Failed to upload the file. Please check your internet connection."
-msgstr "Neuspjela je prijava datoteke. Molimo provjerite svoju internetsku vezu."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 106
-msgid "The server did not return a valid URL. Please try again."
-msgstr "Poslužitelj nije vratio valjanu URL adresu. Pokušajte ponovo."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 121
+"Vaš izvještaj o hardveru bit će prenesen na filebin.net, javnu uslugu za "
+"smještaj datoteka.\n"
+"\n"
+"Generirana poveznica bit će javno dostupna 6 dana."
+
+msgid "Export Hardware Report"
+msgstr "Izvezi izvještaj o hardveru"
+
+msgid "Your hardware report will be saved as an HTML file."
+msgstr "Vaš izvještaj o hardveru bit će spremljen kao HTML datoteka."
+
 msgid ""
-"The filebin.net server returned an unexpected response. Please try again later or use the HTML "
-"export option."
+"Sensitive data (serial numbers, MAC addresses) can be included. For privacy, "
+"it's recommended to exclude them when sharing."
 msgstr ""
-"Poslužitelj filebin.net vratio je neočekivani odgovor. Pokušajte ponovo kasnije ili upotrijebite "
-"opciju HTML izvoza."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 137
-msgid "Invalid response from server. Please try again."
-msgstr "Nevažeći odgovor s poslužitelja. Pokušajte ponovo."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 143
-msgid "Upload timed out. Please check your internet connection and try again."
-msgstr "Vrijeme učitavanja je isteklo. Provjerite svoju internetsku vezu i pokušajte ponovo."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 148
-msgid "The curl command was not found. Please install curl."
-msgstr "Naredba curl nije pronađena. Molimo instalirajte curl."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 154
-msgid "Upload error: {}"
-msgstr "Greška pri prijenosu: {}"
+"Mogu se uključiti osjetljivi podaci (serijski brojevi, MAC adrese). Radi "
+"privatnosti preporučuje se da ih ne uključujete pri dijeljenju."
+
+msgid "Include sensitive information"
+msgstr "Uključi osjetljive podatke"
+
+msgid "Cancel"
+msgstr "Otkaži"
+
+msgid "Share"
+msgstr "Podijeli"
+
+msgid "Export"
+msgstr "Izvezi"
+
+msgid "HTML files"
+msgstr "HTML datoteke"
+
+msgid "Uploading Report"
+msgstr "Prijenos izvještaja"
+
+msgid "Generating and uploading your hardware report..."
+msgstr "Stvaranje i prijenos vašeg izvještaja o hardveru..."
+
+msgid "Nothing Was Shared"
+msgstr "Ništa nije podijeljeno"
+
+msgid "Report Uploaded Successfully"
+msgstr "Izvještaj je uspješno prenesen"
+
+msgid "Your report has been uploaded. The link is available for 6 days."
+msgstr "Vaš izvještaj je prenesen. Poveznica je dostupna 6 dana."
+
+msgid "Copy URL to clipboard"
+msgstr "Kopiraj URL u međuspremnik"
+
+msgid "Tip: Click the copy button or select the URL to copy it."
+msgstr ""
+"Savjet: kliknite gumb za kopiranje ili odaberite URL da biste ga kopirali."
+
+msgid "Open in Browser"
+msgstr "Otvori u pregledniku"
+
+msgid "Upload Failed"
+msgstr "Prijenos nije uspio"
+
+msgid ""
+"Could not upload the report:\n"
+"\n"
+msgstr ""
+"Nije moguće prenijeti izvještaj:\n"
+"\n"
+
+msgid "Exporting Report"
+msgstr "Izvoz izvještaja"
+
+msgid "Collecting the hardware data and writing the report..."
+msgstr "Prikupljanje podataka o hardveru i zapisivanje izvještaja..."
+
+msgid "Export Failed"
+msgstr "Izvoz nije uspio"
+
+msgid ""
+"Could not export the report:\n"
+"\n"
+msgstr ""
+"Nije moguće izvesti izvještaj:\n"
+"\n"
+
+msgid "Report Exported"
+msgstr "Izvještaj je izvezen"
+
+msgid ""
+"Report saved successfully to:\n"
+"\n"
+msgstr ""
+"Izvještaj je uspješno spremljen u:\n"
+"\n"
+
+#, python-format
+msgid "About %s"
+msgstr "O aplikaciji %s"
+
+msgid "Categories"
+msgstr "Kategorije"
+
+msgid "Refresh hardware information (Ctrl+R)"
+msgstr "Osvježi informacije o hardveru (Ctrl+R)"
+
+msgid "Collect restricted data (requires admin)"
+msgstr "Prikupi ograničene podatke (zahtijeva administratorska prava)"
+
+msgid "Search..."
+msgstr "Pretraži..."
+
+msgid "Export Report"
+msgstr "Izvezi izvještaj"
+
+msgid "Share Online"
+msgstr "Podijeli na mreži"
+
+msgid "About"
+msgstr "O aplikaciji"
+
+msgid "Main Menu"
+msgstr "Glavni izbornik"
+
+msgid "Collecting hardware information..."
+msgstr "Prikupljanje informacija o hardveru..."
+
+msgid "Could not collect hardware information"
+msgstr "Nije moguće prikupiti informacije o hardveru"
+
+msgid "Failed to open browser"
+msgstr "Nije moguće otvoriti preglednik"
+
+msgid "Requires Administrator"
+msgstr "Zahtijeva administratorska prava"
+
+#, python-brace-format
+msgid "Click to run as administrator and show {field}"
+msgstr "Kliknite za pokretanje kao administrator i prikaz polja {field}"
+
+msgid "Administrator Access Required"
+msgstr "Potrebna su administratorska prava"
+
+msgid ""
+"Some hardware information requires administrator privileges to access. Do "
+"you want to reload with elevated access?"
+msgstr ""
+"Za pristup nekim informacijama o hardveru potrebna su administratorska "
+"prava. Želite li ponovno učitati s administratorskim pravima?"
+
+msgid "Reload as Admin"
+msgstr "Ponovno učitaj kao administrator"
+
+msgid "Copy category data to clipboard"
+msgstr "Kopiraj podatke kategorije u međuspremnik"
+
+#, python-format
+msgid "Show prompt list (%d available)"
+msgstr "Prikaži popis upita (%d dostupno)"
+
+msgid "AI Help: ready prompts"
+msgstr "AI pomoć: gotovi upiti"
+
+#, python-format
+msgid ""
+"%(n)d ready prompts for common Linux desktop issues (Wi-Fi, suspend, GPU, "
+"audio, updates…). Click a row to review and copy. Replies in %(lang)s; "
+"sensitive data (MAC, IP, serial) is removed before sharing."
+msgstr ""
+"%(n)d gotovih upita za česte probleme Linux radne površine (Wi-Fi, "
+"mirovanje, GPU, zvuk, ažuriranja…). Kliknite redak za pregled i kopiranje. "
+"Odgovori na jeziku %(lang)s; osjetljivi podaci (MAC, IP, serijski broj) "
+"uklanjaju se prije dijeljenja."
+
+msgid "Filter prompts (e.g. wifi, suspend, nvidia, pacman)…"
+msgstr "Filtriraj upite (npr. wifi, mirovanje, nvidia, pacman)…"
+
+msgid "Copy prompt to clipboard"
+msgstr "Kopiraj upit u međuspremnik"
+
+msgid "Open editor / preview"
+msgstr "Otvori uređivač / pregled"
+
+#, python-format
+msgid "Edit the <fill in> placeholders, then press Copy. Reply in %(lang)s."
+msgstr ""
+"Uredite oznake <fill in>, a zatim pritisnite Kopiraj. Jezik odgovora: "
+"%(lang)s."
+
+msgid "Reset"
+msgstr "Ponovno postavi"
+
+msgid "Restore the original template"
+msgstr "Vrati izvorni predložak"
+
+msgid "Copy"
+msgstr "Kopiraj"
+
+msgid "No motherboard information available"
+msgstr "Nema dostupnih informacija o matičnoj ploči"
+
+msgid "Hardware Devices"
+msgstr "Hardverski uređaji"
+
+msgid "Configure printers in System Settings"
+msgstr "Konfigurirajte pisače u Postavkama sustava"
+
+msgid ""
+"Save a complete HTML report of your hardware to share with support or keep "
+"for reference."
+msgstr ""
+"Spremite potpuni HTML izvještaj o svom hardveru kako biste ga podijelili s "
+"podrškom ili sačuvali za kasnije."
+
+msgid ""
+"Upload your hardware report to get a shareable link for forums or support "
+"tickets."
+msgstr ""
+"Prenesite svoj izvještaj o hardveru i dobit ćete poveznicu za dijeljenje na "
+"forumima ili u zahtjevima za podršku."
+
+msgid "Usage"
+msgstr "Korištenje"
+
+msgid "No system information available"
+msgstr "Nema dostupnih informacija o sustavu"
+
+#, python-brace-format
+msgid "{count} port"
+msgid_plural "{count} ports"
+msgstr[0] "{count} port"
+msgstr[1] "{count} porta"
+msgstr[2] "{count} portova"
+
+#, python-format
+msgid "Driver: %s"
+msgstr "Upravljački program: %s"
+
+#, python-format
+msgid "Search Results for \"%s\""
+msgstr "Rezultati pretrage za „%s”"
+
+msgid "System Memory"
+msgstr "Memorija sustava"
+
+msgid "System Information"
+msgstr "Informacije o sustavu"
+
+#, python-format
+msgid "Interface: %s"
+msgstr "Sučelje: %s"
+
+#, python-format
+msgid "Size: %s"
+msgstr "Veličina: %s"
+
+msgid "Distribution"
+msgstr "Distribucija"
+
+#, python-format
+msgid "Kernel: %s"
+msgstr "Jezgra: %s"
+
+msgid "No results found"
+msgstr "Nema pronađenih rezultata"
+
+msgid "Try a different search term"
+msgstr "Pokušajte s drugim pojmom za pretraživanje"
+
+msgid "Copy content to clipboard"
+msgstr "Kopiraj sadržaj u međuspremnik"
+
+#, python-format
+msgid "... %d more line hidden"
+msgid_plural "... %d more lines hidden"
+msgstr[0] "... još %d skriveni redak"
+msgstr[1] "... još %d skrivena retka"
+msgstr[2] "... još %d skrivenih redaka"
+
+msgid "Show all"
+msgstr "Prikaži sve"
+
+msgid "Show less"
+msgstr "Prikaži manje"
+
+#, python-format
+msgid "Showing all %d line"
+msgid_plural "Showing all %d lines"
+msgstr[0] "Prikazan je %d redak"
+msgstr[1] "Prikazana su sva %d retka"
+msgstr[2] "Prikazano je svih %d redaka"
+
+msgid "No audio information available"
+msgstr "Nema dostupnih audio informacija"
+
+msgid "No CPU information available"
+msgstr "Nema dostupnih informacija o CPU-u"
+
+msgid "Copy CPU info"
+msgstr "Kopiraj informacije o CPU-u"
+
+msgid "No disk information available"
+msgstr "Nema dostupnih informacija o disku"
+
+msgid "No GPU information available"
+msgstr "Nema dostupnih informacija o GPU-u"
+
+msgid "No memory information available"
+msgstr "Nema dostupnih informacija o memoriji"
+
+msgid "Total Memory"
+msgstr "Ukupna memorija"
+
+msgid "Copy memory info"
+msgstr "Kopiraj informacije o memoriji"
+
+#, python-brace-format
+msgid "{percent}% in use"
+msgstr "{percent} % zauzeto"
+
+msgid "No network information available"
+msgstr "Nema dostupnih informacija o mreži"
+
+#, python-brace-format
+msgid "{device} on the Linux Hardware Database"
+msgstr "{device} u Linux bazi podataka hardvera"
+
+#, python-brace-format
+msgid "Fan {number}"
+msgstr "Ventilator {number}"
+
+#, python-brace-format
+msgid "{days} day, {hours} h {minutes} min"
+msgid_plural "{days} days, {hours} h {minutes} min"
+msgstr[0] "{days} dan, {hours} h {minutes} min"
+msgstr[1] "{days} dana, {hours} h {minutes} min"
+msgstr[2] "{days} dana, {hours} h {minutes} min"
+
+#, python-brace-format
+msgid "{hours} h {minutes} min"
+msgstr "{hours} h {minutes} min"
+
+msgid "The inxi command was not found. Install the inxi package."
+msgstr "Naredba inxi nije pronađena. Instalirajte paket inxi."
+
+msgid "inxi did not return the hardware information."
+msgstr "inxi nije vratio podatke o hardveru."
+
+#, python-brace-format
+msgid "{bits} bit"
+msgstr "{bits} bita"

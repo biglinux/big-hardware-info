@@ -2,2081 +2,1411 @@
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the big-hardware-info package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-# 
 msgid ""
 msgstr ""
 "Project-Id-Version: big-hardware-info\n"
 "Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-27 22:59-0300\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
+"Language: ko\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=utf-8\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: attranslate\n"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/cards.py, line: 79
-msgid "N/A"
-msgstr "N/A"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 1022
-msgid "Copy content to clipboard"
-msgstr "클립보드에 내용 복사"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1097
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1135
-msgid "more lines hidden"
-msgstr "더 많은 줄이 숨겨져 있습니다."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1110
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1137
-msgid "Show all"
-msgstr "모든 표시"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1133
-msgid "Show less"
-msgstr "덜 보기"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1130
-msgid "Showing all"
-msgstr "모두 표시 중"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1130
-msgid "lines"
-msgstr "라인"
-# 
-# File: big-hardware-info/src/app/ui/builders.py, line: 154
-msgid "Copy to clipboard"
-msgstr "클립보드에 복사"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 34
-msgid "Share Report Online"
-msgstr "온라인 보고서 공유"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 36
-msgid ""
-"Your hardware report will be uploaded to filebin.net, a public file hosting service.\n"
-"\n"
-"The generated link will be publicly accessible for 7 days."
-msgstr ""
-"귀하의 하드웨어 보고서는 공개 파일 호스팅 서비스인 filebin.net에 업로드됩니다.\n"
-"\n"
-"생성된 링크는 7일 동안 공개적으로 접근할 수 있습니다."
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 41
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 119
-msgid "Export Hardware Report"
-msgstr "하드웨어 보고서 내보내기"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 42
-msgid "Your hardware report will be saved as an HTML file."
-msgstr "하드웨어 보고서는 HTML 파일로 저장됩니다."
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 60
-msgid ""
-"Sensitive data (serial numbers, MAC addresses) can be included. For privacy, it's recommended to "
-"exclude them when sharing."
-msgstr "민감한 데이터(일련 번호, MAC 주소)를 포함할 수 있습니다. 개인 정보 보호를 위해 공유할 때는 이를 제외하는 것이 좋습니다."
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 74
-msgid "Include sensitive information"
-msgstr "민감한 정보를 포함하십시오."
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 88
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 93
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 172
-msgid "Cancel"
-msgstr "취소"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 89
-msgid "Share"
-msgstr "공유"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 94
-msgid "Export"
-msgstr "내보내기"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 128
-msgid "HTML files"
-msgstr "HTML 파일"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 159
-msgid "Uploading Report"
-msgstr "보고서 업로드 중"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 160
-msgid "Generating and uploading your hardware report..."
-msgstr "하드웨어 보고서를 생성하고 업로드하는 중입니다..."
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 267
-msgid "Report Uploaded Successfully"
-msgstr "보고서가 성공적으로 업로드되었습니다."
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 268
-msgid "Your report has been uploaded. The link is available for 7 days."
-msgstr "보고서가 업로드되었습니다. 링크는 7일 동안 유효합니다."
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 288
-msgid "Copy URL to clipboard"
-msgstr "클립보드에 URL 복사"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 305
-msgid "Tip: Click the copy button or select the URL to copy it."
-msgstr "팁: 복사 버튼을 클릭하거나 URL을 선택하여 복사하세요."
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 313
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 335
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 410
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 418
-msgid "Close"
-msgstr "닫기"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 314
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 419
-msgid "Open in Browser"
-msgstr "브라우저에서 열기"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 333
-msgid "Upload Failed"
-msgstr "업로드 실패"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/dialogs.py, line: 334
-msgid ""
-"Could not upload the report:\n"
-"\n"
-msgstr "보고서를 업로드할 수 없습니다:"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 408
-msgid "Export Failed"
-msgstr "내보내기 실패"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/dialogs.py, line: 409
-msgid ""
-"Could not export the report:\n"
-"\n"
-msgstr "보고서를 내보낼 수 없습니다:"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 415
-msgid "Report Exported"
-msgstr "보고서가 내보내졌습니다."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/dialogs.py, line: 417
-msgid ""
-"Report saved successfully to:\n"
-"\n"
-msgstr "보고서가 성공적으로 저장되었습니다:"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 432
-msgid "Failed to open browser"
-msgstr "브라우저를 열지 못했습니다."
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 1972
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 26
-msgid "No battery detected (Desktop system)"
-msgstr "배터리가 감지되지 않음 (데스크탑 시스템)"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 84
-# File: big-hardware-info/src/app/ui/renderers/sensors.py, line: 47
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 48
-# File: big-hardware-info/src/app/ui/main_window.py, line: 757
-# File: big-hardware-info/src/app/ui/main_window.py, line: 778
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 67
-msgid "Full Output"
-msgstr "전체 출력"
-# 
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 61
-msgid "Battery"
-msgstr "배터리"
-# 
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 111
-msgid "Condition"
-msgstr "조건"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 38
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 112
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 132
-# File: big-hardware-info/src/app/ui/search.py, line: 193
-msgid "Type"
-msgstr "유형"
-# 
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 113
-msgid "Cycles"
-msgstr "주기"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 260
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 117
-msgid "Voltage"
-msgstr "전압"
-# 
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 118
-msgid "Min Voltage"
-msgstr "최소 전압"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 119
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 139
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 163
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 241
-msgid "Serial"
-msgstr "일련번호"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 47
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 1450
-#, python-format
-msgid "Show prompt list (%d available)"
-msgstr "프롬프트 목록 표시 (%d 사용 가능)"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 77
-msgid "AI Help — Ready Prompts"
-msgstr "AI 도움말 — 준비된 프롬프트"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 82
-#, python-format
-msgid ""
-"%(n)d ready prompts for common Linux desktop issues (Wi-Fi, suspend, GPU, audio, updates…). Click a "
-"row to review and copy. Replies in %(lang)s; sensitive data (MAC, IP, serial) is removed before "
-"sharing."
-msgstr ""
-"일반 Linux 데스크탑 문제(와이파이, 절전, GPU, 오디오, 업데이트 등)에 대한 %(n)d 준비된 프롬프트. 검토하고 복사하려면 행을 클릭하세요. %(lang)s로 응답; "
-"민감한 데이터(MAC, IP, 일련번호)는 공유 전에 제거됩니다."
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 104
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 1447
-msgid "Filter prompts (e.g. wifi, suspend, nvidia, pacman)…"
-msgstr "프롬프트 필터(예: wifi, 일시 중지, nvidia, pacman)…"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 150
-msgid "Copy prompt to clipboard"
-msgstr "클립보드에 프롬프트 복사"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 160
-msgid "Open editor / preview"
-msgstr "편집기 / 미리보기 열기"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 229
-#, python-format
-msgid "Edit the <fill in> placeholders, then press Copy. Reply in %(lang)s."
-msgstr "<fill in> 자리 표시자를 편집한 후 복사 버튼을 누르세요."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 260
-msgid "Reset"
-msgstr "재설정"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 261
-msgid "Restore the original template"
-msgstr "원래 템플릿 복원"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/network.py, line: 227
-msgid "Copy"
-msgstr "복사"
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 20
-msgid "No motherboard information available"
-msgstr "마더보드 정보가 없습니다."
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 29
-# File: big-hardware-info/src/app/ui/search.py, line: 73
-# File: big-hardware-info/src/app/ui/search.py, line: 221
-# File: big-hardware-info/src/app/ui/search.py, line: 222
-msgid "Motherboard"
-msgstr "메인보드"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 37
-# File: big-hardware-info/src/app/ui/search.py, line: 195
-msgid "Manufacturer"
-msgstr "제조업체"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 39
-# File: big-hardware-info/src/app/ui/search.py, line: 92
-# File: big-hardware-info/src/app/ui/search.py, line: 213
+
+msgid "=== AI Support Context ==="
+msgstr "=== AI 지원 컨텍스트 ==="
+
+msgid "Generated"
+msgstr "생성됨"
+
+msgid "Paste this below your problem description."
+msgstr "문제 설명 아래에 이것을 붙여넣으세요."
+
 msgid "System"
 msgstr "시스템"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 40
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 162
-msgid "Firmware"
-msgstr "펌웨어"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 44
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 295
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 311
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 324
-msgid "Version"
-msgstr "버전"
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 45
-msgid "BIOS Vendor"
-msgstr "BIOS 공급업체"
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 46
-msgid "BIOS Version"
-msgstr "BIOS 버전"
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 47
-msgid "BIOS Date"
-msgstr "BIOS 날짜"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/printers.py, line: 55
-msgid "Printer Details"
-msgstr "프린터 세부정보"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2395
-msgid "No printers configured"
-msgstr "구성된 프린터가 없습니다."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/printers.py, line: 75
-msgid "Configure printers in System Settings"
-msgstr "시스템 설정에서 프린터 구성"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/printers.py, line: 93
-msgid "Unknown"
-msgstr "알 수 없음"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/printers.py, line: 95
-msgid "Idle"
-msgstr "유휴"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/printers.py, line: 97
-msgid "Printing"
-msgstr "인쇄 중"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/printers.py, line: 99
-msgid "Disabled"
-msgstr "비활성화됨"
-# 
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 44
-msgid "No PCI devices detected"
-msgstr "PCI 장치가 감지되지 않았습니다."
-# 
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 64
-msgid "Hardware Devices"
-msgstr "하드웨어 장치"
-# 
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 86
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 174
-msgid "Unknown Device"
-msgstr "알 수 없는 장치"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 336
-# File: big-hardware-info/src/app/ui/sections.py, line: 542
-# File: big-hardware-info/src/app/ui/renderers/bluetooth.py, line: 58
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 110
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 230
-# File: big-hardware-info/src/app/ui/renderers/webcams.py, line: 80
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 106
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 180
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 267
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 119
-# File: big-hardware-info/src/app/ui/views/network.py, line: 153
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 135
-msgid "info"
-msgstr "정보"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 337
-# File: big-hardware-info/src/app/ui/sections.py, line: 543
-# File: big-hardware-info/src/app/ui/renderers/bluetooth.py, line: 59
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 111
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 231
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 107
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 181
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 268
-msgid "View device info on Linux Hardware Database"
-msgstr "Linux 하드웨어 데이터베이스에서 장치 정보 보기"
-# 
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 130
-msgid "Category"
-msgstr "카테고리"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 329
-# File: big-hardware-info/src/app/ui/renderers/bluetooth.py, line: 51
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 131
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 130
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 149
-# File: big-hardware-info/src/app/ui/views/network.py, line: 117
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 109
-msgid "Bus ID"
-msgstr "버스 ID"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 325
-# File: big-hardware-info/src/app/ui/sections.py, line: 528
-# File: big-hardware-info/src/app/ui/renderers/bluetooth.py, line: 47
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 132
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 129
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 150
-# File: big-hardware-info/src/app/ui/views/network.py, line: 118
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 110
-msgid "Chip ID"
-msgstr "칩 ID"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 330
-# File: big-hardware-info/src/app/ui/sections.py, line: 529
-# File: big-hardware-info/src/app/ui/renderers/bluetooth.py, line: 52
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 136
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 136
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 142
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 242
-# File: big-hardware-info/src/app/ui/views/network.py, line: 111
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 104
-msgid "Driver"
+
+msgid "Distro"
+msgstr "배포판"
+
+msgid "Kernel"
+msgstr "커널"
+
+msgid "Desktop"
+msgstr "데스크톱"
+
+msgid "Package Manager"
+msgstr "패키지 관리자"
+
+msgid "Install Date"
+msgstr "설치 날짜"
+
+msgid "Uptime"
+msgstr "가동 시간"
+
+msgid "Hardware"
+msgstr "하드웨어"
+
+msgid "CPU"
+msgstr "CPU"
+
+msgid "RAM"
+msgstr "RAM"
+
+msgid "GPU"
+msgstr "GPU"
+
+msgid "Display"
+msgstr "디스플레이"
+
+msgid "OpenGL"
+msgstr "OpenGL"
+
+msgid "Disk"
+msgstr "디스크"
+
+msgid "Root Partition"
+msgstr "루트 파티션"
+
+msgid "Audio Server"
+msgstr "오디오 서버"
+
+msgid "Battery"
+msgstr "배터리"
+
+msgid "Machine"
+msgstr "기기"
+
+msgid "Network & Bluetooth"
+msgstr "네트워크 및 블루투스"
+
+msgid "Bluetooth"
+msgstr "블루투스"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "Ethernet"
+msgstr "이더넷"
+
+msgid "Network"
+msgstr "네트워크"
+
+msgid "Drivers"
 msgstr "드라이버"
-# 
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 137
-msgid "Rev"
-msgstr "리뷰"
-# 
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 138
-msgid "Kernel Module"
-msgstr "커널 모듈"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/pci.py, line: 154
-#, python-brace-format
-msgid "System Controllers & Bridges ({count} devices)"
-msgstr "시스템 컨트롤러 및 브리지 ({count} 장치)"
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 513
-msgid "No webcams detected"
-msgstr "웹캠이 감지되지 않았습니다."
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/webcams.py, line: 81
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 122
-# File: big-hardware-info/src/app/ui/views/network.py, line: 156
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 138
+
+msgid "mhwd:"
+msgstr "mhwd:"
+
+msgid "Kernels"
+msgstr "커널"
+
+msgid "[PCI bus: lspci]"
+msgstr "[PCI 버스: lspci]"
+
+msgid "[USB bus: lsusb]"
+msgstr "[USB 버스: lsusb]"
+
+msgid "[Recent errors: dmesg]"
+msgstr "[최근 오류: dmesg]"
+
+msgid "[Recent errors: journal]"
+msgstr "[최근 오류: 저널]"
+
+msgid "Wi-Fi, Ethernet, Bluetooth pairing/audio."
+msgstr "Wi-Fi, 이더넷, 블루투스 페어링/오디오."
+
+msgid "Graphics & Display"
+msgstr "그래픽 및 디스플레이"
+
+msgid "GPU drivers, hybrid graphics, scaling, multi-monitor."
+msgstr "GPU 드라이버, 하이브리드 그래픽, 스케일링, 다중 모니터."
+
+msgid "Audio"
+msgstr "오디오"
+
+msgid "Sound, microphone, PipeWire/PulseAudio."
+msgstr "사운드, 마이크, PipeWire/PulseAudio."
+
+msgid "Power & Thermals"
+msgstr "전원 및 열 관리"
+
+msgid "Suspend/hibernate, battery, fan, overheating."
+msgstr "절전/최대 절전, 배터리, 팬, 과열."
+
+msgid "System & Packages"
+msgstr "시스템 및 패키지"
+
+msgid "Boot, package manager, broken updates, rollback, disk space."
+msgstr "부팅, 패키지 관리자, 손상된 업데이트, 롤백, 디스크 공간."
+
+msgid "Peripherals"
+msgstr "주변기기"
+
+msgid "Webcam, touchpad, printer, scanner, USB."
+msgstr "웹캠, 터치패드, 프린터, 스캐너, USB."
+
+msgid "Performance"
+msgstr "성능"
+
+msgid "Lag, high load, slow boot, wake-up sources."
+msgstr "지연, 높은 부하, 느린 부팅, 웨이크업 소스."
+
+msgid "Other"
+msgstr "기타"
+
+msgid "Apps, Flatpak, generic problem with full snapshot."
+msgstr "앱, Flatpak, 전체 스냅샷을 포함한 일반적인 문제."
+
+msgid "Full system check"
+msgstr "전체 시스템 점검"
+
+msgid "Everything this app collected, in one prompt, for a complete review"
+msgstr "이 앱이 수집한 모든 정보를 하나의 프롬프트에 담아 전체를 검토합니다"
+
+msgid "Wi-Fi unstable / drops"
+msgstr "Wi-Fi 불안정 / 끊김"
+
+msgid "Disconnects, slow, missing networks, 5 GHz absent"
+msgstr "연결 끊김, 느림, 네트워크가 보이지 않음, 5GHz 없음"
+
+msgid "Wi-Fi gone after suspend"
+msgstr "절전 후 Wi-Fi가 사라짐"
+
+msgid "NIC disappears until reboot after sleep/resume"
+msgstr "절전/재개 후 재부팅할 때까지 NIC가 사라짐"
+
+msgid "Ethernet no link / slow"
+msgstr "이더넷 링크 없음 / 느림"
+
+msgid "Cable connected but no IP, wrong speed, or down on boot"
+msgstr "케이블이 연결되었지만 IP가 없거나, 속도가 잘못되었거나, 부팅 시 다운됨"
+
+msgid "Bluetooth audio cuts / mic missing"
+msgstr "블루투스 오디오 끊김 / 마이크 없음"
+
+msgid "Headphone stutters, no A2DP, mic profile absent"
+msgstr "헤드폰이 끊김, A2DP 없음, 마이크 프로필 없음"
+
+msgid "Bluetooth pairing / detection"
+msgstr "블루투스 페어링 / 탐지"
+
+msgid "Adapter missing, won't pair, won't reconnect"
+msgstr "어댑터 없음, 페어링 안 됨, 재연결 안 됨"
+
+msgid "Hybrid GPU / wrong renderer"
+msgstr "하이브리드 GPU / 잘못된 렌더러"
+
+msgid "App uses iGPU, dGPU stays on, external monitor blank"
+msgstr "앱이 iGPU를 사용함, dGPU가 계속 켜져 있음, 외부 모니터 화면 안 나옴"
+
+msgid "Tearing / flicker (Wayland or X11)"
+msgstr "티어링 / 깜박임 (Wayland 또는 X11)"
+
+msgid "Visible tearing, black flashes, scroll judder"
+msgstr "눈에 보이는 티어링, 검은 화면 깜박임, 스크롤 떨림"
+
+msgid "Fractional scaling / HiDPI"
+msgstr "분수 스케일링 / HiDPI"
+
+msgid "Blurry apps, 60Hz cap, cursor flicker, XWayland tiny"
+msgstr "흐릿한 앱, 60Hz 제한, 커서 깜박임, XWayland 앱이 작게 표시됨"
+
+msgid "External monitor / refresh rate"
+msgstr "외부 모니터 / 새로 고침 빈도"
+
+msgid "Not detected, stuck 60 Hz, no HDR, DP MST"
+msgstr "감지되지 않음, 60Hz 고정, HDR 없음, DP MST"
+
+msgid "Blurry / bad fonts"
+msgstr "글꼴이 흐릿함 / 깨짐"
+
+msgid "Soft Wayland fonts, wrong subpixel, Electron blurry"
+msgstr "Wayland에서 흐릿한 글꼴, 잘못된 서브픽셀, Electron 앱 흐림"
+
+msgid "VRR / FreeSync / G-Sync"
+msgstr "VRR / FreeSync / G-Sync"
+
+msgid "Adaptive sync not engaging or flickering"
+msgstr "적응형 동기화가 작동하지 않거나 깜박임"
+
+msgid "No sound / wrong output"
+msgstr "소리 없음 / 잘못된 출력"
+
+msgid "Silent speakers, HDMI silent, profile won't switch"
+msgstr "무음 스피커, HDMI 무음, 프로필이 전환되지 않음"
+
+msgid "Microphone not working"
+msgstr "마이크가 작동하지 않음"
+
+msgid "No detection, low gain, app-specific mute"
+msgstr "감지 안 됨, 낮은 게인, 앱별 음소거"
+
+msgid "Crackling / underrun"
+msgstr "지지직거림 / 언더런"
+
+msgid "Pops under load, USB DAC stutters, BT coexistence"
+msgstr "부하 시 팝 소음, USB DAC 버벅임, BT 공존"
+
+msgid "Suspend wakes alone / black screen"
+msgstr "절전 모드에서 저절로 깨어남 / 검은 화면"
+
+msgid "Instant wake, won't sleep, blank on resume"
+msgstr "즉시 깨어남, 절전되지 않음, 재개 시 빈 화면"
+
+msgid "Hibernate fails / no resume"
+msgstr "최대 절전 실패 / 재개 안 됨"
+
+msgid "Won't enter, IO error, or session lost on boot"
+msgstr "최대 절전 진입 안 됨, I/O 오류, 부팅 시 세션 손실"
+
+msgid "Battery drain / charging"
+msgstr "배터리 소모 / 충전"
+
+msgid "Fast drain, charge limit ignored, ppd vs TLP"
+msgstr "빠른 방전, 충전 한도 무시, ppd 대 TLP"
+
+msgid "Overheating / fan / throttle"
+msgstr "과열 / 팬 / 스로틀"
+
+msgid "High temps, loud fan, shutdown under load"
+msgstr "고온, 시끄러운 팬, 부하 시 종료"
+
+msgid "pacman keyring / signature error"
+msgstr "pacman 키링 / 서명 오류"
+
+msgid "Invalid sig, unknown key, after long no-update"
+msgstr "잘못된 서명, 알 수 없는 키, 오랫동안 업데이트하지 않은 후"
+
+msgid "Dependency conflict / broken update"
+msgstr "종속성 충돌 / 손상된 업데이트"
+
+msgid "Refuses upgrade, partial state, held packages"
+msgstr "업그레이드를 거부함, 부분 상태, 보류된 패키지"
+
+msgid "Boot fails / emergency shell / GRUB"
+msgstr "부팅 실패 / 긴급 셸 / GRUB"
+
+msgid "Won't boot, drops to shell, GRUB rescue, panic"
+msgstr "부팅되지 않음, 셸로 떨어짐, GRUB 복구, 패닉"
+
+msgid "Broken after update / rollback"
+msgstr "업데이트 / 롤백 후 손상됨"
+
+msgid "Find regressing package, downgrade, snapper rollback"
+msgstr "문제를 일으킨 패키지 찾기, 다운그레이드, snapper 롤백"
+
+msgid "Disk full / root partition"
+msgstr "디스크 가득 참 / 루트 파티션"
+
+msgid "No space, package cache huge, snapshots eat space"
+msgstr "공간 부족, 패키지 캐시가 큼, 스냅샷이 공간을 차지함"
+
+msgid "Webcam not detected / black"
+msgstr "웹캠이 감지되지 않음 / 검은 화면"
+
+msgid "No /dev/video, IPU6 stack needed, dark image"
+msgstr "/dev/video 없음, IPU6 스택 필요, 어두운 이미지"
+
+msgid "Touchpad / gestures"
+msgstr "터치패드 / 제스처"
+
+msgid "No gestures, wrong driver, palm rejection bad"
+msgstr "제스처 없음, 잘못된 드라이버, 손바닥 거부 기능 불량"
+
+msgid "Printer / scanner"
+msgstr "프린터 / 스캐너"
+
+msgid "Not detected, queue stuck, IPP-everywhere fails"
+msgstr "감지되지 않음, 대기열 멈춤, IPP Everywhere 실패"
+
+msgid "System lag / high load"
+msgstr "시스템 지연 / 높은 부하"
+
+msgid "UI stutter, CPU peg, swap thrash, OOM"
+msgstr "UI 끊김, CPU 사용률 최대, 스왑 스래싱, OOM"
+
+msgid "Slow boot"
+msgstr "느린 부팅"
+
+msgid "Long boot, service stalls, fsck every time"
+msgstr "부팅이 오래 걸림, 서비스 멈춤, 매번 fsck 실행"
+
+msgid "Flatpak / Snap app issue"
+msgstr "Flatpak / Snap 앱 문제"
+
+msgid "Won't launch, no perms, wrong theme, no GPU"
+msgstr "실행되지 않음, 권한 없음, 잘못된 테마, GPU 없음"
+
+msgid "Generic issue (full snapshot)"
+msgstr "일반적인 문제 (전체 스냅샷)"
+
+msgid "Anything not covered, with the full report"
+msgstr "그 밖의 모든 문제, 전체 보고서 포함"
+
+msgid "Skip to content"
+msgstr "본문으로 건너뛰기"
+
+msgid "Hardware Report"
+msgstr "하드웨어 보고서"
+
+msgid "Search sections..."
+msgstr "섹션 검색..."
+
+msgid "Visit BigLinux website"
+msgstr "BigLinux 웹사이트 방문"
+
+msgid "Main Navigation"
+msgstr "주 탐색"
+
+msgid "This section could not be shown."
+msgstr "이 섹션을 표시할 수 없습니다."
+
 msgid ""
 "View device info on Linux Hardware Database\n"
 "See driver compatibility and troubleshooting tips"
 msgstr ""
-"Linux 하드웨어 데이터베이스에서 장치 정보 보기  \n"
+"Linux 하드웨어 데이터베이스에서 장치 정보 보기\n"
 "드라이버 호환성 및 문제 해결 팁 보기"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 526
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 231
-msgid "Resolution"
-msgstr "해상도"
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 527
-msgid "Format"
-msgstr "형식"
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 533
-msgid "Colorspace"
-msgstr "색공간"
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 534
-msgid "Max FPS"
-msgstr "최대 FPS"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 536
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 171
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 156
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 313
-msgid "Device"
-msgstr "장치"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 535
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 143
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 312
-msgid "Driver Version"
-msgstr "드라이버 버전"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 220
-msgid "Export Report"
-msgstr "보고서 내보내기"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 36
-msgid "Save a complete HTML report of your hardware to share with support or keep for reference."
-msgstr "하드웨어의 전체 HTML 보고서를 저장하여 지원팀과 공유하거나 참조용으로 보관하세요."
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 221
-msgid "Share Online"
-msgstr "온라인 공유"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 48
-msgid "Upload your hardware report to get a shareable link for forums or support tickets."
-msgstr "하드웨어 보고서를 업로드하여 포럼이나 지원 티켓을 위한 공유 가능한 링크를 얻으세요."
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 89
-# File: big-hardware-info/src/app/ui/sections.py, line: 109
-# File: big-hardware-info/src/app/ui/renderers/summary.py, line: 72
-# File: big-hardware-info/src/app/ui/renderers/summary.py, line: 77
+
+msgid "info"
+msgstr "정보"
+
 msgid "Usage Overview"
-msgstr "사용 개요"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 97
-msgid "Memory RAM:"
-msgstr "메모리 RAM:"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 299
+msgstr "사용량 개요"
+
+msgid "Memory RAM"
+msgstr "메모리 RAM"
+
 msgid "Used"
 msgstr "사용됨"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 128
-msgid "Root Partition:"
-msgstr "루트 파티션:"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 153
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 295
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 233
+
 msgid "Size"
 msgstr "크기"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 138
+
 msgid "Free"
-msgstr "무료"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 183
-# File: big-hardware-info/src/app/ui/sections.py, line: 203
-# File: big-hardware-info/src/app/ui/renderers/summary.py, line: 145
-# File: big-hardware-info/src/app/ui/renderers/summary.py, line: 156
+msgstr "여유 공간"
+
 msgid "System Info"
 msgstr "시스템 정보"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 173
-msgid "Distro"
-msgstr "배포판"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 174
+
 msgid "Video"
 msgstr "비디오"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 175
-msgid "Install Date"
-msgstr "설치 날짜"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 114
-# File: big-hardware-info/src/app/ui/search.py, line: 291
-msgid "Kernel"
-msgstr "커널"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 206
-msgid "=== Usage Overview ==="
-msgstr "=== 사용 개요 ==="
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 209
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 222
-msgid "  Used:"
-msgstr "사용됨:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 210
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 224
-msgid "  Usage:"
-msgstr "사용법:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 221
-msgid "  Size:"
-msgstr "크기:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 223
-msgid "  Free:"
-msgstr "무료:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 223
-msgid "=== System Info ==="
-msgstr "=== 시스템 정보 ==="
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 231
-msgid "Distro:"
-msgstr "배포판:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 233
-msgid "Video:"
-msgstr "비디오:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 235
-msgid "Install Date:"
-msgstr "설치 날짜:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 236
-msgid "Kernel:"
-msgstr "커널:"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 24
-msgid "No system information available"
-msgstr "사용 가능한 시스템 정보가 없습니다."
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 37
-msgid "Compilers"
-msgstr "컴파일러"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 44
-msgid "Flatpak Packages"
-msgstr "플랫팍 패키지"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 90
-msgid "Linux"
-msgstr "리눅스"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 113
-msgid "Hostname"
-msgstr "호스트 이름"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 115
-msgid "Desktop"
-msgstr "데스크탑"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 117
-msgid "Shell"
-msgstr "쉘"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 122
-msgid "Init System"
-msgstr "초기화 시스템"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 123
-msgid "Session Type"
-msgstr "세션 유형"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 126
-msgid "Uptime"
-msgstr "가동 시간"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 116
-msgid "Window Manager"
-msgstr "창 관리자"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 118
-msgid "Terminal"
-msgstr "터미널"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 124
-msgid "Display Manager"
-msgstr "디스플레이 관리자"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 125
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 283
-msgid "Compositor"
-msgstr "합성기"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 127
-msgid "Processes"
-msgstr "프로세스"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 128
-msgid "Packages"
-msgstr "패키지"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 129
-msgid "Locale"
-msgstr "로케일"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 173
-msgid "Top Processes"
-msgstr "상위 프로세스"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 182
-msgid "CPU Usage"
-msgstr "CPU 사용량"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 189
+
+msgid "Cache"
+msgstr "캐시"
+
+msgid "Technical Details"
+msgstr "기술 세부정보"
+
+#, python-brace-format
+msgid "Thread {number}"
+msgstr "스레드 {number}"
+
+#, python-brace-format
+msgid "Thread Speeds ({count})"
+msgstr "스레드 속도 ({count})"
+
+#, python-brace-format
+msgid "CPU Flags ({count})"
+msgstr "CPU 플래그 ({count})"
+
+#, python-brace-format
+msgid "CPU Vulnerabilities ({count})"
+msgstr "CPU 취약점 ({count})"
+
+msgid "Advanced Information"
+msgstr "고급 정보"
+
+msgid "No GPU devices found"
+msgstr "GPU 장치를 찾을 수 없습니다"
+
+msgid "Unknown GPU"
+msgstr "알 수 없는 GPU"
+
+msgid "Monitors"
+msgstr "모니터"
+
+msgid "N/A"
+msgstr "N/A"
+
 msgid "Memory Usage"
 msgstr "메모리 사용량"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 220
-msgid "Packages & Repositories"
-msgstr "패키지 및 저장소"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/system.py, line: 258
-msgid "Active Repositories"
-msgstr "활성 저장소"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 307
-# File: big-hardware-info/src/app/ui/renderers/bluetooth.py, line: 25
-msgid "No Bluetooth devices detected"
-msgstr "블루투스 장치가 감지되지 않았습니다."
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 255
-# File: big-hardware-info/src/app/ui/sections.py, line: 324
-# File: big-hardware-info/src/app/ui/renderers/bluetooth.py, line: 46
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 154
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 141
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 297
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 325
-# File: big-hardware-info/src/app/ui/views/network.py, line: 110
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 103
-msgid "Vendor"
-msgstr "공급업체"
-# 
-# File: big-hardware-info/src/app/ui/renderers/sensors.py, line: 24
-msgid "No sensor data available"
-msgstr "센서 데이터가 없습니다."
-# 
-# File: big-hardware-info/src/app/ui/renderers/sensors.py, line: 30
-msgid "System Temperatures"
-msgstr "시스템 온도"
-# 
-# File: big-hardware-info/src/app/ui/renderers/sensors.py, line: 36
-msgid "Fan Speeds"
-msgstr "팬 속도"
-# 
-# File: big-hardware-info/src/app/ui/renderers/sensors.py, line: 42
-msgid "Detailed Sensor Data (sensors)"
-msgstr "상세 센서 데이터 (센서)"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2110
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2116
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 35
-msgid "No USB devices found"
-msgstr "USB 장치가 발견되지 않았습니다."
-# 
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 43
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 66
-msgid "Connected Devices"
-msgstr "연결된 장치"
-# 
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 131
-msgid "Class"
-msgstr "클래스"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 137
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 155
-# File: big-hardware-info/src/app/ui/views/network.py, line: 113
-msgid "Speed"
-msgstr "속도"
-# 
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 138
-msgid "Ports"
-msgstr "포트"
-# 
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 166
-msgid "Device ID"
-msgstr "장치 ID"
-# 
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 167
-msgid "Bus"
-msgstr "버스"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/usb.py, line: 194
-msgid "USB Hubs & Controllers"
-msgstr "USB 허브 및 컨트롤러"
-# 
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 221
-msgid "Hub"
-msgstr "허브"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/usb.py, line: 233
-msgid "ports"
-msgstr "포트"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/usb.py, line: 237
-msgid "Mode"
-msgstr "모드"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/usb.py, line: 280
+
+msgid "Total"
+msgstr "합계"
+
+msgid "General Information"
+msgstr "일반 정보"
+
 #, python-brace-format
-msgid "System USB Controllers ({count} devices)"
-msgstr "시스템 USB 컨트롤러 ({count} 장치)"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 70
-msgid "Processor"
-msgstr "프로세서"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 71
-msgid "Graphics"
-msgstr "그래픽스"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 72
-msgid "Memory"
-msgstr "메모리"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 74
-msgid "Audio"
-msgstr "오디오"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 75
-msgid "Network"
-msgstr "네트워크"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 76
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 68
-msgid "Storage"
-msgstr "저장소"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 77
-msgid "PCI Devices"
-msgstr "PCI 장치"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 78
-msgid "USB Devices"
-msgstr "USB 장치"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 191
-msgid "Slot"
-msgstr "슬롯"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 197
-msgid "Part Number"
-msgstr "부품 번호"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 214
-# File: big-hardware-info/src/app/ui/search.py, line: 294
-msgid "System Information"
-msgstr "시스템 정보"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 289
-msgid "Distribution"
-msgstr "배포"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 321
-msgid "No results found"
-msgstr "결과가 없습니다."
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 325
-msgid "Try a different search term"
-msgstr "다른 검색어를 시도해 보세요."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/base.py, line: 388
-msgid "No data available"
-msgstr "데이터가 없습니다."
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 56
-msgid "No network information available"
-msgstr "네트워크 정보가 없습니다."
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 63
+msgid "Memory Modules ({count})"
+msgstr "메모리 모듈 ({count})"
+
+msgid "Swap / ZRAM"
+msgstr "스왑 / ZRAM"
+
+msgid "Kernel Settings"
+msgstr "커널 설정"
+
+msgid "No storage drives found"
+msgstr "저장 드라이브를 찾을 수 없습니다"
+
+msgid "Total Storage"
+msgstr "총 저장 용량"
+
+msgid "Storage Devices"
+msgstr "저장 장치"
+
+msgid "Unknown Drive"
+msgstr "알 수 없는 드라이브"
+
+msgid "Mounted Partitions"
+msgstr "마운트된 파티션"
+
+msgid "Compilers"
+msgstr "컴파일러"
+
+msgid "Top Processes"
+msgstr "상위 프로세스"
+
+msgid "Active Repositories"
+msgstr "활성 리포지토리"
+
+msgid "Packages & Repositories"
+msgstr "패키지 및 리포지토리"
+
+msgid "No audio devices found"
+msgstr "오디오 장치를 찾을 수 없습니다"
+
 msgid "No network devices found"
-msgstr "네트워크 장치가 발견되지 않았습니다."
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 75
-msgid "Unknown Network Device"
-msgstr "알 수 없는 네트워크 장치"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 88
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 85
-msgid "USB"
-msgstr "USB"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 151
-# File: big-hardware-info/src/app/ui/views/network.py, line: 98
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 95
-msgid "PCIe"
-msgstr "PCIe"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 112
-msgid "Interface"
-msgstr "인터페이스"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 119
-msgid "MAC"
-msgstr "맥"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 205
-msgid "IPv4"
-msgstr "IPv4"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 209
-msgid "IPv6"
-msgstr "IPv6"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/network.py, line: 241
+msgstr "네트워크 장치를 찾을 수 없습니다"
+
 #, python-brace-format
 msgid "Virtual Networks ({count})"
 msgstr "가상 네트워크 ({count})"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 272
-msgid "Virtual"
-msgstr "가상"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 305
-msgid "Type:"
-msgstr "유형:"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 318
-msgid "Driver:"
-msgstr "드라이버:"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 331
-msgid "MAC:"
-msgstr "맥:"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 344
-msgid "IPv4:"
-msgstr "IPv4:"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 357
-msgid "IPv6:"
-msgstr "IPv6:"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 372
-msgid "Speed:"
-msgstr "속도:"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 385
-msgid "Bus ID:"
-msgstr "버스 ID:"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 318
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 354
-# File: big-hardware-info/src/app/ui/views/network.py, line: 408
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 185
-msgid "Copy device info"
-msgstr "장치 정보 복사"
-# 
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 52
-msgid "No audio information available"
-msgstr "오디오 정보가 없습니다."
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 1782
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 58
-msgid "No audio devices found"
-msgstr "오디오 장치가 발견되지 않았습니다."
-# 
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 72
-msgid "Unknown Audio Device"
-msgstr "알 수 없는 오디오 장치"
-# 
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 105
-msgid "Class ID"
-msgstr "클래스 ID"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 67
-msgid "No memory information available"
-msgstr "메모리 정보가 없습니다."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 88
-msgid "Total Memory:"
-msgstr "총 메모리:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 98
-msgid "Copy memory info"
-msgstr "메모리 정보 복사"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/disk.py, line: 103
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 120
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 423
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 462
-msgid "Used:"
-msgstr "사용됨:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 140
-msgid "used"
-msgstr "사용됨"
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 262
-msgid "Capacity"
-msgstr "용량"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 152
-msgid "Modules"
-msgstr "모듈"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 154
-msgid "Slots"
-msgstr "슬롯"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 158
-msgid "Max Module Size"
-msgstr "최대 모듈 크기"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 162
-msgid "ECC"
-msgstr "ECC"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 232
-msgid "Memory Modules"
-msgstr "메모리 모듈"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 296
-msgid "Volts"
-msgstr "볼트"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 337
-msgid "Swap / ZRAM"
-msgstr "스왑 / ZRAM"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 353
-msgid "Kernel Settings"
-msgstr "커널 설정"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 359
-msgid "Swappiness"
-msgstr "스와핑 비율"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 360
-msgid "Cache Pressure"
-msgstr "캐시 압력"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 361
-msgid "ZSwap"
-msgstr "ZSwap"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 362
-msgid "Compressor"
-msgstr "압축기"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 434
-msgid "Priority:"
-msgstr "우선순위:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 436
-msgid "Compression:"
-msgstr "압축:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 438
-msgid "Device:"
-msgstr "장치:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 469
-msgid "=== Memory ==="
-msgstr "=== 메모리 ==="
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 461
-msgid "Total:"
-msgstr "총:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 463
-msgid "Usage:"
-msgstr "사용법:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 473
-msgid "Capacity:"
-msgstr "용량:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 475
-msgid "Modules:"
-msgstr "모듈:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 477
-msgid "Slots:"
-msgstr "슬롯:"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 49
-msgid "No GPU information available"
-msgstr "GPU 정보가 없습니다."
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 61
-msgid "No GPU devices found"
-msgstr "GPU 장치가 발견되지 않았습니다."
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 104
-msgid "Unknown GPU"
-msgstr "알 수 없는 GPU"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/gpu.py, line: 161
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 1596
-msgid "Shared"
-msgstr "공유됨"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 144
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 301
-msgid "Video Memory"
-msgstr "비디오 메모리"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 145
-msgid "Architecture"
-msgstr "아키텍처"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 152
-msgid "Active Ports"
-msgstr "활성 포트"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 153
-msgid "Empty Ports"
-msgstr "빈 포트"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 203
-msgid "Monitors"
-msgstr "모니터"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 211
-msgid "Monitor"
-msgstr "모니터"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 252
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 230
-msgid "Model"
-msgstr "모델"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 232
-msgid "Refresh Rate"
-msgstr "새로 고침 빈도"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 234
-msgid "Diagonal"
-msgstr "대각선"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 235
-msgid "Aspect Ratio"
-msgstr "종횡비"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 236
-msgid "DPI"
-msgstr "DPI"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 237
-msgid "Gamma"
-msgstr "감마"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 238
-msgid "Built Year"
-msgstr "제작 연도"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 239
-msgid "Max Resolution"
-msgstr "최대 해상도"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 240
-msgid "Min Resolution"
-msgstr "최소 해상도"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 243
-msgid "Mapped"
-msgstr "매핑됨"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 270
-msgid "Advanced Information"
-msgstr "고급 정보"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 279
-msgid "Display Server"
-msgstr "디스플레이 서버"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 281
-msgid "Display"
-msgstr "디스플레이"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 282
-msgid "With"
-msgstr "와 함께"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 284
-msgid "Driver Loaded"
-msgstr "드라이버 로드됨"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 285
-msgid "GPU"
-msgstr "GPU"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 296
-msgid "Compatibility"
-msgstr "호환성"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 298
-msgid "GLX Version"
-msgstr "GLX 버전"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 299
-msgid "Direct Render"
-msgstr "직접 렌더링"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 300
-msgid "Renderer"
-msgstr "렌더러"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 314
-msgid "Device Type"
-msgstr "장치 유형"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 39
-msgid "No disk information available"
-msgstr "디스크 정보가 없습니다."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/disk.py, line: 69
-msgid "Total Storage:"
-msgstr "총 저장 용량:"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 110
-msgid "Storage Devices"
-msgstr "저장 장치"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 119
-msgid "Unknown Drive"
-msgstr "알 수 없는 드라이브"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 160
-msgid "Lanes"
-msgstr "차선"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 161
-msgid "Temp"
-msgstr "온도"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 202
-msgid "Mounted Partitions"
-msgstr "마운트된 파티션"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 308
-msgid "Mounted at"
-msgstr "마운트됨"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 43
-msgid "No CPU information available"
-msgstr "CPU 정보가 없습니다."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 71
-msgid "Copy CPU info"
-msgstr "CPU 정보 복사"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 88
-msgid "Cores"
-msgstr "코어"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 90
-msgid "Bits"
-msgstr "비트"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 95
-msgid "Generation"
-msgstr "세대"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 96
-msgid "Process"
-msgstr "프로세스"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 97
-msgid "Built"
-msgstr "빌드됨"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 99
-msgid "Scaling"
-msgstr "스케일링"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 184
-msgid "Cache"
-msgstr "캐시"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 220
-msgid "Family"
-msgstr "가족"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 221
-msgid "Model ID"
-msgstr "모델 ID"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 222
-msgid "Stepping"
-msgstr "스테핑"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 223
-msgid "Microcode"
-msgstr "마이크로코드"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 225
-msgid "Bogomips"
-msgstr "보고미프스"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 246
-msgid "Technical Details"
-msgstr "기술 세부정보"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 260
-msgid "Thread Speeds"
-msgstr "스레드 속도"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 272
-msgid "Thread"
-msgstr "스레드"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 291
-msgid "CPU Flags"
-msgstr "CPU 플래그"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 312
-msgid "CPU Vulnerabilities"
-msgstr "CPU 취약점"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 373
-msgid "=== Processor ==="
-msgstr "=== 프로세서 ==="
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 369
-msgid "Model:"
-msgstr "모델:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 373
-msgid "Cores/Threads:"
-msgstr "코어/스레드:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 375
-msgid "Architecture:"
-msgstr "아키텍처:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 377
-msgid "Bits:"
-msgstr "비트:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 379
-msgid "Max Speed:"
-msgstr "최대 속도:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 381
-msgid "L3 Cache:"
-msgstr "L3 캐시:"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 222
-msgid "About"
-msgstr "정보"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 200
-msgid "Refresh hardware information (Ctrl+R)"
-msgstr "하드웨어 정보 새로 고침 (Ctrl+R)"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 206
-msgid "Collect restricted data (requires admin)"
-msgstr "제한된 데이터 수집 (관리자 권한 필요)"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 212
-msgid "Search..."
-msgstr "검색..."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 327
-msgid "Collecting hardware information..."
-msgstr "하드웨어 정보 수집 중..."
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 868
-msgid "Opening in browser..."
-msgstr "브라우저에서 열기..."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 985
-msgid "Copied:"
-msgstr "복사됨:"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 956
-msgid "Copied to clipboard"
-msgstr "클립보드에 복사됨"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1171
-msgid "Requires Administrator"
-msgstr "관리자 권한 필요"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1178
-msgid "Click to run as administrator and show"
-msgstr "관리자로 실행하려면 클릭하고 표시하십시오."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1204
-msgid "Administrator Access Required"
-msgstr "관리자 액세스 필요"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1207
+
+msgid "No battery detected (Desktop system)"
+msgstr "배터리가 감지되지 않음 (데스크톱 시스템)"
+
+msgid "No Bluetooth devices detected"
+msgstr "블루투스 장치가 감지되지 않았습니다"
+
+msgid "Connected Devices"
+msgstr "연결된 장치"
+
+#, python-brace-format
+msgid "USB Hubs & Controllers ({count})"
+msgstr "USB 허브 및 컨트롤러 ({count})"
+
+msgid "No USB devices found"
+msgstr "USB 장치를 찾을 수 없습니다"
+
+#, python-brace-format
+msgid "System USB Controllers ({count} device)"
+msgid_plural "System USB Controllers ({count} devices)"
+msgstr[0] "시스템 USB 컨트롤러 (장치 {count}개)"
+
+msgid "No PCI devices detected"
+msgstr "PCI 장치가 감지되지 않았습니다"
+
+#, python-brace-format
+msgid "System Controllers & Bridges ({count} device)"
+msgid_plural "System Controllers & Bridges ({count} devices)"
+msgstr[0] "시스템 컨트롤러 및 브리지 (장치 {count}개)"
+
+msgid "No webcams detected"
+msgstr "웹캠이 감지되지 않았습니다"
+
+msgid "No printers configured"
+msgstr "구성된 프린터가 없습니다"
+
+msgid "Printing"
+msgstr "인쇄 중"
+
+msgid "Disabled"
+msgstr "비활성화됨"
+
+msgid "Idle"
+msgstr "유휴"
+
+msgid "Default"
+msgstr "기본"
+
+msgid "Printer Details"
+msgstr "프린터 세부정보"
+
+msgid "No sensor data available"
+msgstr "센서 데이터가 없습니다"
+
+msgid "System Temperatures"
+msgstr "시스템 온도"
+
+msgid "Fan Speeds"
+msgstr "팬 속도"
+
+msgid "Detailed Sensor Data (sensors)"
+msgstr "상세 센서 데이터 (sensors)"
+
+msgid "No additional information available"
+msgstr "추가 정보가 없습니다"
+
+msgid "Mounted on"
+msgstr "마운트 위치"
+
+msgid "Upload timed out. Please check your internet connection and try again."
+msgstr "업로드 시간이 초과되었습니다. 인터넷 연결을 확인하고 다시 시도하세요."
+
+msgid "The curl command was not found. Please install curl."
+msgstr "curl 명령을 찾을 수 없습니다. curl을 설치하세요."
+
+msgid "Failed to upload the file. Please check your internet connection."
+msgstr "파일 업로드에 실패했습니다. 인터넷 연결을 확인하세요."
+
+msgid "The server did not return a valid URL. Please try again."
+msgstr "서버가 유효한 URL을 반환하지 않았습니다. 다시 시도해 주세요."
+
 msgid ""
-"Some hardware information requires administrator privileges to access. Do you want to reload with "
-"elevated access?"
-msgstr "일부 하드웨어 정보에 접근하려면 관리자 권한이 필요합니다. 상승된 권한으로 다시 로드하시겠습니까?"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1211
-msgid "Reload as Admin"
-msgstr "관리자로 다시 로드"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 877
-msgid "Copy category data to clipboard"
-msgstr "클립보드에 카테고리 데이터를 복사합니다."
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 889
-msgid "No data to copy"
-msgstr "복사할 데이터가 없습니다."
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 903
-msgid "Data copied to clipboard"
-msgstr "클립보드에 복사된 데이터"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 496
-msgid "Admin data collected successfully"
-msgstr "관리자 데이터가 성공적으로 수집되었습니다."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 501
-msgid "Failed to collect admin data"
-msgstr "관리자 데이터를 수집하지 못했습니다."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 392
-msgid "Admin Access Unavailable"
-msgstr "관리자 액세스 사용 불가"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 393
-msgid "The pkexec command is not available on this system."
-msgstr "이 시스템에서는 pkexec 명령을 사용할 수 없습니다."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-msgid "OK"
-msgstr "알겠습니다."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 59
-msgid "=== AI Support Context ==="
-msgstr "=== AI 지원 컨텍스트 ==="
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 63
-msgid "Paste this below your problem description."
-msgstr "문제 설명 아래에 이것을 붙여넣으세요."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 91
-msgid "[System]"
-msgstr "[시스템]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 118
-msgid "[Hardware]"
-msgstr "[하드웨어]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 143
-msgid "GPU:"
-msgstr "GPU:"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 143
-#, python-format
-msgid "GPU#%d:"
-msgstr "GPU#%d:"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 217
-msgid "[Network & Bluetooth]"
-msgstr "[네트워크 및 블루투스]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 248
-msgid "Wi-Fi"
-msgstr "와이파이"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 250
-msgid "Ethernet"
-msgstr "이더넷"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 291
-msgid "[Drivers]"
-msgstr "[드라이버]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 307
-msgid "[PCI Bus — lspci]"
-msgstr "[PCI 버스 — lspci]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 311
-msgid "[USB Bus — lsusb]"
-msgstr "[USB 버스 — lsusb]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 325
-msgid "[Recent Errors — dmesg]"
-msgstr "[최근 오류 — dmesg]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 330
-msgid "[Recent Errors — journal]"
-msgstr "[최근 오류 — 저널]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 42
-msgid "Network & Bluetooth"
-msgstr "네트워크 및 블루투스"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 43
-msgid "Wi-Fi, Ethernet, Bluetooth pairing/audio."
-msgstr "Wi-Fi, 이더넷, 블루투스 페어링/오디오."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 47
-msgid "Graphics & Display"
-msgstr "그래픽 및 디스플레이"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 48
-msgid "GPU drivers, hybrid graphics, scaling, multi-monitor."
-msgstr "GPU 드라이버, 하이브리드 그래픽, 스케일링, 다중 모니터."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 53
-msgid "Sound, microphone, PipeWire/PulseAudio."
-msgstr "사운드, 마이크, 파이프와이어/펄스오디오."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 57
-msgid "Power & Thermals"
-msgstr "전원 및 열 관리"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 58
-msgid "Suspend/hibernate, battery, fan, overheating."
-msgstr "일시 중지/최대 절전, 배터리, 팬, 과열."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 62
-msgid "System & Packages"
-msgstr "시스템 및 패키지"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 63
-msgid "Boot, package manager, broken updates, rollback, disk space."
-msgstr "부팅, 패키지 관리자, 손상된 업데이트, 롤백, 디스크 공간."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 67
-msgid "Peripherals"
-msgstr "주변기기"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 68
-msgid "Webcam, touchpad, printer, scanner, USB."
-msgstr "웹캠, 터치패드, 프린터, 스캐너, USB."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 72
-msgid "Performance"
-msgstr "성능"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 73
-msgid "Lag, high load, slow boot, wake-up sources."
-msgstr "지연, 높은 부하, 느린 부팅, 웨이크업 소스."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 77
-msgid "Other"
-msgstr "기타"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 78
-msgid "Apps, Flatpak, generic problem with full snapshot."
-msgstr "앱, Flatpak, 전체 스냅샷과 관련된 일반적인 문제."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 281
-msgid "Wi-Fi unstable / drops"
-msgstr "Wi-Fi 불안정 / 끊김"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 282
-msgid "Disconnects, slow, missing networks, 5 GHz absent"
-msgstr "연결 끊김, 느림, 누락된 네트워크, 5GHz 없음"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 298
-msgid "Wi-Fi gone after suspend"
-msgstr "일시 중단 후 Wi-Fi가 사라짐"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 299
-msgid "NIC disappears until reboot after sleep/resume"
-msgstr "슬립/재개 후 NIC가 재부팅할 때까지 사라집니다."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 315
-msgid "Ethernet no link / slow"
-msgstr "이더넷 링크 없음 / 느림"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 316
-msgid "Cable connected but no IP, wrong speed, or down on boot"
-msgstr "케이블이 연결되었지만 IP가 없거나, 속도가 잘못되었거나, 부팅 시 다운됨"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 337
-msgid "Bluetooth audio cuts / mic missing"
-msgstr "블루투스 오디오 끊김 / 마이크 없음"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 338
-msgid "Headphone stutters, no A2DP, mic profile absent"
-msgstr "헤드폰이 끊김, A2DP 없음, 마이크 프로필 없음"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 355
-msgid "Bluetooth pairing / detection"
-msgstr "블루투스 페어링 / 탐지"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 356
-msgid "Adapter missing, won't pair, won't reconnect"
-msgstr "어댑터가 누락되어 연결할 수 없고, 재연결할 수 없습니다."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 383
-msgid "Hybrid GPU / wrong renderer"
-msgstr "하이브리드 GPU / 잘못된 렌더러"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 384
-msgid "App uses iGPU, dGPU stays on, external monitor blank"
-msgstr "앱이 iGPU를 사용하고, dGPU는 켜져 있으며, 외부 모니터는 비어 있습니다."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 400
-msgid "Tearing / flicker (Wayland or X11)"
-msgstr "찢김 / 깜박임 (Wayland 또는 X11)"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 401
-msgid "Visible tearing, black flashes, scroll judder"
-msgstr "가시적인 찢어짐, 검은 플래시, 스크롤 떨림"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 417
-msgid "Fractional scaling / HiDPI"
-msgstr "분수 스케일링 / HiDPI"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 418
-msgid "Blurry apps, 60Hz cap, cursor flicker, XWayland tiny"
-msgstr "흐릿한 앱, 60Hz 제한, 커서 깜박임, XWayland 작음"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 437
-msgid "External monitor / refresh rate"
-msgstr "외부 모니터 / 새로 고침 빈도"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 438
-msgid "Not detected, stuck 60 Hz, no HDR, DP MST"
-msgstr "감지되지 않음, 60Hz 고정, HDR 없음, DP MST"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 453
-msgid "Blurry / bad fonts"
-msgstr "흐릿한 / 나쁜 글꼴"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 454
-msgid "Soft Wayland fonts, wrong subpixel, Electron blurry"
-msgstr "소프트 웨이랜드 글꼴, 잘못된 서브픽셀, 일렉트론 흐림"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 469
-msgid "VRR / FreeSync / G-Sync"
-msgstr "VRR / FreeSync / G-Sync"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 470
-msgid "Adaptive sync not engaging or flickering"
-msgstr "적응형 동기화가 작동하지 않거나 깜박임이 발생합니다."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 492
-msgid "No sound / wrong output"
-msgstr "소리 없음 / 잘못된 출력"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 493
-msgid "Silent speakers, HDMI silent, profile won't switch"
-msgstr "무음 스피커, HDMI 무음, 프로필이 전환되지 않음"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 509
-msgid "Microphone not working"
-msgstr "마이크가 작동하지 않음"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 510
-msgid "No detection, low gain, app-specific mute"
-msgstr "탐지 없음, 낮은 이득, 앱 전용 음소거"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 525
-msgid "Crackling / underrun"
-msgstr "지터 / 언더런"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 526
-msgid "Pops under load, USB DAC stutters, BT coexistence"
-msgstr "부하 시 팝 소음, USB DAC 버벅임, BT 공존"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 544
-msgid "Suspend wakes alone / black screen"
-msgstr "일시 중단 시 혼자 깨어남 / 검은 화면"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 545
-msgid "Instant wake, won't sleep, blank on resume"
-msgstr "즉각적인 깨우기, 잠자지 않음, 재개 시 빈 화면"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 561
-msgid "Hibernate fails / no resume"
-msgstr "하이버네이트 실패 / 복원 없음"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 562
-msgid "Won't enter, IO error, or session lost on boot"
-msgstr "부팅 시 입력 불가, IO 오류 또는 세션 손실"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 583
-msgid "Battery drain / charging"
-msgstr "배터리 소모 / 충전"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 584
-msgid "Fast drain, charge limit ignored, ppd vs TLP"
-msgstr "빠른 방전, 충전 한도 무시, ppd 대 TLP"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 602
-msgid "Overheating / fan / throttle"
-msgstr "과열 / 팬 / 스로틀"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 603
-msgid "High temps, loud fan, shutdown under load"
-msgstr "고온, 시끄러운 팬, 부하 시 종료"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 626
-msgid "pacman keyring / signature error"
-msgstr "pacman 키링 / 서명 오류"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 627
-msgid "Invalid sig, unknown key, after long no-update"
-msgstr "유효하지 않은 서명, 알 수 없는 키, 오랜 무업데이트 후"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 647
-msgid "Dependency conflict / broken update"
-msgstr "종속성 충돌 / 손상된 업데이트"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 648
-msgid "Refuses upgrade, partial state, held packages"
-msgstr "업그레이드를 거부함, 부분 상태, 보류된 패키지"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 664
-msgid "Boot fails / emergency shell / GRUB"
-msgstr "부팅 실패 / 긴급 셸 / GRUB"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 665
-msgid "Won't boot, drops to shell, GRUB rescue, panic"
-msgstr "부팅되지 않음, 셸로 떨어짐, GRUB 복구, 패닉"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 685
-msgid "Broken after update / rollback"
-msgstr "업데이트 / 롤백 후 손상됨"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 686
-msgid "Find regressing package, downgrade, snapper rollback"
-msgstr "회귀 패키지 찾기, 다운그레이드, 스냅퍼 롤백"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 707
-msgid "Disk full / root partition"
-msgstr "디스크가 가득 찼습니다 / 루트 파티션"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 708
-msgid "No space, package cache huge, snapshots eat space"
-msgstr "공간 부족, 패키지 캐시가 큼, 스냅샷이 공간을 차지함"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 730
-msgid "Webcam not detected / black"
-msgstr "웹캠이 감지되지 않음 / 검은 화면"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 731
-msgid "No /dev/video, IPU6 stack needed, dark image"
-msgstr "No /dev/video, IPU6 스택 필요, 어두운 이미지"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 746
-msgid "Touchpad / gestures"
-msgstr "터치패드 / 제스처"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 747
-msgid "No gestures, wrong driver, palm rejection bad"
-msgstr "제스처 없음, 잘못된 드라이버, 손바닥 거부 기능 불량"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 762
-msgid "Printer / scanner"
-msgstr "프린터 / 스캐너"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 763
-msgid "Not detected, queue stuck, IPP-everywhere fails"
-msgstr "감지되지 않음, 대기열 정체, IPP-모든 곳에서 실패"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 781
-msgid "System lag / high load"
-msgstr "시스템 지연 / 높은 부하"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 782
-msgid "UI stutter, CPU peg, swap thrash, OOM"
-msgstr "UI 지연, CPU 고정, 스왑 스래시, OOM"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 797
-msgid "Slow boot"
-msgstr "느린 부팅"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 798
-msgid "Long boot, service stalls, fsck every time"
-msgstr "긴 부팅, 서비스 중단, 매번 fsck"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 818
-msgid "Flatpak / Snap app issue"
-msgstr "Flatpak / Snap 앱 문제"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 819
-msgid "Won't launch, no perms, wrong theme, no GPU"
-msgstr "실행되지 않음, 권한 없음, 잘못된 테마, GPU 없음"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 836
-msgid "Generic issue (full snapshot)"
-msgstr "일반적인 문제 (전체 스냅샷)"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 837
-msgid "Anything not covered — includes full report"
-msgstr "포함되지 않은 모든 사항 - 전체 보고서 포함"
-# 
-# File: big-hardware-info/src/app/__init__.py, line: 123
+"The filebin.net service is temporarily under maintenance. Please try again "
+"in a few minutes or use the HTML export option."
+msgstr ""
+"filebin.net 서비스가 일시적으로 유지보수 중입니다. 몇 분 후에 다시 시도하거"
+"나 HTML 내보내기 옵션을 사용하세요."
+
+msgid ""
+"The filebin.net server is temporarily unavailable. Please try again later or "
+"use the HTML export option."
+msgstr ""
+"filebin.net 서버를 일시적으로 사용할 수 없습니다. 나중에 다시 시도하거나 "
+"HTML 내보내기 옵션을 사용하세요."
+
+msgid ""
+"The filebin.net server returned an unexpected response. Please try again "
+"later or use the HTML export option."
+msgstr ""
+"filebin.net 서버가 예기치 않은 응답을 반환했습니다. 나중에 다시 시도하거나 "
+"HTML 내보내기 옵션을 사용하세요."
+
+#, python-brace-format
+msgid "{label}:"
+msgstr "{label}:"
+
+msgid ""
+"Upload the hardware report, without serial numbers, MAC or IP addresses, to "
+"filebin.net and print its link"
+msgstr ""
+"일련번호, MAC 주소, IP 주소를 제외한 하드웨어 보고서를 filebin.net에 업로드하"
+"고 링크를 출력합니다"
+
+msgid ""
+"Save the hardware report, without serial numbers, MAC or IP addresses, to "
+"FILE"
+msgstr ""
+"일련번호, MAC 주소, IP 주소를 제외한 하드웨어 보고서를 파일에 저장합니다"
+
+msgid "FILE"
+msgstr "파일"
+
 msgid ""
 "View detailed hardware information and share diagnostic reports.\n"
 "\n"
-"Collect comprehensive system data including CPU, GPU, memory, storage, network, and more. Export "
-"reports to HTML or share online."
+"Collect comprehensive system data including CPU, GPU, memory, storage, "
+"network, and more. Export reports to HTML or share online."
 msgstr ""
 "하드웨어 정보를 자세히 보고 진단 보고서를 공유합니다.\n"
 "\n"
-"CPU, GPU, 메모리, 저장소, 네트워크 등 포괄적인 시스템 데이터를 수집합니다. 보고서를 HTML로 내보내거나 온라인으로 공유합니다."
-# 
-# File: big-hardware-info/src/app/__init__.py, line: 140
+"CPU, GPU, 메모리, 저장소, 네트워크 등 포괄적인 시스템 데이터를 수집합니다. 보"
+"고서를 HTML로 내보내거나 온라인으로 공유합니다."
+
 msgid "Special Thanks"
-msgstr "특별 감사드립니다"
-# 
-# File: big-hardware-info/src/app/__init__.py, line: 145
-msgid "translator-credits"
-msgstr "번역가-크레딧"
-# 
-# File: big-hardware-info/src/big_hardware_info/__init__.py, line: 102
+msgstr "감사의 말"
+
 #, python-brace-format
 msgid ""
-"<p>Big Hardware Info {version} - Complete Rewrite:</p><ul><li>Comprehensive hardware "
-"detection</li><li>Export to HTML with modern design</li><li>Online sharing via "
-"filebin.net</li><li>Syntax highlighting for system files</li><li>USB/PCIe device "
-"distinction</li></ul>"
+"<p>Big Hardware Info {version} - Complete Rewrite:</p><ul><li>Comprehensive "
+"hardware detection</li><li>Export to HTML with modern design</li><li>Online "
+"sharing via filebin.net</li><li>Syntax highlighting for system files</"
+"li><li>USB/PCIe device distinction</li></ul>"
 msgstr ""
-"<p>빅 하드웨어 정보 {version} - 완전 재작성:</p><ul><li>포괄적인 하드웨어 감지</li><li>현대적인 디자인의 HTML로 "
-"내보내기</li><li>filebin.net을 통한 온라인 공유</li><li>시스템 파일에 대한 구문 강조</li><li>USB/PCIe 장치 구분</li></ul>"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 54
-msgid "Hardware Report"
-msgstr "하드웨어 보고서"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 57
-msgid "Search sections..."
-msgstr "섹션 검색..."
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 58
-msgid "Generated:"
-msgstr "생성됨:"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 59
-msgid "Visit BigLinux website"
-msgstr "빅리눅스 웹사이트 방문하기"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 1439
+"<p>Big Hardware Info {version} - 완전히 새로 작성:</p><ul><li>포괄적인 하드웨"
+"어 감지</li><li>현대적인 디자인의 HTML로 내보내기</li><li>filebin.net을 통한 "
+"온라인 공유</li><li>시스템 파일 구문 강조</li><li>USB/PCIe 장치 구분</li></"
+"ul>"
+
+msgid "Summary"
+msgstr "요약"
+
+msgid "AI Help"
+msgstr "AI 도움말"
+
+msgid "Processor"
+msgstr "프로세서"
+
+msgid "Graphics"
+msgstr "그래픽스"
+
+msgid "Webcams"
+msgstr "웹캠"
+
+msgid "Motherboard"
+msgstr "메인보드"
+
+msgid "Memory"
+msgstr "메모리"
+
+msgid "Storage"
+msgstr "저장소"
+
+msgid "USB Components"
+msgstr "USB 구성 요소"
+
+msgid "PCI Devices"
+msgstr "PCI 장치"
+
+msgid "Printers"
+msgstr "프린터"
+
+msgid "Sensors"
+msgstr "센서"
+
+msgid "More Info"
+msgstr "추가 정보"
+
+msgid "Unknown Device"
+msgstr "알 수 없는 장치"
+
+msgid "Category"
+msgstr "카테고리"
+
+msgid "Driver"
+msgstr "드라이버"
+
+msgid "Class ID"
+msgstr "클래스 ID"
+
+msgid "Bus ID"
+msgstr "버스 ID"
+
+msgid "Chip ID"
+msgstr "칩 ID"
+
+msgid "Rev"
+msgstr "리비전"
+
 #, python-format
-msgid ""
-"%(n)d ready prompts for common Linux desktop issues. Open the list, copy one, paste into your "
-"chatbot. Replies in %(lang)s; MAC, IP, UUID, serial and hostname are removed before sharing."
-msgstr ""
-"%(n)d 준비된 프롬프트는 일반적인 리눅스 데스크탑 문제에 대한 것입니다. 목록을 열고 하나를 복사하여 챗봇에 붙여넣으세요. 응답은 %(lang)s로 제공됩니다; MAC, "
-"IP, UUID, 시리얼 및 호스트 이름은 공유하기 전에 제거됩니다."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 1449
-msgid "Copied"
-msgstr "복사됨"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 1105
-msgid "No graphics devices found"
-msgstr "그래픽 장치가 발견되지 않았습니다."
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 1459
-msgid "No storage drives found"
-msgstr "저장 드라이브를 찾을 수 없습니다."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 1615
-msgid "Disk Partitions"
-msgstr "디스크 파티션"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 1840
-msgid "No network interfaces found"
-msgstr "네트워크 인터페이스를 찾을 수 없습니다."
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2054
-msgid "No Bluetooth devices found"
-msgstr "블루투스 장치가 발견되지 않았습니다."
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2215
-msgid "No PCI devices found"
-msgstr "PCI 장치가 발견되지 않았습니다."
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2334
-msgid "No webcams found"
-msgstr "웹캠을 찾을 수 없습니다."
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2479
-# File: big-hardware-info/src/app/ui/sections.py, line: 359
-msgid "No sensors detected"
-msgstr "센서가 감지되지 않았습니다."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2599
-msgid "Package Repositories"
-msgstr "패키지 저장소"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2607
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2609
+msgid "%(cores)s cores, %(threads)s threads"
+msgstr "코어 %(cores)s개, 스레드 %(threads)s개"
+
+#, python-format
+msgid "%(base)s/%(boost)s MHz (base/boost)"
+msgstr "%(base)s/%(boost)s MHz (기본/부스트)"
+
+#, python-format
+msgid "Max: %s MHz"
+msgstr "최대: %s MHz"
+
+msgid "Cores"
+msgstr "코어"
+
+msgid "Architecture"
+msgstr "아키텍처"
+
+msgid "Bits"
+msgstr "비트"
+
+msgid "Speed"
+msgstr "속도"
+
+msgid "Generation"
+msgstr "세대"
+
+msgid "Process"
+msgstr "제조 공정"
+
+msgid "Built"
+msgstr "제조 시기"
+
+msgid "Scaling"
+msgstr "스케일링"
+
+msgid "Type"
+msgstr "유형"
+
+msgid "Family"
+msgstr "패밀리"
+
+msgid "Model ID"
+msgstr "모델 ID"
+
+msgid "Stepping"
+msgstr "스테핑"
+
+msgid "Microcode"
+msgstr "마이크로코드"
+
+msgid "Shared"
+msgstr "공유됨"
+
+msgid "Vendor"
+msgstr "공급업체"
+
+msgid "Driver Version"
+msgstr "드라이버 버전"
+
+msgid "Video Memory"
+msgstr "비디오 메모리"
+
+msgid "Active Ports"
+msgstr "활성 포트"
+
+msgid "Empty Ports"
+msgstr "빈 포트"
+
+msgid "Monitor"
+msgstr "모니터"
+
+msgid "Model"
+msgstr "모델"
+
+msgid "Resolution"
+msgstr "해상도"
+
+msgid "Refresh Rate"
+msgstr "새로 고침 빈도"
+
+msgid "Diagonal"
+msgstr "대각 크기"
+
+msgid "Aspect Ratio"
+msgstr "종횡비"
+
+msgid "Gamma"
+msgstr "감마"
+
+msgid "Built Year"
+msgstr "제작 연도"
+
+msgid "Max Resolution"
+msgstr "최대 해상도"
+
+msgid "Min Resolution"
+msgstr "최소 해상도"
+
+msgid "Serial"
+msgstr "일련번호"
+
+msgid "Mapped"
+msgstr "매핑됨"
+
+msgid "Version"
+msgstr "버전"
+
+msgid "Layers"
+msgstr "레이어"
+
+msgid "Device"
+msgstr "장치"
+
+msgid "Device Type"
+msgstr "장치 유형"
+
+msgid "Display Server"
+msgstr "디스플레이 서버"
+
+msgid "With"
+msgstr "함께 사용"
+
+msgid "Compositor"
+msgstr "컴포지터"
+
+msgid "Driver Loaded"
+msgstr "드라이버 로드됨"
+
+msgid "Compatibility"
+msgstr "호환성"
+
+msgid "GLX Version"
+msgstr "GLX 버전"
+
+msgid "Direct Render"
+msgstr "직접 렌더링"
+
+msgid "Renderer"
+msgstr "렌더러"
+
+msgid "Platforms"
+msgstr "플랫폼"
+
+msgid "Capacity"
+msgstr "용량"
+
+msgid "Modules"
+msgstr "모듈"
+
+msgid "Slots"
+msgstr "슬롯"
+
+msgid "Max Module Size"
+msgstr "최대 모듈 크기"
+
+#, python-format
+msgid "%(actual)s (Spec: %(spec)s)"
+msgstr "%(actual)s (사양: %(spec)s)"
+
+msgid "Unknown"
+msgstr "알 수 없음"
+
+msgid "Slot"
+msgstr "슬롯"
+
+msgid "Volts"
+msgstr "볼트"
+
+msgid "Manufacturer"
+msgstr "제조업체"
+
+msgid "Part Number"
+msgstr "부품 번호"
+
+msgid "Swappiness"
+msgstr "스와핑 비율"
+
+msgid "Cache Pressure"
+msgstr "캐시 압력"
+
+msgid "ZSwap"
+msgstr "ZSwap"
+
+msgid "Compressor"
+msgstr "압축 알고리즘"
+
+msgid "Swap"
+msgstr "스왑"
+
+msgid "Priority"
+msgstr "우선순위"
+
+msgid "Compression"
+msgstr "압축"
+
+msgid "Lanes"
+msgstr "레인"
+
+msgid "Temp"
+msgstr "온도"
+
+msgid "Firmware"
+msgstr "펌웨어"
+
+msgid "Hostname"
+msgstr "호스트 이름"
+
+msgid "Window Manager"
+msgstr "창 관리자"
+
+msgid "Shell"
+msgstr "셸"
+
+msgid "Init System"
+msgstr "init 시스템"
+
+msgid "Session Type"
+msgstr "세션 유형"
+
+msgid "Display Manager"
+msgstr "디스플레이 관리자"
+
+msgid "Processes"
+msgstr "프로세스"
+
+msgid "Packages"
+msgstr "패키지"
+
+msgid "CPU Usage"
+msgstr "CPU 사용량"
+
+msgid "BIOS Vendor"
+msgstr "BIOS 공급업체"
+
+msgid "BIOS Version"
+msgstr "BIOS 버전"
+
+msgid "BIOS Date"
+msgstr "BIOS 날짜"
+
+msgid "Board Serial"
+msgstr "보드 일련번호"
+
+msgid "Charging"
+msgstr "충전 중"
+
+msgid "Discharging"
+msgstr "방전 중"
+
+msgid "Full"
+msgstr "완충됨"
+
+msgid "Not charging"
+msgstr "충전 안 함"
+
+msgid "Condition"
+msgstr "성능 상태"
+
+msgid "Cycles"
+msgstr "충전 횟수"
+
+msgid "Voltage"
+msgstr "전압"
+
+msgid "Min Voltage"
+msgstr "최소 전압"
+
+msgid "Unknown Audio Device"
+msgstr "알 수 없는 오디오 장치"
+
+msgid "Unknown Network Device"
+msgstr "알 수 없는 네트워크 장치"
+
+msgid "Interface"
+msgstr "인터페이스"
+
+msgid "Unknown Bluetooth Device"
+msgstr "알 수 없는 블루투스 장치"
+
+msgid "Class"
+msgstr "클래스"
+
+msgid "Mode"
+msgstr "모드"
+
+msgid "Ports"
+msgstr "포트"
+
+msgid "Power"
+msgstr "전력"
+
+msgid "Device ID"
+msgstr "장치 ID"
+
+msgid "Bus"
+msgstr "버스"
+
+msgid "Format"
+msgstr "형식"
+
+msgid "Colorspace"
+msgstr "색공간"
+
+msgid "Max FPS"
+msgstr "최대 FPS"
+
 msgid "No SDIO devices detected"
-msgstr "SDIO 장치가 감지되지 않았습니다."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2635
+msgstr "SDIO 장치가 감지되지 않았습니다"
+
 msgid "SDIO"
 msgstr "SDIO"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2665
+
 msgid "Mhwd driver"
 msgstr "Mhwd 드라이버"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2667
+
 msgid "Mhwd kernel"
 msgstr "Mhwd 커널"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2672
+
 msgid "Cmdline"
 msgstr "명령줄"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2687
+
 msgid "ACPI Interrupts"
 msgstr "ACPI 인터럽트"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2693
+
 msgid "dmesg (errors)"
 msgstr "dmesg (오류)"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2697
+
 msgid "journalctl (errors)"
-msgstr "저널ctl (오류)"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2675
-msgid "No additional information available"
-msgstr "추가 정보가 없습니다."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 54
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 116
+msgstr "journalctl (오류)"
+
+msgid "Collecting Administrator Data"
+msgstr "관리자 데이터 수집 중"
+
+msgid "Reading the hardware details only the administrator can see..."
+msgstr "관리자만 볼 수 있는 하드웨어 정보를 읽는 중..."
+
+msgid "Hide"
+msgstr "숨기기"
+
+msgid "Failed to collect admin data"
+msgstr "관리자 데이터를 수집하지 못했습니다"
+
+msgid "Could not collect the data that needs administrator access."
+msgstr "관리자 권한이 필요한 데이터를 수집할 수 없습니다."
+
+msgid "Close"
+msgstr "닫기"
+
+msgid "Admin Access Unavailable"
+msgstr "관리자 액세스 사용 불가"
+
+msgid "The pkexec command is not available on this system."
+msgstr "이 시스템에서는 pkexec 명령을 사용할 수 없습니다."
+
+msgid "OK"
+msgstr "확인"
+
+msgid "Copy to clipboard"
+msgstr "클립보드에 복사"
+
+msgid "Copied to clipboard"
+msgstr "클립보드에 복사됨"
+
+msgid "Copy device info"
+msgstr "장치 정보 복사"
+
+msgid "Share Report Online"
+msgstr "보고서 온라인 공유"
+
 msgid ""
-"The filebin.net service is temporarily under maintenance. Please try again in a few minutes or use "
-"the HTML export option."
-msgstr "filebin.net 서비스가 일시적으로 유지보수 중입니다. 몇 분 후에 다시 시도하거나 HTML 내보내기 옵션을 사용해 주십시오."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 61
+"Your hardware report will be uploaded to filebin.net, a public file hosting "
+"service.\n"
+"\n"
+"The generated link will be publicly accessible for 6 days."
+msgstr ""
+"하드웨어 보고서는 공개 파일 호스팅 서비스인 filebin.net에 업로드됩니다.\n"
+"\n"
+"생성된 링크는 6일 동안 누구나 접근할 수 있습니다."
+
+msgid "Export Hardware Report"
+msgstr "하드웨어 보고서 내보내기"
+
+msgid "Your hardware report will be saved as an HTML file."
+msgstr "하드웨어 보고서는 HTML 파일로 저장됩니다."
+
 msgid ""
-"The filebin.net server is temporarily unavailable. Please try again later or use the HTML export "
-"option."
-msgstr "filebin.net 서버가 일시적으로 사용할 수 없습니다. 나중에 다시 시도하거나 HTML 내보내기 옵션을 사용하십시오."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 68
-msgid "Failed to upload the file. Please check your internet connection."
-msgstr "파일 업로드에 실패했습니다. 인터넷 연결을 확인하세요."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 106
-msgid "The server did not return a valid URL. Please try again."
-msgstr "서버가 유효한 URL을 반환하지 않았습니다. 다시 시도해 주세요."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 121
+"Sensitive data (serial numbers, MAC addresses) can be included. For privacy, "
+"it's recommended to exclude them when sharing."
+msgstr ""
+"민감한 데이터(일련 번호, MAC 주소)를 포함할 수 있습니다. 개인 정보 보호를 위"
+"해 공유할 때는 이를 제외하는 것이 좋습니다."
+
+msgid "Include sensitive information"
+msgstr "민감한 정보 포함"
+
+msgid "Cancel"
+msgstr "취소"
+
+msgid "Share"
+msgstr "공유"
+
+msgid "Export"
+msgstr "내보내기"
+
+msgid "HTML files"
+msgstr "HTML 파일"
+
+msgid "Uploading Report"
+msgstr "보고서 업로드 중"
+
+msgid "Generating and uploading your hardware report..."
+msgstr "하드웨어 보고서를 생성하고 업로드하는 중입니다..."
+
+msgid "Nothing Was Shared"
+msgstr "공유된 항목 없음"
+
+msgid "Report Uploaded Successfully"
+msgstr "보고서 업로드 완료"
+
+msgid "Your report has been uploaded. The link is available for 6 days."
+msgstr "보고서가 업로드되었습니다. 링크는 6일 동안 유효합니다."
+
+msgid "Copy URL to clipboard"
+msgstr "클립보드에 URL 복사"
+
+msgid "Tip: Click the copy button or select the URL to copy it."
+msgstr "팁: 복사 버튼을 클릭하거나 URL을 선택하여 복사하세요."
+
+msgid "Open in Browser"
+msgstr "브라우저에서 열기"
+
+msgid "Upload Failed"
+msgstr "업로드 실패"
+
 msgid ""
-"The filebin.net server returned an unexpected response. Please try again later or use the HTML "
-"export option."
-msgstr "filebin.net 서버가 예기치 않은 응답을 반환했습니다. 나중에 다시 시도하거나 HTML 내보내기 옵션을 사용하세요."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 137
-msgid "Invalid response from server. Please try again."
-msgstr "서버에서 잘못된 응답이 있습니다. 다시 시도해 주세요."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 143
-msgid "Upload timed out. Please check your internet connection and try again."
-msgstr "업로드 시간이 초과되었습니다. 인터넷 연결을 확인하고 다시 시도하십시오."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 148
-msgid "The curl command was not found. Please install curl."
-msgstr "curl 명령어를 찾을 수 없습니다. curl을 설치해 주십시오."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 154
-msgid "Upload error: {}"
-msgstr "업로드 오류: {}"
+"Could not upload the report:\n"
+"\n"
+msgstr ""
+"보고서를 업로드할 수 없습니다:\n"
+"\n"
+
+msgid "Exporting Report"
+msgstr "보고서 내보내는 중"
+
+msgid "Collecting the hardware data and writing the report..."
+msgstr "하드웨어 데이터를 수집하고 보고서를 작성하는 중..."
+
+msgid "Export Failed"
+msgstr "내보내기 실패"
+
+msgid ""
+"Could not export the report:\n"
+"\n"
+msgstr ""
+"보고서를 내보낼 수 없습니다:\n"
+"\n"
+
+msgid "Report Exported"
+msgstr "보고서 내보내기 완료"
+
+msgid ""
+"Report saved successfully to:\n"
+"\n"
+msgstr ""
+"보고서를 다음 위치에 저장했습니다:\n"
+"\n"
+
+#, python-format
+msgid "About %s"
+msgstr "%s 정보"
+
+msgid "Categories"
+msgstr "카테고리"
+
+msgid "Refresh hardware information (Ctrl+R)"
+msgstr "하드웨어 정보 새로 고침 (Ctrl+R)"
+
+msgid "Collect restricted data (requires admin)"
+msgstr "제한된 데이터 수집 (관리자 권한 필요)"
+
+msgid "Search..."
+msgstr "검색..."
+
+msgid "Export Report"
+msgstr "보고서 내보내기"
+
+msgid "Share Online"
+msgstr "온라인 공유"
+
+msgid "About"
+msgstr "정보"
+
+msgid "Main Menu"
+msgstr "주 메뉴"
+
+msgid "Collecting hardware information..."
+msgstr "하드웨어 정보 수집 중..."
+
+msgid "Could not collect hardware information"
+msgstr "하드웨어 정보를 수집할 수 없습니다"
+
+msgid "Failed to open browser"
+msgstr "브라우저를 열지 못했습니다"
+
+msgid "Requires Administrator"
+msgstr "관리자 권한 필요"
+
+#, python-brace-format
+msgid "Click to run as administrator and show {field}"
+msgstr "클릭하여 관리자로 실행하고 다음 항목 표시: {field}"
+
+msgid "Administrator Access Required"
+msgstr "관리자 액세스 필요"
+
+msgid ""
+"Some hardware information requires administrator privileges to access. Do "
+"you want to reload with elevated access?"
+msgstr ""
+"일부 하드웨어 정보에 접근하려면 관리자 권한이 필요합니다. 상승된 권한으로 다"
+"시 로드하시겠습니까?"
+
+msgid "Reload as Admin"
+msgstr "관리자로 다시 로드"
+
+msgid "Copy category data to clipboard"
+msgstr "카테고리 데이터를 클립보드에 복사"
+
+#, python-format
+msgid "Show prompt list (%d available)"
+msgstr "프롬프트 목록 표시 (%d개)"
+
+msgid "AI Help: ready prompts"
+msgstr "AI 도움말: 미리 만든 프롬프트"
+
+#, python-format
+msgid ""
+"%(n)d ready prompts for common Linux desktop issues (Wi-Fi, suspend, GPU, "
+"audio, updates…). Click a row to review and copy. Replies in %(lang)s; "
+"sensitive data (MAC, IP, serial) is removed before sharing."
+msgstr ""
+"일반적인 Linux 데스크톱 문제(Wi-Fi, 절전, GPU, 오디오, 업데이트 등)를 위한 미"
+"리 만든 프롬프트 %(n)d개. 행을 클릭하면 검토하고 복사할 수 있습니다. 답변은 "
+"%(lang)s(으)로 요청합니다. 민감한 데이터(MAC, IP, 일련번호)는 공유 전에 제거"
+"됩니다."
+
+msgid "Filter prompts (e.g. wifi, suspend, nvidia, pacman)…"
+msgstr "프롬프트 필터(예: wifi, 절전, nvidia, pacman)…"
+
+msgid "Copy prompt to clipboard"
+msgstr "클립보드에 프롬프트 복사"
+
+msgid "Open editor / preview"
+msgstr "편집기 / 미리보기 열기"
+
+#, python-format
+msgid "Edit the <fill in> placeholders, then press Copy. Reply in %(lang)s."
+msgstr ""
+"<fill in> 자리를 수정한 다음 '복사'를 누르세요. 프롬프트는 %(lang)s(으)로 답"
+"변하도록 요청합니다."
+
+msgid "Reset"
+msgstr "재설정"
+
+msgid "Restore the original template"
+msgstr "원래 템플릿 복원"
+
+msgid "Copy"
+msgstr "복사"
+
+msgid "No motherboard information available"
+msgstr "메인보드 정보가 없습니다"
+
+msgid "Hardware Devices"
+msgstr "하드웨어 장치"
+
+msgid "Configure printers in System Settings"
+msgstr "시스템 설정에서 프린터 구성"
+
+msgid ""
+"Save a complete HTML report of your hardware to share with support or keep "
+"for reference."
+msgstr ""
+"하드웨어의 전체 HTML 보고서를 저장하여 지원팀과 공유하거나 참조용으로 보관하"
+"세요."
+
+msgid ""
+"Upload your hardware report to get a shareable link for forums or support "
+"tickets."
+msgstr ""
+"하드웨어 보고서를 업로드하여 포럼이나 지원 티켓을 위한 공유 가능한 링크를 얻"
+"으세요."
+
+msgid "Usage"
+msgstr "사용률"
+
+msgid "No system information available"
+msgstr "시스템 정보가 없습니다"
+
+#, python-brace-format
+msgid "{count} port"
+msgid_plural "{count} ports"
+msgstr[0] "포트 {count}개"
+
+#, python-format
+msgid "Driver: %s"
+msgstr "드라이버: %s"
+
+#, python-format
+msgid "Search Results for \"%s\""
+msgstr "\"%s\" 검색 결과"
+
+msgid "System Memory"
+msgstr "시스템 메모리"
+
+msgid "System Information"
+msgstr "시스템 정보"
+
+#, python-format
+msgid "Interface: %s"
+msgstr "인터페이스: %s"
+
+#, python-format
+msgid "Size: %s"
+msgstr "크기: %s"
+
+msgid "Distribution"
+msgstr "배포판"
+
+#, python-format
+msgid "Kernel: %s"
+msgstr "커널: %s"
+
+msgid "No results found"
+msgstr "결과가 없습니다"
+
+msgid "Try a different search term"
+msgstr "다른 검색어를 시도해 보세요"
+
+msgid "Copy content to clipboard"
+msgstr "클립보드에 내용 복사"
+
+#, python-format
+msgid "... %d more line hidden"
+msgid_plural "... %d more lines hidden"
+msgstr[0] "... %d줄 더 숨겨짐"
+
+msgid "Show all"
+msgstr "모두 표시"
+
+msgid "Show less"
+msgstr "간단히 보기"
+
+#, python-format
+msgid "Showing all %d line"
+msgid_plural "Showing all %d lines"
+msgstr[0] "전체 %d줄 표시 중"
+
+msgid "No audio information available"
+msgstr "오디오 정보가 없습니다"
+
+msgid "No CPU information available"
+msgstr "CPU 정보가 없습니다"
+
+msgid "Copy CPU info"
+msgstr "CPU 정보 복사"
+
+msgid "No disk information available"
+msgstr "디스크 정보가 없습니다"
+
+msgid "No GPU information available"
+msgstr "GPU 정보가 없습니다"
+
+msgid "No memory information available"
+msgstr "메모리 정보가 없습니다"
+
+msgid "Total Memory"
+msgstr "총 메모리"
+
+msgid "Copy memory info"
+msgstr "메모리 정보 복사"
+
+#, python-brace-format
+msgid "{percent}% in use"
+msgstr "{percent}% 사용 중"
+
+msgid "No network information available"
+msgstr "네트워크 정보가 없습니다"
+
+#, python-brace-format
+msgid "{device} on the Linux Hardware Database"
+msgstr "Linux 하드웨어 데이터베이스의 {device}"
+
+#, python-brace-format
+msgid "Fan {number}"
+msgstr "팬 {number}"
+
+#, python-brace-format
+msgid "{days} day, {hours} h {minutes} min"
+msgid_plural "{days} days, {hours} h {minutes} min"
+msgstr[0] "{days}일 {hours}시간 {minutes}분"
+
+#, python-brace-format
+msgid "{hours} h {minutes} min"
+msgstr "{hours}시간 {minutes}분"
+
+msgid "The inxi command was not found. Install the inxi package."
+msgstr "inxi 명령을 찾을 수 없습니다. inxi 패키지를 설치하세요."
+
+msgid "inxi did not return the hardware information."
+msgstr "inxi가 하드웨어 정보를 반환하지 않았습니다."
+
+#, python-brace-format
+msgid "{bits} bit"
+msgstr "{bits}비트"

@@ -2,2145 +2,1445 @@
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the big-hardware-info package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-# 
 msgid ""
 msgstr ""
 "Project-Id-Version: big-hardware-info\n"
 "Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-27 22:59-0300\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
+"Language: de\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=utf-8\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: attranslate\n"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/cards.py, line: 79
-msgid "N/A"
-msgstr "N/A"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 1022
-msgid "Copy content to clipboard"
-msgstr "Inhalt in die Zwischenablage kopieren"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 985
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1097
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1135
-msgid "more lines hidden"
-msgstr "mehr Zeilen verborgen"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1110
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1137
-msgid "Show all"
-msgstr "Zeigen Sie alles"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1133
-msgid "Show less"
-msgstr "Weniger anzeigen"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1130
-msgid "Showing all"
-msgstr "Alle anzeigen"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1130
-msgid "lines"
-msgstr "Linien"
-# 
-# File: big-hardware-info/src/app/ui/builders.py, line: 154
-msgid "Copy to clipboard"
-msgstr "In die Zwischenablage kopieren"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 34
-msgid "Share Report Online"
-msgstr "Bericht online teilen"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 36
-msgid ""
-"Your hardware report will be uploaded to filebin.net, a public file hosting service.\n"
-"\n"
-"The generated link will be publicly accessible for 7 days."
-msgstr ""
-"Ihr Hardwarebericht wird auf filebin.net, einem öffentlichen Dateihostingdienst, hochgeladen.\n"
-"\n"
-"Der generierte Link ist 7 Tage lang öffentlich zugänglich."
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 41
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 119
-msgid "Export Hardware Report"
-msgstr "Hardwarebericht exportieren"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 42
-msgid "Your hardware report will be saved as an HTML file."
-msgstr "Ihr Hardwarebericht wird als HTML-Datei gespeichert."
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 60
-msgid ""
-"Sensitive data (serial numbers, MAC addresses) can be included. For privacy, it's recommended to "
-"exclude them when sharing."
-msgstr ""
-"Sensibledaten (Seriennummern, MAC-Adressen) können enthalten sein. Aus Datenschutzgründen wird "
-"empfohlen, diese beim Teilen auszuschließen."
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 74
-msgid "Include sensitive information"
-msgstr "Empfindliche Informationen einbeziehen"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 88
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 93
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 172
-msgid "Cancel"
-msgstr "Abbrechen"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 89
-msgid "Share"
-msgstr "Teilen"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 94
-msgid "Export"
-msgstr "Exportieren"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 128
-msgid "HTML files"
-msgstr "HTML-Dateien"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 159
-msgid "Uploading Report"
-msgstr "Bericht hochladen"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 160
-msgid "Generating and uploading your hardware report..."
-msgstr "Erstelle und lade deinen Hardwarebericht hoch..."
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 267
-msgid "Report Uploaded Successfully"
-msgstr "Bericht erfolgreich hochgeladen"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 268
-msgid "Your report has been uploaded. The link is available for 7 days."
-msgstr "Ihr Bericht wurde hochgeladen. Der Link ist 7 Tage lang verfügbar."
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 288
-msgid "Copy URL to clipboard"
-msgstr "URL in die Zwischenablage kopieren"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 305
-msgid "Tip: Click the copy button or select the URL to copy it."
-msgstr "Tipp: Klicken Sie auf die Schaltfläche \"Kopieren\" oder wählen Sie die URL aus, um sie zu kopieren."
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 313
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 335
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 410
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 418
-msgid "Close"
-msgstr "Schließen"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 314
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 419
-msgid "Open in Browser"
-msgstr "Im Browser öffnen"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 333
-msgid "Upload Failed"
-msgstr "Upload fehlgeschlagen"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/dialogs.py, line: 334
-msgid ""
-"Could not upload the report:\n"
-"\n"
-msgstr "Bericht konnte nicht hochgeladen werden:"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 408
-msgid "Export Failed"
-msgstr "Export fehlgeschlagen"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/dialogs.py, line: 409
-msgid ""
-"Could not export the report:\n"
-"\n"
-msgstr "Bericht konnte nicht exportiert werden:"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 415
-msgid "Report Exported"
-msgstr "Bericht exportiert"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/dialogs.py, line: 417
-msgid ""
-"Report saved successfully to:\n"
-"\n"
-msgstr "Bericht erfolgreich gespeichert unter:"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 432
-msgid "Failed to open browser"
-msgstr "Browser konnte nicht geöffnet werden."
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 1972
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 26
-msgid "No battery detected (Desktop system)"
-msgstr "Keine Batterie erkannt (Desktop-System)"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 84
-# File: big-hardware-info/src/app/ui/renderers/sensors.py, line: 47
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 48
-# File: big-hardware-info/src/app/ui/main_window.py, line: 757
-# File: big-hardware-info/src/app/ui/main_window.py, line: 778
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 67
-msgid "Full Output"
-msgstr "Vollständige Ausgabe"
-# 
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 61
-msgid "Battery"
-msgstr "Batterie"
-# 
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 111
-msgid "Condition"
-msgstr "Bedingung"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 38
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 112
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 132
-# File: big-hardware-info/src/app/ui/search.py, line: 193
-msgid "Type"
-msgstr "Typ"
-# 
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 113
-msgid "Cycles"
-msgstr "Zyklen"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 260
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 117
-msgid "Voltage"
-msgstr "Spannung"
-# 
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 118
-msgid "Min Voltage"
-msgstr "Min Spannung"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 119
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 139
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 163
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 241
-msgid "Serial"
-msgstr "Seriennummer"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 47
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 1450
-#, python-format
-msgid "Show prompt list (%d available)"
-msgstr "Zeige Aufforderungsliste (%d verfügbar)"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 77
-msgid "AI Help — Ready Prompts"
-msgstr "KI-Hilfe — Bereitgestellte Eingabeaufforderungen"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 82
-#, python-format
-msgid ""
-"%(n)d ready prompts for common Linux desktop issues (Wi-Fi, suspend, GPU, audio, updates…). Click a "
-"row to review and copy. Replies in %(lang)s; sensitive data (MAC, IP, serial) is removed before "
-"sharing."
-msgstr ""
-"%(n)d bereitgestellte Eingabeaufforderungen für häufige Linux-Desktop-Probleme (Wi-Fi, Ruhezustand, "
-"GPU, Audio, Updates…). Klicken Sie auf eine Zeile, um sie zu überprüfen und zu kopieren. Antworten "
-"in %(lang)s; sensible Daten (MAC, IP, Seriennummer) werden vor der Weitergabe entfernt."
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 104
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 1447
-msgid "Filter prompts (e.g. wifi, suspend, nvidia, pacman)…"
-msgstr "Filteraufforderungen (z. B. WLAN, Aussetzen, NVIDIA, Pacman)…"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 150
-msgid "Copy prompt to clipboard"
-msgstr "Prompt in die Zwischenablage kopieren"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 160
-msgid "Open editor / preview"
-msgstr "Editor / Vorschau öffnen"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 229
-#, python-format
-msgid "Edit the <fill in> placeholders, then press Copy. Reply in %(lang)s."
-msgstr ""
-"Bearbeiten Sie die <fill in> Platzhalter und drücken Sie dann auf Kopieren. Antworten Sie in "
-"%(lang)s."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 260
-msgid "Reset"
-msgstr "Zurücksetzen"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 261
-msgid "Restore the original template"
-msgstr "Stellen Sie die ursprüngliche Vorlage wieder her."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/network.py, line: 227
-msgid "Copy"
-msgstr "Kopieren"
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 20
-msgid "No motherboard information available"
-msgstr "Keine Motherboard-Informationen verfügbar"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 29
-# File: big-hardware-info/src/app/ui/search.py, line: 73
-# File: big-hardware-info/src/app/ui/search.py, line: 221
-# File: big-hardware-info/src/app/ui/search.py, line: 222
-msgid "Motherboard"
-msgstr "Hauptplatine"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 37
-# File: big-hardware-info/src/app/ui/search.py, line: 195
-msgid "Manufacturer"
-msgstr "Hersteller"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 39
-# File: big-hardware-info/src/app/ui/search.py, line: 92
-# File: big-hardware-info/src/app/ui/search.py, line: 213
+
+msgid "=== AI Support Context ==="
+msgstr "=== KI-Unterstützungskontext ==="
+
+msgid "Generated"
+msgstr "Generiert"
+
+msgid "Paste this below your problem description."
+msgstr "Fügen Sie dies unter Ihrer Problembeschreibung ein."
+
 msgid "System"
 msgstr "System"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 40
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 162
-msgid "Firmware"
-msgstr "Firmware"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 44
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 295
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 311
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 324
-msgid "Version"
-msgstr "Version"
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 45
-msgid "BIOS Vendor"
-msgstr "BIOS-Anbieter"
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 46
-msgid "BIOS Version"
-msgstr "BIOS-Version"
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 47
-msgid "BIOS Date"
-msgstr "BIOS-Datum"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/printers.py, line: 55
-msgid "Printer Details"
-msgstr "Druckerdetails"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2395
-msgid "No printers configured"
-msgstr "Keine Drucker konfiguriert"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/printers.py, line: 75
-msgid "Configure printers in System Settings"
-msgstr "Drucker in den Systemeinstellungen konfigurieren"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: src/big_hardware_info/ui/sections.py, line: 97
-# File: src/big_hardware_info/ui/sections.py, line: 102
-# File: src/big_hardware_info/ui/sections.py, line: 103
-# File: src/big_hardware_info/ui/sections.py, line: 104
-# File: src/big_hardware_info/ui/sections.py, line: 285
-# File: src/big_hardware_info/ui/renderers/printers.py, line: 93
-msgid "Unknown"
-msgstr "Unbekannt"
-# 
-# File: src/big_hardware_info/ui/renderers/printers.py, line: 95
-msgid "Idle"
-msgstr "Leerlauf"
-# 
-# File: src/big_hardware_info/ui/renderers/printers.py, line: 97
-msgid "Printing"
-msgstr "Drucken"
-# 
-# File: src/big_hardware_info/ui/renderers/printers.py, line: 99
-msgid "Disabled"
-msgstr "Deaktiviert"
-# 
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 44
-msgid "No PCI devices detected"
-msgstr "Keine PCI-Geräte erkannt"
-# 
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 64
-msgid "Hardware Devices"
-msgstr "Hardware-Geräte"
-# 
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 86
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 174
-msgid "Unknown Device"
-msgstr "Unbekanntes Gerät"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 336
-# File: big-hardware-info/src/app/ui/sections.py, line: 542
-# File: big-hardware-info/src/app/ui/renderers/bluetooth.py, line: 58
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 110
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 230
-# File: big-hardware-info/src/app/ui/renderers/webcams.py, line: 80
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 106
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 180
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 267
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 119
-# File: big-hardware-info/src/app/ui/views/network.py, line: 153
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 135
-msgid "info"
-msgstr "info"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 337
-# File: big-hardware-info/src/app/ui/sections.py, line: 543
-# File: big-hardware-info/src/app/ui/renderers/bluetooth.py, line: 59
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 111
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 231
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 107
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 181
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 268
-msgid "View device info on Linux Hardware Database"
-msgstr "Geräteinformationen in der Linux-Hardware-Datenbank anzeigen"
-# 
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 130
-msgid "Category"
-msgstr "Kategorie"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 329
-# File: big-hardware-info/src/app/ui/renderers/bluetooth.py, line: 51
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 131
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 130
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 149
-# File: big-hardware-info/src/app/ui/views/network.py, line: 117
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 109
-msgid "Bus ID"
-msgstr "Bus-ID"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 325
-# File: big-hardware-info/src/app/ui/sections.py, line: 528
-# File: big-hardware-info/src/app/ui/renderers/bluetooth.py, line: 47
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 132
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 129
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 150
-# File: big-hardware-info/src/app/ui/views/network.py, line: 118
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 110
-msgid "Chip ID"
-msgstr "Chip-ID"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 330
-# File: big-hardware-info/src/app/ui/sections.py, line: 529
-# File: big-hardware-info/src/app/ui/renderers/bluetooth.py, line: 52
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 136
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 136
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 142
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 242
-# File: big-hardware-info/src/app/ui/views/network.py, line: 111
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 104
-msgid "Driver"
+
+msgid "Distro"
+msgstr "Distribution"
+
+msgid "Kernel"
+msgstr "Kernel"
+
+msgid "Desktop"
+msgstr "Desktop"
+
+msgid "Package Manager"
+msgstr "Paketverwaltung"
+
+msgid "Install Date"
+msgstr "Installationsdatum"
+
+msgid "Uptime"
+msgstr "Betriebszeit"
+
+msgid "Hardware"
+msgstr "Hardware"
+
+msgid "CPU"
+msgstr "CPU"
+
+msgid "RAM"
+msgstr "RAM"
+
+msgid "GPU"
+msgstr "GPU"
+
+msgid "Display"
+msgstr "Anzeige"
+
+msgid "OpenGL"
+msgstr "OpenGL"
+
+msgid "Disk"
+msgstr "Datenträger"
+
+msgid "Root Partition"
+msgstr "Root-Partition"
+
+msgid "Audio Server"
+msgstr "Audioserver"
+
+msgid "Battery"
+msgstr "Batterie"
+
+msgid "Machine"
+msgstr "Rechner"
+
+msgid "Network & Bluetooth"
+msgstr "Netzwerk & Bluetooth"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Wi-Fi"
+msgstr "WLAN"
+
+msgid "Ethernet"
+msgstr "Ethernet"
+
+msgid "Network"
+msgstr "Netzwerk"
+
+msgid "Drivers"
 msgstr "Treiber"
-# 
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 137
-msgid "Rev"
-msgstr "Rev."
-# 
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 138
-msgid "Kernel Module"
-msgstr "Kernel-Modul"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/pci.py, line: 154
-#, python-brace-format
-msgid "System Controllers & Bridges ({count} devices)"
-msgstr "Systemsteuerungen & Brücken ({count} Geräte)"
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 513
-msgid "No webcams detected"
-msgstr "Keine Webcams erkannt"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/webcams.py, line: 81
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 122
-# File: big-hardware-info/src/app/ui/views/network.py, line: 156
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 138
+
+msgid "mhwd:"
+msgstr "mhwd:"
+
+msgid "Kernels"
+msgstr "Kernel"
+
+msgid "[PCI bus: lspci]"
+msgstr "[PCI-Bus: lspci]"
+
+msgid "[USB bus: lsusb]"
+msgstr "[USB-Bus: lsusb]"
+
+msgid "[Recent errors: dmesg]"
+msgstr "[Neueste Fehler: dmesg]"
+
+msgid "[Recent errors: journal]"
+msgstr "[Neueste Fehler: Protokoll]"
+
+msgid "Wi-Fi, Ethernet, Bluetooth pairing/audio."
+msgstr "WLAN, Ethernet, Bluetooth-Kopplung/-Audio."
+
+msgid "Graphics & Display"
+msgstr "Grafik & Anzeige"
+
+msgid "GPU drivers, hybrid graphics, scaling, multi-monitor."
+msgstr "GPU-Treiber, Hybridgrafik, Skalierung, Multi-Monitor."
+
+msgid "Audio"
+msgstr "Audio"
+
+msgid "Sound, microphone, PipeWire/PulseAudio."
+msgstr "Ton, Mikrofon, PipeWire/PulseAudio."
+
+msgid "Power & Thermals"
+msgstr "Energie & Temperatur"
+
+msgid "Suspend/hibernate, battery, fan, overheating."
+msgstr "Standby/Ruhezustand, Batterie, Lüfter, Überhitzung."
+
+msgid "System & Packages"
+msgstr "System & Pakete"
+
+msgid "Boot, package manager, broken updates, rollback, disk space."
+msgstr ""
+"Boot, Paketmanager, fehlerhafte Updates, Rückgängigmachen, Speicherplatz."
+
+msgid "Peripherals"
+msgstr "Peripheriegeräte"
+
+msgid "Webcam, touchpad, printer, scanner, USB."
+msgstr "Webcam, Touchpad, Drucker, Scanner, USB."
+
+msgid "Performance"
+msgstr "Leistung"
+
+msgid "Lag, high load, slow boot, wake-up sources."
+msgstr "Verzögerung, hohe Auslastung, langsamer Start, Aufweckquellen."
+
+msgid "Other"
+msgstr "Sonstiges"
+
+msgid "Apps, Flatpak, generic problem with full snapshot."
+msgstr "Apps, Flatpak, generisches Problem mit vollständigem Snapshot."
+
+msgid "Full system check"
+msgstr "Vollständige Systemprüfung"
+
+msgid "Everything this app collected, in one prompt, for a complete review"
+msgstr ""
+"Alles, was diese App gesammelt hat, in einem Prompt für eine vollständige "
+"Überprüfung"
+
+msgid "Wi-Fi unstable / drops"
+msgstr "WLAN instabil / Verbindungsabbrüche"
+
+msgid "Disconnects, slow, missing networks, 5 GHz absent"
+msgstr "Verbindungsabbrüche, langsam, fehlende Netzwerke, kein 5 GHz"
+
+msgid "Wi-Fi gone after suspend"
+msgstr "WLAN nach Standby verschwunden"
+
+msgid "NIC disappears until reboot after sleep/resume"
+msgstr "Netzwerkkarte verschwindet nach Standby/Fortsetzen bis zum Neustart"
+
+msgid "Ethernet no link / slow"
+msgstr "Ethernet ohne Verbindung / langsam"
+
+msgid "Cable connected but no IP, wrong speed, or down on boot"
+msgstr ""
+"Kabel verbunden, aber keine IP, falsche Geschwindigkeit oder beim Booten "
+"nicht verfügbar"
+
+msgid "Bluetooth audio cuts / mic missing"
+msgstr "Bluetooth-Audioabbrüche / Mikrofon fehlt"
+
+msgid "Headphone stutters, no A2DP, mic profile absent"
+msgstr "Kopfhörer ruckeln, kein A2DP, Mikrofonprofil fehlt"
+
+msgid "Bluetooth pairing / detection"
+msgstr "Bluetooth-Kopplung / Erkennung"
+
+msgid "Adapter missing, won't pair, won't reconnect"
+msgstr ""
+"Adapter fehlt, kann nicht gekoppelt werden, kann nicht erneut verbunden "
+"werden"
+
+msgid "Hybrid GPU / wrong renderer"
+msgstr "Hybrid-GPU / falscher Renderer"
+
+msgid "App uses iGPU, dGPU stays on, external monitor blank"
+msgstr "App verwendet iGPU, dGPU bleibt aktiv, externes Display leer"
+
+msgid "Tearing / flicker (Wayland or X11)"
+msgstr "Tearing / Flimmern (Wayland oder X11)"
+
+msgid "Visible tearing, black flashes, scroll judder"
+msgstr "Sichtbares Tearing, schwarze Blitze, Scrollruckeln"
+
+msgid "Fractional scaling / HiDPI"
+msgstr "Fraktionale Skalierung / HiDPI"
+
+msgid "Blurry apps, 60Hz cap, cursor flicker, XWayland tiny"
+msgstr ""
+"Verschwommene Apps, 60-Hz-Begrenzung, flackernder Mauszeiger, XWayland zu "
+"klein"
+
+msgid "External monitor / refresh rate"
+msgstr "Externer Monitor / Bildwiederholfrequenz"
+
+msgid "Not detected, stuck 60 Hz, no HDR, DP MST"
+msgstr "Nicht erkannt, hängt bei 60 Hz fest, kein HDR, DP MST"
+
+msgid "Blurry / bad fonts"
+msgstr "Unscharfe / schlechte Schriftarten"
+
+msgid "Soft Wayland fonts, wrong subpixel, Electron blurry"
+msgstr ""
+"Weiche Wayland-Schriftarten, falsches Subpixel, verschwommenes Electron"
+
+msgid "VRR / FreeSync / G-Sync"
+msgstr "VRR / FreeSync / G-Sync"
+
+msgid "Adaptive sync not engaging or flickering"
+msgstr "Adaptive Sync wird nicht aktiviert oder flackert"
+
+msgid "No sound / wrong output"
+msgstr "Kein Ton / falsche Ausgabe"
+
+msgid "Silent speakers, HDMI silent, profile won't switch"
+msgstr "Lautsprecher stumm, HDMI stumm, Profil wechselt nicht"
+
+msgid "Microphone not working"
+msgstr "Mikrofon funktioniert nicht"
+
+msgid "No detection, low gain, app-specific mute"
+msgstr "Keine Erkennung, niedrige Verstärkung, app-spezifische Stummschaltung"
+
+msgid "Crackling / underrun"
+msgstr "Knistern / Unterbrechung"
+
+msgid "Pops under load, USB DAC stutters, BT coexistence"
+msgstr "Knackser unter Last, USB-DAC ruckelt, BT-Koexistenz"
+
+msgid "Suspend wakes alone / black screen"
+msgstr "Wacht von selbst aus Standby auf / schwarzer Bildschirm"
+
+msgid "Instant wake, won't sleep, blank on resume"
+msgstr "Wacht sofort auf, geht nicht in Standby, schwarz beim Fortsetzen"
+
+msgid "Hibernate fails / no resume"
+msgstr "Ruhezustand schlägt fehl / kein Fortsetzen"
+
+msgid "Won't enter, IO error, or session lost on boot"
+msgstr ""
+"Geht nicht in den Ruhezustand, E/A-Fehler oder Sitzung beim Booten verloren"
+
+msgid "Battery drain / charging"
+msgstr "Batterieverbrauch / Laden"
+
+msgid "Fast drain, charge limit ignored, ppd vs TLP"
+msgstr "Schnelles Entladen, Ladegrenze ignoriert, ppd vs TLP"
+
+msgid "Overheating / fan / throttle"
+msgstr "Überhitzung / Lüfter / Drosselung"
+
+msgid "High temps, loud fan, shutdown under load"
+msgstr "Hohe Temperaturen, lauter Lüfter, Abschaltung unter Last"
+
+msgid "pacman keyring / signature error"
+msgstr "pacman-Schlüsselbund / Signaturfehler"
+
+msgid "Invalid sig, unknown key, after long no-update"
+msgstr ""
+"Ungültige Signatur, unbekannter Schlüssel, nach langer Zeit ohne "
+"Aktualisierung"
+
+msgid "Dependency conflict / broken update"
+msgstr "Abhängigkeitskonflikt / fehlerhaftes Update"
+
+msgid "Refuses upgrade, partial state, held packages"
+msgstr "Upgrade wird verweigert, halbfertiger Zustand, zurückgehaltene Pakete"
+
+msgid "Boot fails / emergency shell / GRUB"
+msgstr "Boot schlägt fehl / Notfall-Shell / GRUB"
+
+msgid "Won't boot, drops to shell, GRUB rescue, panic"
+msgstr "Bootet nicht, fällt in die Shell, GRUB rescue, Panic"
+
+msgid "Broken after update / rollback"
+msgstr "Nach dem Update / Rollback defekt"
+
+msgid "Find regressing package, downgrade, snapper rollback"
+msgstr "Fehlerhaftes Paket finden, Downgrade, Snapper-Rollback"
+
+msgid "Disk full / root partition"
+msgstr "Festplatte voll / Root-Partition"
+
+msgid "No space, package cache huge, snapshots eat space"
+msgstr "Kein Speicherplatz, riesiger Paket-Cache, Snapshots belegen Platz"
+
+msgid "Webcam not detected / black"
+msgstr "Webcam nicht erkannt / schwarz"
+
+msgid "No /dev/video, IPU6 stack needed, dark image"
+msgstr "Kein /dev/video, IPU6-Stack erforderlich, dunkles Bild"
+
+msgid "Touchpad / gestures"
+msgstr "Touchpad / Gesten"
+
+msgid "No gestures, wrong driver, palm rejection bad"
+msgstr "Keine Gesten, falscher Treiber, Handballenerkennung schlecht"
+
+msgid "Printer / scanner"
+msgstr "Drucker / Scanner"
+
+msgid "Not detected, queue stuck, IPP-everywhere fails"
+msgstr "Nicht erkannt, Warteschlange blockiert, IPP Everywhere schlägt fehl"
+
+msgid "System lag / high load"
+msgstr "Systemverzögerung / hohe Auslastung"
+
+msgid "UI stutter, CPU peg, swap thrash, OOM"
+msgstr "UI-Ruckeln, CPU-Auslastung, Swap-Thrashing, OOM"
+
+msgid "Slow boot"
+msgstr "Langsame Bootzeit"
+
+msgid "Long boot, service stalls, fsck every time"
+msgstr "Langer Bootvorgang, Dienst hängt, fsck bei jedem Start"
+
+msgid "Flatpak / Snap app issue"
+msgstr "Flatpak / Snap-App-Problem"
+
+msgid "Won't launch, no perms, wrong theme, no GPU"
+msgstr "Startet nicht, keine Berechtigungen, falsches Design, keine GPU"
+
+msgid "Generic issue (full snapshot)"
+msgstr "Generisches Problem (vollständiger Snapshot)"
+
+msgid "Anything not covered, with the full report"
+msgstr "Alles Übrige, mit vollständigem Bericht"
+
+msgid "Skip to content"
+msgstr "Zum Inhalt springen"
+
+msgid "Hardware Report"
+msgstr "Hardwarebericht"
+
+msgid "Search sections..."
+msgstr "Abschnitte durchsuchen..."
+
+msgid "Visit BigLinux website"
+msgstr "Besuchen Sie die BigLinux-Website"
+
+msgid "Main Navigation"
+msgstr "Hauptnavigation"
+
+msgid "This section could not be shown."
+msgstr "Dieser Abschnitt konnte nicht angezeigt werden."
+
 msgid ""
 "View device info on Linux Hardware Database\n"
 "See driver compatibility and troubleshooting tips"
 msgstr ""
-"Geräteinformationen in der Linux-Hardware-Datenbank anzeigen  \n"
+"Geräteinformationen in der Linux-Hardware-Datenbank anzeigen\n"
 "Treiberkompatibilität und Tipps zur Fehlersuche anzeigen"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 526
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 231
-msgid "Resolution"
-msgstr "Auflösung"
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 527
-msgid "Format"
-msgstr "Format"
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 533
-msgid "Colorspace"
-msgstr "Farbraum"
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 534
-msgid "Max FPS"
-msgstr "Max FPS"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 536
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 171
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 156
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 313
-msgid "Device"
-msgstr "Gerät"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 535
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 143
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 312
-msgid "Driver Version"
-msgstr "Treiber-Version"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 220
-msgid "Export Report"
-msgstr "Bericht exportieren"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 36
-msgid "Save a complete HTML report of your hardware to share with support or keep for reference."
-msgstr ""
-"Speichern Sie einen vollständigen HTML-Bericht Ihrer Hardware, um ihn mit dem Support zu teilen "
-"oder zur Referenz aufzubewahren."
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 221
-msgid "Share Online"
-msgstr "Online teilen"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 48
-msgid "Upload your hardware report to get a shareable link for forums or support tickets."
-msgstr ""
-"Laden Sie Ihren Hardwarebericht hoch, um einen teilbaren Link für Foren oder Support-Tickets zu "
-"erhalten."
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 89
-# File: big-hardware-info/src/app/ui/sections.py, line: 109
-# File: big-hardware-info/src/app/ui/renderers/summary.py, line: 72
-# File: big-hardware-info/src/app/ui/renderers/summary.py, line: 77
+
+msgid "info"
+msgstr "info"
+
 msgid "Usage Overview"
 msgstr "Nutzungsübersicht"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 97
-msgid "Memory RAM:"
-msgstr "Arbeitsspeicher RAM:"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 299
+
+msgid "Memory RAM"
+msgstr "Arbeitsspeicher (RAM)"
+
 msgid "Used"
 msgstr "Verwendet"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 128
-msgid "Root Partition:"
-msgstr "Root-Partition:"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 153
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 295
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 233
+
 msgid "Size"
 msgstr "Größe"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 138
+
 msgid "Free"
-msgstr "Kostenlos"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 183
-# File: big-hardware-info/src/app/ui/sections.py, line: 203
-# File: big-hardware-info/src/app/ui/renderers/summary.py, line: 145
-# File: big-hardware-info/src/app/ui/renderers/summary.py, line: 156
+msgstr "Frei"
+
 msgid "System Info"
 msgstr "Systeminformationen"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 173
-msgid "Distro"
-msgstr "Distribution"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 174
+
 msgid "Video"
 msgstr "Video"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 175
-msgid "Install Date"
-msgstr "Installationsdatum"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 114
-# File: big-hardware-info/src/app/ui/search.py, line: 291
-msgid "Kernel"
-msgstr "Kernel"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 206
-msgid "=== Usage Overview ==="
-msgstr "=== Nutzungsübersicht ==="
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 209
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 222
-msgid "  Used:"
-msgstr "Verwendet:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 210
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 224
-msgid "  Usage:"
-msgstr "Verwendung:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 221
-msgid "  Size:"
-msgstr "Größe:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 223
-msgid "  Free:"
-msgstr "Kostenlos:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 223
-msgid "=== System Info ==="
-msgstr "=== Systeminformationen ==="
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 231
-msgid "Distro:"
-msgstr "Distribution:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 233
-msgid "Video:"
-msgstr "Video:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 235
-msgid "Install Date:"
-msgstr "Installationsdatum:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 236
-msgid "Kernel:"
-msgstr "Kernel:"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 24
-msgid "No system information available"
-msgstr "Keine Systeminformationen verfügbar"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 37
-msgid "Compilers"
-msgstr "Compiler"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 44
-msgid "Flatpak Packages"
-msgstr "Flatpak-Pakete"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 90
-msgid "Linux"
-msgstr "Linux"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 113
-msgid "Hostname"
-msgstr "Hostname"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 115
-msgid "Desktop"
-msgstr "Desktop"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 117
-msgid "Shell"
-msgstr "Schnittstelle"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 122
-msgid "Init System"
-msgstr "Init-System"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 123
-msgid "Session Type"
-msgstr "Sitzungstyp"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 126
-msgid "Uptime"
-msgstr "Betriebszeit"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 116
-msgid "Window Manager"
-msgstr "Fenster-Manager"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 118
-msgid "Terminal"
-msgstr "Terminal"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 124
-msgid "Display Manager"
-msgstr "Anzeige-Manager"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 125
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 283
-msgid "Compositor"
-msgstr "Kompositor"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 127
-msgid "Processes"
-msgstr "Prozesse"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 128
-msgid "Packages"
-msgstr "Pakete"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 129
-msgid "Locale"
-msgstr "Gebietsschema"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 173
-msgid "Top Processes"
-msgstr "Top-Prozesse"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 182
-msgid "CPU Usage"
-msgstr "CPU-Auslastung"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 189
+
+msgid "Cache"
+msgstr "Cache"
+
+msgid "Technical Details"
+msgstr "Technische Einzelheiten"
+
+#, python-brace-format
+msgid "Thread {number}"
+msgstr "Thread {number}"
+
+#, python-brace-format
+msgid "Thread Speeds ({count})"
+msgstr "Threadgeschwindigkeiten ({count})"
+
+#, python-brace-format
+msgid "CPU Flags ({count})"
+msgstr "CPU-Flags ({count})"
+
+#, python-brace-format
+msgid "CPU Vulnerabilities ({count})"
+msgstr "CPU-Sicherheitslücken ({count})"
+
+msgid "Advanced Information"
+msgstr "Erweiterte Informationen"
+
+msgid "No GPU devices found"
+msgstr "Keine GPU-Geräte gefunden"
+
+msgid "Unknown GPU"
+msgstr "Unbekannte GPU"
+
+msgid "Monitors"
+msgstr "Monitore"
+
+msgid "N/A"
+msgstr "k. A."
+
 msgid "Memory Usage"
 msgstr "Speicherverbrauch"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 220
-msgid "Packages & Repositories"
-msgstr "Pakete & Repositories"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/system.py, line: 258
+
+msgid "Total"
+msgstr "Gesamt"
+
+msgid "General Information"
+msgstr "Allgemeine Informationen"
+
+#, python-brace-format
+msgid "Memory Modules ({count})"
+msgstr "Speichermodule ({count})"
+
+msgid "Swap / ZRAM"
+msgstr "Swap / ZRAM"
+
+msgid "Kernel Settings"
+msgstr "Kernel-Einstellungen"
+
+msgid "No storage drives found"
+msgstr "Keine Speicherlaufwerke gefunden"
+
+msgid "Total Storage"
+msgstr "Speicherplatz gesamt"
+
+msgid "Storage Devices"
+msgstr "Speichermedien"
+
+msgid "Unknown Drive"
+msgstr "Unbekanntes Laufwerk"
+
+msgid "Mounted Partitions"
+msgstr "Eingehängte Partitionen"
+
+msgid "Compilers"
+msgstr "Compiler"
+
+msgid "Top Processes"
+msgstr "Top-Prozesse"
+
 msgid "Active Repositories"
 msgstr "Aktive Repositories"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 307
-# File: big-hardware-info/src/app/ui/renderers/bluetooth.py, line: 25
-msgid "No Bluetooth devices detected"
-msgstr "Keine Bluetooth-Geräte gefunden"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 255
-# File: big-hardware-info/src/app/ui/sections.py, line: 324
-# File: big-hardware-info/src/app/ui/renderers/bluetooth.py, line: 46
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 154
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 141
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 297
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 325
-# File: big-hardware-info/src/app/ui/views/network.py, line: 110
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 103
-msgid "Vendor"
-msgstr "Anbieter"
-# 
-# File: big-hardware-info/src/app/ui/renderers/sensors.py, line: 24
-msgid "No sensor data available"
-msgstr "Keine Sensordaten verfügbar"
-# 
-# File: big-hardware-info/src/app/ui/renderers/sensors.py, line: 30
-msgid "System Temperatures"
-msgstr "Systemtemperaturen"
-# 
-# File: big-hardware-info/src/app/ui/renderers/sensors.py, line: 36
-msgid "Fan Speeds"
-msgstr "Lüftergeschwindigkeiten"
-# 
-# File: big-hardware-info/src/app/ui/renderers/sensors.py, line: 42
-msgid "Detailed Sensor Data (sensors)"
-msgstr "Detaillierte Sensordaten (Sensoren)"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2110
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2116
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 35
-msgid "No USB devices found"
-msgstr "Keine USB-Geräte gefunden"
-# 
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 43
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 66
-msgid "Connected Devices"
-msgstr "Verbundene Geräte"
-# 
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 131
-msgid "Class"
-msgstr "Klasse"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 137
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 155
-# File: big-hardware-info/src/app/ui/views/network.py, line: 113
-msgid "Speed"
-msgstr "Geschwindigkeit"
-# 
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 138
-msgid "Ports"
-msgstr "Ports"
-# 
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 166
-msgid "Device ID"
-msgstr "Geräte-ID"
-# 
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 167
-msgid "Bus"
-msgstr "Bus"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/usb.py, line: 194
-msgid "USB Hubs & Controllers"
-msgstr "USB-Hubs und -Controller"
-# 
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 221
-msgid "Hub"
-msgstr "Hub"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/usb.py, line: 233
-msgid "ports"
-msgstr "Ports"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/usb.py, line: 237
-msgid "Mode"
-msgstr "Modus"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/usb.py, line: 280
-#, python-brace-format
-msgid "System USB Controllers ({count} devices)"
-msgstr "System-USB-Controller ({count} Geräte)"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 70
-msgid "Processor"
-msgstr "Prozessor"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 71
-msgid "Graphics"
-msgstr "Grafik"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 72
-msgid "Memory"
-msgstr "Speicher"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 74
-msgid "Audio"
-msgstr "Audio"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 75
-msgid "Network"
-msgstr "Netzwerk"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 76
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 68
-msgid "Storage"
-msgstr "Speicher"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 77
-msgid "PCI Devices"
-msgstr "PCI-Geräte"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 78
-msgid "USB Devices"
-msgstr "USB-Geräte"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 191
-msgid "Slot"
-msgstr "Slot"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 197
-msgid "Part Number"
-msgstr "Teilenummer"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 214
-# File: big-hardware-info/src/app/ui/search.py, line: 294
-msgid "System Information"
-msgstr "Systeminformationen"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 289
-msgid "Distribution"
-msgstr "Verteilung"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 321
-msgid "No results found"
-msgstr "Keine Ergebnisse gefunden"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 325
-msgid "Try a different search term"
-msgstr "Versuchen Sie einen anderen Suchbegriff"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/base.py, line: 388
-msgid "No data available"
-msgstr "Keine Daten verfügbar"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 56
-msgid "No network information available"
-msgstr "Keine Netzwerkdaten verfügbar"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 63
+
+msgid "Packages & Repositories"
+msgstr "Pakete & Repositories"
+
+msgid "No audio devices found"
+msgstr "Keine Audiogeräte gefunden"
+
 msgid "No network devices found"
 msgstr "Keine Netzwerkgeräte gefunden"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 75
-msgid "Unknown Network Device"
-msgstr "Unbekanntes Netzwerkgerät"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 88
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 85
-msgid "USB"
-msgstr "USB"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 151
-# File: big-hardware-info/src/app/ui/views/network.py, line: 98
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 95
-msgid "PCIe"
-msgstr "PCIe"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 112
-msgid "Interface"
-msgstr "Schnittstelle"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 119
-msgid "MAC"
-msgstr "MAC"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 205
-msgid "IPv4"
-msgstr "IPv4"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 209
-msgid "IPv6"
-msgstr "IPv6"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/network.py, line: 241
+
 #, python-brace-format
 msgid "Virtual Networks ({count})"
 msgstr "Virtuelle Netzwerke ({count})"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 272
-msgid "Virtual"
-msgstr "Virtuell"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 305
-msgid "Type:"
-msgstr "Typ:"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 318
-msgid "Driver:"
-msgstr "Treiber:"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 331
-msgid "MAC:"
-msgstr "MAC:"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 344
-msgid "IPv4:"
-msgstr "IPv4:"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 357
-msgid "IPv6:"
-msgstr "IPv6:"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 372
-msgid "Speed:"
-msgstr "Geschwindigkeit:"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 385
-msgid "Bus ID:"
-msgstr "Bus-ID:"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 318
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 354
-# File: big-hardware-info/src/app/ui/views/network.py, line: 408
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 185
-msgid "Copy device info"
-msgstr "Geräteinformationen kopieren"
-# 
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 52
-msgid "No audio information available"
-msgstr "Keine Audioinformationen verfügbar"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 1782
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 58
-msgid "No audio devices found"
-msgstr "Keine Audiogeräte gefunden"
-# 
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 72
-msgid "Unknown Audio Device"
-msgstr "Unbekanntes Audiogerät"
-# 
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 105
-msgid "Class ID"
-msgstr "Klassen-ID"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 67
-msgid "No memory information available"
-msgstr "Keine Speicherinformationen verfügbar"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 88
-msgid "Total Memory:"
-msgstr "Gesamter Speicher:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 98
-msgid "Copy memory info"
-msgstr "Speicherinformationen kopieren"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/disk.py, line: 103
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 120
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 423
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 462
-msgid "Used:"
-msgstr "Verwendet:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 140
-msgid "used"
-msgstr "verwendet"
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 262
-msgid "Capacity"
-msgstr "Kapazität"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 152
-msgid "Modules"
-msgstr "Module"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 154
-msgid "Slots"
-msgstr "Slots"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 158
-msgid "Max Module Size"
-msgstr "Maximale Modulkgröße"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 162
-msgid "ECC"
-msgstr "ECC"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 232
-msgid "Memory Modules"
-msgstr "Speichermodule"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 296
-msgid "Volts"
-msgstr "Volt"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 337
-msgid "Swap / ZRAM"
-msgstr "Swap / ZRAM"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 353
-msgid "Kernel Settings"
-msgstr "Kernel-Einstellungen"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 359
-msgid "Swappiness"
-msgstr "Swappiness"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 360
-msgid "Cache Pressure"
-msgstr "Cache-Druck"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 361
-msgid "ZSwap"
-msgstr "ZSwap"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 362
-msgid "Compressor"
-msgstr "Kompressor"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 434
-msgid "Priority:"
-msgstr "Priorität:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 436
-msgid "Compression:"
-msgstr "Kompression:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 438
-msgid "Device:"
-msgstr "Gerät:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 469
-msgid "=== Memory ==="
-msgstr "=== Speicher ==="
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 461
-msgid "Total:"
-msgstr "Gesamt:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 463
-msgid "Usage:"
-msgstr "Verwendung:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 473
-msgid "Capacity:"
-msgstr "Kapazität:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 475
-msgid "Modules:"
-msgstr "Module:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 477
-msgid "Slots:"
-msgstr "Slots:"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 49
-msgid "No GPU information available"
-msgstr "Keine GPU-Informationen verfügbar"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 61
-msgid "No GPU devices found"
-msgstr "Keine GPU-Geräte gefunden"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 104
-msgid "Unknown GPU"
-msgstr "Unbekannte GPU"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/gpu.py, line: 161
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 1596
-msgid "Shared"
-msgstr "Geteilt"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 144
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 301
-msgid "Video Memory"
-msgstr "Videospeicher"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 145
-msgid "Architecture"
-msgstr "Architektur"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 152
-msgid "Active Ports"
-msgstr "Aktive Ports"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 153
-msgid "Empty Ports"
-msgstr "Leere Ports"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 203
-msgid "Monitors"
-msgstr "Monitore"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 211
-msgid "Monitor"
-msgstr "Monitor"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 252
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 230
-msgid "Model"
-msgstr "Modell"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 232
-msgid "Refresh Rate"
-msgstr "Aktualisierungsrate"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 234
-msgid "Diagonal"
-msgstr "Diagonal"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 235
-msgid "Aspect Ratio"
-msgstr "Seitenverhältnis"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 236
-msgid "DPI"
-msgstr "DPI"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 237
-msgid "Gamma"
-msgstr "Gamma"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 238
-msgid "Built Year"
-msgstr "Baujahr"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 239
-msgid "Max Resolution"
-msgstr "Maximale Auflösung"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 240
-msgid "Min Resolution"
-msgstr "Min-Auflösung"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 243
-msgid "Mapped"
-msgstr "Zuordnen"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 270
-msgid "Advanced Information"
-msgstr "Erweiterte Informationen"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 279
-msgid "Display Server"
-msgstr "Anzeige-Server"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 281
-msgid "Display"
-msgstr "Anzeige"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 282
-msgid "With"
-msgstr "Mit"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 284
-msgid "Driver Loaded"
-msgstr "Treiber geladen"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 285
-msgid "GPU"
-msgstr "GPU"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 296
-msgid "Compatibility"
-msgstr "Kompatibilität"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 298
-msgid "GLX Version"
-msgstr "GLX-Version"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 299
-msgid "Direct Render"
-msgstr "Direktdarstellung"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 300
-msgid "Renderer"
-msgstr "Renderer"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 314
-msgid "Device Type"
-msgstr "Gerätetyp"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 39
-msgid "No disk information available"
-msgstr "Keine Festplatteninformationen verfügbar"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/disk.py, line: 69
-msgid "Total Storage:"
-msgstr "Gesamter Speicher:"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 110
-msgid "Storage Devices"
-msgstr "Speichermedien"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 119
-msgid "Unknown Drive"
-msgstr "Unbekanntes Laufwerk"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 160
-msgid "Lanes"
-msgstr "Spuren"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 161
-msgid "Temp"
-msgstr "Temp"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 202
-msgid "Mounted Partitions"
-msgstr "Eingehängte Partitionen"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 308
-msgid "Mounted at"
-msgstr "Eingehängt bei"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 43
-msgid "No CPU information available"
-msgstr "Keine CPU-Informationen verfügbar"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 71
-msgid "Copy CPU info"
-msgstr "CPU-Information kopieren"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 88
-msgid "Cores"
-msgstr "Kerne"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 90
-msgid "Bits"
-msgstr "Bits"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 95
-msgid "Generation"
-msgstr "Generation"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 96
-msgid "Process"
-msgstr "Prozess"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 97
-msgid "Built"
-msgstr "Gebaut"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 99
-msgid "Scaling"
-msgstr "Skalierung"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 184
-msgid "Cache"
-msgstr "Cache"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 220
-msgid "Family"
-msgstr "Familie"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 221
-msgid "Model ID"
-msgstr "Modell-ID"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 222
-msgid "Stepping"
-msgstr "Schrittweise"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 223
-msgid "Microcode"
-msgstr "Mikrocode"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 225
-msgid "Bogomips"
-msgstr "Bogomips"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 246
-msgid "Technical Details"
-msgstr "Technische Einzelheiten"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 260
-msgid "Thread Speeds"
-msgstr "Threadgeschwindigkeiten"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 272
-msgid "Thread"
-msgstr "Thread"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 291
-msgid "CPU Flags"
-msgstr "CPU-Flags"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 312
-msgid "CPU Vulnerabilities"
-msgstr "CPU-Sicherheitsanfälligkeiten"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 373
-msgid "=== Processor ==="
-msgstr "=== Prozessor ==="
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 369
-msgid "Model:"
-msgstr "Modell:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 373
-msgid "Cores/Threads:"
-msgstr "Kerne/Threads:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 375
-msgid "Architecture:"
-msgstr "Architektur:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 377
-msgid "Bits:"
-msgstr "Bits:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 379
-msgid "Max Speed:"
-msgstr "Maximale Geschwindigkeit:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 381
-msgid "L3 Cache:"
-msgstr "L3-Cache:"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 222
-msgid "About"
-msgstr "Über"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 200
-msgid "Refresh hardware information (Ctrl+R)"
-msgstr "Hardwareinformationen aktualisieren (Strg+R)"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 206
-msgid "Collect restricted data (requires admin)"
-msgstr "Eingeschränkte Daten sammeln (erfordert Administratorrechte)"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 212
-msgid "Search..."
-msgstr "Suchen..."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 327
-msgid "Collecting hardware information..."
-msgstr "Hardwareinformationen werden gesammelt..."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 868
-msgid "Opening in browser..."
-msgstr "Im Browser öffnen..."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 985
-msgid "Copied:"
-msgstr "Kopiert:"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 956
-msgid "Copied to clipboard"
-msgstr "In die Zwischenablage kopiert"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1171
-msgid "Requires Administrator"
-msgstr "Erfordert Administratorrechte"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1178
-msgid "Click to run as administrator and show"
-msgstr "Klicken Sie, um als Administrator auszuführen und anzuzeigen"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1204
-msgid "Administrator Access Required"
-msgstr "Administratorzugriff erforderlich"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1207
-msgid ""
-"Some hardware information requires administrator privileges to access. Do you want to reload with "
-"elevated access?"
+
+msgid "No battery detected (Desktop system)"
+msgstr "Keine Batterie erkannt (Desktop-System)"
+
+msgid "No Bluetooth devices detected"
+msgstr "Keine Bluetooth-Geräte gefunden"
+
+msgid "Connected Devices"
+msgstr "Verbundene Geräte"
+
+#, python-brace-format
+msgid "USB Hubs & Controllers ({count})"
+msgstr "USB-Hubs und -Controller ({count})"
+
+msgid "No USB devices found"
+msgstr "Keine USB-Geräte gefunden"
+
+#, python-brace-format
+msgid "System USB Controllers ({count} device)"
+msgid_plural "System USB Controllers ({count} devices)"
+msgstr[0] "System-USB-Controller ({count} Gerät)"
+msgstr[1] "System-USB-Controller ({count} Geräte)"
+
+msgid "No PCI devices detected"
+msgstr "Keine PCI-Geräte erkannt"
+
+#, python-brace-format
+msgid "System Controllers & Bridges ({count} device)"
+msgid_plural "System Controllers & Bridges ({count} devices)"
+msgstr[0] "Systemcontroller und Brücken ({count} Gerät)"
+msgstr[1] "Systemcontroller und Brücken ({count} Geräte)"
+
+msgid "No webcams detected"
+msgstr "Keine Webcams erkannt"
+
+msgid "No printers configured"
+msgstr "Keine Drucker konfiguriert"
+
+msgid "Printing"
+msgstr "Drucken"
+
+msgid "Disabled"
+msgstr "Deaktiviert"
+
+msgid "Idle"
+msgstr "Leerlauf"
+
+msgid "Default"
+msgstr "Standard"
+
+msgid "Printer Details"
+msgstr "Druckerdetails"
+
+msgid "No sensor data available"
+msgstr "Keine Sensordaten verfügbar"
+
+msgid "System Temperatures"
+msgstr "Systemtemperaturen"
+
+msgid "Fan Speeds"
+msgstr "Lüftergeschwindigkeiten"
+
+msgid "Detailed Sensor Data (sensors)"
+msgstr "Detaillierte Sensordaten (sensors)"
+
+msgid "No additional information available"
+msgstr "Keine zusätzlichen Informationen verfügbar"
+
+msgid "Mounted on"
+msgstr "Eingehängt in"
+
+msgid "Upload timed out. Please check your internet connection and try again."
 msgstr ""
-"Einige Hardwareinformationen erfordern Administratorrechte für den Zugriff. Möchten Sie mit "
-"erhöhten Rechten neu laden?"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1211
-msgid "Reload as Admin"
-msgstr "Als Administrator neu laden"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 877
-msgid "Copy category data to clipboard"
-msgstr "Kopiere Kategoriedaten in die Zwischenablage"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 889
-msgid "No data to copy"
-msgstr "Keine Daten zum Kopieren"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 903
-msgid "Data copied to clipboard"
-msgstr "Daten in die Zwischenablage kopiert"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 496
-msgid "Admin data collected successfully"
-msgstr "Admin-Daten erfolgreich gesammelt"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 501
-msgid "Failed to collect admin data"
-msgstr "Fehler beim Sammeln von Administrationsdaten"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 392
-msgid "Admin Access Unavailable"
-msgstr "Admin-Zugriff nicht verfügbar"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 393
-msgid "The pkexec command is not available on this system."
-msgstr "Der pkexec-Befehl ist auf diesem System nicht verfügbar."
-# 
-# File: src/big_hardware_info/ui/main_window.py, line: 395
-msgid "OK"
-msgstr "OK"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 59
-msgid "=== AI Support Context ==="
-msgstr "=== KI-Unterstützungskontext ==="
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 63
-msgid "Paste this below your problem description."
-msgstr "Fügen Sie dies unter Ihrer Problembeschreibung ein."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 91
-msgid "[System]"
-msgstr "[System]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 118
-msgid "[Hardware]"
-msgstr "[Hardware]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 143
-msgid "GPU:"
-msgstr "GPU:"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 143
-#, python-format
-msgid "GPU#%d:"
-msgstr "GPU#%d:"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 217
-msgid "[Network & Bluetooth]"
-msgstr "[Netzwerk & Bluetooth]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 248
-msgid "Wi-Fi"
-msgstr "Wi-Fi"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 250
-msgid "Ethernet"
-msgstr "Ethernet"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 291
-msgid "[Drivers]"
-msgstr "[Treiber]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 307
-msgid "[PCI Bus — lspci]"
-msgstr "[PCI-Bus — lspci]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 311
-msgid "[USB Bus — lsusb]"
-msgstr "[USB-Bus — lsusb]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 325
-msgid "[Recent Errors — dmesg]"
-msgstr "[Neueste Fehler — dmesg]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 330
-msgid "[Recent Errors — journal]"
-msgstr "[Neueste Fehler — Protokoll]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 42
-msgid "Network & Bluetooth"
-msgstr "Netzwerk & Bluetooth"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 43
-msgid "Wi-Fi, Ethernet, Bluetooth pairing/audio."
-msgstr "Wi-Fi, Ethernet, Bluetooth-Paarung/Audiowiedergabe."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 47
-msgid "Graphics & Display"
-msgstr "Grafik & Anzeige"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 48
-msgid "GPU drivers, hybrid graphics, scaling, multi-monitor."
-msgstr "GPU-Treiber, hybride Grafiken, Skalierung, Multi-Monitor."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 53
-msgid "Sound, microphone, PipeWire/PulseAudio."
-msgstr "Ton, Mikrofon, PipeWire/PulseAudio."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 57
-msgid "Power & Thermals"
-msgstr "Leistung & Wärmeentwicklung"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 58
-msgid "Suspend/hibernate, battery, fan, overheating."
-msgstr "Suspendieren/hibernieren, Batterie, Lüfter, Überhitzung."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 62
-msgid "System & Packages"
-msgstr "Systeme & Pakete"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 63
-msgid "Boot, package manager, broken updates, rollback, disk space."
-msgstr "Boot, Paketmanager, fehlerhafte Updates, Rückgängigmachen, Speicherplatz."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 67
-msgid "Peripherals"
-msgstr "Peripheriegeräte"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 68
-msgid "Webcam, touchpad, printer, scanner, USB."
-msgstr "Webcam, Touchpad, Drucker, Scanner, USB."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 72
-msgid "Performance"
-msgstr "Leistung"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 73
-msgid "Lag, high load, slow boot, wake-up sources."
-msgstr "Verzögerung, hohe Auslastung, langsamer Start, Aufweckquellen."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 77
-msgid "Other"
-msgstr "Andere"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 78
-msgid "Apps, Flatpak, generic problem with full snapshot."
-msgstr "Apps, Flatpak, generisches Problem mit vollständigem Snapshot."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 281
-msgid "Wi-Fi unstable / drops"
-msgstr "Wi-Fi instabil / Verbindungsabbrüche"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 282
-msgid "Disconnects, slow, missing networks, 5 GHz absent"
-msgstr "Trennungen, langsam, fehlende Netzwerke, 5 GHz abwesend"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 298
-msgid "Wi-Fi gone after suspend"
-msgstr "Wi-Fi nach dem Suspendieren verschwunden"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 299
-msgid "NIC disappears until reboot after sleep/resume"
-msgstr "NIC verschwindet bis zum Neustart nach Schlafen/Wiederherstellen"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 315
-msgid "Ethernet no link / slow"
-msgstr "Ethernet kein Link / langsam"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 316
-msgid "Cable connected but no IP, wrong speed, or down on boot"
-msgstr "Kabel verbunden, aber keine IP, falsche Geschwindigkeit oder beim Booten nicht verfügbar."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 337
-msgid "Bluetooth audio cuts / mic missing"
-msgstr "Bluetooth-Audioabbrüche / Mikrofon fehlt"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 338
-msgid "Headphone stutters, no A2DP, mic profile absent"
-msgstr "Kopfhörer ruckeln, kein A2DP, Mikrofonprofil fehlt"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 355
-msgid "Bluetooth pairing / detection"
-msgstr "Bluetooth-Paarung / Erkennung"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 356
-msgid "Adapter missing, won't pair, won't reconnect"
-msgstr "Adapter fehlt, kann nicht gekoppelt werden, kann nicht erneut verbunden werden"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 383
-msgid "Hybrid GPU / wrong renderer"
-msgstr "Hybrid-GPU / falscher Renderer"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 384
-msgid "App uses iGPU, dGPU stays on, external monitor blank"
-msgstr "App verwendet iGPU, dGPU bleibt aktiv, externes Display leer"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 400
-msgid "Tearing / flicker (Wayland or X11)"
-msgstr "Tearing / Flimmern (Wayland oder X11)"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 401
-msgid "Visible tearing, black flashes, scroll judder"
-msgstr "Sichtbares Reißen, schwarze Blitze, Scrollruckeln"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 417
-msgid "Fractional scaling / HiDPI"
-msgstr "Fraktionale Skalierung / HiDPI"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 418
-msgid "Blurry apps, 60Hz cap, cursor flicker, XWayland tiny"
-msgstr "Verschwommene Apps, 60Hz Begrenzung, Cursor-Flackern, XWayland klein"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 437
-msgid "External monitor / refresh rate"
-msgstr "Externer Monitor / Bildwiederholfrequenz"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 438
-msgid "Not detected, stuck 60 Hz, no HDR, DP MST"
-msgstr "Nicht erkannt, festgefahren bei 60 Hz, kein HDR, DP MST"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 453
-msgid "Blurry / bad fonts"
-msgstr "Unscharfe / schlechte Schriftarten"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 454
-msgid "Soft Wayland fonts, wrong subpixel, Electron blurry"
-msgstr "Weiche Wayland-Schriftarten, falsches Subpixel, verschwommenes Electron"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 469
-msgid "VRR / FreeSync / G-Sync"
-msgstr "VRR / FreeSync / G-Sync"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 470
-msgid "Adaptive sync not engaging or flickering"
-msgstr "Adaptive Sync wird nicht aktiviert oder flackert."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 492
-msgid "No sound / wrong output"
-msgstr "Kein Ton / falsche Ausgabe"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 493
-msgid "Silent speakers, HDMI silent, profile won't switch"
-msgstr "Stille Lautsprecher, HDMI stumm, Profil wechselt nicht."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 509
-msgid "Microphone not working"
-msgstr "Mikrofon funktioniert nicht"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 510
-msgid "No detection, low gain, app-specific mute"
-msgstr "Keine Erkennung, niedrige Verstärkung, app-spezifische Stummschaltung"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 525
-msgid "Crackling / underrun"
-msgstr "Knistern / Unterbrechung"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 526
-msgid "Pops under load, USB DAC stutters, BT coexistence"
-msgstr "Knackser unter Last, USB-DAC ruckelt, BT-Koexistenz"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 544
-msgid "Suspend wakes alone / black screen"
-msgstr "Suspend wacht allein / schwarzer Bildschirm"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 545
-msgid "Instant wake, won't sleep, blank on resume"
-msgstr "Sofortige Aktivierung, schläft nicht, leer beim Wiederherstellen"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 561
-msgid "Hibernate fails / no resume"
-msgstr "Hibernate schlägt fehl / kein Fortsetzen"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 562
-msgid "Won't enter, IO error, or session lost on boot"
-msgstr "Wird nicht gestartet, IO-Fehler oder Sitzung beim Booten verloren"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 583
-msgid "Battery drain / charging"
-msgstr "Batterieverbrauch / Laden"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 584
-msgid "Fast drain, charge limit ignored, ppd vs TLP"
-msgstr "Schnelles Entladen, Ladegrenze ignoriert, ppd vs TLP"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 602
-msgid "Overheating / fan / throttle"
-msgstr "Überhitzung / Lüfter / Drosselung"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 603
-msgid "High temps, loud fan, shutdown under load"
-msgstr "Hohe Temperaturen, lauter Lüfter, Abschaltung unter Last"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 626
-msgid "pacman keyring / signature error"
-msgstr "pacman Schlüsselbund / Signaturfehler"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 627
-msgid "Invalid sig, unknown key, after long no-update"
-msgstr "Ungültige Signatur, unbekannter Schlüssel, nach langer Zeit ohne Aktualisierung"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 647
-msgid "Dependency conflict / broken update"
-msgstr "Abhängigkeitskonflikt / fehlerhaftes Update"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 648
-msgid "Refuses upgrade, partial state, held packages"
-msgstr "Weigert Upgrade, teilweiser Zustand, zurückgehaltene Pakete"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 664
-msgid "Boot fails / emergency shell / GRUB"
-msgstr "Boot schlägt fehl / Notfall-Shell / GRUB"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 665
-msgid "Won't boot, drops to shell, GRUB rescue, panic"
-msgstr "Bootet nicht, fällt in die Shell, GRUB-Wiederherstellung, Panic"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 685
-msgid "Broken after update / rollback"
-msgstr "Nach dem Update / Rollback defekt"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 686
-msgid "Find regressing package, downgrade, snapper rollback"
-msgstr "Finde regressionspaket, downgraden, Snapper-Rollback"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 707
-msgid "Disk full / root partition"
-msgstr "Festplatte voll / Wurzelpartition"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 708
-msgid "No space, package cache huge, snapshots eat space"
-msgstr "Kein Speicher, Paket-Cache riesig, Snapshots benötigen Speicher"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 730
-msgid "Webcam not detected / black"
-msgstr "Webcam nicht erkannt / schwarz"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 731
-msgid "No /dev/video, IPU6 stack needed, dark image"
-msgstr "Kein /dev/video, IPU6-Stack erforderlich, dunkles Bild"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 746
-msgid "Touchpad / gestures"
-msgstr "Touchpad / Gesten"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 747
-msgid "No gestures, wrong driver, palm rejection bad"
-msgstr "Keine Gesten, falscher Treiber, Handballenerkennung schlecht"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 762
-msgid "Printer / scanner"
-msgstr "Drucker / Scanner"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 763
-msgid "Not detected, queue stuck, IPP-everywhere fails"
-msgstr "Nicht erkannt, Warteschlange blockiert, IPP-überall schlägt fehl"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 781
-msgid "System lag / high load"
-msgstr "Systemverzögerung / hohe Auslastung"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 782
-msgid "UI stutter, CPU peg, swap thrash, OOM"
-msgstr "UI-Ruckeln, CPU-Auslastung, Swap-Thrashing, OOM"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 797
-msgid "Slow boot"
-msgstr "Langsame Bootzeit"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 798
-msgid "Long boot, service stalls, fsck every time"
-msgstr "Langer Boot, Dienst hängt, fsck jedes Mal"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 818
-msgid "Flatpak / Snap app issue"
-msgstr "Flatpak / Snap-App-Problem"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 819
-msgid "Won't launch, no perms, wrong theme, no GPU"
-msgstr "Wird nicht gestartet, keine Berechtigungen, falsches Thema, keine GPU"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 836
-msgid "Generic issue (full snapshot)"
-msgstr "Generisches Problem (vollständiger Snapshot)"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 837
-msgid "Anything not covered — includes full report"
-msgstr "Alles, was nicht abgedeckt ist — umfasst den vollständigen Bericht"
-# 
-# File: big-hardware-info/src/app/__init__.py, line: 123
+"Upload-Zeitüberschreitung. Bitte überprüfen Sie Ihre Internetverbindung und "
+"versuchen Sie es erneut."
+
+msgid "The curl command was not found. Please install curl."
+msgstr "Der Befehl curl wurde nicht gefunden. Bitte installieren Sie curl."
+
+msgid "Failed to upload the file. Please check your internet connection."
+msgstr ""
+"Fehler beim Hochladen der Datei. Bitte überprüfen Sie Ihre "
+"Internetverbindung."
+
+msgid "The server did not return a valid URL. Please try again."
+msgstr ""
+"Der Server hat keine gültige URL zurückgegeben. Bitte versuchen Sie es "
+"erneut."
+
+msgid ""
+"The filebin.net service is temporarily under maintenance. Please try again "
+"in a few minutes or use the HTML export option."
+msgstr ""
+"Der Dienst filebin.net befindet sich vorübergehend in Wartung. Bitte "
+"versuchen Sie es in ein paar Minuten erneut oder verwenden Sie die HTML-"
+"Exportoption."
+
+msgid ""
+"The filebin.net server is temporarily unavailable. Please try again later or "
+"use the HTML export option."
+msgstr ""
+"Der filebin.net-Server ist vorübergehend nicht verfügbar. Bitte versuchen "
+"Sie es später erneut oder verwenden Sie die HTML-Exportoption."
+
+msgid ""
+"The filebin.net server returned an unexpected response. Please try again "
+"later or use the HTML export option."
+msgstr ""
+"Der Server filebin.net hat eine unerwartete Antwort zurückgegeben. Bitte "
+"versuchen Sie es später erneut oder verwenden Sie die HTML-Exportoption."
+
+#, python-brace-format
+msgid "{label}:"
+msgstr "{label}:"
+
+msgid ""
+"Upload the hardware report, without serial numbers, MAC or IP addresses, to "
+"filebin.net and print its link"
+msgstr ""
+"Den Hardwarebericht ohne Seriennummern, MAC- oder IP-Adressen auf "
+"filebin.net hochladen und den Link ausgeben"
+
+msgid ""
+"Save the hardware report, without serial numbers, MAC or IP addresses, to "
+"FILE"
+msgstr ""
+"Den Hardwarebericht ohne Seriennummern, MAC- oder IP-Adressen in DATEI "
+"speichern"
+
+msgid "FILE"
+msgstr "DATEI"
+
 msgid ""
 "View detailed hardware information and share diagnostic reports.\n"
 "\n"
-"Collect comprehensive system data including CPU, GPU, memory, storage, network, and more. Export "
-"reports to HTML or share online."
+"Collect comprehensive system data including CPU, GPU, memory, storage, "
+"network, and more. Export reports to HTML or share online."
 msgstr ""
-"Detaillierte Hardwareinformationen anzeigen und Diagnosereports teilen.\n"
+"Detaillierte Hardwareinformationen anzeigen und Diagnoseberichte teilen.\n"
 "\n"
-"Umfassende Systemdaten sammeln, einschließlich CPU, GPU, Speicher, Speicherplatz, Netzwerk und "
-"mehr. Berichte im HTML-Format exportieren oder online teilen."
-# 
-# File: big-hardware-info/src/app/__init__.py, line: 140
+"Umfassende Systemdaten sammeln, darunter CPU, GPU, Arbeitsspeicher, "
+"Datenträger, Netzwerk und mehr. Berichte als HTML exportieren oder online "
+"teilen."
+
 msgid "Special Thanks"
 msgstr "Besonderer Dank"
-# 
-# File: big-hardware-info/src/app/__init__.py, line: 145
-msgid "translator-credits"
-msgstr "Übersetzer-Credits"
-# 
-# File: big-hardware-info/src/big_hardware_info/__init__.py, line: 102
+
 #, python-brace-format
 msgid ""
-"<p>Big Hardware Info {version} - Complete Rewrite:</p><ul><li>Comprehensive hardware "
-"detection</li><li>Export to HTML with modern design</li><li>Online sharing via "
-"filebin.net</li><li>Syntax highlighting for system files</li><li>USB/PCIe device "
-"distinction</li></ul>"
+"<p>Big Hardware Info {version} - Complete Rewrite:</p><ul><li>Comprehensive "
+"hardware detection</li><li>Export to HTML with modern design</li><li>Online "
+"sharing via filebin.net</li><li>Syntax highlighting for system files</"
+"li><li>USB/PCIe device distinction</li></ul>"
 msgstr ""
-"<p>Big Hardware Info {version} - Vollständige Neuschreibung:</p><ul><li>Umfassende "
-"Hardwareerkennung</li><li>Export nach HTML mit modernem Design</li><li>Online-Sharing über "
-"filebin.net</li><li>Syntaxhervorhebung für Systemdateien</li><li>Unterscheidung zwischen USB- und "
-"PCIe-Geräten</li></ul>"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 54
-msgid "Hardware Report"
-msgstr "Hardwarebericht"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 57
-msgid "Search sections..."
-msgstr "Abschnitte durchsuchen..."
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 58
-msgid "Generated:"
-msgstr "Generiert:"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 59
-msgid "Visit BigLinux website"
-msgstr "Besuchen Sie die BigLinux-Website"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 1439
+"<p>Big Hardware Info {version} - Vollständig neu geschrieben:</"
+"p><ul><li>Umfassende Hardwareerkennung</li><li>Export nach HTML mit modernem "
+"Design</li><li>Online teilen über filebin.net</li><li>Syntaxhervorhebung für "
+"Systemdateien</li><li>Unterscheidung zwischen USB- und PCIe-Geräten</li></ul>"
+
+msgid "Summary"
+msgstr "Übersicht"
+
+msgid "AI Help"
+msgstr "KI-Hilfe"
+
+msgid "Processor"
+msgstr "Prozessor"
+
+msgid "Graphics"
+msgstr "Grafik"
+
+msgid "Webcams"
+msgstr "Webcams"
+
+msgid "Motherboard"
+msgstr "Hauptplatine"
+
+msgid "Memory"
+msgstr "Speicher"
+
+msgid "Storage"
+msgstr "Datenträger"
+
+msgid "USB Components"
+msgstr "USB-Komponenten"
+
+msgid "PCI Devices"
+msgstr "PCI-Geräte"
+
+msgid "Printers"
+msgstr "Drucker"
+
+msgid "Sensors"
+msgstr "Sensoren"
+
+msgid "More Info"
+msgstr "Weitere Infos"
+
+msgid "Unknown Device"
+msgstr "Unbekanntes Gerät"
+
+msgid "Category"
+msgstr "Kategorie"
+
+msgid "Driver"
+msgstr "Treiber"
+
+msgid "Class ID"
+msgstr "Klassen-ID"
+
+msgid "Bus ID"
+msgstr "Bus-ID"
+
+msgid "Chip ID"
+msgstr "Chip-ID"
+
+msgid "Rev"
+msgstr "Rev."
+
 #, python-format
-msgid ""
-"%(n)d ready prompts for common Linux desktop issues. Open the list, copy one, paste into your "
-"chatbot. Replies in %(lang)s; MAC, IP, UUID, serial and hostname are removed before sharing."
-msgstr ""
-"%(n)d bereitgestellte Aufforderungen für häufige Linux-Desktop-Probleme. Öffnen Sie die Liste, "
-"kopieren Sie eine, fügen Sie sie in Ihren Chatbot ein. Antworten in %(lang)s; MAC, IP, UUID, "
-"Seriennummer und Hostname werden vor dem Teilen entfernt."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 1449
-msgid "Copied"
-msgstr "Kopiert"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 1449
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 1105
-msgid "No graphics devices found"
-msgstr "Keine Grafikgeräte gefunden"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 1459
-msgid "No storage drives found"
-msgstr "Keine Speicherlaufwerke gefunden"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 1615
-msgid "Disk Partitions"
-msgstr "Festplattenpartitionen"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 1840
-msgid "No network interfaces found"
-msgstr "Keine Netzwerkinterfaces gefunden"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2054
-msgid "No Bluetooth devices found"
-msgstr "Keine Bluetooth-Geräte gefunden"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2215
-msgid "No PCI devices found"
-msgstr "Keine PCI-Geräte gefunden"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2334
-msgid "No webcams found"
-msgstr "Keine Webcams gefunden"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2479
-# File: big-hardware-info/src/app/ui/sections.py, line: 359
-msgid "No sensors detected"
-msgstr "Keine Sensoren erkannt"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2599
-msgid "Package Repositories"
-msgstr "Paket-Repositorys"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2607
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2609
+msgid "%(cores)s cores, %(threads)s threads"
+msgstr "%(cores)s Kerne, %(threads)s Threads"
+
+#, python-format
+msgid "%(base)s/%(boost)s MHz (base/boost)"
+msgstr "%(base)s/%(boost)s MHz (Basis/Boost)"
+
+#, python-format
+msgid "Max: %s MHz"
+msgstr "Max.: %s MHz"
+
+msgid "Cores"
+msgstr "Kerne"
+
+msgid "Architecture"
+msgstr "Architektur"
+
+msgid "Bits"
+msgstr "Bits"
+
+msgid "Speed"
+msgstr "Geschwindigkeit"
+
+msgid "Generation"
+msgstr "Generation"
+
+msgid "Process"
+msgstr "Prozess"
+
+msgid "Built"
+msgstr "Gebaut"
+
+msgid "Scaling"
+msgstr "Skalierung"
+
+msgid "Type"
+msgstr "Typ"
+
+msgid "Family"
+msgstr "Familie"
+
+msgid "Model ID"
+msgstr "Modell-ID"
+
+msgid "Stepping"
+msgstr "Stepping"
+
+msgid "Microcode"
+msgstr "Mikrocode"
+
+msgid "Shared"
+msgstr "Geteilt"
+
+msgid "Vendor"
+msgstr "Anbieter"
+
+msgid "Driver Version"
+msgstr "Treiberversion"
+
+msgid "Video Memory"
+msgstr "Videospeicher"
+
+msgid "Active Ports"
+msgstr "Aktive Ports"
+
+msgid "Empty Ports"
+msgstr "Leere Ports"
+
+msgid "Monitor"
+msgstr "Monitor"
+
+msgid "Model"
+msgstr "Modell"
+
+msgid "Resolution"
+msgstr "Auflösung"
+
+msgid "Refresh Rate"
+msgstr "Aktualisierungsrate"
+
+msgid "Diagonal"
+msgstr "Diagonal"
+
+msgid "Aspect Ratio"
+msgstr "Seitenverhältnis"
+
+msgid "Gamma"
+msgstr "Gamma"
+
+msgid "Built Year"
+msgstr "Baujahr"
+
+msgid "Max Resolution"
+msgstr "Maximale Auflösung"
+
+msgid "Min Resolution"
+msgstr "Min. Auflösung"
+
+msgid "Serial"
+msgstr "Seriennummer"
+
+msgid "Mapped"
+msgstr "Zugeordnet"
+
+msgid "Version"
+msgstr "Version"
+
+msgid "Layers"
+msgstr "Layer"
+
+msgid "Device"
+msgstr "Gerät"
+
+msgid "Device Type"
+msgstr "Gerätetyp"
+
+msgid "Display Server"
+msgstr "Displayserver"
+
+msgid "With"
+msgstr "Mit"
+
+msgid "Compositor"
+msgstr "Compositor"
+
+msgid "Driver Loaded"
+msgstr "Treiber geladen"
+
+msgid "Compatibility"
+msgstr "Kompatibilität"
+
+msgid "GLX Version"
+msgstr "GLX-Version"
+
+msgid "Direct Render"
+msgstr "Direktdarstellung"
+
+msgid "Renderer"
+msgstr "Renderer"
+
+msgid "Platforms"
+msgstr "Plattformen"
+
+msgid "Capacity"
+msgstr "Kapazität"
+
+msgid "Modules"
+msgstr "Module"
+
+msgid "Slots"
+msgstr "Slots"
+
+msgid "Max Module Size"
+msgstr "Maximale Modulgröße"
+
+#, python-format
+msgid "%(actual)s (Spec: %(spec)s)"
+msgstr "%(actual)s (Spez.: %(spec)s)"
+
+msgid "Unknown"
+msgstr "Unbekannt"
+
+msgid "Slot"
+msgstr "Slot"
+
+msgid "Volts"
+msgstr "Volt"
+
+msgid "Manufacturer"
+msgstr "Hersteller"
+
+msgid "Part Number"
+msgstr "Teilenummer"
+
+msgid "Swappiness"
+msgstr "Swappiness"
+
+msgid "Cache Pressure"
+msgstr "Cache-Druck"
+
+msgid "ZSwap"
+msgstr "ZSwap"
+
+msgid "Compressor"
+msgstr "Kompressor"
+
+msgid "Swap"
+msgstr "Swap"
+
+msgid "Priority"
+msgstr "Priorität"
+
+msgid "Compression"
+msgstr "Kompression"
+
+msgid "Lanes"
+msgstr "Lanes"
+
+msgid "Temp"
+msgstr "Temp"
+
+msgid "Firmware"
+msgstr "Firmware"
+
+msgid "Hostname"
+msgstr "Hostname"
+
+msgid "Window Manager"
+msgstr "Fenstermanager"
+
+msgid "Shell"
+msgstr "Shell"
+
+msgid "Init System"
+msgstr "Init-System"
+
+msgid "Session Type"
+msgstr "Sitzungstyp"
+
+msgid "Display Manager"
+msgstr "Displaymanager"
+
+msgid "Processes"
+msgstr "Prozesse"
+
+msgid "Packages"
+msgstr "Pakete"
+
+msgid "CPU Usage"
+msgstr "CPU-Auslastung"
+
+msgid "BIOS Vendor"
+msgstr "BIOS-Anbieter"
+
+msgid "BIOS Version"
+msgstr "BIOS-Version"
+
+msgid "BIOS Date"
+msgstr "BIOS-Datum"
+
+msgid "Board Serial"
+msgstr "Seriennummer der Hauptplatine"
+
+msgid "Charging"
+msgstr "Wird geladen"
+
+msgid "Discharging"
+msgstr "Wird entladen"
+
+msgid "Full"
+msgstr "Voll geladen"
+
+msgid "Not charging"
+msgstr "Wird nicht geladen"
+
+msgid "Condition"
+msgstr "Zustand"
+
+msgid "Cycles"
+msgstr "Zyklen"
+
+msgid "Voltage"
+msgstr "Spannung"
+
+msgid "Min Voltage"
+msgstr "Min. Spannung"
+
+msgid "Unknown Audio Device"
+msgstr "Unbekanntes Audiogerät"
+
+msgid "Unknown Network Device"
+msgstr "Unbekanntes Netzwerkgerät"
+
+msgid "Interface"
+msgstr "Schnittstelle"
+
+msgid "Unknown Bluetooth Device"
+msgstr "Unbekanntes Bluetooth-Gerät"
+
+msgid "Class"
+msgstr "Klasse"
+
+msgid "Mode"
+msgstr "Modus"
+
+msgid "Ports"
+msgstr "Ports"
+
+msgid "Power"
+msgstr "Leistungsaufnahme"
+
+msgid "Device ID"
+msgstr "Geräte-ID"
+
+msgid "Bus"
+msgstr "Bus"
+
+msgid "Format"
+msgstr "Format"
+
+msgid "Colorspace"
+msgstr "Farbraum"
+
+msgid "Max FPS"
+msgstr "Max. FPS"
+
 msgid "No SDIO devices detected"
 msgstr "Keine SDIO-Geräte erkannt"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2635
+
 msgid "SDIO"
 msgstr "SDIO"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2665
+
 msgid "Mhwd driver"
 msgstr "Mhwd-Treiber"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2667
+
 msgid "Mhwd kernel"
 msgstr "Mhwd-Kernel"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2672
+
 msgid "Cmdline"
 msgstr "Befehlszeile"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2687
+
 msgid "ACPI Interrupts"
 msgstr "ACPI-Interrupts"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2693
+
 msgid "dmesg (errors)"
 msgstr "dmesg (Fehler)"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2697
+
 msgid "journalctl (errors)"
 msgstr "journalctl (Fehler)"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2675
-msgid "No additional information available"
-msgstr "Keine zusätzlichen Informationen verfügbar."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 54
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 116
-msgid ""
-"The filebin.net service is temporarily under maintenance. Please try again in a few minutes or use "
-"the HTML export option."
+
+msgid "Collecting Administrator Data"
+msgstr "Administratordaten werden gesammelt"
+
+msgid "Reading the hardware details only the administrator can see..."
 msgstr ""
-"Der Dienst filebin.net befindet sich vorübergehend in Wartung. Bitte versuchen Sie es in ein paar "
-"Minuten erneut oder verwenden Sie die HTML-Exportoption."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 61
-msgid ""
-"The filebin.net server is temporarily unavailable. Please try again later or use the HTML export "
-"option."
+"Hardwaredetails, die nur der Administrator sehen kann, werden gelesen..."
+
+msgid "Hide"
+msgstr "Ausblenden"
+
+msgid "Failed to collect admin data"
+msgstr "Administratordaten konnten nicht gesammelt werden"
+
+msgid "Could not collect the data that needs administrator access."
 msgstr ""
-"Der filebin.net-Server ist vorübergehend nicht verfügbar. Bitte versuchen Sie es später erneut oder "
-"verwenden Sie die HTML-Exportoption."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 68
-msgid "Failed to upload the file. Please check your internet connection."
-msgstr "Fehler beim Hochladen der Datei. Bitte überprüfen Sie Ihre Internetverbindung."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 106
-msgid "The server did not return a valid URL. Please try again."
-msgstr "Der Server hat keine gültige URL zurückgegeben. Bitte versuchen Sie es erneut."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 121
+"Die Daten, für die Administratorzugriff nötig ist, konnten nicht gesammelt "
+"werden."
+
+msgid "Close"
+msgstr "Schließen"
+
+msgid "Admin Access Unavailable"
+msgstr "Administratorzugriff nicht verfügbar"
+
+msgid "The pkexec command is not available on this system."
+msgstr "Der pkexec-Befehl ist auf diesem System nicht verfügbar."
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Copy to clipboard"
+msgstr "In die Zwischenablage kopieren"
+
+msgid "Copied to clipboard"
+msgstr "In die Zwischenablage kopiert"
+
+msgid "Copy device info"
+msgstr "Geräteinformationen kopieren"
+
+msgid "Share Report Online"
+msgstr "Bericht online teilen"
+
 msgid ""
-"The filebin.net server returned an unexpected response. Please try again later or use the HTML "
-"export option."
+"Your hardware report will be uploaded to filebin.net, a public file hosting "
+"service.\n"
+"\n"
+"The generated link will be publicly accessible for 6 days."
 msgstr ""
-"Der Server filebin.net hat eine unerwartete Antwort zurückgegeben. Bitte versuchen Sie es später "
-"erneut oder verwenden Sie die HTML-Exportoption."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 137
-msgid "Invalid response from server. Please try again."
-msgstr "Ungültige Antwort vom Server. Bitte versuchen Sie es erneut."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 143
-msgid "Upload timed out. Please check your internet connection and try again."
-msgstr "Upload-Zeitüberschreitung. Bitte überprüfen Sie Ihre Internetverbindung und versuchen Sie es erneut."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 148
-msgid "The curl command was not found. Please install curl."
-msgstr "Der Befehl curl wurde nicht gefunden. Bitte installieren Sie curl."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 154
-msgid "Upload error: {}"
-msgstr "Upload-Fehler: {}"
+"Ihr Hardwarebericht wird auf filebin.net, einem öffentlichen "
+"Dateihostingdienst, hochgeladen.\n"
+"\n"
+"Der generierte Link ist 6 Tage lang öffentlich zugänglich."
+
+msgid "Export Hardware Report"
+msgstr "Hardwarebericht exportieren"
+
+msgid "Your hardware report will be saved as an HTML file."
+msgstr "Ihr Hardwarebericht wird als HTML-Datei gespeichert."
+
+msgid ""
+"Sensitive data (serial numbers, MAC addresses) can be included. For privacy, "
+"it's recommended to exclude them when sharing."
+msgstr ""
+"Sensible Daten (Seriennummern, MAC-Adressen) können einbezogen werden. Aus "
+"Datenschutzgründen wird empfohlen, sie beim Teilen auszuschließen."
+
+msgid "Include sensitive information"
+msgstr "Sensible Informationen einschließen"
+
+msgid "Cancel"
+msgstr "Abbrechen"
+
+msgid "Share"
+msgstr "Teilen"
+
+msgid "Export"
+msgstr "Exportieren"
+
+msgid "HTML files"
+msgstr "HTML-Dateien"
+
+msgid "Uploading Report"
+msgstr "Bericht wird hochgeladen"
+
+msgid "Generating and uploading your hardware report..."
+msgstr "Hardwarebericht wird erstellt und hochgeladen..."
+
+msgid "Nothing Was Shared"
+msgstr "Es wurde nichts geteilt"
+
+msgid "Report Uploaded Successfully"
+msgstr "Bericht erfolgreich hochgeladen"
+
+msgid "Your report has been uploaded. The link is available for 6 days."
+msgstr "Ihr Bericht wurde hochgeladen. Der Link ist 6 Tage lang verfügbar."
+
+msgid "Copy URL to clipboard"
+msgstr "URL in die Zwischenablage kopieren"
+
+msgid "Tip: Click the copy button or select the URL to copy it."
+msgstr ""
+"Tipp: Klicken Sie auf die Schaltfläche „Kopieren“ oder markieren Sie die "
+"URL, um sie zu kopieren."
+
+msgid "Open in Browser"
+msgstr "Im Browser öffnen"
+
+msgid "Upload Failed"
+msgstr "Upload fehlgeschlagen"
+
+msgid ""
+"Could not upload the report:\n"
+"\n"
+msgstr ""
+"Bericht konnte nicht hochgeladen werden:\n"
+"\n"
+
+msgid "Exporting Report"
+msgstr "Bericht wird exportiert"
+
+msgid "Collecting the hardware data and writing the report..."
+msgstr "Hardwaredaten werden gesammelt und der Bericht wird geschrieben..."
+
+msgid "Export Failed"
+msgstr "Export fehlgeschlagen"
+
+msgid ""
+"Could not export the report:\n"
+"\n"
+msgstr ""
+"Bericht konnte nicht exportiert werden:\n"
+"\n"
+
+msgid "Report Exported"
+msgstr "Bericht exportiert"
+
+msgid ""
+"Report saved successfully to:\n"
+"\n"
+msgstr ""
+"Bericht erfolgreich gespeichert unter:\n"
+"\n"
+
+#, python-format
+msgid "About %s"
+msgstr "Über %s"
+
+msgid "Categories"
+msgstr "Kategorien"
+
+msgid "Refresh hardware information (Ctrl+R)"
+msgstr "Hardwareinformationen aktualisieren (Strg+R)"
+
+msgid "Collect restricted data (requires admin)"
+msgstr "Zugriffsbeschränkte Daten sammeln (erfordert Administratorrechte)"
+
+msgid "Search..."
+msgstr "Suchen..."
+
+msgid "Export Report"
+msgstr "Bericht exportieren"
+
+msgid "Share Online"
+msgstr "Online teilen"
+
+msgid "About"
+msgstr "Über"
+
+msgid "Main Menu"
+msgstr "Hauptmenü"
+
+msgid "Collecting hardware information..."
+msgstr "Hardwareinformationen werden gesammelt..."
+
+msgid "Could not collect hardware information"
+msgstr "Hardwareinformationen konnten nicht gesammelt werden"
+
+msgid "Failed to open browser"
+msgstr "Browser konnte nicht geöffnet werden"
+
+msgid "Requires Administrator"
+msgstr "Erfordert Administratorrechte"
+
+#, python-brace-format
+msgid "Click to run as administrator and show {field}"
+msgstr "Klicken Sie, um als Administrator auszuführen und anzuzeigen {field}"
+
+msgid "Administrator Access Required"
+msgstr "Administratorzugriff erforderlich"
+
+msgid ""
+"Some hardware information requires administrator privileges to access. Do "
+"you want to reload with elevated access?"
+msgstr ""
+"Einige Hardwareinformationen erfordern Administratorrechte für den Zugriff. "
+"Möchten Sie mit erhöhten Rechten neu laden?"
+
+msgid "Reload as Admin"
+msgstr "Als Administrator neu laden"
+
+msgid "Copy category data to clipboard"
+msgstr "Kategoriedaten in die Zwischenablage kopieren"
+
+#, python-format
+msgid "Show prompt list (%d available)"
+msgstr "Prompt-Liste anzeigen (%d verfügbar)"
+
+msgid "AI Help: ready prompts"
+msgstr "KI-Hilfe: fertige Prompts"
+
+#, python-format
+msgid ""
+"%(n)d ready prompts for common Linux desktop issues (Wi-Fi, suspend, GPU, "
+"audio, updates…). Click a row to review and copy. Replies in %(lang)s; "
+"sensitive data (MAC, IP, serial) is removed before sharing."
+msgstr ""
+"%(n)d fertige Prompts für häufige Probleme auf dem Linux-Desktop (WLAN, "
+"Standby, GPU, Audio, Updates…). Klicken Sie auf eine Zeile, um sie zu prüfen "
+"und zu kopieren. Die Antworten erfolgen auf %(lang)s; sensible Daten (MAC, "
+"IP, Seriennummer) werden vor dem Teilen entfernt."
+
+msgid "Filter prompts (e.g. wifi, suspend, nvidia, pacman)…"
+msgstr "Prompts filtern (z. B. wifi, suspend, nvidia, pacman)…"
+
+msgid "Copy prompt to clipboard"
+msgstr "Prompt in die Zwischenablage kopieren"
+
+msgid "Open editor / preview"
+msgstr "Editor / Vorschau öffnen"
+
+#, python-format
+msgid "Edit the <fill in> placeholders, then press Copy. Reply in %(lang)s."
+msgstr ""
+"Bearbeiten Sie die Platzhalter <fill in> und klicken Sie dann auf "
+"„Kopieren“. Der Prompt bittet um eine Antwort auf %(lang)s."
+
+msgid "Reset"
+msgstr "Zurücksetzen"
+
+msgid "Restore the original template"
+msgstr "Ursprüngliche Vorlage wiederherstellen"
+
+msgid "Copy"
+msgstr "Kopieren"
+
+msgid "No motherboard information available"
+msgstr "Keine Informationen zur Hauptplatine verfügbar"
+
+msgid "Hardware Devices"
+msgstr "Hardwaregeräte"
+
+msgid "Configure printers in System Settings"
+msgstr "Drucker in den Systemeinstellungen konfigurieren"
+
+msgid ""
+"Save a complete HTML report of your hardware to share with support or keep "
+"for reference."
+msgstr ""
+"Speichern Sie einen vollständigen HTML-Bericht Ihrer Hardware, um ihn mit "
+"dem Support zu teilen oder zur Referenz aufzubewahren."
+
+msgid ""
+"Upload your hardware report to get a shareable link for forums or support "
+"tickets."
+msgstr ""
+"Laden Sie Ihren Hardwarebericht hoch, um einen teilbaren Link für Foren oder "
+"Support-Tickets zu erhalten."
+
+msgid "Usage"
+msgstr "Auslastung"
+
+msgid "No system information available"
+msgstr "Keine Systeminformationen verfügbar"
+
+#, python-brace-format
+msgid "{count} port"
+msgid_plural "{count} ports"
+msgstr[0] "{count} Port"
+msgstr[1] "{count} Ports"
+
+#, python-format
+msgid "Driver: %s"
+msgstr "Treiber: %s"
+
+#, python-format
+msgid "Search Results for \"%s\""
+msgstr "Suchergebnisse für „%s“"
+
+msgid "System Memory"
+msgstr "Arbeitsspeicher"
+
+msgid "System Information"
+msgstr "Systeminformationen"
+
+#, python-format
+msgid "Interface: %s"
+msgstr "Schnittstelle: %s"
+
+#, python-format
+msgid "Size: %s"
+msgstr "Größe: %s"
+
+msgid "Distribution"
+msgstr "Distribution"
+
+#, python-format
+msgid "Kernel: %s"
+msgstr "Kernel: %s"
+
+msgid "No results found"
+msgstr "Keine Ergebnisse gefunden"
+
+msgid "Try a different search term"
+msgstr "Versuchen Sie einen anderen Suchbegriff"
+
+msgid "Copy content to clipboard"
+msgstr "Inhalt in die Zwischenablage kopieren"
+
+#, python-format
+msgid "... %d more line hidden"
+msgid_plural "... %d more lines hidden"
+msgstr[0] "... %d weitere Zeile ausgeblendet"
+msgstr[1] "... %d weitere Zeilen ausgeblendet"
+
+msgid "Show all"
+msgstr "Alle anzeigen"
+
+msgid "Show less"
+msgstr "Weniger anzeigen"
+
+#, python-format
+msgid "Showing all %d line"
+msgid_plural "Showing all %d lines"
+msgstr[0] "%d Zeile wird angezeigt"
+msgstr[1] "Alle %d Zeilen werden angezeigt"
+
+msgid "No audio information available"
+msgstr "Keine Audioinformationen verfügbar"
+
+msgid "No CPU information available"
+msgstr "Keine CPU-Informationen verfügbar"
+
+msgid "Copy CPU info"
+msgstr "CPU-Informationen kopieren"
+
+msgid "No disk information available"
+msgstr "Keine Festplatteninformationen verfügbar"
+
+msgid "No GPU information available"
+msgstr "Keine GPU-Informationen verfügbar"
+
+msgid "No memory information available"
+msgstr "Keine Speicherinformationen verfügbar"
+
+msgid "Total Memory"
+msgstr "Gesamtspeicher"
+
+msgid "Copy memory info"
+msgstr "Speicherinformationen kopieren"
+
+#, python-brace-format
+msgid "{percent}% in use"
+msgstr "{percent} % belegt"
+
+msgid "No network information available"
+msgstr "Keine Netzwerkdaten verfügbar"
+
+#, python-brace-format
+msgid "{device} on the Linux Hardware Database"
+msgstr "{device} in der Linux-Hardware-Datenbank"
+
+#, python-brace-format
+msgid "Fan {number}"
+msgstr "Lüfter {number}"
+
+#, python-brace-format
+msgid "{days} day, {hours} h {minutes} min"
+msgid_plural "{days} days, {hours} h {minutes} min"
+msgstr[0] "{days} Tag, {hours} Std. {minutes} Min."
+msgstr[1] "{days} Tage, {hours} Std. {minutes} Min."
+
+#, python-brace-format
+msgid "{hours} h {minutes} min"
+msgstr "{hours} Std. {minutes} Min."
+
+msgid "The inxi command was not found. Install the inxi package."
+msgstr "Der Befehl inxi wurde nicht gefunden. Installieren Sie das Paket inxi."
+
+msgid "inxi did not return the hardware information."
+msgstr "inxi hat die Hardwareinformationen nicht geliefert."
+
+#, python-brace-format
+msgid "{bits} bit"
+msgstr "{bits} Bit"

@@ -2,2191 +2,1434 @@
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the big-hardware-info package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-# 
 msgid ""
 msgstr ""
 "Project-Id-Version: big-hardware-info\n"
 "Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-27 22:59-0300\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
+"Language: fi\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=utf-8\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: attranslate\n"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/cards.py, line: 79
-msgid "N/A"
-msgstr "N/A"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 1022
-msgid "Copy content to clipboard"
-msgstr "Kopioi sisältö leikepöydälle"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 985
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 985
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1097
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1135
-msgid "more lines hidden"
-msgstr "lisää rivejä piilotettu"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1106
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1133
-msgid "Show all"
-msgstr "Näytä kaikki"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/pkgbuild/pkg/big-hardware-info/usr/lib/python3.13/site-packages/big_hardware_info/ui/main_window.py, line: 1110
-# File: big-hardware-info/pkgbuild/pkg/big-hardware-info/usr/lib/python3.13/site-packages/big_hardware_info/ui/main_window.py, line: 1137
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1106
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1133
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/pkgbuild/pkg/big-hardware-info/usr/lib/python3.13/site-packages/big_hardware_info/ui/main_window.py, line: 1110
-# File: big-hardware-info/pkgbuild/pkg/big-hardware-info/usr/lib/python3.13/site-packages/big_hardware_info/ui/main_window.py, line: 1137
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1106
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1133
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1110
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1137
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1110
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1137
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1133
-msgid "Show less"
-msgstr "Näytä vähemmän"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1130
-msgid "Showing all"
-msgstr "Näytetään kaikki"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1130
-msgid "lines"
-msgstr "viivat"
-# 
-# File: big-hardware-info/src/app/ui/builders.py, line: 154
-msgid "Copy to clipboard"
-msgstr "Kopioi leikepöydälle"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 34
-msgid "Share Report Online"
-msgstr "Jaa raportti verkossa"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 36
-msgid ""
-"Your hardware report will be uploaded to filebin.net, a public file hosting service.\n"
-"\n"
-"The generated link will be publicly accessible for 7 days."
-msgstr ""
-"Laitteistoraporttisi ladataan filebin.net-sivustolle, joka on julkinen tiedostojen hosting-palvelu.\n"
-"\n"
-"Luotu linkki on julkisesti saatavilla 7 päivän ajan."
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 41
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 119
-msgid "Export Hardware Report"
-msgstr "Vie laitteistoraportti"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 42
-msgid "Your hardware report will be saved as an HTML file."
-msgstr "Laitteistoraporttisi tallennetaan HTML-tiedostona."
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 60
-msgid ""
-"Sensitive data (serial numbers, MAC addresses) can be included. For privacy, it's recommended to "
-"exclude them when sharing."
-msgstr ""
-"Herkät tiedot (sarjanumerot, MAC-osoitteet) voidaan sisällyttää. Yksityisyyden vuoksi on "
-"suositeltavaa jättää ne pois jaettaessa."
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 74
-msgid "Include sensitive information"
-msgstr "Sisällytä arkaluontoista tietoa"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 88
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 93
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 172
-msgid "Cancel"
-msgstr "Peruuta"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 89
-msgid "Share"
-msgstr "Jaa"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 94
-msgid "Export"
-msgstr "Vie"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 128
-msgid "HTML files"
-msgstr "HTML-tiedostot"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 159
-msgid "Uploading Report"
-msgstr "Lähetetään raporttia"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 160
-msgid "Generating and uploading your hardware report..."
-msgstr "Laitteistoraporttisi luodaan ja ladataan..."
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 267
-msgid "Report Uploaded Successfully"
-msgstr "Raportti ladattu onnistuneesti"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 268
-msgid "Your report has been uploaded. The link is available for 7 days."
-msgstr "Raporttisi on ladattu. Linkki on saatavilla 7 päivän ajan."
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 288
-msgid "Copy URL to clipboard"
-msgstr "Kopioi URL leikepöydälle"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 305
-msgid "Tip: Click the copy button or select the URL to copy it."
-msgstr "Vinkki: Napsauta kopioi-painiketta tai valitse URL kopioidaksesi se."
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 313
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 335
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 410
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 418
-msgid "Close"
-msgstr "Sulje"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 314
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 419
-msgid "Open in Browser"
-msgstr "Avaa selaimessa"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 333
-msgid "Upload Failed"
-msgstr "Lähetys epäonnistui"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/dialogs.py, line: 334
-msgid ""
-"Could not upload the report:\n"
-"\n"
-msgstr "Raporttia ei voitu ladata:"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 408
-msgid "Export Failed"
-msgstr "Vienti epäonnistui"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/dialogs.py, line: 409
-msgid ""
-"Could not export the report:\n"
-"\n"
-msgstr "Raporttia ei voitu viedä:"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 415
-msgid "Report Exported"
-msgstr "Raportti viety"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/dialogs.py, line: 417
-msgid ""
-"Report saved successfully to:\n"
-"\n"
-msgstr "Raportti tallennettiin onnistuneesti:"
-# 
-# File: big-hardware-info/src/app/ui/dialogs.py, line: 432
-msgid "Failed to open browser"
-msgstr "Selaimen avaaminen epäonnistui"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 1972
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 26
-msgid "No battery detected (Desktop system)"
-msgstr "Ei akkua havaittu (Työpöytätietokone)"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 84
-# File: big-hardware-info/src/app/ui/renderers/sensors.py, line: 47
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 48
-# File: big-hardware-info/src/app/ui/main_window.py, line: 757
-# File: big-hardware-info/src/app/ui/main_window.py, line: 778
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 67
-msgid "Full Output"
-msgstr "Täysi tulos"
-# 
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 61
-msgid "Battery"
-msgstr "Akku"
-# 
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 111
-msgid "Condition"
-msgstr "Ehto"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 38
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 112
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 132
-# File: big-hardware-info/src/app/ui/search.py, line: 193
-msgid "Type"
-msgstr "Tyyppi"
-# 
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 113
-msgid "Cycles"
-msgstr "Syklit"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 260
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 117
-msgid "Voltage"
-msgstr "Jännite"
-# 
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 118
-msgid "Min Voltage"
-msgstr "Minimi jännite"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/battery.py, line: 119
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 139
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 163
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 241
-msgid "Serial"
-msgstr "Sarjanumero"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 47
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 1450
-#, python-format
-msgid "Show prompt list (%d available)"
-msgstr "Näytä kehoteluettelo (%d saatavilla)"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 77
-msgid "AI Help — Ready Prompts"
-msgstr "AI-apu — Valmiit kehykset"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 82
-#, python-format
-msgid ""
-"%(n)d ready prompts for common Linux desktop issues (Wi-Fi, suspend, GPU, audio, updates…). Click a "
-"row to review and copy. Replies in %(lang)s; sensitive data (MAC, IP, serial) is removed before "
-"sharing."
-msgstr ""
-"%(n)d valmista kehotetta yleisiin Linux-työpöytäongelmiin (Wi-Fi, lepotila, GPU, ääni, "
-"päivitykset…). Napsauta riviä tarkistaaksesi ja kopioidaksesi. Vastaukset kielellä %(lang)s; "
-"arkaluontoiset tiedot (MAC, IP, sarjanumero) poistetaan ennen jakamista."
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 104
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 1447
-msgid "Filter prompts (e.g. wifi, suspend, nvidia, pacman)…"
-msgstr "Suodata kehotteet (esim. wifi, keskeytä, nvidia, pacman)…"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 150
-msgid "Copy prompt to clipboard"
-msgstr "Kopioi kehotus leikepöydälle"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 160
-msgid "Open editor / preview"
-msgstr "Avaa muokkaus / esikatselu"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 229
-#, python-format
-msgid "Edit the <fill in> placeholders, then press Copy. Reply in %(lang)s."
-msgstr "Muokkaa <täytä> paikkamerkkejä, ja paina sitten Kopioi. Vastaa kielellä %(lang)s."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 260
-msgid "Reset"
-msgstr "Nollaa"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/ai_help.py, line: 261
-msgid "Restore the original template"
-msgstr "Palauta alkuperäinen malli"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/network.py, line: 227
-msgid "Copy"
-msgstr "Kopioi"
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 20
-msgid "No motherboard information available"
-msgstr "Emolevytietoja ei ole saatavilla."
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 29
-# File: big-hardware-info/src/app/ui/search.py, line: 73
-# File: big-hardware-info/src/app/ui/search.py, line: 221
-# File: big-hardware-info/src/app/ui/search.py, line: 222
-msgid "Motherboard"
-msgstr "Emolevy"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 37
-# File: big-hardware-info/src/app/ui/search.py, line: 195
-msgid "Manufacturer"
-msgstr "Valmistaja"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 39
-# File: big-hardware-info/src/app/ui/search.py, line: 92
-# File: big-hardware-info/src/app/ui/search.py, line: 213
+
+msgid "=== AI Support Context ==="
+msgstr "=== Taustatiedot tekoälytukea varten ==="
+
+msgid "Generated"
+msgstr "Luotu"
+
+msgid "Paste this below your problem description."
+msgstr "Liitä tämä ongelman kuvauksen alle."
+
 msgid "System"
 msgstr "Järjestelmä"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 40
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 162
-msgid "Firmware"
-msgstr "Laiteohjelmisto"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 44
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 295
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 311
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 324
-msgid "Version"
-msgstr "Versio"
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 45
-msgid "BIOS Vendor"
-msgstr "BIOS-toimittaja"
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 46
-msgid "BIOS Version"
-msgstr "BIOS-versio"
-# 
-# File: big-hardware-info/src/app/ui/renderers/machine.py, line: 47
-msgid "BIOS Date"
-msgstr "BIOS-päivämäärä"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/printers.py, line: 55
-msgid "Printer Details"
-msgstr "Tulostimen tiedot"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2395
-msgid "No printers configured"
-msgstr "Ei tulostimia ole määritetty."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/printers.py, line: 75
-msgid "Configure printers in System Settings"
-msgstr "Määritä tulostimet järjestelmäasetuksissa"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: src/big_hardware_info/ui/sections.py, line: 97
-# File: src/big_hardware_info/ui/sections.py, line: 102
-# File: src/big_hardware_info/ui/sections.py, line: 103
-# File: src/big_hardware_info/ui/sections.py, line: 104
-# File: src/big_hardware_info/ui/sections.py, line: 285
-# File: src/big_hardware_info/ui/renderers/printers.py, line: 93
-msgid "Unknown"
-msgstr "Tuntematon"
-# 
-# File: src/big_hardware_info/ui/renderers/printers.py, line: 95
-msgid "Idle"
-msgstr "Lepotila"
-# 
-# File: src/big_hardware_info/ui/renderers/printers.py, line: 97
-msgid "Printing"
-msgstr "Tulostus"
-# 
-# File: src/big_hardware_info/ui/renderers/printers.py, line: 99
-msgid "Disabled"
-msgstr "Poistettu käytöstä"
-# 
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 44
-msgid "No PCI devices detected"
-msgstr "Ei PCI-laitteita havaittu"
-# 
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 64
-msgid "Hardware Devices"
-msgstr "Laitteistot"
-# 
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 86
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 174
-msgid "Unknown Device"
-msgstr "Tuntematon laite"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 336
-# File: big-hardware-info/src/app/ui/sections.py, line: 542
-# File: big-hardware-info/src/app/ui/renderers/bluetooth.py, line: 58
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 110
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 230
-# File: big-hardware-info/src/app/ui/renderers/webcams.py, line: 80
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 106
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 180
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 267
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 119
-# File: big-hardware-info/src/app/ui/views/network.py, line: 153
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 135
-msgid "info"
-msgstr "tietoa"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 337
-# File: big-hardware-info/src/app/ui/sections.py, line: 543
-# File: big-hardware-info/src/app/ui/renderers/bluetooth.py, line: 59
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 111
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 231
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 107
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 181
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 268
-msgid "View device info on Linux Hardware Database"
-msgstr "Näytä laitetiedot Linux-laitetietokannassa"
-# 
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 130
-msgid "Category"
-msgstr "Kategoria"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 329
-# File: big-hardware-info/src/app/ui/renderers/bluetooth.py, line: 51
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 131
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 130
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 149
-# File: big-hardware-info/src/app/ui/views/network.py, line: 117
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 109
-msgid "Bus ID"
-msgstr "Bussin ID"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 325
-# File: big-hardware-info/src/app/ui/sections.py, line: 528
-# File: big-hardware-info/src/app/ui/renderers/bluetooth.py, line: 47
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 132
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 129
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 150
-# File: big-hardware-info/src/app/ui/views/network.py, line: 118
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 110
-msgid "Chip ID"
-msgstr "Sirun tunnus"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 330
-# File: big-hardware-info/src/app/ui/sections.py, line: 529
-# File: big-hardware-info/src/app/ui/renderers/bluetooth.py, line: 52
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 136
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 136
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 142
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 242
-# File: big-hardware-info/src/app/ui/views/network.py, line: 111
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 104
-msgid "Driver"
-msgstr "Ohjain"
-# 
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 137
-msgid "Rev"
-msgstr "Revitä"
-# 
-# File: big-hardware-info/src/app/ui/renderers/pci.py, line: 138
-msgid "Kernel Module"
-msgstr "Ydinmoduuli"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/pci.py, line: 154
-#, python-brace-format
-msgid "System Controllers & Bridges ({count} devices)"
-msgstr "Järjestelmäohjaimet ja silta ({{count}} laitetta)"
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 513
-msgid "No webcams detected"
-msgstr "Ei verkkokameroita havaittu"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/webcams.py, line: 81
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 122
-# File: big-hardware-info/src/app/ui/views/network.py, line: 156
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 138
+
+msgid "Distro"
+msgstr "Jakelu"
+
+msgid "Kernel"
+msgstr "Ydin"
+
+msgid "Desktop"
+msgstr "Työpöytä"
+
+msgid "Package Manager"
+msgstr "Paketinhallinta"
+
+msgid "Install Date"
+msgstr "Asennuspäivämäärä"
+
+msgid "Uptime"
+msgstr "Käynnissäoloaika"
+
+msgid "Hardware"
+msgstr "Laitteisto"
+
+msgid "CPU"
+msgstr "CPU"
+
+msgid "RAM"
+msgstr "RAM"
+
+msgid "GPU"
+msgstr "GPU"
+
+msgid "Display"
+msgstr "Palvelin"
+
+msgid "OpenGL"
+msgstr "OpenGL"
+
+msgid "Disk"
+msgstr "Levy"
+
+msgid "Root Partition"
+msgstr "Juuriosio"
+
+msgid "Audio Server"
+msgstr "Äänipalvelin"
+
+msgid "Battery"
+msgstr "Akku"
+
+msgid "Machine"
+msgstr "Kone"
+
+msgid "Network & Bluetooth"
+msgstr "Verkko ja Bluetooth"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "Ethernet"
+msgstr "Ethernet"
+
+msgid "Network"
+msgstr "Verkko"
+
+msgid "Drivers"
+msgstr "Ohjaimet"
+
+msgid "mhwd:"
+msgstr "mhwd:"
+
+msgid "Kernels"
+msgstr "Ytimet"
+
+msgid "[PCI bus: lspci]"
+msgstr "[PCI-väylä: lspci]"
+
+msgid "[USB bus: lsusb]"
+msgstr "[USB-väylä: lsusb]"
+
+msgid "[Recent errors: dmesg]"
+msgstr "[Viimeisimmät virheet: dmesg]"
+
+msgid "[Recent errors: journal]"
+msgstr "[Viimeisimmät virheet: journal]"
+
+msgid "Wi-Fi, Ethernet, Bluetooth pairing/audio."
+msgstr "Wi-Fi, Ethernet, Bluetooth-paritus/ääni."
+
+msgid "Graphics & Display"
+msgstr "Grafiikka ja näyttö"
+
+msgid "GPU drivers, hybrid graphics, scaling, multi-monitor."
+msgstr "GPU-ohjaimet, hybridigrafiikka, skaalaus, moninäyttö."
+
+msgid "Audio"
+msgstr "Ääni"
+
+msgid "Sound, microphone, PipeWire/PulseAudio."
+msgstr "Ääni, mikrofoni, PipeWire/PulseAudio."
+
+msgid "Power & Thermals"
+msgstr "Virta ja lämpötilat"
+
+msgid "Suspend/hibernate, battery, fan, overheating."
+msgstr "Lepotila/horrostila, akku, tuuletin, ylikuumeneminen."
+
+msgid "System & Packages"
+msgstr "Järjestelmä ja paketit"
+
+msgid "Boot, package manager, broken updates, rollback, disk space."
+msgstr ""
+"Käynnistys, paketinhallinta, rikkoutuneet päivitykset, palautus, levytila."
+
+msgid "Peripherals"
+msgstr "Lisälaitteet"
+
+msgid "Webcam, touchpad, printer, scanner, USB."
+msgstr "Verkkokamera, kosketuslevy, tulostin, skanneri, USB."
+
+msgid "Performance"
+msgstr "Suorituskyky"
+
+msgid "Lag, high load, slow boot, wake-up sources."
+msgstr "Viive, korkea kuormitus, hidas käynnistys, herätyslähteet."
+
+msgid "Other"
+msgstr "Muut"
+
+msgid "Apps, Flatpak, generic problem with full snapshot."
+msgstr "Sovellukset, Flatpak, yleinen ongelma ja täydellinen tilannekuva."
+
+msgid "Full system check"
+msgstr "Koko järjestelmän tarkistus"
+
+msgid "Everything this app collected, in one prompt, for a complete review"
+msgstr ""
+"Kaikki sovelluksen keräämät tiedot yhdessä kehotteessa kattavaa tarkistusta "
+"varten"
+
+msgid "Wi-Fi unstable / drops"
+msgstr "Wi-Fi epävakaa / katkeaa"
+
+msgid "Disconnects, slow, missing networks, 5 GHz absent"
+msgstr "Yhteys katkeilee, hidas, verkkoja puuttuu, ei 5 GHz:ä"
+
+msgid "Wi-Fi gone after suspend"
+msgstr "Wi-Fi katoaa lepotilan jälkeen"
+
+msgid "NIC disappears until reboot after sleep/resume"
+msgstr ""
+"Verkkokortti katoaa lepotilasta palaamisen jälkeen uudelleenkäynnistykseen "
+"asti"
+
+msgid "Ethernet no link / slow"
+msgstr "Ethernet: ei linkkiä / hidas"
+
+msgid "Cable connected but no IP, wrong speed, or down on boot"
+msgstr ""
+"Kaapeli kytketty, mutta ei IP-osoitetta, väärä nopeus tai ei toimi "
+"käynnistyksessä"
+
+msgid "Bluetooth audio cuts / mic missing"
+msgstr "Bluetooth-ääni katkeaa / mikrofoni puuttuu"
+
+msgid "Headphone stutters, no A2DP, mic profile absent"
+msgstr "Kuulokkeet pätkivät, ei A2DP:tä, mikrofoniprofiili puuttuu"
+
+msgid "Bluetooth pairing / detection"
+msgstr "Bluetooth-paritus / havaitseminen"
+
+msgid "Adapter missing, won't pair, won't reconnect"
+msgstr "Sovitin puuttuu, ei muodosta laiteparia, ei yhdistä uudelleen"
+
+msgid "Hybrid GPU / wrong renderer"
+msgstr "Hybridigrafiikka / väärä renderöijä"
+
+msgid "App uses iGPU, dGPU stays on, external monitor blank"
+msgstr "Sovellus käyttää iGPU:ta, dGPU pysyy päällä, ulkoinen näyttö pimeänä"
+
+msgid "Tearing / flicker (Wayland or X11)"
+msgstr "Repeily / vilkkuminen (Wayland tai X11)"
+
+msgid "Visible tearing, black flashes, scroll judder"
+msgstr "Näkyvä repeily, mustat välähdykset, vierityksen nykiminen"
+
+msgid "Fractional scaling / HiDPI"
+msgstr "Murtolukuskaalaus / HiDPI"
+
+msgid "Blurry apps, 60Hz cap, cursor flicker, XWayland tiny"
+msgstr "Sumeat sovellukset, 60 Hz:n raja, osoitin vilkkuu, XWayland pieni"
+
+msgid "External monitor / refresh rate"
+msgstr "Ulkoinen näyttö / päivitystaajuus"
+
+msgid "Not detected, stuck 60 Hz, no HDR, DP MST"
+msgstr "Ei havaittu, jumissa 60 Hz:ssä, ei HDR:ää, DP MST"
+
+msgid "Blurry / bad fonts"
+msgstr "Sumeat / huonot fontit"
+
+msgid "Soft Wayland fonts, wrong subpixel, Electron blurry"
+msgstr "Pehmeät Wayland-fontit, väärä alipikseli, Electron sumea"
+
+msgid "VRR / FreeSync / G-Sync"
+msgstr "VRR / FreeSync / G-Sync"
+
+msgid "Adaptive sync not engaging or flickering"
+msgstr "Mukautuva synkronointi ei aktivoidu tai vilkkuu"
+
+msgid "No sound / wrong output"
+msgstr "Ei ääntä / väärä ulostulo"
+
+msgid "Silent speakers, HDMI silent, profile won't switch"
+msgstr "Kaiuttimet hiljaa, HDMI hiljaa, profiili ei vaihdu"
+
+msgid "Microphone not working"
+msgstr "Mikrofoni ei toimi"
+
+msgid "No detection, low gain, app-specific mute"
+msgstr "Ei tunnistu, matala vahvistus, sovelluskohtainen mykistys"
+
+msgid "Crackling / underrun"
+msgstr "Rätinä / puskurin alivuoto"
+
+msgid "Pops under load, USB DAC stutters, BT coexistence"
+msgstr "Poksahduksia kuormituksessa, USB-DAC pätkii, BT-rinnakkaiskäyttö"
+
+msgid "Suspend wakes alone / black screen"
+msgstr "Herää lepotilasta itsestään / musta näyttö"
+
+msgid "Instant wake, won't sleep, blank on resume"
+msgstr "Herää heti, ei mene lepotilaan, musta näyttö palatessa"
+
+msgid "Hibernate fails / no resume"
+msgstr "Horrostila epäonnistuu / ei palaudu"
+
+msgid "Won't enter, IO error, or session lost on boot"
+msgstr "Ei siirry horrostilaan, IO-virhe tai istunto katoaa käynnistyksessä"
+
+msgid "Battery drain / charging"
+msgstr "Akun tyhjeneminen / lataus"
+
+msgid "Fast drain, charge limit ignored, ppd vs TLP"
+msgstr "Nopea tyhjeneminen, latausrajaa ei noudateta, ppd vs. TLP"
+
+msgid "Overheating / fan / throttle"
+msgstr "Ylikuumeneminen / tuuletin / kuristus"
+
+msgid "High temps, loud fan, shutdown under load"
+msgstr "Korkeat lämpötilat, kova tuuletin, sammuminen kuormituksen alla"
+
+msgid "pacman keyring / signature error"
+msgstr "pacman-avainnippu / allekirjoitusvirhe"
+
+msgid "Invalid sig, unknown key, after long no-update"
+msgstr ""
+"Virheellinen allekirjoitus, tuntematon avain, pitkän päivittämättömyyden "
+"jälkeen"
+
+msgid "Dependency conflict / broken update"
+msgstr "Riippuvuusristiriita / rikkinäinen päivitys"
+
+msgid "Refuses upgrade, partial state, held packages"
+msgstr "Kieltäytyy päivityksestä, osittainen tila, pidätetyt paketit"
+
+msgid "Boot fails / emergency shell / GRUB"
+msgstr "Käynnistys epäonnistuu / hätäkuori / GRUB"
+
+msgid "Won't boot, drops to shell, GRUB rescue, panic"
+msgstr "Ei käynnisty, putoaa shelliin, GRUB-pelastus, paniikki"
+
+msgid "Broken after update / rollback"
+msgstr "Rikki päivityksen jälkeen / palautus"
+
+msgid "Find regressing package, downgrade, snapper rollback"
+msgstr "Ongelmapaketin etsintä, version alentaminen, snapper-palautus"
+
+msgid "Disk full / root partition"
+msgstr "Levy täynnä / juuriosio"
+
+msgid "No space, package cache huge, snapshots eat space"
+msgstr "Ei tilaa, pakettivälimuisti valtava, tilannekuvat vievät tilaa"
+
+msgid "Webcam not detected / black"
+msgstr "Verkkokameraa ei havaita / kuva musta"
+
+msgid "No /dev/video, IPU6 stack needed, dark image"
+msgstr "Ei /dev/video, IPU6-pino tarvitaan, tumma kuva"
+
+msgid "Touchpad / gestures"
+msgstr "Kosketuslevy / eleet"
+
+msgid "No gestures, wrong driver, palm rejection bad"
+msgstr "Ei eleitä, väärä ohjain, kämmentunnistus huono"
+
+msgid "Printer / scanner"
+msgstr "Tulostin / skanneri"
+
+msgid "Not detected, queue stuck, IPP-everywhere fails"
+msgstr "Ei havaittu, tulostusjono jumissa, IPP Everywhere ei toimi"
+
+msgid "System lag / high load"
+msgstr "Järjestelmän viive / korkea kuormitus"
+
+msgid "UI stutter, CPU peg, swap thrash, OOM"
+msgstr "Käyttöliittymä nykii, CPU täysillä, swap-ruuhka, OOM"
+
+msgid "Slow boot"
+msgstr "Hidas käynnistys"
+
+msgid "Long boot, service stalls, fsck every time"
+msgstr "Pitkä käynnistys, palvelu jumittuu, fsck joka kerta"
+
+msgid "Flatpak / Snap app issue"
+msgstr "Flatpak / Snap -sovellusongelma"
+
+msgid "Won't launch, no perms, wrong theme, no GPU"
+msgstr "Ei käynnisty, ei oikeuksia, väärä teema, ei GPU:ta"
+
+msgid "Generic issue (full snapshot)"
+msgstr "Yleinen ongelma (täysi tilannekuva)"
+
+msgid "Anything not covered, with the full report"
+msgstr "Kaikki muu, mukana täydellinen raportti"
+
+msgid "Skip to content"
+msgstr "Siirry sisältöön"
+
+msgid "Hardware Report"
+msgstr "Laitteistoraportti"
+
+msgid "Search sections..."
+msgstr "Etsi osioista..."
+
+msgid "Visit BigLinux website"
+msgstr "Vieraile BigLinux-verkkosivustolla"
+
+msgid "Main Navigation"
+msgstr "Päänavigointi"
+
+msgid "This section could not be shown."
+msgstr "Tätä osiota ei voitu näyttää."
+
 msgid ""
 "View device info on Linux Hardware Database\n"
 "See driver compatibility and troubleshooting tips"
 msgstr ""
-"Näytä laiteinfo Linux-laitetietokannassa  \n"
-"Katso ohjainyhteensopivuus ja vianetsintävinkit"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 526
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 231
-msgid "Resolution"
-msgstr "Resoluutio"
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 527
-msgid "Format"
-msgstr "Muotoilu"
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 533
-msgid "Colorspace"
-msgstr "Väriavaruus"
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 534
-msgid "Max FPS"
-msgstr "Maksimi FPS"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 536
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 171
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 156
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 313
-msgid "Device"
-msgstr "Laite"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 535
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 143
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 312
-msgid "Driver Version"
-msgstr "Ohjaimen versio"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 220
-msgid "Export Report"
-msgstr "Vie raportti"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 36
-msgid "Save a complete HTML report of your hardware to share with support or keep for reference."
-msgstr ""
-"Tallenna täydellinen HTML-raportti laitteistostasi jaaaksesi sen tuen kanssa tai säilyttääksesi sen "
-"viitteenä."
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 221
-msgid "Share Online"
-msgstr "Jaa verkossa"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 48
-msgid "Upload your hardware report to get a shareable link for forums or support tickets."
-msgstr "Lataa laitteistoraporttisi saadaksesi jaettavan linkin foorumeille tai tukipyyntöihin."
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 89
-# File: big-hardware-info/src/app/ui/sections.py, line: 109
-# File: big-hardware-info/src/app/ui/renderers/summary.py, line: 72
-# File: big-hardware-info/src/app/ui/renderers/summary.py, line: 77
+"Näytä laitetiedot Linux-laitetietokannassa\n"
+"Katso ohjainten yhteensopivuus ja vianmääritysvinkit"
+
+msgid "info"
+msgstr "tiedot"
+
 msgid "Usage Overview"
 msgstr "Käyttöyhteenveto"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 97
-msgid "Memory RAM:"
-msgstr "Muisti RAM:"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 299
+
+msgid "Memory RAM"
+msgstr "RAM-muisti"
+
 msgid "Used"
 msgstr "Käytetty"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 128
-msgid "Root Partition:"
-msgstr "Juuriosio:"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 153
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 295
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 233
+
 msgid "Size"
 msgstr "Koko"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 138
+
 msgid "Free"
-msgstr "Ilmainen"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 183
-# File: big-hardware-info/src/app/ui/sections.py, line: 203
-# File: big-hardware-info/src/app/ui/renderers/summary.py, line: 145
-# File: big-hardware-info/src/app/ui/renderers/summary.py, line: 156
+msgstr "Vapaana"
+
 msgid "System Info"
 msgstr "Järjestelmän tiedot"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 173
-msgid "Distro"
-msgstr "Jakelu"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 174
+
 msgid "Video"
 msgstr "Video"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 175
-msgid "Install Date"
-msgstr "Asennuspäivämäärä"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 114
-# File: big-hardware-info/src/app/ui/search.py, line: 291
-msgid "Kernel"
-msgstr "Ydin"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 206
-msgid "=== Usage Overview ==="
-msgstr "=== Käyttö Yhteenveto ==="
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 209
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 222
-msgid "  Used:"
-msgstr "Käytetty:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 210
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 224
-msgid "  Usage:"
-msgstr "Käyttö:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 221
-msgid "  Size:"
-msgstr "Koko:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 223
-msgid "  Free:"
-msgstr "Ilmainen:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 223
-msgid "=== System Info ==="
-msgstr "=== Järjestelmän tiedot ==="
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 231
-msgid "Distro:"
-msgstr "Jakelu:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 233
-msgid "Video:"
-msgstr "Video:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 235
-msgid "Install Date:"
-msgstr "Asennuspäivämäärä:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/summary.py, line: 236
-msgid "Kernel:"
-msgstr "Ydin:"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 24
-msgid "No system information available"
-msgstr "Ei järjestelmätietoja saatavilla"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 37
-msgid "Compilers"
-msgstr "Kääntäjät"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 44
-msgid "Flatpak Packages"
-msgstr "Flatpak-paketit"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 90
-msgid "Linux"
-msgstr "Linux"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 113
-msgid "Hostname"
-msgstr "Isäntänimi"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 115
-msgid "Desktop"
-msgstr "Työpöytä"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 117
-msgid "Shell"
-msgstr "Kuori"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 122
-msgid "Init System"
-msgstr "Alustajärjestelmä"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 123
-msgid "Session Type"
-msgstr "Istuntotyyppi"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 126
-msgid "Uptime"
-msgstr "Käytettävyysaika"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 116
-msgid "Window Manager"
-msgstr "Ikkunanhallinta"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 118
-msgid "Terminal"
-msgstr "Pääte"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 124
-msgid "Display Manager"
-msgstr "Näyttöhallinta"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 125
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 283
-msgid "Compositor"
-msgstr "Koostaja"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 127
-msgid "Processes"
-msgstr "Prosessit"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 128
-msgid "Packages"
-msgstr "Pakettit"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 129
-msgid "Locale"
-msgstr "Paikkakunta"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 173
-msgid "Top Processes"
-msgstr "Yleisimmät prosessit"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 182
-msgid "CPU Usage"
-msgstr "CPU-käyttö"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 189
+
+msgid "Cache"
+msgstr "Välimuisti"
+
+msgid "Technical Details"
+msgstr "Tekniset tiedot"
+
+#, python-brace-format
+msgid "Thread {number}"
+msgstr "Säie {number}"
+
+#, python-brace-format
+msgid "Thread Speeds ({count})"
+msgstr "Säikeiden nopeudet ({count})"
+
+#, python-brace-format
+msgid "CPU Flags ({count})"
+msgstr "CPU-liput ({count})"
+
+#, python-brace-format
+msgid "CPU Vulnerabilities ({count})"
+msgstr "CPU-haavoittuvuudet ({count})"
+
+msgid "Advanced Information"
+msgstr "Edistyneet tiedot"
+
+msgid "No GPU devices found"
+msgstr "GPU-laitteita ei löytynyt"
+
+msgid "Unknown GPU"
+msgstr "Tuntematon GPU"
+
+msgid "Monitors"
+msgstr "Näytöt"
+
+msgid "N/A"
+msgstr "N/A"
+
 msgid "Memory Usage"
 msgstr "Muistin käyttö"
-# 
-# File: big-hardware-info/src/app/ui/renderers/system.py, line: 220
-msgid "Packages & Repositories"
-msgstr "Pakettien ja varastojen hallinta"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/system.py, line: 258
-msgid "Active Repositories"
-msgstr "Aktiiviset varastot"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 307
-# File: big-hardware-info/src/app/ui/renderers/bluetooth.py, line: 25
-msgid "No Bluetooth devices detected"
-msgstr "Ei Bluetooth-laitteita havaittu"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 255
-# File: big-hardware-info/src/app/ui/sections.py, line: 324
-# File: big-hardware-info/src/app/ui/renderers/bluetooth.py, line: 46
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 154
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 141
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 297
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 325
-# File: big-hardware-info/src/app/ui/views/network.py, line: 110
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 103
-msgid "Vendor"
-msgstr "Toimittaja"
-# 
-# File: big-hardware-info/src/app/ui/renderers/sensors.py, line: 24
-msgid "No sensor data available"
-msgstr "Ei anturidataa saatavilla"
-# 
-# File: big-hardware-info/src/app/ui/renderers/sensors.py, line: 30
-msgid "System Temperatures"
-msgstr "Järjestelmän lämpötilat"
-# 
-# File: big-hardware-info/src/app/ui/renderers/sensors.py, line: 36
-msgid "Fan Speeds"
-msgstr "Tuulettimen nopeudet"
-# 
-# File: big-hardware-info/src/app/ui/renderers/sensors.py, line: 42
-msgid "Detailed Sensor Data (sensors)"
-msgstr "Yksityiskohtaiset anturidata (anturit)"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2110
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2116
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 35
-msgid "No USB devices found"
-msgstr "Ei USB-laitteita löytynyt."
-# 
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 43
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 66
-msgid "Connected Devices"
-msgstr "Yhdistetyt laitteet"
-# 
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 131
-msgid "Class"
-msgstr "Luokka"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 137
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 155
-# File: big-hardware-info/src/app/ui/views/network.py, line: 113
-msgid "Speed"
-msgstr "Nope."
-# 
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 138
-msgid "Ports"
-msgstr "Portit"
-# 
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 166
-msgid "Device ID"
-msgstr "Laitteen tunnus"
-# 
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 167
-msgid "Bus"
-msgstr "Bussi"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/usb.py, line: 194
-msgid "USB Hubs & Controllers"
-msgstr "USB-hubit ja ohjaimet"
-# 
-# File: big-hardware-info/src/app/ui/renderers/usb.py, line: 221
-msgid "Hub"
-msgstr "Keskus"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/usb.py, line: 233
-msgid "ports"
-msgstr "portit"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/usb.py, line: 237
-msgid "Mode"
-msgstr "Tila"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/renderers/usb.py, line: 280
+
+msgid "Total"
+msgstr "Yhteensä"
+
+msgid "General Information"
+msgstr "Yleiset tiedot"
+
 #, python-brace-format
-msgid "System USB Controllers ({count} devices)"
-msgstr "Järjestelmän USB-ohjaimet ({count} laitetta)"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 70
-msgid "Processor"
-msgstr "Prosessori"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 71
-msgid "Graphics"
-msgstr "Grafiikka"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 72
-msgid "Memory"
-msgstr "Muisti"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 74
-msgid "Audio"
-msgstr "Ääni"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 75
-msgid "Network"
-msgstr "Verkko"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 76
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 68
-msgid "Storage"
-msgstr "Tallennus"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 77
-msgid "PCI Devices"
-msgstr "PCI-laitteet"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 78
-msgid "USB Devices"
-msgstr "USB-laitteet"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 191
-msgid "Slot"
-msgstr "Paikka"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 197
-msgid "Part Number"
-msgstr "Osanumero"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 214
-# File: big-hardware-info/src/app/ui/search.py, line: 294
-msgid "System Information"
-msgstr "Järjestelmätiedot"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 289
-msgid "Distribution"
-msgstr "Jakelu"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 321
-msgid "No results found"
-msgstr "Ei tuloksia löytynyt"
-# 
-# File: big-hardware-info/src/app/ui/search.py, line: 325
-msgid "Try a different search term"
-msgstr "Kokeile toista hakusanaa"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/base.py, line: 388
-msgid "No data available"
-msgstr "Ei tietoja saatavilla"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 56
-msgid "No network information available"
-msgstr "Verkkotietoja ei ole saatavilla."
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 63
+msgid "Memory Modules ({count})"
+msgstr "Muistimoduulit ({count})"
+
+msgid "Swap / ZRAM"
+msgstr "Sivutustila / ZRAM"
+
+msgid "Kernel Settings"
+msgstr "Ydinasetukset"
+
+msgid "No storage drives found"
+msgstr "Ei tallennuslevyjä löytynyt"
+
+msgid "Total Storage"
+msgstr "Tallennustilaa yhteensä"
+
+msgid "Storage Devices"
+msgstr "Tallennuslaitteet"
+
+msgid "Unknown Drive"
+msgstr "Tuntematon asema"
+
+msgid "Mounted Partitions"
+msgstr "Liitetyt osiot"
+
+msgid "Compilers"
+msgstr "Kääntäjät"
+
+msgid "Top Processes"
+msgstr "Kuormittavimmat prosessit"
+
+msgid "Active Repositories"
+msgstr "Käytössä olevat ohjelmistolähteet"
+
+msgid "Packages & Repositories"
+msgstr "Paketit ja ohjelmistolähteet"
+
+msgid "No audio devices found"
+msgstr "Äänilaitteita ei löytynyt"
+
 msgid "No network devices found"
-msgstr "Verkko laitteita ei löytynyt"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 75
-msgid "Unknown Network Device"
-msgstr "Tuntematon verkko-laite"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 88
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 85
-msgid "USB"
-msgstr "USB"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 151
-# File: big-hardware-info/src/app/ui/views/network.py, line: 98
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 95
-msgid "PCIe"
-msgstr "PCIe"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 112
-msgid "Interface"
-msgstr "Käyttöliittymä"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 119
-msgid "MAC"
-msgstr "MAC"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 205
-msgid "IPv4"
-msgstr "IPv4"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 209
-msgid "IPv6"
-msgstr "IPv6"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/network.py, line: 241
+msgstr "Verkkolaitteita ei löytynyt"
+
 #, python-brace-format
 msgid "Virtual Networks ({count})"
 msgstr "Virtuaaliverkot ({count})"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 272
-msgid "Virtual"
-msgstr "Virtuaalinen"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 305
-msgid "Type:"
-msgstr "Tyyppi:"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 318
-msgid "Driver:"
-msgstr "Ohjain:"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 331
-msgid "MAC:"
-msgstr "MAC:"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 344
-msgid "IPv4:"
-msgstr "IPv4:"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 357
-msgid "IPv6:"
-msgstr "IPv6:"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 372
-msgid "Speed:"
-msgstr "Nope:"
-# 
-# File: big-hardware-info/src/app/ui/views/network.py, line: 385
-msgid "Bus ID:"
-msgstr "Bussin ID:"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 318
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 354
-# File: big-hardware-info/src/app/ui/views/network.py, line: 408
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 185
-msgid "Copy device info"
-msgstr "Kopioi laitetiedot"
-# 
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 52
-msgid "No audio information available"
-msgstr "Ei äänitietoja saatavilla."
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 1782
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 58
-msgid "No audio devices found"
-msgstr "Ei äänilaitteita löytynyt."
-# 
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 72
-msgid "Unknown Audio Device"
-msgstr "Tuntematon äänilaite"
-# 
-# File: big-hardware-info/src/app/ui/views/audio.py, line: 105
-msgid "Class ID"
-msgstr "Luokan tunnus"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 67
-msgid "No memory information available"
-msgstr "Ei muistutietoja saatavilla"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 88
-msgid "Total Memory:"
-msgstr "Kokonaismuisti:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 98
-msgid "Copy memory info"
-msgstr "Kopioi muistitiedot"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/disk.py, line: 103
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 120
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 423
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 462
-msgid "Used:"
-msgstr "Käytetty:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 140
-msgid "used"
-msgstr "käytetty"
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 262
-msgid "Capacity"
-msgstr "Kapasiteetti"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 152
-msgid "Modules"
-msgstr "Moduulit"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 154
-msgid "Slots"
-msgstr "Kolikkopelit"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 158
-msgid "Max Module Size"
-msgstr "Maksimi moduulin koko"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 162
-msgid "ECC"
-msgstr "ECC"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 232
-msgid "Memory Modules"
-msgstr "Muistimoduulit"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 296
-msgid "Volts"
-msgstr "Voltti"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 337
-msgid "Swap / ZRAM"
-msgstr "Vaihda / ZRAM"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 353
-msgid "Kernel Settings"
-msgstr "Ydinasetukset"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 359
-msgid "Swappiness"
-msgstr "Vaihtosuhde"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 360
-msgid "Cache Pressure"
-msgstr "Välimuistin paine"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 361
-msgid "ZSwap"
-msgstr "ZSwap"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 362
-msgid "Compressor"
-msgstr "Puristin"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 434
-msgid "Priority:"
-msgstr "Prioriteetti:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 436
-msgid "Compression:"
-msgstr "Pakkaus:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 438
-msgid "Device:"
-msgstr "Laite:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 469
-msgid "=== Memory ==="
-msgstr "=== Muisti ==="
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 461
-msgid "Total:"
-msgstr "Yhteensä:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 463
-msgid "Usage:"
-msgstr "Käyttö:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 473
-msgid "Capacity:"
-msgstr "Kapasiteetti:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 475
-msgid "Modules:"
-msgstr "Moduulit:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/memory.py, line: 477
-msgid "Slots:"
-msgstr "Kolikot:"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 49
-msgid "No GPU information available"
-msgstr "Ei GPU-tietoja saatavilla"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 61
-msgid "No GPU devices found"
-msgstr "Ei GPU-laitteita löytynyt."
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 104
-msgid "Unknown GPU"
-msgstr "Tuntematon GPU"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/gpu.py, line: 161
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 1596
-msgid "Shared"
-msgstr "Jaettu"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 144
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 301
-msgid "Video Memory"
-msgstr "Videomuisti"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 145
-msgid "Architecture"
-msgstr "Arkkitehtuuri"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 152
-msgid "Active Ports"
-msgstr "Aktiiviset portit"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 153
-msgid "Empty Ports"
-msgstr "Tyhjät portit"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 203
-msgid "Monitors"
-msgstr "Näytöt"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 211
-msgid "Monitor"
-msgstr "Näyttö"
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/ui/sections.py, line: 252
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 230
-msgid "Model"
-msgstr "Malli"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 232
-msgid "Refresh Rate"
-msgstr "Päivitystaajuus"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 234
-msgid "Diagonal"
-msgstr "Viisto"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 235
-msgid "Aspect Ratio"
-msgstr "Kuvasuhde"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 236
-msgid "DPI"
-msgstr "DPI"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 237
-msgid "Gamma"
-msgstr "Gamma"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 238
-msgid "Built Year"
-msgstr "Rakennusvuosi"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 239
-msgid "Max Resolution"
-msgstr "Maksimi resoluutio"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 240
-msgid "Min Resolution"
-msgstr "Minimiresoluutio"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 243
-msgid "Mapped"
-msgstr "Kartoitettu"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 270
-msgid "Advanced Information"
-msgstr "Edistynyt tieto"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 279
-msgid "Display Server"
-msgstr "Näyttöpalvelin"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 281
-msgid "Display"
-msgstr "Näyttö"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 282
-msgid "With"
-msgstr "Kanssa"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 284
-msgid "Driver Loaded"
-msgstr "Ohjain ladattu"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 285
-msgid "GPU"
-msgstr "GPU"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 296
-msgid "Compatibility"
-msgstr "Yhteensopivuus"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 298
-msgid "GLX Version"
-msgstr "GLX-versio"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 299
-msgid "Direct Render"
-msgstr "Suora renderointi"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 300
-msgid "Renderer"
-msgstr "Renderöijä"
-# 
-# File: big-hardware-info/src/app/ui/views/gpu.py, line: 314
-msgid "Device Type"
-msgstr "Laitetyyppi"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 39
-msgid "No disk information available"
-msgstr "Ei levyyn liittyvää tietoa saatavilla"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/disk.py, line: 69
-msgid "Total Storage:"
-msgstr "Kokonaisvarasto:"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 110
-msgid "Storage Devices"
-msgstr "Tallennuslaitteet"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 119
-msgid "Unknown Drive"
-msgstr "Tuntematon asema"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 160
-msgid "Lanes"
-msgstr "Kaistat"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 161
-msgid "Temp"
-msgstr "Lämpötila"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 202
-msgid "Mounted Partitions"
-msgstr "Liitetyt osiot"
-# 
-# File: big-hardware-info/src/app/ui/views/disk.py, line: 308
-msgid "Mounted at"
-msgstr "Liitetty kohdassa"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 43
-msgid "No CPU information available"
-msgstr "Ei CPU-tietoja saatavilla"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 71
-msgid "Copy CPU info"
-msgstr "Kopioi CPU-tiedot"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 88
-msgid "Cores"
-msgstr "Ytimet"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 90
-msgid "Bits"
-msgstr "Bitit"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 95
-msgid "Generation"
-msgstr "Sukupolvi"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 96
-msgid "Process"
-msgstr "Prosessi"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 97
-msgid "Built"
-msgstr "Rakennettu"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 99
-msgid "Scaling"
-msgstr "Skaalaus"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 184
-msgid "Cache"
-msgstr "Välimuisti"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 220
-msgid "Family"
-msgstr "Perhe"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 221
-msgid "Model ID"
-msgstr "Mallin tunnus"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 222
-msgid "Stepping"
-msgstr "Askeltaen"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 223
-msgid "Microcode"
-msgstr "Mikrokoodi"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 225
-msgid "Bogomips"
-msgstr "Bogomips"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 246
-msgid "Technical Details"
-msgstr "Tekniset tiedot"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 260
-msgid "Thread Speeds"
-msgstr "Lankanopeudet"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 272
-msgid "Thread"
-msgstr "Lanka"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 291
-msgid "CPU Flags"
-msgstr "CPU-liput"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 312
-msgid "CPU Vulnerabilities"
-msgstr "CPU-haavoittuvuudet"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 373
-msgid "=== Processor ==="
-msgstr "=== Prosessori ==="
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 369
-msgid "Model:"
-msgstr "Malli:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 373
-msgid "Cores/Threads:"
-msgstr "Ytimet/Threadit:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 375
-msgid "Architecture:"
-msgstr "Arkkitehtuuri:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 377
-msgid "Bits:"
-msgstr "Bitit:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 379
-msgid "Max Speed:"
-msgstr "Maksimi nopeus:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/views/cpu.py, line: 381
-msgid "L3 Cache:"
-msgstr "L3-välimuisti:"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 222
-msgid "About"
-msgstr "Tietoja"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 200
-msgid "Refresh hardware information (Ctrl+R)"
-msgstr "Päivitä laitetiedot (Ctrl+R)"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 206
-msgid "Collect restricted data (requires admin)"
-msgstr "Kerää rajoitettua tietoa (vaatii järjestelmänvalvojan oikeudet)"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 212
-msgid "Search..."
-msgstr "Etsi..."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 327
-msgid "Collecting hardware information..."
-msgstr "Kerätään laitetietoja..."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 395
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 868
-msgid "Opening in browser..."
-msgstr "Avaaminen selaimessa..."
-# 
-# File: src/big_hardware_info/ui/main_window.py, line: 985
-msgid "Copied:"
-msgstr "Kopioitu:"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 985
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 985
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 985
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 985
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 985
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 985
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 985
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 985
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 985
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 985
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 985
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 985
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 985
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 985
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 956
-msgid "Copied to clipboard"
-msgstr "Kopioitu leikepöydälle"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1171
-msgid "Requires Administrator"
-msgstr "Vaaditaan järjestelmänvalvojaa"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1178
-msgid "Click to run as administrator and show"
-msgstr "Napsauta suorittaaksesi järjestelmänvalvojana ja näyttääksesi"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1204
-msgid "Administrator Access Required"
-msgstr "Vaaditaan järjestelmänvalvojan pääsyä"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1207
-msgid ""
-"Some hardware information requires administrator privileges to access. Do you want to reload with "
-"elevated access?"
+
+msgid "No battery detected (Desktop system)"
+msgstr "Akkua ei havaittu (pöytäkone)"
+
+msgid "No Bluetooth devices detected"
+msgstr "Ei Bluetooth-laitteita havaittu"
+
+msgid "Connected Devices"
+msgstr "Yhdistetyt laitteet"
+
+#, python-brace-format
+msgid "USB Hubs & Controllers ({count})"
+msgstr "USB-hubit ja ohjaimet ({count})"
+
+msgid "No USB devices found"
+msgstr "USB-laitteita ei löytynyt"
+
+#, python-brace-format
+msgid "System USB Controllers ({count} device)"
+msgid_plural "System USB Controllers ({count} devices)"
+msgstr[0] "Järjestelmän USB-ohjaimet ({count} laite)"
+msgstr[1] "Järjestelmän USB-ohjaimet ({count} laitetta)"
+
+msgid "No PCI devices detected"
+msgstr "Ei PCI-laitteita havaittu"
+
+#, python-brace-format
+msgid "System Controllers & Bridges ({count} device)"
+msgid_plural "System Controllers & Bridges ({count} devices)"
+msgstr[0] "Järjestelmäohjaimet ja sillat ({count} laite)"
+msgstr[1] "Järjestelmäohjaimet ja sillat ({count} laitetta)"
+
+msgid "No webcams detected"
+msgstr "Ei verkkokameroita havaittu"
+
+msgid "No printers configured"
+msgstr "Tulostimia ei ole määritetty"
+
+msgid "Printing"
+msgstr "Tulostaa"
+
+msgid "Disabled"
+msgstr "Poistettu käytöstä"
+
+msgid "Idle"
+msgstr "Joutilas"
+
+msgid "Default"
+msgstr "Oletus"
+
+msgid "Printer Details"
+msgstr "Tulostimen tiedot"
+
+msgid "No sensor data available"
+msgstr "Anturitietoja ei ole saatavilla"
+
+msgid "System Temperatures"
+msgstr "Järjestelmän lämpötilat"
+
+msgid "Fan Speeds"
+msgstr "Tuulettimen nopeudet"
+
+msgid "Detailed Sensor Data (sensors)"
+msgstr "Yksityiskohtaiset anturitiedot (sensors)"
+
+msgid "No additional information available"
+msgstr "Ei lisätietoja saatavilla"
+
+msgid "Mounted on"
+msgstr "Liitospiste"
+
+msgid "Upload timed out. Please check your internet connection and try again."
 msgstr ""
-"Jotkin laitteistotiedot vaativat järjestelmänvalvojan oikeudet päästäkseen käsiksi. Haluatko ladata "
-"uudelleen korotetuilla oikeuksilla?"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 1211
-msgid "Reload as Admin"
-msgstr "Lataa uudelleen järjestelmänvalvojana"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 877
-msgid "Copy category data to clipboard"
-msgstr "Kopioi luokan tiedot leikepöydälle"
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 889
-msgid "No data to copy"
-msgstr "Ei tietoja kopioitavaksi."
-# 
-# File: big-hardware-info/src/app/ui/main_window.py, line: 903
-msgid "Data copied to clipboard"
-msgstr "Tieto kopioitu leikepöydälle"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 496
-msgid "Admin data collected successfully"
-msgstr "Ylläpitäjän tiedot kerätty onnistuneesti"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 501
-msgid "Failed to collect admin data"
-msgstr "Epäonnistui keräämään ylläpito tietoja"
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 392
-msgid "Admin Access Unavailable"
-msgstr "Ylläpito-oikeudet eivät ole käytettävissä."
-# 
-# File: big-hardware-info/src/big_hardware_info/ui/main_window.py, line: 393
-msgid "The pkexec command is not available on this system."
-msgstr "pkexec-komentoa ei ole saatavilla tässä järjestelmässä."
-# 
-# File: src/big_hardware_info/ui/main_window.py, line: 395
-msgid "OK"
-msgstr "OK"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 59
-msgid "=== AI Support Context ==="
-msgstr "=== AI-tuki Yhteys ==="
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 63
-msgid "Paste this below your problem description."
-msgstr "Liitä tämä ongelman kuvauksen alle."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 91
-msgid "[System]"
-msgstr "[System]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 118
-msgid "[Hardware]"
-msgstr "[Laite]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 143
-msgid "GPU:"
-msgstr "GPU:"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 143
-#, python-format
-msgid "GPU#%d:"
-msgstr "GPU#%d:"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 217
-msgid "[Network & Bluetooth]"
-msgstr "[Verkko & Bluetooth]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 248
-msgid "Wi-Fi"
-msgstr "Wi-Fi"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 250
-msgid "Ethernet"
-msgstr "Ethernet"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 291
-msgid "[Drivers]"
-msgstr "[Ohjaimet]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 307
-msgid "[PCI Bus — lspci]"
-msgstr "[PCI-väylä — lspci]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 311
-msgid "[USB Bus — lsusb]"
-msgstr "[USB-väylä — lsusb]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 325
-msgid "[Recent Errors — dmesg]"
-msgstr "[Viimeisimmät virheet — dmesg]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_context.py, line: 330
-msgid "[Recent Errors — journal]"
-msgstr "[Viimeisimmät virheet — päiväkirja]"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 42
-msgid "Network & Bluetooth"
-msgstr "Verkko ja Bluetooth"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 43
-msgid "Wi-Fi, Ethernet, Bluetooth pairing/audio."
-msgstr "Wi-Fi, Ethernet, Bluetooth-paritus/ääni."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 47
-msgid "Graphics & Display"
-msgstr "Grafiikka ja näyttö"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 48
-msgid "GPU drivers, hybrid graphics, scaling, multi-monitor."
-msgstr "GPU-ohjaimet, hybridigrafiikka, skaalaus, moninäyttö."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 53
-msgid "Sound, microphone, PipeWire/PulseAudio."
-msgstr "Ääni, mikrofoni, PipeWire/PulseAudio."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 57
-msgid "Power & Thermals"
-msgstr "Teho ja lämpötilat"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 58
-msgid "Suspend/hibernate, battery, fan, overheating."
-msgstr "Keskeytä/horrosta, akku, tuuletin, ylikuumeneminen."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 62
-msgid "System & Packages"
-msgstr "Järjestelmä ja paketit"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 63
-msgid "Boot, package manager, broken updates, rollback, disk space."
-msgstr "Käynnistys, pakettien hallinta, rikkoutuneet päivitykset, palautus, levytila."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 67
-msgid "Peripherals"
-msgstr "Lisälaitteet"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 68
-msgid "Webcam, touchpad, printer, scanner, USB."
-msgstr "Web-kamera, kosketuslevy, tulostin, skanneri, USB."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 72
-msgid "Performance"
-msgstr "Suorituskyky"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 73
-msgid "Lag, high load, slow boot, wake-up sources."
-msgstr "Viive, korkea kuormitus, hidas käynnistys, herätyslähteet."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 77
-msgid "Other"
-msgstr "Muut"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 78
-msgid "Apps, Flatpak, generic problem with full snapshot."
-msgstr "Sovellukset, Flatpak, yleinen ongelma täydellisen kuvakaappauksen kanssa."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 281
-msgid "Wi-Fi unstable / drops"
-msgstr "Wi-Fi epävakaa / katkeaa"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 282
-msgid "Disconnects, slow, missing networks, 5 GHz absent"
-msgstr "Katkaisut, hidas, puuttuvat verkot, 5 GHz poissa"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 298
-msgid "Wi-Fi gone after suspend"
-msgstr "Wi-Fi katosi lepotilasta jälkeen"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 299
-msgid "NIC disappears until reboot after sleep/resume"
-msgstr "NIC katoaa, kunnes käynnistetään uudelleen nukkumisen/jatkamisen jälkeen."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 315
-msgid "Ethernet no link / slow"
-msgstr "Ethernet ei yhteyttä / hidas"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 316
-msgid "Cable connected but no IP, wrong speed, or down on boot"
-msgstr "Kaapeli kytketty, mutta ei IP-osoitetta, väärä nopeus tai ei toimi käynnistyksessä."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 337
-msgid "Bluetooth audio cuts / mic missing"
-msgstr "Bluetooth-ääni katkeaa / mikrofoni puuttuu"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 338
-msgid "Headphone stutters, no A2DP, mic profile absent"
-msgstr "Kuulokkeet nykii, ei A2DP:tä, mikrofoniprofiili puuttuu"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 355
-msgid "Bluetooth pairing / detection"
-msgstr "Bluetooth-paritus / havaitseminen"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 356
-msgid "Adapter missing, won't pair, won't reconnect"
-msgstr "Sovitin puuttuu, ei yhdisty, ei yhdistä uudelleen"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 383
-msgid "Hybrid GPU / wrong renderer"
-msgstr "Hybrid GPU / väärä renderöijä"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 384
-msgid "App uses iGPU, dGPU stays on, external monitor blank"
-msgstr "Sovellus käyttää iGPU:ta, dGPU pysyy päällä, ulkoinen näyttö tyhjää."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 400
-msgid "Tearing / flicker (Wayland or X11)"
-msgstr "Repekkäys / vilkkuminen (Wayland tai X11)"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 401
-msgid "Visible tearing, black flashes, scroll judder"
-msgstr "Näkyvä repeily, mustat välähdykset, vierityksen nykiminen"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 417
-msgid "Fractional scaling / HiDPI"
-msgstr "Osittainen skaalaus / HiDPI"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 418
-msgid "Blurry apps, 60Hz cap, cursor flicker, XWayland tiny"
-msgstr "Sumeet sovellukset, 60Hz raja, osoittimen vilkkuminen, XWayland pieni"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 437
-msgid "External monitor / refresh rate"
-msgstr "Ulkoisen näytön / päivitystaajuus"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 438
-msgid "Not detected, stuck 60 Hz, no HDR, DP MST"
-msgstr "Ei havaittu, jumissa 60 Hz, ei HDR, DP MST"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 453
-msgid "Blurry / bad fonts"
-msgstr "Sumeat / huonot fontit"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 454
-msgid "Soft Wayland fonts, wrong subpixel, Electron blurry"
-msgstr "Pehmeät Wayland-fontit, väärä alipikseli, Electron-häilyvä"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 469
-msgid "VRR / FreeSync / G-Sync"
-msgstr "VRR / FreeSync / G-Sync"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 470
-msgid "Adaptive sync not engaging or flickering"
-msgstr "Mukautuva synkronointi ei aktivoidu tai vilkkuu."
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 492
-msgid "No sound / wrong output"
-msgstr "Ei ääntä / väärä ulostulo"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 493
-msgid "Silent speakers, HDMI silent, profile won't switch"
-msgstr "Hiljaiset kaiuttimet, HDMI hiljainen, profiilia ei vaihdeta"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 509
-msgid "Microphone not working"
-msgstr "Mikrofoni ei toimi"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 510
-msgid "No detection, low gain, app-specific mute"
-msgstr "Ei havaintoa, matala vahvistus, sovelluskohtainen mykistys"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 525
-msgid "Crackling / underrun"
-msgstr "Räjähdys / alikäyttö"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 526
-msgid "Pops under load, USB DAC stutters, BT coexistence"
-msgstr "Pops kuormituksessa, USB DAC nykii, BT-yhteensopivuus"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 544
-msgid "Suspend wakes alone / black screen"
-msgstr "Suspend herää yksin / musta näyttö"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 545
-msgid "Instant wake, won't sleep, blank on resume"
-msgstr "Välitön herätys, ei nuku, tyhjää jatkossa"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 561
-msgid "Hibernate fails / no resume"
-msgstr "Hibernate epäonnistuu / ei jatka"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 562
-msgid "Won't enter, IO error, or session lost on boot"
-msgstr "Ei käynnisty, IO-virhe tai istunto kadonnut käynnistyksessä"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 583
-msgid "Battery drain / charging"
-msgstr "Akkukesto / lataus"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 584
-msgid "Fast drain, charge limit ignored, ppd vs TLP"
-msgstr "Nopea tyhjennys, latausraja ohitettu, ppd vs TLP"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 602
-msgid "Overheating / fan / throttle"
-msgstr "Ylikuumeneminen / tuuletin / rajoitus"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 603
-msgid "High temps, loud fan, shutdown under load"
-msgstr "Korkeat lämpötilat, kova tuuletin, sammuminen kuormituksen alla"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 626
-msgid "pacman keyring / signature error"
-msgstr "pacman-avaimen rengas / allekirjoitusvirhe"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 627
-msgid "Invalid sig, unknown key, after long no-update"
-msgstr "Virheellinen allekirjoitus, tuntematon avain, pitkän päivityksen jälkeen"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 647
-msgid "Dependency conflict / broken update"
-msgstr "Riippuvuuskonflikti / rikki mennyt päivitys"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 648
-msgid "Refuses upgrade, partial state, held packages"
-msgstr "Kieltäytyy päivityksestä, osittainen tila, pidätetyt paketit"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 664
-msgid "Boot fails / emergency shell / GRUB"
-msgstr "Käynnistys epäonnistuu / hätäkuori / GRUB"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 665
-msgid "Won't boot, drops to shell, GRUB rescue, panic"
-msgstr "Ei käynnisty, putoaa shelliin, GRUB-pelastus, paniikki"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 685
-msgid "Broken after update / rollback"
-msgstr "Rikki päivityksen / palautuksen jälkeen"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 686
-msgid "Find regressing package, downgrade, snapper rollback"
-msgstr "Etsi regressio-paketti, alenna, snapper-palautus"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 707
-msgid "Disk full / root partition"
-msgstr "Levy täynnä / juuriosio"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 708
-msgid "No space, package cache huge, snapshots eat space"
-msgstr "Ei tilaa, pakettivälimuisti valtava, tilannekuvat vievät tilaa"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 730
-msgid "Webcam not detected / black"
-msgstr "Webkameraa ei havaittu / musta"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 731
-msgid "No /dev/video, IPU6 stack needed, dark image"
-msgstr "Ei /dev/video, IPU6-pino tarvitaan, tumma kuva"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 746
-msgid "Touchpad / gestures"
-msgstr "Kosketuslevy / eleet"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 747
-msgid "No gestures, wrong driver, palm rejection bad"
-msgstr "Ei eleitä, väärä ohjain, kämmenen hylkääminen huono"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 762
-msgid "Printer / scanner"
-msgstr "Tulostin / skanneri"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 763
-msgid "Not detected, queue stuck, IPP-everywhere fails"
-msgstr "Ei havaittu, jonotus jumissa, IPP-kai everywhere epäonnistuu"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 781
-msgid "System lag / high load"
-msgstr "Järjestelmän viive / korkea kuormitus"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 782
-msgid "UI stutter, CPU peg, swap thrash, OOM"
-msgstr "Käyttöliittymän nykiminen, CPU:n ylikuormitus, vaihto-levyn ylikuormitus, OOM"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 797
-msgid "Slow boot"
-msgstr "Hidas käynnistys"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 798
-msgid "Long boot, service stalls, fsck every time"
-msgstr "Pitkä käynnistys, palvelu jumittuu, fsck joka kerta"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 818
-msgid "Flatpak / Snap app issue"
-msgstr "Flatpak / Snap -sovellusongelma"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 819
-msgid "Won't launch, no perms, wrong theme, no GPU"
-msgstr "Ei käynnisty, ei oikeuksia, väärä teema, ei GPU:ta"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 836
-msgid "Generic issue (full snapshot)"
-msgstr "Yleinen ongelma (täysi kuva)"
-# 
-# File: big-hardware-info/src/big_hardware_info/utils/ai_prompts.py, line: 837
-msgid "Anything not covered — includes full report"
-msgstr "Mikään ei ole katettu - sisältää täydellisen raportin"
-# 
-# File: big-hardware-info/src/app/__init__.py, line: 123
+"Lähetys aikakatkaistiin. Tarkista internet-yhteytesi ja yritä uudelleen."
+
+msgid "The curl command was not found. Please install curl."
+msgstr "curl-komentoa ei löytynyt. Asenna curl."
+
+msgid "Failed to upload the file. Please check your internet connection."
+msgstr "Tiedoston lähettäminen epäonnistui. Tarkista internet-yhteytesi."
+
+msgid "The server did not return a valid URL. Please try again."
+msgstr "Palvelin ei palauttanut kelvollista URL-osoitetta. Yritä uudelleen."
+
+msgid ""
+"The filebin.net service is temporarily under maintenance. Please try again "
+"in a few minutes or use the HTML export option."
+msgstr ""
+"filebin.net-palvelu on tilapäisesti huollossa. Yritä uudelleen muutaman "
+"minuutin kuluttua tai käytä HTML-vientiä."
+
+msgid ""
+"The filebin.net server is temporarily unavailable. Please try again later or "
+"use the HTML export option."
+msgstr ""
+"filebin.net-palvelin ei ole tällä hetkellä käytettävissä. Yritä myöhemmin "
+"uudelleen tai käytä HTML-vientivaihtoehtoa."
+
+msgid ""
+"The filebin.net server returned an unexpected response. Please try again "
+"later or use the HTML export option."
+msgstr ""
+"filebin.net-palvelin palautti odottamattoman vastauksen. Yritä myöhemmin "
+"uudelleen tai käytä HTML-vientivaihtoehtoa."
+
+#, python-brace-format
+msgid "{label}:"
+msgstr "{label}:"
+
+msgid ""
+"Upload the hardware report, without serial numbers, MAC or IP addresses, to "
+"filebin.net and print its link"
+msgstr ""
+"Lähetä laitteistoraportti ilman sarjanumeroita sekä MAC- ja IP-osoitteita "
+"palveluun filebin.net ja tulosta sen linkki"
+
+msgid ""
+"Save the hardware report, without serial numbers, MAC or IP addresses, to "
+"FILE"
+msgstr ""
+"Tallenna laitteistoraportti ilman sarjanumeroita sekä MAC- ja IP-osoitteita "
+"tiedostoon TIEDOSTO"
+
+msgid "FILE"
+msgstr "TIEDOSTO"
+
 msgid ""
 "View detailed hardware information and share diagnostic reports.\n"
 "\n"
-"Collect comprehensive system data including CPU, GPU, memory, storage, network, and more. Export "
-"reports to HTML or share online."
+"Collect comprehensive system data including CPU, GPU, memory, storage, "
+"network, and more. Export reports to HTML or share online."
 msgstr ""
 "Näytä yksityiskohtaiset laitteistotiedot ja jaa diagnostiikkaraportit.\n"
 "\n"
-"Kerää kattavat järjestelmätiedot, mukaan lukien CPU, GPU, muisti, tallennustila, verkko ja paljon "
-"muuta. Vie raportit HTML-muodossa tai jaa verkossa."
-# 
-# File: big-hardware-info/src/app/__init__.py, line: 140
+"Kerää kattavat järjestelmätiedot, mukaan lukien CPU, GPU, muisti, "
+"tallennustila, verkko ja paljon muuta. Vie raportit HTML-muodossa tai jaa "
+"verkossa."
+
 msgid "Special Thanks"
-msgstr "Erityiset kiitokset"
-# 
-# File: big-hardware-info/src/app/__init__.py, line: 145
-msgid "translator-credits"
-msgstr "kääntäjä-tekstit"
-# 
-# File: big-hardware-info/src/big_hardware_info/__init__.py, line: 102
+msgstr "Erityiskiitokset"
+
 #, python-brace-format
 msgid ""
-"<p>Big Hardware Info {version} - Complete Rewrite:</p><ul><li>Comprehensive hardware "
-"detection</li><li>Export to HTML with modern design</li><li>Online sharing via "
-"filebin.net</li><li>Syntax highlighting for system files</li><li>USB/PCIe device "
-"distinction</li></ul>"
+"<p>Big Hardware Info {version} - Complete Rewrite:</p><ul><li>Comprehensive "
+"hardware detection</li><li>Export to HTML with modern design</li><li>Online "
+"sharing via filebin.net</li><li>Syntax highlighting for system files</"
+"li><li>USB/PCIe device distinction</li></ul>"
 msgstr ""
-"<p>Suuri laitteistotieto {version} - Täydellinen uudelleenkirjoitus:</p><ul><li>Yksityiskohtainen "
-"laitteistotunnistus</li><li>Vienti HTML-muotoon modernilla suunnittelulla</li><li>Verkkojakaminen "
-"filebin.netin kautta</li><li>Syntaksin korostus järjestelmätiedostoille</li><li>USB/PCIe-laitteiden "
-"erottelu</li></ul>"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 54
-msgid "Hardware Report"
-msgstr "Laiteraportti"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 57
-msgid "Search sections..."
-msgstr "Etsi osiot..."
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 58
-msgid "Generated:"
-msgstr "Luotu:"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 59
-msgid "Visit BigLinux website"
-msgstr "Vieraile BigLinux-verkkosivustolla"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 1439
+"<p>Big Hardware Info {version} – täysin uudelleen kirjoitettu:</"
+"p><ul><li>Kattava laitteistotunnistus</li><li>Vienti HTML-muotoon modernilla "
+"ulkoasulla</li><li>Jakaminen verkossa filebin.netin kautta</li><li>Syntaksin "
+"korostus järjestelmätiedostoille</li><li>USB- ja PCIe-laitteiden erottelu</"
+"li></ul>"
+
+msgid "Summary"
+msgstr "Yhteenveto"
+
+msgid "AI Help"
+msgstr "Tekoälyapu"
+
+msgid "Processor"
+msgstr "Prosessori"
+
+msgid "Graphics"
+msgstr "Grafiikka"
+
+msgid "Webcams"
+msgstr "Verkkokamerat"
+
+msgid "Motherboard"
+msgstr "Emolevy"
+
+msgid "Memory"
+msgstr "Muisti"
+
+msgid "Storage"
+msgstr "Tallennustila"
+
+msgid "USB Components"
+msgstr "USB-komponentit"
+
+msgid "PCI Devices"
+msgstr "PCI-laitteet"
+
+msgid "Printers"
+msgstr "Tulostimet"
+
+msgid "Sensors"
+msgstr "Anturit"
+
+msgid "More Info"
+msgstr "Lisätietoja"
+
+msgid "Unknown Device"
+msgstr "Tuntematon laite"
+
+msgid "Category"
+msgstr "Kategoria"
+
+msgid "Driver"
+msgstr "Ohjain"
+
+msgid "Class ID"
+msgstr "Luokan tunnus"
+
+msgid "Bus ID"
+msgstr "Väylän tunnus"
+
+msgid "Chip ID"
+msgstr "Sirun tunnus"
+
+msgid "Rev"
+msgstr "Revisio"
+
 #, python-format
-msgid ""
-"%(n)d ready prompts for common Linux desktop issues. Open the list, copy one, paste into your "
-"chatbot. Replies in %(lang)s; MAC, IP, UUID, serial and hostname are removed before sharing."
-msgstr ""
-"%(n)d valmista kehotetta yleisiin Linux-työpöytäongelmiin. Avaa lista, kopioi yksi, liitä se "
-"chatbotillesi. Vastaukset kielellä %(lang)s; MAC, IP, UUID, sarjanumero ja isäntänimi on poistettu "
-"ennen jakamista."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 1449
-msgid "Copied"
-msgstr "Kopioitu"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 1449
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 1105
-msgid "No graphics devices found"
-msgstr "Ei grafiikkalaitteita löytynyt"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 1459
-msgid "No storage drives found"
-msgstr "Ei tallennuslevyjä löytynyt"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 1615
-msgid "Disk Partitions"
-msgstr "Levyosiot"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 1840
-msgid "No network interfaces found"
-msgstr "Verkko-osoitteita ei löytynyt"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2054
-msgid "No Bluetooth devices found"
-msgstr "Ei Bluetooth-laitteita löytynyt."
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2215
-msgid "No PCI devices found"
-msgstr "Ei PCI-laitteita löytynyt"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2334
-msgid "No webcams found"
-msgstr "Ei verkkokameroita löytynyt."
-# 
-# #-#-#-#-#  big-hardware-info.pot (big-hardware-info)  #-#-#-#-#
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2479
-# File: big-hardware-info/src/app/ui/sections.py, line: 359
-msgid "No sensors detected"
-msgstr "Ei antureita havaittu"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2599
-msgid "Package Repositories"
-msgstr "Pakettivarastot"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2607
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2609
+msgid "%(cores)s cores, %(threads)s threads"
+msgstr "%(cores)s ydintä, %(threads)s säiettä"
+
+#, python-format
+msgid "%(base)s/%(boost)s MHz (base/boost)"
+msgstr "%(base)s/%(boost)s MHz (perus/turbo)"
+
+#, python-format
+msgid "Max: %s MHz"
+msgstr "Maks.: %s MHz"
+
+msgid "Cores"
+msgstr "Ytimet"
+
+msgid "Architecture"
+msgstr "Arkkitehtuuri"
+
+msgid "Bits"
+msgstr "Bitit"
+
+msgid "Speed"
+msgstr "Nopeus"
+
+msgid "Generation"
+msgstr "Sukupolvi"
+
+msgid "Process"
+msgstr "Valmistusprosessi"
+
+msgid "Built"
+msgstr "Valmistettu"
+
+msgid "Scaling"
+msgstr "Skaalaus"
+
+msgid "Type"
+msgstr "Tyyppi"
+
+msgid "Family"
+msgstr "Perhe"
+
+msgid "Model ID"
+msgstr "Mallin tunnus"
+
+msgid "Stepping"
+msgstr "Stepping"
+
+msgid "Microcode"
+msgstr "Mikrokoodi"
+
+msgid "Shared"
+msgstr "Jaettu"
+
+msgid "Vendor"
+msgstr "Toimittaja"
+
+msgid "Driver Version"
+msgstr "Ohjaimen versio"
+
+msgid "Video Memory"
+msgstr "Videomuisti"
+
+msgid "Active Ports"
+msgstr "Aktiiviset portit"
+
+msgid "Empty Ports"
+msgstr "Tyhjät portit"
+
+msgid "Monitor"
+msgstr "Näyttö"
+
+msgid "Model"
+msgstr "Malli"
+
+msgid "Resolution"
+msgstr "Resoluutio"
+
+msgid "Refresh Rate"
+msgstr "Päivitystaajuus"
+
+msgid "Diagonal"
+msgstr "Lävistäjä"
+
+msgid "Aspect Ratio"
+msgstr "Kuvasuhde"
+
+msgid "Gamma"
+msgstr "Gamma"
+
+msgid "Built Year"
+msgstr "Valmistusvuosi"
+
+msgid "Max Resolution"
+msgstr "Suurin resoluutio"
+
+msgid "Min Resolution"
+msgstr "Pienin resoluutio"
+
+msgid "Serial"
+msgstr "Sarjanumero"
+
+msgid "Mapped"
+msgstr "Ulostulo"
+
+msgid "Version"
+msgstr "Versio"
+
+msgid "Layers"
+msgstr "Kerrokset"
+
+msgid "Device"
+msgstr "Laite"
+
+msgid "Device Type"
+msgstr "Laitetyyppi"
+
+msgid "Display Server"
+msgstr "Näyttöpalvelin"
+
+msgid "With"
+msgstr "Rinnalla"
+
+msgid "Compositor"
+msgstr "Koostaja"
+
+msgid "Driver Loaded"
+msgstr "Ohjain ladattu"
+
+msgid "Compatibility"
+msgstr "Yhteensopivuus"
+
+msgid "GLX Version"
+msgstr "GLX-versio"
+
+msgid "Direct Render"
+msgstr "Suora renderöinti"
+
+msgid "Renderer"
+msgstr "Renderöijä"
+
+msgid "Platforms"
+msgstr "Alustat"
+
+msgid "Capacity"
+msgstr "Kapasiteetti"
+
+msgid "Modules"
+msgstr "Moduulit"
+
+msgid "Slots"
+msgstr "Paikat"
+
+msgid "Max Module Size"
+msgstr "Suurin moduulikoko"
+
+#, python-format
+msgid "%(actual)s (Spec: %(spec)s)"
+msgstr "%(actual)s (nimellinen: %(spec)s)"
+
+msgid "Unknown"
+msgstr "Tuntematon"
+
+msgid "Slot"
+msgstr "Paikka"
+
+msgid "Volts"
+msgstr "Voltit"
+
+msgid "Manufacturer"
+msgstr "Valmistaja"
+
+msgid "Part Number"
+msgstr "Osanumero"
+
+msgid "Swappiness"
+msgstr "Swappiness"
+
+msgid "Cache Pressure"
+msgstr "Välimuistin paine"
+
+msgid "ZSwap"
+msgstr "ZSwap"
+
+msgid "Compressor"
+msgstr "Pakkausalgoritmi"
+
+msgid "Swap"
+msgstr "Sivutustila"
+
+msgid "Priority"
+msgstr "Prioriteetti"
+
+msgid "Compression"
+msgstr "Pakkaus"
+
+msgid "Lanes"
+msgstr "Kaistat"
+
+msgid "Temp"
+msgstr "Lämpötila"
+
+msgid "Firmware"
+msgstr "Laiteohjelmisto"
+
+msgid "Hostname"
+msgstr "Isäntänimi"
+
+msgid "Window Manager"
+msgstr "Ikkunanhallinta"
+
+msgid "Shell"
+msgstr "Kuori"
+
+msgid "Init System"
+msgstr "Init-järjestelmä"
+
+msgid "Session Type"
+msgstr "Istuntotyyppi"
+
+msgid "Display Manager"
+msgstr "Näyttöhallinta"
+
+msgid "Processes"
+msgstr "Prosessit"
+
+msgid "Packages"
+msgstr "Paketit"
+
+msgid "CPU Usage"
+msgstr "CPU-käyttö"
+
+msgid "BIOS Vendor"
+msgstr "BIOS-toimittaja"
+
+msgid "BIOS Version"
+msgstr "BIOS-versio"
+
+msgid "BIOS Date"
+msgstr "BIOS-päivämäärä"
+
+msgid "Board Serial"
+msgstr "Emolevyn sarjanumero"
+
+msgid "Charging"
+msgstr "Latautuu"
+
+msgid "Discharging"
+msgstr "Purkautuu"
+
+msgid "Full"
+msgstr "Täynnä"
+
+msgid "Not charging"
+msgstr "Ei lataudu"
+
+msgid "Condition"
+msgstr "Kunto"
+
+msgid "Cycles"
+msgstr "Lataussyklit"
+
+msgid "Voltage"
+msgstr "Jännite"
+
+msgid "Min Voltage"
+msgstr "Vähimmäisjännite"
+
+msgid "Unknown Audio Device"
+msgstr "Tuntematon äänilaite"
+
+msgid "Unknown Network Device"
+msgstr "Tuntematon verkkolaite"
+
+msgid "Interface"
+msgstr "Liitäntä"
+
+msgid "Unknown Bluetooth Device"
+msgstr "Tuntematon Bluetooth-laite"
+
+msgid "Class"
+msgstr "Luokka"
+
+msgid "Mode"
+msgstr "Tila"
+
+msgid "Ports"
+msgstr "Portit"
+
+msgid "Power"
+msgstr "Virrankulutus"
+
+msgid "Device ID"
+msgstr "Laitteen tunnus"
+
+msgid "Bus"
+msgstr "Väylä"
+
+msgid "Format"
+msgstr "Muoto"
+
+msgid "Colorspace"
+msgstr "Väriavaruus"
+
+msgid "Max FPS"
+msgstr "Suurin FPS"
+
 msgid "No SDIO devices detected"
-msgstr "SDIO-laitteita ei havaittu."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2635
+msgstr "SDIO-laitteita ei havaittu"
+
 msgid "SDIO"
 msgstr "SDIO"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2665
+
 msgid "Mhwd driver"
 msgstr "Mhwd-ohjain"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2667
+
 msgid "Mhwd kernel"
 msgstr "Mhwd-ydin"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2672
+
 msgid "Cmdline"
 msgstr "Komentorivi"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2687
+
 msgid "ACPI Interrupts"
 msgstr "ACPI-keskeytykset"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2693
+
 msgid "dmesg (errors)"
 msgstr "dmesg (virheet)"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/html_generator.py, line: 2697
+
 msgid "journalctl (errors)"
 msgstr "journalctl (virheet)"
-# 
-# File: big-hardware-info/src/app/export/html_generator.py, line: 2675
-msgid "No additional information available"
-msgstr "Ei lisätietoja saatavilla"
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 54
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 116
-msgid ""
-"The filebin.net service is temporarily under maintenance. Please try again in a few minutes or use "
-"the HTML export option."
+
+msgid "Collecting Administrator Data"
+msgstr "Kerätään pääkäyttäjän oikeuksia vaativia tietoja"
+
+msgid "Reading the hardware details only the administrator can see..."
+msgstr "Luetaan laitteistotietoja, jotka vain järjestelmänvalvoja näkee..."
+
+msgid "Hide"
+msgstr "Piilota"
+
+msgid "Failed to collect admin data"
 msgstr ""
-"filebin.net -palvelu on tilapäisesti huollossa. Yritä uudelleen muutaman minuutin kuluttua tai "
-"käytä HTML-vientivaihtoehtoa."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 61
+"Järjestelmänvalvojan oikeuksia vaativien tietojen kerääminen epäonnistui"
+
+msgid "Could not collect the data that needs administrator access."
+msgstr "Järjestelmänvalvojan oikeuksia vaativia tietoja ei voitu kerätä."
+
+msgid "Close"
+msgstr "Sulje"
+
+msgid "Admin Access Unavailable"
+msgstr "Järjestelmänvalvojan oikeudet eivät ole käytettävissä"
+
+msgid "The pkexec command is not available on this system."
+msgstr "pkexec-komentoa ei ole saatavilla tässä järjestelmässä."
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Copy to clipboard"
+msgstr "Kopioi leikepöydälle"
+
+msgid "Copied to clipboard"
+msgstr "Kopioitu leikepöydälle"
+
+msgid "Copy device info"
+msgstr "Kopioi laitetiedot"
+
+msgid "Share Report Online"
+msgstr "Jaa raportti verkossa"
+
 msgid ""
-"The filebin.net server is temporarily unavailable. Please try again later or use the HTML export "
-"option."
+"Your hardware report will be uploaded to filebin.net, a public file hosting "
+"service.\n"
+"\n"
+"The generated link will be publicly accessible for 6 days."
 msgstr ""
-"filebin.net-palvelin ei ole tällä hetkellä käytettävissä. Yritä myöhemmin uudelleen tai käytä "
-"HTML-vientivaihtoehtoa."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 68
-msgid "Failed to upload the file. Please check your internet connection."
-msgstr "Tiedoston lataaminen epäonnistui. Tarkista internet-yhteytesi."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 106
-msgid "The server did not return a valid URL. Please try again."
-msgstr "Palvelin ei palauttanut voimassa olevaa URL-osoitetta. Yritä uudelleen."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 121
+"Laitteistoraporttisi lähetetään filebin.net-palveluun, joka on julkinen "
+"tiedostojen jakopalvelu.\n"
+"\n"
+"Luotu linkki on julkisesti saatavilla 6 päivän ajan."
+
+msgid "Export Hardware Report"
+msgstr "Vie laitteistoraportti"
+
+msgid "Your hardware report will be saved as an HTML file."
+msgstr "Laitteistoraporttisi tallennetaan HTML-tiedostona."
+
 msgid ""
-"The filebin.net server returned an unexpected response. Please try again later or use the HTML "
-"export option."
+"Sensitive data (serial numbers, MAC addresses) can be included. For privacy, "
+"it's recommended to exclude them when sharing."
 msgstr ""
-"filebin.net-palvelin palautti odottamattoman vastauksen. Yritä myöhemmin uudelleen tai käytä "
-"HTML-vientivaihtoehtoa."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 137
-msgid "Invalid response from server. Please try again."
-msgstr "Virheellinen vastaus palvelimelta. Yritä uudelleen."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 143
-msgid "Upload timed out. Please check your internet connection and try again."
-msgstr "Lähetys aikakatkaistiin. Tarkista internet-yhteytesi ja yritä uudelleen."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 148
-msgid "The curl command was not found. Please install curl."
-msgstr "Curl-komentoa ei löytynyt. Asenna curl."
-# 
-# File: big-hardware-info/src/big_hardware_info/export/uploader.py, line: 154
-msgid "Upload error: {}"
-msgstr "Lähetysvirhe: {}"
+"Arkaluonteiset tiedot (sarjanumerot, MAC-osoitteet) voidaan sisällyttää. "
+"Yksityisyyden vuoksi ne kannattaa jättää pois jaettaessa."
+
+msgid "Include sensitive information"
+msgstr "Sisällytä arkaluonteiset tiedot"
+
+msgid "Cancel"
+msgstr "Peruuta"
+
+msgid "Share"
+msgstr "Jaa"
+
+msgid "Export"
+msgstr "Vie"
+
+msgid "HTML files"
+msgstr "HTML-tiedostot"
+
+msgid "Uploading Report"
+msgstr "Lähetetään raporttia"
+
+msgid "Generating and uploading your hardware report..."
+msgstr "Luodaan ja lähetetään laitteistoraporttiasi..."
+
+msgid "Nothing Was Shared"
+msgstr "Mitään ei jaettu"
+
+msgid "Report Uploaded Successfully"
+msgstr "Raportti lähetetty onnistuneesti"
+
+msgid "Your report has been uploaded. The link is available for 6 days."
+msgstr "Raporttisi on lähetetty. Linkki on voimassa 6 päivää."
+
+msgid "Copy URL to clipboard"
+msgstr "Kopioi URL-osoite leikepöydälle"
+
+msgid "Tip: Click the copy button or select the URL to copy it."
+msgstr ""
+"Vinkki: kopioi URL-osoite napsauttamalla kopiointipainiketta tai "
+"valitsemalla se."
+
+msgid "Open in Browser"
+msgstr "Avaa selaimessa"
+
+msgid "Upload Failed"
+msgstr "Lähetys epäonnistui"
+
+msgid ""
+"Could not upload the report:\n"
+"\n"
+msgstr ""
+"Raporttia ei voitu lähettää:\n"
+"\n"
+
+msgid "Exporting Report"
+msgstr "Viedään raporttia"
+
+msgid "Collecting the hardware data and writing the report..."
+msgstr "Kerätään laitteistotietoja ja kirjoitetaan raporttia..."
+
+msgid "Export Failed"
+msgstr "Vienti epäonnistui"
+
+msgid ""
+"Could not export the report:\n"
+"\n"
+msgstr ""
+"Raporttia ei voitu viedä:\n"
+"\n"
+
+msgid "Report Exported"
+msgstr "Raportti viety"
+
+msgid ""
+"Report saved successfully to:\n"
+"\n"
+msgstr ""
+"Raportti tallennettiin sijaintiin:\n"
+"\n"
+
+#, python-format
+msgid "About %s"
+msgstr "Tietoja sovelluksesta %s"
+
+msgid "Categories"
+msgstr "Kategoriat"
+
+msgid "Refresh hardware information (Ctrl+R)"
+msgstr "Päivitä laitteistotiedot (Ctrl+R)"
+
+msgid "Collect restricted data (requires admin)"
+msgstr "Kerää rajoitettua tietoa (vaatii järjestelmänvalvojan oikeudet)"
+
+msgid "Search..."
+msgstr "Etsi..."
+
+msgid "Export Report"
+msgstr "Vie raportti"
+
+msgid "Share Online"
+msgstr "Jaa verkossa"
+
+msgid "About"
+msgstr "Tietoja"
+
+msgid "Main Menu"
+msgstr "Päävalikko"
+
+msgid "Collecting hardware information..."
+msgstr "Kerätään laitteistotietoja..."
+
+msgid "Could not collect hardware information"
+msgstr "Laitteistotietoja ei voitu kerätä"
+
+msgid "Failed to open browser"
+msgstr "Selaimen avaaminen epäonnistui"
+
+msgid "Requires Administrator"
+msgstr "Vaatii järjestelmänvalvojan oikeudet"
+
+#, python-brace-format
+msgid "Click to run as administrator and show {field}"
+msgstr "Napsauta, niin {field} näytetään järjestelmänvalvojan oikeuksin"
+
+msgid "Administrator Access Required"
+msgstr "Järjestelmänvalvojan oikeudet vaaditaan"
+
+msgid ""
+"Some hardware information requires administrator privileges to access. Do "
+"you want to reload with elevated access?"
+msgstr ""
+"Joidenkin laitteistotietojen lukeminen vaatii järjestelmänvalvojan oikeudet. "
+"Haluatko ladata tiedot uudelleen korotetuilla oikeuksilla?"
+
+msgid "Reload as Admin"
+msgstr "Lataa uudelleen järjestelmänvalvojana"
+
+msgid "Copy category data to clipboard"
+msgstr "Kopioi kategorian tiedot leikepöydälle"
+
+#, python-format
+msgid "Show prompt list (%d available)"
+msgstr "Näytä kehoteluettelo (%d saatavilla)"
+
+msgid "AI Help: ready prompts"
+msgstr "Tekoälyapu: valmiit kehotteet"
+
+#, python-format
+msgid ""
+"%(n)d ready prompts for common Linux desktop issues (Wi-Fi, suspend, GPU, "
+"audio, updates…). Click a row to review and copy. Replies in %(lang)s; "
+"sensitive data (MAC, IP, serial) is removed before sharing."
+msgstr ""
+"%(n)d valmista kehotetta yleisiin Linux-työpöydän ongelmiin (Wi-Fi, "
+"lepotila, GPU, ääni, päivitykset…). Tarkista ja kopioi kehote napsauttamalla "
+"riviä. Vastauskieli: %(lang)s; arkaluonteiset tiedot (MAC, IP, sarjanumero) "
+"poistetaan ennen jakamista."
+
+msgid "Filter prompts (e.g. wifi, suspend, nvidia, pacman)…"
+msgstr "Suodata kehotteita (esim. wifi, lepotila, nvidia, pacman)…"
+
+msgid "Copy prompt to clipboard"
+msgstr "Kopioi kehote leikepöydälle"
+
+msgid "Open editor / preview"
+msgstr "Avaa muokkain / esikatselu"
+
+#, python-format
+msgid "Edit the <fill in> placeholders, then press Copy. Reply in %(lang)s."
+msgstr ""
+"Muokkaa <fill in> -paikkamerkit ja paina sitten Kopioi. Vastauskieli: "
+"%(lang)s."
+
+msgid "Reset"
+msgstr "Nollaa"
+
+msgid "Restore the original template"
+msgstr "Palauta alkuperäinen malli"
+
+msgid "Copy"
+msgstr "Kopioi"
+
+msgid "No motherboard information available"
+msgstr "Emolevytietoja ei ole saatavilla."
+
+msgid "Hardware Devices"
+msgstr "Laitteet"
+
+msgid "Configure printers in System Settings"
+msgstr "Määritä tulostimet järjestelmäasetuksissa"
+
+msgid ""
+"Save a complete HTML report of your hardware to share with support or keep "
+"for reference."
+msgstr ""
+"Tallenna laitteistostasi täydellinen HTML-raportti tuelle jaettavaksi tai "
+"myöhempää käyttöä varten."
+
+msgid ""
+"Upload your hardware report to get a shareable link for forums or support "
+"tickets."
+msgstr ""
+"Lähetä laitteistoraporttisi verkkoon ja saat jaettavan linkin foorumeille "
+"tai tukipyyntöihin."
+
+msgid "Usage"
+msgstr "Käyttö"
+
+msgid "No system information available"
+msgstr "Ei järjestelmätietoja saatavilla"
+
+#, python-brace-format
+msgid "{count} port"
+msgid_plural "{count} ports"
+msgstr[0] "{count} portti"
+msgstr[1] "{count} porttia"
+
+#, python-format
+msgid "Driver: %s"
+msgstr "Ohjain: %s"
+
+#, python-format
+msgid "Search Results for \"%s\""
+msgstr "Hakutulokset haulle ”%s”"
+
+msgid "System Memory"
+msgstr "Järjestelmämuisti"
+
+msgid "System Information"
+msgstr "Järjestelmätiedot"
+
+#, python-format
+msgid "Interface: %s"
+msgstr "Liitäntä: %s"
+
+#, python-format
+msgid "Size: %s"
+msgstr "Koko: %s"
+
+msgid "Distribution"
+msgstr "Jakelu"
+
+#, python-format
+msgid "Kernel: %s"
+msgstr "Ydin: %s"
+
+msgid "No results found"
+msgstr "Ei tuloksia löytynyt"
+
+msgid "Try a different search term"
+msgstr "Kokeile toista hakusanaa"
+
+msgid "Copy content to clipboard"
+msgstr "Kopioi sisältö leikepöydälle"
+
+#, python-format
+msgid "... %d more line hidden"
+msgid_plural "... %d more lines hidden"
+msgstr[0] "... vielä %d piilotettu rivi"
+msgstr[1] "... vielä %d piilotettua riviä"
+
+msgid "Show all"
+msgstr "Näytä kaikki"
+
+msgid "Show less"
+msgstr "Näytä vähemmän"
+
+#, python-format
+msgid "Showing all %d line"
+msgid_plural "Showing all %d lines"
+msgstr[0] "Näytetään %d rivi"
+msgstr[1] "Näytetään kaikki %d riviä"
+
+msgid "No audio information available"
+msgstr "Äänitietoja ei ole saatavilla"
+
+msgid "No CPU information available"
+msgstr "Ei CPU-tietoja saatavilla"
+
+msgid "Copy CPU info"
+msgstr "Kopioi CPU-tiedot"
+
+msgid "No disk information available"
+msgstr "Levytietoja ei ole saatavilla"
+
+msgid "No GPU information available"
+msgstr "Ei GPU-tietoja saatavilla"
+
+msgid "No memory information available"
+msgstr "Muistitietoja ei ole saatavilla"
+
+msgid "Total Memory"
+msgstr "Kokonaismuisti"
+
+msgid "Copy memory info"
+msgstr "Kopioi muistitiedot"
+
+#, python-brace-format
+msgid "{percent}% in use"
+msgstr "{percent} % käytössä"
+
+msgid "No network information available"
+msgstr "Verkkotietoja ei ole saatavilla"
+
+#, python-brace-format
+msgid "{device} on the Linux Hardware Database"
+msgstr "{device} Linux-laitetietokannassa"
+
+#, python-brace-format
+msgid "Fan {number}"
+msgstr "Tuuletin {number}"
+
+#, python-brace-format
+msgid "{days} day, {hours} h {minutes} min"
+msgid_plural "{days} days, {hours} h {minutes} min"
+msgstr[0] "{days} päivä, {hours} h {minutes} min"
+msgstr[1] "{days} päivää, {hours} h {minutes} min"
+
+#, python-brace-format
+msgid "{hours} h {minutes} min"
+msgstr "{hours} h {minutes} min"
+
+msgid "The inxi command was not found. Install the inxi package."
+msgstr "Komentoa inxi ei löytynyt. Asenna inxi-paketti."
+
+msgid "inxi did not return the hardware information."
+msgstr "inxi ei palauttanut laitteistotietoja."
+
+#, python-brace-format
+msgid "{bits} bit"
+msgstr "{bits} bittiä"
