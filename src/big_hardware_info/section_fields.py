@@ -163,7 +163,7 @@ def cpu_overview(data: dict[str, Any]) -> tuple[list[Field], list[Field]]:
         [
             (_("Cores"), cpu_cores(data)),
             (_("Architecture"), data.get("arch", "")),
-            (_("Bits"), f"{bits} bit" if bits else ""),
+            (_("Bits"), _("{bits} bit").format(bits=bits) if bits else ""),
             (_("Speed"), cpu_speed(data)),
         ]
     )
@@ -566,7 +566,11 @@ def system_overview(
     kernel = data.get("kernel", "") or kernel_data.get("version", "")
     if data.get("kernel_arch"):
         bits = data.get("kernel_bits")
-        details = f"{data['kernel_arch']}, {bits} bit" if bits else data["kernel_arch"]
+        details = (
+            f"{data['kernel_arch']}, {_('{bits} bit').format(bits=bits)}"
+            if bits
+            else data["kernel_arch"]
+        )
         kernel = f"{kernel} ({details})"
     desktop = f"{data.get('desktop', '')} {data.get('desktop_version', '')}".strip()
     left = shown(

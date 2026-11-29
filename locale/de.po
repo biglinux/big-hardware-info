@@ -1434,3 +1434,13 @@ msgstr[1] "{days} Tage, {hours} Std. {minutes} Min."
 #, python-brace-format
 msgid "{hours} h {minutes} min"
 msgstr "{hours} Std. {minutes} Min."
+
+msgid "The inxi command was not found. Install the inxi package."
+msgstr "Der Befehl inxi wurde nicht gefunden. Installieren Sie das Paket inxi."
+
+msgid "inxi did not return the hardware information."
+msgstr "inxi hat die Hardwareinformationen nicht geliefert."
+
+#, python-brace-format
+msgid "{bits} bit"
+msgstr "{bits} Bit"

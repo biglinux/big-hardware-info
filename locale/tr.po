@@ -1412,3 +1412,13 @@ msgstr[0] "{days} gün, {hours} sa {minutes} dk"
 #, python-brace-format
 msgid "{hours} h {minutes} min"
 msgstr "{hours} sa {minutes} dk"
+
+msgid "The inxi command was not found. Install the inxi package."
+msgstr "inxi komutu bulunamadı. inxi paketini kurun."
+
+msgid "inxi did not return the hardware information."
+msgstr "inxi donanım bilgilerini döndürmedi."
+
+#, python-brace-format
+msgid "{bits} bit"
+msgstr "{bits} bit"

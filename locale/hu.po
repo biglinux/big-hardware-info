@@ -1429,3 +1429,13 @@ msgstr[1] "{days} nap, {hours} óra {minutes} perc"
 #, python-brace-format
 msgid "{hours} h {minutes} min"
 msgstr "{hours} óra {minutes} perc"
+
+msgid "The inxi command was not found. Install the inxi package."
+msgstr "Az inxi parancs nem található. Telepítse az inxi csomagot."
+
+msgid "inxi did not return the hardware information."
+msgstr "Az inxi nem adta vissza a hardverinformációkat."
+
+#, python-brace-format
+msgid "{bits} bit"
+msgstr "{bits} bit"

@@ -1407,3 +1407,13 @@ msgstr[1] "{days} dagar, {hours} klst. {minutes} mín."
 #, python-brace-format
 msgid "{hours} h {minutes} min"
 msgstr "{hours} klst. {minutes} mín."
+
+msgid "The inxi command was not found. Install the inxi package."
+msgstr "Skipunin inxi fannst ekki. Settu upp inxi-pakkann."
+
+msgid "inxi did not return the hardware information."
+msgstr "inxi skilaði ekki vélbúnaðarupplýsingunum."
+
+#, python-brace-format
+msgid "{bits} bit"
+msgstr "{bits} bit"

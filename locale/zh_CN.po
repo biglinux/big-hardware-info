@@ -1380,3 +1380,13 @@ msgstr[0] "{days} 天 {hours} 小时 {minutes} 分钟"
 #, python-brace-format
 msgid "{hours} h {minutes} min"
 msgstr "{hours} 小时 {minutes} 分钟"
+
+msgid "The inxi command was not found. Install the inxi package."
+msgstr "未找到 inxi 命令。请安装 inxi 软件包。"
+
+msgid "inxi did not return the hardware information."
+msgstr "inxi 未返回硬件信息。"
+
+#, python-brace-format
+msgid "{bits} bit"
+msgstr "{bits} 位"

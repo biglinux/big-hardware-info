@@ -1400,3 +1400,13 @@ msgstr[0] "{days}일 {hours}시간 {minutes}분"
 #, python-brace-format
 msgid "{hours} h {minutes} min"
 msgstr "{hours}시간 {minutes}분"
+
+msgid "The inxi command was not found. Install the inxi package."
+msgstr "inxi 명령을 찾을 수 없습니다. inxi 패키지를 설치하세요."
+
+msgid "inxi did not return the hardware information."
+msgstr "inxi가 하드웨어 정보를 반환하지 않았습니다."
+
+#, python-brace-format
+msgid "{bits} bit"
+msgstr "{bits}비트"

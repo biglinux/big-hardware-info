@@ -5,6 +5,8 @@ import logging
 import time
 from typing import Any
 
+from big_hardware_info.i18n import _
+
 from .base_collector import BaseCollector
 
 logger = logging.getLogger(__name__)
@@ -107,7 +109,9 @@ class InxiCollector(BaseCollector):
         """Run inxi with retries and return parsed JSON or an error dict."""
         if not self.command_exists("inxi"):
             logger.error("inxi command not found in PATH")
-            return {"error": "inxi command not found. Please install inxi."}
+            return {
+                "error": _("The inxi command was not found. Install the inxi package.")
+            }
 
         command = INXI_COMMAND_FILTERED if filter_sensitive else INXI_COMMAND
 
@@ -141,7 +145,9 @@ class InxiCollector(BaseCollector):
         if section_result:
             return section_result
 
-        return {"error": last_error or "inxi command failed after all retries"}
+        return {
+            "error": last_error or _("inxi did not return the hardware information.")
+        }
 
     def _collect_sections_individually(self, filter_sensitive: bool) -> dict | None:
         """Last-resort fallback: one timed-out inxi section must not blank all UI."""

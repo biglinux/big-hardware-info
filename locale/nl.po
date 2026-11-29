@@ -1419,3 +1419,13 @@ msgstr[1] "{days} dagen, {hours} u {minutes} min"
 #, python-brace-format
 msgid "{hours} h {minutes} min"
 msgstr "{hours} u {minutes} min"
+
+msgid "The inxi command was not found. Install the inxi package."
+msgstr "De opdracht inxi is niet gevonden. Installeer het pakket inxi."
+
+msgid "inxi did not return the hardware information."
+msgstr "inxi heeft de hardware-informatie niet teruggegeven."
+
+#, python-brace-format
+msgid "{bits} bit"
+msgstr "{bits} bit"

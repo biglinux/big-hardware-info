@@ -1411,3 +1411,13 @@ msgstr[3] "{days} ימים, {hours} שע׳ {minutes} דק׳"
 #, python-brace-format
 msgid "{hours} h {minutes} min"
 msgstr "{hours} שע׳ {minutes} דק׳"
+
+msgid "The inxi command was not found. Install the inxi package."
+msgstr "הפקודה inxi לא נמצאה. יש להתקין את החבילה inxi."
+
+msgid "inxi did not return the hardware information."
+msgstr "inxi לא החזיר את פרטי החומרה."
+
+#, python-brace-format
+msgid "{bits} bit"
+msgstr "{bits} ביט"

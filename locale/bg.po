@@ -1425,3 +1425,13 @@ msgstr[1] "{days} дни, {hours} ч {minutes} мин"
 #, python-brace-format
 msgid "{hours} h {minutes} min"
 msgstr "{hours} ч {minutes} мин"
+
+msgid "The inxi command was not found. Install the inxi package."
+msgstr "Командата inxi не е намерена. Инсталирайте пакета inxi."
+
+msgid "inxi did not return the hardware information."
+msgstr "inxi не върна информацията за хардуера."
+
+#, python-brace-format
+msgid "{bits} bit"
+msgstr "{bits} бита"
