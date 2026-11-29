@@ -385,10 +385,13 @@ def export_to_html(
     progress.present(window)
 
     def finish(error: str | None) -> bool:
+        # A written file is reported even after a late Cancel: it was replaced.
+        if cancelled.is_set() and error is not None:
+            return GLib.SOURCE_REMOVE
         if not cancelled.is_set():
             cancelled.set()
             progress.close()
-            _on_export_complete(window, destination, error)
+        _on_export_complete(window, destination, error)
         return GLib.SOURCE_REMOVE
 
     def generate_html() -> None:

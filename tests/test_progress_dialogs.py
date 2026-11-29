@@ -138,3 +138,35 @@ def test_export_cancel_keeps_file(tmp_path, monkeypatch: pytest.MonkeyPatch) -> 
     assert seen["after"] is None
     assert target.read_text(encoding="utf-8") == "old"
     assert [path.name for path in tmp_path.iterdir()] == ["report.html"]
+
+
+def test_late_cancel_reports_file(tmp_path, monkeypatch: pytest.MonkeyPatch) -> None:
+    from gi.repository import Gio, GLib
+
+    from big_hardware_info.export import html_generator
+    from big_hardware_info.ui import dialogs
+
+    target = tmp_path / "report.html"
+    seen: dict[str, object] = {}
+
+    def activate(app, window) -> None:
+        def write_then_cancel(data, destination, cancellable=None) -> None:
+            target.write_text("<html></html>", encoding="utf-8")
+            # Cancel lands after the file is replaced, before the result is shown.
+            GLib.idle_add(lambda: window.get_visible_dialog().close())
+            time.sleep(0.3)
+
+        monkeypatch.setattr(html_generator, "write_html_report", write_then_cancel)
+        dialogs.export_to_html(window, Gio.File.new_for_path(str(target)))
+
+        def after() -> bool:
+            dialog = window.get_visible_dialog()
+            seen["after"] = dialog.get_heading() if dialog else None
+            app.quit()
+            return False
+
+        GLib.timeout_add(1500, after)
+
+    monkeypatch.setattr(dialogs, "_resolve_export_data", lambda *_: {})
+    _run_app(activate)
+    assert seen["after"] == dialogs._("Report Exported")
