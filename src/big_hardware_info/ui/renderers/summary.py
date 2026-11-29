@@ -36,7 +36,7 @@ class SummaryRenderer(SectionRenderer):
                     "Save a complete HTML report of your hardware to share with support or keep for reference."
                 ),
                 _("Export"),
-                lambda b: self.window.app.activate_action("export", None),
+                lambda b: self.window.activate_action("win.export", None),
             )
         )
 
@@ -48,7 +48,7 @@ class SummaryRenderer(SectionRenderer):
                     "Upload your hardware report to get a shareable link for forums or support tickets."
                 ),
                 _("Share"),
-                lambda b: self.window.app.activate_action("share", None),
+                lambda b: self.window.activate_action("win.share", None),
             )
         )
 

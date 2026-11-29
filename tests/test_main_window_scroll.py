@@ -193,3 +193,65 @@ def test_failed_refresh_keeps_sections(
 
     assert {"machine", "sensors"} <= result["sections"]
     assert result["shown"]
+
+
+def test_export_waits_for_first_collection(
+    tmp_path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import threading
+
+    import gi
+
+    gi.require_version("Adw", "1")
+    from gi.repository import Adw, Gio, GLib
+
+    from big_hardware_info.collectors import HardwareCollector
+    from big_hardware_info.config import AppConfig
+    from big_hardware_info.ui import MainWindow
+
+    monkeypatch.setattr("gi.repository.GLib.get_user_config_dir", lambda: str(tmp_path))
+    collected = threading.Event()
+
+    def slow_collect(self, progress_callback=None):
+        collected.wait(5)
+        return {"cpu": {"model": "CPU"}}
+
+    monkeypatch.setattr(HardwareCollector, "collect_all", slow_collect)
+    result: dict[str, object] = {}
+
+    class _App(Adw.Application):
+        def __init__(self) -> None:
+            super().__init__(
+                application_id="test.biglinux.bhi.export",
+                flags=Gio.ApplicationFlags.FLAGS_NONE,
+            )
+
+        def do_activate(self) -> None:
+            window = MainWindow(application=self, config=AppConfig())
+            window.present()
+
+            def loading() -> bool:
+                result["while_loading"] = window.lookup_action("export").get_enabled()
+                window.activate_action("win.export", None)
+                result["dialog_while_loading"] = window.get_visible_dialog()
+                collected.set()
+                GLib.timeout_add(800, loaded)
+                return False
+
+            def loaded() -> bool:
+                try:
+                    result["loaded"] = window.lookup_action("export").get_enabled()
+                    window.activate_action("win.export", None)
+                    result["dialog"] = window.get_visible_dialog()
+                finally:
+                    self.quit()
+                return False
+
+            GLib.timeout_add(300, loading)
+
+    _App().run([])
+
+    assert result["while_loading"] is False
+    assert result["dialog_while_loading"] is None
+    assert result["loaded"] is True
+    assert isinstance(result["dialog"], Adw.AlertDialog)

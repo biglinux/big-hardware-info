@@ -84,8 +84,6 @@ class BigHardwareInfoApplication(Adw.Application):
     def _setup_actions(self) -> None:
         for name, accel, handler in (
             ("refresh", ["<Ctrl>r", "F5"], self._on_refresh),
-            ("export", ["<Ctrl>s"], self._on_export),
-            ("share", ["<Ctrl><Shift>s"], self._on_share),
             ("about", [], self._on_about),
             ("quit", ["<Ctrl>q"], self._on_quit),
         ):
@@ -94,22 +92,15 @@ class BigHardwareInfoApplication(Adw.Application):
             self.add_action(action)
             if accel:
                 self.set_accels_for_action(f"app.{name}", accel)
+        # The window's actions: they wait for its first collection.
+        self.set_accels_for_action("win.export", ["<Ctrl>s"])
+        self.set_accels_for_action("win.share", ["<Ctrl><Shift>s"])
 
     def _on_refresh(
         self, _action: Gio.SimpleAction, _param: GLib.Variant | None
     ) -> None:
         if self.window:
             self.window._refresh_data()
-
-    def _on_export(
-        self, _action: Gio.SimpleAction, _param: GLib.Variant | None
-    ) -> None:
-        if self.window:
-            self.window._on_export_clicked(None)
-
-    def _on_share(self, _action: Gio.SimpleAction, _param: GLib.Variant | None) -> None:
-        if self.window:
-            self.window._on_share_clicked(None)
 
     def _on_about(self, _action: Gio.SimpleAction, _param: GLib.Variant | None) -> None:
         dialog = Adw.AboutDialog.new()

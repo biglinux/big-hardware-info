@@ -75,6 +75,18 @@ class MainWindow(Adw.ApplicationWindow):
 
         load_app_stylesheet()
 
+        # Enabled once the first collection gives them something to report.
+        for name, is_upload in (("export", False), ("share", True)):
+            action = Gio.SimpleAction.new(name, None)
+            action.set_enabled(False)
+            action.connect(
+                "activate",
+                lambda _action, _param, upload=is_upload: (
+                    dialogs.show_privacy_export_dialog(self, is_upload=upload)
+                ),
+            )
+            self.add_action(action)
+
         self._build_ui()
         self._window_state = WindowStatePersister(self, config)
         self._window_state.restore_maximized_if_needed(maximized)
@@ -178,8 +190,8 @@ class MainWindow(Adw.ApplicationWindow):
         header.set_title_widget(self.search_entry)
 
         menu = Gio.Menu()
-        menu.append(_("Export Report"), "app.export")
-        menu.append(_("Share Online"), "app.share")
+        menu.append(_("Export Report"), "win.export")
+        menu.append(_("Share Online"), "win.share")
         menu.append(_("About"), "app.about")
         menu_btn = Gtk.MenuButton(icon_name="open-menu-symbolic", menu_model=menu)
         menu_btn.set_tooltip_text(_("Main Menu"))
@@ -288,6 +300,8 @@ class MainWindow(Adw.ApplicationWindow):
             dialog.add_response("close", _("Close"))
             dialog.present(self)
         self.hardware_data = merge_root_data(data, self.root_data)
+        for name in ("export", "share"):
+            self.lookup_action(name).set_enabled(True)
         logger.info("Hardware data collection complete")
         self._update_content()
         return False
@@ -440,16 +454,6 @@ class MainWindow(Adw.ApplicationWindow):
 
     def _on_root_access_clicked(self, button) -> None:
         self._admin_controller.collect(button)
-
-    # Until the first collection ends there is nothing to report; the window
-    # shows its progress meanwhile.
-    def _on_export_clicked(self, _button) -> None:
-        if self.hardware_data:
-            dialogs.show_privacy_export_dialog(self, is_upload=False)
-
-    def _on_share_clicked(self, _button) -> None:
-        if self.hardware_data:
-            dialogs.show_privacy_export_dialog(self, is_upload=True)
 
     def _merge_admin_data(self, admin_data: dict[str, object]) -> None:
         """Fill the fields only root can read; a running collection merges them when it ends."""
