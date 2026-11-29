@@ -65,16 +65,20 @@ def _mask_personal_names(outputs: dict[str, str]) -> dict[str, str]:
     (often the Wi-Fi's name) and paired Bluetooth devices ("Ana's headphones"),
     which wpctl and pactl repeat. The saved profiles only supply names."""
     placeholders = {}
-    # A connection named after an interface (docker0, lo) or a type (wifi) is
-    # no one's choice.
+    # A connection named after a type (wifi), or the one NetworkManager made
+    # for an interface and holds on it (docker0 on docker0, lo), is no one's
+    # choice.
     machine_names = set()
     connections = []
     # nmcli -t: DEVICE:TYPE:STATE:CONNECTION.
     for line in outputs.get("nmcli_dev", "").splitlines():
         fields = _terse_fields(line)
         if len(fields) == 4:
-            machine_names.update(fields[:2])
-            connections.append(fields[3])
+            device, kind, _state, connection = fields
+            machine_names.add(kind)
+            if connection == device:
+                machine_names.add(connection)
+            connections.append(connection)
     # NAME:TYPE of every saved profile: the journal of the whole boot names
     # connections no device holds now.
     for line in outputs.get("nmcli_profiles", "").splitlines():
