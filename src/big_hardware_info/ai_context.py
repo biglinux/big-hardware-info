@@ -487,6 +487,9 @@ _PCI_ADDRESS_RE = re.compile(r"[0-9a-f]{4}:[0-9a-f]{2}:[0-9a-f]{2}\.[0-9a-f]")
 # included, which sysfs gives only root; USB devices keep theirs in sysfs.
 UDEV_DATA = "/run/udev/data"
 USB_DEVICES = "/sys/bus/usb/devices"
+# Journal paths, boot entries and the kernel command line carry it as 32 hex
+# digits, a form _UUID_RE does not match.
+MACHINE_ID = "/etc/machine-id"
 
 
 @functools.cache
@@ -519,6 +522,16 @@ def machine_serials() -> frozenset[str]:
         for serial in values
         if _echoes_as_serial(serial) and not _PCI_ADDRESS_RE.fullmatch(serial)
     )
+
+
+@functools.cache
+def machine_id() -> str | None:
+    """This installation's systemd machine id; None on a system without one."""
+    try:
+        with open(MACHINE_ID, encoding="ascii") as machine_id_file:
+            return machine_id_file.read().strip() or None
+    except FileNotFoundError:
+        return None
 
 
 def _echoes_as_serial(value: str) -> bool:
@@ -569,6 +582,11 @@ def redact_identifiers(value: Any) -> Any:
         text = _UUID_PATH_RE.sub(r"\1<uuid>", text)
         text = _MBR_SIGNATURE_RE.sub(r"\1<uuid>", text)
         text = _UUID_RE.sub("<uuid>", text)
+        installation = machine_id()
+        if installation is not None:
+            text = re.sub(
+                re.escape(installation), "<machine-id>", text, flags=re.IGNORECASE
+            )
         text = _JOURNAL_HOST_RE.sub(r"\1<hostname>", text)
         login = _login_re()
         if login is not None:

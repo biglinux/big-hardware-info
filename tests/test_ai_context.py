@@ -427,3 +427,17 @@ def test_machine_serials_from_udev_and_usb(
         assert ai_context.machine_serials() == {"WD-WCC6Y1234567", "SN0001"}
     finally:
         ai_context.machine_serials.cache_clear()
+
+
+def test_machine_id_redacted(tmp_path, monkeypatch: pytest.MonkeyPatch) -> None:
+    # A made-up id in /etc/machine-id's format: 32 lowercase hex digits and a newline.
+    installation = "4f1c2e8a9b3d4c5e8f7a6b5c4d3e2f1a"
+    (tmp_path / "machine-id").write_text(installation + "\n")
+    lines = (
+        f"Failed to open /var/log/journal/{installation}/system.journal",
+        f"\\EFI\\{installation.upper()}\\linux.efi",
+        f"systemd.machine_id={installation} quiet",
+    )
+    redacted = ai_context.redact_identifiers(list(lines))
+    assert all(installation not in line.lower() for line in redacted)
+    assert redacted[0] == "Failed to open /var/log/journal/<machine-id>/system.journal"

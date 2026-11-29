@@ -44,4 +44,6 @@ def _no_machine_serials(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None
 
     monkeypatch.setattr(ai_context, "UDEV_DATA", os.fspath(tmp_path))
     monkeypatch.setattr(ai_context, "USB_DEVICES", os.fspath(tmp_path))
+    monkeypatch.setattr(ai_context, "MACHINE_ID", os.fspath(tmp_path / "machine-id"))
     ai_context.machine_serials.cache_clear()
+    ai_context.machine_id.cache_clear()
