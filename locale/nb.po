@@ -405,17 +405,21 @@ msgstr "Cache"
 msgid "Technical Details"
 msgstr "Tekniske detaljer"
 
-msgid "Thread"
-msgstr "Tråd"
+#, python-brace-format
+msgid "Thread {number}"
+msgstr "Tråd {number}"
 
-msgid "Thread Speeds"
-msgstr "Trådhastigheter"
+#, python-brace-format
+msgid "Thread Speeds ({count})"
+msgstr "Trådhastigheter ({count})"
 
-msgid "CPU Flags"
-msgstr "CPU-flagg"
+#, python-brace-format
+msgid "CPU Flags ({count})"
+msgstr "CPU-flagg ({count})"
 
-msgid "CPU Vulnerabilities"
-msgstr "CPU-sårbarheter"
+#, python-brace-format
+msgid "CPU Vulnerabilities ({count})"
+msgstr "CPU-sårbarheter ({count})"
 
 msgid "Advanced Information"
 msgstr "Avansert informasjon"
@@ -441,8 +445,9 @@ msgstr "Totalt"
 msgid "General Information"
 msgstr "Generell informasjon"
 
-msgid "Memory Modules"
-msgstr "Minnemoduler"
+#, python-brace-format
+msgid "Memory Modules ({count})"
+msgstr "Minnemoduler ({count})"
 
 msgid "Swap / ZRAM"
 msgstr "Swap / ZRAM"
@@ -496,8 +501,9 @@ msgstr "Ingen Bluetooth-enheter oppdaget"
 msgid "Connected Devices"
 msgstr "Tilkoblede enheter"
 
-msgid "USB Hubs & Controllers"
-msgstr "USB-huber og -kontrollere"
+#, python-brace-format
+msgid "USB Hubs & Controllers ({count})"
+msgstr "USB-huber og -kontrollere ({count})"
 
 msgid "No USB devices found"
 msgstr "Ingen USB-enheter funnet"

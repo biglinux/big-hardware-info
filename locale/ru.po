@@ -417,17 +417,21 @@ msgstr "Кэш"
 msgid "Technical Details"
 msgstr "Технические детали"
 
-msgid "Thread"
-msgstr "Поток"
+#, python-brace-format
+msgid "Thread {number}"
+msgstr "Поток {number}"
 
-msgid "Thread Speeds"
-msgstr "Скорости потоков"
+#, python-brace-format
+msgid "Thread Speeds ({count})"
+msgstr "Скорости потоков ({count})"
 
-msgid "CPU Flags"
-msgstr "Флаги ЦП"
+#, python-brace-format
+msgid "CPU Flags ({count})"
+msgstr "Флаги ЦП ({count})"
 
-msgid "CPU Vulnerabilities"
-msgstr "Уязвимости ЦП"
+#, python-brace-format
+msgid "CPU Vulnerabilities ({count})"
+msgstr "Уязвимости ЦП ({count})"
 
 msgid "Advanced Information"
 msgstr "Расширенная информация"
@@ -453,8 +457,9 @@ msgstr "Итого"
 msgid "General Information"
 msgstr "Общая информация"
 
-msgid "Memory Modules"
-msgstr "Модули памяти"
+#, python-brace-format
+msgid "Memory Modules ({count})"
+msgstr "Модули памяти ({count})"
 
 msgid "Swap / ZRAM"
 msgstr "Подкачка / ZRAM"
@@ -508,8 +513,9 @@ msgstr "Не обнаружены устройства Bluetooth"
 msgid "Connected Devices"
 msgstr "Подключенные устройства"
 
-msgid "USB Hubs & Controllers"
-msgstr "USB-концентраторы и контроллеры"
+#, python-brace-format
+msgid "USB Hubs & Controllers ({count})"
+msgstr "USB-концентраторы и контроллеры ({count})"
 
 msgid "No USB devices found"
 msgstr "Не найдено USB-устройств"

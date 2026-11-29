@@ -414,17 +414,21 @@ msgstr "Predmemorija"
 msgid "Technical Details"
 msgstr "Tehnički detalji"
 
-msgid "Thread"
-msgstr "Dretva"
+#, python-brace-format
+msgid "Thread {number}"
+msgstr "Dretva {number}"
 
-msgid "Thread Speeds"
-msgstr "Brzine dretvi"
+#, python-brace-format
+msgid "Thread Speeds ({count})"
+msgstr "Brzine dretvi ({count})"
 
-msgid "CPU Flags"
-msgstr "CPU zastavice"
+#, python-brace-format
+msgid "CPU Flags ({count})"
+msgstr "CPU zastavice ({count})"
 
-msgid "CPU Vulnerabilities"
-msgstr "CPU ranjivosti"
+#, python-brace-format
+msgid "CPU Vulnerabilities ({count})"
+msgstr "CPU ranjivosti ({count})"
 
 msgid "Advanced Information"
 msgstr "Napredne informacije"
@@ -450,8 +454,9 @@ msgstr "Ukupno"
 msgid "General Information"
 msgstr "Opće informacije"
 
-msgid "Memory Modules"
-msgstr "Memorijski moduli"
+#, python-brace-format
+msgid "Memory Modules ({count})"
+msgstr "Memorijski moduli ({count})"
 
 msgid "Swap / ZRAM"
 msgstr "Swap / ZRAM"
@@ -505,8 +510,9 @@ msgstr "Nema otkrivenih Bluetooth uređaja"
 msgid "Connected Devices"
 msgstr "Povezani uređaji"
 
-msgid "USB Hubs & Controllers"
-msgstr "USB hubovi i kontroleri"
+#, python-brace-format
+msgid "USB Hubs & Controllers ({count})"
+msgstr "USB hubovi i kontroleri ({count})"
 
 msgid "No USB devices found"
 msgstr "Nema pronađenih USB uređaja"

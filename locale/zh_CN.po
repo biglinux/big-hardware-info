@@ -401,17 +401,21 @@ msgstr "缓存"
 msgid "Technical Details"
 msgstr "技术细节"
 
-msgid "Thread"
-msgstr "线程"
+#, python-brace-format
+msgid "Thread {number}"
+msgstr "线程 {number}"
 
-msgid "Thread Speeds"
-msgstr "线程速度"
+#, python-brace-format
+msgid "Thread Speeds ({count})"
+msgstr "线程速度（{count}）"
 
-msgid "CPU Flags"
-msgstr "CPU 标志"
+#, python-brace-format
+msgid "CPU Flags ({count})"
+msgstr "CPU 标志（{count}）"
 
-msgid "CPU Vulnerabilities"
-msgstr "CPU 漏洞"
+#, python-brace-format
+msgid "CPU Vulnerabilities ({count})"
+msgstr "CPU 漏洞（{count}）"
 
 msgid "Advanced Information"
 msgstr "高级信息"
@@ -437,8 +441,9 @@ msgstr "总计"
 msgid "General Information"
 msgstr "基本信息"
 
-msgid "Memory Modules"
-msgstr "内存模块"
+#, python-brace-format
+msgid "Memory Modules ({count})"
+msgstr "内存模块（{count}）"
 
 msgid "Swap / ZRAM"
 msgstr "交换空间 / ZRAM"
@@ -492,8 +497,9 @@ msgstr "未检测到蓝牙设备"
 msgid "Connected Devices"
 msgstr "已连接的设备"
 
-msgid "USB Hubs & Controllers"
-msgstr "USB 集线器和控制器"
+#, python-brace-format
+msgid "USB Hubs & Controllers ({count})"
+msgstr "USB 集线器和控制器（{count}）"
 
 msgid "No USB devices found"
 msgstr "未找到 USB 设备"

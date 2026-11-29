@@ -175,7 +175,7 @@ def cpu_section(data: dict[str, Any], report: dict[str, Any]) -> str:
                 [
                     f"""
                 <div class="core-box" style="text-align: center; padding: 8px; background: var(--surface-sunken); border-radius: 6px;">
-                    <div class="caption dim-label">{_("Thread")} {num}</div>
+                    <div class="caption dim-label">{_("Thread {number}").format(number=num)}</div>
                     <div>{speed} MHz</div>
                 </div>
             """
@@ -184,7 +184,7 @@ def cpu_section(data: dict[str, Any], report: dict[str, Any]) -> str:
             )
             adv_content.append(f"""
                 <div style="margin-bottom: 16px;">
-                    <h3 class="heading" style="margin-bottom: 8px;">{_("Thread Speeds")} ({len(core_speeds)})</h3>
+                    <h3 class="heading" style="margin-bottom: 8px;">{_("Thread Speeds ({count})").format(count=len(core_speeds))}</h3>
                     <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: 8px;">
                         {speeds_html}
                     </div>
@@ -195,7 +195,7 @@ def cpu_section(data: dict[str, Any], report: dict[str, Any]) -> str:
             flags_list = flags.split()
             adv_content.append(f"""
                 <div style="margin-bottom: 16px;">
-                    <h3 class="heading" style="margin-bottom: 8px;">{_("CPU Flags")} ({len(flags_list)})</h3>
+                    <h3 class="heading" style="margin-bottom: 8px;">{_("CPU Flags ({count})").format(count=len(flags_list))}</h3>
                     <div class="dim-label" style="font-family: monospace; font-size: 0.85em; word-wrap: break-word;">{flags}</div>
                 </div>
             """)
@@ -220,7 +220,7 @@ def cpu_section(data: dict[str, Any], report: dict[str, Any]) -> str:
                 """
             adv_content.append(f"""
                 <div>
-                    <h3 class="heading" style="margin-bottom: 8px;">{_("CPU Vulnerabilities")} ({len(vulnerabilities)})</h3>
+                    <h3 class="heading" style="margin-bottom: 8px;">{_("CPU Vulnerabilities ({count})").format(count=len(vulnerabilities))}</h3>
                     {vuln_rows}
                 </div>
             """)
@@ -332,7 +332,7 @@ def memory_section(data: dict[str, Any], report: dict[str, Any]) -> str:
         )
         html.append(
             expander(
-                _("Memory Modules") + f" ({len(modules)})",
+                _("Memory Modules ({count})").format(count=len(modules)),
                 f'<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px;">{cards}</div>',
             )
         )
@@ -602,7 +602,7 @@ def usb_section(data: dict[str, Any], report: dict[str, Any]) -> str:
         if hubs:
             html.append(
                 expander(
-                    f"{_('USB Hubs & Controllers')} ({len(hubs)})",
+                    _("USB Hubs & Controllers ({count})").format(count=len(hubs)),
                     "\n".join(usb_card(*usb_device(hub), hub) for hub in hubs),
                 )
             )

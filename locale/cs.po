@@ -407,17 +407,21 @@ msgstr "Mezipaměť"
 msgid "Technical Details"
 msgstr "Technické podrobnosti"
 
-msgid "Thread"
-msgstr "Vlákno"
+#, python-brace-format
+msgid "Thread {number}"
+msgstr "Vlákno {number}"
 
-msgid "Thread Speeds"
-msgstr "Rychlosti vláken"
+#, python-brace-format
+msgid "Thread Speeds ({count})"
+msgstr "Rychlosti vláken ({count})"
 
-msgid "CPU Flags"
-msgstr "Příznaky CPU"
+#, python-brace-format
+msgid "CPU Flags ({count})"
+msgstr "Příznaky CPU ({count})"
 
-msgid "CPU Vulnerabilities"
-msgstr "Zranitelnosti CPU"
+#, python-brace-format
+msgid "CPU Vulnerabilities ({count})"
+msgstr "Zranitelnosti CPU ({count})"
 
 msgid "Advanced Information"
 msgstr "Pokročilé informace"
@@ -443,8 +447,9 @@ msgstr "Celkem"
 msgid "General Information"
 msgstr "Obecné informace"
 
-msgid "Memory Modules"
-msgstr "Paměťové moduly"
+#, python-brace-format
+msgid "Memory Modules ({count})"
+msgstr "Paměťové moduly ({count})"
 
 msgid "Swap / ZRAM"
 msgstr "Swap / ZRAM"
@@ -498,8 +503,9 @@ msgstr "Žádná Bluetooth zařízení nebyla nalezena"
 msgid "Connected Devices"
 msgstr "Připojená zařízení"
 
-msgid "USB Hubs & Controllers"
-msgstr "USB rozbočovače a řadiče"
+#, python-brace-format
+msgid "USB Hubs & Controllers ({count})"
+msgstr "USB rozbočovače a řadiče ({count})"
 
 msgid "No USB devices found"
 msgstr "Žádná USB zařízení nebyla nalezena"

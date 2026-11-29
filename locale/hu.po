@@ -413,17 +413,21 @@ msgstr "Gyorsítótár"
 msgid "Technical Details"
 msgstr "Műszaki részletek"
 
-msgid "Thread"
-msgstr "Szál"
+#, python-brace-format
+msgid "Thread {number}"
+msgstr "Szál {number}"
 
-msgid "Thread Speeds"
-msgstr "Szálsebességek"
+#, python-brace-format
+msgid "Thread Speeds ({count})"
+msgstr "Szálsebességek ({count})"
 
-msgid "CPU Flags"
-msgstr "CPU-jelzők"
+#, python-brace-format
+msgid "CPU Flags ({count})"
+msgstr "CPU-jelzők ({count})"
 
-msgid "CPU Vulnerabilities"
-msgstr "CPU-sebezhetőségek"
+#, python-brace-format
+msgid "CPU Vulnerabilities ({count})"
+msgstr "CPU-sebezhetőségek ({count})"
 
 msgid "Advanced Information"
 msgstr "Speciális információk"
@@ -449,8 +453,9 @@ msgstr "Összesen"
 msgid "General Information"
 msgstr "Általános információk"
 
-msgid "Memory Modules"
-msgstr "Memóriamodulok"
+#, python-brace-format
+msgid "Memory Modules ({count})"
+msgstr "Memóriamodulok ({count})"
 
 msgid "Swap / ZRAM"
 msgstr "Cserehely / ZRAM"
@@ -504,8 +509,9 @@ msgstr "Nincs Bluetooth-eszköz észlelve"
 msgid "Connected Devices"
 msgstr "Csatlakoztatott eszközök"
 
-msgid "USB Hubs & Controllers"
-msgstr "USB-elosztók és -vezérlők"
+#, python-brace-format
+msgid "USB Hubs & Controllers ({count})"
+msgstr "USB-elosztók és -vezérlők ({count})"
 
 msgid "No USB devices found"
 msgstr "Nem található USB-eszköz"

@@ -410,17 +410,21 @@ msgstr "Välimuisti"
 msgid "Technical Details"
 msgstr "Tekniset tiedot"
 
-msgid "Thread"
-msgstr "Säie"
+#, python-brace-format
+msgid "Thread {number}"
+msgstr "Säie {number}"
 
-msgid "Thread Speeds"
-msgstr "Säikeiden nopeudet"
+#, python-brace-format
+msgid "Thread Speeds ({count})"
+msgstr "Säikeiden nopeudet ({count})"
 
-msgid "CPU Flags"
-msgstr "CPU-liput"
+#, python-brace-format
+msgid "CPU Flags ({count})"
+msgstr "CPU-liput ({count})"
 
-msgid "CPU Vulnerabilities"
-msgstr "CPU-haavoittuvuudet"
+#, python-brace-format
+msgid "CPU Vulnerabilities ({count})"
+msgstr "CPU-haavoittuvuudet ({count})"
 
 msgid "Advanced Information"
 msgstr "Edistyneet tiedot"
@@ -446,8 +450,9 @@ msgstr "Yhteensä"
 msgid "General Information"
 msgstr "Yleiset tiedot"
 
-msgid "Memory Modules"
-msgstr "Muistimoduulit"
+#, python-brace-format
+msgid "Memory Modules ({count})"
+msgstr "Muistimoduulit ({count})"
 
 msgid "Swap / ZRAM"
 msgstr "Sivutustila / ZRAM"
@@ -501,8 +506,9 @@ msgstr "Ei Bluetooth-laitteita havaittu"
 msgid "Connected Devices"
 msgstr "Yhdistetyt laitteet"
 
-msgid "USB Hubs & Controllers"
-msgstr "USB-hubit ja ohjaimet"
+#, python-brace-format
+msgid "USB Hubs & Controllers ({count})"
+msgstr "USB-hubit ja ohjaimet ({count})"
 
 msgid "No USB devices found"
 msgstr "USB-laitteita ei löytynyt"

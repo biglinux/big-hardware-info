@@ -401,17 +401,21 @@ msgstr "Skyndiminni"
 msgid "Technical Details"
 msgstr "Tæknilegar upplýsingar"
 
-msgid "Thread"
-msgstr "Þráður"
+#, python-brace-format
+msgid "Thread {number}"
+msgstr "Þráður {number}"
 
-msgid "Thread Speeds"
-msgstr "Hraði þráða"
+#, python-brace-format
+msgid "Thread Speeds ({count})"
+msgstr "Hraði þráða ({count})"
 
-msgid "CPU Flags"
-msgstr "CPU-flögg"
+#, python-brace-format
+msgid "CPU Flags ({count})"
+msgstr "CPU-flögg ({count})"
 
-msgid "CPU Vulnerabilities"
-msgstr "CPU-veikleikar"
+#, python-brace-format
+msgid "CPU Vulnerabilities ({count})"
+msgstr "CPU-veikleikar ({count})"
 
 msgid "Advanced Information"
 msgstr "Ítarlegar upplýsingar"
@@ -437,8 +441,9 @@ msgstr "Samtals"
 msgid "General Information"
 msgstr "Almennar upplýsingar"
 
-msgid "Memory Modules"
-msgstr "Minniseiningar"
+#, python-brace-format
+msgid "Memory Modules ({count})"
+msgstr "Minniseiningar ({count})"
 
 msgid "Swap / ZRAM"
 msgstr "Skiptiminni / ZRAM"
@@ -492,8 +497,9 @@ msgstr "Engin Bluetooth-tæki fundust"
 msgid "Connected Devices"
 msgstr "Tengd tæki"
 
-msgid "USB Hubs & Controllers"
-msgstr "USB-fjöltengi og -stýringar"
+#, python-brace-format
+msgid "USB Hubs & Controllers ({count})"
+msgstr "USB-fjöltengi og -stýringar ({count})"
 
 msgid "No USB devices found"
 msgstr "Engin USB-tæki fundust"

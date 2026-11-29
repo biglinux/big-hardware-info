@@ -75,7 +75,9 @@ class UsbRenderer(SectionRenderer):
                     open_url=self.open_url,
                 )
             )
-        expander = Gtk.Expander(label=_("USB Hubs & Controllers") + f" ({len(hubs)})")
+        expander = Gtk.Expander(
+            label=_("USB Hubs & Controllers ({count})").format(count=len(hubs))
+        )
         expander.add_css_class("card")
         expander.set_child(rows)
         self.container.append(expander)

@@ -401,17 +401,21 @@ msgstr "캐시"
 msgid "Technical Details"
 msgstr "기술 세부정보"
 
-msgid "Thread"
-msgstr "스레드"
+#, python-brace-format
+msgid "Thread {number}"
+msgstr "스레드 {number}"
 
-msgid "Thread Speeds"
-msgstr "스레드 속도"
+#, python-brace-format
+msgid "Thread Speeds ({count})"
+msgstr "스레드 속도 ({count})"
 
-msgid "CPU Flags"
-msgstr "CPU 플래그"
+#, python-brace-format
+msgid "CPU Flags ({count})"
+msgstr "CPU 플래그 ({count})"
 
-msgid "CPU Vulnerabilities"
-msgstr "CPU 취약점"
+#, python-brace-format
+msgid "CPU Vulnerabilities ({count})"
+msgstr "CPU 취약점 ({count})"
 
 msgid "Advanced Information"
 msgstr "고급 정보"
@@ -437,8 +441,9 @@ msgstr "합계"
 msgid "General Information"
 msgstr "일반 정보"
 
-msgid "Memory Modules"
-msgstr "메모리 모듈"
+#, python-brace-format
+msgid "Memory Modules ({count})"
+msgstr "메모리 모듈 ({count})"
 
 msgid "Swap / ZRAM"
 msgstr "스왑 / ZRAM"
@@ -492,8 +497,9 @@ msgstr "블루투스 장치가 감지되지 않았습니다"
 msgid "Connected Devices"
 msgstr "연결된 장치"
 
-msgid "USB Hubs & Controllers"
-msgstr "USB 허브 및 컨트롤러"
+#, python-brace-format
+msgid "USB Hubs & Controllers ({count})"
+msgstr "USB 허브 및 컨트롤러 ({count})"
 
 msgid "No USB devices found"
 msgstr "USB 장치를 찾을 수 없습니다"

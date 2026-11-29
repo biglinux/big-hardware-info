@@ -414,17 +414,21 @@ msgstr "Cache"
 msgid "Technical Details"
 msgstr "Détails techniques"
 
-msgid "Thread"
-msgstr "Thread"
+#, python-brace-format
+msgid "Thread {number}"
+msgstr "Thread {number}"
 
-msgid "Thread Speeds"
-msgstr "Vitesses des threads"
+#, python-brace-format
+msgid "Thread Speeds ({count})"
+msgstr "Vitesses des threads ({count})"
 
-msgid "CPU Flags"
-msgstr "Indicateurs du processeur"
+#, python-brace-format
+msgid "CPU Flags ({count})"
+msgstr "Indicateurs du processeur ({count})"
 
-msgid "CPU Vulnerabilities"
-msgstr "Vulnérabilités du processeur"
+#, python-brace-format
+msgid "CPU Vulnerabilities ({count})"
+msgstr "Vulnérabilités du processeur ({count})"
 
 msgid "Advanced Information"
 msgstr "Informations avancées"
@@ -450,8 +454,9 @@ msgstr "Total"
 msgid "General Information"
 msgstr "Informations générales"
 
-msgid "Memory Modules"
-msgstr "Modules de mémoire"
+#, python-brace-format
+msgid "Memory Modules ({count})"
+msgstr "Modules de mémoire ({count})"
 
 msgid "Swap / ZRAM"
 msgstr "Swap / ZRAM"
@@ -505,8 +510,9 @@ msgstr "Aucun appareil Bluetooth détecté"
 msgid "Connected Devices"
 msgstr "Périphériques connectés"
 
-msgid "USB Hubs & Controllers"
-msgstr "Hubs et contrôleurs USB"
+#, python-brace-format
+msgid "USB Hubs & Controllers ({count})"
+msgstr "Hubs et contrôleurs USB ({count})"
 
 msgid "No USB devices found"
 msgstr "Aucun périphérique USB trouvé"

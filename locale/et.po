@@ -406,17 +406,21 @@ msgstr "Vahemälu"
 msgid "Technical Details"
 msgstr "Tehnilised üksikasjad"
 
-msgid "Thread"
-msgstr "Lõim"
+#, python-brace-format
+msgid "Thread {number}"
+msgstr "Lõim {number}"
 
-msgid "Thread Speeds"
-msgstr "Lõimede kiirused"
+#, python-brace-format
+msgid "Thread Speeds ({count})"
+msgstr "Lõimede kiirused ({count})"
 
-msgid "CPU Flags"
-msgstr "CPU lipud"
+#, python-brace-format
+msgid "CPU Flags ({count})"
+msgstr "CPU lipud ({count})"
 
-msgid "CPU Vulnerabilities"
-msgstr "CPU haavatavused"
+#, python-brace-format
+msgid "CPU Vulnerabilities ({count})"
+msgstr "CPU haavatavused ({count})"
 
 msgid "Advanced Information"
 msgstr "Täpsem teave"
@@ -442,8 +446,9 @@ msgstr "Kokku"
 msgid "General Information"
 msgstr "Üldteave"
 
-msgid "Memory Modules"
-msgstr "Mälumoodulid"
+#, python-brace-format
+msgid "Memory Modules ({count})"
+msgstr "Mälumoodulid ({count})"
 
 msgid "Swap / ZRAM"
 msgstr "Saaleala / ZRAM"
@@ -497,8 +502,9 @@ msgstr "Bluetooth-seadmeid ei leitud"
 msgid "Connected Devices"
 msgstr "Ühendatud seadmed"
 
-msgid "USB Hubs & Controllers"
-msgstr "USB-jaoturid ja -kontrollerid"
+#, python-brace-format
+msgid "USB Hubs & Controllers ({count})"
+msgstr "USB-jaoturid ja -kontrollerid ({count})"
 
 msgid "No USB devices found"
 msgstr "USB-seadmeid ei leitud"

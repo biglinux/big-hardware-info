@@ -420,17 +420,21 @@ msgstr "Κρυφή μνήμη"
 msgid "Technical Details"
 msgstr "Τεχνικές λεπτομέρειες"
 
-msgid "Thread"
-msgstr "Νήμα"
+#, python-brace-format
+msgid "Thread {number}"
+msgstr "Νήμα {number}"
 
-msgid "Thread Speeds"
-msgstr "Ταχύτητες νημάτων"
+#, python-brace-format
+msgid "Thread Speeds ({count})"
+msgstr "Ταχύτητες νημάτων ({count})"
 
-msgid "CPU Flags"
-msgstr "Σημαίες CPU"
+#, python-brace-format
+msgid "CPU Flags ({count})"
+msgstr "Σημαίες CPU ({count})"
 
-msgid "CPU Vulnerabilities"
-msgstr "Ευπάθειες CPU"
+#, python-brace-format
+msgid "CPU Vulnerabilities ({count})"
+msgstr "Ευπάθειες CPU ({count})"
 
 msgid "Advanced Information"
 msgstr "Προηγμένες πληροφορίες"
@@ -456,8 +460,9 @@ msgstr "Σύνολο"
 msgid "General Information"
 msgstr "Γενικές πληροφορίες"
 
-msgid "Memory Modules"
-msgstr "Μονάδες μνήμης"
+#, python-brace-format
+msgid "Memory Modules ({count})"
+msgstr "Μονάδες μνήμης ({count})"
 
 msgid "Swap / ZRAM"
 msgstr "Swap / ZRAM"
@@ -511,8 +516,9 @@ msgstr "Δεν ανιχνεύθηκαν συσκευές Bluetooth"
 msgid "Connected Devices"
 msgstr "Συνδεδεμένες συσκευές"
 
-msgid "USB Hubs & Controllers"
-msgstr "Διανομείς και ελεγκτές USB"
+#, python-brace-format
+msgid "USB Hubs & Controllers ({count})"
+msgstr "Διανομείς και ελεγκτές USB ({count})"
 
 msgid "No USB devices found"
 msgstr "Δεν βρέθηκαν συσκευές USB"

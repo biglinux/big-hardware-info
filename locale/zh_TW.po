@@ -401,17 +401,21 @@ msgstr "快取"
 msgid "Technical Details"
 msgstr "技術細節"
 
-msgid "Thread"
-msgstr "執行緒"
+#, python-brace-format
+msgid "Thread {number}"
+msgstr "執行緒 {number}"
 
-msgid "Thread Speeds"
-msgstr "執行緒速度"
+#, python-brace-format
+msgid "Thread Speeds ({count})"
+msgstr "執行緒速度（{count}）"
 
-msgid "CPU Flags"
-msgstr "CPU 旗標"
+#, python-brace-format
+msgid "CPU Flags ({count})"
+msgstr "CPU 旗標（{count}）"
 
-msgid "CPU Vulnerabilities"
-msgstr "CPU 漏洞"
+#, python-brace-format
+msgid "CPU Vulnerabilities ({count})"
+msgstr "CPU 漏洞（{count}）"
 
 msgid "Advanced Information"
 msgstr "進階資訊"
@@ -437,8 +441,9 @@ msgstr "總計"
 msgid "General Information"
 msgstr "基本資訊"
 
-msgid "Memory Modules"
-msgstr "記憶體模組"
+#, python-brace-format
+msgid "Memory Modules ({count})"
+msgstr "記憶體模組（{count}）"
 
 msgid "Swap / ZRAM"
 msgstr "交換空間 / ZRAM"
@@ -492,8 +497,9 @@ msgstr "未偵測到藍牙裝置"
 msgid "Connected Devices"
 msgstr "已連線的裝置"
 
-msgid "USB Hubs & Controllers"
-msgstr "USB 集線器與控制器"
+#, python-brace-format
+msgid "USB Hubs & Controllers ({count})"
+msgstr "USB 集線器與控制器（{count}）"
 
 msgid "No USB devices found"
 msgstr "找不到 USB 裝置"

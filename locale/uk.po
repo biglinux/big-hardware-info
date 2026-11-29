@@ -419,17 +419,21 @@ msgstr "Кеш"
 msgid "Technical Details"
 msgstr "Технічні деталі"
 
-msgid "Thread"
-msgstr "Потік"
+#, python-brace-format
+msgid "Thread {number}"
+msgstr "Потік {number}"
 
-msgid "Thread Speeds"
-msgstr "Швидкості потоків"
+#, python-brace-format
+msgid "Thread Speeds ({count})"
+msgstr "Швидкості потоків ({count})"
 
-msgid "CPU Flags"
-msgstr "Прапорці процесора"
+#, python-brace-format
+msgid "CPU Flags ({count})"
+msgstr "Прапорці процесора ({count})"
 
-msgid "CPU Vulnerabilities"
-msgstr "Вразливості процесора"
+#, python-brace-format
+msgid "CPU Vulnerabilities ({count})"
+msgstr "Вразливості процесора ({count})"
 
 msgid "Advanced Information"
 msgstr "Розширена інформація"
@@ -455,8 +459,9 @@ msgstr "Всього"
 msgid "General Information"
 msgstr "Загальна інформація"
 
-msgid "Memory Modules"
-msgstr "Модулі пам'яті"
+#, python-brace-format
+msgid "Memory Modules ({count})"
+msgstr "Модулі пам'яті ({count})"
 
 msgid "Swap / ZRAM"
 msgstr "Підкачка / ZRAM"
@@ -510,8 +515,9 @@ msgstr "Не виявлено Bluetooth-пристроїв"
 msgid "Connected Devices"
 msgstr "Підключені пристрої"
 
-msgid "USB Hubs & Controllers"
-msgstr "USB-концентратори та контролери"
+#, python-brace-format
+msgid "USB Hubs & Controllers ({count})"
+msgstr "USB-концентратори та контролери ({count})"
 
 msgid "No USB devices found"
 msgstr "Не знайдено USB-пристроїв"

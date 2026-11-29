@@ -412,17 +412,21 @@ msgstr "Кеш"
 msgid "Technical Details"
 msgstr "Технически детайли"
 
-msgid "Thread"
-msgstr "Нишка"
+#, python-brace-format
+msgid "Thread {number}"
+msgstr "Нишка {number}"
 
-msgid "Thread Speeds"
-msgstr "Скорости на нишките"
+#, python-brace-format
+msgid "Thread Speeds ({count})"
+msgstr "Скорости на нишките ({count})"
 
-msgid "CPU Flags"
-msgstr "CPU флагове"
+#, python-brace-format
+msgid "CPU Flags ({count})"
+msgstr "CPU флагове ({count})"
 
-msgid "CPU Vulnerabilities"
-msgstr "Уязвимости на процесора"
+#, python-brace-format
+msgid "CPU Vulnerabilities ({count})"
+msgstr "Уязвимости на процесора ({count})"
 
 msgid "Advanced Information"
 msgstr "Разширена информация"
@@ -448,8 +452,9 @@ msgstr "Общо"
 msgid "General Information"
 msgstr "Обща информация"
 
-msgid "Memory Modules"
-msgstr "Модули памет"
+#, python-brace-format
+msgid "Memory Modules ({count})"
+msgstr "Модули памет ({count})"
 
 msgid "Swap / ZRAM"
 msgstr "Swap / ZRAM"
@@ -503,8 +508,9 @@ msgstr "Не са открити Bluetooth устройства"
 msgid "Connected Devices"
 msgstr "Свързани устройства"
 
-msgid "USB Hubs & Controllers"
-msgstr "USB хъбове и контролери"
+#, python-brace-format
+msgid "USB Hubs & Controllers ({count})"
+msgstr "USB хъбове и контролери ({count})"
 
 msgid "No USB devices found"
 msgstr "Не са намерени USB устройства"

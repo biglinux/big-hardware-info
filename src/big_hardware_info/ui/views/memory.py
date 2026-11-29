@@ -145,7 +145,9 @@ class MemorySectionView(HardwareSectionView):
 
         # Create expander for modules
         modules_count = len(modules)
-        expander = Gtk.Expander(label=_("Memory Modules") + f" ({modules_count})")
+        expander = Gtk.Expander(
+            label=_("Memory Modules ({count})").format(count=modules_count)
+        )
         expander.add_css_class("card")
 
         # Content container

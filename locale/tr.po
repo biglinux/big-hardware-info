@@ -407,17 +407,21 @@ msgstr "Önbellek"
 msgid "Technical Details"
 msgstr "Teknik Detaylar"
 
-msgid "Thread"
-msgstr "İş Parçacığı"
+#, python-brace-format
+msgid "Thread {number}"
+msgstr "İş Parçacığı {number}"
 
-msgid "Thread Speeds"
-msgstr "İş Parçacığı Hızları"
+#, python-brace-format
+msgid "Thread Speeds ({count})"
+msgstr "İş Parçacığı Hızları ({count})"
 
-msgid "CPU Flags"
-msgstr "CPU Bayrakları"
+#, python-brace-format
+msgid "CPU Flags ({count})"
+msgstr "CPU Bayrakları ({count})"
 
-msgid "CPU Vulnerabilities"
-msgstr "CPU Güvenlik Açıkları"
+#, python-brace-format
+msgid "CPU Vulnerabilities ({count})"
+msgstr "CPU Güvenlik Açıkları ({count})"
 
 msgid "Advanced Information"
 msgstr "Gelişmiş Bilgiler"
@@ -443,8 +447,9 @@ msgstr "Toplam"
 msgid "General Information"
 msgstr "Genel Bilgiler"
 
-msgid "Memory Modules"
-msgstr "Bellek Modülleri"
+#, python-brace-format
+msgid "Memory Modules ({count})"
+msgstr "Bellek Modülleri ({count})"
 
 msgid "Swap / ZRAM"
 msgstr "Takas / ZRAM"
@@ -498,8 +503,9 @@ msgstr "Bluetooth aygıtı algılanmadı"
 msgid "Connected Devices"
 msgstr "Bağlı Aygıtlar"
 
-msgid "USB Hubs & Controllers"
-msgstr "USB Hub'ları ve Denetleyiciler"
+#, python-brace-format
+msgid "USB Hubs & Controllers ({count})"
+msgstr "USB Hub'ları ve Denetleyiciler ({count})"
 
 msgid "No USB devices found"
 msgstr "USB aygıtı bulunamadı"

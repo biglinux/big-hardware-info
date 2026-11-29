@@ -414,17 +414,21 @@ msgstr "キャッシュ"
 msgid "Technical Details"
 msgstr "技術的な詳細"
 
-msgid "Thread"
-msgstr "スレッド"
+#, python-brace-format
+msgid "Thread {number}"
+msgstr "スレッド {number}"
 
-msgid "Thread Speeds"
-msgstr "スレッド速度"
+#, python-brace-format
+msgid "Thread Speeds ({count})"
+msgstr "スレッド速度 ({count})"
 
-msgid "CPU Flags"
-msgstr "CPUフラグ"
+#, python-brace-format
+msgid "CPU Flags ({count})"
+msgstr "CPUフラグ ({count})"
 
-msgid "CPU Vulnerabilities"
-msgstr "CPUの脆弱性"
+#, python-brace-format
+msgid "CPU Vulnerabilities ({count})"
+msgstr "CPUの脆弱性 ({count})"
 
 msgid "Advanced Information"
 msgstr "高度な情報"
@@ -450,8 +454,9 @@ msgstr "合計"
 msgid "General Information"
 msgstr "一般情報"
 
-msgid "Memory Modules"
-msgstr "メモリモジュール"
+#, python-brace-format
+msgid "Memory Modules ({count})"
+msgstr "メモリモジュール ({count})"
 
 msgid "Swap / ZRAM"
 msgstr "スワップ / ZRAM"
@@ -505,8 +510,9 @@ msgstr "Bluetoothデバイスが検出されませんでした"
 msgid "Connected Devices"
 msgstr "接続されたデバイス"
 
-msgid "USB Hubs & Controllers"
-msgstr "USBハブとコントローラー"
+#, python-brace-format
+msgid "USB Hubs & Controllers ({count})"
+msgstr "USBハブとコントローラー ({count})"
 
 msgid "No USB devices found"
 msgstr "USBデバイスが見つかりませんでした"

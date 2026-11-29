@@ -409,17 +409,21 @@ msgstr "Cache"
 msgid "Technical Details"
 msgstr "Detalii tehnice"
 
-msgid "Thread"
-msgstr "Fir de execuție"
+#, python-brace-format
+msgid "Thread {number}"
+msgstr "Fir de execuție {number}"
 
-msgid "Thread Speeds"
-msgstr "Vitezele firelor de execuție"
+#, python-brace-format
+msgid "Thread Speeds ({count})"
+msgstr "Vitezele firelor de execuție ({count})"
 
-msgid "CPU Flags"
-msgstr "Indicatoarele CPU"
+#, python-brace-format
+msgid "CPU Flags ({count})"
+msgstr "Indicatoarele CPU ({count})"
 
-msgid "CPU Vulnerabilities"
-msgstr "Vulnerabilități CPU"
+#, python-brace-format
+msgid "CPU Vulnerabilities ({count})"
+msgstr "Vulnerabilități CPU ({count})"
 
 msgid "Advanced Information"
 msgstr "Informații avansate"
@@ -445,8 +449,9 @@ msgstr "Total"
 msgid "General Information"
 msgstr "Informații generale"
 
-msgid "Memory Modules"
-msgstr "Module de memorie"
+#, python-brace-format
+msgid "Memory Modules ({count})"
+msgstr "Module de memorie ({count})"
 
 msgid "Swap / ZRAM"
 msgstr "Swap / ZRAM"
@@ -500,8 +505,9 @@ msgstr "Nu au fost detectate dispozitive Bluetooth"
 msgid "Connected Devices"
 msgstr "Dispozitive conectate"
 
-msgid "USB Hubs & Controllers"
-msgstr "Hub-uri și controlere USB"
+#, python-brace-format
+msgid "USB Hubs & Controllers ({count})"
+msgstr "Hub-uri și controlere USB ({count})"
 
 msgid "No USB devices found"
 msgstr "Nu au fost găsite dispozitive USB"

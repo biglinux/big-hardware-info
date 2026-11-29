@@ -401,16 +401,20 @@ msgstr ""
 msgid "Technical Details"
 msgstr ""
 
-msgid "Thread"
+#, python-brace-format
+msgid "Thread {number}"
 msgstr ""
 
-msgid "Thread Speeds"
+#, python-brace-format
+msgid "Thread Speeds ({count})"
 msgstr ""
 
-msgid "CPU Flags"
+#, python-brace-format
+msgid "CPU Flags ({count})"
 msgstr ""
 
-msgid "CPU Vulnerabilities"
+#, python-brace-format
+msgid "CPU Vulnerabilities ({count})"
 msgstr ""
 
 msgid "Advanced Information"
@@ -437,7 +441,8 @@ msgstr ""
 msgid "General Information"
 msgstr ""
 
-msgid "Memory Modules"
+#, python-brace-format
+msgid "Memory Modules ({count})"
 msgstr ""
 
 msgid "Swap / ZRAM"
@@ -492,7 +497,8 @@ msgstr ""
 msgid "Connected Devices"
 msgstr ""
 
-msgid "USB Hubs & Controllers"
+#, python-brace-format
+msgid "USB Hubs & Controllers ({count})"
 msgstr ""
 
 msgid "No USB devices found"

@@ -417,17 +417,21 @@ msgstr "Pamięć podręczna"
 msgid "Technical Details"
 msgstr "Szczegóły techniczne"
 
-msgid "Thread"
-msgstr "Wątek"
+#, python-brace-format
+msgid "Thread {number}"
+msgstr "Wątek {number}"
 
-msgid "Thread Speeds"
-msgstr "Prędkości wątków"
+#, python-brace-format
+msgid "Thread Speeds ({count})"
+msgstr "Prędkości wątków ({count})"
 
-msgid "CPU Flags"
-msgstr "Flagi CPU"
+#, python-brace-format
+msgid "CPU Flags ({count})"
+msgstr "Flagi CPU ({count})"
 
-msgid "CPU Vulnerabilities"
-msgstr "Podatności procesora"
+#, python-brace-format
+msgid "CPU Vulnerabilities ({count})"
+msgstr "Podatności procesora ({count})"
 
 msgid "Advanced Information"
 msgstr "Zaawansowane informacje"
@@ -453,8 +457,9 @@ msgstr "Łącznie"
 msgid "General Information"
 msgstr "Informacje ogólne"
 
-msgid "Memory Modules"
-msgstr "Moduły pamięci"
+#, python-brace-format
+msgid "Memory Modules ({count})"
+msgstr "Moduły pamięci ({count})"
 
 msgid "Swap / ZRAM"
 msgstr "Swap / ZRAM"
@@ -508,8 +513,9 @@ msgstr "Nie wykryto urządzeń Bluetooth"
 msgid "Connected Devices"
 msgstr "Podłączone urządzenia"
 
-msgid "USB Hubs & Controllers"
-msgstr "Huby i kontrolery USB"
+#, python-brace-format
+msgid "USB Hubs & Controllers ({count})"
+msgstr "Huby i kontrolery USB ({count})"
 
 msgid "No USB devices found"
 msgstr "Nie znaleziono urządzeń USB"

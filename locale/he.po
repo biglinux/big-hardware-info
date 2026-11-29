@@ -402,17 +402,21 @@ msgstr "מטמון"
 msgid "Technical Details"
 msgstr "פרטים טכניים"
 
-msgid "Thread"
-msgstr "תהליכון"
+#, python-brace-format
+msgid "Thread {number}"
+msgstr "תהליכון {number}"
 
-msgid "Thread Speeds"
-msgstr "מהירויות תהליכונים"
+#, python-brace-format
+msgid "Thread Speeds ({count})"
+msgstr "מהירויות תהליכונים ({count})"
 
-msgid "CPU Flags"
-msgstr "דגלי מעבד"
+#, python-brace-format
+msgid "CPU Flags ({count})"
+msgstr "דגלי מעבד ({count})"
 
-msgid "CPU Vulnerabilities"
-msgstr "פגיעויות מעבד"
+#, python-brace-format
+msgid "CPU Vulnerabilities ({count})"
+msgstr "פגיעויות מעבד ({count})"
 
 msgid "Advanced Information"
 msgstr "מידע מתקדם"
@@ -438,8 +442,9 @@ msgstr "סך הכל"
 msgid "General Information"
 msgstr "מידע כללי"
 
-msgid "Memory Modules"
-msgstr "מודולי זיכרון"
+#, python-brace-format
+msgid "Memory Modules ({count})"
+msgstr "מודולי זיכרון ({count})"
 
 msgid "Swap / ZRAM"
 msgstr "שטח החלפה / ZRAM"
@@ -493,8 +498,9 @@ msgstr "לא זוהו התקני בלוטות'"
 msgid "Connected Devices"
 msgstr "התקנים מחוברים"
 
-msgid "USB Hubs & Controllers"
-msgstr "רכזות ובקרים של USB"
+#, python-brace-format
+msgid "USB Hubs & Controllers ({count})"
+msgstr "רכזות ובקרים של USB ({count})"
 
 msgid "No USB devices found"
 msgstr "לא נמצאו התקני USB"

@@ -150,7 +150,7 @@ class CpuSectionView(HardwareSectionView):
             speeds_section = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
 
             speeds_title = Gtk.Label(
-                label=_("Thread Speeds") + f" ({len(core_speeds)})"
+                label=_("Thread Speeds ({count})").format(count=len(core_speeds))
             )
             speeds_title.add_css_class("heading")
             speeds_title.set_halign(Gtk.Align.START)
@@ -161,7 +161,9 @@ class CpuSectionView(HardwareSectionView):
             for core_num, speed in sorted(core_speeds.items()):
                 core_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
 
-                core_label = Gtk.Label(label=_("Thread") + " " + str(core_num))
+                core_label = Gtk.Label(
+                    label=_("Thread {number}").format(number=core_num)
+                )
                 core_label.add_css_class("caption")
                 core_label.add_css_class("dimmed")
                 core_box.append(core_label)
@@ -183,7 +185,9 @@ class CpuSectionView(HardwareSectionView):
 
             flags_section = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
 
-            flags_title = Gtk.Label(label=_("CPU Flags") + f" ({len(flags_list)})")
+            flags_title = Gtk.Label(
+                label=_("CPU Flags ({count})").format(count=len(flags_list))
+            )
             flags_title.add_css_class("heading")
             flags_title.set_halign(Gtk.Align.START)
             flags_section.append(flags_title)
@@ -204,7 +208,9 @@ class CpuSectionView(HardwareSectionView):
             vuln_section = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
 
             vuln_title = Gtk.Label(
-                label=_("CPU Vulnerabilities") + f" ({len(vulnerabilities)})"
+                label=_("CPU Vulnerabilities ({count})").format(
+                    count=len(vulnerabilities)
+                )
             )
             vuln_title.add_css_class("heading")
             vuln_title.set_halign(Gtk.Align.START)
