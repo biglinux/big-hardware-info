@@ -283,8 +283,10 @@ class MainWindow(Adw.ApplicationWindow):
 
     def _on_collection_failed(self, message: str) -> bool:
         self._collecting = False
-        # A failed refresh keeps showing what the last collection found.
+        # A failed refresh keeps showing what the last collection found, with
+        # the administrator data that arrived while it ran.
         if self.hardware_data:
+            self.hardware_data = merge_root_data(self.hardware_data, self.root_data)
             self.update_content()
         else:
             self.clear_content()
