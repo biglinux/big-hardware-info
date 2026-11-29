@@ -87,12 +87,10 @@ class HardwareSectionView(Gtk.Box):
         self,
         items: list[tuple[str, Any]],
         columns: int = 2,
-        row_spacing: int = 8,
-        column_spacing: int = 32,
     ) -> Gtk.Grid:
         grid = Gtk.Grid()
-        grid.set_row_spacing(row_spacing)
-        grid.set_column_spacing(column_spacing)
+        grid.set_row_spacing(8)
+        grid.set_column_spacing(32)
 
         row = 0
         col = 0

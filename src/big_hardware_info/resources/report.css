@@ -184,8 +184,6 @@ h3, h4 { margin: 0; font-size: inherit; }
 /* Disclosure */
 details { margin-bottom: 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
 details > div { padding: 0 20px 16px; }
-details.flat-expander { border: 0; background: transparent; }
-details.flat-expander > div { padding: 8px 0 0; }
 summary { padding: 13px 20px; cursor: pointer; font-weight: 600; list-style-position: inside; }
 summary:hover { color: var(--accent); }
 

@@ -496,13 +496,10 @@ class MainWindow(Adw.ApplicationWindow):
         """Copy raw text to the clipboard; the copy button confirms it."""
         Gdk.Display.get_default().get_clipboard().set(text)
 
-    def _add_terminal_block(self, title: str, text: str, max_lines: int = 15) -> None:
+    def _add_terminal_block(self, title: str, text: str) -> None:
         """Append a monospace terminal block widget to the container."""
         widget = create_terminal_block(
-            title,
-            text,
-            max_lines,
-            on_copy=self._copy_text_to_clipboard,
+            title, text, on_copy=self._copy_text_to_clipboard
         )
         self.content_container.append(widget)
 

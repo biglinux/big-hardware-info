@@ -74,23 +74,14 @@ def heading(text: str, selectable: bool = True) -> Gtk.Label:
     )
 
 
-def box(
-    vertical: bool = True,
-    spacing: int = 8,
-    homogeneous: bool = False,
-    margin_bottom: int = 0,
-) -> Gtk.Box:
+def box(vertical: bool = True, spacing: int = 8) -> Gtk.Box:
     """Create a generic box container."""
-    b = Gtk.Box(
+    return Gtk.Box(
         orientation=Gtk.Orientation.VERTICAL
         if vertical
         else Gtk.Orientation.HORIZONTAL,
         spacing=spacing,
     )
-    b.set_homogeneous(homogeneous)
-    if margin_bottom:
-        b.set_margin_bottom(margin_bottom)
-    return b
 
 
 def row(spacing: int = 12) -> Gtk.Box:
@@ -147,7 +138,7 @@ def flat_button(
 
 
 # How long a copy button shows its check mark after copying.
-_COPIED_SECONDS = 2
+COPIED_SECONDS = 2
 
 
 def copy_button(
@@ -173,7 +164,7 @@ def copy_button(
         button.add_css_class("success")
         if pending[0]:
             GLib.source_remove(pending[0])
-        pending[0] = GLib.timeout_add_seconds(_COPIED_SECONDS, restore, button)
+        pending[0] = GLib.timeout_add_seconds(COPIED_SECONDS, restore, button)
 
     copy.connect("clicked", clicked)
     return copy
@@ -416,8 +407,6 @@ def expander(title: str) -> Gtk.Expander:  # noqa: TID251 the owner
 def flow_box(
     max_per_line: int = 4,
     min_per_line: int = 2,
-    row_spacing: int = 12,
-    col_spacing: int = 12,
 ) -> Gtk.FlowBox:
     """Create a responsive flow box grid."""
     fb = Gtk.FlowBox()
@@ -425,8 +414,8 @@ def flow_box(
     fb.set_homogeneous(True)
     fb.set_max_children_per_line(max_per_line)
     fb.set_min_children_per_line(min_per_line)
-    fb.set_row_spacing(row_spacing)
-    fb.set_column_spacing(col_spacing)
+    fb.set_row_spacing(12)
+    fb.set_column_spacing(12)
     return fb
 
 

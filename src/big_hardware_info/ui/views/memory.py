@@ -228,7 +228,7 @@ class MemorySectionView(HardwareSectionView):
         settings_header.set_halign(Gtk.Align.START)
         settings_card.append(settings_header)
 
-        settings_grid = self.create_info_grid(settings, columns=2, column_spacing=32)
+        settings_grid = self.create_info_grid(settings)
         settings_card.append(settings_grid)
 
         self.append(settings_card)

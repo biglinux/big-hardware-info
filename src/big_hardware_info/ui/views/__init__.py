@@ -1,9 +1,4 @@
-"""
-Section views of the window.
-
-Contains component-based view classes for each hardware category,
-following a clean separation of concerns architecture.
-"""
+"""Section views of the window, one class per hardware category."""
 
 from big_hardware_info.ui.views.audio import AudioSectionView
 from big_hardware_info.ui.views.base import HardwareSectionView

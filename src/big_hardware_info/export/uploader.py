@@ -116,5 +116,5 @@ def _create_friendly_error(error_type: str, message: str) -> str:
     Returns:
         Formatted error message
     """
-    logger.warning(f"Upload error ({error_type}): {message}")
+    logger.warning("Upload error (%s): %s", error_type, message)
     return message

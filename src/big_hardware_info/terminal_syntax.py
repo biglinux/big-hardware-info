@@ -106,7 +106,6 @@ def detect_content_type(text: str) -> str:
     return "generic"
 
 
-# Longest first, so "noatime" is not read as "atime" inside it.
 _MOUNT_OPTIONS = (
     "x-systemd.idle-timeout",
     "x-systemd.automount",

@@ -244,9 +244,14 @@ class AiHelpRenderer(SectionRenderer):
         copy_btn = Gtk.Button.new_with_label(_("Copy"))
         copy_btn.add_css_class("suggested-action")
 
+        def restore(button: Gtk.Button) -> bool:
+            button.set_label(_("Copy"))
+            return GLib.SOURCE_REMOVE
+
         def copy_and_confirm(button: Gtk.Button, b=buffer) -> None:
             self._copy_buffer(b)
             button.set_label(_("Copied to clipboard"))
+            GLib.timeout_add_seconds(ui.COPIED_SECONDS, restore, button)
 
         copy_btn.connect("clicked", copy_and_confirm)
         action_row.append(copy_btn)

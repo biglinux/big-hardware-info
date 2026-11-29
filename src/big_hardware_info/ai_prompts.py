@@ -1,5 +1,5 @@
-"""Pre-built AI chatbot prompts for the Linux desktop issues users actually
-hit (sourced from Arch/Manjaro/Mint/openSUSE forums + Reddit help threads).
+"""Ready-made AI chatbot prompts for common Linux desktop issues, chosen from
+Arch, Manjaro, Mint and openSUSE forum and Reddit help threads.
 
 Each prompt is short telegraphic English with relevant hardware context
 auto-filled. Reply language is the user's system locale.

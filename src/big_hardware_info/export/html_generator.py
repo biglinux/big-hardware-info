@@ -32,8 +32,8 @@ class HtmlGenerator:
 
     def generate(self) -> str:
         """Return the full HTML document as a string."""
-        css = self._get_css()
-        js = self._get_js()
+        css = _REPORT_CSS.read_text(encoding="utf-8")
+        js = _REPORT_JS.read_text(encoding="utf-8")
         sidebar = self._render_sidebar()
         content = self._render_content()
         skip_text = _("Skip to content")
@@ -52,7 +52,6 @@ class HtmlGenerator:
         timestamp = datetime.now().astimezone().strftime("%Y-%m-%d %H:%M")
         title = _("Hardware Report")
 
-        # Translatable strings for HTML
         search_placeholder = _("Search sections...")
         generated_text = labeled(_("Generated"))
         visit_website = _("Visit BigLinux website")
@@ -116,22 +115,12 @@ class HtmlGenerator:
 </html>"""
         return _TEMPLATE_INDENT_RE.sub("\n", document)
 
-    def _get_css(self) -> str:
-        """Return the report's stylesheet."""
-        return _REPORT_CSS.read_text(encoding="utf-8")
-
-    def _get_js(self) -> str:
-        """The report's script: scroll spy and section search."""
-        return _REPORT_JS.read_text(encoding="utf-8")
-
     def _render_sidebar(self) -> str:
         """Render sidebar navigation items with Lucide icons."""
         html = []
 
-        # Helper to render a single item
         def render_item(cid: str, cinfo: dict[str, Any]) -> str:
             lucide_icon = _LUCIDE_ICONS[cinfo["icon"]]
-            # Translate the category name for the sidebar so exported HTML is localized
             name = _(cinfo.get("name", cid.title()))
             return f"""
             <a class="nav-item" href="#{cid}" onclick="scrollToSection('{cid}'); return false;" data-target="{cid}">

@@ -54,10 +54,6 @@ class SectionRenderer(ABC):
         """Show a no-data message."""
         self.container.append(ui.no_data_label(message))
 
-    def is_filtered_value(self, value: str) -> bool:
-        """Check if value requires superuser."""
-        return is_root_marker(value)
-
     def section_title(self, title: str) -> None:
         heading = ui.heading(title, selectable=False)
         heading.set_margin_top(8)
@@ -86,7 +82,7 @@ class SectionRenderer(ABC):
 
     def spec_widget(self, label: str, value: str) -> Gtk.Widget:
         """A spec item, or the "Requires Administrator" button for a root-only value."""
-        if not self.is_filtered_value(value):
+        if not is_root_marker(value):
             return ui.spec_item(label, value)
         item = ui.box(vertical=True, spacing=4)
         item.append(ui.dim_label(label, caption=True))

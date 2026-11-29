@@ -133,14 +133,10 @@ def info_link(chip_id: str, dev_type: str, device_name: str) -> str:
     return f'<a href="{url}" class="info-btn" target="_blank" title="{hint}" aria-label="{label}">{_("info")}</a>'
 
 
-def expander(
-    title: str, content: str, expanded: bool = False, flat: bool = False
-) -> str:
+def expander(title: str, content: str) -> str:
     """Create a collapsible details/summary element."""
-    cls = "flat-expander" if flat else ""
-    open_attr = "open" if expanded else ""
     return f"""
-    <details class="{cls}" {open_attr}>
+    <details>
         <summary>{html_utils.escape(title, quote=False)}</summary>
         <div>{content}</div>
     </details>

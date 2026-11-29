@@ -263,7 +263,7 @@ def _resolve_export_data(
 
 
 def _close_progress(progress_dialog: Adw.AlertDialog, closed: threading.Event) -> bool:
-    """Close the share's progress dialog unless the person already did; an idle callback."""
+    """Close a progress dialog unless the person already did; an idle callback."""
     if not closed.is_set():
         progress_dialog.close()
     return GLib.SOURCE_REMOVE
@@ -417,15 +417,15 @@ def export_to_html(
 def _on_export_complete(
     window: Adw.ApplicationWindow,
     destination: Gio.File,
-    error: str | None = None,
-) -> bool:
+    error: str | None,
+) -> None:
     if error:
         dialog = Adw.AlertDialog()
         dialog.set_heading(_("Export Failed"))
         dialog.set_body(_("Could not export the report:\n\n") + str(error))
         dialog.add_response("close", _("Close"))
         dialog.present(window)
-        return False
+        return
 
     dialog = Adw.AlertDialog()
     dialog.set_heading(_("Report Exported"))
@@ -446,5 +446,3 @@ def _on_export_complete(
 
     dialog.connect("response", on_response)
     dialog.present(window)
-
-    return False

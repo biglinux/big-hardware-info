@@ -30,7 +30,9 @@ class AppConfig:
         except FileNotFoundError:
             return {}
         except (OSError, ValueError) as e:
-            logger.error(f"Ignoring unreadable configuration {self.config_file}: {e}")
+            logger.error(
+                "Ignoring unreadable configuration %s: %s", self.config_file, e
+            )
             return {}
         if not isinstance(config, dict):
             logger.error(
@@ -54,7 +56,7 @@ class AppConfig:
                 os.unlink(temp_path)
                 raise
         except OSError as e:
-            logger.error(f"Error saving configuration: {e}")
+            logger.error("Error saving configuration: %s", e)
             return False
         return True
 

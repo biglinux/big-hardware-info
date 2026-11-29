@@ -168,13 +168,13 @@ class BaseCollector(ABC):
             return result.returncode, stdout, stderr
 
         except subprocess.TimeoutExpired:
-            logger.error(f"Command timed out: {command}")
+            logger.error("Command timed out: %s", command)
             return None, "", "Command timed out"
         except FileNotFoundError as e:
-            logger.error(f"Command not found: {e}")
+            logger.error("Command not found: %s", e)
             return None, "", str(e)
         except OSError as e:
-            logger.error(f"Error running command {command}: {e}")
+            logger.error("Error running command %s: %s", command, e)
             return None, "", str(e)
 
     def parse_command_lines(
@@ -213,5 +213,5 @@ class BaseCollector(ABC):
             with open(path, encoding="utf-8", errors="replace") as f:
                 return f.read().strip()
         except (OSError, FileNotFoundError, PermissionError) as e:
-            logger.debug(f"Could not read {path}: {e}")
+            logger.debug("Could not read %s: %s", path, e)
             return None
