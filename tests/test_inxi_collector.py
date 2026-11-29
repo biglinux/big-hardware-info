@@ -11,6 +11,7 @@ from big_hardware_info.collectors.inxi_collector import (
     InxiCollector,
     looks_like_inxi_failure,
 )
+from big_hardware_info.i18n import _
 
 
 class TestLooksLikeInxiFailure:
@@ -58,11 +59,8 @@ class TestInxiCollectorFailurePaths:
             result = collector.collect()
 
         assert "data" not in result
-        assert "error" in result
-        assert (
-            "inxi returned diagnostic text" in result["error"]
-            or "failed" in result["error"]
-        )
+        # The person reads the sentence; the diagnostic text goes to the log.
+        assert result["error"] == _("inxi did not return the hardware information.")
 
     def test_valid_json_returns_data(self) -> None:
         collector = InxiCollector()

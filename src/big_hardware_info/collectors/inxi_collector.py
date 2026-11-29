@@ -145,9 +145,8 @@ class InxiCollector(BaseCollector):
         if section_result:
             return section_result
 
-        return {
-            "error": last_error or _("inxi did not return the hardware information.")
-        }
+        logger.error("inxi failed: %s", last_error)
+        return {"error": _("inxi did not return the hardware information.")}
 
     def _collect_sections_individually(self, filter_sensitive: bool) -> dict | None:
         """Last-resort fallback: one timed-out inxi section must not blank all UI."""
