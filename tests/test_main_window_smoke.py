@@ -39,7 +39,7 @@ def test_window_survives_broken_data(
             "system": {},
         }
 
-    HardwareCollector.collect_all = fake_collect  # type: ignore[method-assign]
+    monkeypatch.setattr(HardwareCollector, "collect_all", fake_collect)
 
     rendered_count = {"value": 0}
     app_result = {"code": None}
