@@ -1,5 +1,5 @@
-"""Pre-built AI chatbot prompts for the Linux desktop issues users actually
-hit (sourced from Arch/Manjaro/Mint/openSUSE forums + Reddit help threads).
+"""Ready-made AI chatbot prompts for common Linux desktop issues, chosen from
+Arch, Manjaro, Mint and openSUSE forum and Reddit help threads.
 
 Each prompt is short telegraphic English with relevant hardware context
 auto-filled. Reply language is the user's system locale.
@@ -9,11 +9,12 @@ from __future__ import annotations
 
 import locale
 import os
+from collections.abc import Callable
 from dataclasses import dataclass, field
-from typing import Any, Callable
+from typing import Any
 
-from big_hardware_info.utils.ai_context import build_ai_support_context_text
-from big_hardware_info.utils.i18n import _
+from big_hardware_info.ai_context import build_ai_support_context_text
+from big_hardware_info.i18n import _
 
 
 @dataclass(frozen=True)
@@ -26,7 +27,6 @@ class Prompt:
     summary: str
     body: str
     keywords: tuple[str, ...] = field(default_factory=tuple)
-    relevant: bool = False  # auto-flagged when hardware matches
 
 
 @dataclass(frozen=True)
@@ -87,7 +87,7 @@ def detect_reply_language() -> str:
         if raw and raw not in ("C", "POSIX"):
             tag = raw.split(".")[0].split(":")[0]
             tag = tag.replace("_", "-").strip()
-            if tag:
+            if tag and tag not in ("C", "POSIX"):
                 return tag
     try:
         loc = locale.getlocale()[0]
@@ -98,6 +98,62 @@ def detect_reply_language() -> str:
     return "en-US"
 
 
+# Chatbots take a long paste, but a few tens of kilobytes keeps every common
+# one inside its input limit with room for the answer.
+FULL_CHECK_MAX_BYTES = 40_000
+
+
+def build_full_check_prompt(hardware_data: dict[str, Any] | None) -> Prompt:
+    """One prompt asking for a review of the whole system.
+
+    It carries the support context and every collected diagnostic output,
+    in _DIAG_LABELS order, leaving out an output that would pass
+    FULL_CHECK_MAX_BYTES; the prompt names what it left out.
+    """
+    data = hardware_data or {}
+    lang = detect_reply_language()
+    head = (
+        "Full system check of my Linux desktop. Review everything below and "
+        "report: 1) problems found, most severe first, each with its evidence "
+        "line; 2) likely cause; 3) exact fix commands for this distro, in order; "
+        "4) what looks healthy; 5) anything worth checking that the data cannot show.\n"
+        f"Setup: {_short_ctx(data)}.\n"
+        f"{_footer(lang)}\n\n"
+        f"{build_ai_support_context_text(data)}"
+    )
+    diag = data.get("ai_diag") or {}
+    blocks: list[str] = []
+    left_out: list[str] = []
+    used = len(head.encode("utf-8"))
+    for key, label in _DIAG_LABELS.items():
+        out = diag.get(key) if isinstance(diag, dict) else None
+        # The support context already embeds these outputs.
+        if not out or key in ("lspci", "lsusb", "dmesg_err", "journal_err"):
+            continue
+        block = f"### {label}\n```\n{out}\n```"
+        size = len(block.encode("utf-8")) + 2
+        if used + size > FULL_CHECK_MAX_BYTES:
+            left_out.append(label)
+            continue
+        blocks.append(block)
+        used += size
+    body = head
+    if blocks:
+        body += "\n\nCurrent system output (already collected):\n\n" + "\n\n".join(
+            blocks
+        )
+    if left_out:
+        body += "\n\nLeft out for length: " + ", ".join(left_out) + "."
+    return Prompt(
+        "full_check",
+        "full",
+        _("Full system check"),
+        _("Everything this app collected, in one prompt, for a complete review"),
+        body,
+        ("full", "complete", "check", "review"),
+    )
+
+
 def build_prompts(hardware_data: dict[str, Any] | None) -> list[Prompt]:
     """Build the ordered prompt catalog with hardware context injected."""
     data = hardware_data or {}
@@ -106,37 +162,59 @@ def build_prompts(hardware_data: dict[str, Any] | None) -> list[Prompt]:
 
     builders: list[Callable[[dict, str, str], Prompt]] = [
         # Network & Bluetooth
-        _wifi_unstable, _wifi_after_suspend, _ethernet,
-        _bluetooth_audio, _bluetooth_pairing,
+        _wifi_unstable,
+        _wifi_after_suspend,
+        _ethernet,
+        _bluetooth_audio,
+        _bluetooth_pairing,
         # Graphics & Display
-        _hybrid_gpu, _wayland_tearing, _fractional_scaling,
-        _external_monitor, _blurry_fonts, _vsync_freesync,
+        _hybrid_gpu,
+        _wayland_tearing,
+        _fractional_scaling,
+        _external_monitor,
+        _blurry_fonts,
+        _vsync_freesync,
         # Audio
-        _no_sound, _mic_not_working, _audio_crackle,
+        _no_sound,
+        _mic_not_working,
+        _audio_crackle,
         # Power & Thermals
-        _suspend_broken, _hibernate_broken, _battery_drain, _overheating,
+        _suspend_broken,
+        _hibernate_broken,
+        _battery_drain,
+        _overheating,
         # System & Packages
-        _pacman_keyring, _dependency_conflict, _boot_fails,
-        _post_update_rollback, _disk_full,
+        _pacman_keyring,
+        _dependency_conflict,
+        _boot_fails,
+        _post_update_rollback,
+        _disk_full,
         # Peripherals
-        _webcam, _touchpad, _printer_scanner,
+        _webcam,
+        _touchpad,
+        _printer_scanner,
         # Performance
-        _lag_high_load, _slow_boot,
+        _lag_high_load,
+        _slow_boot,
         # Other
-        _flatpak_app, _generic,
+        _flatpak_app,
+        _generic,
     ]
     return [b(data, ctx, lang) for b in builders]
 
 
-# ---------- helpers ---------------------------------------------------------
+# helpers
 
 
 def _short_ctx(data: dict[str, Any]) -> str:
     system = data.get("system") or {}
     kernel = data.get("kernel") or {}
     distro = system.get("distro") or "?"
-    kver = (kernel.get("version") if isinstance(kernel, dict) else "") \
-        or system.get("kernel") or "?"
+    kver = (
+        (kernel.get("version") if isinstance(kernel, dict) else "")
+        or system.get("kernel")
+        or "?"
+    )
     desktop = system.get("desktop") or "?"
     session = system.get("session_type") or "?"
     return f"{distro}, kernel {kver}, {desktop} ({session})"
@@ -158,7 +236,8 @@ def _footer(lang: str) -> str:
         f"Reply in {lang}. Be terse, technical. Give: 1) likely cause, "
         "2) extra diagnostic commands if needed, 3) fix steps in order, "
         "4) when to escalate. Use code blocks. Diagnostic output below has "
-        "MAC, IP, UUID, serial and hostname removed for privacy."
+        "MAC and IP addresses, UUIDs, serial numbers and the names of network "
+        "connections and Bluetooth devices removed for privacy."
     )
 
 
@@ -227,40 +306,15 @@ def _diag_block(data: dict[str, Any], keys: tuple[str, ...]) -> str:
     return "\n\nCurrent system output (already collected):\n\n" + "\n\n".join(parts)
 
 
-def _has_hybrid_gpu(data: dict[str, Any]) -> bool:
-    devs = (data.get("gpu") or {}).get("devices") or []
-    vendors = {
-        (d.get("vendor") or d.get("name") or "").lower()[:6]
-        for d in devs if isinstance(d, dict)
-    }
-    return len([v for v in vendors if v]) >= 2
-
-
-def _has_battery(data: dict[str, Any]) -> bool:
-    bat = data.get("battery") or {}
-    return bool(bat) and any(bat.get(k) for k in ("status", "state", "charge", "model"))
-
-
-def _has_bluetooth(data: dict[str, Any]) -> bool:
-    return bool((data.get("bluetooth") or {}).get("devices"))
-
-
-def _has_wifi(data: dict[str, Any]) -> bool:
-    for d in (data.get("network") or {}).get("devices", []):
-        name = (d.get("name") or "").lower()
-        iface = (d.get("IF") or "").lower()
-        if "wireless" in name or "wi-fi" in name or "wifi" in name or iface.startswith("wlp") or iface.startswith("wlan"):
-            return True
-    return False
-
-
-# ---------- network ---------------------------------------------------------
+# network
 
 
 def _wifi_unstable(data: dict[str, Any], ctx: str, lang: str) -> Prompt:
     nics = [
-        d for d in (data.get("network") or {}).get("devices", [])
-        if isinstance(d, dict) and (
+        d
+        for d in (data.get("network") or {}).get("devices", [])
+        if isinstance(d, dict)
+        and (
             "wlp" in (d.get("IF") or "").lower()
             or "wlan" in (d.get("IF") or "").lower()
             or "wireless" in (d.get("name") or "").lower()
@@ -278,10 +332,12 @@ def _wifi_unstable(data: dict[str, Any], ctx: str, lang: str) -> Prompt:
         f"{_diag_block(data, ('rfkill', 'nmcli_dev', 'nmcli_status', 'iw_reg', 'ip_link', 'nm_config', 'journal_err'))}"
     )
     return Prompt(
-        "wifi_unstable", "network", _("Wi-Fi unstable / drops"),
-        _("Disconnects, slow, missing networks, 5 GHz absent"), body,
+        "wifi_unstable",
+        "network",
+        _("Wi-Fi unstable / drops"),
+        _("Disconnects, slow, missing networks, 5 GHz absent"),
+        body,
         ("wifi", "wireless", "iwlwifi", "broadcom", "ath", "drop"),
-        relevant=_has_wifi(data),
     )
 
 
@@ -295,10 +351,12 @@ def _wifi_after_suspend(data: dict[str, Any], ctx: str, lang: str) -> Prompt:
         f"{_diag_block(data, ('rfkill', 'nmcli_status', 'ip_link', 'nm_config', 'mem_sleep', 'journal_err'))}"
     )
     return Prompt(
-        "wifi_suspend", "network", _("Wi-Fi gone after suspend"),
-        _("NIC disappears until reboot after sleep/resume"), body,
+        "wifi_suspend",
+        "network",
+        _("Wi-Fi gone after suspend"),
+        _("NIC disappears until reboot after sleep/resume"),
+        body,
         ("wifi", "suspend", "resume", "wake"),
-        relevant=_has_wifi(data),
     )
 
 
@@ -312,8 +370,11 @@ def _ethernet(data: dict[str, Any], ctx: str, lang: str) -> Prompt:
         f"{_diag_block(data, ('ip_link', 'nmcli_dev', 'nm_config', 'lspci_kernel', 'journal_err'))}"
     )
     return Prompt(
-        "ethernet", "network", _("Ethernet no link / slow"),
-        _("Cable connected but no IP, wrong speed, or down on boot"), body,
+        "ethernet",
+        "network",
+        _("Ethernet no link / slow"),
+        _("Cable connected but no IP, wrong speed, or down on boot"),
+        body,
         ("ethernet", "lan", "rtl", "r8169", "r8168"),
     )
 
@@ -334,10 +395,12 @@ def _bluetooth_audio(data: dict[str, Any], ctx: str, lang: str) -> Prompt:
         f"{_diag_block(data, ('bluetoothctl_show', 'bluetoothctl_devices', 'bt_config', 'wpctl', 'pactl_cards', 'rfkill'))}"
     )
     return Prompt(
-        "bt_audio", "network", _("Bluetooth audio cuts / mic missing"),
-        _("Headphone stutters, no A2DP, mic profile absent"), body,
+        "bt_audio",
+        "network",
+        _("Bluetooth audio cuts / mic missing"),
+        _("Headphone stutters, no A2DP, mic profile absent"),
+        body,
         ("bluetooth", "a2dp", "hsp", "hfp", "audio", "headset"),
-        relevant=_has_bluetooth(data),
     )
 
 
@@ -352,14 +415,16 @@ def _bluetooth_pairing(data: dict[str, Any], ctx: str, lang: str) -> Prompt:
         f"{_diag_block(data, ('rfkill', 'bluetoothctl_show', 'bluetoothctl_devices', 'bt_config', 'dmesg_err'))}"
     )
     return Prompt(
-        "bt_pairing", "network", _("Bluetooth pairing / detection"),
-        _("Adapter missing, won't pair, won't reconnect"), body,
+        "bt_pairing",
+        "network",
+        _("Bluetooth pairing / detection"),
+        _("Adapter missing, won't pair, won't reconnect"),
+        body,
         ("bluetooth", "pair", "scan", "firmware"),
-        relevant=_has_bluetooth(data),
     )
 
 
-# ---------- graphics --------------------------------------------------------
+# graphics
 
 
 def _hybrid_gpu(data: dict[str, Any], ctx: str, lang: str) -> Prompt:
@@ -380,10 +445,12 @@ def _hybrid_gpu(data: dict[str, Any], ctx: str, lang: str) -> Prompt:
         f"{_diag_block(data, ('session', 'cmdline', 'glxinfo', 'vulkan', 'lspci_kernel', 'lsmod_top'))}"
     )
     return Prompt(
-        "hybrid_gpu", "graphics", _("Hybrid GPU / wrong renderer"),
-        _("App uses iGPU, dGPU stays on, external monitor blank"), body,
+        "hybrid_gpu",
+        "graphics",
+        _("Hybrid GPU / wrong renderer"),
+        _("App uses iGPU, dGPU stays on, external monitor blank"),
+        body,
         ("nvidia", "optimus", "prime", "amdgpu", "intel", "hybrid"),
-        relevant=_has_hybrid_gpu(data),
     )
 
 
@@ -397,8 +464,11 @@ def _wayland_tearing(data: dict[str, Any], ctx: str, lang: str) -> Prompt:
         f"{_diag_block(data, ('session', 'cmdline', 'glxinfo', 'xrandr', 'wlr_randr'))}"
     )
     return Prompt(
-        "tearing", "graphics", _("Tearing / flicker (Wayland or X11)"),
-        _("Visible tearing, black flashes, scroll judder"), body,
+        "tearing",
+        "graphics",
+        _("Tearing / flicker (Wayland or X11)"),
+        _("Visible tearing, black flashes, scroll judder"),
+        body,
         ("wayland", "x11", "tear", "flicker", "vsync"),
     )
 
@@ -414,8 +484,11 @@ def _fractional_scaling(data: dict[str, Any], ctx: str, lang: str) -> Prompt:
         f"{_diag_block(data, ('session', 'xrandr', 'wlr_randr', 'kscreen'))}"
     )
     return Prompt(
-        "fractional_scaling", "graphics", _("Fractional scaling / HiDPI"),
-        _("Blurry apps, 60Hz cap, cursor flicker, XWayland tiny"), body,
+        "fractional_scaling",
+        "graphics",
+        _("Fractional scaling / HiDPI"),
+        _("Blurry apps, 60Hz cap, cursor flicker, XWayland tiny"),
+        body,
         ("hidpi", "scaling", "fractional", "blurry", "wayland"),
     )
 
@@ -434,8 +507,11 @@ def _external_monitor(data: dict[str, Any], ctx: str, lang: str) -> Prompt:
         f"{_diag_block(data, ('xrandr', 'wlr_randr', 'kscreen', 'session', 'dmesg_err'))}"
     )
     return Prompt(
-        "external_monitor", "graphics", _("External monitor / refresh rate"),
-        _("Not detected, stuck 60 Hz, no HDR, DP MST"), body,
+        "external_monitor",
+        "graphics",
+        _("External monitor / refresh rate"),
+        _("Not detected, stuck 60 Hz, no HDR, DP MST"),
+        body,
         ("monitor", "edid", "refresh", "hdmi", "displayport"),
     )
 
@@ -450,8 +526,11 @@ def _blurry_fonts(data: dict[str, Any], ctx: str, lang: str) -> Prompt:
         f"{_diag_block(data, ('session', 'xrandr', 'wlr_randr', 'kscreen'))}"
     )
     return Prompt(
-        "blurry_fonts", "graphics", _("Blurry / bad fonts"),
-        _("Soft Wayland fonts, wrong subpixel, Electron blurry"), body,
+        "blurry_fonts",
+        "graphics",
+        _("Blurry / bad fonts"),
+        _("Soft Wayland fonts, wrong subpixel, Electron blurry"),
+        body,
         ("font", "blurry", "subpixel", "fontconfig"),
     )
 
@@ -466,19 +545,24 @@ def _vsync_freesync(data: dict[str, Any], ctx: str, lang: str) -> Prompt:
         f"{_diag_block(data, ('session', 'cmdline', 'glxinfo', 'xrandr', 'wlr_randr', 'kscreen'))}"
     )
     return Prompt(
-        "vrr", "graphics", _("VRR / FreeSync / G-Sync"),
-        _("Adaptive sync not engaging or flickering"), body,
+        "vrr",
+        "graphics",
+        _("VRR / FreeSync / G-Sync"),
+        _("Adaptive sync not engaging or flickering"),
+        body,
         ("vrr", "freesync", "gsync", "adaptive"),
     )
 
 
-# ---------- audio -----------------------------------------------------------
+# audio
 
 
 def _no_sound(data: dict[str, Any], ctx: str, lang: str) -> Prompt:
     audio = data.get("audio") or {}
     server = audio.get("server") or "?"
-    devs = _device_summary(audio.get("devices", []), ("vendor", "name", "chip_id", "driver"))
+    devs = _device_summary(
+        audio.get("devices", []), ("vendor", "name", "chip_id", "driver")
+    )
     body = (
         "Issue: No sound on Linux / wrong default output / volume slider "
         "does nothing / HDMI audio missing.\n"
@@ -489,8 +573,11 @@ def _no_sound(data: dict[str, Any], ctx: str, lang: str) -> Prompt:
         f"{_diag_block(data, ('wpctl', 'pactl_sinks', 'pactl_cards', 'dmesg_err'))}"
     )
     return Prompt(
-        "no_sound", "audio", _("No sound / wrong output"),
-        _("Silent speakers, HDMI silent, profile won't switch"), body,
+        "no_sound",
+        "audio",
+        _("No sound / wrong output"),
+        _("Silent speakers, HDMI silent, profile won't switch"),
+        body,
         ("audio", "sound", "pipewire", "pulseaudio", "alsa"),
     )
 
@@ -506,8 +593,11 @@ def _mic_not_working(data: dict[str, Any], ctx: str, lang: str) -> Prompt:
         f"{_diag_block(data, ('wpctl', 'pactl_sources', 'pactl_cards'))}"
     )
     return Prompt(
-        "mic", "audio", _("Microphone not working"),
-        _("No detection, low gain, app-specific mute"), body,
+        "mic",
+        "audio",
+        _("Microphone not working"),
+        _("No detection, low gain, app-specific mute"),
+        body,
         ("microphone", "mic", "input", "echo"),
     )
 
@@ -522,13 +612,16 @@ def _audio_crackle(data: dict[str, Any], ctx: str, lang: str) -> Prompt:
         f"{_diag_block(data, ('wpctl', 'pactl_sinks', 'pactl_cards', 'dmesg_err'))}"
     )
     return Prompt(
-        "audio_crackle", "audio", _("Crackling / underrun"),
-        _("Pops under load, USB DAC stutters, BT coexistence"), body,
+        "audio_crackle",
+        "audio",
+        _("Crackling / underrun"),
+        _("Pops under load, USB DAC stutters, BT coexistence"),
+        body,
         ("crackle", "underrun", "xrun", "pop"),
     )
 
 
-# ---------- power -----------------------------------------------------------
+# power
 
 
 def _suspend_broken(data: dict[str, Any], ctx: str, lang: str) -> Prompt:
@@ -541,10 +634,12 @@ def _suspend_broken(data: dict[str, Any], ctx: str, lang: str) -> Prompt:
         f"{_diag_block(data, ('mem_sleep', 'acpi_wakeup', 'cmdline', 'journal_err', 'dmesg_err'))}"
     )
     return Prompt(
-        "suspend", "power", _("Suspend wakes alone / black screen"),
-        _("Instant wake, won't sleep, blank on resume"), body,
+        "suspend",
+        "power",
+        _("Suspend wakes alone / black screen"),
+        _("Instant wake, won't sleep, blank on resume"),
+        body,
         ("suspend", "sleep", "s2idle", "wake"),
-        relevant=_has_battery(data),
     )
 
 
@@ -558,18 +653,30 @@ def _hibernate_broken(data: dict[str, Any], ctx: str, lang: str) -> Prompt:
         f"{_diag_block(data, ('mem_sleep', 'cmdline', 'swapon', 'df_root', 'journal_err'))}"
     )
     return Prompt(
-        "hibernate", "power", _("Hibernate fails / no resume"),
-        _("Won't enter, IO error, or session lost on boot"), body,
+        "hibernate",
+        "power",
+        _("Hibernate fails / no resume"),
+        _("Won't enter, IO error, or session lost on boot"),
+        body,
         ("hibernate", "swap", "resume", "btrfs"),
-        relevant=_has_battery(data),
     )
 
 
 def _battery_drain(data: dict[str, Any], ctx: str, lang: str) -> Prompt:
-    bat = data.get("battery") or {}
-    bat_line = " ".join(str(v) for v in (
-        bat.get("model"), bat.get("charge"), bat.get("status"), bat.get("condition"),
-    ) if v) or "?"
+    bat = ((data.get("battery") or {}).get("batteries") or [{}])[0]
+    bat_line = (
+        " ".join(
+            str(v)
+            for v in (
+                bat.get("model"),
+                bat.get("charge"),
+                bat.get("status"),
+                bat.get("condition"),
+            )
+            if v
+        )
+        or "?"
+    )
     body = (
         "Issue: Battery drains fast on Linux laptop, or charge thresholds "
         "ignored, or power-profiles-daemon and TLP fight each other.\n"
@@ -580,10 +687,12 @@ def _battery_drain(data: dict[str, Any], ctx: str, lang: str) -> Prompt:
         f"{_diag_block(data, ('upower', 'charge_thresholds', 'powerprof', 'tlp_stat'))}"
     )
     return Prompt(
-        "battery", "power", _("Battery drain / charging"),
-        _("Fast drain, charge limit ignored, ppd vs TLP"), body,
+        "battery",
+        "power",
+        _("Battery drain / charging"),
+        _("Fast drain, charge limit ignored, ppd vs TLP"),
+        body,
         ("battery", "tlp", "ppd", "drain", "charge"),
-        relevant=_has_battery(data),
     )
 
 
@@ -599,13 +708,16 @@ def _overheating(data: dict[str, Any], ctx: str, lang: str) -> Prompt:
         f"{_diag_block(data, ('sensors', 'powerprof', 'tlp_stat', 'dmesg_err'))}"
     )
     return Prompt(
-        "thermals", "power", _("Overheating / fan / throttle"),
-        _("High temps, loud fan, shutdown under load"), body,
+        "thermals",
+        "power",
+        _("Overheating / fan / throttle"),
+        _("High temps, loud fan, shutdown under load"),
+        body,
         ("temperature", "fan", "throttle", "thermal"),
     )
 
 
-# ---------- system ----------------------------------------------------------
+# system
 
 
 def _pacman_keyring(data: dict[str, Any], ctx: str, lang: str) -> Prompt:
@@ -623,8 +735,11 @@ def _pacman_keyring(data: dict[str, Any], ctx: str, lang: str) -> Prompt:
         f"{_diag_block(data, ('df_root',))}"
     )
     return Prompt(
-        "keyring", "system", _("pacman keyring / signature error"),
-        _("Invalid sig, unknown key, after long no-update"), body,
+        "keyring",
+        "system",
+        _("pacman keyring / signature error"),
+        _("Invalid sig, unknown key, after long no-update"),
+        body,
         ("pacman", "keyring", "signature", "key"),
     )
 
@@ -644,8 +759,11 @@ def _dependency_conflict(data: dict[str, Any], ctx: str, lang: str) -> Prompt:
         f"{_diag_block(data, ('df_root',))}"
     )
     return Prompt(
-        "dep_conflict", "system", _("Dependency conflict / broken update"),
-        _("Refuses upgrade, partial state, held packages"), body,
+        "dep_conflict",
+        "system",
+        _("Dependency conflict / broken update"),
+        _("Refuses upgrade, partial state, held packages"),
+        body,
         ("conflict", "dependency", "broken", "update"),
     )
 
@@ -661,8 +779,11 @@ def _boot_fails(data: dict[str, Any], ctx: str, lang: str) -> Prompt:
         f"{_diag_block(data, ('cmdline', 'failed_units', 'analyze_critical', 'journal_err', 'dmesg_err'))}"
     )
     return Prompt(
-        "boot", "system", _("Boot fails / emergency shell / GRUB"),
-        _("Won't boot, drops to shell, GRUB rescue, panic"), body,
+        "boot",
+        "system",
+        _("Boot fails / emergency shell / GRUB"),
+        _("Won't boot, drops to shell, GRUB rescue, panic"),
+        body,
         ("boot", "grub", "initramfs", "panic", "emergency"),
     )
 
@@ -682,8 +803,11 @@ def _post_update_rollback(data: dict[str, Any], ctx: str, lang: str) -> Prompt:
         f"{_diag_block(data, ('failed_units', 'journal_err', 'dmesg_err'))}"
     )
     return Prompt(
-        "regression", "system", _("Broken after update / rollback"),
-        _("Find regressing package, downgrade, snapper rollback"), body,
+        "regression",
+        "system",
+        _("Broken after update / rollback"),
+        _("Find regressing package, downgrade, snapper rollback"),
+        body,
         ("regression", "rollback", "downgrade", "snapper", "timeshift"),
     )
 
@@ -704,18 +828,22 @@ def _disk_full(data: dict[str, Any], ctx: str, lang: str) -> Prompt:
         f"{_diag_block(data, ('df_root', 'swapon'))}"
     )
     return Prompt(
-        "disk_full", "system", _("Disk full / root partition"),
-        _("No space, package cache huge, snapshots eat space"), body,
+        "disk_full",
+        "system",
+        _("Disk full / root partition"),
+        _("No space, package cache huge, snapshots eat space"),
+        body,
         ("disk", "full", "space", "btrfs", "snapper"),
     )
 
 
-# ---------- peripherals -----------------------------------------------------
+# peripherals
 
 
 def _webcam(data: dict[str, Any], ctx: str, lang: str) -> Prompt:
-    cams = (data.get("webcam") or {}).get("devices", []) \
-        or (data.get("gpu") or {}).get("webcams", [])
+    cams = (data.get("webcam") or {}).get("devices", []) or (data.get("gpu") or {}).get(
+        "webcams", []
+    )
     cam_line = _device_summary(cams, ("vendor", "name", "chip_id", "driver"))
     body = (
         "Issue: Webcam on Linux — not detected, black image, or Intel IPU6 "
@@ -727,8 +855,11 @@ def _webcam(data: dict[str, Any], ctx: str, lang: str) -> Prompt:
         f"{_diag_block(data, ('v4l2_devices', 'v4l2_formats', 'lspci_kernel', 'dmesg_err', 'lsmod_top'))}"
     )
     return Prompt(
-        "webcam", "peripherals", _("Webcam not detected / black"),
-        _("No /dev/video, IPU6 stack needed, dark image"), body,
+        "webcam",
+        "peripherals",
+        _("Webcam not detected / black"),
+        _("No /dev/video, IPU6 stack needed, dark image"),
+        body,
         ("webcam", "camera", "uvcvideo", "ipu6", "v4l2"),
     )
 
@@ -743,8 +874,11 @@ def _touchpad(data: dict[str, Any], ctx: str, lang: str) -> Prompt:
         f"{_diag_block(data, ('cmdline', 'lsmod_top', 'dmesg_err'))}"
     )
     return Prompt(
-        "touchpad", "peripherals", _("Touchpad / gestures"),
-        _("No gestures, wrong driver, palm rejection bad"), body,
+        "touchpad",
+        "peripherals",
+        _("Touchpad / gestures"),
+        _("No gestures, wrong driver, palm rejection bad"),
+        body,
         ("touchpad", "libinput", "gesture", "i2c"),
     )
 
@@ -759,13 +893,16 @@ def _printer_scanner(data: dict[str, Any], ctx: str, lang: str) -> Prompt:
         f"{_diag_block(data, ('cups_status', 'cups_config', 'failed_units', 'journal_err'))}"
     )
     return Prompt(
-        "printer", "peripherals", _("Printer / scanner"),
-        _("Not detected, queue stuck, IPP-everywhere fails"), body,
+        "printer",
+        "peripherals",
+        _("Printer / scanner"),
+        _("Not detected, queue stuck, IPP-everywhere fails"),
+        body,
         ("printer", "scanner", "cups", "ipp", "sane"),
     )
 
 
-# ---------- performance -----------------------------------------------------
+# performance
 
 
 def _lag_high_load(data: dict[str, Any], ctx: str, lang: str) -> Prompt:
@@ -778,8 +915,11 @@ def _lag_high_load(data: dict[str, Any], ctx: str, lang: str) -> Prompt:
         f"{_diag_block(data, ('top_snapshot', 'pressure', 'failed_units', 'analyze_blame', 'swapon', 'dmesg_err', 'journal_err'))}"
     )
     return Prompt(
-        "lag", "performance", _("System lag / high load"),
-        _("UI stutter, CPU peg, swap thrash, OOM"), body,
+        "lag",
+        "performance",
+        _("System lag / high load"),
+        _("UI stutter, CPU peg, swap thrash, OOM"),
+        body,
         ("lag", "slow", "cpu", "load", "thrash"),
     )
 
@@ -794,13 +934,16 @@ def _slow_boot(data: dict[str, Any], ctx: str, lang: str) -> Prompt:
         f"{_diag_block(data, ('analyze_blame', 'analyze_critical', 'failed_units'))}"
     )
     return Prompt(
-        "slow_boot", "performance", _("Slow boot"),
-        _("Long boot, service stalls, fsck every time"), body,
+        "slow_boot",
+        "performance",
+        _("Slow boot"),
+        _("Long boot, service stalls, fsck every time"),
+        body,
         ("boot", "slow", "systemd-analyze"),
     )
 
 
-# ---------- other -----------------------------------------------------------
+# other
 
 
 def _flatpak_app(data: dict[str, Any], ctx: str, lang: str) -> Prompt:
@@ -815,8 +958,11 @@ def _flatpak_app(data: dict[str, Any], ctx: str, lang: str) -> Prompt:
         f"{_diag_block(data, ('session', 'glxinfo', 'vulkan'))}"
     )
     return Prompt(
-        "flatpak", "other", _("Flatpak / Snap app issue"),
-        _("Won't launch, no perms, wrong theme, no GPU"), body,
+        "flatpak",
+        "other",
+        _("Flatpak / Snap app issue"),
+        _("Won't launch, no perms, wrong theme, no GPU"),
+        body,
         ("flatpak", "snap", "sandbox", "portal"),
     )
 
@@ -833,7 +979,10 @@ def _generic(data: dict[str, Any], ctx: str, lang: str) -> Prompt:
         f"{full_ctx}"
     )
     return Prompt(
-        "generic", "other", _("Generic issue (full snapshot)"),
-        _("Anything not covered — includes full report"), body,
+        "generic",
+        "other",
+        _("Generic issue (full snapshot)"),
+        _("Anything not covered, with the full report"),
+        body,
         ("generic", "other", "snapshot"),
     )

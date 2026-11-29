@@ -1,0 +1,877 @@
+"""The body of each report section, from the collected hardware data.
+
+Each takes its section's data and the whole report data, and returns HTML.
+"""
+
+from __future__ import annotations
+
+from typing import Any
+
+from big_hardware_info.export.report_markup import (
+    collapse_repeats,
+    device_card,
+    expander,
+    highlight,
+    info_link,
+    info_rows,
+    no_data,
+    spec_columns,
+    spec_item,
+    terminal_block,
+    usage_bar,
+)
+from big_hardware_info.i18n import _, labeled, ngettext
+from big_hardware_info.section_fields import (
+    audio_device,
+    battery,
+    battery_charge,
+    battery_status,
+    bluetooth_device,
+    charge_level,
+    command_outputs,
+    compilers,
+    cpu_overview,
+    cpu_technical,
+    fan_name,
+    gpu_device,
+    graphics_stack,
+    is_pci_infrastructure,
+    is_system_usb,
+    lsusb_chip_id,
+    lsusb_device,
+    machine,
+    memory_array,
+    memory_module,
+    memory_usage,
+    monitor,
+    mounted_partitions,
+    network_device,
+    network_groups,
+    package_counts,
+    pci_device,
+    pci_inxi_lookup,
+    printer_state,
+    repository_urls,
+    root_partition_usage,
+    swap_area,
+    swap_settings,
+    system_overview,
+    system_summary,
+    temperature_level,
+    top_processes,
+    usage_level,
+    usb_device,
+    webcam,
+    webcams,
+    without_percent,
+)
+from big_hardware_info.section_fields import drive as drive_fields
+
+
+def summary_section(data: dict[str, Any], report: dict[str, Any]) -> str:
+    """Memory and root partition usage beside the system card."""
+    usage_blocks = []
+    for label, usage in (
+        (_("Memory RAM"), memory_usage(report.get("memory", {}))),
+        (_("Root Partition"), root_partition_usage(report.get("disk_usage", {}))),
+    ):
+        details = "".join(
+            f'<span class="dim-label">{labeled(name)} {value}</span>'
+            for name, value in usage.fields
+        )
+        usage_blocks.append(f"""
+            <div class="box-vertical">
+                <div class="box-horizontal" style="justify-content: space-between;">
+                    <div class="dim-label">{labeled(label)}</div>
+                    <div class="heading">{usage.name}</div>
+                </div>
+                <div class="box-horizontal" style="font-size: 0.85em; gap: 12px; margin-top: 4px;">{details}</div>
+                <div style="margin-top: 6px;">{usage_bar(usage.percent, usage_level(usage.percent))}</div>
+                <div class="caption dim-label" style="text-align: right; margin-top: 2px;">{usage.percent:.1f}%</div>
+            </div>
+            """)
+    system = "".join(spec_item(name, value) for name, value in system_summary(report))
+    return f"""
+    <div class="box-horizontal" style="margin-bottom: 24px; gap: 16px;">
+        <div class="card" style="flex: 1;">
+            <h3 class="title-4" style="margin-bottom: 12px;">{_("Usage Overview")}</h3>
+            {'<div class="separator-horizontal"></div>'.join(usage_blocks)}
+        </div>
+        <div class="card" style="flex: 1;">
+            <h3 class="title-4" style="margin-bottom: 12px;">{_("System Info")}</h3>
+            {system}
+        </div>
+    </div>
+    """
+
+
+def cpu_section(data: dict[str, Any], report: dict[str, Any]) -> str:
+    """The processor card, then cache, per-core speeds, flags and vulnerabilities."""
+    model = data.get("model") or _("Processor")
+    html = []
+    html.append(f"""
+    <div class="card hero-card">
+        <h3 class="hero-title">{model}</h3>
+        {spec_columns(*cpu_overview(data))}
+    </div>
+    """)
+
+    cache_l1 = data.get("cache_l1", "")
+    cache_l2 = data.get("cache_l2", "")
+    cache_l3 = data.get("cache_l3", "")
+
+    if cache_l1 or cache_l2 or cache_l3:
+        cache_items = []
+        for name, val in [("L1", cache_l1), ("L2", cache_l2), ("L3", cache_l3)]:
+            if val:
+                cache_items.append(f"""
+                    <div class="card stat-card" style="text-align: center; padding: 12px;">
+                        <div class="dim-label caption">{name}</div>
+                        <div class="heading">{val}</div>
+                    </div>
+                """)
+
+        html.append(f"""
+        <h3 class="title-4" style="margin-top: 16px; margin-bottom: 8px;">{_("Cache")}</h3>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;">
+            {"".join(cache_items)}
+        </div>
+        """)
+
+    core_speeds = data.get("core_speeds", {})
+    flags = data.get("flags", "")
+    vulnerabilities = data.get("vulnerabilities", [])
+
+    tech_items = cpu_technical(data)
+
+    has_advanced = core_speeds or flags or vulnerabilities or tech_items
+
+    if has_advanced:
+        adv_content = []
+
+        if tech_items:
+            tech_rows = "".join(
+                [
+                    f"""
+                <div class="box-vertical" style="margin-bottom: 8px;">
+                    <div class="caption dim-label">{k}</div>
+                    <div>{v}</div>
+                </div>
+            """
+                    for k, v in tech_items
+                ]
+            )
+            adv_content.append(f"""
+                <div style="margin-bottom: 16px;">
+                    <h3 class="heading" style="margin-bottom: 8px;">{_("Technical Details")}</h3>
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;">
+                        {tech_rows}
+                    </div>
+                </div>
+            """)
+
+        if core_speeds:
+            speeds_html = "".join(
+                [
+                    f"""
+                <div class="core-box" style="text-align: center; padding: 8px; background: var(--surface-sunken); border-radius: 6px;">
+                    <div class="caption dim-label">{_("Thread {number}").format(number=num)}</div>
+                    <div>{speed} MHz</div>
+                </div>
+            """
+                    for num, speed in sorted(core_speeds.items())
+                ]
+            )
+            adv_content.append(f"""
+                <div style="margin-bottom: 16px;">
+                    <h3 class="heading" style="margin-bottom: 8px;">{_("Thread Speeds ({count})").format(count=len(core_speeds))}</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: 8px;">
+                        {speeds_html}
+                    </div>
+                </div>
+            """)
+
+        if flags:
+            flags_list = flags.split()
+            adv_content.append(f"""
+                <div style="margin-bottom: 16px;">
+                    <h3 class="heading" style="margin-bottom: 8px;">{_("CPU Flags ({count})").format(count=len(flags_list))}</h3>
+                    <div class="dim-label" style="font-family: monospace; font-size: 0.85em; word-wrap: break-word;">{flags}</div>
+                </div>
+            """)
+
+        if vulnerabilities:
+            vuln_rows = ""
+            for vuln in vulnerabilities:
+                vuln_type = vuln.get("type", "")
+                vuln_status = vuln.get("status", "")
+                vuln_mitigation = vuln.get("mitigation", "")
+                status_text = vuln_mitigation if vuln_mitigation else vuln_status
+                color = ""
+                if vuln_status == "Not affected":
+                    color = " color: var(--success-color);"
+                elif vuln_mitigation:
+                    color = " color: var(--warning-color);"
+                vuln_rows += f"""
+                    <div class="box-horizontal" style="gap: 12px; margin-bottom: 4px;">
+                        <div style="width: 200px;">{vuln_type}</div>
+                        <div style="flex: 1;{color}" class="dim-label">{status_text}</div>
+                    </div>
+                """
+            adv_content.append(f"""
+                <div>
+                    <h3 class="heading" style="margin-bottom: 8px;">{_("CPU Vulnerabilities ({count})").format(count=len(vulnerabilities))}</h3>
+                    {vuln_rows}
+                </div>
+            """)
+
+        html.append(expander(_("Advanced Information"), "".join(adv_content)))
+
+    return "\n".join(html)
+
+
+def gpu_section(data: dict[str, Any], report: dict[str, Any]) -> str:
+    """One card per graphics device, the monitors and the graphics stack."""
+    devices = data.get("devices", [])
+    if not devices:
+        return no_data(_("No GPU devices found"))
+
+    html = []
+    for device in devices:
+        left, right = gpu_device(device, data)
+        name = device.get("name") or _("Unknown GPU")
+        html.append(f"""
+        <div class="card hero-card" style="margin-bottom: 16px;">
+            <div class="box-horizontal" style="justify-content: space-between;">
+                <h3 class="hero-title">{name}</h3>
+                <div style="display: flex; gap: 8px; align-items: center;">
+                    {info_link(device.get("chip_id", ""), "pci", name)}
+                    <div class="device-badge accent-badge">{device.get("vendor", "")}</div>
+                </div>
+            </div>
+            {spec_columns(left, right)}
+        </div>
+        """)
+
+    monitors = data.get("monitors", [])
+    if monitors:
+        html.append(
+            f'<h3 class="title-4" style="margin-top: 16px; margin-bottom: 8px;">{_("Monitors")}</h3>'
+        )
+    for monitor_data in monitors:
+        name, fields = monitor(monitor_data)
+        html.append(f"""
+        <div class="card" style="margin-bottom: 8px;">
+            <h4 class="device-title" style="margin-bottom: 8px;">{name}</h4>
+            {info_rows(fields)}
+        </div>
+        """)
+
+    sections = graphics_stack(data)
+    if sections:
+        html.append(
+            expander(
+                _("Advanced Information"),
+                "".join(
+                    f'<div style="margin-bottom: 16px;"><h3 class="heading" style="margin-bottom: 8px;">{title}</h3>{info_rows(fields)}</div>'
+                    for title, fields in sections
+                ),
+            )
+        )
+    return "\n".join(html)
+
+
+def memory_section(data: dict[str, Any], report: dict[str, Any]) -> str:
+    """Memory usage, the memory array, the modules and swap."""
+    html = []
+
+    total = data.get("total", _("N/A"))
+    used = data.get("used", _("N/A"))
+    percent = data.get("used_percent", 0)
+
+    html.append(f"""
+    <div class="card" style="margin-bottom: 24px;">
+        <div class="box-horizontal" style="justify-content: space-between; margin-bottom: 8px;">
+            <h3 class="title-4">{_("Memory Usage")}</h3>
+            <div class="heading">{percent}%</div>
+        </div>
+        
+        <div style="margin-bottom: 12px;">{usage_bar(percent, usage_level(percent), 12)}</div>
+        
+        <div class="box-horizontal" style="gap: 16px; font-size: 0.9em;">
+            <span class="dim-label">{labeled(_("Total"))} <span style="color: var(--text-primary);">{total}</span></span>
+            <span class="dim-label">{labeled(_("Used"))} <span style="color: var(--text-primary);">{used}</span></span>
+        </div>
+    </div>
+    """)
+
+    array = memory_array(data)
+    if array:
+        middle = (len(array) + 1) // 2
+        html.append(f"""
+        <div class="card" style="margin-bottom: 24px;">
+            <h3 class="title-4">{_("General Information")}</h3>
+            {spec_columns(array[:middle], array[middle:])}
+        </div>
+        """)
+
+    modules = [
+        memory_module(module)
+        for module in data.get("modules", [])
+        if isinstance(module, dict)
+    ]
+    if modules:
+        cards = "".join(
+            f"""
+            <div class="card memory-slot" style="border-left: 3px solid var(--accent-color);">
+                <h3 class="heading" style="margin-bottom: 8px;">{title}</h3>
+                {info_rows(fields)}
+            </div>
+            """
+            for title, fields in modules
+        )
+        html.append(
+            expander(
+                _("Memory Modules ({count})").format(count=len(modules)),
+                f'<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px;">{cards}</div>',
+            )
+        )
+
+    html.append(swap_cards(report.get("disk", {})))
+    return "\n".join(html)
+
+
+def swap_cards(disk: dict[str, Any]) -> str:
+    """The kernel's swap settings and one card per swap area, as in the window."""
+    settings = swap_settings(disk.get("swap_kernel", {}))
+    areas = disk.get("swap", [])
+    if not settings and not areas:
+        return ""
+    html = [f'<h3 class="title-4" style="margin: 16px 0 8px;">{_("Swap / ZRAM")}</h3>']
+    if settings:
+        html.append(f"""
+        <div class="card" style="margin-bottom: 8px;">
+            <h4 class="device-title" style="margin-bottom: 8px;">{_("Kernel Settings")}</h4>
+            {info_rows(settings)}
+        </div>
+        """)
+    for swap in areas:
+        title, details = swap_area(swap)
+        size = swap.get("size", "")
+        size_badge = f'<div class="device-badge">{size}</div>' if size else ""
+        percent = swap.get("used_percent", 0)
+        usage = ""
+        if isinstance(percent, (int, float)):
+            used = without_percent(swap.get("used", ""))
+            usage = f"""
+            <div class="box-horizontal" style="align-items: center; gap: 12px; margin: 8px 0;">
+                {usage_bar(percent, usage_level(percent))}
+                <div class="dim-label">{labeled(_("Used"))} {used} ({percent:.1f}%)</div>
+            </div>
+            """
+        html.append(f"""
+        <div class="card" style="margin-bottom: 8px;">
+            <div class="box-horizontal" style="justify-content: space-between; align-items: center;">
+                <h4 class="device-title">{title}</h4>
+                {size_badge}
+            </div>
+            {usage}
+            {info_rows(details)}
+        </div>
+        """)
+    return "\n".join(html)
+
+
+def disk_section(data: dict[str, Any], report: dict[str, Any]) -> str:
+    """Total storage, one card per drive and the mounted partitions."""
+    html = []
+    drives = data.get("drives", [])
+
+    partitions = mounted_partitions(data.get("partitions", []))
+
+    if not drives and not partitions:
+        return no_data(_("No storage drives found"))
+
+    total_size = data.get("total_size", "")
+    used = data.get("used", "")
+    used_percent = data.get("used_percent", 0)
+
+    if total_size or used:
+        html.append(f"""
+        <div class="card" style="margin-bottom: 24px;">
+            <h3 class="title-4" style="margin-bottom: 8px;">{labeled(_("Total Storage"))} {total_size}</h3>
+            <div class="box-horizontal" style="align-items: center; gap: 12px; margin-bottom: 4px;">
+                {usage_bar(used_percent, usage_level(used_percent))}
+                <div class="heading">{used_percent:.0f}%</div>
+            </div>
+            <div class="dim-label">{labeled(_("Used"))} {used}</div>
+        </div>
+        """)
+
+    if drives:
+        html.append(
+            f'<h3 class="title-4" style="margin-bottom: 12px; margin-top: 16px;">{_("Storage Devices")}</h3>'
+        )
+
+    for drive in drives:
+        model = drive.get("model", _("Unknown Drive"))
+        drive_type = drive.get("type", "")
+
+        type_badge_class = (
+            "success-badge"
+            if "ssd" in drive_type.lower() or "nvme" in drive_type.lower()
+            else ""
+        )
+        badge = (
+            f'<div class="device-badge {type_badge_class}">{drive_type.upper()}</div>'
+            if drive_type
+            else ""
+        )
+
+        left, right = drive_fields(drive)
+
+        html.append(f"""
+        <div class="card" style="margin-bottom: 16px;">
+            <div class="box-horizontal" style="justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                <h3 class="title-4">{model}</h3>
+                {badge}
+            </div>
+            
+            {spec_columns(left, right)}
+        </div>
+        """)
+
+    if partitions:
+        html.append(
+            expander(
+                _("Mounted Partitions"),
+                "\n".join(partition_item(part) for part in partitions),
+            )
+        )
+
+    return "\n".join(html)
+
+
+def system_section(data: dict[str, Any], report: dict[str, Any]) -> str:
+    """The operating system card, compilers, top processes and repositories."""
+    html = []
+
+    distro = data.get("distro") or "Linux"
+    html.append(f"""
+    <div class="card hero-card" style="margin-bottom: 16px;">
+        <h3 class="hero-title">{distro}</h3>
+        {spec_columns(*system_overview(data, report.get("kernel", {})))}
+    </div>
+    """)
+
+    compilers_text = compilers(data)
+    if compilers_text:
+        html.append(
+            f'<div class="card">{spec_item(_("Compilers"), compilers_text)}</div>'
+        )
+
+    process_lists = top_processes(report.get("processes", {}))
+    if process_lists:
+        html.append(
+            expander(
+                _("Top Processes"),
+                "".join(
+                    f'<h3 class="heading" style="margin: 8px 0;">{title}</h3>'
+                    + info_rows(processes)
+                    for title, processes in process_lists
+                ),
+            )
+        )
+
+    repos = report.get("repos", {})
+    packages = package_counts(repos)
+    urls = repository_urls(repos)
+    if packages or urls:
+        url_list = "".join(
+            f'<div class="caption dim-label">{url}</div>' for url in urls
+        )
+        repository_list = (
+            f'<h3 class="heading" style="margin: 8px 0;">{_("Active Repositories")}</h3>{url_list}'
+            if urls
+            else ""
+        )
+        html.append(
+            expander(
+                _("Packages & Repositories"), info_rows(packages) + repository_list
+            )
+        )
+
+    return "\n".join(html)
+
+
+def machine_section(data: dict[str, Any], report: dict[str, Any]) -> str:
+    """The motherboard and firmware card."""
+    html = []
+
+    title, left, right = machine(data)
+    html.append(f"""
+    <div class="card hero-card" style="margin-bottom: 24px;">
+        <h3 class="hero-title">{title}</h3>
+        {spec_columns(left, right)}
+    </div>
+    """)
+    return "\n".join(html)
+
+
+def audio_section(data: dict[str, Any], report: dict[str, Any]) -> str:
+    """One card per audio device."""
+    devices = data.get("devices", [])
+    if not devices:
+        return no_data(_("No audio devices found"))
+    return "\n".join(device_card(*audio_device(device), device) for device in devices)
+
+
+def network_section(data: dict[str, Any], report: dict[str, Any]) -> str:
+    """One card per network interface, virtual ones collapsed."""
+    physical, virtual = network_groups(data)
+    if not physical and not virtual:
+        return no_data(_("No network devices found"))
+    html = [network_card(device) for device in physical]
+    if virtual:
+        html.append(
+            expander(
+                _("Virtual Networks ({count})").format(count=len(virtual)),
+                "\n".join(network_card(device) for device in virtual),
+            )
+        )
+    return "\n".join(html)
+
+
+def battery_section(data: dict[str, Any], report: dict[str, Any]) -> str:
+    """One card per system battery with its charge bar."""
+    html = []
+
+    found = data.get("batteries", [])
+    if not found:
+        return no_data(_("No battery detected (Desktop system)"))
+
+    for battery_data in found:
+        title, left, right = battery(battery_data)
+        charge = battery_charge(battery_data)
+        status_text, status_style = battery_status(battery_data.get("status", ""))
+        badge_class = f"{status_style}-badge" if status_style else ""
+        badge = (
+            f'<div class="device-badge {badge_class}">{status_text}</div>'
+            if status_text
+            else ""
+        )
+        html.append(f"""
+        <div class="card" style="margin-bottom: 16px;">
+            <div class="box-horizontal" style="justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                <h3 class="title-4">{title}</h3>
+                {badge}
+            </div>
+            <div class="box-horizontal" style="align-items: center; gap: 12px; margin-bottom: 12px;">
+                {usage_bar(charge, charge_level(charge))}
+                <div class="stat-value">{charge:.0f}%</div>
+            </div>
+            {spec_columns(left, right)}
+        </div>
+        """)
+
+    return "\n".join(html)
+
+
+def bluetooth_section(data: dict[str, Any], report: dict[str, Any]) -> str:
+    """One card per Bluetooth device."""
+    devices = data.get("devices", [])
+    if not devices:
+        return no_data(_("No Bluetooth devices detected"))
+    return "\n".join(
+        device_card(*bluetooth_device(device), {**device, "type": "USB"})
+        for device in devices
+    )
+
+
+def usb_section(data: dict[str, Any], report: dict[str, Any]) -> str:
+    """Connected USB devices, from inxi when it lists them, else lsusb; hubs collapsed."""
+    usb_inxi = report.get("usb_inxi", {})
+    if usb_inxi.get("devices") or usb_inxi.get("hubs"):
+        devices, hubs = usb_inxi.get("devices", []), usb_inxi.get("hubs", [])
+        html = []
+        if devices:
+            html.append(
+                f'<h3 class="title-4" style="margin-bottom: 12px;">{_("Connected Devices")}</h3>'
+            )
+        html += [usb_card(*usb_device(device), device) for device in devices]
+        if hubs:
+            html.append(
+                expander(
+                    _("USB Hubs & Controllers ({count})").format(count=len(hubs)),
+                    "\n".join(usb_card(*usb_device(hub), hub) for hub in hubs),
+                )
+            )
+        return "\n".join(html)
+
+    devices = data.get("devices", [])
+    if not devices:
+        return no_data(_("No USB devices found"))
+    regular = [device for device in devices if not is_system_usb(device)]
+    system = [device for device in devices if is_system_usb(device)]
+    html = [usb_card(*lsusb_device(device), device) for device in regular]
+    if system:
+        html.append(
+            expander(
+                ngettext(
+                    "System USB Controllers ({count} device)",
+                    "System USB Controllers ({count} devices)",
+                    len(system),
+                ).format(count=len(system)),
+                "\n".join(usb_card(*lsusb_device(device), device) for device in system),
+            )
+        )
+    return "\n".join(html)
+
+
+def pci_section(data: dict[str, Any], report: dict[str, Any]) -> str:
+    """lspci devices with the driver inxi names; bridges and controllers collapsed."""
+    html = []
+
+    inxi_lookup = pci_inxi_lookup(report)
+    devices = report.get("pci", {}).get("devices", [])
+
+    if not devices:
+        return no_data(_("No PCI devices detected"))
+
+    important_devices = [d for d in devices if not is_pci_infrastructure(d)]
+    infrastructure_devices = [d for d in devices if is_pci_infrastructure(d)]
+
+    if important_devices:
+        for device in important_devices:
+            html.append(pci_item(device, inxi_lookup))
+
+    if infrastructure_devices:
+        infra_html = []
+        for device in infrastructure_devices:
+            infra_html.append(pci_item(device, inxi_lookup))
+        html.append(
+            expander(
+                ngettext(
+                    "System Controllers & Bridges ({count} device)",
+                    "System Controllers & Bridges ({count} devices)",
+                    len(infrastructure_devices),
+                ).format(count=len(infrastructure_devices)),
+                "\n".join(infra_html),
+            )
+        )
+
+    return "\n".join(html)
+
+
+def webcam_section(data: dict[str, Any], report: dict[str, Any]) -> str:
+    """One card per webcam."""
+    cameras = webcams(report)
+    if not cameras:
+        return no_data(_("No webcams detected"))
+    return "\n".join(
+        device_card(*webcam(camera), {**camera, "type": "USB"}) for camera in cameras
+    )
+
+
+def printer_section(data: dict[str, Any], report: dict[str, Any]) -> str:
+    """Each print queue with its state, then the CUPS output."""
+    html = []
+    queues = data.get("queues", [])
+    raw = "\n".join(
+        text for text in (data.get("printers", ""), data.get("status", "")) if text
+    )
+
+    if not queues and not raw:
+        return no_data(_("No printers configured"))
+
+    for printer in queues:
+        status_text, level = printer_state(printer["state"])
+        status_class = f"{level}-badge" if level else ""
+
+        default_badge = ""
+        if printer["name"] == data.get("default"):
+            default_badge = f'<div class="device-badge success-badge" style="margin-left: 8px;">{_("Default")}</div>'
+
+        html.append(f"""
+        <div class="card" style="margin-bottom: 8px;">
+            <div class="box-horizontal" style="align-items: center; gap: 16px;">
+                <div class="box-vertical" style="flex: 1;">
+                    <h3 class="device-title">{printer["name"]}</h3>
+                </div>
+                {default_badge}
+                <div class="device-badge {status_class}">{status_text}</div>
+            </div>
+        </div>
+        """)
+
+    if raw:
+        html.append(terminal_block(_("Printer Details"), raw))
+
+    return "\n".join(html)
+
+
+def sensors_section(data: dict[str, Any], report: dict[str, Any]) -> str:
+    """Temperatures, fan speeds and the sensors output."""
+    html = []
+    temps = data.get("temps", [])
+    fans = data.get("fans", [])
+    sensors_cmd = data.get("sensors_cmd", "")
+
+    if not temps and not fans and not sensors_cmd:
+        return no_data(_("No sensor data available"))
+
+    if temps:
+        html.append(
+            f'<h3 class="title-4" style="margin-bottom: 12px;">{_("System Temperatures")}</h3>'
+        )
+        html.append(
+            '<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; margin-bottom: 24px;">'
+        )
+
+        for temp in temps:
+            val = temp.get("temp", temp.get("value", 0))
+            if isinstance(val, str):
+                try:
+                    val = float(val.replace("°C", "").replace("C", "").strip())
+                except ValueError:
+                    val = 0
+
+            color = f"{temperature_level(val)}-color"
+
+            # The parser names its own readings (CPU, Motherboard, GPU) with catalog
+            # words; a sensor chip's name is not in the catalog and passes through.
+            name = _(temp.get("name", temp.get("device", "Sensor")))
+
+            html.append(f"""
+            <div class="card stat-card">
+                <div class="stat-label">{name}</div>
+                <div class="stat-value" style="color: var(--{color});">{val}°C</div>
+            </div>
+            """)
+        html.append("</div>")
+
+    if fans:
+        html.append(
+            f'<h3 class="title-4" style="margin-bottom: 12px;">{_("Fan Speeds")}</h3>'
+        )
+        html.append(
+            '<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; margin-bottom: 24px;">'
+        )
+        for fan in fans:
+            html.append(f"""
+            <div class="card stat-card">
+                <div class="stat-label">{fan_name(fan)}</div>
+                <div class="stat-value">{fan["speed"]} RPM</div>
+            </div>
+            """)
+        html.append("</div>")
+
+    if sensors_cmd:
+        html.append(
+            terminal_block(
+                _("Detailed Sensor Data (sensors)"),
+                highlight(sensors_cmd),
+            )
+        )
+
+    return "\n".join(html)
+
+
+def more_info_section(data: dict[str, Any], report: dict[str, Any]) -> str:
+    """The raw command outputs, each in a terminal block."""
+    blocks = [
+        terminal_block(title, highlight(collapse_repeats(text) if is_log else text))
+        for title, text, is_log in command_outputs(report)
+    ]
+    if not blocks:
+        return no_data(_("No additional information available"))
+    return "\n".join(blocks)
+
+
+def partition_item(part: dict[str, Any]) -> str:
+    """One mounted partition: device, badges, mount points and usage bar."""
+    dev, label, fs, size = part["dev"], part["label"], part["fs"], part["size"]
+    used_clean, used_percent = part["used"], part["used_percent"]
+    mount_display = ""
+    if part["mount_points"]:
+        mount_display = f'<div class="box-horizontal" style="margin-top: 4px;"><span class="caption dim-label" style="margin-right: 8px;">{labeled(_("Mounted on"))}</span><span>{", ".join(part["mount_points"])}</span></div>'
+
+    badges_html = ""
+    if label:
+        badges_html += f'<div class="device-badge accent-badge">{label}</div>'
+    if fs:
+        badges_html += f'<div class="device-badge">{fs}</div>'
+
+    usage_display = (
+        f"{labeled(_('Used'))} {used_clean} ({used_percent:.1f}%)"
+        if used_clean
+        else f"{used_percent:.1f}%"
+    )
+
+    return f"""
+    <div class="card" style="margin-bottom: 8px;">
+        <div class="box-horizontal" style="justify-content: space-between; align-items: center; margin-bottom: 8px;">
+            <h3 class="heading" style="font-family: monospace;">{dev}</h3>
+            <div style="display: flex; gap: 8px; align-items: center;">
+                {badges_html}
+                <div class="dim-label" style="font-weight: 500;">{size}</div>
+            </div>
+        </div>
+        
+        {mount_display}
+        
+        <div class="box-horizontal" style="align-items: center; gap: 12px;">
+            {usage_bar(used_percent, usage_level(used_percent), 6)}
+            <div class="dim-label" style="min-width: 100px; text-align: right;">{usage_display}</div>
+        </div>
+    </div>
+    """
+
+
+def network_card(device: dict[str, Any]) -> str:
+    state = device.get("state", "")
+    badge = ""
+    if state:
+        badge_class = "success-badge" if "up" in state.lower() else ""
+        badge = f'<div class="device-badge {badge_class}">{state}</div>'
+    return device_card(*network_device(device), device, badge)
+
+
+def usb_card(name: str, left: list, right: list, device: dict[str, Any]) -> str:
+    chip_id = device.get("chip_id") or lsusb_chip_id(device)
+    return device_card(name, left, right, {"chip_id": chip_id, "type": "USB"})
+
+
+def pci_item(device: dict[str, Any], inxi_lookup: dict[str, Any]) -> str:
+    """A PCI device card with the driver inxi_lookup names for its slot."""
+    fields = pci_device(device, inxi_lookup.get(device.get("slot", ""), {}))
+    return f"""
+    <div class="card" style="margin-bottom: 12px;">
+        <div class="box-horizontal" style="justify-content: space-between;">
+            <h3 class="heading">{fields.name}</h3>
+            {info_link(fields.chip_id, "pci", fields.name)}
+        </div>
+        {spec_columns(fields.left, fields.right)}
+    </div>
+    """
+
+
+SECTION_BODIES = {
+    "summary": summary_section,
+    "cpu": cpu_section,
+    "gpu": gpu_section,
+    "memory": memory_section,
+    "disk": disk_section,
+    "system": system_section,
+    "machine": machine_section,
+    "audio": audio_section,
+    "network": network_section,
+    "battery": battery_section,
+    "bluetooth": bluetooth_section,
+    "usb": usb_section,
+    "pci": pci_section,
+    "webcam": webcam_section,
+    "printer": printer_section,
+    "sensors": sensors_section,
+    "more_info": more_info_section,
+}

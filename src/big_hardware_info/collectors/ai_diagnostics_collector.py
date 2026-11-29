@@ -9,13 +9,14 @@ from __future__ import annotations
 import glob
 import logging
 import os
+import re
 import shutil
+from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from typing import Callable
 
+from big_hardware_info.ai_context import TRUNCATED_MARK, redact_identifiers
 from big_hardware_info.collectors.base_collector import BaseCollector
-from big_hardware_info.utils.ai_context import redact_sensitive
-
+from big_hardware_info.collectors.logs_collector import JOURNAL_ERRORS_COMMAND
 
 logger = logging.getLogger(__name__)
 
@@ -24,10 +25,74 @@ PER_OUTPUT_MAX_BYTES = 2048
 PER_OUTPUT_MAX_BYTES_LARGE = 6144  # lspci/lsusb/cups config can be big
 COMMAND_TIMEOUT_S = 8
 
-_LARGE_OUTPUT_KEYS = frozenset({
-    "lspci", "lsusb", "cups_config", "nm_config", "bt_config",
-    "top_snapshot",
-})
+_ADAPTER_NAME_RE = re.compile(r"^(\s*(?:Name|Alias):\s*).+$", re.MULTILINE)
+
+_LARGE_OUTPUT_KEYS = frozenset(
+    {
+        "lspci",
+        "lsusb",
+        "cups_config",
+        "nm_config",
+        "bt_config",
+        "top_snapshot",
+    }
+)
+
+
+_BLUETOOTH_DEVICE_RE = re.compile(
+    r"^Device\s+(?:[0-9A-F]{2}:){5}[0-9A-F]{2}\s+(.+)$", re.MULTILINE
+)
+
+
+def _terse_fields(line: str) -> list[str]:
+    """Split a line of nmcli -t, which escapes ":" and "\\" with a backslash."""
+    fields, field = [], []
+    characters = iter(line)
+    for character in characters:
+        if character == "\\":
+            field.append(next(characters, ""))
+        elif character == ":":
+            fields.append("".join(field))
+            field = []
+        else:
+            field.append(character)
+    fields.append("".join(field))
+    return fields
+
+
+def _mask_personal_names(outputs: dict[str, str]) -> dict[str, str]:
+    """Replace the names the person chose in every output: network connections
+    (often the Wi-Fi's name) and paired Bluetooth devices ("Ana's headphones"),
+    which wpctl and pactl repeat."""
+    placeholders = {}
+    # nmcli -t: DEVICE:TYPE:STATE:CONNECTION; a connection named after its
+    # interface (docker0, lo) or its type (wifi) is no one's choice.
+    for line in outputs.get("nmcli_dev", "").splitlines():
+        fields = _terse_fields(line)
+        if len(fields) != 4:
+            continue
+        device, kind, _state, connection = fields
+        if connection not in ("", "--", device, kind):
+            placeholders[connection] = "<connection>"
+            # As nmcli -t itself prints it.
+            escaped = connection.replace("\\", "\\\\").replace(":", "\\:")
+            placeholders[escaped] = "<connection>"
+    for match in _BLUETOOTH_DEVICE_RE.finditer(outputs.get("bluetoothctl_devices", "")):
+        placeholders[match.group(1).strip()] = "<bluetooth device>"
+    names = sorted((name for name in placeholders if len(name) >= 3), key=len)
+    if not names:
+        return outputs
+    # Whole names only: a connection called "wifi" stays inside iwlwifi. The
+    # longest first, so a name inside another goes with it.
+    pattern = re.compile(
+        r"(?<!\w)(?:"
+        + "|".join(re.escape(name) for name in reversed(names))
+        + r")(?!\w)"
+    )
+    return {
+        key: pattern.sub(lambda match: placeholders[match.group(0)], output)
+        for key, output in outputs.items()
+    }
 
 
 class AiDiagnosticsCollector(BaseCollector):
@@ -42,7 +107,7 @@ class AiDiagnosticsCollector(BaseCollector):
             "nmcli_status": lambda: self._run(["nmcli", "general", "status"]),
             "ip_link": lambda: self._run(["ip", "-br", "link"]),
             "iw_reg": lambda: self._run(["iw", "reg", "get"]),
-            "bluetoothctl_show": lambda: self._run(["bluetoothctl", "show"]),
+            "bluetoothctl_show": lambda: self._bluetooth_controller(),
             "bluetoothctl_devices": lambda: self._run(
                 ["bluetoothctl", "devices"],
             ),
@@ -62,7 +127,8 @@ class AiDiagnosticsCollector(BaseCollector):
             "mem_sleep": lambda: self._read_text("/sys/power/mem_sleep"),
             "acpi_wakeup": lambda: self._read_text("/proc/acpi/wakeup"),
             "analyze_blame": lambda: self._run_head(
-                ["systemd-analyze", "blame"], 20,
+                ["systemd-analyze", "blame"],
+                20,
             ),
             "analyze_critical": lambda: self._run(
                 ["systemd-analyze", "critical-chain"],
@@ -71,11 +137,11 @@ class AiDiagnosticsCollector(BaseCollector):
                 ["systemctl", "--failed", "--no-legend", "--no-pager"],
             ),
             "dmesg_err": lambda: self._run_tail(
-                ["dmesg", "-t", "--level=alert,crit,err,warn"], 30,
+                ["dmesg", "-t", "--level=alert,crit,err,warn"],
+                30,
             ),
-            "journal_err": lambda: self._run_tail(
-                ["journalctl", "-b", "-p", "err", "--no-pager"], 30,
-            ),
+            # LogsCollector's command, so the collection runs it once.
+            "journal_err": lambda: self._run_tail(JOURNAL_ERRORS_COMMAND, 30),
             "df_root": lambda: self._run(["df", "-h", "/"]),
             "swapon": lambda: self._run(["swapon", "--show"]),
             "lspci_kernel": lambda: self._run(["lspci", "-k"]),
@@ -107,27 +173,33 @@ class AiDiagnosticsCollector(BaseCollector):
             "lsusb": lambda: self._run(["lsusb"]),
         }
 
-        results: dict[str, str] = {}
+        outputs: dict[str, str] = {}
         with ThreadPoolExecutor(max_workers=8) as executor:
             futures = {executor.submit(fn): name for name, fn in tasks.items()}
             for future in as_completed(futures):
                 name = futures[future]
+                # One failing diagnostic must not drop the other outputs.
                 try:
                     ok, output = future.result()
-                except Exception as exc:
-                    logger.debug("ai_diag %s failed: %s", name, exc)
+                except Exception:
+                    logger.exception("AI diagnostic %s failed", name)
                     continue
-                if not ok or not output:
-                    continue
-                cap = (
-                    PER_OUTPUT_MAX_BYTES_LARGE
-                    if name in _LARGE_OUTPUT_KEYS
-                    else PER_OUTPUT_MAX_BYTES
-                )
-                results[name] = self._sanitize(output, cap)
+                if ok and output:
+                    outputs[name] = output
+
+        results: dict[str, str] = {}
+        for name, masked in _mask_personal_names(outputs).items():
+            cap = (
+                PER_OUTPUT_MAX_BYTES_LARGE
+                if name in _LARGE_OUTPUT_KEYS
+                else PER_OUTPUT_MAX_BYTES
+            )
+            results[name] = self._sanitize(
+                masked, cap, newest_last=name in ("dmesg_err", "journal_err")
+            )
         return results
 
-    # --- runners -----------------------------------------------------------
+    # runners
 
     def _run(self, cmd: list[str]) -> tuple[bool, str]:
         if not cmd or not shutil.which(cmd[0]):
@@ -153,26 +225,40 @@ class AiDiagnosticsCollector(BaseCollector):
             return False, ""
         return True, content.strip()
 
+    def _bluetooth_controller(self) -> tuple[bool, str]:
+        """``bluetoothctl show`` without the adapter's Name and Alias, which
+        BlueZ takes from the hostname."""
+        ok, out = self._run(["bluetoothctl", "show"])
+        return ok, _ADAPTER_NAME_RE.sub(r"\1<hostname>", out)
+
     def _session_info(self) -> tuple[bool, str]:
         sid = os.environ.get("XDG_SESSION_ID", "")
         if not sid or not shutil.which("loginctl"):
             return False, ""
         return self._run(
-            ["loginctl", "show-session", sid,
-             "--property=Type", "--property=Class",
-             "--property=Active", "--property=State"],
+            [
+                "loginctl",
+                "show-session",
+                sid,
+                "--property=Type",
+                "--property=Class",
+                "--property=Active",
+                "--property=State",
+            ],
         )
 
     def _upower_battery(self) -> tuple[bool, str]:
         if not shutil.which("upower"):
             return False, ""
         ok, listing, _err = self.run_command(
-            ["upower", "-e"], timeout=COMMAND_TIMEOUT_S,
+            ["upower", "-e"],
+            timeout=COMMAND_TIMEOUT_S,
         )
         if not ok:
             return False, ""
         battery_line = next(
-            (line for line in listing.splitlines() if "BAT" in line), "",
+            (line for line in listing.splitlines() if "BAT" in line),
+            "",
         )
         if not battery_line:
             return False, ""
@@ -180,20 +266,23 @@ class AiDiagnosticsCollector(BaseCollector):
 
     def _charge_thresholds(self) -> tuple[bool, str]:
         bits: list[str] = []
-        for entry in sorted(os.listdir("/sys/class/power_supply") or []):
+        supplies = "/sys/class/power_supply"
+        for entry in sorted(os.listdir(supplies)) if os.path.isdir(supplies) else []:
             if not entry.startswith("BAT"):
                 continue
             base = f"/sys/class/power_supply/{entry}"
-            for fname in ("charge_control_start_threshold",
-                          "charge_control_end_threshold",
-                          "charge_start_threshold",
-                          "charge_end_threshold"):
+            for fname in (
+                "charge_control_start_threshold",
+                "charge_control_end_threshold",
+                "charge_start_threshold",
+                "charge_end_threshold",
+            ):
                 content = self.read_file(f"{base}/{fname}")
                 if content is not None:
                     bits.append(f"{entry}/{fname}: {content.strip()}")
         return (bool(bits), "\n".join(bits))
 
-    # --- file/aggregate runners --------------------------------------------
+    # file/aggregate runners
 
     def _filtered_file(self, path: str) -> tuple[bool, str]:
         """Read text file dropping comments + blank lines."""
@@ -230,18 +319,24 @@ class AiDiagnosticsCollector(BaseCollector):
         if not shutil.which("top"):
             return False, ""
         ok, out, _err = self.run_command(
-            ["top", "-bn1", "-w", "200"], timeout=COMMAND_TIMEOUT_S,
+            ["top", "-bn1", "-w", "200"],
+            timeout=COMMAND_TIMEOUT_S,
         )
         if not ok:
             return False, ""
         return True, "\n".join(out.splitlines()[:25])
 
-    # --- sanitize ----------------------------------------------------------
+    # sanitize
 
-    def _sanitize(self, text: str, max_bytes: int) -> str:
-        text = redact_sensitive(text.strip())
-        encoded = text.encode("utf-8")
-        if len(encoded) <= max_bytes:
+    def _sanitize(self, text: str, max_bytes: int, newest_last: bool) -> str:
+        text = redact_identifiers(text.strip())
+        if len(text.encode("utf-8")) <= max_bytes:
             return text
-        cut = encoded[: max_bytes - 16].decode("utf-8", errors="ignore")
-        return cut.rstrip() + "\n…[truncated]"
+        if newest_last:
+            # A log's newest lines are at its end: drop whole lines from the start.
+            lines = text.splitlines()
+            while lines and len("\n".join(lines).encode("utf-8")) > max_bytes - 16:
+                lines.pop(0)
+            return TRUNCATED_MARK + "\n" + "\n".join(lines)
+        cut = text.encode("utf-8")[: max_bytes - 16].decode("utf-8", errors="ignore")
+        return cut.rstrip() + "\n" + TRUNCATED_MARK
