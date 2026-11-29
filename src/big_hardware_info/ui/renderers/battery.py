@@ -45,7 +45,6 @@ class BatteryRenderer(SectionRenderer):
             bar_row.set_margin_bottom(4)
             bar = Gtk.ProgressBar()
             bar.set_fraction(charge / 100.0)
-            bar.add_css_class("usage-bar")
             bar.add_css_class(charge_level(charge))
             bar.set_hexpand(True)
             bar_row.append(bar)

@@ -1,9 +1,4 @@
-"""
-Widget builders shared by the window's sections.
-
-Factory functions for creating common GTK4 widgets with consistent styling.
-Reduces code duplication and ensures visual consistency.
-"""
+"""Widget builders shared by the window's sections."""
 
 from collections.abc import Callable
 
@@ -233,7 +228,6 @@ def progress_bar(
 
     bar = Gtk.ProgressBar()
     bar.set_fraction(min(1.0, max(0.0, fraction)))
-    bar.add_css_class("usage-bar")
     bar.set_hexpand(hexpand)
 
     # Auto color based on value

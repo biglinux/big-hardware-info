@@ -1,11 +1,8 @@
-"""Declarative registry of content sections rendered by the main window.
+"""The content sections of the main window, in display order.
 
-Each entry links a ``CATEGORIES`` id to a renderer callable. The callable
-receives the ``MainWindow`` as its sole argument and is expected to append
-widgets to ``window.content_container``.
-
-Rendering is delegated through :func:`render_all` which isolates every
-section in its own ``try/except`` so a single failure can't blank the UI.
+Each entry pairs a CATEGORIES id with a function that appends the section's
+widgets to window.content_container; render_all renders each one on its own,
+so one that fails leaves the others in place.
 """
 
 from __future__ import annotations
@@ -96,7 +93,6 @@ def _render_disk(window) -> None:
     window.content_container.append(view)
 
 
-#: Declarative list of (category_id, renderer) tuples, in display order.
 SECTIONS: tuple[tuple[str, SectionRenderFn], ...] = (
     ("summary", _rendered(SummaryRenderer)),
     ("ai_help", _rendered(AiHelpRenderer)),

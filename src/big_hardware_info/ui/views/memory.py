@@ -28,10 +28,9 @@ class MemorySectionView(HardwareSectionView):
     View component for displaying memory information.
 
     Displays:
-    - Usage hero card with total memory and usage bar
+    - Overview card with total memory and usage bar
     - Memory modules (RAM sticks) details
     - Swap/ZRAM section with usage
-    - Raw output (collapsible)
     """
 
     def __init__(self, **kwargs) -> None:
@@ -61,13 +60,13 @@ class MemorySectionView(HardwareSectionView):
             return
 
         # Render sections
-        self._render_hero_card(data)
+        self._render_overview_card(data)
         self._render_modules(data)
         self._render_swap_section()
 
-    def _render_hero_card(self, data: dict[str, Any]) -> None:
-        """Render the main memory usage hero card."""
-        hero_card = ui.card()
+    def _render_overview_card(self, data: dict[str, Any]) -> None:
+        """Render total memory and its usage."""
+        overview_card = ui.card()
 
         # Header with icon
         header = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
@@ -90,7 +89,7 @@ class MemorySectionView(HardwareSectionView):
         copy_btn.set_valign(Gtk.Align.CENTER)
         header.append(copy_btn)
 
-        hero_card.append(header)
+        overview_card.append(header)
 
         # Usage bar
         used_percent = data.get("used_percent", 0)
@@ -113,7 +112,6 @@ class MemorySectionView(HardwareSectionView):
             # Progress bar
             bar = Gtk.ProgressBar()
             bar.set_fraction(used_percent / 100.0)
-            bar.add_css_class("usage-bar")
             bar.add_css_class(usage_level(used_percent))
             bar_container.append(bar)
 
@@ -125,18 +123,18 @@ class MemorySectionView(HardwareSectionView):
             percent_label.set_halign(Gtk.Align.END)
             bar_container.append(percent_label)
 
-            hero_card.append(bar_container)
+            overview_card.append(bar_container)
 
         array = memory_array(data)
         if array:
             sep = Gtk.Separator(orientation=Gtk.Orientation.HORIZONTAL)
             sep.set_margin_top(12)
             sep.set_margin_bottom(12)
-            hero_card.append(sep)
+            overview_card.append(sep)
             middle = (len(array) + 1) // 2
-            hero_card.append(ui.columns(array[:middle], array[middle:]))
+            overview_card.append(ui.columns(array[:middle], array[middle:]))
 
-        self.append(hero_card)
+        self.append(overview_card)
 
     def _render_modules(self, data: dict[str, Any]) -> None:
         """Render memory modules (RAM sticks) section in a collapsible expander."""
@@ -276,7 +274,6 @@ class MemorySectionView(HardwareSectionView):
 
             bar = Gtk.ProgressBar()
             bar.set_fraction(used_percent / 100.0 if used_percent > 0 else 0)
-            bar.add_css_class("usage-bar")
             bar.add_css_class(usage_level(used_percent))
             bar_container.append(bar)
 

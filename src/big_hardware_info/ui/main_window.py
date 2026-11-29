@@ -55,7 +55,6 @@ class MainWindow(Adw.ApplicationWindow):
             default_height=height,
             **kwargs,
         )
-        self.add_css_class("big-hardware-info")
 
         self.collector = HardwareCollector()
         self.hardware_data: dict[str, Any] = {}
@@ -499,7 +498,7 @@ class MainWindow(Adw.ApplicationWindow):
         self.content_container.append(widget)
 
     def _create_superuser_required_widget(self, field_name: str) -> Gtk.Widget:
-        """Create the pill-style "Requires Administrator" button.
+        """Create the "Requires Administrator" button.
 
         Clicking it opens a confirmation dialog and, on accept, runs the
         admin data collection path (same pkexec flow as the header button).

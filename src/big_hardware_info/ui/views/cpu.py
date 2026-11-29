@@ -20,13 +20,12 @@ class CpuSectionView(HardwareSectionView):
     View component for displaying CPU information.
 
     Displays:
-    - Hero card with model name and key specs
+    - Overview card with model name and key specs
     - Cache information (L1/L2/L3)
     - Technical details (family, stepping, etc.)
     - Thread/core speeds
     - CPU flags
     - Vulnerabilities (collapsible)
-    - Raw output (collapsible)
     """
 
     def render(self, data: dict[str, Any]) -> None:
@@ -43,13 +42,13 @@ class CpuSectionView(HardwareSectionView):
             return
 
         # Render sections
-        self._render_hero_card(data)
+        self._render_overview_card(data)
         self._render_cache_section(data)
         self._render_advanced_info(data)
 
-    def _render_hero_card(self, data: dict[str, Any]) -> None:
-        """Render the main CPU info hero card with modern two-column layout."""
-        hero_card = ui.card()
+    def _render_overview_card(self, data: dict[str, Any]) -> None:
+        """Render the model name and the key specs in two columns."""
+        overview_card = ui.card()
 
         # Model name row with copy button
         model_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
@@ -70,10 +69,10 @@ class CpuSectionView(HardwareSectionView):
         copy_btn.set_valign(Gtk.Align.CENTER)
         model_row.append(copy_btn)
 
-        hero_card.append(model_row)
+        overview_card.append(model_row)
 
-        hero_card.append(ui.columns(*cpu_overview(data)))
-        self.append(hero_card)
+        overview_card.append(ui.columns(*cpu_overview(data)))
+        self.append(overview_card)
 
     def _render_cache_section(self, data: dict[str, Any]) -> None:
         """Render CPU cache information."""
@@ -161,7 +160,6 @@ class CpuSectionView(HardwareSectionView):
 
             for core_num, speed in sorted(core_speeds.items()):
                 core_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
-                core_box.add_css_class("core-box")
 
                 core_label = Gtk.Label(label=_("Thread") + " " + str(core_num))
                 core_label.add_css_class("caption")

@@ -60,15 +60,9 @@ The project uses 33 icons in total:
 
 ## Usage
 
-Icons are loaded via the `big_hardware_info.bundled_icons` module, which provides:
-- `get_icon_path(icon_name)` - Returns absolute path to icon file
-- `create_icon_image(icon_name, size)` - Creates Gtk.Image widget
-- `icon_from_file(icon_path, size)` - Creates Gtk.Image from file path
-
-The module automatically handles:
-- Development environment (running from source)
-- Installed environment (system-wide installation)
-- Fallback to system icons (if bundled icon not found)
+`big_hardware_info.bundled_icons.create_icon_image(icon_name, size)` returns a
+`Gtk.Image` of the bundled icon, or of the icon theme's when this directory has
+none of that name.
 
 ## License
 

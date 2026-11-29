@@ -22,7 +22,6 @@ class NetworkSectionView(HardwareSectionView):
 
     Displays:
     - Network device cards with two-column layout
-    - IP address information with copy buttons
     - Virtual networks in collapsible section
     - Status badges for connection state
     """
