@@ -3,9 +3,10 @@
 from __future__ import annotations
 
 import json
-import subprocess
+import os
+import threading
+import time
 from pathlib import Path
-from unittest.mock import patch
 
 import pytest
 
@@ -26,32 +27,69 @@ SUCCESS_BODY = json.dumps(
 )
 
 
-def _upload(tmp_path: Path, stdout: str, returncode: int = 0) -> tuple[bool, str]:
+@pytest.fixture
+def fake_curl(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    """A curl on PATH that records its arguments, then sleeps $CURL_SLEEP
+    seconds, or prints $CURL_OUT and exits with $CURL_EXIT."""
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    curl = bin_dir / "curl"
+    curl.write_text(
+        "#!/bin/sh\n"
+        'printf "%s\\n" "$@" > "$CURL_ARGS"\n'
+        # exec, as curl is one process: killing it closes the pipe.
+        '[ -n "$CURL_SLEEP" ] && exec sleep "$CURL_SLEEP"\n'
+        'printf "%s" "$CURL_OUT"\n'
+        'exit "${CURL_EXIT:-0}"\n'
+    )
+    curl.chmod(0o755)
+    monkeypatch.setenv("PATH", f"{bin_dir}{os.pathsep}{os.environ['PATH']}")
+    monkeypatch.setenv("CURL_ARGS", str(tmp_path / "args"))
+    return tmp_path
+
+
+def _upload(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, stdout: str, returncode: int = 0
+) -> tuple[bool, str]:
     report = tmp_path / "report.html"
     report.write_text("<html></html>", encoding="utf-8")
-    done = subprocess.CompletedProcess([], returncode, stdout=stdout, stderr="")
-    with patch("big_hardware_info.export.uploader.subprocess.run", return_value=done):
-        return upload_to_filebin(str(report))
+    monkeypatch.setenv("CURL_OUT", stdout)
+    monkeypatch.setenv("CURL_EXIT", str(returncode))
+    return upload_to_filebin(str(report))
 
 
-def test_created_bin_is_success(tmp_path: Path) -> None:
-    assert _upload(tmp_path, SUCCESS_BODY + "\n201") == (
+def test_created_bin_is_success(
+    fake_curl: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    assert _upload(fake_curl, monkeypatch, SUCCESS_BODY + "\n201") == (
         True,
         "https://filebin.net/abc123xyz",
     )
 
 
-def test_curl_prints_status(tmp_path: Path) -> None:
+def test_curl_prints_status(fake_curl: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     # The status line the results above end with comes from this option.
+    _upload(fake_curl, monkeypatch, SUCCESS_BODY + "\n201")
+    argv = (fake_curl / "args").read_text().split("\n")
+    assert argv[argv.index("--write-out") + 1 : argv.index("--write-out") + 3] == [
+        "",
+        "%{http_code}",
+    ]
+
+
+def test_cancel_stops_upload(fake_curl: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("CURL_SLEEP", "30")
+    cancel = threading.Event()
+    threading.Timer(0.3, cancel.set).start()
+    started = time.monotonic()
+    assert _upload_with(fake_curl, cancel) == (False, "")
+    assert time.monotonic() - started < 5
+
+
+def _upload_with(tmp_path: Path, cancel: threading.Event) -> tuple[bool, str]:
     report = tmp_path / "report.html"
     report.write_text("<html></html>", encoding="utf-8")
-    done = subprocess.CompletedProcess([], 0, stdout=SUCCESS_BODY + "\n201", stderr="")
-    with patch(
-        "big_hardware_info.export.uploader.subprocess.run", return_value=done
-    ) as run:
-        upload_to_filebin(str(report))
-    argv = run.call_args.args[0]
-    assert argv[argv.index("--write-out") + 1] == "\n%{http_code}"
+    return upload_to_filebin(str(report), cancel)
 
 
 @pytest.mark.parametrize(
@@ -63,11 +101,15 @@ def test_curl_prints_status(tmp_path: Path) -> None:
         '{"bin": {}}\n201',
     ],
 )
-def test_server_refusal_is_failure(tmp_path: Path, stdout: str) -> None:
-    uploaded, _message = _upload(tmp_path, stdout)
+def test_server_refusal_is_failure(
+    fake_curl: Path, monkeypatch: pytest.MonkeyPatch, stdout: str
+) -> None:
+    uploaded, _message = _upload(fake_curl, monkeypatch, stdout)
     assert not uploaded
 
 
-def test_curl_failure_is_failure(tmp_path: Path) -> None:
-    uploaded, _message = _upload(tmp_path, "\n000", returncode=6)
+def test_curl_failure_is_failure(
+    fake_curl: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    uploaded, _message = _upload(fake_curl, monkeypatch, "\n000", returncode=6)
     assert not uploaded
