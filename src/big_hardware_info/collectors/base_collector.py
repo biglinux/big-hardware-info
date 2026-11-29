@@ -39,7 +39,11 @@ def _build_subprocess_env() -> dict:
 
 class CommandResults:
     """The commands one collection ran, so a command several collectors read
-    (lsusb, sensors, dmesg) runs once; a second caller waits for the first."""
+    (lsusb, sensors, dmesg) runs once; a second caller waits for the first.
+
+    Only a success is shared: a caller that meets a failure or a timeout runs
+    the command itself, so a retry or a longer timeout gets its own attempt.
+    """
 
     def __init__(self) -> None:
         self._lock = threading.Lock()
@@ -50,17 +54,24 @@ class CommandResults:
     ) -> tuple[int | None, str, str]:
         key = tuple(command)
         with self._lock:
-            result = self._results.get(key)
-            owner = result is None
+            shared = self._results.get(key)
+            owner = shared is None
             if owner:
-                result = self._results[key] = Future()
-        if owner:
-            try:
-                result.set_result(run())
-            except BaseException as error:
-                result.set_exception(error)
-                raise
-        return result.result()
+                shared = self._results[key] = Future()
+        if not owner:
+            result = shared.result()
+            return result if result is not None else run()
+        result = None
+        try:
+            result = run()
+        finally:
+            if result is None or result[0] != 0:
+                with self._lock:
+                    del self._results[key]
+                shared.set_result(None)
+            else:
+                shared.set_result(result)
+        return result
 
 
 class BaseCollector(ABC):

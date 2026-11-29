@@ -63,10 +63,10 @@ class HardwareCollector:
         """
         data = {}
         # Collectors read some commands in common (lsusb, sensors, dmesg, lsmod):
-        # each runs once per collection.
+        # each runs once per collection. inxi's commands are its own, and its
+        # retry must run inxi again.
         shared_results = CommandResults()
         collectors = (
-            self.inxi,
             self.pci,
             self.usb,
             self.system,
