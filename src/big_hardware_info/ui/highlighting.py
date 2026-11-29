@@ -9,7 +9,8 @@ from gi.repository import Adw, Gtk
 from big_hardware_info.terminal_syntax import TAGS, highlight_spans
 
 # GNOME palette shades: the light set keeps 4.5:1 contrast on the light
-# terminal background (#f1f1f2), the dark set on the dark one.
+# terminal background (libadwaita's shade over a card, #ededee), the dark set
+# on the dark one.
 DARK_COLORS = {
     "path": "#3584e4",
     "number": "#26a269",
@@ -25,7 +26,7 @@ LIGHT_COLORS = {
     "number": "#1c6b44",
     "keyword": "#b03c00",
     "comment": "#5e5c64",
-    "success": "#1e7b4b",
+    "success": "#1b7445",
     "warning": "#8a5a00",
     "error": "#c01c28",
     "osname": "#1a5fb4",
