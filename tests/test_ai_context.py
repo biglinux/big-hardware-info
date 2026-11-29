@@ -320,14 +320,20 @@ def test_diagnostics_hide_chosen_names() -> None:
         AiDiagnosticsCollector,
     )
 
-    # Shapes of nmcli -t, bluetoothctl devices and wpctl status.
+    # Shapes of nmcli -t (which escapes ":"), bluetoothctl devices, wpctl
+    # status, journalctl and lsmod.
     outputs = {
-        (
-            "nmcli",
-            "-t",
-        ): "wlp2s0:wifi:connected:Casa da Ana 5G\nlo:loopback:connected (externally):lo",
+        ("nmcli", "-t"): (
+            "wlp2s0:wifi:connected:Casa da Ana\\: 5G\n"
+            "enp3s0:ethernet:connected:Lab\n"
+            "wlp3s0:wifi:disconnected:wifi\n"
+            "lo:loopback:connected (externally):lo"
+        ),
         ("bluetoothctl", "devices"): "Device 9C:6B:00:3B:A0:CA Ana's WH-1000XM4",
         ("wpctl", "status"): " │  *   46. Ana's WH-1000XM4 [vol: 0.40]",
+        ("journalctl", "-p"): "NetworkManager: starting connection 'Casa da Ana: 5G'",
+        ("lsmod",): "iwlwifi               626688  1 iwlmvm",
+        ("lpstat", "-t"): "printer Lab is idle; Laboratory queue",
     }
     collector = AiDiagnosticsCollector()
     with (
@@ -349,7 +355,12 @@ def test_diagnostics_hide_chosen_names() -> None:
     text = "\n".join(diag.values())
     assert "Casa da Ana" not in text and "WH-1000XM4" not in text
     assert "wlp2s0:wifi:connected:<connection>" in diag["nmcli_dev"]
+    assert "enp3s0:ethernet:connected:<connection>" in diag["nmcli_dev"]
     assert "lo:loopback" in diag["nmcli_dev"]
+    assert "connection '<connection>'" in diag["journal_err"]
+    assert diag["lsmod_top"].startswith("iwlwifi ")
+    assert "wlp3s0:wifi:disconnected:wifi" in diag["nmcli_dev"]
+    assert diag["cups_status"] == "printer <connection> is idle; Laboratory queue"
     assert "<bluetooth device>" in diag["wpctl"]
 
 

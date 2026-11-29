@@ -44,27 +44,55 @@ _BLUETOOTH_DEVICE_RE = re.compile(
 )
 
 
-def _personal_names(outputs: dict[str, str]) -> list[tuple[str, str]]:
-    """Names the person chose, with their placeholders: network connections
+def _terse_fields(line: str) -> list[str]:
+    """Split a line of nmcli -t, which escapes ":" and "\\" with a backslash."""
+    fields, field = [], []
+    characters = iter(line)
+    for character in characters:
+        if character == "\\":
+            field.append(next(characters, ""))
+        elif character == ":":
+            fields.append("".join(field))
+            field = []
+        else:
+            field.append(character)
+    fields.append("".join(field))
+    return fields
+
+
+def _mask_personal_names(outputs: dict[str, str]) -> dict[str, str]:
+    """Replace the names the person chose in every output: network connections
     (often the Wi-Fi's name) and paired Bluetooth devices ("Ana's headphones"),
     which wpctl and pactl repeat."""
-    masks = []
+    placeholders = {}
     # nmcli -t: DEVICE:TYPE:STATE:CONNECTION; a connection named after its
-    # interface (docker0, lo) is no one's choice.
+    # interface (docker0, lo) or its type (wifi) is no one's choice.
     for line in outputs.get("nmcli_dev", "").splitlines():
-        fields = line.split(":")
-        if len(fields) < 4:
+        fields = _terse_fields(line)
+        if len(fields) != 4:
             continue
-        device, connection = fields[0], ":".join(fields[3:])
-        if connection and connection not in ("--", device):
-            masks.append((connection, "<connection>"))
+        device, kind, _state, connection = fields
+        if connection not in ("", "--", device, kind):
+            placeholders[connection] = "<connection>"
+            # As nmcli -t itself prints it.
+            escaped = connection.replace("\\", "\\\\").replace(":", "\\:")
+            placeholders[escaped] = "<connection>"
     for match in _BLUETOOTH_DEVICE_RE.finditer(outputs.get("bluetoothctl_devices", "")):
-        masks.append((match.group(1).strip(), "<bluetooth device>"))
-    # The longest first, so a name inside another goes with it.
-    return sorted(
-        {(name, placeholder) for name, placeholder in masks if len(name) >= 3},
-        key=lambda mask: -len(mask[0]),
+        placeholders[match.group(1).strip()] = "<bluetooth device>"
+    names = sorted((name for name in placeholders if len(name) >= 3), key=len)
+    if not names:
+        return outputs
+    # Whole names only: a connection called "wifi" stays inside iwlwifi. The
+    # longest first, so a name inside another goes with it.
+    pattern = re.compile(
+        r"(?<!\w)(?:"
+        + "|".join(re.escape(name) for name in reversed(names))
+        + r")(?!\w)"
     )
+    return {
+        key: pattern.sub(lambda match: placeholders[match.group(0)], output)
+        for key, output in outputs.items()
+    }
 
 
 class AiDiagnosticsCollector(BaseCollector):
@@ -159,12 +187,8 @@ class AiDiagnosticsCollector(BaseCollector):
                 if ok and output:
                     outputs[name] = output
 
-        masks = _personal_names(outputs)
         results: dict[str, str] = {}
-        for name, output in outputs.items():
-            masked = output
-            for personal, placeholder in masks:
-                masked = masked.replace(personal, placeholder)
+        for name, masked in _mask_personal_names(outputs).items():
             cap = (
                 PER_OUTPUT_MAX_BYTES_LARGE
                 if name in _LARGE_OUTPUT_KEYS
