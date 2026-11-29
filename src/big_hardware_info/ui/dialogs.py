@@ -228,11 +228,13 @@ def _resolve_export_data(
     prompt, which cancels the export or share.
     """
     if filter_sensitive:
-        from big_hardware_info.ai_context import redact_identifiers
+        from big_hardware_info.ai_context import machine_serials, redact_identifiers
         from big_hardware_info.collectors.host_details import add_host_details
         from big_hardware_info.collectors.inxi_collector import InxiCollector
         from big_hardware_info.collectors.inxi_parser import InxiParser
 
+        # A device plugged in since the last collection can be in this run.
+        machine_serials.cache_clear()
         collector = InxiCollector()
         filtered_inxi = collector.collect(filter_sensitive=True)
 
