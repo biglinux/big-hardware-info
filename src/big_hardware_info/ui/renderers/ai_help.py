@@ -1,30 +1,28 @@
-"""AI Help section: searchable, grouped list of ready-made chatbot prompts.
+"""AI Help section: a searchable list of ready-made chatbot prompts.
 
-UX:
-    [ Heading + didactic intro ]
-    [ Search bar — filters rows by title/keyword/category ]
-    [ PreferencesGroup per category, ActionRow per prompt ]
-    Row click → dialog with editable text, language hint, Copy / Reset / Close.
+An intro, a search entry that filters by title, keyword and category, and
+one preferences group per category; a row opens an editor to adjust and
+copy the prompt.
 """
 
 from __future__ import annotations
 
-from typing import Optional
-
 import gi
+
 gi.require_version("Adw", "1")
 gi.require_version("Gtk", "4.0")
 from gi.repository import Adw, GLib, Gtk
 
-from big_hardware_info.ui import builders as ui
-from big_hardware_info.ui.renderers.base import SectionRenderer
-from big_hardware_info.utils.ai_prompts import (
+from big_hardware_info.ai_prompts import (
     CATEGORIES,
     Prompt,
+    build_full_check_prompt,
     build_prompts,
     detect_reply_language,
 )
-from big_hardware_info.utils.i18n import _
+from big_hardware_info.i18n import _
+from big_hardware_info.ui import builders as ui
+from big_hardware_info.ui.renderers.base import SectionRenderer
 
 
 class AiHelpRenderer(SectionRenderer):
@@ -32,49 +30,69 @@ class AiHelpRenderer(SectionRenderer):
 
     def render(self) -> None:
         lang = detect_reply_language()
-        prompts = build_prompts(self.data)
+        cached = self.window.ai_prompts
+        if cached is None or cached[0] is not self.data:
+            cached = (
+                self.data,
+                build_prompts(self.data),
+                build_full_check_prompt(self.data),
+            )
+            self.window.ai_prompts = cached
+        _data, prompts, full_check_prompt = cached
 
         self.container.append(self._build_intro(lang, len(prompts)))
+        full_check = Adw.PreferencesGroup()
+        full_check.add(self._build_row(full_check_prompt))
+        self.container.append(full_check)
         search_entry = self._build_search_entry()
         self.container.append(search_entry)
 
-        groups = self._build_groups(prompts)
-        groups_box = ui.box(vertical=True, spacing=8)
+        groups, rows = self._build_groups(prompts)
+        groups_box = ui.box(vertical=True, spacing=24)
         for group in groups.values():
             groups_box.append(group)
 
-        expander = Gtk.Expander(
-            label=_("Show prompt list (%d available)") % len(prompts),
-        )
+        expander = ui.expander(_("Show prompt list (%d available)") % len(prompts))
         expander.set_expanded(False)
         expander.set_child(groups_box)
-        expander.set_margin_top(4)
         self.container.append(expander)
 
         search_entry.connect(
             "search-changed",
             lambda entry: self._on_search_changed(
-                groups, expander, entry.get_text(),
+                groups,
+                rows,
+                expander,
+                entry.get_text(),
             ),
         )
 
     def _on_search_changed(
         self,
-        groups: dict[str, "Adw.PreferencesGroup"],
-        expander: Gtk.Expander,
+        groups: dict[str, Adw.PreferencesGroup],
+        rows: list[tuple[str, Adw.ActionRow, str]],
+        expander: Gtk.Expander,  # noqa: TID251 a type, built by ui.expander
         query: str,
     ) -> None:
-        self._apply_filter(groups, query)
-        if query.strip():
+        needle = query.strip().lower()
+        shown_categories = set()
+        for category, row, search_text in rows:
+            visible = needle in search_text
+            row.set_visible(visible)
+            if visible:
+                shown_categories.add(category)
+        for category, group in groups.items():
+            group.set_visible(category in shown_categories)
+        if needle:
             expander.set_expanded(True)
 
-    # ---------------- intro -------------------------------------------------
+    # intro
 
     def _build_intro(self, lang: str, count: int) -> Gtk.Widget:
         wrapper = ui.box(vertical=True, spacing=8)
-        wrapper.set_margin_bottom(12)
+        wrapper.set_margin_bottom(8)
 
-        heading = ui.title(_("AI Help — Ready Prompts"))
+        heading = ui.heading(_("AI Help: ready prompts"), selectable=False)
         heading.set_xalign(0)
 
         subtitle = ui.label(
@@ -83,8 +101,9 @@ class AiHelpRenderer(SectionRenderer):
                 "(Wi-Fi, suspend, GPU, audio, updates…). Click a row to "
                 "review and copy. Replies in %(lang)s; sensitive data "
                 "(MAC, IP, serial) is removed before sharing."
-            ) % {"n": count, "lang": lang},
-            css_classes=["dim-label"],
+            )
+            % {"n": count, "lang": lang},
+            css_classes=["dimmed"],
             selectable=True,
             wrap=True,
         )
@@ -96,60 +115,54 @@ class AiHelpRenderer(SectionRenderer):
 
     def _build_search_entry(self) -> Gtk.SearchEntry:
         entry = Gtk.SearchEntry()
-        entry.set_placeholder_text(
-            _("Filter prompts (e.g. wifi, suspend, nvidia, pacman)…"),
-        )
-        entry.set_margin_bottom(8)
+        hint = _("Filter prompts (e.g. wifi, suspend, nvidia, pacman)…")
+        entry.set_placeholder_text(hint)
+        entry.update_property([Gtk.AccessibleProperty.LABEL], [hint])
         return entry
 
-    # ---------------- groups ------------------------------------------------
+    # groups
 
     def _build_groups(
-        self, prompts: list[Prompt],
-    ) -> dict[str, Adw.PreferencesGroup]:
+        self,
+        prompts: list[Prompt],
+    ) -> tuple[dict[str, Adw.PreferencesGroup], list[tuple[str, Adw.ActionRow, str]]]:
+        """One group per category, and each row with its category and search text."""
         groups: dict[str, Adw.PreferencesGroup] = {}
-        rows_per_group: dict[str, list[Adw.ActionRow]] = {}
-
         for cat in CATEGORIES:
             group = Adw.PreferencesGroup()
             group.set_title(GLib.markup_escape_text(cat.title))
             group.set_description(GLib.markup_escape_text(cat.description))
-            group.set_margin_bottom(4)
             groups[cat.key] = group
-            rows_per_group[cat.key] = []
 
+        rows = []
         for prompt in prompts:
-            row = self._build_row(prompt)
-            target = groups.get(prompt.category)
-            if target is None:
+            group = groups.get(prompt.category)
+            if group is None:
                 continue
-            target.add(row)
-            rows_per_group[prompt.category].append(row)
+            row = self._build_row(prompt)
+            group.add(row)
+            search_text = " ".join(
+                (prompt.title, prompt.summary, prompt.category, *prompt.keywords)
+            ).lower()
+            rows.append((prompt.category, row, search_text))
 
-        for cat_key, rows in rows_per_group.items():
-            if not rows:
-                groups[cat_key].set_visible(False)
-            self.make_searchable(
-                groups[cat_key],
-                " ".join(self._row_search_text(r) for r in rows),
-            )
-
-        return groups
+        filled = {category for category, _row, _text in rows}
+        for category, group in groups.items():
+            group.set_visible(category in filled)
+        return groups, rows
 
     def _build_row(self, prompt: Prompt) -> Adw.ActionRow:
         row = Adw.ActionRow()
+        row.set_use_markup(False)
         row.set_title(prompt.title)
         row.set_subtitle(prompt.summary)
         row.set_activatable(True)
 
-        copy_btn = Gtk.Button.new_from_icon_name("edit-copy-symbolic")
-        copy_btn.set_tooltip_text(_("Copy prompt to clipboard"))
-        copy_btn.set_valign(Gtk.Align.CENTER)
-        copy_btn.add_css_class("flat")
-        copy_btn.connect(
-            "clicked",
-            lambda _b, p=prompt: self.copy_to_clipboard(p.body, p.title),
+        copy_btn = ui.copy_button(
+            tooltip=_("Copy prompt to clipboard"),
+            on_click=lambda _b, p=prompt: self.copy_to_clipboard(p.body),
         )
+        copy_btn.set_valign(Gtk.Align.CENTER)
         row.add_suffix(copy_btn)
 
         edit_btn = Gtk.Button.new_from_icon_name("document-edit-symbolic")
@@ -164,48 +177,9 @@ class AiHelpRenderer(SectionRenderer):
 
         row.connect("activated", lambda _r, p=prompt: self._open_dialog(p))
 
-        row._prompt_search_text = self._prompt_search_text(prompt)  # type: ignore[attr-defined]
         return row
 
-    # ---------------- search ------------------------------------------------
-
-    def _row_search_text(self, row: Adw.ActionRow) -> str:
-        return getattr(row, "_prompt_search_text", "")
-
-    def _prompt_search_text(self, prompt: Prompt) -> str:
-        return " ".join(
-            (prompt.title, prompt.summary, prompt.category, *prompt.keywords),
-        ).lower()
-
-    def _apply_filter(
-        self, groups: dict[str, Adw.PreferencesGroup], query: str,
-    ) -> None:
-        needle = query.strip().lower()
-        for group in groups.values():
-            visible_rows = 0
-            row = group.get_first_child()  # internal box; iterate via list_box
-            for action_row in self._iter_action_rows(group):
-                text = getattr(action_row, "_prompt_search_text", "")
-                visible = (not needle) or (needle in text)
-                action_row.set_visible(visible)
-                if visible:
-                    visible_rows += 1
-            group.set_visible(visible_rows > 0)
-
-    def _iter_action_rows(self, group: Adw.PreferencesGroup):
-        # PreferencesGroup hides its internal listbox; descend through children.
-        stack: list[Gtk.Widget] = [group]
-        while stack:
-            widget = stack.pop()
-            if isinstance(widget, Adw.ActionRow):
-                yield widget
-                continue
-            child = widget.get_first_child() if hasattr(widget, "get_first_child") else None
-            while child is not None:
-                stack.append(child)
-                child = child.get_next_sibling()
-
-    # ---------------- dialog ------------------------------------------------
+    # dialog
 
     def _open_dialog(self, prompt: Prompt) -> None:
         dialog = Adw.Dialog()
@@ -225,11 +199,9 @@ class AiHelpRenderer(SectionRenderer):
         body_box.set_margin_end(12)
 
         hint = ui.label(
-            _(
-                "Edit the <fill in> placeholders, then press Copy. "
-                "Reply in %(lang)s."
-            ) % {"lang": detect_reply_language()},
-            css_classes=["dim-label"],
+            _("Edit the <fill in> placeholders, then press Copy. Reply in %(lang)s.")
+            % {"lang": detect_reply_language()},
+            css_classes=["dimmed"],
             wrap=True,
         )
         hint.set_xalign(0)
@@ -271,29 +243,31 @@ class AiHelpRenderer(SectionRenderer):
 
         copy_btn = Gtk.Button.new_with_label(_("Copy"))
         copy_btn.add_css_class("suggested-action")
-        copy_btn.connect(
-            "clicked",
-            lambda _b, b=buffer, t=prompt.title: self._copy_buffer(b, t),
-        )
+
+        pending = [0]
+
+        def restore(button: Gtk.Button) -> bool:
+            pending[0] = 0
+            button.set_label(_("Copy"))
+            return GLib.SOURCE_REMOVE
+
+        def copy_and_confirm(button: Gtk.Button, b=buffer) -> None:
+            self._copy_buffer(b)
+            button.set_label(_("Copied to clipboard"))
+            if pending[0]:
+                GLib.source_remove(pending[0])
+            pending[0] = GLib.timeout_add_seconds(ui.COPIED_SECONDS, restore, button)
+
+        copy_btn.connect("clicked", copy_and_confirm)
         action_row.append(copy_btn)
         body_box.append(action_row)
 
         toolbar.set_content(body_box)
         dialog.set_child(toolbar)
 
-        parent = self._toplevel_window()
-        if parent is not None:
-            dialog.present(parent)
-        else:
-            dialog.present()
+        dialog.present(self.window)
 
-    def _copy_buffer(self, buffer: Gtk.TextBuffer, title: str) -> None:
+    def _copy_buffer(self, buffer: Gtk.TextBuffer) -> None:
         start, end = buffer.get_bounds()
         text = buffer.get_text(start, end, True)
-        self.copy_to_clipboard(text, title)
-
-    def _toplevel_window(self) -> Optional[Gtk.Widget]:
-        widget = self.window
-        if hasattr(widget, "get_window"):
-            return widget
-        return None
+        self.copy_to_clipboard(text)

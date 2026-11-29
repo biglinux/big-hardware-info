@@ -1,4 +1,4 @@
-"""Hardware Reporter UI package."""
+"""The GTK window."""
 
 from .main_window import MainWindow
 

@@ -1,35 +1,18 @@
-"""Tests for ``ui.cards`` — verifies the i18n import fix doesn't regress.
+"""Info cards built from empty or missing values.
 
-Before the fix, ``cards.py`` referenced ``_()`` without importing it, so
-calling ``create_info_card`` with a falsy value raised ``NameError``.
-These tests require a display server; skip cleanly if GTK can't init.
+These tests build widgets, so the gtk marker skips them without a display.
 """
 
 from __future__ import annotations
 
-import os
-
 import pytest
 
-
-def _gtk_available() -> bool:
-    if not os.environ.get("DISPLAY") and not os.environ.get("WAYLAND_DISPLAY"):
-        return False
-    try:
-        import gi
-        gi.require_version("Gtk", "4.0")
-        from gi.repository import Gtk
-        return Gtk.init_check() if hasattr(Gtk, "init_check") else True
-    except Exception:
-        return False
-
-
-pytestmark = pytest.mark.skipif(not _gtk_available(),
-                                reason="GTK not available in this environment")
+pytestmark = pytest.mark.gtk
 
 
 def test_create_info_card_handles_empty_value() -> None:
     from big_hardware_info.ui.cards import create_info_card
+
     card = create_info_card(
         title="Title",
         subtitle="sub",
@@ -37,17 +20,44 @@ def test_create_info_card_handles_empty_value() -> None:
         properties=[("Label", "")],  # empty value must not raise NameError
     )
     assert card is not None
-    assert hasattr(card, "searchable_text")
 
 
-def test_create_info_card_populates_searchable_text() -> None:
-    from big_hardware_info.ui.cards import create_info_card
-    card = create_info_card(
-        title="My Card",
-        subtitle="Subtitle",
-        icon_name="",
-        properties=[("Vendor", "Intel")],
+def test_network_address_copies_alone() -> None:
+    import gi
+
+    gi.require_version("Gtk", "4.0")
+    from gi.repository import Gtk
+
+    from big_hardware_info.i18n import _
+    from big_hardware_info.ui.views.network import NetworkSectionView
+
+    copied: list[str] = []
+    view = NetworkSectionView(copy_text_callback=copied.append)
+    view.render(
+        {
+            "devices": [
+                {
+                    "name": "Ethernet Controller",
+                    "IF": "enp3s0",
+                    "ip": "192.0.2.10",
+                    "ipv6": "2001:db8::10",
+                }
+            ]
+        }
     )
-    text = card.searchable_text
-    assert "My Card" in text
-    assert "Intel" in text
+
+    def buttons(widget: Gtk.Widget):
+        if isinstance(widget, Gtk.Button):
+            yield widget
+        child = widget.get_first_child()
+        while child:
+            yield from buttons(child)
+            child = child.get_next_sibling()
+
+    by_tooltip = {button.get_tooltip_text(): button for button in buttons(view)}
+    for protocol, address in (("IPv4", "192.0.2.10"), ("IPv6", "2001:db8::10")):
+        copied.clear()
+        by_tooltip[_("Copy {protocol} address").format(protocol=protocol)].emit(
+            "clicked"
+        )
+        assert copied == [address]

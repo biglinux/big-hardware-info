@@ -1,102 +1,70 @@
 """Export, share, and privacy dialogs for the hardware info app."""
 
+import logging
 import os
 import threading
-import logging
 from datetime import datetime
-from typing import Any, Optional
-
-from big_hardware_info.utils.i18n import _
+from typing import Any
 
 import gi
+
+from big_hardware_info.i18n import _
+
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
-from gi.repository import Gtk, Adw, Gdk, GLib, Gio
+from gi.repository import Adw, Gdk, Gio, GLib, Gtk
 
 from big_hardware_info.ui import builders as ui
+from big_hardware_info.ui.admin_data import (
+    RootCollection,
+    RootCollectionFailed,
+    collect_root_data,
+    merge_root_data,
+)
 
 logger = logging.getLogger(__name__)
 
 
-def _merge_hardware_data(
-    base_data: dict[str, Any], new_data: dict[str, Any],
-) -> dict[str, Any]:
-    """Merge new sensitive data over base while keeping IPs from base network."""
-    result = dict(base_data)
-
-    for key, value in new_data.items():
-        if key != "network":
-            result[key] = value
-            continue
-
-        base_network = base_data.get("network", {})
-        new_network = value
-
-        if not (base_network and new_network):
-            result["network"] = new_network or base_network
-            continue
-
-        merged_network = dict(base_network)
-        base_devices = {
-            d.get("IF", d.get("name", "")): d
-            for d in base_network.get("devices", [])
-        }
-        for new_device in new_network.get("devices", []):
-            key_name = new_device.get("IF", new_device.get("name", ""))
-            if key_name and key_name in base_devices:
-                existing = base_devices[key_name]
-                if new_device.get("mac") and (
-                    not existing.get("mac")
-                    or "filter" in existing.get("mac", "").lower()
-                ):
-                    existing["mac"] = new_device["mac"]
-            elif key_name:
-                base_devices[key_name] = new_device
-
-        merged_network["devices"] = list(base_devices.values())
-        result["network"] = merged_network
-
-    return result
-
-
 def show_privacy_export_dialog(
-    window: Adw.ApplicationWindow, is_upload: bool = False,
+    window: Adw.ApplicationWindow,
+    is_upload: bool = False,
 ) -> None:
     """Ask whether to include sensitive data, then dispatch export or upload."""
     dialog = Adw.AlertDialog()
-    
+
     if is_upload:
         dialog.set_heading(_("Share Report Online"))
-        dialog.set_body(_(
-            "Your hardware report will be uploaded to filebin.net, "
-            "a public file hosting service.\n\n"
-            "The generated link will be publicly accessible for 7 days."
-        ))
+        dialog.set_body(
+            _(
+                "Your hardware report will be uploaded to filebin.net, "
+                "a public file hosting service.\n\n"
+                "The generated link will be publicly accessible for 6 days."
+            )
+        )
     else:
         dialog.set_heading(_("Export Hardware Report"))
         dialog.set_body(_("Your hardware report will be saved as an HTML file."))
-    
+
     content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
     content.set_margin_top(12)
 
     privacy_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
     privacy_box.add_css_class("card")
-    privacy_box.set_margin_start(0)
-    privacy_box.set_margin_end(0)
-    
-    warning_icon = ui.icon("dialog-warning-symbolic", 24)
-    warning_icon.add_css_class("warning")
-    privacy_box.append(warning_icon)
-    
+    privacy_box.add_css_class("callout")
+
+    privacy_box.append(ui.icon("dialog-warning-symbolic", 24))
+
     privacy_label = Gtk.Label(
-        label=_("Sensitive data (serial numbers, MAC addresses) can be included. "
-              "For privacy, it's recommended to exclude them when sharing.")
+        label=_(
+            "Sensitive data (serial numbers, MAC addresses) can be included. "
+            "For privacy, it's recommended to exclude them when sharing."
+        )
     )
     privacy_label.set_wrap(True)
     privacy_label.set_xalign(0)
     privacy_label.add_css_class("caption")
     privacy_box.append(privacy_label)
-    
+
     content.append(privacy_box)
 
     switch_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
@@ -108,13 +76,17 @@ def show_privacy_export_dialog(
     switch_box.append(switch_label)
 
     sensitive_switch = Gtk.Switch()
+    sensitive_switch.update_property(
+        [Gtk.AccessibleProperty.LABEL],
+        [switch_label.get_label()],
+    )
     sensitive_switch.set_active(False)
     sensitive_switch.set_valign(Gtk.Align.CENTER)
     switch_box.append(sensitive_switch)
-    
+
     content.append(switch_box)
     dialog.set_extra_child(content)
-    
+
     if is_upload:
         dialog.add_response("cancel", _("Cancel"))
         dialog.add_response("share", _("Share"))
@@ -125,95 +97,31 @@ def show_privacy_export_dialog(
         dialog.add_response("export", _("Export"))
         dialog.set_response_appearance("export", Adw.ResponseAppearance.SUGGESTED)
         dialog.set_default_response("export")
-    
+
     dialog.set_close_response("cancel")
-    
+
     def on_response(dlg, response):
         include_sensitive = sensitive_switch.get_active()
         if is_upload and response == "share":
             start_share_upload(window, filter_sensitive=not include_sensitive)
         elif not is_upload and response == "export":
             show_export_file_dialog(window, filter_sensitive=not include_sensitive)
-    
+
     dialog.connect("response", on_response)
     dialog.present(window)
 
 
-def _collect_sensitive_via_pkexec() -> Optional[dict[str, Any]]:
-    """Run inxi under pkexec on the main thread; ``None`` on cancel/failure."""
-    import os
-    import subprocess
-    import shutil
-
-    if not shutil.which("pkexec"):
-        logger.warning("pkexec not available")
-        return None
-
-    env = os.environ.copy()
-    env["LC_ALL"] = "C"
-    env["LANG"] = "C"
-
-    try:
-        result = subprocess.run(
-            ["pkexec", "inxi", "--tty", "-c", "0", "-Fxxxa", "-v8",
-             "--output", "json", "--output-file", "print"],
-            capture_output=True,
-            text=True,
-            timeout=120,
-            stdin=subprocess.DEVNULL,
-            env=env,
-        )
-    except subprocess.TimeoutExpired:
-        logger.warning("pkexec inxi timed out")
-        return None
-    except OSError as exc:
-        logger.warning("pkexec inxi failed to start: %s", exc)
-        return None
-
-    if result.returncode == 126:
-        logger.info("User cancelled authentication")
-        return None
-    if result.returncode != 0 or not result.stdout:
-        logger.warning(
-            "pkexec inxi failed with code %s: %s",
-            result.returncode, result.stderr,
-        )
-        return None
-
-    stdout_head = result.stdout.lstrip()[:1]
-    if stdout_head not in ("[", "{"):
-        logger.warning(
-            "pkexec inxi returned non-JSON output: %r",
-            result.stdout[:200],
-        )
-        return None
-
-    import json
-    from big_hardware_info.collectors.inxi_parser import InxiParser
-
-    try:
-        root_data = json.loads(result.stdout)
-    except json.JSONDecodeError as exc:
-        logger.warning("Failed to parse root inxi output: %s", exc)
-        return None
-
-    parser = InxiParser()
-    parsed = parser.parse_full(root_data)
-    logger.info("Successfully collected sensitive data with root privileges")
-    return parsed
-
-
 def show_export_file_dialog(
-    window: Adw.ApplicationWindow, filter_sensitive: bool = True,
+    window: Adw.ApplicationWindow,
+    filter_sensitive: bool = True,
 ) -> None:
-    """Show the HTML save dialog after optionally collecting sensitive data."""
-    sensitive_data = None if filter_sensitive else _collect_sensitive_via_pkexec()
+    """Show the HTML save dialog, then export to the chosen file."""
 
     dialog = Gtk.FileDialog()
     dialog.set_title(_("Export Hardware Report"))
     dialog.set_modal(True)
 
-    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    timestamp = datetime.now().astimezone().strftime("%Y%m%d_%H%M%S")
     dialog.set_initial_name(f"big_hardware_info_{timestamp}.html")
 
     filter_html = Gtk.FileFilter()
@@ -229,87 +137,82 @@ def show_export_file_dialog(
         try:
             file = dlg.save_finish(result)
         except GLib.Error as exc:
-            if exc.code != Gtk.DialogError.DISMISSED:
+            if not exc.matches(Gtk.DialogError.quark(), Gtk.DialogError.DISMISSED):
                 logger.error("Export error: %s", exc)
             return
         if file:
-            export_to_html(
-                window,
-                file.get_path(),
-                filter_sensitive=filter_sensitive,
-                pre_collected_data=sensitive_data,
-            )
+            export_to_html(window, file, filter_sensitive=filter_sensitive)
 
     dialog.save(window, None, on_response)
 
 
 def start_share_upload(
-    window: Adw.ApplicationWindow, filter_sensitive: bool = True,
+    window: Adw.ApplicationWindow,
+    filter_sensitive: bool = True,
 ) -> None:
     """Generate, upload, and notify the report via filebin in a worker thread."""
-    sensitive_data = None if filter_sensitive else _collect_sensitive_via_pkexec()
 
-    progress_dialog = Adw.AlertDialog()
-    progress_dialog.set_heading(_("Uploading Report"))
-    progress_dialog.set_body(_("Generating and uploading your hardware report..."))
+    progress_dialog = ui.progress_dialog(
+        _("Uploading Report"),
+        _("Generating and uploading your hardware report..."),
+        _("Cancel"),
+    )
 
-    spinner = Gtk.Spinner()
-    spinner.set_size_request(48, 48)
-    spinner.start()
-    spinner.set_halign(Gtk.Align.CENTER)
-    spinner.set_margin_top(16)
-    spinner.set_margin_bottom(16)
-    progress_dialog.set_extra_child(spinner)
+    # Per share: a second share must not reset this one's Cancel.
+    cancelled = threading.Event()
+    progress_dialog.connect("closed", lambda _dialog: cancelled.set())
 
-    progress_dialog.add_response("cancel", _("Cancel"))
-
-    window._share_dialog = progress_dialog
-    window._share_canceled = False
-
-    def on_progress_response(dialog: Adw.AlertDialog, response: str) -> None:
-        if response == "cancel":
-            window._share_canceled = True
-            dialog.close()
-    
-    progress_dialog.connect("response", on_progress_response)
     progress_dialog.present(window)
 
     def share_in_thread() -> None:
         import tempfile
 
-        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-        temp_file = os.path.join(tempfile.gettempdir(), f"big_hardware_info_{timestamp}.html")
+        timestamp = datetime.now().astimezone().strftime("%Y%m%d_%H%M%S")
 
         try:
-            from big_hardware_info.export.html_generator import HtmlGenerator
-
-            export_data = _resolve_export_data(
-                window, filter_sensitive, sensitive_data,
-            )
-
-            from big_hardware_info.models.hardware_info import HardwareInfo
-            hw_info = HardwareInfo.from_dict(export_data)
-
-            generator = HtmlGenerator(hw_info)
-            html_content = generator.generate()
-
-            with open(temp_file, "w", encoding="utf-8") as f:
-                f.write(html_content)
-
-            if window._share_canceled:
-                return
-
+            from big_hardware_info.export.html_generator import write_html_report
             from big_hardware_info.export.uploader import upload_to_filebin
-            success, result = upload_to_filebin(temp_file)
 
-            if not window._share_canceled:
-                GLib.idle_add(lambda s=success, r=result: _on_share_complete(window, s, r))
+            export_data = _resolve_export_data(window, filter_sensitive)
+            if export_data is None:
+                GLib.idle_add(_close_progress, progress_dialog, cancelled)
+                return
+            with tempfile.TemporaryDirectory() as temp_dir:
+                temp_file = os.path.join(
+                    temp_dir, f"big_hardware_info_{timestamp}.html"
+                )
+                write_html_report(export_data, Gio.File.new_for_path(temp_file))
 
+                if cancelled.is_set():
+                    return
+
+                success, result = upload_to_filebin(temp_file, cancelled)
+
+            # Cancel stops curl mid-upload; a report already published shows
+            # its link even after Cancel, so the person can find and delete it.
+            if success or not cancelled.is_set():
+                GLib.idle_add(
+                    lambda s=success, r=result: _on_share_complete(
+                        window, progress_dialog, cancelled, s, r
+                    ),
+                )
+
+        except RootCollectionFailed as err:
+            if not cancelled.is_set():
+                GLib.idle_add(
+                    lambda msg=str(err): _show_root_failure(
+                        window, progress_dialog, cancelled, msg
+                    ),
+                )
         except Exception as err:
             logger.exception("Share upload failed")
-            if not window._share_canceled:
+            if not cancelled.is_set():
                 error_msg = str(err)
-                GLib.idle_add(lambda msg=error_msg: _on_share_complete(window, False, msg))
+                GLib.idle_add(
+                    lambda msg=error_msg: _on_share_complete(
+                        window, progress_dialog, cancelled, False, msg
+                    ),
+                )
 
     threading.Thread(target=share_in_thread, daemon=True).start()
 
@@ -317,39 +220,84 @@ def start_share_upload(
 def _resolve_export_data(
     window: Adw.ApplicationWindow,
     filter_sensitive: bool,
-    pre_collected: Optional[dict[str, Any]],
-) -> dict[str, Any]:
-    """Pick which hardware dict to export: filtered re-collection, root merge, or current."""
+) -> dict[str, Any] | None:
+    """Return the data to export: a filtered re-collection, or the root merge.
+
+    Runs in a worker thread. Root data the lock button already read is used
+    without asking again. None when the person dismissed the administrator
+    prompt, which cancels the export or share.
+    """
     if filter_sensitive:
+        from big_hardware_info.ai_context import machine_serials, redact_identifiers
+        from big_hardware_info.collectors.host_details import add_host_details
         from big_hardware_info.collectors.inxi_collector import InxiCollector
         from big_hardware_info.collectors.inxi_parser import InxiParser
 
+        # A device plugged in since the last collection can be in this run.
+        machine_serials.cache_clear()
         collector = InxiCollector()
         filtered_inxi = collector.collect(filter_sensitive=True)
 
-        if "data" in filtered_inxi:
-            parser = InxiParser()
-            parsed_filtered = parser.parse_full(filtered_inxi["data"])
-            export_data = dict(window.hardware_data)
-            export_data.update(parsed_filtered)
-            return export_data
-        return window.hardware_data
+        if "data" not in filtered_inxi:
+            raise RuntimeError(filtered_inxi["error"])
 
-    if pre_collected:
-        export_data = _merge_hardware_data(window.hardware_data, pre_collected)
-        export_data["root_collected"] = True
-        logger.info("Using pre-collected sensitive data for export/upload")
-        return export_data
+        parser = InxiParser()
+        parsed_filtered = parser.parse_full(filtered_inxi["data"])
+        add_host_details(parsed_filtered, filter_sensitive=True)
+        export_data = dict(window.hardware_data)
+        # Root fills fields, memory modules among them, the user's run cannot read;
+        # redaction then drops the serials and UUIDs it brought.
+        export_data.update(merge_root_data(parsed_filtered, window.root_data))
+        return redact_identifiers(export_data)
 
-    return window.hardware_data
+    if window.root_data:
+        # A refresh still running has not merged the latest root data yet.
+        return merge_root_data(window.hardware_data, window.root_data)
+    outcome, root_data = collect_root_data()
+    if outcome is RootCollection.CANCELLED:
+        return None
+    if outcome is RootCollection.FAILED:
+        raise RootCollectionFailed(
+            _("Could not collect the data that needs administrator access.")
+        )
+    return merge_root_data(window.hardware_data, root_data)
+
+
+def _close_progress(progress_dialog: Adw.AlertDialog, closed: threading.Event) -> bool:
+    """Close a progress dialog unless the person already did; an idle callback."""
+    if not closed.is_set():
+        progress_dialog.close()
+    return GLib.SOURCE_REMOVE
+
+
+def _show_root_failure(
+    window: Adw.ApplicationWindow,
+    progress_dialog: Adw.AlertDialog,
+    closed: threading.Event,
+    message: str,
+) -> None:
+    # A Cancel that came after the worker queued this failure.
+    if closed.is_set():
+        return
+    _close_progress(progress_dialog, closed)
+    dialog = Adw.AlertDialog()
+    dialog.set_heading(_("Nothing Was Shared"))
+    dialog.set_body(message)
+    dialog.add_response("close", _("Close"))
+    dialog.present(window)
 
 
 def _on_share_complete(
-    window: Adw.ApplicationWindow, success: bool, result: str,
+    window: Adw.ApplicationWindow,
+    progress_dialog: Adw.AlertDialog,
+    closed: threading.Event,
+    success: bool,
+    result: str,
 ) -> None:
-    if hasattr(window, "_share_dialog") and window._share_dialog:
-        window._share_dialog.close()
-        window._share_dialog = None
+    # A published report shows its link even after Cancel; a failure does not.
+    if closed.is_set() and not success:
+        return
+    _close_progress(progress_dialog, closed)
 
     if success:
         _show_share_success_dialog(window, result)
@@ -363,7 +311,9 @@ def _show_share_success_dialog(window: Adw.ApplicationWindow, url: str) -> None:
 
     dialog = Adw.AlertDialog()
     dialog.set_heading(_("Report Uploaded Successfully"))
-    dialog.set_body(_("Your report has been uploaded. The link is available for 7 days."))
+    dialog.set_body(
+        _("Your report has been uploaded. The link is available for 6 days.")
+    )
 
     content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
     content.set_margin_top(12)
@@ -378,23 +328,18 @@ def _show_share_success_dialog(window: Adw.ApplicationWindow, url: str) -> None:
     url_entry.add_css_class("monospace")
     url_box.append(url_entry)
 
-    copy_btn = Gtk.Button(icon_name="edit-copy-symbolic")
-    copy_btn.set_tooltip_text(_("Copy URL to clipboard"))
-    copy_btn.add_css_class("flat")
-
-    def on_copy_clicked(btn: Gtk.Button) -> None:
-        Gdk.Display.get_default().get_clipboard().set(url)
-        btn.set_icon_name("emblem-ok-symbolic")
-        btn.add_css_class("success")
-        GLib.timeout_add(1500, lambda: (btn.set_icon_name("edit-copy-symbolic"), btn.remove_css_class("success")))
-
-    copy_btn.connect("clicked", on_copy_clicked)
+    copy_btn = ui.copy_button(
+        tooltip=_("Copy URL to clipboard"),
+        on_click=lambda _button: Gdk.Display.get_default().get_clipboard().set(url),
+    )
     url_box.append(copy_btn)
 
     content.append(url_box)
 
-    info_label = Gtk.Label(label=_("Tip: Click the copy button or select the URL to copy it."))
-    info_label.add_css_class("dim-label")
+    info_label = Gtk.Label(
+        label=_("Tip: Click the copy button or select the URL to copy it.")
+    )
+    info_label.add_css_class("dimmed")
     info_label.add_css_class("caption")
     content.append(info_label)
 
@@ -405,12 +350,10 @@ def _show_share_success_dialog(window: Adw.ApplicationWindow, url: str) -> None:
     dialog.set_response_appearance("open", Adw.ResponseAppearance.SUGGESTED)
     dialog.set_default_response("close")
 
-    window._shared_url = url
-
     def on_response(dlg: Adw.AlertDialog, response: str) -> None:
         dlg.close()
-        if response == "open" and hasattr(window, "_shared_url"):
-            window._open_url(window._shared_url)
+        if response == "open":
+            window.open_url(url)
 
     dialog.connect("response", on_response)
     dialog.present(window)
@@ -426,59 +369,75 @@ def show_share_error(window: Adw.ApplicationWindow, error_message: str) -> None:
 
 def export_to_html(
     window: Adw.ApplicationWindow,
-    file_path: str,
+    destination: Gio.File,
     filter_sensitive: bool = True,
-    pre_collected_data: Optional[dict[str, Any]] = None,
 ) -> None:
     """Generate the HTML report in a worker thread and notify on completion."""
-    from big_hardware_info.export.html_generator import HtmlGenerator
+    from big_hardware_info.export.html_generator import write_html_report
 
-    window.set_cursor(Gdk.Cursor.new_from_name("wait", None))
+    progress = ui.progress_dialog(
+        _("Exporting Report"),
+        _("Collecting the hardware data and writing the report..."),
+        _("Cancel"),
+    )
+    # Cancel, or closing the dialog, drops the report until GIO has replaced the file.
+    cancelled = threading.Event()
+    cancellable = Gio.Cancellable()
+
+    def on_closed(_dialog: Adw.AlertDialog) -> None:
+        cancelled.set()
+        cancellable.cancel()
+
+    progress.connect("closed", on_closed)
+    progress.present(window)
+
+    def finish(error: str | None) -> bool:
+        # A written file is reported even after a late Cancel: it was replaced.
+        if cancelled.is_set() and error is not None:
+            return GLib.SOURCE_REMOVE
+        if not cancelled.is_set():
+            cancelled.set()
+            progress.close()
+        _on_export_complete(window, destination, error)
+        return GLib.SOURCE_REMOVE
 
     def generate_html() -> None:
         try:
-            export_data = _resolve_export_data(
-                window, filter_sensitive, pre_collected_data,
-            )
-
-            from big_hardware_info.models.hardware_info import HardwareInfo
-            hw_info = HardwareInfo.from_dict(export_data)
-
-            generator = HtmlGenerator(hw_info)
-            html_content = generator.generate()
-
-            with open(file_path, "w", encoding="utf-8") as f:
-                f.write(html_content)
-
-            GLib.idle_add(lambda p=file_path: _on_export_complete(window, p, None))
-
+            export_data = _resolve_export_data(window, filter_sensitive)
+            if export_data is None or cancelled.is_set():
+                GLib.idle_add(_close_progress, progress, cancelled)
+                return
+            write_html_report(export_data, destination, cancellable)
+            GLib.idle_add(finish, None)
+        except GLib.Error as err:
+            if err.matches(Gio.io_error_quark(), Gio.IOErrorEnum.CANCELLED):
+                return
+            logger.exception("Export error")
+            GLib.idle_add(finish, err.message)
         except Exception as err:
             logger.exception("Export error")
-            error_msg = str(err)
-            GLib.idle_add(lambda p=file_path, msg=error_msg: _on_export_complete(window, p, msg))
+            GLib.idle_add(finish, str(err))
 
     threading.Thread(target=generate_html, daemon=True).start()
 
 
 def _on_export_complete(
     window: Adw.ApplicationWindow,
-    file_path: str,
-    error: Optional[str] = None,
-) -> bool:
-    window.set_cursor(None)
-
+    destination: Gio.File,
+    error: str | None,
+) -> None:
     if error:
         dialog = Adw.AlertDialog()
         dialog.set_heading(_("Export Failed"))
         dialog.set_body(_("Could not export the report:\n\n") + str(error))
         dialog.add_response("close", _("Close"))
         dialog.present(window)
-        return False
+        return
 
     dialog = Adw.AlertDialog()
     dialog.set_heading(_("Report Exported"))
     dialog.set_body(
-        _("Report saved successfully to:\n\n") + os.path.basename(file_path)
+        _("Report saved successfully to:\n\n") + destination.get_parse_name()
     )
 
     dialog.add_response("close", _("Close"))
@@ -489,19 +448,8 @@ def _on_export_complete(
 
     def on_response(dlg: Adw.AlertDialog, response: str) -> None:
         dlg.close()
-        if response != "open":
-            return
-        import subprocess
-        try:
-            subprocess.Popen(["xdg-open", file_path])
-        except OSError as exc:
-            logger.error("Failed to open browser: %s", exc)
-            error_toast = Adw.Toast.new(_("Failed to open browser"))
-            error_toast.set_timeout(3)
-            if hasattr(window, "toast_overlay"):
-                window.toast_overlay.add_toast(error_toast)
+        if response == "open":
+            window.open_file(destination)
 
     dialog.connect("response", on_response)
     dialog.present(window)
-
-    return False
