@@ -202,7 +202,7 @@ def test_prompts_hold_no_hostname() -> None:
 
 def test_cut_keeps_no_partial_mac() -> None:
     line = "r8169 eth0: link down " + "x" * 362 + " peer 9c:6b:00:3b:a0:ca"
-    data = {"logs": {"dmesg_errors": {"errors": [line]}}}
+    data = {"ai_diag": {"dmesg_err": line}}
     assert "9c:6b" not in build_ai_support_context_text(data)
 
 
@@ -364,6 +364,14 @@ def test_diagnostics_hide_chosen_names() -> None:
     assert "wlp3s0:wifi:disconnected:wifi" in diag["nmcli_dev"]
     assert diag["cups_status"] == "printer <connection> is idle; Laboratory queue"
     assert "<bluetooth device>" in diag["wpctl"]
+    # The report's own copy of the logs keeps the names; no prompt reads it.
+    logs = {
+        "journal_errors": {"raw": outputs[("journalctl", "-p")]},
+        "dmesg_errors": {"errors": ["Bluetooth: Ana's WH-1000XM4 lost"]},
+    }
+    bodies = "\n".join(p.body for p in build_prompts({"ai_diag": diag, "logs": logs}))
+    assert "connection '<connection>'" in bodies
+    assert "Casa da Ana" not in bodies and "WH-1000XM4" not in bodies
 
 
 def test_machine_serials_redacted_unlabeled(monkeypatch: pytest.MonkeyPatch) -> None:

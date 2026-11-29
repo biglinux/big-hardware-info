@@ -408,19 +408,18 @@ def _errors_block(
     data: dict[str, Any],
     kind: str,
 ) -> None:
-    logs = data.get("logs") or {}
+    # The diagnostics' copy of the logs, which hides connection and Bluetooth
+    # device names; data["logs"] keeps them for the report.
+    diag = data.get("ai_diag") or {}
     if kind == "dmesg":
-        section = logs.get("dmesg_errors") or {}
-        raw_lines: Iterable[str] = section.get("errors") or []
-        if not raw_lines:
-            raw_lines = (section.get("raw") or "").splitlines()
         title = _("[Recent errors: dmesg]")
-        clean = list(raw_lines)
+        clean = _str(diag.get("dmesg_err")).splitlines()
     else:
-        section = logs.get("journal_errors") or {}
-        raw_lines = (section.get("raw") or "").splitlines()
         title = _("[Recent errors: journal]")
-        clean = [_JOURNAL_PREFIX_RE.sub("", line) for line in raw_lines]
+        clean = [
+            _JOURNAL_PREFIX_RE.sub("", line)
+            for line in _str(diag.get("journal_err")).splitlines()
+        ]
 
     deduped = _dedupe_errors(clean, MAX_ERROR_LINES)
     if not deduped:
