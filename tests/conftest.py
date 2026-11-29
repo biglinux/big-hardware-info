@@ -1,5 +1,6 @@
 import os
 import sys
+import time
 from pathlib import Path
 
 import pytest
@@ -47,3 +48,38 @@ def _no_machine_serials(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None
     monkeypatch.setattr(ai_context, "MACHINE_ID", os.fspath(tmp_path / "machine-id"))
     ai_context.machine_serials.cache_clear()
     ai_context.machine_id.cache_clear()
+
+
+@pytest.fixture
+def when():
+    """when(app, condition, action): run action on the GTK main loop once
+    condition holds. Past the timeout, or when either raises, it quits app and
+    the test fails naming the action, so a slow machine waits instead of
+    reading an earlier state."""
+    from gi.repository import GLib
+
+    failures: list[str] = []
+
+    def schedule(app, condition, action, timeout_s: float = 10.0) -> None:
+        deadline = time.monotonic() + timeout_s
+
+        def poll() -> bool:
+            # GLib drops a callback that raises, so the app would never quit.
+            try:
+                if condition():
+                    action()
+                    return GLib.SOURCE_REMOVE
+            except Exception as error:  # noqa: BLE001 reported as the test failure
+                failures.append(f"{action.__name__}: {error!r}")
+                app.quit()
+                return GLib.SOURCE_REMOVE
+            if time.monotonic() > deadline:
+                failures.append(f"{action.__name__}: timed out")
+                app.quit()
+                return GLib.SOURCE_REMOVE
+            return GLib.SOURCE_CONTINUE
+
+        GLib.timeout_add(20, poll)
+
+    yield schedule
+    assert not failures, failures

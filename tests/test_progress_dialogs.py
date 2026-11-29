@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-import time
-
 import pytest
 
 pytestmark = pytest.mark.gtk
@@ -30,16 +28,20 @@ def _run_app(activate) -> None:
     _App().run([])
 
 
-def test_admin_collection_shows_progress(monkeypatch: pytest.MonkeyPatch) -> None:
-    from gi.repository import GLib, Gtk
+def test_admin_collection_shows_progress(monkeypatch: pytest.MonkeyPatch, when) -> None:
+    import threading
+
+    from gi.repository import Gtk
 
     from big_hardware_info.ui import admin_data
 
-    def slow_collection():
-        time.sleep(0.6)
+    release = threading.Event()
+
+    def held_collection():
+        assert release.wait(10)
         return admin_data.RootCollection.DONE, {"machine": {"uuid": "x"}}
 
-    monkeypatch.setattr(admin_data, "collect_root_data", slow_collection)
+    monkeypatch.setattr(admin_data, "collect_root_data", held_collection)
     monkeypatch.setattr(admin_data.os, "access", lambda *_: True)
     seen: dict[str, object] = {}
 
@@ -49,18 +51,16 @@ def test_admin_collection_shows_progress(monkeypatch: pytest.MonkeyPatch) -> Non
         )
         controller.collect(Gtk.Button())
 
-        def during() -> bool:
-            dialog = window.get_visible_dialog()
-            seen["during"] = dialog.get_heading() if dialog else None
-            return False
+        def during() -> None:
+            seen["during"] = window.get_visible_dialog().get_heading()
+            release.set()
+            when(app, lambda: "data" in seen, after)
 
-        def after() -> bool:
+        def after() -> None:
             seen["after"] = window.get_visible_dialog()
             app.quit()
-            return False
 
-        GLib.timeout_add(250, during)
-        GLib.timeout_add(1800, after)
+        when(app, lambda: window.get_visible_dialog() is not None, during)
 
     _run_app(activate)
     assert seen["during"] == admin_data._("Collecting Administrator Data")
@@ -68,34 +68,35 @@ def test_admin_collection_shows_progress(monkeypatch: pytest.MonkeyPatch) -> Non
     assert seen["data"] == {"machine": {"uuid": "x"}}
 
 
-def test_export_shows_progress(tmp_path, monkeypatch: pytest.MonkeyPatch) -> None:
-    from gi.repository import Gio, GLib
+def test_export_shows_progress(tmp_path, monkeypatch: pytest.MonkeyPatch, when) -> None:
+    import threading
+
+    from gi.repository import Gio
 
     from big_hardware_info.ui import dialogs
 
-    def slow_data(window, filter_sensitive):
-        time.sleep(0.6)
+    release = threading.Event()
+
+    def held_data(window, filter_sensitive):
+        assert release.wait(10)
         return {"cpu": {"model": "CPU"}}
 
-    monkeypatch.setattr(dialogs, "_resolve_export_data", slow_data)
+    monkeypatch.setattr(dialogs, "_resolve_export_data", held_data)
     target = tmp_path / "report.html"
     seen: dict[str, object] = {}
 
     def activate(app, window) -> None:
         window.hardware_data = {}
         dialogs.export_to_html(window, Gio.File.new_for_path(str(target)))
+        progress = window.get_visible_dialog()
+        seen["during"] = progress.get_heading()
+        release.set()
 
-        def during() -> bool:
-            seen["during"] = window.get_visible_dialog().get_heading()
-            return False
-
-        def after() -> bool:
+        def after() -> None:
             seen["after"] = window.get_visible_dialog().get_heading()
             app.quit()
-            return False
 
-        GLib.timeout_add(250, during)
-        GLib.timeout_add(2000, after)
+        when(app, lambda: window.get_visible_dialog() not in (None, progress), after)
 
     _run_app(activate)
     assert seen["during"] == dialogs._("Exporting Report")
@@ -103,20 +104,24 @@ def test_export_shows_progress(tmp_path, monkeypatch: pytest.MonkeyPatch) -> Non
     assert target.exists()
 
 
-def test_export_cancel_keeps_file(tmp_path, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_export_cancel_keeps_file(
+    tmp_path, monkeypatch: pytest.MonkeyPatch, when
+) -> None:
     import threading
 
-    from gi.repository import Gio, GLib
+    from gi.repository import Gio
 
     from big_hardware_info.export import html_generator
     from big_hardware_info.ui import dialogs
 
+    entered = threading.Event()
     closed = threading.Event()
     finished = threading.Event()
     write = html_generator.write_html_report
 
     def generate_after_cancel(self) -> str:
-        # The report is generated only once the dialog's Cancel has run.
+        # Cancel comes while the report is being generated.
+        entered.set()
         assert closed.wait(10)
         return "<html>new</html>"
 
@@ -138,17 +143,16 @@ def test_export_cancel_keeps_file(tmp_path, monkeypatch: pytest.MonkeyPatch) -> 
         dialog = window.get_visible_dialog()
         # Connected after the export's own handler, so it runs after the cancel.
         dialog.connect("closed", lambda _dialog: closed.set())
-        dialog.close()
 
-        def after() -> bool:
-            if not finished.is_set():
-                return True
+        def cancel() -> None:
+            dialog.close()
+            when(app, finished.is_set, after)
+
+        def after() -> None:
             seen["after"] = window.get_visible_dialog()
             app.quit()
-            return False
 
-        GLib.timeout_add(50, after)
-        GLib.timeout_add_seconds(10, app.quit)
+        when(app, entered.is_set, cancel)
 
     _run_app(activate)
     assert finished.is_set()
@@ -157,7 +161,11 @@ def test_export_cancel_keeps_file(tmp_path, monkeypatch: pytest.MonkeyPatch) -> 
     assert [path.name for path in tmp_path.iterdir()] == ["report.html"]
 
 
-def test_late_cancel_reports_file(tmp_path, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_late_cancel_reports_file(
+    tmp_path, monkeypatch: pytest.MonkeyPatch, when
+) -> None:
+    import threading
+
     from gi.repository import Gio, GLib
 
     from big_hardware_info.export import html_generator
@@ -167,22 +175,29 @@ def test_late_cancel_reports_file(tmp_path, monkeypatch: pytest.MonkeyPatch) -> 
     seen: dict[str, object] = {}
 
     def activate(app, window) -> None:
+        closed = threading.Event()
+
+        def cancel_progress() -> bool:
+            progress = window.get_visible_dialog()
+            progress.connect("closed", lambda _dialog: closed.set())
+            progress.close()
+            return GLib.SOURCE_REMOVE
+
         def write_then_cancel(data, destination, cancellable=None) -> None:
             target.write_text("<html></html>", encoding="utf-8")
-            # Cancel lands after the file is replaced, before the result is shown.
-            GLib.idle_add(lambda: window.get_visible_dialog().close())
-            time.sleep(0.3)
+            # Cancel lands after the file is replaced and before the result is shown.
+            GLib.idle_add(cancel_progress)
+            assert closed.wait(10)
 
         monkeypatch.setattr(html_generator, "write_html_report", write_then_cancel)
         dialogs.export_to_html(window, Gio.File.new_for_path(str(target)))
+        progress = window.get_visible_dialog()
 
-        def after() -> bool:
-            dialog = window.get_visible_dialog()
-            seen["after"] = dialog.get_heading() if dialog else None
+        def after() -> None:
+            seen["after"] = window.get_visible_dialog().get_heading()
             app.quit()
-            return False
 
-        GLib.timeout_add(1500, after)
+        when(app, lambda: window.get_visible_dialog() not in (None, progress), after)
 
     monkeypatch.setattr(dialogs, "_resolve_export_data", lambda *_: {})
     _run_app(activate)
