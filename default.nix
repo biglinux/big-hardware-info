@@ -21,7 +21,6 @@ python3Packages.buildPythonApplication {
   build-system = with python3Packages; [ uv-build ];
   dependencies = with python3Packages; [
     pygobject3
-    pycairo
   ];
 
   nativeBuildInputs = [
