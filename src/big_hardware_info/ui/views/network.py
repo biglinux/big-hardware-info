@@ -66,5 +66,27 @@ class NetworkSectionView(HardwareSectionView):
         if state:
             badges.append(ui.badge(state, "success" if "up" in state.lower() else None))
         return self.device_card(
-            name, left, right, device, self._open_url_callback, *badges
+            name,
+            left,
+            right,
+            device,
+            self._open_url_callback,
+            *badges,
+            item=self._network_field,
         )
+
+    def _network_field(self, label: str, value: str) -> Gtk.Widget:
+        """A field; an address gets its own copy button, to paste it alone."""
+        field = ui.spec_item(label, value)
+        if label not in ("IPv4", "IPv6"):
+            return field
+        field.set_hexpand(True)
+        address = ui.row(spacing=8)
+        address.append(field)
+        copy = ui.copy_button(
+            tooltip=_("Copy {protocol} address").format(protocol=label),
+            on_click=lambda _button: self._copy_text_callback(value),
+        )
+        copy.set_valign(Gtk.Align.CENTER)
+        address.append(copy)
+        return address
