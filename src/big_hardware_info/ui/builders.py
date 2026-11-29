@@ -179,7 +179,7 @@ def copy_button(
     return copy
 
 
-def info_button(url: str, open_url: Callable[[str], None]) -> Gtk.Button:
+def info_button(url: str, device: str, open_url: Callable[[str], None]) -> Gtk.Button:
     """The "info" button that opens a device's Linux Hardware Database page."""
     info = flat_button(
         label_text=_("info"),
@@ -190,6 +190,13 @@ def info_button(url: str, open_url: Callable[[str], None]) -> Gtk.Button:
         on_click=lambda _button: open_url(url),
     )
     info.set_valign(Gtk.Align.CENTER)
+    # A screen reader lists every button "info" alike; the name tells them apart.
+    # GtkButton names itself by its label through this relation, which wins over LABEL.
+    info.reset_relation(Gtk.AccessibleRelation.LABELLED_BY)
+    info.update_property(
+        [Gtk.AccessibleProperty.LABEL],
+        [_("{device} on the Linux Hardware Database").format(device=device)],
+    )
     return info
 
 
@@ -220,28 +227,26 @@ def separator(
     return sep
 
 
-def progress_bar(
-    fraction: float, hexpand: bool = True, show_percentage: bool = True
-) -> Gtk.Box:
-    """Create a progress bar with optional percentage label."""
-    container = row(spacing=8)
-
-    bar = Gtk.ProgressBar()
+def meter(fraction: float, name: str, css_class: str) -> Gtk.ProgressBar:  # noqa: TID251 the owner
+    """Create a bar showing a measured share, named for screen readers by what it measures."""
+    bar = Gtk.ProgressBar()  # noqa: TID251 the owner
     bar.set_fraction(min(1.0, max(0.0, fraction)))
-    bar.set_hexpand(hexpand)
+    bar.add_css_class(css_class)
+    bar.update_property([Gtk.AccessibleProperty.LABEL], [name])
+    return bar
 
-    # Auto color based on value
+
+def progress_bar(fraction: float, name: str) -> Gtk.Box:
+    """Create a usage bar colored by its level, with its percentage beside it."""
+    container = row(spacing=8)
     percent = fraction * 100
-    bar.add_css_class(usage_level(percent))
-
+    bar = meter(fraction, name, usage_level(percent))
+    bar.set_hexpand(True)
     container.append(bar)
-
-    if show_percentage:
-        pct = Gtk.Label(label=f"{percent:.1f}%")
-        pct.add_css_class("caption")
-        pct.set_width_chars(6)
-        container.append(pct)
-
+    pct = Gtk.Label(label=f"{percent:.1f}%")
+    pct.add_css_class("caption")
+    pct.set_width_chars(6)
+    container.append(pct)
     return container
 
 
@@ -302,7 +307,7 @@ def device_card(
     """A device card: title, badges, info and copy buttons, two columns of fields."""
     buttons = list(badges)
     if info_url and open_url:
-        buttons.append(info_button(info_url, open_url))
+        buttons.append(info_button(info_url, name, open_url))
     buttons.append(
         copy_button(tooltip=_("Copy device info"), on_click=lambda _button: on_copy())
     )
@@ -349,7 +354,7 @@ def compact_device_row(
         copy_button(tooltip=_("Copy device info"), on_click=lambda _button: on_copy())
     )
     if info_url and open_url:
-        device_row.append(info_button(info_url, open_url))
+        device_row.append(info_button(info_url, name, open_url))
     return device_row
 
 

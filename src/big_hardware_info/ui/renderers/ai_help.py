@@ -115,9 +115,9 @@ class AiHelpRenderer(SectionRenderer):
 
     def _build_search_entry(self) -> Gtk.SearchEntry:
         entry = Gtk.SearchEntry()
-        entry.set_placeholder_text(
-            _("Filter prompts (e.g. wifi, suspend, nvidia, pacman)…"),
-        )
+        hint = _("Filter prompts (e.g. wifi, suspend, nvidia, pacman)…")
+        entry.set_placeholder_text(hint)
+        entry.update_property([Gtk.AccessibleProperty.LABEL], [hint])
         return entry
 
     # groups

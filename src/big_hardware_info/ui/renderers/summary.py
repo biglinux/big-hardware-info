@@ -99,7 +99,11 @@ class SummaryRenderer(SectionRenderer):
                 )
             card.append(details)
             if usage.percent > 0:
-                card.append(ui.progress_bar(usage.percent / 100.0))
+                card.append(
+                    ui.progress_bar(
+                        usage.percent / 100.0, f"{labeled(label)} {usage.name}"
+                    )
+                )
         return card
 
     def _system_card(self) -> Gtk.Box:

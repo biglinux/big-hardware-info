@@ -47,7 +47,7 @@ def create_terminal_block(
     total_lines = len(lines)
     visible_text = "\n".join(lines[:max_lines])
 
-    text_view = _build_text_view()
+    text_view = _build_text_view(title)
     scroll = _build_scroll(max_lines, text_view)
     highlighting.apply_highlighting(text_view.get_buffer(), visible_text)
 
@@ -94,8 +94,9 @@ def _build_title_bar(
     return bar
 
 
-def _build_text_view() -> Gtk.TextView:
+def _build_text_view(title: str) -> Gtk.TextView:
     view = Gtk.TextView()
+    view.update_property([Gtk.AccessibleProperty.LABEL], [title])
     view.set_editable(False)
     view.set_cursor_visible(False)
     view.set_monospace(True)

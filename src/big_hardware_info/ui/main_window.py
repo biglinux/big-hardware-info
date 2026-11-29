@@ -183,6 +183,9 @@ class MainWindow(Adw.ApplicationWindow):
 
         self.search_entry = Gtk.SearchEntry()
         self.search_entry.set_placeholder_text(_("Search..."))
+        self.search_entry.update_property(
+            [Gtk.AccessibleProperty.LABEL], [_("Search...")]
+        )
         self.search_entry.set_hexpand(False)
         self.search_entry.set_width_chars(25)
         self.search_entry.connect(

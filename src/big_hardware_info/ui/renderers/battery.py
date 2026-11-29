@@ -2,11 +2,6 @@
 Battery section renderer.
 """
 
-import gi
-
-gi.require_version("Gtk", "4.0")
-from gi.repository import Gtk
-
 from big_hardware_info.i18n import _
 from big_hardware_info.section_fields import (
     battery,
@@ -43,9 +38,7 @@ class BatteryRenderer(SectionRenderer):
             bar_row = ui.row(spacing=8)
             bar_row.set_margin_top(4)
             bar_row.set_margin_bottom(4)
-            bar = Gtk.ProgressBar()
-            bar.set_fraction(charge / 100.0)
-            bar.add_css_class(charge_level(charge))
+            bar = ui.meter(charge / 100.0, title, charge_level(charge))
             bar.set_hexpand(True)
             bar_row.append(bar)
             bar_row.append(

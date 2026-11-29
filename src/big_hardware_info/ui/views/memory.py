@@ -110,10 +110,11 @@ class MemorySectionView(HardwareSectionView):
             bar_container.append(usage_labels)
 
             # Progress bar
-            bar = Gtk.ProgressBar()
-            bar.set_fraction(used_percent / 100.0)
-            bar.add_css_class(usage_level(used_percent))
-            bar_container.append(bar)
+            bar_container.append(
+                ui.meter(
+                    used_percent / 100.0, title.get_label(), usage_level(used_percent)
+                )
+            )
 
             # Percentage label
             percent_label = Gtk.Label(
@@ -274,10 +275,9 @@ class MemorySectionView(HardwareSectionView):
         if isinstance(used_percent, (int, float)):
             bar_container = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
 
-            bar = Gtk.ProgressBar()
-            bar.set_fraction(used_percent / 100.0 if used_percent > 0 else 0)
-            bar.add_css_class(usage_level(used_percent))
-            bar_container.append(bar)
+            bar_container.append(
+                ui.meter(used_percent / 100.0, title, usage_level(used_percent))
+            )
 
             # Usage info - clean percentage
             used_str = swap.get("used", "")

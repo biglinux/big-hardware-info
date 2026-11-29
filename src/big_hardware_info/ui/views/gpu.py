@@ -53,7 +53,7 @@ class GpuSectionView(HardwareSectionView):
         buttons = [self._copy_button(name, left + right)]
         info_url = linux_hardware_url("pci", device.get("chip_id", ""))
         if info_url and self._open_url_callback:
-            buttons.append(ui.info_button(info_url, self._open_url_callback))
+            buttons.append(ui.info_button(info_url, name, self._open_url_callback))
         card.append(ui.card_title(name, *buttons))
         card.append(ui.columns(left, right))
         return card

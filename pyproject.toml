@@ -69,3 +69,4 @@ extend-select = [
 
 [tool.ruff.lint.flake8-tidy-imports.banned-api]
 "gi.repository.Gtk.Expander".msg = "Use ui.builders.expander, which names the expander by its title for screen readers."
+"gi.repository.Gtk.ProgressBar".msg = "Use ui.builders.meter, which names the bar by what it measures for screen readers."

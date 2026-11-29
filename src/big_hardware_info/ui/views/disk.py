@@ -80,7 +80,7 @@ class DiskSectionView(HardwareSectionView):
 
         # Usage bar
         if isinstance(used_percent, (int, float)) and used_percent > 0:
-            card.append(ui.progress_bar(used_percent / 100.0))
+            card.append(ui.progress_bar(used_percent / 100.0, title_text))
 
             if used:
                 used_label = Gtk.Label(label=labeled(_("Used")) + " " + str(used))
@@ -187,7 +187,7 @@ class DiskSectionView(HardwareSectionView):
         # Usage bar
         used_percent = part_info.get("used_percent", 0)
         if isinstance(used_percent, (int, float)) and used_percent > 0:
-            card.append(ui.progress_bar(used_percent / 100.0))
+            card.append(ui.progress_bar(used_percent / 100.0, part_info.get("dev", "")))
 
         # Size info
         size = part_info.get("size", "")
