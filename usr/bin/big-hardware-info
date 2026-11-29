@@ -3,5 +3,7 @@
 # Runs the installed Python package as a module so Python can locate it
 # via the normal site-packages mechanism, without hard-coding Python
 # versions or re-executing the package's __init__.py as a script.
+# -P keeps the working directory off sys.path: a file manager starts the
+# app in the folder it shows, where a planted gi.py would otherwise load.
 
-exec python3 -m big_hardware_info "$@"
+exec python3 -P -m big_hardware_info "$@"

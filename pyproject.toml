@@ -14,10 +14,9 @@ authors = [
 license = "GPL-3.0-or-later"
 license-files = ["LICENSE"]
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dependencies = [
     "PyGObject",
-    "pycairo",
 ]
 
 [project.gui-scripts]
@@ -31,12 +30,43 @@ Issues = "https://github.com/biglinux/big-hardware-info/issues"
 requires = ["uv_build"]
 build-backend = "uv_build"
 
-[tool.uv-build]
-package-dir = "src"
+[tool.ruff.lint]
+extend-select = [
+    "S113",
+    "S202",
+    "S301",
+    "S306",
+    "S307",
+    "S324",
+    "S501",
+    "S506",
+    "S602",
+    "S604",
+    "S605",
+    "S608",
+    "S701",
+    "PGH003",
+    "PGH004",
+    "B904",
+    "RUF006",
+    "LOG004",
+    "LOG007",
+    "PLE0237",
+    "PLE0302",
+    "F403",
+    "B905",
+    "B007",
+    "PLW2901",
+    "PLW1641",
+    "DTZ",
+    "E711",
+    "E712",
+    "E721",
+    "F405",
+    "UP",
+    "TID251",
+]
 
-[tool.uv-build.package-data]
-big_hardware_info = ["icons/*.svg"]
-
-[tool.setuptools.packages.find]
-where = ["src"]
-include = ["big_hardware_info", "big_hardware_info.*"]
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"gi.repository.Gtk.Expander".msg = "Use ui.builders.expander, which names the expander by its title for screen readers."
+"gi.repository.Gtk.ProgressBar".msg = "Use ui.builders.meter, which names the bar by what it measures for screen readers."

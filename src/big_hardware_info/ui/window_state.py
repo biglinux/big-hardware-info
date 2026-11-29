@@ -8,29 +8,28 @@ the user drags.
 from __future__ import annotations
 
 import logging
-from typing import Optional, Protocol
+from typing import Protocol
 
 import gi
+
 gi.require_version("Gtk", "4.0")
 from gi.repository import GLib, Gtk
-
 
 logger = logging.getLogger(__name__)
 
 
 SAVE_DEBOUNCE_MS = 500
-RESTORE_MAXIMIZE_DELAY_MS = 100
 
-DEFAULT_WIDTH = 1200
-DEFAULT_HEIGHT = 850
+DEFAULT_WIDTH = 1100
+DEFAULT_HEIGHT = 800
 
 
 class _ConfigLike(Protocol):
     def get(self, key: str, default=None): ...
-    def set(self, key: str, value) -> bool: ...
+    def update(self, values: dict) -> bool: ...
 
 
-def read_initial_geometry(config: Optional[_ConfigLike]) -> tuple[int, int, bool]:
+def read_initial_geometry(config: _ConfigLike | None) -> tuple[int, int, bool]:
     """Return (width, height, maximized) from config with fallback defaults."""
     if config is None:
         return DEFAULT_WIDTH, DEFAULT_HEIGHT, False
@@ -48,11 +47,11 @@ def read_initial_geometry(config: Optional[_ConfigLike]) -> tuple[int, int, bool
 class WindowStatePersister:
     """Persist size/maximize state for a ``Gtk.Window``."""
 
-    def __init__(self, window: Gtk.Window, config: Optional[_ConfigLike]) -> None:
+    def __init__(self, window: Gtk.Window, config: _ConfigLike | None) -> None:
         """Bind size/state signals on ``window`` and prepare debounced saves."""
         self._window = window
         self._config = config
-        self._save_timeout_id: Optional[int] = None
+        self._save_timeout_id: int | None = None
 
         if config is None:
             return
@@ -63,9 +62,9 @@ class WindowStatePersister:
         window.connect("close-request", self._on_close_request)
 
     def restore_maximized_if_needed(self, maximized: bool) -> None:
-        """Schedule ``maximize()`` shortly after the window is shown."""
+        """Maximize before the window is shown, so it opens at that size."""
         if maximized:
-            GLib.timeout_add(RESTORE_MAXIMIZE_DELAY_MS, self._window.maximize)
+            self._window.maximize()
 
     def _on_size_change(self, _window: Gtk.Window, _param) -> None:
         if self._window.is_maximized():
@@ -73,13 +72,14 @@ class WindowStatePersister:
         if self._save_timeout_id is not None:
             GLib.source_remove(self._save_timeout_id)
         self._save_timeout_id = GLib.timeout_add(
-            SAVE_DEBOUNCE_MS, self._flush_size,
+            SAVE_DEBOUNCE_MS,
+            self._flush_size,
         )
 
     def _on_maximize_change(self, _window: Gtk.Window, _param) -> None:
         if self._config is None:
             return
-        self._config.set("window_maximized", self._window.is_maximized())
+        self._config.update({"window_maximized": self._window.is_maximized()})
 
     def _on_close_request(self, _window: Gtk.Window) -> bool:
         if not self._window.is_maximized():
@@ -90,6 +90,10 @@ class WindowStatePersister:
         self._save_timeout_id = None
         if self._config is None:
             return False
-        self._config.set("window_width", self._window.get_width())
-        self._config.set("window_height", self._window.get_height())
+        self._config.update(
+            {
+                "window_width": self._window.get_width(),
+                "window_height": self._window.get_height(),
+            }
+        )
         return False

@@ -1,129 +1,71 @@
 # Big Hardware Info
 
-[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
-[![GTK4](https://img.shields.io/badge/GTK-4.0-green.svg)](https://gtk.org/)
-[![Python 3.10+](https://img.shields.io/badge/Python-3.10+-yellow.svg)](https://python.org/)
-[![Adwaita](https://img.shields.io/badge/Adwaita-1.0-purple.svg)](https://gnome.pages.gitlab.gnome.org/libadwaita/)
+![The Summary page: export and share cards, memory and root partition usage, and the system's distribution, GPU, install date and kernel.](docs/screenshot.png)
 
-A modern GTK4/Adwaita application for viewing and sharing comprehensive hardware information on Linux systems. Built with a focus on usability, accessibility, and modern design principles.
+A GTK 4 and libadwaita application for BigLinux that shows a computer's
+hardware and shares it as one HTML report or a link. Someone asking for help
+on a forum can show their machine in one step.
 
-**Version 2.0.0** - Complete rewrite with modern GTK4/Adwaita interface.
+## Install
 
-## ✨ Features
- 
-### 🖥️ Comprehensive Hardware Detection
-- **CPU** - Model, cores, threads, cache sizes, clock speeds, virtualization support
-- **GPU** - Discrete and integrated graphics, driver info, OpenGL/Vulkan support
-- **Memory** - RAM modules, speed, type, capacity, manufacturer details
-- **Storage** - Drives, partitions, usage statistics, S.M.A.R.T. data
-- **Network** - Ethernet, Wi-Fi, virtual interfaces, IP addresses, MAC addresses
-- **Audio** - Sound cards, ALSA devices, running audio services
-- **Battery** - Charge status, capacity, health, model info
-- **Bluetooth** - Adapters and connected devices
-- **Sensors** - Temperature, fan speeds, voltage readings
-- **USB** - Connected devices with power and speed info
-- **PCI** - All PCI devices including bridges and controllers
-- **Webcams** - Camera devices with supported resolutions
-- **Printers** - Installed printers and their status
+On BigLinux, install the `big-hardware-info` package from the repositories:
 
-### 🎨 Modern User Interface
-- **Native GTK4/Adwaita** - Follows GNOME Human Interface Guidelines
-- **Dark Mode Support** - Automatic system theme detection
-- **Responsive Layout** - Adapts to different window sizes
-- **Sidebar Navigation** - Quick access to all hardware categories
-- **Progress Indicators** - Visual feedback during data collection
-- **Toast Notifications** - Non-intrusive status messages
-- **Loading Cursor** - Visual feedback during operations
+```sh
+sudo pacman -S big-hardware-info
+```
 
-### 🔍 Smart Features
-- **Global Search** - Filter hardware components across all categories
-- **Copy to Clipboard** - Quick copy for any hardware detail
-- **Collapsible Sections** - Expand/collapse detailed information
-- **Selectable Text** - All values can be selected and copied
-- **Monospace Formatting** - Technical data displayed in monospace font
+Then open **Big Hardware Info** from the applications menu.
 
-### 📊 System Information Views
-- **Summary Overview** - System snapshot with key stats
-- **System Files** - View important configuration files:
-  - `/etc/fstab` - Filesystem mount configuration
-  - `lsmod` - Loaded kernel modules  
-  - `lspci` - PCI device listing
-  - `lsusb` - USB device listing
-  - `efibootmgr` - EFI boot entries
-  - `journalctl` - System journal entries
-  - `dmesg` - Kernel ring buffer
-  - `mhwd` - Manjaro/BigLinux hardware detection
-- **Syntax Highlighting** - Code blocks with proper highlighting
+## Use
 
-### 📤 Export & Share
-- **HTML Export** - Generate beautiful, standalone HTML reports
-  - Modern dark theme design
-  - Syntax highlighting for technical data
-  - Responsive layout works on all devices
-  - Print-friendly formatting
-  - Collapsible sections
-- **Privacy Options** - Choose to include/exclude sensitive data:
-  - Serial numbers
-  - MAC addresses
-  - IP addresses
-- **Online Sharing** - Upload reports to filebin.net with one click
-  - Reports available for 7 days
-  - Shareable URL for easy distribution
-  - Perfect for forum support threads
+- The sidebar lists the categories (processor, graphics, memory, storage,
+  network, audio, battery, Bluetooth, USB, PCI, webcams, printers, sensors);
+  the search field filters them.
+- **Export** saves an HTML report; **Share** uploads it to filebin.net and
+  gives a link that stays up for 6 days. Both leave out serial numbers, disk
+  UUIDs and MAC and IP addresses unless you choose to include them when
+  exporting.
+- The lock button reads the fields only the administrator can see (serial
+  numbers, UUIDs, memory module details) after asking for the password.
+- **AI Help** has ready-made prompts for common problems, each filled with
+  this machine's details, to paste into a chatbot.
+- Every card has a copy button for its fields.
 
-### 🔐 Elevated Access
-- **Root Data Collection** - Optionally collect restricted data
-  - S.M.A.R.T. disk health information
-  - Advanced sensor readings
-  - Protected system files
-- **pkexec Integration** - Secure privilege escalation
+From a terminal, without opening the window and always without serial
+numbers, disk UUIDs, MAC or IP addresses:
 
+- `big-hardware-info --save-report FILE` writes the HTML report to FILE.
+- `big-hardware-info --upload-report` prints the filebin.net link.
 
-### System Dependencies
+Both exit with status 1 and an error on stderr when they fail.
 
-- Python 3.10+
-- GTK 4.0
-- libadwaita 1.0
-- inxi (for hardware detection)
-- Optional: smartmontools (for S.M.A.R.T. data)
+## Requirements
 
+GTK 4, libadwaita, Python with PyGObject, inxi, pciutils, usbutils, polkit
+(the lock button and an export with sensitive data run inxi through pkexec)
+and curl (Share).
+lm_sensors and efibootmgr add the sensor readings and boot entries when
+installed.
 
-## 🔧 Technologies
+## Build from source
 
-- **[GTK4](https://gtk.org/)** - Modern UI toolkit
-- **[libadwaita](https://gnome.pages.gitlab.gnome.org/libadwaita/)** - GNOME design patterns
-- **[inxi](https://github.com/smxi/inxi)** - System information backend
-- **[Python 3](https://python.org/)** - Programming language
-- **[Cairo](https://cairographics.org/)** - 2D graphics library for charts
+```sh
+cd pkgbuild
+makepkg -si
+```
 
-## 📋 Requirements
+The tests run with `python3 -m pytest tests`; the ones that build widgets
+need a display.
 
-### Minimum
-- Python 3.10
-- GTK 4.0
-- libadwaita 1.0
-- inxi
+## Translations
 
+The catalogs live in `locale/`, one `.po` file per language;
+`locale/big-hardware-info.pot` is the template. The package ships the compiled
+catalogs committed under `usr/share/locale`; after editing a `.po` file,
+rebuild its `.mo` with
+`msgfmt -o usr/share/locale/LANG/LC_MESSAGES/big-hardware-info.mo locale/LANG.po`
+(a test fails while one is stale).
 
-### Recommended
-- smartmontools (for S.M.A.R.T. data)
-- lm_sensors (for temperature readings)
-- efibootmgr (for EFI boot entries)
+## License
 
-
-## 📜 License
-
-This project is licensed under the GNU General Public License v3.0 - see the [LICENSE](LICENSE) file for details.
-
-
-## 🔗 Links
-
-- 🌐 [BigLinux Website](https://www.biglinux.com.br)
-- 🐛 [Report Issues](https://github.com/biglinux/big-hardware-info/issues)
-- 📦 [Releases](https://github.com/biglinux/big-hardware-info/releases)
-- 💬 [BigLinux Forum](https://forum.biglinux.com.br)
-- 📱 [BigLinux Telegram](https://t.me/biglinuxcommunity)
-
----
-
-Made with ❤️ by the [BigLinux](https://www.biglinux.com.br) team
+GPL-3.0-or-later; see [LICENSE](LICENSE).

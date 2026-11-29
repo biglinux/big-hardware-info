@@ -11,6 +11,8 @@ depends=(
     'inxi'
     'pciutils'
     'usbutils'
+    'polkit'
+    'curl'
 )
 makedepends=(
     'python-build'
@@ -54,8 +56,8 @@ prepare() {
                 cp -a "${_local_root}/${_item}" "${srcdir}/${pkgname}/"
             fi
         done
-        # Strip dev-only caches that the wheel build would otherwise pick up
-        # via setuptools' package-data discovery.
+        # Strip dev-only caches, which the wheel build would copy with the
+        # package's files.
         find "${srcdir}/${pkgname}" \
             \( -type d -name __pycache__ -o \
                -type d -name .mypy_cache -o \
