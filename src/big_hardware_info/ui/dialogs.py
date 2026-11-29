@@ -251,7 +251,8 @@ def _resolve_export_data(
         return redact_identifiers(export_data)
 
     if window.root_data:
-        return window.hardware_data
+        # A refresh still running has not merged the latest root data yet.
+        return merge_root_data(window.hardware_data, window.root_data)
     outcome, root_data = collect_root_data()
     if outcome is RootCollection.CANCELLED:
         return None
@@ -275,6 +276,9 @@ def _show_root_failure(
     closed: threading.Event,
     message: str,
 ) -> None:
+    # A Cancel that came after the worker queued this failure.
+    if closed.is_set():
+        return
     _close_progress(progress_dialog, closed)
     dialog = Adw.AlertDialog()
     dialog.set_heading(_("Nothing Was Shared"))
@@ -290,6 +294,9 @@ def _on_share_complete(
     success: bool,
     result: str,
 ) -> None:
+    # A published report shows its link even after Cancel; a failure does not.
+    if closed.is_set() and not success:
+        return
     _close_progress(progress_dialog, closed)
 
     if success:

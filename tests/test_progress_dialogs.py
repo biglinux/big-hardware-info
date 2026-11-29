@@ -187,3 +187,33 @@ def test_late_cancel_reports_file(tmp_path, monkeypatch: pytest.MonkeyPatch) -> 
     monkeypatch.setattr(dialogs, "_resolve_export_data", lambda *_: {})
     _run_app(activate)
     assert seen["after"] == dialogs._("Report Exported")
+
+
+def test_cancel_drops_queued_failure() -> None:
+    import threading
+
+    from gi.repository import GLib
+
+    from big_hardware_info.ui import builders, dialogs
+
+    seen: dict[str, object] = {}
+
+    def activate(app, window) -> None:
+        progress = builders.progress_dialog("Uploading", "", "Cancel")
+        closed = threading.Event()
+        progress.connect("closed", lambda _dialog: closed.set())
+        progress.present(window)
+        progress.close()
+
+        def queued_failures() -> bool:
+            # The worker queued these before it saw the Cancel.
+            dialogs._on_share_complete(window, progress, closed, False, "timeout")
+            dialogs._show_root_failure(window, progress, closed, "denied")
+            seen["after"] = window.get_visible_dialog()
+            app.quit()
+            return False
+
+        GLib.timeout_add(100, queued_failures)
+
+    _run_app(activate)
+    assert seen["after"] is None

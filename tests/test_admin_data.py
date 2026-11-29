@@ -172,6 +172,11 @@ def test_export_reuses_root_data() -> None:
         filtered = dialogs._resolve_export_data(window, filter_sensitive=True)
     collect.assert_not_called()
     assert unfiltered["memory"]["modules"] == modules
+    # Root data that arrived while a refresh ran, not merged into the window yet.
+    window.hardware_data = {"memory": {"modules": []}}
+    with patch.object(dialogs, "collect_root_data") as collect:
+        unfiltered = dialogs._resolve_export_data(window, filter_sensitive=False)
+    assert unfiltered["memory"]["modules"] == modules
     assert filtered["memory"]["modules"] == [{"slot": "DIMM0", "serial": "<filter>"}]
 
 
