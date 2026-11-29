@@ -451,3 +451,17 @@ def test_machine_id_redacted(tmp_path, monkeypatch: pytest.MonkeyPatch) -> None:
     redacted = ai_context.redact_identifiers(list(lines))
     assert all(installation not in line.lower() for line in redacted)
     assert redacted[0] == "Failed to open /var/log/journal/<machine-id>/system.journal"
+
+
+def test_error_lines_appear_once() -> None:
+    from big_hardware_info.ai_prompts import build_full_check_prompt
+    from big_hardware_info.collectors.ai_diagnostics_collector import (
+        AiDiagnosticsCollector,
+    )
+
+    lines = [f"usb 1-{n}: device descriptor read/64, error -71" for n in range(80)]
+    dmesg = AiDiagnosticsCollector()._sanitize("\n".join(lines), 2048, newest_last=True)
+    assert dmesg.splitlines()[-1] == lines[-1]
+    body = build_full_check_prompt({"ai_diag": {"dmesg_err": dmesg}}).body
+    assert body.count(lines[-1]) == 1
+    assert ai_context.TRUNCATED_MARK not in body

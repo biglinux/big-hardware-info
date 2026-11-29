@@ -127,8 +127,8 @@ def build_full_check_prompt(hardware_data: dict[str, Any] | None) -> Prompt:
     used = len(head.encode("utf-8"))
     for key, label in _DIAG_LABELS.items():
         out = diag.get(key) if isinstance(diag, dict) else None
-        # The support context already embeds the lspci and lsusb output.
-        if not out or key in ("lspci", "lsusb"):
+        # The support context already embeds these outputs.
+        if not out or key in ("lspci", "lsusb", "dmesg_err", "journal_err"):
             continue
         block = f"### {label}\n```\n{out}\n```"
         size = len(block.encode("utf-8")) + 2

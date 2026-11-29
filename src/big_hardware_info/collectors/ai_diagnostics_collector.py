@@ -14,7 +14,7 @@ import shutil
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
-from big_hardware_info.ai_context import redact_identifiers
+from big_hardware_info.ai_context import TRUNCATED_MARK, redact_identifiers
 from big_hardware_info.collectors.base_collector import BaseCollector
 from big_hardware_info.collectors.logs_collector import JOURNAL_ERRORS_COMMAND
 
@@ -194,7 +194,9 @@ class AiDiagnosticsCollector(BaseCollector):
                 if name in _LARGE_OUTPUT_KEYS
                 else PER_OUTPUT_MAX_BYTES
             )
-            results[name] = self._sanitize(masked, cap)
+            results[name] = self._sanitize(
+                masked, cap, newest_last=name in ("dmesg_err", "journal_err")
+            )
         return results
 
     # runners
@@ -326,10 +328,15 @@ class AiDiagnosticsCollector(BaseCollector):
 
     # sanitize
 
-    def _sanitize(self, text: str, max_bytes: int) -> str:
+    def _sanitize(self, text: str, max_bytes: int, newest_last: bool) -> str:
         text = redact_identifiers(text.strip())
-        encoded = text.encode("utf-8")
-        if len(encoded) <= max_bytes:
+        if len(text.encode("utf-8")) <= max_bytes:
             return text
-        cut = encoded[: max_bytes - 16].decode("utf-8", errors="ignore")
-        return cut.rstrip() + "\n…[truncated]"
+        if newest_last:
+            # A log's newest lines are at its end: drop whole lines from the start.
+            lines = text.splitlines()
+            while lines and len("\n".join(lines).encode("utf-8")) > max_bytes - 16:
+                lines.pop(0)
+            return TRUNCATED_MARK + "\n" + "\n".join(lines)
+        cut = text.encode("utf-8")[: max_bytes - 16].decode("utf-8", errors="ignore")
+        return cut.rstrip() + "\n" + TRUNCATED_MARK

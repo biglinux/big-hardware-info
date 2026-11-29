@@ -23,6 +23,8 @@ from big_hardware_info.section_fields import uptime as uptime_text
 
 MAX_BYTES = 50_000
 MAX_ERROR_LINES = 30
+# The line the diagnostics collector puts where it cut an output.
+TRUNCATED_MARK = "…[truncated]"
 MAX_LINE_LEN = 400
 
 _PKG_MANAGERS: tuple[tuple[str, str], ...] = (
@@ -413,12 +415,17 @@ def _errors_block(
     diag = data.get("ai_diag") or {}
     if kind == "dmesg":
         title = _("[Recent errors: dmesg]")
-        clean = _str(diag.get("dmesg_err")).splitlines()
+        clean = [
+            line
+            for line in _str(diag.get("dmesg_err")).splitlines()
+            if line != TRUNCATED_MARK
+        ]
     else:
         title = _("[Recent errors: journal]")
         clean = [
             _JOURNAL_PREFIX_RE.sub("", line)
             for line in _str(diag.get("journal_err")).splitlines()
+            if line != TRUNCATED_MARK
         ]
 
     deduped = _dedupe_errors(clean, MAX_ERROR_LINES)
