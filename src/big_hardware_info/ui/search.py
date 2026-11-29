@@ -8,7 +8,7 @@ import gi
 
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
-from gi.repository import GLib, Gtk
+from gi.repository import Gtk
 
 from big_hardware_info.i18n import _, labeled
 from big_hardware_info.models.hardware_info import CATEGORIES
@@ -36,7 +36,6 @@ class SearchHandler:
             window: MainWindow instance
         """
         self.window = window
-        self._search_timeout_id = None
 
     @property
     def hardware_data(self):
@@ -47,27 +46,13 @@ class SearchHandler:
         return self.window.content_container
 
     def on_search_changed(self, entry):
-        """Handle search entry changes with debouncing."""
-        if self._search_timeout_id:
-            GLib.source_remove(self._search_timeout_id)
-            self._search_timeout_id = None
-
-        # Schedule debounced search (200ms delay)
-        self._search_timeout_id = GLib.timeout_add(
-            200, lambda: self._perform_search(entry)
-        )
-
-    def _perform_search(self, entry):
-        """Perform the actual search after debounce delay."""
-        self._search_timeout_id = None
+        """Show the results for the entry's text; Gtk.SearchEntry already
+        waits for the typing to pause before it emits search-changed."""
         search_text = entry.get_text().lower().strip()
-
         if search_text:
             self.show_global_results(search_text)
         else:
             self.window._update_content()
-
-        return False
 
     def show_global_results(self, search_text: str):
         """Search across all hardware data and show unified results."""
