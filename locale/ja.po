@@ -1422,7 +1422,8 @@ msgid "{hours} h {minutes} min"
 msgstr "{hours}時間{minutes}分"
 
 msgid "The inxi command was not found. Install the inxi package."
-msgstr "inxi コマンドが見つかりません。inxi パッケージをインストールしてください。"
+msgstr ""
+"inxi コマンドが見つかりません。inxi パッケージをインストールしてください。"
 
 msgid "inxi did not return the hardware information."
 msgstr "inxi からハードウェア情報を取得できませんでした。"
@@ -1430,3 +1431,7 @@ msgstr "inxi からハードウェア情報を取得できませんでした。"
 #, python-brace-format
 msgid "{bits} bit"
 msgstr "{bits} ビット"
+
+#, python-brace-format
+msgid "Copy {protocol} address"
+msgstr "{protocol} アドレスをコピー"
