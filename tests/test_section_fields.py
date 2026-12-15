@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from big_hardware_info.i18n import _
+from big_hardware_info.i18n import _, pgettext
 from big_hardware_info.section_fields import (
     battery_charge,
     battery_status,
@@ -194,6 +194,8 @@ def test_machine_shows_secure_boot_only_when_known() -> None:
         _title, left, _right = machine({"secure_boot": secure_boot})
         return [field for field in left if field[0] == _("Secure Boot")]
 
-    assert [field[1] for field in secure_boot_values("enabled")] == [_("Enabled")]
-    assert [field[1] for field in secure_boot_values("disabled")] == [_("Disabled")]
+    enabled = pgettext("Secure Boot state", "Enabled")
+    disabled = pgettext("Secure Boot state", "Disabled")
+    assert [field[1] for field in secure_boot_values("enabled")] == [enabled]
+    assert [field[1] for field in secure_boot_values("disabled")] == [disabled]
     assert secure_boot_values("") == []

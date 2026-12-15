@@ -9,7 +9,7 @@ from __future__ import annotations
 import re
 from typing import Any, NamedTuple
 
-from big_hardware_info.i18n import _, labeled, ngettext
+from big_hardware_info.i18n import _, labeled, ngettext, pgettext
 
 Field = tuple[str, str]
 
@@ -639,7 +639,10 @@ def repository_urls(repos_data: dict[str, Any]) -> list[str]:
 def machine(data: dict[str, Any]) -> tuple[str, list[Field], list[Field]]:
     """The motherboard card: title and two columns."""
     title = str(data.get("mobo_model") or data.get("product") or _("Motherboard"))
-    secure_boot_text = {"enabled": _("Enabled"), "disabled": _("Disabled")}
+    secure_boot_text = {
+        "enabled": pgettext("Secure Boot state", "Enabled"),
+        "disabled": pgettext("Secure Boot state", "Disabled"),
+    }
     left = shown(
         [
             (_("Manufacturer"), data.get("mobo", "")),
