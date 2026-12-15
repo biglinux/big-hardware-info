@@ -639,6 +639,7 @@ def repository_urls(repos_data: dict[str, Any]) -> list[str]:
 def machine(data: dict[str, Any]) -> tuple[str, list[Field], list[Field]]:
     """The motherboard card: title and two columns."""
     title = str(data.get("mobo_model") or data.get("product") or _("Motherboard"))
+    secure_boot_text = {"enabled": _("Enabled"), "disabled": _("Disabled")}
     left = shown(
         [
             (_("Manufacturer"), data.get("mobo", "")),
@@ -646,6 +647,7 @@ def machine(data: dict[str, Any]) -> tuple[str, list[Field], list[Field]]:
             (_("Type"), data.get("type", "")),
             (_("System"), data.get("system", "")),
             (_("Firmware"), data.get("firmware_type", "")),
+            (_("Secure Boot"), secure_boot_text.get(data.get("secure_boot", ""), "")),
         ]
     )
     right = shown(

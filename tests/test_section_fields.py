@@ -185,3 +185,15 @@ def test_uptime_text() -> None:
     text = uptime(3 * 86400 + 7 * 3600 + 55 * 60)
     assert "3" in text and "7" in text and "55" in text and "{" not in text
     assert uptime(None) == ""
+
+
+def test_machine_shows_secure_boot_only_when_known() -> None:
+    from big_hardware_info.section_fields import machine
+
+    def secure_boot_values(secure_boot: str) -> list:
+        _title, left, _right = machine({"secure_boot": secure_boot})
+        return [field for field in left if field[0] == _("Secure Boot")]
+
+    assert [field[1] for field in secure_boot_values("enabled")] == [_("Enabled")]
+    assert [field[1] for field in secure_boot_values("disabled")] == [_("Disabled")]
+    assert secure_boot_values("") == []
