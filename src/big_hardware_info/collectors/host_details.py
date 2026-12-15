@@ -20,6 +20,9 @@ _TIMEOUT = 5
 _LOCAL_RESOLVERS = ("127.0.0.53", "127.0.0.1")
 _ADDRESS_RE = re.compile(r"^[\d.]+$|^[0-9a-fA-F:]+$")
 _GATEWAY_RE = re.compile(r"via\s+([\d.]+)(?:\s+dev\s+(\S+))?")
+_SECURE_BOOT_VARIABLE = (
+    "/sys/firmware/efi/efivars/SecureBoot-8be4df61-93ca-11d2-aa0d-00e098032b8c"
+)
 
 
 class HostDetailsCollector(BaseCollector):
@@ -118,6 +121,19 @@ class HostDetailsCollector(BaseCollector):
             result["install_date"] = match.group(1)
         return result
 
+    @staticmethod
+    def secure_boot(variable: str = _SECURE_BOOT_VARIABLE) -> str:
+        """The firmware's SecureBoot variable (4 attribute bytes, then 1 when
+        on) as "enabled" or "disabled"; "" on a BIOS boot, where there is none."""
+        try:
+            with open(variable, "rb") as file:
+                data = file.read(5)
+        except OSError:
+            return ""
+        if len(data) < 5:
+            return ""
+        return "enabled" if data[4] == 1 else "disabled"
+
     def sensors_output(self) -> str:
         success, stdout, _stderr = self.run_command(["sensors"], _TIMEOUT)
         return stdout if success else ""
@@ -137,6 +153,8 @@ def add_host_details(
     details.shared_results = shared_results
     if "system" in parsed:
         parsed["system"].update(details.system())
+    if "machine" in parsed:
+        parsed["machine"]["secure_boot"] = details.secure_boot()
     if "sensors" in parsed:
         parsed["sensors"]["sensors_cmd"] = details.sensors_output()
     network = parsed.get("network")

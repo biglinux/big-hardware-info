@@ -389,3 +389,20 @@ def test_usb_bus_id_from_row_value() -> None:
         "1-2.3:4",
         "17ef:4831",
     )
+
+
+@pytest.mark.parametrize(
+    ("content", "expected"),
+    [
+        (b"\x06\x00\x00\x00\x01", "enabled"),
+        (b"\x06\x00\x00\x00\x00", "disabled"),
+        (b"\x06\x00", ""),
+        (None, ""),
+    ],
+)
+def test_secure_boot_reads_the_firmware_variable(tmp_path, content, expected) -> None:
+    """The SecureBoot EFI variable: attributes, then 1 when on (UEFI spec)."""
+    variable = tmp_path / "SecureBoot"
+    if content is not None:
+        variable.write_bytes(content)
+    assert HostDetailsCollector.secure_boot(str(variable)) == expected

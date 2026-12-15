@@ -8,6 +8,7 @@ gettext.textdomain("big-hardware-info")
 
 _: Callable[[str], str] = gettext.gettext
 ngettext: Callable[[str, str, int], str] = gettext.ngettext
+pgettext: Callable[[str, str], str] = gettext.pgettext
 
 
 def labeled(label: str) -> str:
